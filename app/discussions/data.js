@@ -11380,6 +11380,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/holdfast.html#holdfast-protein-example-gap"
  },
  {
+  "discussion_id": "holdfast-anchoring-chemistry-and-sequence-boundaries",
+  "prompt": "Resolve the native anchor linkage, HfaB additional function, HfaD/HfaE sequence and strain matches, and independently supported upstream synthesis/export steps.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "holdfast",
+  "source_id": "traitmech:000184",
+  "source_file": "holdfast.yaml",
+  "attaches_to": [
+   "causal_graphs#holdfast_polar_adhesion_sketch"
+  ],
+  "rationale": "The graph now supports cell anchoring but leaves its molecular linkage and broader biogenesis incomplete. Q45977 has a 303-residue sequence with initiation/frameshift cautions, whereas Hardy2010 discusses 415-residue HfaD. CC_2639 entry Q9A530 is unreviewed and differs in length from the 2022 alignment; its experimental stock match is unresolved. No HfaD/HfaE experimental accession example is added. IPR059261 is a partial domain. Published aggregation/localization observations do not alone prove amyloid structure, direct HfaA\u2013HfaD binding or HfaB transport of HfaE. The definition and legacy record-level evidence, including Hershey2019 composition, remain outside this mechanism update.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/holdfast.html#holdfast-anchoring-chemistry-and-sequence-boundaries"
+ },
+ {
   "discussion_id": "hormogonium-formation-scope-and-hierarchy",
   "prompt": "Review the developmental scope independently of motility and mature cell shape.",
   "kind": "CURATION_TODO",
@@ -18927,8 +18946,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 951,
- "total_knowledge_gaps": 606,
+ "total_discussions": 952,
+ "total_knowledge_gaps": 607,
  "total_source_entries": 656,
  "kinds": [
   "CONTROVERSY",

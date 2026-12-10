@@ -127,6 +127,24 @@ discussions:
     to MECHANISTIC by adding InterPro:IPR049851-grounded GENE_OR_PROTEIN node holdfast_attachment_protein_hfaa
     (operon hfaABDC) with reviewed Caulobacter vibrioides strain CB15 (NCBITaxon:190650;
     UP000001816) protein_examples UniProtKB:P27342 (HfaA) backed by DOI:10.1128/jb.181.4.1118-1125.1999.
+- discussion_id: holdfast-anchoring-chemistry-and-sequence-boundaries
+  prompt: Resolve the native anchor linkage, HfaB additional function, HfaD/HfaE sequence
+    and strain matches, and independently supported upstream synthesis/export steps.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#holdfast_polar_adhesion_sketch
+  rationale: The graph now supports cell anchoring but leaves its molecular linkage
+    and broader biogenesis incomplete. Q45977 has a 303-residue sequence with initiation/frameshift
+    cautions, whereas Hardy2010 discusses 415-residue HfaD. CC_2639 entry Q9A530 is
+    unreviewed and differs in length from the 2022 alignment; its experimental stock
+    match is unresolved. No HfaD/HfaE experimental accession example is added. IPR059261
+    is a partial domain. Published aggregation/localization observations do not alone
+    prove amyloid structure, direct HfaA–HfaD binding or HfaB transport of HfaE. The
+    definition and legacy record-level evidence, including Hershey2019 composition,
+    remain outside this mechanism update.
 curation_history:
 - timestamp: '2026-09-14T06:26:17Z'
   curator: codex
@@ -158,130 +176,291 @@ curation_history:
     protein_examples UniProtKB:P27342 (HfaA) backed by DOI:10.1128/jb.181.4.1118-1125.1999;
     resolved holdfast-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-10T18:15:45Z'
+  curator: codex
+  action: REBUILD_HOLDFAST_ANCHORING_MECHANISM
+  changes: Replaced the biofilm-to-holdfast sketch with a representative HfaABD/E
+    cell-anchoring graph (11 nodes, 10 edges), preserving its identifier and historical
+    discussion anchors. Distinguished HfaB-dependent protein localization, cell-associated
+    matrix and external surface attachment. Refreshed native CB15 HfaA and added HfaB
+    sequence examples while retaining the native HfaB name without adopting its old
+    regulatory annotation. Recorded unresolved HfaD/HfaE sequence/strain matches,
+    molecular linkage, additional HfaB functions and upstream biogenesis. Preserved
+    definition, hierarchy, canonical examples and legacy record-level evidence outside
+    this mechanism update.
+  llm_assisted: true
 causal_graphs:
 - graph_id: holdfast_polar_adhesion_sketch
-  title: Polar holdfast adhesin synthesis and permanent surface attachment
-  description: Evidence-backed morphological mechanism sketch linking polar adhesin
-    synthesis at the cell pole and biofilm surface attachment to the holdfast phenotype.
+  title: Holdfast cell anchoring and surface attachment
+  description: A representative Caulobacter mechanism distinguishes HfaB-dependent
+    protein localization, HfaABD/E-dependent matrix anchoring and external surface
+    attachment.
   scope_status: MECHANISTIC
-  scope_notes: Mechanistic graph backed by DOI:10.1128/jb.00276-19, DOI:10.1128/jb.00273-22,
-    and DOI:10.1128/jb.181.4.1118-1125.1999; exemplified on holdfast_attachment_protein_hfaa
-    with Caulobacter vibrioides strain CB15 (NCBITaxon:190650; UP000001816) holdfast
-    attachment protein A HfaA (UniProtKB:P27342).
+  scope_notes: Hardy2010 CB15 deletion, complementation and localization experiments
+    support HfaABD; Chepkwony2022 C. crescentus and H. baltica comparisons extend
+    the anchoring role to HfaE. Exact 2022 stock identities were not independently
+    checked because the strain supplement was unavailable. Native CB15 accessions
+    are sequence references, not sequencing of experimental stocks. The graph does
+    not specify polysaccharide synthesis/export chemistry, direct HfaB transport of
+    HfaE, exact anchor stoichiometry, proven amyloid architecture or a direct protein–polysaccharide
+    linkage. HfaE effects vary with organism and conditions; HfaB has an additional
+    unresolved function. The historical graph identifier is retained to preserve discussion
+    anchors.
   nodes:
-  - node_id: holdfast_trait
-    label: holdfast
-    node_type: TRAIT
-    grounding: traitmech:000184
-    description: Morphological trait in which a bacterial cell produces a polar polysaccharide-rich
-      adhesive holdfast structure that mediates permanent attachment to surfaces.
-  - node_id: holdfast_biofilm_formation
-    label: biofilm formation
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0042710
-    description: Permanent bacterial attachment to exogenous surfaces and biofilm
-      formation mediated by the polar holdfast adhesin.
-  - node_id: holdfast_cell_pole
-    label: cell pole
-    node_type: CELLULAR_LOCALIZATION
-    grounding: GO:0060187
-    description: Bacterial cell pole where the polysaccharide-based holdfast adhesin
-      is secreted and anchored.
   - node_id: holdfast_attachment_protein_hfaa
     label: holdfast attachment protein HfaA
     node_type: GENE_OR_PROTEIN
+    description: An HfaA-family protein contributing to retention of the holdfast
+      at the cell envelope. Genetic and localization evidence does not establish a
+      particular direct protein–polysaccharide bond.
     grounding: InterPro:IPR049851
     gene_symbols:
     - hfaA
-    operon: hfaABDC
-    description: Holdfast attachment protein HfaA (InterPro:IPR049851) of the HfaABD
-      outer-membrane anchor complex that tethers the secreted holdfast polysaccharide
-      adhesin to the polar stalk tip.
+    operon: hfaABD
     protein_examples:
     - uniprot_id: UniProtKB:P27342
       protein_label: Holdfast attachment protein A
       gene_symbol: hfaA
       taxon_id: NCBITaxon:190650
-      taxon_label: Caulobacter vibrioides (strain ATCC 19089 / CIP 103742 / CB 15)
+      taxon_label: Caulobacter vibrioides CB15
       entry_status: REVIEWED
-      proteome_id: UP000001816
-      retrieved_on: '2026-11-05'
       entry_version: 105
       sequence_version: 3
-      role: Holdfast attachment protein HfaA that anchors the secreted holdfast polysaccharide
-        adhesin to the polar stalk tip in Caulobacter vibrioides strain CB15.
+      retrieved_on: '2026-12-10'
+      proteome_id: UP000001816
+      role: Native CB15 HfaA reference (CC_2628), matched to the species/strain context
+        of Hardy2010. The historical CB2 reference and CB15 genome annotation are
+        distinguished; tagged experimental proteins are not independently sequenced
+        here.
       evidence:
-      - reference: DOI:10.1128/jb.181.4.1118-1125.1999
-        snippet: Attachment to surfaces by the prosthecate bacterium Caulobacter crescentus
-          is mediated by an adhesive organelle, the holdfast, found at the tip of
-          the stalk. Indirect evidence suggested that the holdfast first appears at
-          the swarmer pole of the predivisional cell. We used fluorescently labeled
-          lectin and transmission electron microscopy to detect the holdfast in different
-          cell types. While the holdfast was readily detectable in stalked cells and
-          at the stalked poles of predivisional cells, we were unable to detect the
-          holdfast in swarmer cells or at the flagellated poles of predivisional cells.
-          This suggests that exposure of the holdfast to the outside of the cell occurs
-          during the differentiation of swarmer to stalked cells. To investigate the
-          timing of holdfast synthesis and exposure to the outside of the cell, we
-          have examined the regulation of a holdfast attachment gene, hfaA. The hfaA
-          gene is part of a cluster of four genes (hfaABDC), identified in strain
-          CB2A and involved in attachment of the holdfast to the polar region of the
-          cell. We have identified the hfaA gene in the synchronizable C. crescentus
-          strain CB15.
-        notes: Janakiraman and Brun identified and characterized Caulobacter vibrioides
-          strain CB15 hfaA (UniProtKB:P27342) within the hfaABDC holdfast attachment
-          cluster.
+      - reference: https://rest.uniprot.org/uniprotkb/P27342.json
+        snippet: Holdfast attachment protein A
+        notes: Native accession, gene, taxon, entry/sequence versions and reference
+          proteome checked. This is a sequence reference, not independent sequencing
+          of the experimental CB15 stocks or tagged constructs. Functional support
+          is the Hardy2010 deletion, complementation and localization evidence on
+          the graph edges.
+  - node_id: holdfast_attachment_protein_hfab
+    label: holdfast attachment protein HfaB
+    node_type: GENE_OR_PROTEIN
+    description: An outer-membrane HfaB-family protein needed for normal HfaA/HfaD
+      localization and holdfast anchoring. A direct secretion pore and additional
+      anchoring functions remain mechanistic hypotheses.
+    grounding: InterPro:IPR049861
+    gene_symbols:
+    - hfaB
+    operon: hfaABD
+    protein_examples:
+    - uniprot_id: UniProtKB:P27343
+      protein_label: Putative transcription activator protein HfaB
+      gene_symbol: hfaB
+      taxon_id: NCBITaxon:190650
+      taxon_label: Caulobacter vibrioides CB15
+      entry_status: REVIEWED
+      entry_version: 128
+      sequence_version: 2
+      retrieved_on: '2026-12-10'
+      proteome_id: UP000001816
+      role: Native CB15 HfaB reference (CC_2629). The native recommended name retains
+        an older putative transcription-activator annotation; the graph uses the experimentally
+        supported anchoring/localization role from Hardy2010, without inferring regulatory
+        activity from that name.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/P27343.json
+        snippet: Putative transcription activator protein HfaB
+        notes: Native accession, gene, taxon, entry/sequence versions and reference
+          proteome checked. This is a sequence reference, not independent sequencing
+          of the experimental CB15 stocks or tagged constructs. Functional support
+          is the Hardy2010 deletion, complementation and localization evidence on
+          the graph edges.
+  - node_id: holdfast_attachment_protein_hfad
+    label: holdfast attachment protein HfaD
+    node_type: GENE_OR_PROTEIN
+    description: An HfaD-family anchor protein whose deletion compromises cell-associated
+      holdfast retention. Direct HfaA–HfaD heteropolymer composition and exact native
+      stoichiometry are unresolved.
+    grounding: InterPro:IPR049860
+    gene_symbols:
+    - hfaD
+    operon: hfaABD
+  - node_id: holdfast_attachment_protein_hfae
+    label: holdfast attachment protein HfaE
+    node_type: GENE_OR_PROTEIN
+    description: The HfaE protein represented by C. crescentus and Hirschia baltica
+      deletion/complementation experiments. Its contribution to cell retention differs
+      with organism and incubation conditions.
+    gene_symbols:
+    - hfaE
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The inspected CC_2639 native entry and InterPro IPR059261 identify
+      a DUF8217 domain, not an exact whole-HfaE family. Retain the whole protein label;
+      do not equate its domain with the entire protein or a strain accession with
+      the taxon-agnostic node.
+  - node_id: holdfast_hfaa_hfad_localization
+    label: HfaA and HfaD localization to the outer membrane
+    node_type: BIOLOGICAL_PROCESS
+    description: HfaB-dependent accumulation of HfaA/HfaD at the outer membrane. Tagged
+      overexpression and fractionation establish a localization/stability dependence,
+      not purified-channel transport.
+  - node_id: holdfast_outer_membrane
+    label: cell outer membrane
+    node_type: CELLULAR_LOCALIZATION
+    description: The outer membrane compartment distinguished from inner membrane
+      and periplasm in the represented Caulobacter fractionation assays.
+    grounding: GO:0009279
+  - node_id: holdfast_cell_anchoring
+    label: holdfast anchoring to the cell envelope
+    node_type: BIOLOGICAL_PROCESS
+    description: Tethering existing adhesive matrix to the cell. This is distinct
+      from polysaccharide synthesis, export and binding of shed material to an external
+      surface.
+  - node_id: holdfast_attached_matrix
+    label: cell-anchored holdfast matrix
+    node_type: CELLULAR_LOCALIZATION
+    description: The physical polar adhesive matrix retained on the cell, distinct
+      from a freely shed holdfast. It is a heterogeneous material, not one molecular
+      species or a proven fixed-stoichiometry Hfa complex.
+  - node_id: holdfast_cell_pole
+    label: cell pole
+    node_type: CELLULAR_LOCALIZATION
+    description: The represented polar anchoring site, including the stalk tip in
+      stalked Caulobacter cells.
+    grounding: GO:0060187
+  - node_id: holdfast_surface_attachment
+    label: holdfast-mediated cell attachment to an external surface
+    node_type: BIOLOGICAL_PROCESS
+    description: Retention of the cell through its adhesive holdfast under the tested
+      surface and washing conditions. This is narrower than the complete development
+      of a biofilm.
+  - node_id: holdfast_trait
+    label: holdfast
+    node_type: TRAIT
+    description: The morphology trait realized by a localized, cell-associated polar
+      adhesive matrix.
+    grounding: traitmech:000184
   edges:
-  - subject: holdfast_biofilm_formation
+  - subject: holdfast_attachment_protein_hfab
+    predicate: promotes
+    predicate_id: biolink:affects_likelihood_of
+    object: holdfast_hfaa_hfad_localization
+    description: HfaB supports normal HfaA/HfaD localization and stability.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2010.07106.x
+      snippet: proper cellular partitioning
+      notes: 'Hardy2010 Figure10: induced tagged HfaA/HfaD accumulated in the periplasm,
+        not the outer membrane, in the hfaB mutant. Native-expression signals were
+        undetectable, possibly because of degradation. These data do not establish
+        a purified HfaB pore or distinguish every transport/chaperone function.'
+  - subject: holdfast_hfaa_hfad_localization
     predicate: occurs in
     predicate_id: biolink:occurs_in
-    object: holdfast_cell_pole
-    description: Caulobacter crescentus synthesizes the polysaccharide-based holdfast
-      adhesin at one of its cell poles to enable tight attachment to exogenous surfaces.
+    object: holdfast_outer_membrane
+    description: The localization event targets the outer membrane compartment.
     evidence:
-    - reference: DOI:10.1128/jb.00276-19
-      snippet: Caulobacter crescentus synthesizes a polysaccharide-based adhesin known
-        as the holdfast at one of its cell poles, which enables tight attachment to
-        exogenous surfaces.
-      notes: Hershey et al. state that Caulobacter crescentus synthesizes a polysaccharide-based
-        adhesin known as the holdfast at one of its cell poles, where it enables tight
-        attachment to exogenous surfaces.
-  - subject: holdfast_biofilm_formation
-    predicate: confers
-    predicate_id: METPO:2007700
-    object: holdfast_trait
-    description: Production of the specialized polar holdfast adhesin required for
-      permanent attachment to surfaces confers the holdfast trait.
+    - reference: DOI:10.1111/j.1365-2958.2010.07106.x
+      snippet: exclusively in the OM
+      notes: Hardy2010 Figures3/10 and fractionation Methods distinguish outer membrane,
+        inner membrane and periplasm using compartment controls. The wild-type comparison
+        establishes the normal destination. Tags and induced expression limit transfer
+        to exact native kinetics.
+  - subject: holdfast_attachment_protein_hfab
+    predicate: is causal agent in
+    predicate_id: RO:0002608
+    object: holdfast_cell_anchoring
+    description: HfaB contributes to anchoring through functions not exhausted by
+      HfaA/HfaD localization.
     evidence:
-    - reference: DOI:10.1128/jb.00273-22
-      snippet: Species of the Caulobacterales produce a specialized polar adhesin,
-        holdfast, which is required for permanent attachment to surfaces.
-      notes: Chepkwony et al. state that Caulobacterales produce a specialized polar
-        adhesin, the holdfast, that is required for permanent attachment to surfaces.
+    - reference: DOI:10.1111/j.1365-2958.2010.07106.x
+      snippet: most severe phenotype
+      notes: 'Hardy2010 Figure1 and Table1: nonpolar hfaB deletion produced the strongest
+        shedding/adherence defect and complementation restored it. The hfaA hfaD double
+        mutant was less affected, leaving an additional HfaB-dependent function unresolved.
+        Short-term attachment was reduced, not universally abolished.'
   - subject: holdfast_attachment_protein_hfaa
     predicate: is causal agent in
     predicate_id: RO:0002608
-    object: holdfast_biofilm_formation
-    description: Holdfast attachment protein HfaA is a causal agent in anchoring the
-      polar holdfast adhesin that mediates permanent surface attachment and biofilm
-      formation.
+    object: holdfast_cell_anchoring
+    description: HfaA contributes to retaining the adhesive matrix on the cell.
     evidence:
-    - reference: DOI:10.1128/jb.181.4.1118-1125.1999
-      snippet: Attachment to surfaces by the prosthecate bacterium Caulobacter crescentus
-        is mediated by an adhesive organelle, the holdfast, found at the tip of the
-        stalk. Indirect evidence suggested that the holdfast first appears at the
-        swarmer pole of the predivisional cell. We used fluorescently labeled lectin
-        and transmission electron microscopy to detect the holdfast in different cell
-        types. While the holdfast was readily detectable in stalked cells and at the
-        stalked poles of predivisional cells, we were unable to detect the holdfast
-        in swarmer cells or at the flagellated poles of predivisional cells. This
-        suggests that exposure of the holdfast to the outside of the cell occurs during
-        the differentiation of swarmer to stalked cells. To investigate the timing
-        of holdfast synthesis and exposure to the outside of the cell, we have examined
-        the regulation of a holdfast attachment gene, hfaA. The hfaA gene is part
-        of a cluster of four genes (hfaABDC), identified in strain CB2A and involved
-        in attachment of the holdfast to the polar region of the cell. We have identified
-        the hfaA gene in the synchronizable C. crescentus strain CB15.
-      notes: Janakiraman and Brun show that hfaA (part of the hfaABDC cluster) is
-        involved in attachment of the adhesive holdfast organelle to the polar region
-        of Caulobacter crescentus cells for surface attachment.
+    - reference: DOI:10.1111/j.1365-2958.2010.07106.x
+      snippet: holdfast shedding
+      notes: 'Hardy2010 Figure1, Table1 and deletion/complementation Results: in-frame
+        hfaA deletion increased shedding and reduced cell-associated lectin signal;
+        native-promoter complementation restored the phenotype. This supports anchoring
+        without identifying a direct chemical linkage.'
+  - subject: holdfast_attachment_protein_hfad
+    predicate: is causal agent in
+    predicate_id: RO:0002608
+    object: holdfast_cell_anchoring
+    description: HfaD contributes to retaining the adhesive matrix on the cell.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2010.07106.x
+      snippet: hfaD deletion mutant
+      notes: 'Hardy2010 Figure1 and Table1: deletion and in-trans rescue support an
+        anchoring role similar to HfaA. Self-association assays do not demonstrate
+        a direct HfaA–HfaD heteropolymer; no significant interaction was detected
+        by their co-immunoprecipitation assay.'
+  - subject: holdfast_attachment_protein_hfae
+    predicate: is causal agent in
+    predicate_id: RO:0002608
+    object: holdfast_cell_anchoring
+    description: HfaE strengthens holdfast association with the cell under the represented
+      conditions.
+    evidence:
+    - reference: DOI:10.1128/jb.00273-22
+      snippet: restored holdfast anchoring
+      notes: 'Chepkwony2022 Figures2/3: hfaE deletion reduced cell retention after
+        glass washing and in-trans complementation rescued it. Planktonic rosette
+        formation was comparatively preserved, and H. baltica attachment improved
+        with longer incubation. Neither an all-condition necessity nor direct protein–polysaccharide
+        binding is established.'
+  - subject: holdfast_cell_anchoring
+    predicate: has output
+    predicate_id: RO:0002234
+    object: holdfast_attached_matrix
+    description: Anchoring yields the cell-associated state of an existing holdfast
+      matrix.
+    evidence:
+    - reference: DOI:10.1128/jb.00273-22
+      snippet: holdfast polysaccharide attached to cells
+      notes: 'Chepkwony2022 Figure3 distinguishes retained matrix from shed material.
+        This output is a change in association, not de novo biosynthesis: anchor mutants
+        can still produce adhesive holdfasts.'
+  - subject: holdfast_cell_anchoring
+    predicate: occurs in
+    predicate_id: biolink:occurs_in
+    object: holdfast_cell_pole
+    description: Anchoring occurs at the represented polar cell-envelope site.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2010.07106.x
+      snippet: tip of the stalk
+      notes: Hardy2010 localization Results and Figure4 place HfaA/HfaD at the stalk
+        tip and the developing polar site. Localization of the machinery is distinguished
+        from the timing of holdfast synthesis and exposure; no universal cell-cycle
+        timing is asserted.
+  - subject: holdfast_attached_matrix
+    predicate: participates in
+    predicate_id: RO:0000056
+    object: holdfast_surface_attachment
+    description: A cell-associated adhesive matrix connects the cell to the external
+      surface.
+    evidence:
+    - reference: DOI:10.1128/jb.00273-22
+      snippet: leaving only their holdfasts attached
+      notes: 'Chepkwony2022 Figure3C: washed hfaE mutants lose cells while adhesive
+        material stays on glass; complementation restores cell retention. Material–surface
+        adhesion alone is insufficient when cell anchoring fails. This is an assay-specific
+        mechanistic interpretation, not a universal force threshold.'
+  - subject: holdfast_attached_matrix
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: holdfast_trait
+    description: A polar matrix retained on the cell realizes the holdfast morphology
+      trait.
+    evidence:
+    - reference: DOI:10.1128/jb.00273-22
+      snippet: polar adhesin
+      notes: The trait link is an explicit physical-structure-to-phenotype interpretation
+        of the represented cell-associated matrix. Shed adhesive material alone does
+        not establish the complete cellular phenotype, and biofilm formation is not
+        treated as the cause of holdfast production.
