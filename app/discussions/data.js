@@ -10987,18 +10987,23 @@ window.searchData = [
  },
  {
   "discussion_id": "constricting-ring-mechanism-and-taxonomy",
-  "prompt": "Separate trap formation, inflation mechanism and nomenclatural validity.",
+  "prompt": "Resolve remaining molecular and protein-identity gaps while retaining formation, inflation and taxonomic boundaries.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal constricting-ring trap formation",
   "source_id": "traitmech:000677",
   "source_file": "fungal_constricting_ring_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Chen et al. investigate membrane reservoirs and SNARE-dependent inflation, but a protein-resolved causal graph requires review of the remaining perturbation/complementation figures, supplements and taxon-paired accessions. No universal SNARE requirement is inferred from morphology; mechanism is deferred, not claimed absent. Native provenance of laboratory strain 29 has not been established here, so it remains qualified evidence rather than a natural canonical example. NCBI's nom. inval. qualifier for D. daliensis concerns nomenclature, not absence of the observed trap; retain it pending nomenclatural review.",
+  "attaches_to": [
+   "causal_graphs#constricting_ring_development_and_maturation"
+  ],
+  "rationale": "The representative graph now includes primary perturbation/complementation evidence for ring development and a separate membrane-reservoir/inflation branch. It does not equate completed immature rings with mature capture competence. Exo70 has a complete published/reference sequence match; Ste2 has matching study locus and GenBank identity. The published Snc1 sequence matches only a segment of the longer native model, while Snc2 source cDNA and amino-acid entries disagree. Vam7/Crz1 native YMF1.00031 references are not silently substituted for strain 29 alleles. Crz1, Vam7 and Exo70 retain growth/pleiotropy limitations; receptor ligand, direct targets, cargo and fusion partners remain unresolved. The 2021 Ste12 source remains abstract-only after the maintained access ladder, so no detailed Ste12 branch was added. Zhao2022 Methods identifies strain 29/CGMCC3.20198 as a soil isolate from Motuo, Tibet, resolving the earlier source-provenance question; no new natural canonical example is added. The existing D. daliensis nomenclature qualifier remains separate from the observed trapping phenotype.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-023-43235-w",
+   "DOI:10.3390/jof8070750"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_constricting_ring_formation.html#constricting-ring-mechanism-and-taxonomy"
  },
