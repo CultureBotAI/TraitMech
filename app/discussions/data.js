@@ -11225,6 +11225,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/fungal_sclerotium_formation.html#fungal-sclerotium-formation-and-function"
  },
  {
+  "discussion_id": "gas-vesicle-assembly-and-taxonomic-scope",
+  "prompt": "Resolve assembly dynamics and accessory-protein roles in explicitly identified native systems.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "gas vesicle",
+  "source_id": "traitmech:000070",
+  "source_file": "gas_vesicle.yaml",
+  "attaches_to": [
+   "causal_graphs#gas_vesicle_buoyancy"
+  ],
+  "rationale": "The represented architecture and GvpC reinforcement do not establish molecular nucleation, the proposed ratcheting cycle or universal accessory requirements. The Microcystis gvpN insertion is polar, and its GvpV/W effects do not resolve direct biochemical roles. GvpC repeat identity is not whole-protein identity. Further branches require direct organism- and assay-specific evidence.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/gas_vesicle.html#gas-vesicle-assembly-and-taxonomic-scope"
+ },
+ {
   "discussion_id": "gliding-lineage-mechanism-scope",
   "prompt": "Extend lineage-specific gliding mechanisms without conflating predictions with observed force coupling.",
   "kind": "KNOWLEDGE_GAP",
@@ -18772,9 +18791,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 943,
- "total_knowledge_gaps": 598,
- "total_source_entries": 650,
+ "total_discussions": 944,
+ "total_knowledge_gaps": 599,
+ "total_source_entries": 651,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

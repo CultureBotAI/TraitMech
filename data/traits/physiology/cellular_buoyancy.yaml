@@ -34,63 +34,202 @@ canonical_examples:
   note: Mlouka et al. mapped the M. aeruginosa gas-vesicle gene cluster and DNA rearrangements
     that lead to loss of cellular buoyancy.
   reference: DOI:10.1128/JB.186.8.2355-2365.2004
+- taxon_id: NCBITaxon:1166
+  taxon_label: Dolichospermum flosaquae
+  note: Native GvpA reference and CCAP 1403/13F vesicles anchor the structural part
+    of the physical buoyancy model. Direct flotation comparisons in the graph come
+    from the separately identified Serratia and heterologous E. coli experiments;
+    they are not assigned to this reference protein.
+  reference: DOI:10.1016/j.cell.2023.01.041
 causal_graphs:
 - graph_id: gas_vesicles_confer_cellular_buoyancy
-  title: Gas vesicles confer cellular buoyancy
-  description: Evidence-backed causal sketch linking a proteinaceous gas-filled organelle
-    to cellular buoyancy.
-  scope_status: NONMECHANISTIC
-  scope_notes: The graph records the organelle-scale physical gas-vesicle branch and
-    leaves taxon-specific Gvp protein assembly to the gas-vesicle morphology record.
-    It does not assert that all planktonic depth regulation is gas-vesicle mediated.
+  title: Gas-vesicle biogenesis supports cellular flotation
+  description: A microbial organelle-scale mechanism connects a native genetic and
+    microscopy phenotype to flotation through an explicitly inferred reduction in
+    effective density.
+  scope_status: MECHANISTIC
+  scope_notes: Ramsay et al. (2011) compares native Serratia strain 39006 with a gas-vesicle-locus
+    deletion and compares heterologous E. coli W3110 carrying the locus with a vector
+    control. Microscopy and culture flotation support the organelle-level contribution.
+    Reduced aeration increases expression in a growth-phase- and regulatory-background-dependent
+    manner; the molecular oxygen sensor is not established. Effective-density reduction
+    is the physical interpretation of a gas-filled compartment and flotation, not
+    a direct density measurement. Surface retention and pellicle-like appearance are
+    not single-cell rise velocities, proven biofilm matrix formation or field ecological
+    benefit. Quorum and RsmA regulation, paralogue-specific requirements, direct gas
+    permeability measurements and assembly kinetics are outside this represented physiology
+    branch; the gas-vesicle morphology record supplies the structural context. No
+    universal vesicle-volume threshold or exclusive mechanism of planktonic positioning
+    is claimed. The GvpA reference anchors the experimentally resolved structural
+    component. Architecture and flotation are combined across explicitly identified
+    systems as a physical mechanism, not as a single-strain chain whose every intermediate
+    was independently measured.
   nodes:
-  - node_id: gas_vesicle_shell
+  - node_id: buoyancy_gvpa
+    label: GvpA major gas-vesicle shell protein family
+    node_type: GENE_OR_PROTEIN
+    description: The conserved major structural component providing the protein wall.
+      The native reference below anchors the structural part of the model; the Serratia
+      locus experiment does not isolate a single GvpA paralogue.
+    grounding: InterPro:IPR047870
+    protein_examples:
+    - uniprot_id: UniProtKB:P10397
+      protein_label: Gas vesicle protein A
+      gene_symbol: gvpA
+      taxon_id: NCBITaxon:1166
+      taxon_label: Dolichospermum flosaquae
+      entry_status: REVIEWED
+      entry_version: 88
+      sequence_version: 3
+      retrieved_on: '2026-12-10'
+      role: Explicit native species reference for the structural GvpA model in Huber
+        et al. It anchors the shell-to-physical-buoyancy interpretation; it is not
+        a Serratia protein or a direct flotation experiment on this accession.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/P10397.json
+        snippet: Gas vesicle protein A
+        notes: Current primary accession, reviewed status, native taxon and versions
+          verified. No reference proteome is supplied by the entry. Native identity
+          is distinct from experimental function and does not independently sequence
+          the culture or tagged constructs.
+      - reference: DOI:10.1016/j.cell.2023.01.041
+        snippet: GvpA monomers
+        notes: Original main Methods explicitly identifies this accession. The native
+          vesicles, homology models and recombinant constructs have distinct roles.
+          The paper supplies functional evidence with the limitations stated in the
+          node and edge notes.
+  - node_id: buoyancy_shell
     label: gas vesicle shell
     node_type: CELLULAR_LOCALIZATION
-    description: Proteinaceous shell enclosing the gas-vesicle lumen.
+    description: The light protein wall enclosing a gas-filled compartment, distinct
+      from the denser cellular material it displaces.
     grounding: GO:0033172
+  - node_id: buoyancy_low_aeration
+    label: reduced culture aeration
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The compared culture conditions, distinct from directly measured
+      oxygen concentration or an identified oxygen receptor.
+  - node_id: buoyancy_biogenesis
+    label: gas vesicle formation
+    node_type: BIOLOGICAL_PROCESS
+    description: Organelle biogenesis in the represented native and heterologous bacterial
+      systems, supported at the locus and microscopy level.
+    grounding: GO:0031412
   - node_id: gas_vesicle
     label: gas vesicle
     node_type: ORGANELLE
-    description: Hollow gas-filled protein nanocompartment that displaces cytoplasmic
-      volume.
+    description: A gas-filled protein compartment whose synthesis requires the represented
+      locus; individual protein sufficiency is not inferred.
     grounding: GO:0031411
+  - node_id: buoyancy_density_reduction
+    label: gas-vesicle-mediated lowering of effective cell density
+    node_type: BIOLOGICAL_PROCESS
+    description: Physical displacement of denser cell contents by gas-filled volume.
+      This is an explicit mechanism inference; net density also depends on cellular
+      mass and the surrounding medium.
+  - node_id: buoyancy_flotation
+    label: cellular flotation and surface retention
+    node_type: BIOLOGICAL_PROCESS
+    description: The static-culture flotation phenotype, distinct from active propulsion,
+      measured single-cell velocity or a demonstrated ecological advantage.
   - node_id: cellular_buoyancy_trait
     label: cellular buoyancy
     node_type: TRAIT
-    description: Gas-vesicle-mediated capacity for upward flotation or water-column
-      positioning.
+    description: The gas-vesicle-mediated disposition for positive buoyancy under
+      the represented conditions.
     grounding: traitmech:000528
   edges:
-  - subject: gas_vesicle_shell
+  - subject: buoyancy_gvpa
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: buoyancy_shell
+    description: GvpA provides the principal protein component of the gas-vesicle
+      wall.
+    evidence:
+    - reference: DOI:10.1016/j.cell.2023.01.041
+      snippet: protein shell
+      notes: Resolved structural evidence supplies the molecular anchor for the physical
+        model. The native reference identifies the cyanobacterial comparison sequence;
+        this does not convert the Serratia whole-locus perturbation into a single-protein
+        test or establish identical accessory requirements across hosts.
+  - subject: buoyancy_shell
     predicate: part of
     predicate_id: biolink:part_of
     object: gas_vesicle
-    description: The protein shell encloses the internal gas volume as part of the
-      gas vesicle.
+    description: The protein wall forms part of the gas-filled organelle.
     evidence:
-    - reference: DOI:10.1186/s13036-024-00426-3
-      snippet: The gas vesicle (GV) is like a hollow nanoparticle consisting of an
-        internal gas and a protein shell
-      notes: Feng et al. describe the gas vesicle as an internal gas compartment bounded
-        by a protein shell.
+    - reference: DOI:10.1128/JB.186.8.2355-2365.2004
+      snippet: the ribbed wall
+      notes: Native Microcystis morphology and the source structural description supply
+        context for the organelle architecture. Structural and physiological studies
+        are combined as an explicit physical model, not claimed as one fully measured
+        causal chain in a single strain.
+  - subject: buoyancy_low_aeration
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: buoyancy_biogenesis
+    description: Reduced aeration promotes expression associated with native gas-vesicle
+      biogenesis under the tested conditions.
+    evidence:
+    - reference: DOI:10.1073/pnas.1109169108
+      snippet: reduced aeration
+      notes: Main Figure 2 reports a gvpA1 transcriptional reporter, growth phase
+        and gvrA-background dependence. Oxygen was not directly measured; the perturbation
+        does not identify a molecular sensor or isolate each operon regulator. This
+        is conditional regulation, not universal low-oxygen induction.
+  - subject: buoyancy_biogenesis
+    predicate: has output
+    predicate_id: RO:0002234
+    object: gas_vesicle
+    description: The represented biosynthetic locus supports production of intracellular
+      gas vesicles.
+    evidence:
+    - reference: DOI:10.1073/pnas.1109169108
+      snippet: gas vesicles
+      notes: Native locus deletion lacks the characteristic structures; the transferred
+        locus yields abundant vesicles in W3110. These are locus-level and microscopy
+        observations, not proof of sufficiency of any one protein or identical regulation
+        in both hosts.
   - subject: gas_vesicle
+    predicate: enables
+    predicate_id: RO:0002327
+    object: buoyancy_density_reduction
+    description: A gas-filled compartment can lower effective cellular density by
+      replacing denser contents.
+    evidence:
+    - reference: DOI:10.1016/j.cell.2023.01.041
+      snippet: net buoyancy
+      notes: Physical interpretation supported by the resolved hollow protein shell
+        and the source discussion. No direct density or displaced-volume measurement
+        was made in the represented flotation experiments; enough intact gas volume
+        relative to cellular mass is required.
+  - subject: buoyancy_density_reduction
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: buoyancy_flotation
+    description: A sufficient density reduction permits upward flotation and surface
+      retention.
+    evidence:
+    - reference: DOI:10.1073/pnas.1109169108
+      snippet: remained buoyant
+      notes: Native deletion and WT cultures, together with the heterologous locus/vector
+        comparison, support a gas-vesicle contribution to flotation. Density is the
+        mechanistic interpretation across structural and physiological assays. The
+        images do not measure rise speed, exclude all pleiotropic locus effects or
+        isolate aggregate-size effects.
+  - subject: buoyancy_flotation
     predicate: confers
     predicate_id: METPO:2007700
     object: cellular_buoyancy_trait
-    description: Gas-filled vesicles lower effective cellular density and provide
-      buoyancy.
+    description: The observed flotation phenotype establishes the represented buoyancy
+      disposition.
     evidence:
-    - reference: DOI:10.1186/s13036-024-00426-3
-      snippet: can provide buoyancy for them to move up and down the water to obtain
-        nutrients
-      notes: Feng et al. review gas-vesicle physical properties that provide buoyancy
-        for photosynthetic bacteria and halophilic archaea.
-    - reference: DOI:10.1186/s13036-024-00426-3
-      snippet: give them the buoyancy to move upward so that they can get enough light
-        for photosynthesis
-      notes: Feng et al. describe gas vesicles giving photosynthetic bacteria buoyancy
-        to move upward toward sufficient light.
+    - reference: DOI:10.1073/pnas.1109169108
+      snippet: static culture
+      notes: WT surface retention and highly vacuolated surface cells contrast with
+        sedimenting deletion cultures. Microscopy and the heterologous comparison
+        strengthen the attribution. The pellicle-like layer alone is not proof of
+        a biofilm matrix, selective advantage or natural water-column positioning.
 discussions:
 - discussion_id: cellular-buoyancy-xref-gap
   prompt: Resolve exact external ontology xrefs for gas-vesicle-mediated cellular
@@ -111,4 +250,14 @@ curation_history:
     ignored-and-hidden duplicate review found no exact same-scope TraitMech, METPO,
     history, or prior proposal record; the replacement placeholder is reserved in
     proposals/metpo_traitmech_v405.
+  llm_assisted: true
+- timestamp: '2026-12-10T14:50:11Z'
+  curator: codex
+  action: REBUILD_PRIMARY_CELLULAR_BUOYANCY_GRAPH
+  changes: Replaced the review-only sketch with a structurally anchored physical flotation
+    mechanism supported by native and heterologous locus-level microscopy and culture
+    comparisons. Distinguished conditional aeration responses, organelle formation,
+    inferred density reduction and observed flotation; identified the cross-system
+    interpretation and preserved identity, definition, hierarchy, proposed status
+    and existing evidence.
   llm_assisted: true
