@@ -202914,6 +202914,11 @@
         "reference": "DOI:10.1038/s41467-018-07802-w",
         "snippet": "However, the free-swimming capability of the different strains did not correlate well to the spreading capability in soft agar.",
         "notes": "Kuhn et al. 2018, PMID:30560868, PMC6299084, Results, Filament composition affects flagella-mediated swimming; quote checked directly in full-text XML, not the abstract. Qualified MED identity and DOI checked. Figure 3 and Supplementary Table 1 (printed p. 10, PDF p. 11) were visually inspected. Main Results describe a delta-flaA2B2 background, called wild type for the polar system. Supplementary Figure 11 (printed p. 7, PDF p. 8) instead retains both lateral flagellins for a separate soft-agar assay. Preserve this discrepancy; do not apply the main-text claim to every experiment. Methods distinguish three-dimensional cell tracking in regular or Ficoll-supplemented liquid from soft-agar spreading, and reject Brownian-only tracks. Thus liquid swimming is observed in engineered material; it is not inferred from agar halos or a sequence feature. Filament simulations are separate model evidence. Raw movies were not reanalyzed. MED, Crossref and the retrieved publisher page exposed no linked correction or retraction at the check. Source: https://www.nature.com/articles/s41467-018-07802-w."
+      },
+      {
+        "reference": "DOI:10.1016/j.cell.2010.01.018",
+        "snippet": "swimming speeds of individual cells",
+        "notes": "Primary liquid video tracking and MG1655 strain documentation support the canonical bacterial example. The graph separately preserves motor, structural and hydrodynamic evidence tiers."
       }
     ],
     "discussions": [
@@ -202931,9 +202936,12 @@
         "prompt": "Resolve taxon-specific examples and mechanisms without inferring motion from sequence.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "No canonical examples are assigned in this first pass: the haloarchaeal isolates lack resolved species identities in the study, and exact taxon anchors for the bacterial experimental background have not been independently verified here. Engineered material remains valid qualified phenotype evidence, not an unmodified natural exemplar. A causal graph is deferred pending source-bounded branches and eligible taxon-paired protein examples. Do not impose one lineage's motor or chemotaxis machinery on all swimming organisms, or use a NONMECHANISTIC graph to bypass grounding requirements. A flagellin, archaellin, motor gene or predicted motility system alone does not establish liquid propulsion under a tested condition. The present evidence covers bacterial and archaeal cases, not a systematic survey of eukaryotic propulsion or every swimming mechanism.",
+        "rationale": "The proton-driven bacterial branch now has a verified MG1655 canonical example, native K-12 MotA protein example and source-specific motor, structural and liquid-tracking evidence. The differing UniProt K-12 and canonical MG1655 taxon IDs are intentional and reflect their verified parent-child relationship. The original broader gap remains open for archaeal archaella, unresolved haloarchaeal isolate identities, sodium-driven systems and other microbial propulsion mechanisms. Neither sequence possession nor a soft-agar halo establishes swimming; no lineage-specific motor or chemotaxis machinery is imposed on all swimming organisms.",
         "posed_by": "codex",
-        "posed_date": "2026-10-11"
+        "posed_date": "2026-10-11",
+        "attaches_to": [
+          "causal_graphs#swimming_motility_proton_driven_flagellar_propulsion"
+        ]
       }
     ],
     "curation_history": [
@@ -202950,6 +202958,186 @@
         "action": "CURATED_WITH_LITERATURE",
         "changes": "Corrected the unqualified bacterial strain-background statement after visually checking Supplementary Figure 11. Attributed the main-text deletion claim and retained the supplementary lateral-flagellin exception without conflating soft-agar and liquid assays. Addresses issue #1872; prior curation event preserved.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T09:24:21Z",
+        "curator": "codex",
+        "action": "ADD_BACTERIAL_SWIMMING_CAUSAL_GRAPH",
+        "changes": "Added a primary-source proton-driven bacterial flagellar graph, MG1655 canonical example and native P09348 MotA example. Distinguished the experimental backgrounds and liquid, tethered-cell and structural assays; retained the broader lineage-specific mechanism gap.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T09:28:58Z",
+        "curator": "codex",
+        "action": "APPLY_REVIEWED_PMF_GROUNDING",
+        "changes": "Applied the existing reviewed proton motive force STATE mapping to proposed METPO:1007500 after native grounding preflight identified it. Preserved the mapping proposal provenance; no new ontology identifier was minted.",
+        "llm_assisted": true
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:511145",
+        "taxon_label": "Escherichia coli str. K-12 substr. MG1655",
+        "reference": "DOI:10.1016/j.cell.2010.01.018",
+        "note": "Wild-type E. coli K-12 MG1655 is the parental background identified in Extended Experimental Procedures. Figure 2B and liquid video tracking compare wild-type and engineered derivatives in TB and TB plus 10% Ficoll. Tracks were recorded near the coverslip and are not unrestricted three-dimensional trajectories. This canonical example is the wild type, not a claim that every mutant has the same swimming behavior."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "swimming_motility_proton_driven_flagellar_propulsion",
+        "title": "Proton-driven bacterial flagellar propulsion",
+        "description": "A representative bacterial branch connects MotA-containing stators and membrane energization to flagellar rotation and active liquid propulsion.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Representative proton-driven bacterial branch assembled from distinct, explicitly named experimental systems: MG1655-derived MotA perturbations and liquid tracking, KAF95 motor de-energization, AW405 filament imaging, and separate cross-species stator structures. These are compatible lines of evidence, not one strain-matched experiment. Chemotaxis, a particular swimming speed and YcgR regulation are not requirements for swimming. Sodium-driven motors, archaeal archaella, and microbial eukaryotic propulsion require separate branches. No universal speed-PMF proportionality or stator stoichiometry is asserted.",
+        "nodes": [
+          {
+            "node_id": "swimming_trait",
+            "label": "swimming motility",
+            "node_type": "TRAIT",
+            "description": "Capacity for active propulsion through liquid, encompassing mechanisms beyond this representative bacterial branch.",
+            "grounding": "traitmech:000702"
+          },
+          {
+            "node_id": "proton_motive_force",
+            "label": "proton motive force",
+            "node_type": "STATE",
+            "description": "Electrochemical proton gradient across the cytoplasmic membrane supplies energy to the representative proton-driven motor. No universal linear speed law is asserted. The existing repository mapping uses the proposed METPO:1007500 identity; its proposal provenance is retained in mappings/node_grounding.tsv.",
+            "grounding": "METPO:1007500"
+          },
+          {
+            "node_id": "mota",
+            "label": "proteobacterial flagellar motor stator protein MotA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "MotA subunit family in the representative E. coli branch; it functions with MotB and the rotor rather than as a complete autonomous motor.",
+            "gene_symbols": [
+              "motA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P09348",
+                "protein_label": "Motility protein A",
+                "gene_symbol": "motA",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 182,
+                "sequence_version": 1,
+                "role": "Native K-12 MotA, represented in the MG1655 background of Boehm et al. The accession is not a G93 or S96 mutant sequence and is not the complete MotAB complex. UniProt taxon 83333 is retained; the canonical organism uses the independently verified MG1655 child taxon 511145.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1016/j.cell.2010.01.018",
+                    "snippet": "Four different suppressor mutations altering two specific residues",
+                    "notes": "Results, MotA suppressor mapping and Figure 2: G93 and S96 variants change swimming in a viscosity-dependent manner. Extended Methods identify MG1655-derived strains; UniProt explicitly links this experiment to K12/MG1655 MotA. The native accession identifies the experimental protein, not a universal mutant effect."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR022522"
+          },
+          {
+            "node_id": "stator_complex",
+            "label": "bacterial-type flagellum stator complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The proton-driven MotA-MotB stator in this branch couples membrane energization to the rotor. GO identifies the complex class, including other ion specificities; this graph does not inherit the legacy A4B2 stoichiometry in the retrieved GO definition or assert a subunit count.",
+            "gene_symbols": [
+              "motA",
+              "motB"
+            ],
+            "grounding": "GO:0120101"
+          },
+          {
+            "node_id": "flagellar_rotation",
+            "label": "flagellar motor rotation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Stator-dependent rotation transmitted through the hook to helical flagellar filaments. Tethered-cell rotation is a motor assay, not by itself proof of free swimming."
+          },
+          {
+            "node_id": "flagellar_swimming",
+            "label": "bacterial-type flagellum-dependent swimming motility",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Active liquid translation driven by rotating helical flagellar filaments. AW405 imaging and MG1655-derived liquid tracking establish compatible parts of this representative mechanism in distinct experimental backgrounds.",
+            "grounding": "GO:0071977"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "mota",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "stator_complex",
+            "description": "MotA is a constituent of the bacterial flagellar stator, not an accession standing in for the entire complex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-020-0788-8",
+                "snippet": "five copies of MotA fully enclosing the TMHs",
+                "notes": "Stator architecture Results and Figure 2 directly resolve MotA with MotB in V. mimicus, C. sporogenes and B. subtilis complexes. This supports subunit membership; no E. coli-specific stoichiometry or K-12 identity is inferred from the separate strain-W constructs."
+              }
+            ]
+          },
+          {
+            "subject": "proton_motive_force",
+            "predicate": "powers",
+            "predicate_id": "METPO:2007900",
+            "object": "stator_complex",
+            "description": "Membrane energization supplies the representative proton-driven stator/motor system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1533395100",
+                "snippet": "both motors slowed down",
+                "notes": "Methods and Figure 2: E. coli KAF95 cells with sheared sticky filaments were tethered to glass and beads; azide or CCCP induced de-energization and reduced rotation. This demonstrates energetic dependence of the motor system, not an isolated-stator proton-flux measurement or free-swimming phenotype. Stator identity is supplied by the separate structural and MotA experiments."
+              },
+              {
+                "reference": "DOI:10.1038/s41564-020-0788-8",
+                "snippet": "couple ion flow across the cytoplasmic membrane to torque generation",
+                "notes": "Abstract provides the established stator-level coupling context for the primary structural results. Combined with the separate motor de-energization experiment; no new isolated-stator flux assay is claimed."
+              }
+            ]
+          },
+          {
+            "subject": "stator_complex",
+            "predicate": "enables",
+            "predicate_id": "biolink:enables",
+            "object": "flagellar_rotation",
+            "description": "The MotA-containing stator is required for active rotation in the tested bacterial background.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cell.2010.01.018",
+                "snippet": "showed no actively rotating cells",
+                "notes": "Results, Figure 4A: the delta-yhjH delta-motA strain lacks active tethered-cell rotation while passive rotation remains possible. This perturbation supports the stator contribution, not sufficiency of MotA alone or equivalence of passive rotation to swimming."
+              }
+            ]
+          },
+          {
+            "subject": "flagellar_rotation",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "flagellar_swimming",
+            "description": "Rotating helical filaments generate propulsion through liquid in the representative peritrichous bacterium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01501-06",
+                "snippet": "their filaments form bundles that drive the cells forward",
+                "notes": "Abstract, Methods and Results with Figures 1-3/Table 1: Cy3-labeled E. coli AW405 cells were imaged at 500 frames/s in motility buffer with or without methylcellulose. Bundle rotation and cell translation were measured in free-swimming cells. Quantitative torque estimates rely on hydrodynamic modeling and are not encoded as direct measurements here."
+              }
+            ]
+          },
+          {
+            "subject": "flagellar_swimming",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "swimming_trait",
+            "description": "Active flagellar propulsion realizes this organism-level swimming phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cell.2010.01.018",
+                "snippet": "swimming speeds of individual cells",
+                "notes": "Results and Figure 2B use video tracking in liquid TB, with a separate 10% Ficoll condition. The wild-type MG1655 background swims; mutant effects depend on assay viscosity. Soft-agar colony spreading is not used as a substitute for these liquid observations."
+              }
+            ]
+          }
+        ]
       }
     ]
   },

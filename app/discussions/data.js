@@ -11511,8 +11511,10 @@ window.searchData = [
   "source_name": "swimming motility",
   "source_id": "traitmech:000702",
   "source_file": "swimming_motility.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical examples are assigned in this first pass: the haloarchaeal isolates lack resolved species identities in the study, and exact taxon anchors for the bacterial experimental background have not been independently verified here. Engineered material remains valid qualified phenotype evidence, not an unmodified natural exemplar. A causal graph is deferred pending source-bounded branches and eligible taxon-paired protein examples. Do not impose one lineage's motor or chemotaxis machinery on all swimming organisms, or use a NONMECHANISTIC graph to bypass grounding requirements. A flagellin, archaellin, motor gene or predicted motility system alone does not establish liquid propulsion under a tested condition. The present evidence covers bacterial and archaeal cases, not a systematic survey of eukaryotic propulsion or every swimming mechanism.",
+  "attaches_to": [
+   "causal_graphs#swimming_motility_proton_driven_flagellar_propulsion"
+  ],
+  "rationale": "The proton-driven bacterial branch now has a verified MG1655 canonical example, native K-12 MotA protein example and source-specific motor, structural and liquid-tracking evidence. The differing UniProt K-12 and canonical MG1655 taxon IDs are intentional and reflect their verified parent-child relationship. The original broader gap remains open for archaeal archaella, unresolved haloarchaeal isolate identities, sodium-driven systems and other microbial propulsion mechanisms. Neither sequence possession nor a soft-agar halo establishes swimming; no lineage-specific motor or chemotaxis machinery is imposed on all swimming organisms.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
