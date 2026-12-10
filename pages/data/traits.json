@@ -210352,6 +210352,12 @@
         "taxon_label": "Burkholderia contaminans",
         "reference": "DOI:10.1103/PhysRevE.106.034404",
         "note": "Section II.A describes an unnamed environmental strain, identified using 16S and recA fragments and selected for strong aerotaxis. Figure 2 reports the motile subpopulation's bias toward the oxygen source. NCBI resolved 488447 on 2026-10-04 at species rank, not as this exact isolate. This is not a universal strain or cell-level claim."
+      },
+      {
+        "taxon_id": "NCBITaxon:83333",
+        "taxon_label": "Escherichia coli K-12",
+        "reference": "DOI:10.1073/pnas.94.20.10541",
+        "note": "Reference lineage for the native Aer/Tsr sequence examples. Rebbapragada et al. explicitly identify Aer P50466 and test RP437/MM335-derived strains with spatial and temporal oxygen assays. UniProt supplies K12 reference identity; no exact sequence equivalence for every derivative, plasmid or tagged construct is asserted."
       }
     ],
     "discussions": [
@@ -210372,6 +210378,18 @@
         "rationale": "A proton-motive-force correlation or a fitted response law does not establish a universal oxygen receptor or molecular pathway. Add causal graphs only after direct primary evidence and taxon-paired protein accessions have been verified; no NONMECHANISTIC graph bypasses this requirement. The canonical example lacks a published strain designation or accession; retain its species-level and motile-subpopulation qualifiers until isolate-specific identity can be resolved.",
         "posed_by": "codex",
         "posed_date": "2026-10-04"
+      },
+      {
+        "discussion_id": "aerotaxis-redox-donor-and-tsr-sensing-boundaries",
+        "prompt": "Resolve physiological Aer redox coupling and the molecular basis of Tsr energy sensing.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The representative E. coli graph supports Aer-bound FAD control of reconstituted phosphotransfer and parallel Tsr-associated oxygen behavior. The physiological Aer donor/oxidant and any third cofactor signaling state remain unassigned here. Edwards et al. correlate Tsr behavior with PMF changes across respiratory mutants in separate assays; this is not direct proton-binding evidence or a universal respiratory-complex requirement. Maschmann et al. distinguish native full-length nanodiscs, overexpression ENDOR and an engineered PAS triple mutant. Additional taxa, native single-cell oxygen/redox/motor coupling and the existing unnamed Burkholderia isolate need separate evidence. Detailed domain rearrangements are outside this graph; no claim is made that all later structural literature is unresolved.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "attaches_to": [
+          "causal_graphs#aerotaxis_aer_redox_tsr_motor_response"
+        ]
       }
     ],
     "curation_history": [
@@ -210381,6 +210399,348 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added aerotaxis with three primary DOI citations and exact snippets. Ignored-and-hidden searches found no exact live trait or METPO term. Reserved METPO:1054300 in v466. Kept attraction and repulsion within concentration-dependent directional scope, added a qualified NCBI-resolved environmental-isolate example, and deferred unverified molecular mechanisms and external mappings.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T11:44:20Z",
+        "curator": "codex",
+        "action": "ADD_REPRESENTATIVE_AEROTAXIS_MECHANISM",
+        "changes": "Added primary-evidence E. coli Aer redox/CheA-CheY/motor signaling and parallel Tsr-associated behavior, with native Aer/Tsr reference examples and a qualified K12 anchor. Distinguished biochemical redox perturbation, temporal swimming response and spatial migration; retained unresolved donor and sensing chemistry. Preserved definition, mapping status, existing evidence, Burkholderia example and earlier discussions.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T11:46:05Z",
+        "curator": "codex",
+        "action": "ALIGN_PHOSPHORYLATION_STATE_IDENTIFIER",
+        "changes": "Aligned the new Aer-pathway phosphorylation-pool node with chey_phosphorylation_state in the curated chemotaxis graph. The corpus audit detected that chey_p names a protein occurrence elsewhere; no protein occurrence is retyped or merged and the measured-state semantics are unchanged.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "aerotaxis_aer_redox_tsr_motor_response",
+        "title": "E. coli aerotaxis: Aer redox signaling and Tsr-associated behavioral response",
+        "description": "A representative enterobacterial mechanism links Aer-bound FAD state to CheA/CheY phosphotransfer and motor switching, with a parallel Tsr contribution to oxygen-dependent behavior.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Representative E. coli mechanism assembled from distinct genetic, reconstituted biochemical, binding and motor-behavior experiments. Rebbapragada et al. use RP437/MM335-derived strains, capillary gradients and temporal oxygen steps; Samanta et al. assay recombinant His-tagged Aer in polar-lipid nanodiscs with CheA, CheW and CheY; Sarkar et al. use separate binding and motor strains and engineered FliM/CheY constructs. This is not a simultaneous measurement of oxygen, Aer redox state, every motor and cell trajectory. Aer is an intracellular redox-linked sensor, not an established direct oxygen-binding receptor. The physiological electron donor and a third hydroquinone state are not resolved by these experiments. Tsr function is supported genetically; the PMF association in Edwards et al. does not establish direct proton binding or a complete Tsr molecular sensing route. Temporal responses and spatial band formation are distinct assays. Neither receptor is universally required alone, and no universal preferred oxygen concentration is asserted.",
+        "nodes": [
+          {
+            "node_id": "aerotaxis_trait",
+            "label": "aerotaxis",
+            "node_type": "TRAIT",
+            "description": "Oxygen-directed active migration, represented here by E. coli oxygen-gradient assays.",
+            "grounding": "traitmech:000589"
+          },
+          {
+            "node_id": "oxygen_conditions",
+            "label": "oxygen concentration changes and gradients",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Temporal oxygen steps test behavioral response; spatial oxygen gradients test band formation. These conditions are related but are not interchangeable measurements."
+          },
+          {
+            "node_id": "aer",
+            "label": "Aer energy-taxis receptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Native receptor whose bound FAD state regulates the represented phosphotransfer branch.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR004090 is a broad chemotaxis-receptor family, not a specific Aer identity. PAS/HAMP domains are components, not whole-protein identities. Organism-specific accession remains in the example.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P50466",
+                "protein_label": "Aerotaxis receptor Aer",
+                "gene_symbol": "aer",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 186,
+                "sequence_version": 1,
+                "role": "Native K12 reference explicitly identified by accession in Rebbapragada et al. This is not an aer deletion, plasmid allele, N-terminal His-tagged protein, or truncated Aer-PAS-GVV triple mutant; exact identity of all experimental derivative alleles is not asserted.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.94.20.10541",
+                    "snippet": "P50466",
+                    "notes": "Results identify the native reference accession. Mutant and complementation behavior establishes the Aer contribution; native reference identity comes independently from UniProt."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "aer_fad_state",
+            "label": "Aer-bound FAD redox state",
+            "node_type": "STATE",
+            "description": "Oxidized versus anionic-semiquinone FAD in Aer. This is a cofactor state, not free FAD concentration or a claim that hydroquinone is an observed stable signaling state."
+          },
+          {
+            "node_id": "chea_chew",
+            "label": "CheA-CheW signaling machinery",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Kinase/adaptor components supplied with Aer and CheY in the reconstituted assay.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Component family identifiers do not identify the complete assembly; exact stoichiometry and a particular receptor trimer architecture are not assigned."
+          },
+          {
+            "node_id": "chey",
+            "label": "CheY response regulator",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Protein substrate and response regulator, distinct from its phosphorylation level.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A receiver domain is broader than full CheY identity; no experimental fusion or native species accession substitutes for the taxon-agnostic node."
+          },
+          {
+            "node_id": "phosphotransfer",
+            "label": "Aer-coupled CheY phosphorylation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "ATP-dependent coupled kinase-to-response-regulator phosphotransfer in the Aer/CheW/CheA/CheY preparation."
+          },
+          {
+            "node_id": "chey_phosphorylation_state",
+            "label": "phosphorylated CheY signaling pool",
+            "node_type": "STATE",
+            "description": "Phosphorylated CheY available to interact with a competent motor switch. Accumulation depends on competing phosphorylation and dephosphorylation."
+          },
+          {
+            "node_id": "motor_switch",
+            "label": "flagellar switch machinery",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Functional FliM/FliN-containing switch apparatus in an assembled motor.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The node denotes functional switch machinery, not isolated FliM, a fusion construct or a domain identifier. Assembly and force generation are outside this signaling branch."
+          },
+          {
+            "node_id": "clockwise_switching",
+            "label": "clockwise motor switching",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "CheY-dependent changes in the propensity of E. coli flagellar motors to rotate clockwise."
+          },
+          {
+            "node_id": "run_tumble",
+            "label": "run-and-tumble dynamics",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Balance between smooth runs and reorientation. Oxygen-dependent response is measured by free-swimming motion analysis; tethered motor measurements are a separate assay."
+          },
+          {
+            "node_id": "tsr",
+            "label": "Tsr chemoreceptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Receptor that contributes to oxygen-dependent behavior in the tested E. coli backgrounds.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR004090 encompasses multiple chemoreceptors and is not specific to Tsr. Direct oxygen or proton binding is not assigned from the observed behavioral phenotype.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P02942",
+                "protein_label": "Methyl-accepting chemotaxis protein I Tsr",
+                "gene_symbol": "tsr",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 210,
+                "sequence_version": 2,
+                "role": "Native K12 Tsr reference for the representative E. coli pathway. It is not the tsr-7021 deletion or overexpression plasmid, and no exact allele equivalence for every experimental strain is asserted.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.94.20.10541",
+                    "snippet": "tsr gene",
+                    "notes": "Methods and Results: Tsr expression restores the oxygen response in the aer tsr double mutant. UniProt supplies the native reference sequence; plasmid abundance changes response duration."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "oxygen_biased_migration",
+            "label": "oxygen-directed E. coli migration",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Spatial accumulation at preferred oxygen conditions in capillary assays, distinguished from growth, respiration rate and a temporal motor response alone."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "aer",
+            "predicate": "contributes to",
+            "object": "phosphotransfer",
+            "description": "Aer contributes receptor-dependent control of the coupled signaling reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.C116.757492",
+                "snippet": "activates CheA",
+                "notes": "Results and Figure 3: nanodisc-incorporated His-tagged Aer with oxidized FAD supports CheA-to-CheY phosphotransfer. The biochemical construct and native reference protein are distinguished."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "aer_fad_state",
+            "predicate": "modulates",
+            "object": "phosphotransfer",
+            "description": "Changing Aer-bound FAD redox state changes the coupled signaling output.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.C116.757492",
+                "snippet": "CheA activity is inhibited",
+                "notes": "Results/Figure 3 and Methods: dithionite-generated ASQ lowers output relative to oxidized Aer; aerobic reoxidation recovers a majority, not all, of activity. Dithionite alone has little effect on CheA. No physiological electron donor, stable hydroquinone state or in vivo oxygen-to-redox sign is inferred."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "chea_chew",
+            "predicate": "enables",
+            "object": "phosphotransfer",
+            "description": "The supplied kinase/adaptor machinery enables the reconstituted coupled reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.C116.757492",
+                "snippet": "CheA phospho-transfer activity",
+                "notes": "Methods: CheA, CheW, Aer and CheY are combined with radioactive ATP and Mg-containing buffer. The measured endpoint is phosphotransfer to CheY, not a separately resolved complete autophosphorylation cycle or every pairwise interface."
+              }
+            ],
+            "predicate_id": "biolink:enables"
+          },
+          {
+            "subject": "chey",
+            "predicate": "contributes to",
+            "object": "phosphotransfer",
+            "description": "CheY supplies the response-regulator substrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.C116.757492",
+                "snippet": "phosphorylated CheY",
+                "notes": "Results and assay Methods: CheY is supplied as the phosphoacceptor. This does not make CheY the kinase."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "phosphotransfer",
+            "predicate": "promotes",
+            "object": "chey_phosphorylation_state",
+            "description": "The coupled reaction supplies phosphorylated CheY.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.C116.757492",
+                "snippet": "phosphorylated CheY",
+                "notes": "Figure 3C measures radiolabeled CheY output. The graph distinguishes flux from the cellular signaling pool and does not assume unopposed accumulation in vivo."
+              }
+            ],
+            "predicate_id": "RO:0002213"
+          },
+          {
+            "subject": "chey_phosphorylation_state",
+            "predicate": "promotes",
+            "object": "clockwise_switching",
+            "description": "Phosphorylated CheY promotes switching in a competent motor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1000935107",
+                "snippet": "The switch from CCW to CW rotation",
+                "notes": "Results: phosphorylation-dependent FliM1-34-CheY/GST-FliN binding, D57A controls and motor phenotypes support this relation. Atomic movements and exact cooperative stoichiometry are not assigned."
+              }
+            ],
+            "predicate_id": "RO:0002213"
+          },
+          {
+            "subject": "motor_switch",
+            "predicate": "enables",
+            "object": "clockwise_switching",
+            "description": "Functional switch machinery enables the response to CheY.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1000935107",
+                "snippet": "the motors rotated exclusively CCW",
+                "notes": "Results/Figure 3: FliM E10W eliminates switching in tethered cells despite retained CheY-FliM binding in a separate assay. This supports switching competence, not sufficiency of isolated FliM or FliN."
+              }
+            ],
+            "predicate_id": "biolink:enables"
+          },
+          {
+            "subject": "clockwise_switching",
+            "predicate": "modulates",
+            "object": "run_tumble",
+            "description": "Motor switching changes the balance between running and reorientation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1000935107",
+                "snippet": "swam smoothly in liquid media",
+                "notes": "Results and Methods: FliM mutant cells exhibit smooth liquid swimming and exclusively CCW tethered-motor rotation in separate assays. This is a conditional synthesis, not simultaneous imaging of every motor and trajectory."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "oxygen_conditions",
+            "predicate": "modulates",
+            "object": "run_tumble",
+            "description": "Temporal oxygen changes alter free-swimming behavior through the available sensory routes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.94.20.10541",
+                "snippet": "increase or decrease",
+                "notes": "Results/Table 2: temporal oxygen steps alter tumbling responses; aer single mutants retain impaired responses whereas aer tsr double mutants lose the oxygen response. The assay does not rely on respiration to generate a spatial gradient."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "tsr",
+            "predicate": "contributes to",
+            "object": "run_tumble",
+            "description": "Tsr supplies a parallel contribution to the oxygen-dependent behavioral response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.94.20.10541",
+                "snippet": "confirming the role of Tsr as a second transducer",
+                "notes": "Double-mutant and plasmid-complementation experiments establish a functional contribution. Tsr is not universally necessary alone; overexpression changes response duration. The tsr-7021 allele affects neighboring sequence, and later in-frame controls in Edwards et al. help distinguish growth effects. Direct sensing chemistry remains unassigned."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "run_tumble",
+            "predicate": "contributes to",
+            "object": "oxygen_biased_migration",
+            "description": "Oxygen-dependent modulation of movement contributes to directional accumulation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.94.20.10541",
+                "snippet": "aerotactic bands",
+                "notes": "The same receptor perturbations are assessed by temporal tumbling and spatial capillary behavior. This combines distinct assays and does not claim single-cell oxygen-gradient tracking or infer taxis from respiration or growth alone."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "oxygen_conditions",
+            "predicate": "contributes to",
+            "object": "oxygen_biased_migration",
+            "description": "A spatial oxygen gradient provides the directional context for migration.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.94.20.10541",
+                "snippet": "oxygen gradient",
+                "notes": "Results/Figure 2: respiration creates a gradient from oxygen entering at the capillary meniscus. Wild type and receptor mutants form different bands or fail to band; these are not universal oxygen setpoints."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "oxygen_biased_migration",
+            "predicate": "confers",
+            "object": "aerotaxis_trait",
+            "description": "The observed oxygen-directed migration instantiates this representative trait mechanism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.94.20.10541",
+                "snippet": "aerotactic bands",
+                "notes": "Capillary migration, temporal responses and genetic complementation jointly anchor the representative phenotype. This E. coli route does not establish a universal mechanism for the pre-existing Burkholderia example or other microorganisms."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          }
+        ]
       }
     ]
   },

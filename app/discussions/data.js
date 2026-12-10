@@ -12617,6 +12617,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/aerotaxis.html#aerotaxis-mechanism-and-isolate-grounding"
  },
  {
+  "discussion_id": "aerotaxis-redox-donor-and-tsr-sensing-boundaries",
+  "prompt": "Resolve physiological Aer redox coupling and the molecular basis of Tsr energy sensing.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "aerotaxis",
+  "source_id": "traitmech:000589",
+  "source_file": "aerotaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#aerotaxis_aer_redox_tsr_motor_response"
+  ],
+  "rationale": "The representative E. coli graph supports Aer-bound FAD control of reconstituted phosphotransfer and parallel Tsr-associated oxygen behavior. The physiological Aer donor/oxidant and any third cofactor signaling state remain unassigned here. Edwards et al. correlate Tsr behavior with PMF changes across respiratory mutants in separate assays; this is not direct proton-binding evidence or a universal respiratory-complex requirement. Maschmann et al. distinguish native full-length nanodiscs, overexpression ENDOR and an engineered PAS triple mutant. Additional taxa, native single-cell oxygen/redox/motor coupling and the existing unnamed Burkholderia isolate need separate evidence. Detailed domain rearrangements are outside this graph; no claim is made that all later structural literature is unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/aerotaxis.html#aerotaxis-redox-donor-and-tsr-sensing-boundaries"
+ },
+ {
   "discussion_id": "aerotropism-direction-and-stimulus-boundaries",
   "prompt": "Keep oxygen-directed growth distinct from oxygen demand, taxis and flow.",
   "kind": "CURATION_TODO",
@@ -18582,8 +18601,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 933,
- "total_knowledge_gaps": 588,
+ "total_discussions": 934,
+ "total_knowledge_gaps": 589,
  "total_source_entries": 646,
  "kinds": [
   "CONTROVERSY",
