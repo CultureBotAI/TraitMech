@@ -10531,18 +10531,23 @@ window.searchData = [
  },
  {
   "discussion_id": "expansion-sliding-examples-and-mechanisms",
-  "prompt": "Ground taxon-specific examples and causal branches before adding a graph.",
+  "prompt": "Resolve physical and lineage-specific mechanism gaps beyond the representative Bacillus graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "expansion-driven sliding motility",
   "source_id": "traitmech:000703",
   "source_file": "expansion_driven_sliding_motility.yaml",
-  "attaches_to": [],
-  "rationale": "DS64 is engineered hag-replacement material. For mc2 155, the first-person provenance account DOI:10.1128/microbiolspec.MGM2-0037-2013 describes a laboratory-selected, plasmid-cured mutant derivative. Neither is presented as an unqualified natural canonical example. These qualifications do not invalidate the observed phenotype. No exact taxon-paired protein branch is established here, and the hydraulic molecular mechanism remains unresolved. Defer the graph rather than impose one lineage's mechanism or use NONMECHANISTIC to bypass grounding. Gene presence, appendage absence and predicted motility annotations cannot establish observed passive surface expansion. External equivalences remain unasserted.",
+  "attaches_to": [
+   "causal_graphs#bacillus_matrix_assisted_passive_expansion"
+  ],
+  "rationale": "Primary NCIB3610 and DK1042 studies now support a bounded surfactin/EPS/TasA/BslA graph with loss, rescue and imaging evidence. The unmodified NCIB3610 control provides a qualified canonical phenotype example; DS64, DK1042 hag and mc2 155 retain their engineered or laboratory-selected provenance. Reviewed strain168 proteins exactly match selected full-length NCIB3610 genome translations, without certifying experimental stock alleles or the tagged/truncated constructs. TasA effects are partial and phase-dependent; chemical EPS rescue fails in sliding, and BslA lysate rescue is partial. Quantitative friction, adhesion, bending rigidity, diffusion and private benefits remain unresolved. Pollitt2025 main figures and the actual supplement were rechecked: digitate-colony extension is interpreted hydraulically, without direct force measurement, and unobserved division does not mean absent growth. Pellicle removal does not prevent extension. Channel metabolites remain tentative mass matches, not identified causal molecules; conventional circular-colony GPL genetics are not transferred to the digitate mechanism. Raw movies were not reanalysed. No universal microbial protein pathway, gravity-only surfing equivalence or NONMECHANISTIC bypass is asserted.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pbio.1002141",
+   "DOI:10.1038/s41396-022-01279-8"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/expansion_driven_sliding_motility.html#expansion-sliding-examples-and-mechanisms"
  },
