@@ -45,10 +45,14 @@ window.searchData = [
   "source_id": "traitmech:000626",
   "source_file": "bacterial_cannibalism.yaml",
   "attaches_to": [],
-  "rationale": "The cited studies support the term and sibling-killing biology but do not justify treating every toxin-positive population as a demonstrated nutritional cannibal. Obtain direct conspecific nutrient-use evidence, inspect the supplements and verify natural strain provenance before adding canonical examples. Gene presence, expression, inhibition zones, membrane damage and delayed sporulation alone are insufficient. Do not infer a protein-resolved causal graph from toxin names or sequence profiles. Mechanistic edges, protein accessions and canonical taxa are deliberately deferred.",
+  "rationale": "Direct conspecific nutrient-use evidence and natural-strain provenance remain required for canonical examples. A source-checked research draft resolves a bounded SDP production, recipient-protection and killing/lysis component using primary experiments and native protein identities; it does not close the nutritional definition. The ten-node/nine-edge draft and four qualified reference proteins are retained in research/cannibalism-causal-sources-2026-12-10.json rather than applied to this record: the maintained mechanistic coverage gate requires a cited canonical trait taxon, which these inspected sources do not establish. Do not relabel the mechanism as nonmechanistic or add a killing-only exemplar to bypass that requirement. Gene presence, inhibition zones, membrane damage, reporter coexpression, biofilm architecture and delayed sporulation are insufficient. Zhu 2023 demonstrates growth on dead-cell lysate but explicitly distinguishes its late starvation autolysis from cannibalism, so Dpp/App recycling is not joined to toxin killing without a demonstrated bridge. SdpAB biochemical activities, source mature-peptide coordinate discrepancies, unresolved supplements and experimental stock/construct identity remain qualified. No universal killing-to-sporulation-delay edge is added in the face of Friebel 2026 counterevidence.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1128/JB.00407-13",
+   "DOI:10.1111/j.1365-2958.2012.08038.x",
+   "DOI:10.1126/sciadv.adg9733"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/bacterial_cannibalism.html#bacterial-cannibalism-feeding-evidence"
  },
