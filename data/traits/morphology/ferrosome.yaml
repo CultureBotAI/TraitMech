@@ -32,101 +32,278 @@ evidence:
   snippet: We found that a membrane protein (FezA) and a P1B6-ATPase transporter (FezB),
     repressed by both iron and the ferric uptake regulator Fur, are required for ferrosome
     formation
-  notes: Pi et al. support FezA- and FezB-dependent ferrosome formation in C. difficile.
+  notes: The source abstract names FezA and FezB. Main experiments distinguish individual
+    native FezB deletion/complementation from FezA co-fractionation and collective
+    heterologous expression; an individual native FezA requirement is not established
+    by those assays.
 canonical_examples:
 - taxon_id: NCBITaxon:1496
   taxon_label: Clostridioides difficile
   note: Pi et al. showed that C. difficile forms membrane-bound ferrosome organelles
     containing non-crystalline iron phosphate biominerals.
   reference: DOI:10.1038/s41586-023-06719-9
+- taxon_id: NCBITaxon:573370
+  taxon_label: Solidesulfovibrio magneticus RS-1
+  reference: DOI:10.1038/s41586-022-04741-x
+  note: Current name for the RS-1 lineage called Desulfovibrio magneticus in the source.
+    Native DMR loci anchor the protein references; experimental derivatives and the
+    deltaMAI proteomics background are distinguished from the reference genome.
+- taxon_id: NCBITaxon:645462
+  taxon_label: Clostridioides difficile CD196
+  reference: DOI:10.1038/s41586-023-06719-9
+  note: Native CD196 deletion/complementation and microscopy context. Its published
+    Fez protein accessions are currently deleted; sequence-identical R20291 entries
+    are not silently substituted.
 causal_graphs:
 - graph_id: ferrosome_iron_storage
-  title: Fez proteins form iron-storing ferrosomes
-  description: Evidence-backed causal sketch linking Fez-dependent formation to membrane-bound
-    iron-storage organelles.
-  scope_status: NONMECHANISTIC
-  scope_notes: The graph captures broad Fez-dependent formation and ferrosome iron
-    storage at process and organelle level without asserting one taxon-universal Fez
-    component roster, individual Fez-protein activity, accession-level protein examples,
-    iron-remobilization mechanism, membrane-localization path, iron-deficiency trigger,
-    or host-colonization output.
+  title: Fez-system-dependent ferrosome formation and conditional iron storage
+  description: A representative mechanism distinguishes collectively tested protein
+    systems, membrane-bound mineral inclusions and conditional iron-homeostasis phenotypes.
+  scope_status: MECHANISTIC
+  scope_notes: The Fez node denotes a protein ensemble rather than an operon or a
+    resolved stoichiometric complex. In the RS-1 lineage, Grant et al. co-isolate
+    FezA/B/C from a magnetosome-island deletion background, delete fezB and fezC together,
+    and complement with fezABC. These experiments support the collective system, not
+    separate necessity of all three proteins. The native protein references are current
+    RS-1 entries for the named loci; the paper also uses AK80-derived constructs and
+    genetic backgrounds. Shewanella putrefaciens CN-32 and Rhodopseudomonas palustris
+    CGA009 have different six-gene systems. Pi et al. provides individual FezB deletion/complementation
+    evidence in C. difficile CD196, but its FezA association does not establish an
+    individual native FezA requirement. Neither ATP-coupled iron transport, oxidation
+    chemistry, membrane budding nor a universal component roster is resolved here.
+    Conditional growth branches represent system-level physiology; they do not isolate
+    mineral architecture from all protein-system effects. No host-infection mechanism
+    is represented.
   nodes:
+  - node_id: ferrosome_fez_protein_system
+    label: ferrosome-associated Fez protein system
+    node_type: GENE_OR_PROTEIN
+    description: A functionally tested protein ensemble represented by native RS-1
+      FezA/B/C; homologous systems can have different accessory components. This node
+      is not DNA, an RNA transcript or a demonstrated stable molecular complex.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The represented ensemble combines distinct proteins. Individual
+      P-type ATPase and metal-associated domains do not identify the whole system,
+      and the inspected native references do not provide an exact whole-system ontology
+      identity.
+    protein_examples:
+    - uniprot_id: UniProtKB:C4XH21
+      protein_label: Ferrosome-associated protein FezB
+      gene_symbol: fezB
+      taxon_id: NCBITaxon:573370
+      taxon_label: Solidesulfovibrio magneticus RS-1
+      entry_status: UNREVIEWED
+      proteome_id: UP000009071
+      retrieved_on: '2026-12-10'
+      entry_version: 96
+      sequence_version: 1
+      role: RS-1 FezB component reference. Combined fezBC deletion and fezABC rescue
+        establish a collective requirement. The automatic Zn-transporter annotation
+        does not establish the metal substrate or direction of FezB transport in this
+        experiment.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/C4XH21.json
+        snippet: P-type Zn(2+) transporter
+        notes: Current active reference-proteome accession, locus, taxon and versions
+          verified. Database names and predicted domains do not independently establish
+          substrate specificity or enzymatic activity.
+      - reference: DOI:10.1038/s41586-022-04741-x
+        snippet: DMR_28330 (FezB)
+        notes: The original main text identifies this locus and protein name. It is
+          a component reference for the collectively studied protein system, not an
+          accession for an entire complex or proof of an individual requirement.
+    - uniprot_id: UniProtKB:C4XH22
+      protein_label: Ferrosome-associated protein FezC
+      gene_symbol: fezC
+      taxon_id: NCBITaxon:573370
+      taxon_label: Solidesulfovibrio magneticus RS-1
+      entry_status: UNREVIEWED
+      proteome_id: UP000009071
+      retrieved_on: '2026-12-10'
+      entry_version: 60
+      sequence_version: 1
+      role: RS-1 FezC component reference. Co-fractionation and the jointly deleted
+        BC unit support its association with the tested system; isolated FezC activity,
+        binding constants and individual necessity are not determined.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/C4XH22.json
+        snippet: HMA domain-containing protein
+        notes: Current active reference-proteome accession, locus, taxon and versions
+          verified. Database names and predicted domains do not independently establish
+          substrate specificity or enzymatic activity.
+      - reference: DOI:10.1038/s41586-022-04741-x
+        snippet: DMR_28340 (FezC)
+        notes: The original main text identifies this locus and protein name. It is
+          a component reference for the collectively studied protein system, not an
+          accession for an entire complex or proof of an individual requirement.
+    - uniprot_id: UniProtKB:C4XH20
+      protein_label: Ferrosome-associated protein FezA
+      gene_symbol: fezA
+      taxon_id: NCBITaxon:573370
+      taxon_label: Solidesulfovibrio magneticus RS-1
+      entry_status: UNREVIEWED
+      proteome_id: UP000009071
+      retrieved_on: '2026-12-10'
+      entry_version: 61
+      sequence_version: 1
+      role: RS-1 FezA component reference. FezA co-fractionates with ferrosomes and
+        is present in the ABC complementation construct. The study does not isolate
+        a native FezA deletion phenotype or establish its individual sufficiency.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/C4XH20.json
+        snippet: Uncharacterized protein
+        notes: Current active reference-proteome accession, locus, taxon and versions
+          verified. Database names and predicted domains do not independently establish
+          substrate specificity or enzymatic activity.
+      - reference: DOI:10.1038/s41586-022-04741-x
+        snippet: DMR_28320 (FezA)
+        notes: The original main text identifies this locus and protein name. It is
+          a component reference for the collectively studied protein system, not an
+          accession for an entire complex or proof of an individual requirement.
+  - node_id: ferrosome_formation
+    label: ferrosome biogenesis
+    node_type: BIOLOGICAL_PROCESS
+    description: Formation of the represented intracellular mineral-bearing compartments
+      through a lineage-specific Fez protein system.
+  - node_id: ferrosome_iron_resupply
+    label: iron resupply after iron limitation
+    node_type: ENVIRONMENTAL_FACTOR
+    description: An experimental transition associated with visible ferrosome accumulation
+      in the represented RS-1 and CD196 conditions; not a universal prerequisite in
+      every organism.
+  - node_id: ferrosome_organelle
+    label: ferrosome
+    node_type: ORGANELLE
+    description: An intracellular iron-rich mineral inclusion with a lipid-like membrane
+      boundary; the physical organelle is distinct from the organism-level morphology
+      trait.
   - node_id: ferrosome_trait
     label: ferrosome
     node_type: TRAIT
+    description: The disposition to form the represented intracellular ferrosome morphology.
     grounding: traitmech:000527
-    description: Membrane-bound organelle storing intracellular iron as non-crystalline
-      iron phosphate.
-  - node_id: ferrosome_formation
-    label: ferrosome formation
-    node_type: BIOLOGICAL_PROCESS
-    description: Fez-dependent biogenesis of membrane-bound intracellular ferrosome
-      organelles.
   - node_id: non_crystalline_iron_phosphate
     label: non-crystalline iron phosphate biomineral
     node_type: CHEMICAL
-    description: Non-crystalline iron phosphate mineral stored inside ferrosomes.
+    description: The Fe/P/O-rich mineral content characterized in CD196; elemental
+      association and diffraction do not determine exact oxidation state, stoichiometry,
+      hydration or a named crystalline phase.
   - node_id: iron_storage
-    label: iron storage
+    label: ferrosome-associated iron storage
     node_type: BIOLOGICAL_PROCESS
-    description: Intracellular storage of iron in a recoverable organelle-associated
-      pool.
+    description: Compartmental accumulation of iron in the represented system. Conditional
+      physiology supports storage, while the route of release and direct measurement
+      of later iron reuse remain unresolved.
+  - node_id: ferrosome_low_iron_growth
+    label: anaerobic growth during iron limitation
+    node_type: BIOLOGICAL_PROCESS
+    description: The conditional CN-32 growth phenotype measured with a whole-cluster
+      deletion and complementation; lag is inferred from time to half-maximum optical
+      density.
+  - node_id: ferrosome_transient_overload_recovery
+    label: growth recovery after transient iron overload
+    node_type: BIOLOGICAL_PROCESS
+    description: The conditional CD196 FezB-dependent response to iron resupply, distinct
+      from an effect under iron excess or iron limitation alone.
   edges:
+  - subject: ferrosome_fez_protein_system
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ferrosome_formation
+    description: The tested Fez protein system is required for normal ferrosome formation
+      in the represented native backgrounds.
+    evidence:
+    - reference: DOI:10.1038/s41586-022-04741-x
+      snippet: rescued the formation
+      notes: RS-1 joint BC deletion and ABC rescue, together with whole-cluster perturbations
+        in CN-32 and CGA009, support the collective system. Complemented granules
+        can be smaller. No isolated FezA requirement, universal accessory roster or
+        fixed protein complex is inferred.
+  - subject: ferrosome_iron_resupply
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: ferrosome_formation
+    description: Iron resupply precedes accumulation of the represented iron-rich
+      inclusions.
+    evidence:
+    - reference: DOI:10.1073/pnas.1001290107
+      snippet: iron-rich inclusions
+      notes: RS-1 time courses support this conditional accumulation. Inclusions precede
+        magnetite, but their disappearance and isotope patterns do not establish direct
+        conversion into magnetosomes or zero exchange with other cellular iron pools.
   - subject: ferrosome_formation
     predicate: has output
     predicate_id: RO:0002234
-    object: ferrosome_trait
-    description: Fez-dependent ferrosome formation produces the ferrosome intracellular
-      organelle.
+    object: ferrosome_organelle
+    description: The represented biogenesis process yields intracellular ferrosomes.
     evidence:
     - reference: DOI:10.1038/s41586-022-04741-x
-      snippet: Overall, this work establishes ferrosomes as a new class of iron storage
-        organelles
-      notes: Grant et al. establish ferrosomes as an iron-storage organelle class.
-    - reference: DOI:10.1038/s41586-022-04741-x
-      snippet: we identify three ferrosome-associated (Fez) proteins that are responsible
-        for forming ferrosomes
-      notes: Grant et al. support Fez protein-dependent ferrosome formation in Desulfovibrio
-        magneticus.
-    - reference: DOI:10.1038/s41586-022-04741-x
-      snippet: fez operons are sufficient for ferrosome formation in foreign hosts
-      notes: Grant et al. support fez operon sufficiency for ferrosome formation in
-        heterologous bacterial hosts.
-    - reference: DOI:10.1038/s41586-023-06719-9
-      snippet: We found that a membrane protein (FezA) and a P1B6-ATPase transporter
-        (FezB), repressed by both iron and the ferric uptake regulator Fur, are required
-        for ferrosome formation
-      notes: Pi et al. support FezA- and FezB-dependent ferrosome formation in C.
-        difficile.
+      snippet: ferrosome formation
+      notes: Native deletion/rescue microscopy and isolated-organellar evidence distinguish
+        formation from mere possession of a gene cluster. Heterologous success varies
+        with donor and recipient; it is not a universal sufficiency claim.
   - subject: non_crystalline_iron_phosphate
     predicate: located in
     predicate_id: biolink:located_in
-    object: ferrosome_trait
-    description: Non-crystalline iron phosphate biominerals are stored within ferrosome
-      organelles.
+    object: ferrosome_organelle
+    description: The represented compartments contain non-crystalline Fe/P/O-rich
+      mineral.
     evidence:
     - reference: DOI:10.1038/s41586-023-06719-9
-      snippet: Here we report that C. difficile undergoes an intracellular iron biomineralization
-        process and stores iron in membrane-bound ferrosome organelles containing
-        non-crystalline iron phosphate biominerals.
-      notes: Pi et al. support membrane-bound ferrosome organelles storing non-crystalline
-        iron phosphate in Clostridioides difficile.
-  - subject: ferrosome_trait
+      snippet: amorphous iron phosphate
+      notes: STEM-EDS and diffraction were performed largely in a fur-disrupted background.
+        Approximately equal Fe and P and absence of a visible lattice do not justify
+        a precise chemical formula, oxidation state or crystalline vivianite assignment.
+  - subject: ferrosome_organelle
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: ferrosome_trait
+    description: Presence of the intracellular compartment realizes the represented
+      morphology.
+    evidence:
+    - reference: DOI:10.1038/s41586-023-06719-9
+      snippet: membrane-bound ferrosome organelles
+      notes: Structure-to-trait interpretation. Intact-cell tomography, isolated granules
+        and FIB lamellae provide different views; incomplete membrane visibility around
+        highly loaded particles reflects stated imaging limitations.
+  - subject: ferrosome_organelle
     predicate: enables
     predicate_id: RO:0002327
     object: iron_storage
-    description: Ferrosome organelles realize intracellular iron storage.
+    description: The membrane-bounded inclusion provides a compartment for the observed
+      iron accumulation.
+    evidence:
+    - reference: DOI:10.1038/s41586-023-06719-9
+      snippet: iron storage mechanism
+      notes: Mineral localization supports compartmental storage. Bulk pellet-normalized
+        ICP-MS does not measure transport through an isolated FezB molecule, establish
+        its direction, or directly trace iron remobilization.
+  - subject: iron_storage
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ferrosome_low_iron_growth
+    description: Ferrosome-associated storage is a supported interpretation of the
+      conditional CN-32 growth advantage.
     evidence:
     - reference: DOI:10.1038/s41586-022-04741-x
-      snippet: Overall, this work establishes ferrosomes as a new class of iron storage
-        organelles
-      notes: Grant et al. establish ferrosomes as an iron-storage organelle class.
+      snippet: anaerobic metabolism
+      notes: Whole-cluster deletion delays anaerobic growth during EDTA challenge,
+        and complementation or iron addition rescues the phenotype. The study does
+        not isolate granule architecture or directly follow stored iron into later
+        enzymes; the aerobic comparison lacks the differential phenotype.
+  - subject: ferrosome_fez_protein_system
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ferrosome_transient_overload_recovery
+    description: The represented system contributes to recovery from transient iron
+      excess in CD196.
+    evidence:
     - reference: DOI:10.1038/s41586-023-06719-9
-      snippet: Here we report that C. difficile undergoes an intracellular iron biomineralization
-        process and stores iron in membrane-bound ferrosome organelles containing
-        non-crystalline iron phosphate biominerals.
-      notes: Pi et al. support membrane-bound ferrosome organelles storing non-crystalline
-        iron phosphate in Clostridioides difficile.
+      snippet: extended lag phase
+      notes: Individual FezB deletion and in-trans complementation support the conditional
+        growth response. No growth defect was seen under iron excess or limitation
+        alone. This is not a universal oxidative-stress benefit or an inference that
+        the complete RS-1 ensemble was assayed in CD196.
 discussions:
 - discussion_id: ferrosome-xref-gap
   prompt: Resolve exact external ontology xrefs for the bacterial ferrosome morphology
@@ -139,6 +316,21 @@ discussions:
     than ferrosome equivalents.
   posed_by: codex
   posed_date: '2026-10-01'
+- discussion_id: ferrosome-protein-chemistry-and-membrane-biogenesis
+  prompt: Resolve individual Fez activities, membrane formation and iron remobilization.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Collective genetic requirements and protein co-fractionation do not establish
+    stoichiometry, isolated transporter substrate/direction, iron oxidation chemistry,
+    membrane budding or release of stored iron. The component roster and conditional
+    physiological phenotype differ across lineages. Current CD196 protein accessions
+    are deleted; active R20291 entries have identical sequences but a different strain
+    identity. Recent unassessed preprint leads remain follow-up rather than evidence
+    for this graph.
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#ferrosome_iron_storage
 curation_history:
 - timestamp: '2026-10-01T22:05:50Z'
   curator: codex
@@ -147,4 +339,15 @@ curation_history:
     inclusion parent after an ignored-and-hidden duplicate review found no exact same-scope
     TraitMech, METPO, history, or prior proposal record; the replacement placeholder
     is reserved in proposals/metpo_traitmech_v404.
+  llm_assisted: true
+- timestamp: '2026-12-10T15:45:29Z'
+  curator: codex
+  action: REBUILD_PRIMARY_FERROSOME_GRAPH
+  changes: Replaced the broad process sketch with a representative Fez-system mechanism,
+    native RS-1 component examples, distinct organelle and trait nodes, mineral localization
+    and conditional iron-homeostasis branches. Preserved collective versus individual
+    genetic inference, strain and assay limits, and unresolved chemistry. Corrected
+    the FezA record-evidence interpretation and retained exact native versus archived
+    protein identity. Preserved definition, hierarchy, mapping status and historical
+    evidence excerpts.
   llm_assisted: true

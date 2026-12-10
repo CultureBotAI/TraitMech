@@ -10579,6 +10579,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/ferrosome.html#ferrosome-xref-gap"
  },
  {
+  "discussion_id": "ferrosome-protein-chemistry-and-membrane-biogenesis",
+  "prompt": "Resolve individual Fez activities, membrane formation and iron remobilization.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ferrosome",
+  "source_id": "traitmech:000527",
+  "source_file": "ferrosome.yaml",
+  "attaches_to": [
+   "causal_graphs#ferrosome_iron_storage"
+  ],
+  "rationale": "Collective genetic requirements and protein co-fractionation do not establish stoichiometry, isolated transporter substrate/direction, iron oxidation chemistry, membrane budding or release of stored iron. The component roster and conditional physiological phenotype differ across lineages. Current CD196 protein accessions are deleted; active R20291 entries have identical sequences but a different strain identity. Recent unassessed preprint leads remain follow-up rather than evidence for this graph.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/ferrosome.html#ferrosome-protein-chemistry-and-membrane-biogenesis"
+ },
+ {
   "discussion_id": "flagellated-primary-assembly-scope",
   "prompt": "Extend primary-supported flagellar biogenesis beyond the represented cap and junction branch.",
   "kind": "KNOWLEDGE_GAP",
@@ -18829,8 +18848,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 946,
- "total_knowledge_gaps": 601,
+ "total_discussions": 947,
+ "total_knowledge_gaps": 602,
  "total_source_entries": 652,
  "kinds": [
   "CONTROVERSY",
