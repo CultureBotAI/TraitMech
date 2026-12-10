@@ -11206,6 +11206,26 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/fungal_sclerotium_formation.html#fungal-sclerotium-formation-and-function"
  },
  {
+  "discussion_id": "gliding-lineage-mechanism-scope",
+  "prompt": "Extend lineage-specific gliding mechanisms without conflating predictions with observed force coupling.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "gliding",
+  "source_id": "METPO:1000706",
+  "source_file": "gliding.yaml",
+  "attaches_to": [
+   "causal_graphs#gliding_surface_motility",
+   "causal_graphs#gliding_myxococcus_adhesion_coupling"
+  ],
+  "rationale": "The graphs distinguish F. johnsoniae UW101/CJ1827 SprB biology from DK1622 AglZ genetics and DZ2 CglB traction. Exact motor-to-adhesin hardware, CglB surface-export machinery, lineage-specific adhesins and other microbial gliding systems remain open. The former genome-complement prediction edge is removed from the causal mechanism; prediction of capacity does not establish expression or movement. Helical-track models are not treated as a resolved universal structure, and T9SS presence alone is not a gliding phenotype.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/gliding.html#gliding-lineage-mechanism-scope"
+ },
+ {
   "discussion_id": "holdfast-exact-xref-gap",
   "prompt": "Resolve exact external ontology xrefs for the bacterial holdfast morphology trait.",
   "kind": "CURATION_TODO",
@@ -18524,9 +18544,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 930,
- "total_knowledge_gaps": 585,
- "total_source_entries": 643,
+ "total_discussions": 931,
+ "total_knowledge_gaps": 586,
+ "total_source_entries": 644,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
