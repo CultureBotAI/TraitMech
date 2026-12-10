@@ -11495,6 +11495,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/palmelloid_formation.html#palmelloid-formation-cc4414-provenance"
  },
  {
+  "discussion_id": "polyphosphate-granule-architecture-and-native-enzymes",
+  "prompt": "Separate polymer-pathway effects from granule architecture and resolve organism-specific synthesis and mobilization.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "polyphosphate granule",
+  "source_id": "traitmech:000068",
+  "source_file": "polyphosphate_granule.yaml",
+  "attaches_to": [
+   "causal_graphs#polyphosphate_granule_storage"
+  ],
+  "rationale": "The PA14 knockout comparisons establish a polymer-pathway contribution without identifying a direct cell-cycle target or independently testing granule architecture. Condensation chemistry, spatial organization, membrane status, mobilization and energy transfer require direct evidence in each organism. The NM-1 genome source predicts multiple PPKs but does not establish their individual flux directions or granule contributions. Broad PPX, cation-binding and stress-survival claims remain outside the represented mechanism.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/polyphosphate_granule.html#polyphosphate-granule-architecture-and-native-enzymes"
+ },
+ {
   "discussion_id": "pseudohyphal-growth-scope-and-hierarchy",
   "prompt": "Review a yeast growth-form parent and exact external mappings.",
   "kind": "CURATION_TODO",
@@ -18753,9 +18772,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 942,
- "total_knowledge_gaps": 597,
- "total_source_entries": 649,
+ "total_discussions": 943,
+ "total_knowledge_gaps": 598,
+ "total_source_entries": 650,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
