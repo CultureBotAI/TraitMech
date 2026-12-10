@@ -11340,6 +11340,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/gliding.html#gliding-lineage-mechanism-scope"
  },
  {
+  "discussion_id": "heterocyst-native-signals-and-maturation-scope",
+  "prompt": "Resolve native inhibitory signal processing and downstream heterocyst maturation with separate primary evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "heterocyst",
+  "source_id": "traitmech:000073",
+  "source_file": "heterocyst.yaml",
+  "attaches_to": [
+   "causal_graphs#heterocyst_microoxic_nitrogen_fixation"
+  ],
+  "rationale": "The bounded graph separates synthetic PatS5 and PatS6 from the physiological PatS-derived signal. The mature species, processing, intercellular transfer and in-vivo allosteric sequence remain unresolved in the inspected experiments. Orozco2006 supports distinct early PatS and later HetN genetic effects, but those do not identify direct contacts or a mature HetN peptide. HetR DNA binding, turnover and transcriptional control require further separation-of-function evidence before a specific molecular path to differentiation is asserted. Risser2007 clean replacements contradict earlier C48/S152 essentiality claims; Kim2011 Fischerella structure is supporting context, not the PCC 7120 protein. Nitrogen-status regulation, HGL/HEP assembly, respiratory oxygen consumption, photosystem changes, intercellular metabolism and nitrogenase activity need independently grounded primary-source branches. Morphology alone must not certify successful nitrogen fixation. Unchanged definition, hierarchy, canonical example and record-level evidence are outside this graph-focused curation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/heterocyst.html#heterocyst-native-signals-and-maturation-scope"
+ },
+ {
   "discussion_id": "holdfast-exact-xref-gap",
   "prompt": "Resolve exact external ontology xrefs for the bacterial holdfast morphology trait.",
   "kind": "CURATION_TODO",
@@ -18965,9 +18984,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 953,
- "total_knowledge_gaps": 608,
- "total_source_entries": 657,
+ "total_discussions": 954,
+ "total_knowledge_gaps": 609,
+ "total_source_entries": 658,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

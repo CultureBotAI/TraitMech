@@ -35,43 +35,31 @@ canonical_examples:
   reference: PMID:11759840
 causal_graphs:
 - graph_id: heterocyst_microoxic_nitrogen_fixation
-  title: Heterocyst differentiation creates a microoxic interior for N2 fixation
-  description: Evidence-backed causal sketch linking cyanobacterial cell differentiation
-    into thick-walled heterocysts to a microoxic interior that accommodates oxygen-sensitive
-    nitrogen fixation.
+  title: HetR DNA binding, synthetic PatS inhibition and heterocyst development
+  description: A representative cyanobacterial differentiation mechanism separating
+    direct molecular binding assays, synthetic-peptide inhibition and genetic dependence
+    of the visible morphology.
   scope_status: MECHANISTIC
-  scope_notes: The taxon-matched protein example anchors one experimentally supported
-    causal branch; it is not presented as a universal mechanism for every taxon or
-    every contextual branch in this graph.
+  scope_notes: Native genetic evidence is from Anabaena/Nostoc PCC 7120. Hu2015 supplies
+    direct DNA and PatS6 binding; Huang2004 and Risser2007 support synthetic PatS5
+    inhibition. The graph distinguishes PatS5 from PatS6 and molecular assays from
+    developmental readouts. It does not assert an isolated DNA-binding-to-differentiation
+    step, physiological mature signal identity or movement, obligatory C48 disulfides,
+    essential S152 proteolysis, or the simulated allosteric trajectory. InterPro anchors
+    the HetR family, not every historical function in its description. The broader
+    nitrogen-sensing, envelope, oxygen-protection, HetN-maintenance and nitrogen-fixation
+    branches await separate primary-source curation. The historical graph identifier
+    is retained but no longer defines the narrower title or scope.
   nodes:
-  - node_id: heterocyst_trait
-    label: heterocyst
-    node_type: TRAIT
-    grounding: traitmech:000073
-    description: Differentiated thick-walled cyanobacterial cell with microoxic interior.
-  - node_id: cell_differentiation
-    label: cell differentiation
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0030154
-    description: Acquisition of specialized cellular form/function.
-  - node_id: microoxic_interior
-    label: microoxic intracellular environment
-    node_type: STATE
-    description: Low-O2 internal environment protecting oxygen-sensitive enzymes.
-  - node_id: nitrogen_fixation
-    label: nitrogen fixation
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0009399
-    description: Reduction of atmospheric N2 to ammonia by nitrogenase.
-  - node_id: het_diff_process
-    label: heterocyst differentiation
-    node_type: BIOLOGICAL_PROCESS
-    description: Developmental program producing a mature heterocyst.
-    grounding: GO:0043158
   - node_id: hetr_regulator
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
+    label: HetR differentiation regulator
+    node_type: GENE_OR_PROTEIN
+    description: HetR-family DNA-binding regulator. The InterPro family name retains
+      a historical peptidase designation; this graph does not infer essential protease
+      activity or disulfide-linked dimerization from that designation.
+    grounding: InterPro:IPR005319
+    gene_symbols:
+    - hetR
     protein_examples:
     - uniprot_id: UniProtKB:P27709
       protein_label: DNA-binding transcriptional activator HetR
@@ -80,154 +68,172 @@ causal_graphs:
       taxon_label: Nostoc sp. PCC 7120
       entry_status: REVIEWED
       proteome_id: UP000002483
-      retrieved_on: '2026-10-22'
-      entry_version: 121
+      retrieved_on: '2026-12-10'
+      entry_version: 122
       sequence_version: 3
-      role: HetR is the master positive regulator initiating heterocyst differentiation
-        in PCC 7120.
+      role: PCC 7120 HetR reference for the native genetic differentiation experiments
+        and recombinant DNA/PatS-binding assays. Hu2015 used tagged full-length protein
+        and an isolated hood construct (219–299), expressed in E. coli; these are
+        not Fischerella MV11 HetR or a demonstration that every native HetR function
+        is reproduced in vitro.
       evidence:
-      - reference: PMID:11759840
-        snippet: HetR controls heterocyst differentiation
-        notes: The cited source supports the represented protein-to-trait branch;
-          UniProt verifies this current strain-matched protein entry.
-    label: HetR transcriptional regulator
-    node_type: GENE_OR_PROTEIN
-    description: Master transcriptional regulator of heterocyst development.
-  - node_id: glycolipid_layer
-    label: heterocyst glycolipid layer (HGL)
-    node_type: CELLULAR_LOCALIZATION
-    description: Inner heterocyst-specific glycolipid envelope layer limiting gas
-      diffusion.
-  - node_id: polysaccharide_layer
-    label: heterocyst envelope polysaccharide layer (HEP)
-    node_type: CELLULAR_LOCALIZATION
-    description: Outer envelope polysaccharide layer providing mechanical support.
-  - node_id: molecular_oxygen
-    label: oxygen
+      - reference: DOI:10.1038/srep16470
+        snippet: Anabaena HetR
+        notes: Hu2015 Methods and Figures2/3 identify the PCC 7120 source. Native
+          UniProt links the same DOI/PMID26576507 to 4YRV (DNA complex) and 4YNL (hood/PatS6
+          complex); accession, taxon, proteome and entry122/sequence3 were verified.
+          The reference entry is not independent sequencing of the experimental stocks.
+      - reference: DOI:10.1128/JB.01241-06
+        snippet: wild-type hetR
+        notes: Risser2007 Results compare native PCC 7120 alleles and complementation
+          of clean deletion strain UHM103. This supplies genetic function evidence
+          separately from the original genome-sequence citation in unchanged record
+          metadata.
+  - node_id: hetr_dna_binding
+    label: HetR DNA binding
+    node_type: MOLECULAR_FUNCTION
+    description: Noncovalent binding of HetR to experimentally tested promoter DNA.
+      Binding alone is not proof of transcriptional activation at every downstream
+      gene.
+    grounding: GO:0003677
+  - node_id: hetr_pats6_binding
+    label: HetR binding to synthetic PatS6
+    node_type: MOLECULAR_FUNCTION
+    description: Recognition of the synthetic hexapeptide ERGSGR by HetR, with the
+      isolated hood structure locating a binding cleft.
+    grounding: GO:0042277
+  - node_id: synthetic_pats6
+    label: synthetic PatS6 (ERGSGR)
     node_type: CHEMICAL
-    description: Molecular oxygen (O2).
-  - node_id: het_envelope
-    label: heterocyst envelope (Hgl/Hep)
-    node_type: CELLULAR_LOCALIZATION
-    description: Multilayered heterocyst cell envelope limiting O2 entry.
-  - node_id: pats_peptide
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: PatS peptide
-    node_type: GENE_OR_PROTEIN
-    description: Inhibitory peptide controlling heterocyst pattern/spacing.
-  - node_id: hetn_regulator
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: HetN regulator
-    node_type: GENE_OR_PROTEIN
-    description: Regulator maintaining heterocyst spacing pattern.
+    description: The assayed synthetic hexapeptide. This is distinct from the full
+      PatS precursor, synthetic PatS5 and an identified endogenous processed signal.
+  - node_id: synthetic_pats5
+    label: synthetic PatS5 (RGSGR)
+    node_type: CHEMICAL
+    description: The assayed synthetic pentapeptide added to cultures or purified-protein
+      assays. Its physiological production, processing and intercellular transport
+      are not asserted.
+  - node_id: het_diff_process
+    label: heterocyst development
+    node_type: BIOLOGICAL_PROCESS
+    description: Development of a differentiated heterocyst in the represented PCC
+      7120 nitrogen-step-down experiments. Molecular binding and visible differentiation
+      are separate readouts.
+    grounding: GO:0043158
+  - node_id: heterocyst_trait
+    label: heterocyst
+    node_type: TRAIT
+    description: The morphology trait of differentiating specialized heterocyst cells;
+      this trait node is not the physical cell or an assertion of nitrogen-fixation
+      flux.
+    grounding: traitmech:000073
   edges:
-  - subject: cell_differentiation
-    predicate: confers
-    object: heterocyst_trait
-    description: Cyanobacterial cell differentiation realizes the thick-walled heterocyst.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuw029
-      notes: Herrero et al. describe heterocysts within the multicellular filament
-        of heterocyst-forming cyanobacteria.
-    predicate_id: METPO:2007700
-  - subject: heterocyst_trait
-    predicate: causes
-    object: microoxic_interior
-    description: The thick heterocyst wall and altered metabolism produce a microoxic
-      interior.
-    evidence:
-    - reference: DOI:10.1101/cshperspect.a000315
-      notes: Kumar et al. describe heterocysts as differentiated cells whose structure
-        accommodates oxygen-sensitive N2 fixation.
-    predicate_id: biolink:causes
-  - subject: microoxic_interior
+  - subject: hetr_regulator
     predicate: enables
-    object: nitrogen_fixation
-    description: The microoxic interior protects nitrogenase, enabling N2 fixation.
-    evidence:
-    - reference: DOI:10.1101/cshperspect.a000315
-      notes: Kumar et al. link heterocyst microoxia to oxygen-sensitive N2 fixation.
     predicate_id: RO:0002327
+    object: hetr_dna_binding
+    description: HetR carries the measured DNA-binding activity.
+    evidence:
+    - reference: DOI:10.1038/srep16470
+      snippet: HetR dimer and DNA duplex form a complex
+      notes: 'Hu2015 Figure2 and Results: recombinant PCC 7120 HetR binds a 21-bp
+        hetP-promoter duplex; selected changes in the central recognition motif abolish
+        the EMSA shift. Structure 4YRV contains the protein–DNA complex. This does
+        not establish the full downstream transcriptional program.'
   - subject: hetr_regulator
-    predicate: positively regulates
-    object: het_diff_process
-    description: HetR is the master positive regulator of heterocyst development.
+    predicate: enables
+    predicate_id: RO:0002327
+    object: hetr_pats6_binding
+    description: HetR directly binds synthetic PatS6.
     evidence:
-    - reference: DOI:10.1371/journal.pone.0289761
-      notes: '"hetR, the master regulator of heterocyst development".'
-    predicate_id: RO:0002213
-  - subject: glycolipid_layer
-    predicate: reduces diffusion of
-    object: molecular_oxygen
-    description: The inner glycolipid layer reduces O2 gas diffusion into the heterocyst.
+    - reference: DOI:10.1038/srep16470
+      snippet: binding affinities of PatS6
+      notes: 'Hu2015 Results and Figure3: full-length protein binds PatS6 in solution;
+        the isolated hood–peptide crystal structure identifies contacts. Full-length
+        and isolated-hood affinities differ substantially, and the full protein–peptide
+        co-crystal was not obtained. No identical affinity in cells is implied.'
+  - subject: hetr_pats6_binding
+    predicate: has input
+    predicate_id: RO:0002233
+    object: synthetic_pats6
+    description: The hexapeptide ERGSGR is the ligand in the represented binding assay.
     evidence:
-    - reference: DOI:10.1101/2023.10.04.560878
-      notes: '"the inner heterocyst-specific glycolipid layer (HGL) reduces gas diffusion
-        (including O2)".'
-  - subject: polysaccharide_layer
-    predicate: provides mechanical support to
-    object: glycolipid_layer
-    description: The outer polysaccharide layer mechanically supports the glycolipid
-      layer.
+    - reference: DOI:10.1038/srep16470
+      snippet: hexapeptide ERGSGR
+      notes: Hu2015 defines PatS6 by this sequence. It is a binding input, not a consumed
+        substrate or the established mature in-vivo morphogen. The isolated hood complex
+        must not be described as a full-length ternary DNA complex.
+  - subject: hetr_pats6_binding
+    predicate: negatively regulates
+    predicate_id: RO:0002212
+    object: hetr_dna_binding
+    description: PatS6 recognition inhibits HetR binding to the tested promoter DNA.
     evidence:
-    - reference: DOI:10.1101/2023.10.04.560878
-      notes: '"the outer heterocyst envelope polysaccharide layer (HEP) provides mechanical
-        support to the HGL".'
-  - subject: het_envelope
+    - reference: DOI:10.1038/srep16470
+      snippet: release of DNA from HetR
+      notes: 'Hu2015 Figure3c and Results: excess PatS6 removes the wild-type DNA
+        shift; E253A and D270A/D278A retain DNA binding but lose peptide sensitivity.
+        These results support binding-dependent inhibition. The precise flap-motion
+        pathway from simulation and fluorescence remains a model, not an independently
+        observed trajectory.'
+  - subject: hetr_regulator
     predicate: contributes to
-    object: microoxic_interior
-    description: The Hgl/Hep envelope contributes to creating the microoxic heterocyst
-      interior.
-    evidence:
-    - reference: DOI:10.1093/pcp/pcae011
-      notes: '"These oxygen protection mechanisms create hypoxic environments in the
-        heterocysts so that nitrogenase can operate".'
     predicate_id: RO:0002326
-  - subject: pats_peptide
-    predicate: negatively regulates
     object: het_diff_process
-    description: PatS inactivation yields a multiple-contiguous-heterocyst phenotype,
-      indicating negative regulation of differentiation/spacing.
+    description: HetR contributes causally to differentiation in the represented genetic
+      background.
     evidence:
-    - reference: DOI:10.1101/2023.10.04.560878
-      notes: '"inactivation of one of the genes patS and hetN" caused the Mch (multiple
-        contiguous heterocyst) phenotype.'
-    predicate_id: RO:0002212
-  - subject: hetn_regulator
-    predicate: negatively regulates
-    object: het_diff_process
-    description: HetN inactivation yields multiple contiguous heterocysts, indicating
-      negative regulation of differentiation/spacing.
-    evidence:
-    - reference: DOI:10.1101/2023.10.04.560878
-      notes: '"inactivation of one of the genes patS and hetN" caused the Mch phenotype.'
-    predicate_id: RO:0002212
-  - subject: hetr_regulator
-    predicate: contributes to
+    - reference: DOI:10.1128/JB.188.5.1808-1816.2006
+      snippet: the hetR deletion single mutant strain UHM103 is Het−
+      notes: 'Orozco2006 Figure1 and Results: clean removal of hetR coding/promoter
+        regions prevents differentiation, including backgrounds otherwise producing
+        excess heterocysts. Genetic epistasis does not prove direct regulation of
+        each downstream target.'
+    - reference: DOI:10.1128/JB.01241-06
+      snippet: complemented UHM103 in BG-110
+      notes: Risser2007 tests complementation and clean chromosomal replacements.
+        C48A and S152A retain differentiation, unlike the earlier essential-disulfide/protease
+        interpretation. Other substitutions alter DNA binding and/or turnover, so
+        the graph does not equate loss of DNA binding with a fully isolated molecular
+        cause. HetR alone is not asserted sufficient in every condition.
+  - subject: het_diff_process
+    predicate: confers
+    predicate_id: METPO:2007700
     object: heterocyst_trait
-    description: HetR is the central positive regulator of heterocyst development
-      and contributes to realization of the differentiated cell trait.
+    description: The differentiation process realizes the heterocyst morphology trait.
     evidence:
-    - reference: DOI:10.1371/journal.pone.0289761
-      snippet: hetR, the master regulator of heterocyst development
-      notes: The source supports the central regulatory role; the edge does not claim
-        that HetR alone is sufficient for differentiation.
-    predicate_id: RO:0002326
-  - subject: glycolipid_layer
-    predicate: part of
-    object: het_envelope
-    description: The oxygen-limiting heterocyst glycolipid layer is the inner layer
-      of the specialized heterocyst envelope.
+    - reference: DOI:10.1128/JB.188.5.1808-1816.2006
+      snippet: semiregular pattern of heterocysts
+      notes: Orozco2006 Figure1A/B contrasts differentiated wild-type filaments with
+        the clean hetR-null strain after nitrogen step-down. This process-to-trait
+        relation is an explicit interpretation of observed morphology, not a measurement
+        of microoxia, envelope permeability or nitrogenase flux.
+  - subject: synthetic_pats5
+    predicate: inhibits
+    predicate_id: biolink:affects
+    object: hetr_dna_binding
+    description: Added PatS5 inhibits HetR DNA binding in vitro.
     evidence:
-    - reference: DOI:10.1101/2023.10.04.560878
-      snippet: the inner heterocyst-specific glycolipid layer (HGL)
-      notes: The contiguous source phrase directly identifies the layer's position
-        in the heterocyst envelope.
-    predicate_id: biolink:part_of
+    - reference: DOI:10.1073/pnas.0400429101
+      snippet: inhibits the DNA binding of HetR
+      notes: 'Huang2004 Figure8: the synthetic pentapeptide nearly abolishes the shift
+        at a 5:1 peptide:HetR molar ratio; an amino-acid-mixture control retains binding.
+        Risser2007 Figure5 independently supports inhibition. This chemical-to-function
+        relation uses the broader affects identifier with inhibitory direction stated
+        explicitly; it is not a process-to-process RO regulation assertion.'
+  - subject: synthetic_pats5
+    predicate: inhibits
+    predicate_id: biolink:affects
+    object: het_diff_process
+    description: Exogenous PatS5 suppresses visible heterocyst development under the
+      tested conditions.
+    evidence:
+    - reference: DOI:10.1073/pnas.0400429101
+      snippet: completely blocked heterocyst differentiation
+      notes: 'Huang2004 Figure3F and Results: 1 μM synthetic RGSGR added to the PCC
+        7120 culture prevents the observed differentiation phenotype. This is a perturbation
+        result, not proof of natural signal concentration, processing, export or spatial
+        diffusion. It does not transfer this in-vivo dose result to PatS6.'
 curation_history:
 - timestamp: '2026-06-03T00:00:00Z'
   curator: claude
@@ -331,3 +337,41 @@ curation_history:
     evidence[0] to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-004
     in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-10T19:05:09Z'
+  curator: codex
+  action: REBUILD_HETEROCYST_HETR_PATS_MECHANISM
+  changes: Replaced the broad microoxia sketch with a representative HetR DNA-binding,
+    synthetic PatS inhibition and genetic differentiation mechanism (7 nodes, 8 edges),
+    retaining the graph identifier. Distinguished PatS5 from PatS6, molecular functions
+    from protein/chemical entities, and morphology from nitrogen-fixation flux. Grounded
+    the HetR family and current PCC 7120 P27709 reference with primary experimental
+    evidence and refreshed native metadata. Excluded disputed C48-disulfide/S152-protease
+    essentiality and unverified mature-signal processing, transport and simulated
+    allosteric steps. Preserved broader maturation pathways as an explicit research
+    discussion; unchanged definition, hierarchy, canonical example and legacy record
+    evidence remain outside this graph-focused review.
+  llm_assisted: true
+discussions:
+- discussion_id: heterocyst-native-signals-and-maturation-scope
+  prompt: Resolve native inhibitory signal processing and downstream heterocyst maturation
+    with separate primary evidence.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#heterocyst_microoxic_nitrogen_fixation
+  rationale: The bounded graph separates synthetic PatS5 and PatS6 from the physiological
+    PatS-derived signal. The mature species, processing, intercellular transfer and
+    in-vivo allosteric sequence remain unresolved in the inspected experiments. Orozco2006
+    supports distinct early PatS and later HetN genetic effects, but those do not
+    identify direct contacts or a mature HetN peptide. HetR DNA binding, turnover
+    and transcriptional control require further separation-of-function evidence before
+    a specific molecular path to differentiation is asserted. Risser2007 clean replacements
+    contradict earlier C48/S152 essentiality claims; Kim2011 Fischerella structure
+    is supporting context, not the PCC 7120 protein. Nitrogen-status regulation, HGL/HEP
+    assembly, respiratory oxygen consumption, photosystem changes, intercellular metabolism
+    and nitrogenase activity need independently grounded primary-source branches.
+    Morphology alone must not certify successful nitrogen fixation. Unchanged definition,
+    hierarchy, canonical example and record-level evidence are outside this graph-focused
+    curation.
