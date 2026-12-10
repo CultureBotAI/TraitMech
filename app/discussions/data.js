@@ -10334,6 +10334,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/baeocyte_formation.html#baeocyte-formation-mechanism"
  },
  {
+  "discussion_id": "carboxysome-assembly-and-permeability-scope",
+  "prompt": "Resolve native transport, assembly chronology and lineage-specific carbon-concentrating mechanisms.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "carboxysome",
+  "source_id": "traitmech:000072",
+  "source_file": "carboxysome.yaml",
+  "attaches_to": [
+   "causal_graphs#carboxysome_co2_concentrating"
+  ],
+  "rationale": "The supported PCC7942 coupling branch does not resolve the order or complete requirements of assembly. CcmN-associated CcaA was not detected in the represented pulldown, and CcmM carbonic-anhydrase activation is not established. The S39A phenotype does not isolate flux from shell organization. Engineered alpha-shell pH measurements and synthetic whole-shell gas simulations cannot set universal native permeability, internal pH or CO2-retention values. Complete alpha assembly and carbonic-anhydrase chemistry need separate directly supported branches.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/carboxysome.html#carboxysome-assembly-and-permeability-scope"
+ },
+ {
   "discussion_id": "coenobium-formation-scope-and-hierarchy",
   "prompt": "Review a multicellular morphology parent and exact mappings.",
   "kind": "CURATION_TODO",
@@ -18810,9 +18829,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 945,
- "total_knowledge_gaps": 600,
- "total_source_entries": 651,
+ "total_discussions": 946,
+ "total_knowledge_gaps": 601,
+ "total_source_entries": 652,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

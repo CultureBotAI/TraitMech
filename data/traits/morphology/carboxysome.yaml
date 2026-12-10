@@ -28,73 +28,127 @@ evidence:
   notes: Yeates et al. describe protein-based organelles in bacteria (carboxysomes
     and related microcompartments), including the carboxysome shell and its encapsulated
     enzymes.
+- reference: DOI:10.1021/acs.biomac.2c00781
+  snippet: absence of Rubisco
+  notes: Original engineered alpha-shell study inspected as a limit on generalization.
+    Bulk pH reporter changes support conditional proton and bicarbonate exchange interpretations;
+    bicarbonate saturation and increased CO2 are inferred rather than direct native
+    concentration measurements.
+- reference: DOI:10.1073/pnas.2402277121
+  snippet: synthetic carboxysome shell
+  notes: Original whole-shell simulation inspected as a limit on gas-exclusion claims.
+    The model lacks cargo, encapsulation peptides and CcmO; it is not a direct native
+    permeability measurement. Brownian active-site contact is not measured catalysis.
 canonical_examples:
 - taxon_id: NCBITaxon:32046
   taxon_label: Synechococcus elongatus
-  note: Model for beta-carboxysomes (cyanobacterial CO2-fixing microcompartments;
-    strain PCC 7942). Halothiobacillus neapolitanus is the alpha-carboxysome model.
-  reference: DOI:10.1128/mmbr.00061-12
+  reference: DOI:10.1074/jbc.M112.355305
+  note: Species context for the PCC7942 beta-carboxysome experiments; this source
+    does not test all strains or alpha-carboxysome assembly.
 - taxon_id: NCBITaxon:1140
   taxon_label: Synechococcus elongatus PCC 7942
-  note: Strain-level exemplar matched to CcmK2.
-  reference: DOI:10.1128/mmbr.00061-12
+  reference: DOI:10.1074/jbc.M112.355305
+  note: Pasteur Culture Collection PCC7942 in the CcmN deletion, peptide-truncation
+    and complementation study. Native protein references are distinct from YFP/GST
+    constructs.
 causal_graphs:
 - graph_id: carboxysome_co2_concentrating
-  title: Carboxysome encapsulates RuBisCO to concentrate CO2 for carbon fixation
-  description: Evidence-backed causal sketch linking the carboxysome protein shell
-    encapsulating RuBisCO and carbonic anhydrase to enhanced carbon fixation.
+  title: Beta-carboxysome cargo-shell coupling, assembly and conditional carbon fixation
+  description: A representative PCC7942 assembly mechanism separates direct genetic
+    and interaction evidence from inferred shell transport and integrated physiological
+    effects.
   scope_status: MECHANISTIC
-  scope_notes: The taxon-matched protein example anchors one experimentally supported
-    causal branch; it is not presented as a universal mechanism for every taxon or
-    every contextual branch in this graph.
+  scope_notes: Kinney et al. (2012) studies native PCC7942 CcmN deletion, C-terminal
+    truncation and full-length complementation, plus recombinant co-purification.
+    These support CcmM-CcmN-CcmK2 coupling without resolving atomic contacts, exact
+    assembly order, CcmN-only sufficiency or CcaA activation. Faulkner et al. (2020)
+    tests PCC7942 CcmK2-S39A, whereas its principal pore simulations use a truncated
+    PCC6803 CcmK2 hexamer. Impaired growth and detergent-permeabilized radiometric
+    fixation do not isolate native transport rates, shell assembly or gas retention.
+    The exchange branch is an explicitly qualified mechanistic interpretation. Huang
+    et al. (2022) uses engineered alpha-shells in E. coli without Rubisco or cognate
+    uptake systems; pH-based estimates are not direct native bicarbonate or CO2 measurements.
+    Sarkar et al. (2024) models an incomplete synthetic shell and finds interface
+    routes for gases. No universal gas-tight shell, oxygen exclusion, fixed internal
+    pH or concentration, native permeability coefficient or fixation-to-escape ratio
+    is asserted. Alpha-carboxysome assembly and the complete cellular carbon-concentrating
+    mechanism require separate branches.
   nodes:
-  - node_id: carboxysome_trait
-    label: carboxysome
-    node_type: TRAIT
-    grounding: traitmech:000072
-    description: Polyhedral protein-shelled microcompartment encapsulating RuBisCO.
-  - node_id: bacterial_microcompartment
-    label: bacterial microcompartment
-    node_type: CELLULAR_LOCALIZATION
-    grounding: GO:0031469
-    description: Protein-shelled prokaryotic microcompartment organelle.
-  - node_id: carbon_fixation
-    label: carbon fixation
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0015977
-    description: Conversion of inorganic CO2 into organic carbon (Calvin cycle).
-  - node_id: carbon_dioxide
-    label: carbon dioxide
-    node_type: CHEMICAL
-    grounding: CHEBI:16526
-    description: CO2 substrate concentrated by the carboxysome shell.
-  - node_id: carboxysome_shell
-    label: carboxysome shell
-    node_type: ORGANELLE
-    description: Polyhedral selectively permeable protein shell of the carboxysome.
-  - node_id: carbonic_anhydrase
-    label: carbonic anhydrase
+  - node_id: carboxysome_ccmn
+    label: CcmN carboxysome assembly protein
     node_type: GENE_OR_PROTEIN
-    description: Carboxysomal enzyme dehydrating bicarbonate to CO2 near RuBisCO.
-    grounding: InterPro:IPR001765
-  - node_id: bicarbonate
-    label: bicarbonate
-    node_type: CHEMICAL
-    description: HCO3- accumulated in cytoplasm and imported into the carboxysome.
-    grounding: CHEBI:17544
-  - node_id: molecular_oxygen
-    label: oxygen
-    node_type: CHEMICAL
-    description: O2; competing substrate of RuBisCO whose influx the shell limits.
-  - node_id: rubisco_carboxylation
-    label: RuBisCO carboxylation
-    node_type: MOLECULAR_FUNCTION
-    description: Carboxylation of RuBP by RuBisCO, the productive carbon-fixation
-      reaction.
-  - node_id: bmc_shell_proteins
+    description: The whole beta-carboxysome coupling protein; its N-terminal region
+      and C-terminal peptide have distinguishable interaction roles.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
+    grounding_notes: Native P46204 and the original construct study identify CcmN.
+      The inspected native cross-reference IPR011004 is a broad LpxA-like fold superfamily
+      spanning unrelated proteins, not an exact whole-CcmN family identity. This bounded
+      inspection did not establish an exact full-protein ontology term.
+    protein_examples:
+    - uniprot_id: UniProtKB:P46204
+      protein_label: Carboxysome assembly protein CcmN
+      gene_symbol: ccmN
+      taxon_id: NCBITaxon:1140
+      taxon_label: Synechococcus elongatus PCC 7942
+      entry_status: REVIEWED
+      proteome_id: UP000889800
+      retrieved_on: '2026-12-10'
+      entry_version: 100
+      sequence_version: 1
+      role: Native sequence reference explicitly named by Kinney et al.; deletion,
+        peptide truncation and full-length YFP fusion complementation support the
+        represented assembly role. The fusion uses papcA, not the native ccmN promoter.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/P46204.json
+        snippet: Carboxysome assembly protein CcmN
+        notes: Current reviewed native accession, taxon, gene, entry and sequence
+          versions and proteome verified. Reference identity does not independently
+          sequence the experimental stock or tagged constructs.
+      - reference: DOI:10.1074/jbc.M112.355305
+        snippet: conserved C-terminal peptide
+        notes: Original main text explicitly identifies this accession. Native PCC7942
+          perturbations and heterologous co-purification have different evidential
+          roles; the represented function is bounded by the node and edge notes.
+  - node_id: carboxysome_ccmm
+    label: CcmM carboxysome scaffold protein family
+    node_type: GENE_OR_PROTEIN
+    description: The whole CcmM scaffold family, represented by the protein used in
+      CcmN co-purification; not an isolated gamma-carbonic-anhydrase or Rubisco-like
+      domain.
+    grounding: InterPro:IPR017156
+    protein_examples:
+    - uniprot_id: UniProtKB:Q03513
+      protein_label: Carboxysome assembly protein CcmM
+      gene_symbol: ccmM
+      taxon_id: NCBITaxon:1140
+      taxon_label: Synechococcus elongatus PCC 7942
+      entry_status: REVIEWED
+      proteome_id: UP000889800
+      retrieved_on: '2026-12-10'
+      entry_version: 131
+      sequence_version: 1
+      role: Native CcmM reference explicitly named by Kinney et al. Recombinant co-purification
+        supports association with the CcmN N-terminal region; carbonic anhydrase activity,
+        a heterotrimer and all alternate translation products are not established
+        by that assay.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/Q03513.json
+        snippet: Carboxysome assembly protein CcmM
+        notes: Current reviewed native accession, taxon, gene, entry and sequence
+          versions and proteome verified. Reference identity does not independently
+          sequence the experimental stock or tagged constructs.
+      - reference: DOI:10.1074/jbc.M112.355305
+        snippet: stable CcmM-CcmN complexes
+        notes: Original main text explicitly identifies this accession. Native PCC7942
+          perturbations and heterologous co-purification have different evidential
+          roles; the represented function is bounded by the node and edge notes.
+  - node_id: carboxysome_ccmk
+    label: CcmK carboxysome shell protein family
+    node_type: GENE_OR_PROTEIN
+    description: The cyanobacterial CcmK family, represented by CcmK2. CcmK2-specific
+      perturbations do not establish identical roles for every paralogue or for BMC-T/BMC-P
+      proteins.
+    grounding: InterPro:IPR046380
     protein_examples:
     - uniprot_id: UniProtKB:Q03511
       protein_label: Carboxysome shell protein CcmK2
@@ -103,105 +157,217 @@ causal_graphs:
       taxon_label: Synechococcus elongatus PCC 7942
       entry_status: REVIEWED
       proteome_id: UP000889800
-      retrieved_on: '2026-10-22'
-      entry_version: 111
+      retrieved_on: '2026-12-10'
+      entry_version: 112
       sequence_version: 1
-      role: CcmK2 is one hexamer-forming component of the beta-carboxysome shell;
-        the accession does not denote the complete shell.
+      role: Native PCC7942 CcmK2 reference explicitly named in the coupling study.
+        Faulkner tests this strain and gene, but its principal pore model is the separate
+        PCC6803 truncated protein. Current ccmK and ccmK1 aliases do not identify
+        every CcmK paralogue.
       evidence:
-      - reference: DOI:10.1128/mmbr.00061-12
-        snippet: CcmK shell proteins form the carboxysome boundary
-        notes: The cited source supports the represented protein-to-trait branch;
-          UniProt verifies this current strain-matched protein entry.
-    label: BMC-H/T/P shell proteins
-    node_type: GENE_OR_PROTEIN
-    description: Hexameric, trimeric and pentameric protein paralogues forming the
-      BMC shell.
+      - reference: https://rest.uniprot.org/uniprotkb/Q03511.json
+        snippet: Carboxysome shell protein CcmK2
+        notes: Current reviewed native accession, taxon, gene, entry and sequence
+          versions and proteome verified. Reference identity does not independently
+          sequence the experimental stock or tagged constructs.
+      - reference: DOI:10.1074/jbc.M112.355305
+        snippet: carboxysomal shell protein
+        notes: Original main text explicitly identifies this accession. Native PCC7942
+          perturbations and heterologous co-purification have different evidential
+          roles; the represented function is bounded by the node and edge notes.
+  - node_id: carboxysome_cargo_shell_coupling
+    label: CcmN-mediated coupling of cargo scaffold and shell
+    node_type: BIOLOGICAL_PROCESS
+    description: Association of the CcmM-containing cargo system with CcmK2 through
+      distinct CcmN regions; exact molecular contacts and assembly chronology remain
+      unresolved.
+  - node_id: carboxysome_shell
+    label: carboxysome shell
+    node_type: CELLULAR_LOCALIZATION
+    description: The protein wall of the represented organelle, distinct from the
+      complete carboxysome. It is not treated as an impermeable gas barrier.
+  - node_id: carboxysome_biogenesis
+    label: beta-carboxysome biogenesis
+    node_type: BIOLOGICAL_PROCESS
+    description: Formation of organized intracellular beta-carboxysomes in the represented
+      PCC7942 genetic background.
+  - node_id: carboxysome_organelle
+    label: carboxysome
+    node_type: ORGANELLE
+    description: The assembled protein-bounded cellular structure, distinct from the
+      trait disposition and from shell-only recombinant particles.
+    grounding: GO:0031470
+  - node_id: carboxysome_trait
+    label: carboxysome
+    node_type: TRAIT
+    description: Presence of the represented intracellular carboxysome morphology.
+    grounding: traitmech:000072
+  - node_id: carboxysomal_metabolite_exchange
+    label: metabolite exchange across the carboxysome shell
+    node_type: BIOLOGICAL_PROCESS
+    description: An inferred physiological transport contribution supported by pore
+      models and perturbations. Individual transport rates, alternative interface
+      routes and assembly effects are not isolated by the native S39A assay.
+  - node_id: carbon_fixation
+    label: carbon fixation
+    node_type: BIOLOGICAL_PROCESS
+    description: Carboxysome-supported inorganic carbon assimilation; radiometric
+      activity in permeabilized cells is distinguished from intact-cell uptake and
+      growth.
+    grounding: GO:0015977
+  - node_id: carboxysome_ambient_co2_growth
+    label: growth supported at ambient carbon dioxide
+    node_type: BIOLOGICAL_PROCESS
+    description: Conditional PCC7942 growth under the source culture conditions, distinct
+      from a universal ecological fitness benefit. Elevated carbon dioxide can bypass
+      the represented defects.
   edges:
-  - subject: carboxysome_trait
-    predicate: example of
-    object: bacterial_microcompartment
-    description: The carboxysome is the archetypal bacterial microcompartment.
+  - subject: carboxysome_ccmn
+    predicate: enables
+    predicate_id: RO:0002327
+    object: carboxysome_cargo_shell_coupling
+    description: CcmN connects the represented scaffold and shell components through
+      separable regions.
     evidence:
-    - reference: DOI:10.1038/nrmicro1913
-      notes: Yeates et al. describe the carboxysome shell and its encapsulated enzymes.
-    predicate_id: rdfs:subClassOf
-  - subject: carboxysome_trait
+    - reference: DOI:10.1074/jbc.M112.355305
+      snippet: functionally distinct regions
+      notes: Native localization, truncation and recombinant co-purification support
+        this coupling interpretation. CcmN does not alone suffice to build the organelle;
+        a free peptide failed to express reliably in the targeting test.
+  - subject: carboxysome_ccmm
+    predicate: participates in
+    predicate_id: RO:0000056
+    object: carboxysome_cargo_shell_coupling
+    description: CcmM associates with the retained N-terminal region of CcmN.
+    evidence:
+    - reference: DOI:10.1074/jbc.M112.355305
+      snippet: CcmM-CcmN complexes
+      notes: Original Figure 4 compares full-length CcmN, delta18 and delta39 constructs
+        after GST cleavage. Co-purification supports association, not an atomic interface,
+        binding constant or proposed heterotrimer.
+  - subject: carboxysome_ccmk
+    predicate: participates in
+    predicate_id: RO:0000056
+    object: carboxysome_cargo_shell_coupling
+    description: The represented CcmK2 protein associates with full-length CcmN through
+      its C-terminal region.
+    evidence:
+    - reference: DOI:10.1074/jbc.M112.355305
+      snippet: full-length CcmN
+      notes: Original Figure 6 compares native immunoprecipitation and recombinant
+        co-purification with the peptide truncation. Lower signal in the mutant background
+        may reflect expression or assembly interference; the experiments do not measure
+        universal paralogue binding.
+  - subject: carboxysome_cargo_shell_coupling
     predicate: contributes to
-    object: carbon_fixation
-    description: Carboxysomal CO2 concentration accelerates RuBisCO-catalysed fixation.
-    evidence:
-    - reference: DOI:10.1038/nrmicro.2018.10
-      notes: Kerfeld et al. frame the carboxysome as a CO2-concentrating microcompartment
-        supporting carbon fixation.
     predicate_id: RO:0002326
-  - subject: carbon_dioxide
-    predicate: located in
-    object: carboxysome_trait
-    description: CO2 is concentrated within the carboxysome shell for fixation.
+    object: carboxysome_biogenesis
+    description: The CcmN coupling function is required for normal carboxysome formation
+      in the represented strain.
     evidence:
-    - reference: DOI:10.1038/nrmicro.2018.10
-      notes: Kerfeld et al. review CO2 concentration inside the carboxysome.
-    predicate_id: biolink:located_in
-  - subject: carboxysome_shell
-    predicate: prevents loss of
-    object: carbon_dioxide
-    description: The carboxysome protein shell retains CO2, preventing its escape
-      to the cytoplasm.
-    evidence:
-    - reference: DOI:10.1038/nrmicro.2018.10
-      notes: 'Kerfeld 2018: "The shell prevents loss of CO2 to the cytoplasm."'
-  - subject: carbonic_anhydrase
-    predicate: converts
-    object: bicarbonate
-    description: Carboxysomal carbonic anhydrase dehydrates imported bicarbonate to
-      CO2.
-    evidence:
-    - reference: DOI:10.1128/aem.01075-24
-      notes: 'Wieschollek 2024: HCO3- entering carboxysomes is converted by CA to
-        CO2; broad to bacterial CCMs with carboxysomes.'
-  - subject: carboxysome_shell
-    predicate: permits passage of
-    object: bicarbonate
-    description: Selective shell permeability allows HCO3- (and RuBP) to enter the
-      carboxysome.
-    evidence:
-    - reference: DOI:10.1093/plphys/kiae438
-      notes: 'Cheng 2024: "the shell has selective permeability that permits HCO3-
-        and RuBP passage."'
-  - subject: carboxysome_shell
-    predicate: limits influx of
-    object: molecular_oxygen
-    description: The carboxysome shell restricts O2 influx, reducing unproductive
-      RuBisCO oxygenation.
-    evidence:
-    - reference: DOI:10.1093/plphys/kiae438
-      notes: 'Cheng 2024: shell permits HCO3-/RuBP passage "while limiting O2 influx."'
-  - subject: carbonic_anhydrase
-    predicate: elevates local concentration of
-    object: carbon_dioxide
-    description: CA activity inside the carboxysome elevates local CO2 around RuBisCO.
-    evidence:
-    - reference: DOI:10.1093/plphys/kiae438
-      notes: 'Cheng 2024: "CA inside the carboxysome dehydrates HCO3- to CO2, elevating
-        CO2 concentration around Rubisco."'
-  - subject: carbon_dioxide
-    predicate: enhances
-    object: rubisco_carboxylation
-    description: Elevated CO2 around RuBisCO enhances carboxylation and reduces oxygenation.
-    evidence:
-    - reference: DOI:10.1093/plphys/kiae438
-      notes: 'Cheng 2024: elevated CO2 "enhances Rubisco carboxylation rates and reduces
-        unproductive oxygenation."'
-  - subject: bmc_shell_proteins
-    predicate: form
+    - reference: DOI:10.1074/jbc.M112.355305
+      snippet: carboxysome formation
+      notes: CcmN deletion and C-terminal peptide deletion produce polar aggregates;
+        full-length complementation restores the represented morphology. Main Results
+        reports growth rescue. The main study leaves alternative shell-first and cargo-first
+        assembly sequences unresolved.
+  - subject: carboxysome_ccmk
+    predicate: part of
+    predicate_id: biolink:part_of
     object: carboxysome_shell
-    description: BMC-H hexamers, BMC-T pseudohexamers and BMC-P pentamers form the
-      selectively permeable shell with central pores.
+    description: CcmK2 is a principal component of the represented beta-carboxysome
+      shell.
     evidence:
-    - reference: DOI:10.1038/nrmicro.2018.10
-      notes: 'Kerfeld 2018: BMC-H/T/P proteins build the shell; a central pore "serves
-        as a channel for metabolites"; generalized across BMCs including carboxysomes.'
+    - reference: DOI:10.1038/s41598-020-74536-5
+      snippet: major shell protein
+      notes: The native PCC7942 protein and structural pore models have distinct provenance.
+        This compositional edge does not assert that purified CcmK2 alone builds a
+        native carboxysome.
+  - subject: carboxysome_shell
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: carboxysome_organelle
+    description: The protein wall is a component of the complete organelle.
+    evidence:
+    - reference: DOI:10.1074/jbc.M112.355305
+      snippet: protein shell
+      notes: The source distinguishes organized polyhedral organelles from the large
+        irregular protein aggregates in CcmN mutants. A recombinant empty shell does
+        not establish the full native trait.
+  - subject: carboxysome_biogenesis
+    predicate: has output
+    predicate_id: RO:0002234
+    object: carboxysome_organelle
+    description: The represented assembly process produces organized intracellular
+      carboxysomes.
+    evidence:
+    - reference: DOI:10.1074/jbc.M112.355305
+      snippet: formed carboxysomes
+      notes: Original Figures 1 and 5 show restoration by full-length YFP-CcmN. These
+        are representative microscopy observations, not exhaustive organelle counts
+        or live assembly trajectories.
+  - subject: carboxysome_organelle
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: carboxysome_trait
+    description: The assembled intracellular structure realizes the represented morphology.
+    evidence:
+    - reference: DOI:10.1038/s41598-020-74536-5
+      snippet: proteinaceous organelles
+      notes: Operational structure-to-trait interpretation. This does not equate the
+        morphology with complete carbon-concentrating capacity or with the broad bacterial-microcompartment
+        class.
+  - subject: carboxysome_ccmk
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: carboxysomal_metabolite_exchange
+    description: CcmK pore structure contributes to the represented shell transport
+      interpretation.
+    evidence:
+    - reference: DOI:10.1038/s41598-020-74536-5
+      snippet: pore mutation
+      notes: PCC6803 truncated-hexamer simulations and PCC7942 S39A physiology are
+        separate evidence. The native mutation does not directly measure flux or exclude
+        altered assembly and retention. Whole-shell interface routes are outside the
+        isolated-pore model.
+  - subject: carboxysome_organelle
+    predicate: enables
+    predicate_id: RO:0002327
+    object: carboxysomal_metabolite_exchange
+    description: The assembled compartment provides an interface across which metabolites
+      can exchange.
+    evidence:
+    - reference: DOI:10.1038/s41598-020-74536-5
+      snippet: metabolite flux
+      notes: A bounded physical interpretation of shell organization, not a measured
+        native permeability coefficient. No universal oxygen exclusion or prevention
+        of all carbon dioxide escape is implied.
+  - subject: carboxysomal_metabolite_exchange
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: carbon_fixation
+    description: Exchange of substrates and products contributes to carboxysome-supported
+      carbon assimilation.
+    evidence:
+    - reference: DOI:10.1038/s41598-020-74536-5
+      snippet: carbon fixation activities
+      notes: S39A reduces measured radiometric activity in cells permeabilized before
+        RuBP addition. Pore simulations support a transport explanation, but the assay
+        does not isolate transport from retention, assembly, enzyme abundance or other
+        cellular effects. Apparent kinetic constants are not direct binding affinities.
+  - subject: carbon_fixation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: carboxysome_ambient_co2_growth
+    description: Carboxysome-supported assimilation contributes to growth under the
+      represented ambient-carbon-dioxide conditions.
+    evidence:
+    - reference: DOI:10.1074/jbc.M112.355305
+      snippet: ambient CO2 levels
+      notes: Main Results reports high-carbon-dioxide requirement after CcmN or peptide
+        deletion and rescue by full-length complementation. Growth is an integrated
+        physiological endpoint; high carbon dioxide can bypass the organelle defect
+        and field ecological advantage was not measured.
 curation_history:
 - timestamp: '2026-06-03T00:00:00Z'
   curator: claude
@@ -286,3 +452,31 @@ curation_history:
     to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-002
     in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-10T15:26:59Z'
+  curator: codex
+  action: REBUILD_PRIMARY_CARBOXYSOME_GRAPH
+  changes: Replaced the generic review-derived schematic with a primary-source PCC7942
+    cargo-shell coupling and assembly mechanism, adding verified CcmN/CcmM/CcmK2 references
+    and conditional physiological consequences. Separated exact full-family identities
+    from a broad fold, qualified transport inference and removed unqualified gas exclusion
+    and concentration claims. Preserved trait identity, definition, hierarchy, mapping
+    status and historical evidence; added experimental-system limits and an explicit
+    assembly/permeability discussion.
+  llm_assisted: true
+discussions:
+- discussion_id: carboxysome-assembly-and-permeability-scope
+  prompt: Resolve native transport, assembly chronology and lineage-specific carbon-concentrating
+    mechanisms.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The supported PCC7942 coupling branch does not resolve the order or complete
+    requirements of assembly. CcmN-associated CcaA was not detected in the represented
+    pulldown, and CcmM carbonic-anhydrase activation is not established. The S39A
+    phenotype does not isolate flux from shell organization. Engineered alpha-shell
+    pH measurements and synthetic whole-shell gas simulations cannot set universal
+    native permeability, internal pH or CO2-retention values. Complete alpha assembly
+    and carbonic-anhydrase chemistry need separate directly supported branches.
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#carboxysome_co2_concentrating
