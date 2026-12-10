@@ -55,19 +55,35 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-06'
 - discussion_id: pseudohyphal-growth-mechanism-scope
-  prompt: Resolve organism-specific morphogenesis mechanisms before graphing.
+  prompt: Resolve molecular steps and additional lineage-specific pseudohyphal mechanisms.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: A causal graph is deferred pending full perturbation and protein-accession
-    review, not because mechanisms are unknown. Do not transfer the 1992 budding-pattern
-    or ploidy constraints to all yeasts, or treat the Candida comparison mutants as
-    natural canonical examples. Gene possession alone does not establish pseudohyphal
-    growth. Serum exposure, branching, agar invasion, numerical aspect-ratio cutoffs
-    and virulence are not universal requirements. The 2013 study's bloodstream pathogenesis
-    discussion does not directly demonstrate a pseudohypha-specific virulence mechanism.
-    Additional Saccharomyces examples need direct strain-provenance review.
+  rationale: The added Flo11 graph resolves a conditional genetic contribution in
+    two Saccharomyces backgrounds and verifies the S288c reference protein against
+    the actual BY-series deletion study. It does not establish a complete adhesion-to-morphogenesis
+    chain. Lo1998 presents mother-daughter adhesion as a model, while its STE12/FLO11
+    epistasis and rescue assays measure agar invasion. Fichtner2007 distinguishes
+    diploid pseudohyphae from haploid adhesion and flocculation. Barua2016 documents
+    strain-specific Flo11 sequences and binding behavior; homotypic bead binding is
+    not itself a pseudohyphal development assay. Direct promoter regulation, polarity
+    and elongation mechanisms, and Candida-specific routes require their own primary
+    evidence and native identity review. Gene possession is not phenotype evidence.
+    Serum exposure, nitrogen limitation, diploidy, branching, agar invasion and virulence
+    remain context-dependent. No engineered stock is added as a natural canonical
+    example, and the original trait identity and Candida provenance are preserved.
   posed_by: codex
   posed_date: '2026-10-06'
+  attaches_to:
+  - causal_graphs#pseudohyphal_flo11_contribution
+  evidence:
+  - reference: DOI:10.1128/mSphere.00129-16
+    supports: PARTIAL
+    snippet: sequence differences
+    explanation: The inspected main text, Methods, Tables1-2 and Figure3 establish
+      strain and assay distinctions. The S288c reference and Sigma1278b allele differ;
+      the adhesion-domain binding experiments do not measure pseudohyphal growth.
+      Other figure panels were not inspected and no residue-specific or quantitative
+      binding claim is added.
 curation_history:
 - timestamp: '2026-10-06T23:54:28Z'
   curator: codex
@@ -77,3 +93,133 @@ curation_history:
     novelty searches and structured METPO review found no exact record. Reserved METPO:1060600
     in v529; existing records unchanged.
   llm_assisted: true
+- timestamp: '2026-12-10T20:54:13Z'
+  curator: codex
+  action: ADD_PSEUDOHYPHAL_FLO11_GENETIC_MECHANISM
+  changes: Added a representative three-node/two-edge Flo11 genetic contribution to
+    pseudohyphal development using inspected Sigma1278b-derived pseudodiploid and
+    FLO8-restored S288c-derived diploid deletion comparisons. Kept agar invasion,
+    flocculation and adhesion-domain binding as distinct readouts; did not claim a
+    complete molecular adhesion-to-morphogenesis chain. Verified reviewed P08640 as
+    the S288c reference and retained label-only whole-protein identity because IPR018789
+    is a domain. Updated the mechanism discussion while preserving the original definition,
+    hierarchy, record evidence, Candida canonical example, first discussion and PROPOSED
+    status
+  llm_assisted: true
+causal_graphs:
+- graph_id: pseudohyphal_flo11_contribution
+  title: Flo11 contribution to representative yeast pseudohyphal development
+  description: A genetic mechanism connects Flo11 to experimentally observed pseudohyphal
+    development while separating strain identity, culture conditions and other adhesive
+    phenotypes.
+  scope_status: MECHANISTIC
+  scope_notes: This three-node, two-edge graph captures a directly supported genetic
+    contribution and the process-to-phenotype interpretation. It does not resolve
+    all molecular steps of budding polarity, cell elongation or cell attachment. Evidence
+    comes from a Sigma1278b-derived pseudodiploid deletion comparison and an independent
+    FLO8-restored S288c-derived diploid deletion comparison. P08640 is the full-length
+    S288c reference; it is not substituted for the distinct Sigma1278b allele. Neither
+    engineered background is added as a natural canonical example. The selected studies
+    do not establish that Flo11-mediated homotypic adhesion is the unique causal route
+    to pseudohyphae, and flocculation, plastic adhesion, agar invasion and pseudohyphal
+    development remain separate readouts.
+  nodes:
+  - node_id: flo11_protein
+    label: Flo11 cell-surface protein
+    node_type: GENE_OR_PROTEIN
+    description: The Flo11 protein represented by an experimentally perturbed yeast
+      locus. Its contribution to pseudohyphal development is genetically supported;
+      this node does not equate every Flo11-dependent adhesive phenotype or allelic
+      sequence.
+    gene_symbols:
+    - FLO11
+    - MUC1
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The inspected native InterPro IPR018789 entry is a Flo11 domain,
+      also represented by PF10182, SM01213 and PS51824. It is not an exact whole-protein
+      identity. The organism-specific UniProt accession remains an example, and no
+      exhaustive ontology-absence claim is made.
+    protein_examples:
+    - uniprot_id: UniProtKB:P08640
+      protein_label: Flocculation protein FLO11 (YIR019C; MUC1)
+      gene_symbol: FLO11
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-10'
+      entry_version: 188
+      sequence_version: 2
+      role: Full-length S288c reference for the FLO11/YIR019C locus perturbed in S288c-derived
+        BY-series diploids. The experiments restore FLO8 using pHL11; this accession
+        is not evidence that an unmodified S288c culture forms pseudohyphae. It is
+        not the distinct Sigma1278b allele, a FLO11 deletion construct, or an independently
+        resequenced experimental stock.
+      evidence:
+      - reference: DOI:10.1111/j.1365-2958.2007.06014.x
+        snippet: YIR019c
+        notes: Table 2 identifies the S288c-derived BY4743 background and Y35953 carrying
+          homozygous YIR019c::kanMX4. Figure 1B and Methods place the phenotype comparison
+          in diploids with integrated functional FLO8. Native P08640 identifies FLO11/MUC1/YIR019C,
+          taxon559292, UP000002311, entry188/sequence2 and 1367 residues, with chromosome
+          IX sequence records including CAA86176.1 and NP_012284.3. Its Sigma1278b
+          counterpart E9P9G2/ABS87372.1 has a different sequence and is not treated
+          as the same protein.
+  - node_id: pseudohyphal_development
+    label: pseudohyphal development
+    node_type: BIOLOGICAL_PROCESS
+    description: Development of the pseudohyphal morphology in the represented Saccharomyces
+      culture assays. FLO8-restored S288c-derived diploids were assessed on SLAD at30
+      C after six days; a separate Sigma1278b-derived pseudodiploid comparison used
+      seven days. These are experimental contexts, not universal ploidy, nutrient
+      or incubation requirements.
+  - node_id: pseudohyphal_growth_trait
+    label: pseudohyphal growth
+    node_type: TRAIT
+    grounding: traitmech:000653
+    description: The organismal phenotype of attached elongated budding-cell chains.
+      The representative yeast genetic mechanism does not redefine the broader trait
+      or replace its existing Candida example.
+  edges:
+  - subject: flo11_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: pseudohyphal_development
+    description: Flo11 contributes to pseudohyphal development in the tested yeast
+      backgrounds.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2007.06014.x
+      snippet: both copies of FLO11
+      notes: Figure 1B compares S288c-derived diploids with and without restored FLO8,
+        and FLO8-restored homozygous flo1, flo10 or flo11 deletions. The flo11 deletion
+        loses peripheral pseudohyphal growth on SLAD after six days at30 C; the flo1
+        and flo10 comparisons retain it. Methods and Table 2 identify the BY-series
+        backgrounds and pHL11 integration. This supports a conditional genetic contribution,
+        not universal sufficiency, a direct protein interaction, a measured mother-daughter
+        adhesion reaction or a complete molecular pathway. The figure is colony morphology,
+        not a new quantitative measurement of septal constrictions.
+    - reference: DOI:10.1091/mbc.9.1.161
+      snippet: fails to form any filaments
+      notes: Figure 2B-C compares a Sigma1278b-derived MATalpha L5487 pseudodiploid
+        carrying single-copy MATa1 with its flo11::URA3 derivative on SLAD after one
+        week. The deletion lacks the branching filaments of the matched control. The
+        reported true homozygous diploid confirmation is explicitly unpublished and
+        is not treated as an independently inspected experiment. Figures 4-6 concern
+        agar invasion, so their overexpression and epistasis results are not relabeled
+        pseudohyphal rescue. This study supplies a separate genetic background, not
+        sequence identity to the S288c protein example.
+  - subject: pseudohyphal_development
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: pseudohyphal_growth_trait
+    description: The observed developmental outcome realizes pseudohyphal growth in
+      the represented cultures.
+    evidence:
+    - reference: DOI:10.1091/mbc.9.1.161
+      snippet: highly branched pseudohyphae
+      notes: Results and Figure 2A-B show branched filamentous colonies contrasted
+        with the smooth flo11-defective pseudodiploid and haploid controls. This is
+        an interpretation linking the observed process to the phenotype, distinct
+        from the causal deletion comparison. Colony branching, agar invasion and diploidy
+        are not promoted to universal defining features. The original definition and
+        condition-qualified Candida morphology example remain unchanged.

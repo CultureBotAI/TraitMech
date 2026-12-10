@@ -11731,18 +11731,22 @@ window.searchData = [
  },
  {
   "discussion_id": "pseudohyphal-growth-mechanism-scope",
-  "prompt": "Resolve organism-specific morphogenesis mechanisms before graphing.",
+  "prompt": "Resolve molecular steps and additional lineage-specific pseudohyphal mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "pseudohyphal growth",
   "source_id": "traitmech:000653",
   "source_file": "pseudohyphal_growth.yaml",
-  "attaches_to": [],
-  "rationale": "A causal graph is deferred pending full perturbation and protein-accession review, not because mechanisms are unknown. Do not transfer the 1992 budding-pattern or ploidy constraints to all yeasts, or treat the Candida comparison mutants as natural canonical examples. Gene possession alone does not establish pseudohyphal growth. Serum exposure, branching, agar invasion, numerical aspect-ratio cutoffs and virulence are not universal requirements. The 2013 study's bloodstream pathogenesis discussion does not directly demonstrate a pseudohypha-specific virulence mechanism. Additional Saccharomyces examples need direct strain-provenance review.",
+  "attaches_to": [
+   "causal_graphs#pseudohyphal_flo11_contribution"
+  ],
+  "rationale": "The added Flo11 graph resolves a conditional genetic contribution in two Saccharomyces backgrounds and verifies the S288c reference protein against the actual BY-series deletion study. It does not establish a complete adhesion-to-morphogenesis chain. Lo1998 presents mother-daughter adhesion as a model, while its STE12/FLO11 epistasis and rescue assays measure agar invasion. Fichtner2007 distinguishes diploid pseudohyphae from haploid adhesion and flocculation. Barua2016 documents strain-specific Flo11 sequences and binding behavior; homotypic bead binding is not itself a pseudohyphal development assay. Direct promoter regulation, polarity and elongation mechanisms, and Candida-specific routes require their own primary evidence and native identity review. Gene possession is not phenotype evidence. Serum exposure, nitrogen limitation, diploidy, branching, agar invasion and virulence remain context-dependent. No engineered stock is added as a natural canonical example, and the original trait identity and Candida provenance are preserved.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1128/mSphere.00129-16"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/pseudohyphal_growth.html#pseudohyphal-growth-mechanism-scope"
  },
