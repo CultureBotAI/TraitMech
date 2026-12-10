@@ -84,6 +84,26 @@ discussions:
     graph is used to bypass protein-grounding requirements.'
   posed_by: codex
   posed_date: '2026-10-04'
+- discussion_id: phototaxis-tax1-native-coupling-and-motor-handoff
+  prompt: Resolve native Tax1 phosphotransfer and the causal handoff to pilus activity.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The representative graph uses Han et al. 2024 kinase-region biochemistry
+    and PCC-M genetic/dosage effects while preserving their assay boundaries. Full-length
+    purified PixL was inactive under the tested conditions despite a full-length requirement
+    in cells. Native phosphorylation occupancy, PixJ activation of PixL and the precise
+    PixH turnover route need direct evidence. Han et al. 2022/2024 yeast two-hybrid
+    interactions and tagged PixG localization do not directly compare purified phosphorylated/unphosphorylated
+    binding or establish PilB1 ATPase activation/recruitment. D326A can alter basal
+    conformation, and both tagged PixG variants remain positively phototactic in wild-type
+    backgrounds. Native-locus PixH loss and PixH excess have different causal contexts.
+    Kazusa reference homologs are not verified exact PCC-M alleles; no Kazusa phenotype
+    exemplar is added. Existing optical-parameter discrepancies and algal branch gaps
+    remain unchanged.
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#phototaxis_tax1_phosphotransfer_orientation
 curation_history:
 - timestamp: '2026-10-04T05:21:00Z'
   curator: codex
@@ -94,3 +114,327 @@ curation_history:
     provenance; added a substrain-qualified NCBI-resolved canonical example. Deferred
     ungrounded protein branches and recorded source discrepancies.
   llm_assisted: true
+- timestamp: '2026-12-10T12:04:51Z'
+  curator: codex
+  action: ADD_REPRESENTATIVE_PHOTOTAXIS_MECHANISM
+  changes: Added a source-bounded PCC-M Tax1 graph separating PixL-region phosphotransfer,
+    native-locus requirements and PixH dosage effects on directional migration. Added
+    three explicitly qualified native Kazusa reference homologs without asserting
+    PCC-M allele identity or Kazusa phototaxis. Retained unresolved receptor and motor
+    coupling, all prior evidence, canonical exemplar, optical discrepancies, definition
+    and mapping status.
+  llm_assisted: true
+causal_graphs:
+- graph_id: phototaxis_tax1_phosphotransfer_orientation
+  title: Synechocystis Tax1 phosphotransfer and phototactic orientation
+  description: A representative cyanobacterial branch distinguishes experimentally
+    reconstituted PixL-region phosphotransfer from native-locus and dosage effects
+    on the direction of movement.
+  scope_status: MECHANISTIC
+  scope_notes: Representative Synechocystis PCC-M Tax1 branch, not a complete light-receptor-to-pilus
+    force-generation pathway or universal microbial phototaxis mechanism. Han et al.
+    2024 combine purified recombinant proteins, native-locus complementation, induced
+    tagged constructs, directional light and single-cell tracking. Positive biochemical
+    transfer uses His-PixLDeltaREC residues 1–1253; purified full-length PixL lacks
+    stable autophosphorylation/substantial transfer in the tested assay. Full-length
+    PixL is required for positive orientation in the cellular complementation assay.
+    These observations are distinct, and native in vivo phosphotransfer is not directly
+    measured. Both PixG and PixH phosphoacceptor substitutions reverse the tested
+    orientation; PixH overexpression can also reverse it. This is dosage/context dependence,
+    not a monotonic universal PixH inhibition rule. Phosphorylation-state nodes describe
+    measured biochemical output and are not presented as simultaneously measured native
+    behavioral intermediates. Native Kazusa reference homologs are not asserted identical
+    to PCC-M experimental alleles. Direct PixJ-to-PixL activation, a unique phosphate-sink
+    route, phosphorylation-dependent motor binding, PilB1 recruitment/ATPase activation
+    and the establishment of polarity remain outside the supported causal edges.
+  nodes:
+  - node_id: phototaxis_trait
+    label: phototaxis
+    node_type: TRAIT
+    description: Directional active movement in response to light; positive and negative
+      orientation are both instances.
+    grounding: traitmech:000588
+  - node_id: directional_light
+    label: directional illumination
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The defined lateral white or red illumination used in the behavioral
+      assays. Spectral composition and intensity depend on the assay; no universal
+      light-response sign is assigned.
+  - node_id: pixl
+    label: Tax1 histidine kinase PixL
+    node_type: GENE_OR_PROTEIN
+    description: Full-length Tax1 component required for positive orientation under
+      the tested conditions. Catalytic-region transfer is measured with a REC-truncated
+      recombinant construct, separately from full-length cellular function.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Broad histidine-kinase, receiver and PATAN domains do not uniquely
+      identify this full protein. The organism-specific native reference is stored
+      as an example; experimental constructs and substrain identity remain distinct.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q55443
+      protein_label: Tax1 histidine kinase PixL
+      gene_symbol: pixL
+      taxon_id: NCBITaxon:1111708
+      taxon_label: Synechocystis sp. (strain ATCC 27184 / PCC 6803 / Kazusa)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001425
+      retrieved_on: '2026-12-10'
+      entry_version: 171
+      sequence_version: 1
+      role: Native Kazusa reference homolog at sll0043, 1402 amino acids. Primary
+        Figure 1A/locus nomenclature maps the named protein to this locus; UniProt
+        establishes the native sequence identity. Exact sequence equality to the experimental
+        motile PCC-M substrain has not been verified. This is not a claim that Kazusa
+        exhibits the curated PCC-M phenotype, nor an identity assertion for a deletion,
+        truncation, phosphosite substitution or tagged construct.
+      evidence:
+      - reference: DOI:10.1093/femsml/uqae012
+        snippet: gene names indicated within the arrows and locus names at the bottom
+        notes: Primary locus/protein mapping and functional experiments support the
+          homolog role, while the separate native API record supports accession, taxonomy,
+          proteome and versions. PCC-M assays are not reassigned to Kazusa. The figure
+          and relevant Methods/Results were inspected.
+  - node_id: pixg
+    label: PATAN response regulator PixG
+    node_type: GENE_OR_PROTEIN
+    description: Tax1 regulator with a D326 phosphoacceptor and a PATAN output region.
+      Full-length native function is distinguished from receiver-domain, alanine-substitution
+      and fluorescent-tag experiments.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Broad histidine-kinase, receiver and PATAN domains do not uniquely
+      identify this full protein. The organism-specific native reference is stored
+      as an example; experimental constructs and substrain identity remain distinct.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q55448
+      protein_label: PATAN-containing response regulator PixG
+      gene_symbol: pixG
+      taxon_id: NCBITaxon:1111708
+      taxon_label: Synechocystis sp. (strain ATCC 27184 / PCC 6803 / Kazusa)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001425
+      retrieved_on: '2026-12-10'
+      entry_version: 139
+      sequence_version: 1
+      role: Native Kazusa reference homolog at sll0038, 402 amino acids. Primary Figure
+        1A/locus nomenclature maps the named protein to this locus; UniProt establishes
+        the native sequence identity. Exact sequence equality to the experimental
+        motile PCC-M substrain has not been verified. This is not a claim that Kazusa
+        exhibits the curated PCC-M phenotype, nor an identity assertion for a deletion,
+        truncation, phosphosite substitution or tagged construct.
+      evidence:
+      - reference: DOI:10.1111/mmi.14872
+        snippet: pixG (sll0038)
+        notes: Primary locus/protein mapping and functional experiments support the
+          homolog role, while the separate native API record supports accession, taxonomy,
+          proteome and versions. PCC-M assays are not reassigned to Kazusa. The figure
+          and relevant Methods/Results were inspected.
+  - node_id: pixh
+    label: CheY-like response regulator PixH
+    node_type: GENE_OR_PROTEIN
+    description: Tax1 regulator whose D52 phosphoacceptor and abundance affect the
+      represented system in different experiments.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Broad histidine-kinase, receiver and PATAN domains do not uniquely
+      identify this full protein. The organism-specific native reference is stored
+      as an example; experimental constructs and substrain identity remain distinct.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q55447
+      protein_label: CheY-like response regulator PixH
+      gene_symbol: pixH
+      taxon_id: NCBITaxon:1111708
+      taxon_label: Synechocystis sp. (strain ATCC 27184 / PCC 6803 / Kazusa)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001425
+      retrieved_on: '2026-12-10'
+      entry_version: 139
+      sequence_version: 1
+      role: Native Kazusa reference homolog at sll0039, 119 amino acids. Primary Figure
+        1A/locus nomenclature maps the named protein to this locus; UniProt establishes
+        the native sequence identity. Exact sequence equality to the experimental
+        motile PCC-M substrain has not been verified. This is not a claim that Kazusa
+        exhibits the curated PCC-M phenotype, nor an identity assertion for a deletion,
+        truncation, phosphosite substitution or tagged construct.
+      evidence:
+      - reference: DOI:10.1111/mmi.14872
+        snippet: pixH (sll0039)
+        notes: Primary locus/protein mapping and functional experiments support the
+          homolog role, while the separate native API record supports accession, taxonomy,
+          proteome and versions. PCC-M assays are not reassigned to Kazusa. The figure
+          and relevant Methods/Results were inspected.
+  - node_id: phosphotransfer
+    label: PixL-region response-regulator phosphotransfer
+    node_type: BIOLOGICAL_PROCESS
+    description: ATP-dependent transfer measured with purified His-PixLDeltaREC and
+      the PixG/PixH response regulators. This node names the biochemical reaction;
+      it is not a claim that the native kinase lacks its REC domain.
+  - node_id: pixg_phosphorylation
+    label: PixG phosphorylation level
+    node_type: STATE
+    description: Radiolabeled PixG output in the reconstituted assay, distinct from
+      total PixG abundance. Native cellular occupancy was not measured.
+  - node_id: pixh_phosphorylation
+    label: PixH phosphorylation level
+    node_type: STATE
+    description: Transient radiolabeled PixH output in the reconstituted assay, distinct
+      from total protein abundance or a uniquely proven phosphate-sink mechanism.
+  - node_id: pixh_abundance
+    label: phosphorylatable PixH abundance
+    node_type: STATE
+    description: Expression level of phosphorylation-competent PixH, including the
+      induced eYFP construct. Overexpression is distinct from native-locus function
+      and from measured phosphorylation occupancy.
+  - node_id: oriented_migration
+    label: light-directed cell migration
+    node_type: BIOLOGICAL_PROCESS
+    description: Directional migration of motile PCC-M cells toward or away from the
+      light source. Single-cell direction is distinguished from colony expansion,
+      speed alone and an inability to move.
+  edges:
+  - subject: pixl
+    predicate: enables
+    object: phosphotransfer
+    description: The PixL kinase region enables transfer in the reconstituted assay.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: both PixG and PixH were phosphorylated in the presence of PixLΔREC
+      notes: 'Results/Figure 2 and supplement S3–S6: the positive assay uses N-terminal
+        His-tagged REC-truncated PixL. Purified full-length PixL does not show stable
+        autophosphorylation or substantial transfer under the same tested conditions.
+        This edge does not assign the truncation to the native sequence or claim direct
+        in vivo transfer.'
+    predicate_id: biolink:enables
+  - subject: pixg
+    predicate: contributes to
+    object: phosphotransfer
+    description: PixG supplies a phosphoacceptor substrate.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: Purified PixGD326A and PixHD52A were not phosphorylated
+      notes: 'Figure 2B and S6: wild-type PixG receives label in the kinase-containing
+        assay, whereas D326A does not. Coomassie controls establish protein presence,
+        not equality of every conformational property.'
+    predicate_id: RO:0002326
+  - subject: pixh
+    predicate: contributes to
+    object: phosphotransfer
+    description: PixH supplies a second phosphoacceptor substrate.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: Purified PixGD326A and PixHD52A were not phosphorylated
+      notes: 'Figure 2C and S6: wild-type PixH receives label whereas D52A does not.
+        The labeled signal decays faster than PixG in S5; this alone does not establish
+        the complete native turnover pathway.'
+    predicate_id: RO:0002326
+  - subject: phosphotransfer
+    predicate: promotes
+    object: pixg_phosphorylation
+    description: The reconstituted reaction supplies phosphorylated PixG.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: both PixG and PixH were phosphorylated in the presence of PixLΔREC
+      notes: Figure 2B and Methods measure radioactive transfer from the kinase-containing
+        ATP mixture to PixG, with no-kinase and phosphoacceptor controls. This is
+        an in vitro output, not a measured native cellular concentration.
+    predicate_id: RO:0002213
+  - subject: phosphotransfer
+    predicate: promotes
+    object: pixh_phosphorylation
+    description: The reconstituted reaction supplies transiently phosphorylated PixH.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: the phosphorylation level of PixH decreased over time
+      notes: Figure 2C and S5–S6 distinguish transfer from the subsequent decline
+        in labeled signal. The graph does not turn transient labeling into persistent
+        accumulation.
+    predicate_id: RO:0002213
+  - subject: pixh
+    predicate: modulates
+    object: pixg_phosphorylation
+    description: Phosphorylation-competent PixH reduces labeled PixG output in the
+      tripartite assay.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: PixH displayed enhanced phosphorylation in the presence of PixG
+      notes: 'Results/Figure 2E: PixG output decreases in the presence of wild-type
+        PixH; adding the nonphosphorylatable regulator lacks the same effect. ATP-chase
+        and tripartite results do not uniquely distinguish a phosphate sink, altered
+        kinase turnover or transfer between regulators in vivo.'
+    predicate_id: RO:0002211
+  - subject: pixl
+    predicate: contributes to
+    object: oriented_migration
+    description: Full-length PixL supports positive orientation under the tested conditions.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: only wild-type PixL restored the positive phototaxis
+      notes: 'Figure 1C and S2: full-length FLAG-PixL complements the deletion; REC
+        deletion and D1326A do not despite detected expression. Mutants move negatively
+        rather than losing all phototaxis or motility. Expression controls do not
+        establish equal folding.'
+    predicate_id: RO:0002326
+  - subject: pixg
+    predicate: contributes to
+    object: oriented_migration
+    description: Functional PixG with an intact phosphoacceptor supports positive
+      orientation.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: only the ΔpixGH+pixGH strain
+      notes: 'Figure 3A–B: native-locus wild-type complementation restores positive
+        migration; D326A complementation remains negative. Purified substrate assays
+        support a phosphorylation interpretation, but native occupancy and direct
+        motor activation were not measured. Both response regulators and the tested
+        light/medium context matter.'
+    predicate_id: RO:0002326
+  - subject: pixh
+    predicate: contributes to
+    object: oriented_migration
+    description: Native-locus phosphorylation-competent PixH supports positive orientation.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: the ΔpixGH+pixGHD52A mutant also displays negative phototaxis
+      notes: 'Figure 3A–B and tracking data: loss of the PixH phosphoacceptor reverses
+        direction relative to wild-type complementation. This role is distinct from
+        the induced excess-PixH phenotype and does not imply that every increase in
+        PixH promotes positive movement.'
+    predicate_id: RO:0002326
+  - subject: pixh_abundance
+    predicate: modulates
+    object: oriented_migration
+    description: Elevated phosphorylation-competent PixH can reverse the direction
+      of migration.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: overexpression of the wild-type PixH fusion protein
+      notes: 'Figure 5: induced PixH-eYFP reverses macroscopic and single-cell orientation,
+        whereas D52A-eYFP does not. Copper-repressed controls and native-locus substitutions
+        define the dosage/context boundary. This is not evidence that PixH universally
+        abolishes motility or inhibits both directions of phototaxis.'
+    predicate_id: RO:0002211
+  - subject: directional_light
+    predicate: modulates
+    object: oriented_migration
+    description: A directional light stimulus provides the migration cue in the tested
+      assays.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: without an external directional light stimulus, the displacement direction
+        was unbiased
+      notes: Figure 4E–F compares dark conditions with lateral red light in native-WT
+        backgrounds carrying tagged PixG variants. Both tagged backgrounds remain
+        positively phototactic because native components remain. White-light genotype
+        comparisons use separate assays; optical sensor chemistry is not inferred.
+    predicate_id: RO:0002211
+  - subject: oriented_migration
+    predicate: confers
+    object: phototaxis_trait
+    description: Measured movement relative to the light source instantiates phototaxis.
+    evidence:
+    - reference: DOI:10.1093/femsml/uqae012
+      snippet: cells moved toward light
+      notes: 'Figure 3B and Methods: trajectory directions distinguish positive from
+        negative migration under lateral illumination. Track-selection thresholds
+        and motile-colony sampling limit population coverage; tracks are not assumed
+        independent biological replicates. Speed or colony spread alone is not the
+        trait anchor.'
+    predicate_id: METPO:2007700

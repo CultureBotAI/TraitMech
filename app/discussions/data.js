@@ -17239,6 +17239,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/phototaxis.html#phototaxis-mechanism-and-optical-provenance"
  },
  {
+  "discussion_id": "phototaxis-tax1-native-coupling-and-motor-handoff",
+  "prompt": "Resolve native Tax1 phosphotransfer and the causal handoff to pilus activity.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phototaxis",
+  "source_id": "traitmech:000588",
+  "source_file": "phototaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#phototaxis_tax1_phosphotransfer_orientation"
+  ],
+  "rationale": "The representative graph uses Han et al. 2024 kinase-region biochemistry and PCC-M genetic/dosage effects while preserving their assay boundaries. Full-length purified PixL was inactive under the tested conditions despite a full-length requirement in cells. Native phosphorylation occupancy, PixJ activation of PixL and the precise PixH turnover route need direct evidence. Han et al. 2022/2024 yeast two-hybrid interactions and tagged PixG localization do not directly compare purified phosphorylated/unphosphorylated binding or establish PilB1 ATPase activation/recruitment. D326A can alter basal conformation, and both tagged PixG variants remain positively phototactic in wild-type backgrounds. Native-locus PixH loss and PixH excess have different causal contexts. Kazusa reference homologs are not verified exact PCC-M alleles; no Kazusa phenotype exemplar is added. Existing optical-parameter discrepancies and algal branch gaps remain unchanged.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/phototaxis.html#phototaxis-tax1-native-coupling-and-motor-handoff"
+ },
+ {
   "discussion_id": "phototropism-growth-and-direction-boundaries",
   "prompt": "Preserve growth, locomotion and response-direction distinctions.",
   "kind": "CURATION_TODO",
@@ -18601,8 +18620,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 934,
- "total_knowledge_gaps": 589,
+ "total_discussions": 935,
+ "total_knowledge_gaps": 590,
  "total_source_entries": 646,
  "kinds": [
   "CONTROVERSY",
