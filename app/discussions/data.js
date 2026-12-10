@@ -11455,15 +11455,17 @@ window.searchData = [
  },
  {
   "discussion_id": "hormogonium-formation-stage-and-mechanism-grounding",
-  "prompt": "Resolve strain and protein anchors before adding a causal graph or canonical example.",
+  "prompt": "Resolve direct regulatory steps, additional developmental effectors and natural exemplar scope.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "hormogonium formation",
   "source_id": "traitmech:000651",
   "source_file": "hormogonium_formation.yaml",
-  "attaches_to": [],
-  "rationale": "The cited studies support an observed developmental phenotype and genetic dependence, not merely sequence-feature possession. Before adding a mechanistic graph, inspect actual panels and supplements, resolve accession-level sigma-factor examples, and distinguish induction, morphological differentiation and motility readouts. Transcript changes or homologous sig genes alone do not establish the phenotype or the complete cascade. Canonical examples are deferred pending strain-table and taxon verification with natural provenance and explicit life-stage qualifiers; engineered deletion strains must not be presented as unqualified natural exemplars. The known mechanism is not claimed to be absent, and natural transient stages remain valid trait evidence without a canonical row.",
+  "attaches_to": [
+   "causal_graphs#hormogonium_sigma_development"
+  ],
+  "rationale": "The 2026-12-10 graph curation inspected all Gonzalez2019 main scientific text, Figures1/3, FiguresS1/S3 and all TableS1 pages. Exact Npun_F0996/SigC, Npun_R1337/SigJ and Npun_F4811/SigF references now resolve to native UniProt entries. The original need to distinguish induction, morphology and locomotion is retained in the graph. Direct promoter recognition, posttranscriptional activation, signal perception and specific downstream cell-division mechanisms need separate primary-source evidence. Motility complementation does not establish quantified morphological rescue. The main/supplement sigF deletion-plasmid naming discrepancy remains unresolved; the locus mapping is concordant. A life-stage-qualified wild-type ATCC29133 canonical example is now supported by the strain table, morphology and concordant native reference identity. The UCD153 transposon-screen derivative is distinct from the targeted mutant backgrounds. No engineered mutant is asserted as an unqualified natural exemplar. The trait remains PROPOSED and exact ontology/hierarchy review remains open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
