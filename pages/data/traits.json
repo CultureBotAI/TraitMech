@@ -146771,8 +146771,8 @@
       {
         "taxon_id": "NCBITaxon:1715989",
         "taxon_label": "Candidatus Nitrospira inopinata",
-        "note": "Daims et al. cultivated and physiologically characterized Candidatus Nitrospira inopinata as a complete nitrifier.",
-        "reference": "DOI:10.1038/nature16461"
+        "note": "N. inopinata, first enriched by Daims et al. 2015 and isolated as a pure culture by Kits et al. 2017, oxidizes ammonia via nitrite to nitrate. UniProt retains the Candidatus taxon label. The pure-culture paper supports phenotype occurrence independently of annotation.",
+        "reference": "DOI:10.1038/nature23679"
       }
     ],
     "discussions": [
@@ -146828,6 +146828,26 @@
         ],
         "resolved_date": "2026-11-04",
         "resolution_note": "Promoted complete_ammonia_oxidation_comammox_sketch to MECHANISTIC by adding InterPro:IPR003393-grounded GENE_OR_PROTEIN node ammonia_monooxygenase_amoa with Candidatus Nitrospira inopinata (NCBITaxon:1715989; UP000066284) protein_examples UniProtKB:A0A0S4KUL9 (AmoA; encoded alongside AmoB UniProtKB:A0A0S4KWM9, Hao UniProtKB:A0A0S4KTM8, and NxrA UniProtKB:A0A0S4KRS1) backed by DOI:10.1038/nature16461."
+      },
+      {
+        "discussion_id": "complete-ammonia-oxidation-comammox-intermediate-enzymology",
+        "prompt": "Resolve comammox HAO products and the NO-to-nitrite catalyst before adding individual catalytic edges.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#complete_ammonia_oxidation_comammox_sketch"
+        ],
+        "rationale": "Kits et al. 2019 infers a likely NO-forming comammox HAO from homology and reports NO-scavenger sensitivity, but explicitly calls for protein characterization. PTIO inhibition has alternative cytotoxic explanations. The present graph therefore retains an aggregate ammonia-to-nitrite process and does not assign a direct HAO product or invent a nitric oxide oxidoreductase accession. This limitation applies to the representative Nitrospira branch, not to every nitrification lineage.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "evidence": [
+          {
+            "reference": "DOI:10.1038/s41467-019-09790-x",
+            "supports": "PARTIAL",
+            "snippet": "physiological experiments as well as protein purification and characterization are clearly required",
+            "explanation": "Results, genomic potential: source explicitly distinguishes predicted NO metabolism from established protein function."
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -146858,46 +146878,83 @@
         "action": "CURATE_PROTEIN_TAXON_EXAMPLE",
         "changes": "Promoted complete_ammonia_oxidation_comammox_sketch to MECHANISTIC; added InterPro:IPR003393-grounded GENE_OR_PROTEIN node ammonia_monooxygenase_amoa with Candidatus Nitrospira inopinata (NCBITaxon:1715989; UP000066284) protein_examples UniProtKB:A0A0S4KUL9 (AmoA) backed by DOI:10.1038/nature16461; resolved complete-ammonia-oxidation-protein-example-gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T08:33:17Z",
+        "curator": "codex",
+        "action": "CURATED_CAUSAL_GRAPH",
+        "changes": "Replaced the three-edge comammox sketch with distinct ammonia- and nitrite-oxidation processes, explicit nitrite input/output, AMO/NXR/HAO examples, and qualified intermediate enzymology. Removed unsupported whole-route equivalence to a single process term and the claim that AmoA alone is a catalytic unit.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "complete_ammonia_oxidation_comammox_sketch",
-        "title": "Single-organism complete oxidation of ammonia to nitrate (comammox)",
-        "description": "Evidence-backed metabolic mechanism sketch linking single-organism ammonia oxidation and nitrate formation to the complete ammonia oxidation (comammox) phenotype.",
+        "title": "Coupled oxidation stages in complete nitrification",
+        "description": "Ammonia oxidation feeds nitrite into aerobic nitrite oxidation; source-qualified Nitrospira enzyme examples connect the two stages to the trait.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Mechanistic graph backed by DOI:10.1038/nature16459, DOI:10.1038/nature16461, and DOI:10.1128/aem.01698-23; exemplified on ammonia_monooxygenase_amoa with Candidatus Nitrospira inopinata (NCBITaxon:1715989; UP000066284) ammonia monooxygenase subunit A AmoA (UniProtKB:A0A0S4KUL9).",
+        "scope_notes": "Single-organism comammox route in N. inopinata. Whole-cell flux and purified-culture kinetics establish the route; enzyme assignments use genome homology plus expression. Ammonia oxidation aggregates hydroxylamine and subsequent reactions. Kits et al. 2019 supports an NO role but qualifies the comammox HAO product and the NO-to-nitrite catalyst. No direct HAO-to-nitrite edge, universal protein requirement, or claim of sustained N. inopinata growth on nitrite alone is made.",
         "nodes": [
           {
             "node_id": "complete_ammonia_oxidation_trait",
             "label": "complete ammonia oxidation",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000187",
-            "description": "Nitrification metabolism in which a single organism oxidizes ammonia via nitrite to nitrate (comammox)."
+            "description": "Organism-level phenotype represented by this record.",
+            "grounding": "traitmech:000187"
           },
           {
             "node_id": "complete_ammonia_oxidation_process",
+            "label": "single-organism complete nitrification",
+            "node_type": "PATHWAY",
+            "description": "Coupled ammonia oxidation and aerobic nitrite oxidation to nitrate within one N. inopinata cell."
+          },
+          {
+            "node_id": "ammonia_oxidation",
             "label": "ammonia oxidation",
             "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0019329",
-            "description": "Complete chemolithoautotrophic oxidation of ammonia to nitrate within a single comammox Nitrospira organism."
+            "description": "Here scoped to the aggregate aerobic conversion of ammonia to nitrite; it includes hydroxylamine metabolism and does not assign an experimentally unresolved NO-oxidizing enzyme.",
+            "grounding": "GO:0019329"
+          },
+          {
+            "node_id": "aerobic_nitrite_oxidation",
+            "label": "aerobic respiration, using nitrite as electron donor",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Oxygen-dependent nitrite oxidation to nitrate.",
+            "grounding": "GO:0019332"
+          },
+          {
+            "node_id": "ammonia",
+            "label": "ammonia",
+            "node_type": "CHEMICAL",
+            "description": "NH3 substrate supplied in experiments as total ammonium (NH3 plus NH4+).",
+            "grounding": "CHEBI:16134"
+          },
+          {
+            "node_id": "nitrite",
+            "label": "nitrite",
+            "node_type": "CHEMICAL",
+            "description": "Intermediate linking the two oxidation stages.",
+            "grounding": "CHEBI:16301"
           },
           {
             "node_id": "complete_ammonia_oxidation_nitrate",
             "label": "nitrate",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:17632",
-            "description": "Terminal nitrate product formed by single-organism complete oxidation of ammonia."
+            "description": "Terminal product of complete nitrification.",
+            "grounding": "CHEBI:17632"
           },
           {
-            "node_id": "ammonia_monooxygenase_amoa",
-            "label": "ammonia monooxygenase subunit A AmoA",
+            "node_id": "ammonia_monooxygenase",
+            "label": "ammonia monooxygenase",
             "node_type": "GENE_OR_PROTEIN",
-            "grounding": "InterPro:IPR003393",
+            "description": "Ammonia-monooxygenating enzyme function; N. inopinata AmoA exemplifies one component of the multisubunit enzyme. This bacterial branch does not specify archaeal machinery.",
+            "grounding": "GO:0018597",
             "gene_symbols": [
-              "amoA"
+              "amoA",
+              "amoB",
+              "amoC"
             ],
-            "description": "Membrane-bound ammonia monooxygenase catalytic alpha subunit AmoA (InterPro:IPR003393) that catalyzes the initial oxidation of ammonia to hydroxylamine in complete ammonia-oxidizing (comammox) Nitrospira.",
+            "operon": "amoCAB",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:A0A0S4KUL9",
@@ -146907,15 +146964,82 @@
                 "taxon_label": "Candidatus Nitrospira inopinata",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000066284",
-                "retrieved_on": "2026-11-04",
+                "retrieved_on": "2026-12-10",
                 "entry_version": 22,
                 "sequence_version": 1,
-                "role": "Phylogenetically distinct comammox ammonia monooxygenase alpha subunit AmoA encoded and expressed alongside the nitrite-oxidizing pathway during complete oxidation of ammonia to nitrate in Candidatus Nitrospira inopinata.",
+                "role": "AmoA subunit of N. inopinata AMO; source-supported component assignment, not an isolated catalytic unit.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1038/nature16461",
-                    "snippet": "The genome of this chemolithoautotrophic organism encodes the pathways both for ammonia and nitrite oxidation, which are concomitantly activated during growth by ammonia oxidation to nitrate. Genes affiliated with the phylogenetically distinct ammonia monooxygenase and hydroxylamine dehydrogenase genes of Nitrospira are present in many environments and were retrieved on Nitrospira-contigs in new metagenomes from engineered systems.",
-                    "notes": "Daims et al. identify the phylogenetically distinct comammox ammonia monooxygenase in Candidatus Nitrospira inopinata (AmoA; UniProtKB:A0A0S4KUL9)."
+                    "snippet": "The three AMO subunits alpha (AmoA), beta (AmoB), and gamma (AmoC)",
+                    "notes": "Discovery of comammox, Figure 1 and Extended Data Figure 3: amoCAB is identified in the N. inopinata genome. Full nitrification section and Extended Data Figure 7 report expression during nitrification. UniProt links CUQ66826.1 to this AmoA component; this is not a purified-AmoA catalysis experiment and the accession is not the full AMO."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "nitrospira_nitrite_oxidoreductase",
+            "label": "Nitrospira nitrite oxidoreductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Periplasmic NXR enzyme system in the representative Nitrospira branch.",
+            "gene_symbols": [
+              "nxrA",
+              "nxrB"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The inspected NxrA InterPro entries cover broad molybdopterin oxidoreductases or domains, not this complete nitrite-oxidizing complex. GO:0019332 grounds its process, not the enzyme. No exact complex term is asserted.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0S4KRS1",
+                "protein_label": "Nitrite oxidoreductase, alpha subunit",
+                "gene_symbol": "nxrA",
+                "taxon_id": "NCBITaxon:1715989",
+                "taxon_label": "Candidatus Nitrospira inopinata",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000066284",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 31,
+                "sequence_version": 1,
+                "role": "NxrA alpha component of N. inopinata NXR, not the complete NXR complex.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/nature16461",
+                    "snippet": "the nxrA and nxrB genes coding for the subunits alpha and beta",
+                    "notes": "Discovery of comammox identifies the periplasmic NXR components; full nitrification section reports NXR expression and nitrite-to-nitrate conversion. UniProt CUQ65854.1 identifies NxrA. The alpha subunit is an example of a component, not the entire complex."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "comammox_hydroxylamine_dehydrogenase",
+            "label": "comammox HAO protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "HAO homolog assigned to the ammonia-oxidizing machinery; its specific reaction products in comammox remain qualified, rather than copied from Nitrosomonas assays.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A broad HAO-family match or NO-forming GO activity would not independently establish the exact comammox catalytic product. Retain the source-qualified protein identity without an exact function grounding.",
+            "gene_symbols": [
+              "hao"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0S4KTM8",
+                "protein_label": "Hydroxylamine dehydrogenase",
+                "gene_symbol": "hao",
+                "taxon_id": "NCBITaxon:1715989",
+                "taxon_label": "Candidatus Nitrospira inopinata",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000066284",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 33,
+                "sequence_version": 1,
+                "role": "N. inopinata HAO homolog detected during complete nitrification; product-level enzymology is not established here.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/nature16461",
+                    "snippet": "The single hao gene of Ca. N. inopinata encodes a predicted octaheme cytochrome",
+                    "notes": "Discovery of comammox identifies hao; Extended Data Figure 7 detects abundant HAO during ammonium oxidation. UniProt CUQ65042.1 links this annotated protein to N. inopinata. Its direct product was not established by this study."
                   }
                 ]
               }
@@ -146924,16 +147048,114 @@
         ],
         "edges": [
           {
-            "subject": "complete_ammonia_oxidation_process",
+            "subject": "ammonia_oxidation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "ammonia",
+            "description": "Ammonia supplies the reduced nitrogen substrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature23679",
+                "snippet": "total ammonium (NH3 + NH4+) and NO2- oxidation",
+                "notes": "Main text, kinetic measurements: substrate additions drive oxygen consumption in the pure N. inopinata culture. The graph names NH3 while the assay measures total ammonium."
+              }
+            ]
+          },
+          {
+            "subject": "ammonia_oxidation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "nitrite",
+            "description": "Nitrite is the aggregate ammonia-oxidation output, not a claimed direct HAO product.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature16461",
+                "snippet": "A transient accumulation of nitrite (up to 30% of the added ammonium)",
+                "notes": "Full nitrification, Figure 2a-c: transient nitrite accompanies ammonium conversion and is later consumed. This is a whole-cell pathway claim, not purified-enzyme product identification."
+              }
+            ]
+          },
+          {
+            "subject": "aerobic_nitrite_oxidation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nitrite",
+            "description": "Nitrite is oxidized in the second stage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature23679",
+                "snippet": "The stoichiometry of NO2- and O2 consumption was 2:1",
+                "notes": "Main text, nitrite oxidation kinetics and Figure 2: oxygen-dependent nitrite utilization by the pure culture."
+              }
+            ]
+          },
+          {
+            "subject": "aerobic_nitrite_oxidation",
             "predicate": "has output",
             "predicate_id": "RO:0002234",
             "object": "complete_ammonia_oxidation_nitrate",
-            "description": "Complete ammonia oxidation in a single organism oxidizes ammonia completely to nitrate.",
+            "description": "Nitrite oxidation produces nitrate.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nature16459",
-                "snippet": "Complete oxidation of ammonia to nitrate in one organism (complete ammonia oxidation; comammox) is energetically feasible",
-                "notes": "van Kessel et al. establish that complete oxidation of ammonia to nitrate in one organism (comammox) is energetically feasible."
+                "reference": "DOI:10.1038/nature16461",
+                "snippet": "Ca. N. inopinata stoichiometrically oxidized nitrite to nitrate",
+                "notes": "Full nitrification, Figure 2e: nitrite-fed incubations demonstrate conversion; continued growth on nitrite alone was not established."
+              }
+            ]
+          },
+          {
+            "subject": "ammonia_oxidation",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "complete_ammonia_oxidation_process",
+            "description": "Ammonia oxidation is one component of the complete route.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-019-09790-x",
+                "snippet": "Ammonia (NH3) is oxidized via hydroxylamine (NH2OH) to nitrite (NO2\u2212)",
+                "notes": "Introduction provides the pathway-level relationship; this is contextual synthesis in a primary study, supported for N. inopinata by the cited whole-cell experiments."
+              }
+            ]
+          },
+          {
+            "subject": "aerobic_nitrite_oxidation",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "complete_ammonia_oxidation_process",
+            "description": "Nitrite oxidation completes the route to nitrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-019-09790-x",
+                "snippet": "subsequently nitrite oxidation to nitrate (NO3\u2212) is catalyzed by nitrite oxidizing bacteria",
+                "notes": "Introduction separates the second stage. The source also explains that comammox combines the stages in one organism."
+              }
+            ]
+          },
+          {
+            "subject": "ammonia_monooxygenase",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "ammonia_oxidation",
+            "description": "AMO initiates the representative bacterial ammonia-oxidation branch; this edge does not claim AmoA alone completes it.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-019-09790-x",
+                "snippet": "hydroxylamine (formed from NH3 by the AMO in an oxygen-dependent manner)",
+                "notes": "Results, genomic potential: established AMO chemistry provides context; Daims 2015 identifies the corresponding comammox machinery and its expression. Comammox-specific assignment combines homology, expression, and whole-cell physiology."
+              }
+            ]
+          },
+          {
+            "subject": "nitrospira_nitrite_oxidoreductase",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aerobic_nitrite_oxidation",
+            "description": "NXR provides the representative nitrite-oxidizing enzyme system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature16461",
+                "snippet": "the key enzyme for nitrite oxidation, nitrite oxidoreductase (NXR)",
+                "notes": "Discovery of comammox assigns the NXR system; Full nitrification and Extended Data Figure 7 combine nitrite conversion with NXR expression. This is not a purified N. inopinata NXR assay."
               }
             ]
           },
@@ -146942,26 +147164,26 @@
             "predicate": "confers",
             "predicate_id": "METPO:2007700",
             "object": "complete_ammonia_oxidation_trait",
-            "description": "Energy conservation through complete oxidation of ammonia to nitrate in comammox Nitrospira confers the complete ammonia oxidation phenotype.",
+            "description": "The coupled oxidative route supports the phenotype in the assayed complete nitrifier.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/aem.01698-23",
-                "snippet": "The dominance of Nitrospira sp. BO4 could be explained by the ability of comammox to generate more energy through the complete oxidation of ammonia to nitrate",
-                "notes": "Ghimire-Kafle et al. report that comammox Nitrospira sp. BO4 generates energy through the complete oxidation of ammonia to nitrate."
+                "reference": "DOI:10.1038/nature23679",
+                "snippet": "Here we isolated the first pure culture of a comammox bacterium",
+                "notes": "Abstract and main-text nitrification kinetics: pure N. inopinata carries out both stages. This representative complete nitrifier does not make single-organism execution necessary for the broader nitrification class."
               }
             ]
           },
           {
-            "subject": "ammonia_monooxygenase_amoa",
-            "predicate": "is causal agent in",
-            "predicate_id": "RO:0002608",
-            "object": "complete_ammonia_oxidation_process",
-            "description": "Comammox ammonia monooxygenase subunit A (AmoA) is a causal agent in the initial ammonia-oxidation step of complete ammonia oxidation to nitrate.",
+            "subject": "comammox_hydroxylamine_dehydrogenase",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "ammonia_oxidation",
+            "description": "HAO is assigned to the comammox ammonia-oxidation module from homology and expression, with product-level uncertainty.",
             "evidence": [
               {
                 "reference": "DOI:10.1038/nature16461",
-                "snippet": "The genome of this chemolithoautotrophic organism encodes the pathways both for ammonia and nitrite oxidation, which are concomitantly activated during growth by ammonia oxidation to nitrate. Genes affiliated with the phylogenetically distinct ammonia monooxygenase and hydroxylamine dehydrogenase genes of Nitrospira are present in many environments and were retrieved on Nitrospira-contigs in new metagenomes from engineered systems.",
-                "notes": "Daims et al. demonstrate that the Candidatus Nitrospira inopinata ammonia monooxygenase and nitrite-oxidation pathways are concomitantly activated during growth by ammonia oxidation to nitrate."
+                "snippet": "NXR, HAO, and AmoB were among the 50 most abundant proteins",
+                "notes": "Full nitrification, Extended Data Figure 7, combined with the hao locus assignment: an inferred pathway contribution, not a knockout, purified-enzyme assay, or direct HAO-to-nitrite reaction."
               }
             ]
           }
@@ -159694,7 +159916,7 @@
     "definition": "A biological process in which ammonia is oxidized to nitrite (ammonia oxidation) and nitrite is oxidized to nitrate (nitrite oxidation), in two steps.",
     "trait_category": "METABOLISM",
     "term_kind": "CLASS",
-    "mapping_status": "SEEDED",
+    "mapping_status": "PROPOSED",
     "parent_traits": [
       "METPO:1000630"
     ],
@@ -159717,6 +159939,13 @@
         "curator": "claude",
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (nitrification-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T08:33:17Z",
+        "curator": "codex",
+        "action": "CURATED_CAUSAL_GRAPH",
+        "changes": "Added a two-stage nitrification graph",
         "llm_assisted": true
       }
     ],
@@ -159742,7 +159971,7 @@
         "discussion_id": "nitrification-causal-graph-source-gap",
         "prompt": "Add a second independent evidence snippet covering ammonia monooxygenase / hydroxylamine oxidoreductase and nitrite oxidoreductase steps plus a strain-matched canonical example before constructing causal_graphs.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
           "causal_graphs"
         ],
@@ -159756,7 +159985,293 @@
             "snippet": "nitrification proceeds as a two-step process, involving the oxidation of ammonia to nitrite and the oxidation of nitrite to nitrate",
             "explanation": "Existing record-level evidence supports the trait definition and diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme quotes and strain-matched UniProtKB protein accessions needed for a connected causal graph."
           }
+        ],
+        "resolved_date": "2026-12-10",
+        "resolution_note": "Added a source-bounded mechanistic graph of the two oxidation stages with N. inopinata canonical and taxon-paired AMO/NXR examples. Distinct primary-source snippets support flux and enzyme assignments. Product-level HAO/NO enzymology is explicitly qualified; no single bacterial enzyme complement is asserted for every nitrifier."
+      },
+      {
+        "discussion_id": "nitrification-comammox-intermediate-enzymology",
+        "prompt": "Resolve comammox HAO products and the NO-to-nitrite catalyst before adding individual catalytic edges.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#nitrification_coupled_oxidation"
+        ],
+        "rationale": "Kits et al. 2019 infers a likely NO-forming comammox HAO from homology and reports NO-scavenger sensitivity, but explicitly calls for protein characterization. PTIO inhibition has alternative cytotoxic explanations. The present graph therefore retains an aggregate ammonia-to-nitrite process and does not assign a direct HAO product or invent a nitric oxide oxidoreductase accession. This limitation applies to the representative Nitrospira branch, not to every nitrification lineage.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "evidence": [
+          {
+            "reference": "DOI:10.1038/s41467-019-09790-x",
+            "supports": "PARTIAL",
+            "snippet": "physiological experiments as well as protein purification and characterization are clearly required",
+            "explanation": "Results, genomic potential: source explicitly distinguishes predicted NO metabolism from established protein function."
+          }
         ]
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "nitrification_coupled_oxidation",
+        "title": "Coupled oxidation stages in complete nitrification",
+        "description": "Ammonia oxidation feeds nitrite into aerobic nitrite oxidation; source-qualified Nitrospira enzyme examples connect the two stages to the trait.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Stage-level nitrification model with N. inopinata as a representative complete nitrifier. Nitrification also occurs through separate ammonia- and nitrite-oxidizing organisms; this graph does not make the Nitrospira enzyme complement universal. Whole-cell flux and purified-culture kinetics establish the route; enzyme assignments use genome homology plus expression. Ammonia oxidation aggregates hydroxylamine and subsequent reactions. Kits et al. 2019 supports an NO role but qualifies the comammox HAO product and the NO-to-nitrite catalyst. No direct HAO-to-nitrite edge, universal protein requirement, or claim of sustained N. inopinata growth on nitrite alone is made.",
+        "nodes": [
+          {
+            "node_id": "nitrification_trait",
+            "label": "nitrification",
+            "node_type": "TRAIT",
+            "description": "Organism-level phenotype represented by this record.",
+            "grounding": "METPO:1005001"
+          },
+          {
+            "node_id": "nitrification_process",
+            "label": "nitrification process",
+            "node_type": "PATHWAY",
+            "description": "Coupled ammonia oxidation and aerobic nitrite oxidation to nitrate. The two stages can occur in different organisms or in a complete nitrifier."
+          },
+          {
+            "node_id": "ammonia_oxidation",
+            "label": "ammonia oxidation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Here scoped to the aggregate aerobic conversion of ammonia to nitrite; it includes hydroxylamine metabolism and does not assign an experimentally unresolved NO-oxidizing enzyme.",
+            "grounding": "GO:0019329"
+          },
+          {
+            "node_id": "aerobic_nitrite_oxidation",
+            "label": "aerobic respiration, using nitrite as electron donor",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Oxygen-dependent nitrite oxidation to nitrate.",
+            "grounding": "GO:0019332"
+          },
+          {
+            "node_id": "ammonia",
+            "label": "ammonia",
+            "node_type": "CHEMICAL",
+            "description": "NH3 substrate supplied in experiments as total ammonium (NH3 plus NH4+).",
+            "grounding": "CHEBI:16134"
+          },
+          {
+            "node_id": "nitrite",
+            "label": "nitrite",
+            "node_type": "CHEMICAL",
+            "description": "Intermediate linking the two oxidation stages.",
+            "grounding": "CHEBI:16301"
+          },
+          {
+            "node_id": "nitrate",
+            "label": "nitrate",
+            "node_type": "CHEMICAL",
+            "description": "Terminal product of complete nitrification.",
+            "grounding": "CHEBI:17632"
+          },
+          {
+            "node_id": "ammonia_monooxygenase",
+            "label": "ammonia monooxygenase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Ammonia-monooxygenating enzyme function; N. inopinata AmoA exemplifies one component of the multisubunit enzyme. This bacterial branch does not specify archaeal machinery.",
+            "grounding": "GO:0018597",
+            "gene_symbols": [
+              "amoA",
+              "amoB",
+              "amoC"
+            ],
+            "operon": "amoCAB",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0S4KUL9",
+                "protein_label": "Ammonia monooxygenase, subunit A",
+                "gene_symbol": "amoA",
+                "taxon_id": "NCBITaxon:1715989",
+                "taxon_label": "Candidatus Nitrospira inopinata",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000066284",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 22,
+                "sequence_version": 1,
+                "role": "AmoA subunit of N. inopinata AMO; source-supported component assignment, not an isolated catalytic unit.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/nature16461",
+                    "snippet": "The three AMO subunits alpha (AmoA), beta (AmoB), and gamma (AmoC)",
+                    "notes": "Discovery of comammox, Figure 1 and Extended Data Figure 3: amoCAB is identified in the N. inopinata genome. Full nitrification section and Extended Data Figure 7 report expression during nitrification. UniProt links CUQ66826.1 to this AmoA component; this is not a purified-AmoA catalysis experiment and the accession is not the full AMO."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "nitrospira_nitrite_oxidoreductase",
+            "label": "Nitrospira nitrite oxidoreductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Periplasmic NXR enzyme system in the representative Nitrospira branch.",
+            "gene_symbols": [
+              "nxrA",
+              "nxrB"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The inspected NxrA InterPro entries cover broad molybdopterin oxidoreductases or domains, not this complete nitrite-oxidizing complex. GO:0019332 grounds its process, not the enzyme. No exact complex term is asserted.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0S4KRS1",
+                "protein_label": "Nitrite oxidoreductase, alpha subunit",
+                "gene_symbol": "nxrA",
+                "taxon_id": "NCBITaxon:1715989",
+                "taxon_label": "Candidatus Nitrospira inopinata",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000066284",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 31,
+                "sequence_version": 1,
+                "role": "NxrA alpha component of N. inopinata NXR, not the complete NXR complex.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/nature16461",
+                    "snippet": "the nxrA and nxrB genes coding for the subunits alpha and beta",
+                    "notes": "Discovery of comammox identifies the periplasmic NXR components; full nitrification section reports NXR expression and nitrite-to-nitrate conversion. UniProt CUQ65854.1 identifies NxrA. The alpha subunit is an example of a component, not the entire complex."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "subject": "ammonia_oxidation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "ammonia",
+            "description": "Ammonia supplies the reduced nitrogen substrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature23679",
+                "snippet": "total ammonium (NH3 + NH4+) and NO2- oxidation",
+                "notes": "Main text, kinetic measurements: substrate additions drive oxygen consumption in the pure N. inopinata culture. The graph names NH3 while the assay measures total ammonium."
+              }
+            ]
+          },
+          {
+            "subject": "ammonia_oxidation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "nitrite",
+            "description": "Nitrite is the aggregate ammonia-oxidation output, not a claimed direct HAO product.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature16461",
+                "snippet": "A transient accumulation of nitrite (up to 30% of the added ammonium)",
+                "notes": "Full nitrification, Figure 2a-c: transient nitrite accompanies ammonium conversion and is later consumed. This is a whole-cell pathway claim, not purified-enzyme product identification."
+              }
+            ]
+          },
+          {
+            "subject": "aerobic_nitrite_oxidation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nitrite",
+            "description": "Nitrite is oxidized in the second stage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature23679",
+                "snippet": "The stoichiometry of NO2- and O2 consumption was 2:1",
+                "notes": "Main text, nitrite oxidation kinetics and Figure 2: oxygen-dependent nitrite utilization by the pure culture."
+              }
+            ]
+          },
+          {
+            "subject": "aerobic_nitrite_oxidation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "nitrate",
+            "description": "Nitrite oxidation produces nitrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature16461",
+                "snippet": "Ca. N. inopinata stoichiometrically oxidized nitrite to nitrate",
+                "notes": "Full nitrification, Figure 2e: nitrite-fed incubations demonstrate conversion; continued growth on nitrite alone was not established."
+              }
+            ]
+          },
+          {
+            "subject": "ammonia_oxidation",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "nitrification_process",
+            "description": "Ammonia oxidation is one component of the complete route.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-019-09790-x",
+                "snippet": "Ammonia (NH3) is oxidized via hydroxylamine (NH2OH) to nitrite (NO2\u2212)",
+                "notes": "Introduction provides the pathway-level relationship; this is contextual synthesis in a primary study, supported for N. inopinata by the cited whole-cell experiments."
+              }
+            ]
+          },
+          {
+            "subject": "aerobic_nitrite_oxidation",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "nitrification_process",
+            "description": "Nitrite oxidation completes the route to nitrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-019-09790-x",
+                "snippet": "subsequently nitrite oxidation to nitrate (NO3\u2212) is catalyzed by nitrite oxidizing bacteria",
+                "notes": "Introduction separates the second stage. The source also explains that comammox combines the stages in one organism."
+              }
+            ]
+          },
+          {
+            "subject": "ammonia_monooxygenase",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "ammonia_oxidation",
+            "description": "AMO initiates the representative bacterial ammonia-oxidation branch; this edge does not claim AmoA alone completes it.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-019-09790-x",
+                "snippet": "hydroxylamine (formed from NH3 by the AMO in an oxygen-dependent manner)",
+                "notes": "Results, genomic potential: established AMO chemistry provides context; Daims 2015 identifies the corresponding comammox machinery and its expression. Comammox-specific assignment combines homology, expression, and whole-cell physiology."
+              }
+            ]
+          },
+          {
+            "subject": "nitrospira_nitrite_oxidoreductase",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aerobic_nitrite_oxidation",
+            "description": "NXR provides the representative nitrite-oxidizing enzyme system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature16461",
+                "snippet": "the key enzyme for nitrite oxidation, nitrite oxidoreductase (NXR)",
+                "notes": "Discovery of comammox assigns the NXR system; Full nitrification and Extended Data Figure 7 combine nitrite conversion with NXR expression. This is not a purified N. inopinata NXR assay."
+              }
+            ]
+          },
+          {
+            "subject": "nitrification_process",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "nitrification_trait",
+            "description": "The coupled oxidative route supports the phenotype in the assayed complete nitrifier.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature23679",
+                "snippet": "Here we isolated the first pure culture of a comammox bacterium",
+                "notes": "Abstract and main-text nitrification kinetics: pure N. inopinata carries out both stages. This representative complete nitrifier does not make single-organism execution necessary for the broader nitrification class."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:1715989",
+        "taxon_label": "Candidatus Nitrospira inopinata",
+        "note": "N. inopinata, first enriched by Daims et al. 2015 and isolated as a pure culture by Kits et al. 2017, oxidizes ammonia via nitrite to nitrate. UniProt retains the Candidatus taxon label. The pure-culture paper supports phenotype occurrence independently of annotation.",
+        "reference": "DOI:10.1038/nature23679"
       }
     ]
   },
