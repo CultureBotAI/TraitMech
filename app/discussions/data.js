@@ -11525,6 +11525,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/rosette_cell_arrangement.html#rosette-cell-arrangement-mechanism-scope"
  },
  {
+  "discussion_id": "swarming-lineage-surface-and-sensing-boundaries",
+  "prompt": "Extend swarming mechanisms by lineage and resolve extracellular-response and surface-condition effects.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "swarming motility",
+  "source_id": "traitmech:000062",
+  "source_file": "swarming_motility.yaml",
+  "attaches_to": [
+   "causal_graphs#swarming_hyperflagellation_surfactant"
+  ],
+  "rationale": "This graph covers a representative PA14 mechanism. Proteus hyperflagellation, other bacterial surfactants and direct quorum-sensing regulation require separate source-backed branches. The RhlB/RhlC biosynthetic steps, export, exact mixture composition and SadB-linked sensing chemistry are not resolved by the represented colony assays. Gel-dependent spreading cannot be assigned canonical swarming solely by colony expansion. Preserve these boundaries rather than requiring HAAs, rhamnolipids, SadB or a particular tendril pattern in every swarming bacterium.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/swarming_motility.html#swarming-lineage-surface-and-sensing-boundaries"
+ },
+ {
   "discussion_id": "swimming-motility-scope-and-assays",
   "prompt": "Keep liquid propulsion distinct from surface movement and passive displacement.",
   "kind": "CURATION_TODO",
@@ -18563,9 +18582,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 932,
- "total_knowledge_gaps": 587,
- "total_source_entries": 645,
+ "total_discussions": 933,
+ "total_knowledge_gaps": 588,
+ "total_source_entries": 646,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

@@ -202919,135 +202919,347 @@
         "taxon_label": "Proteus mirabilis",
         "note": "Historical/diagnostic swarming model (bulls-eye colonies; hyper-flagellated swarmer cells).",
         "reference": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10671106/"
+      },
+      {
+        "taxon_id": "NCBITaxon:208963",
+        "taxon_label": "Pseudomonas aeruginosa UCBPP-PA14",
+        "note": "Representative primary model for the condition-bounded graph: flagellin, surfactant-pathway and gel-comparison assays. Alternative-gel spreading is not automatically classified as canonical swarming.",
+        "reference": "DOI:10.3390/biom11101468"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "swarming_hyperflagellation_surfactant",
-        "title": "Swarming motility via hyperflagellation and surfactant secretion",
-        "description": "Evidence-backed causal sketch linking flagellar hyperflagellation and wetting-surfactant secretion to multicellular surface swarming.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "title": "PA14 swarming: precursor production, wetting and conditional pattern control",
+        "description": "A representative Pseudomonas pathway separates RhlA-dependent HAA production and flagellar movement from rhamnolipid-associated inhibition and SadB-dependent pattern responses.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Representative P. aeruginosa UCBPP-PA14 mechanism, assembled from purified PA14-derived RhlA assays, PA14 genetic/chemical colony experiments and PA14 gel-comparison experiments. This is not a universal hyperflagellation or quorum-sensing program. Caiazza et al. use M8 0.5% agar with controlled preparation; Morin and Deziel compare M9DCAA with 0.5% agar, 0.5% carrageenan or 0.1% gellan gum. Spreading on alternative gels is explicitly not classified as canonical swarming. HAA chemical identity is established in separate biochemical experiments; anthrone TLC in the colony study does not detect sugarless HAAs. Rhamnolipid preparations contain mixtures, and SadB-dependent responses do not establish direct ligand binding. Individual edges are conditional contributions, not sufficiency of isolated components.",
         "nodes": [
           {
             "node_id": "swarming_trait",
             "label": "swarming motility",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000062",
-            "description": "Flagella-dependent multicellular surface motility."
+            "description": "Flagella-dependent collective surface motility represented here by PA14 colony assays.",
+            "grounding": "traitmech:000062"
           },
           {
-            "node_id": "bacterial_flagellum",
-            "label": "bacterial-type flagellum",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "grounding": "GO:0009288",
-            "description": "Helical proteinaceous locomotory organelle (hyperflagellation under swarming)."
+            "node_id": "rhla",
+            "label": "HAA synthase RhlA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "RhlA protein that forms the lipid precursor from hydroxyacyl-ACP substrates.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Live InterPro IPR000073 is an alpha/beta-hydrolase domain, not an exact identifier for the full RhlA protein. Native sequence examples remain separate from taxon-agnostic node identity.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0H2ZE72",
+                "protein_label": "HAA synthase RhlA",
+                "gene_symbol": "rhlA",
+                "taxon_id": "NCBITaxon:208963",
+                "taxon_label": "Pseudomonas aeruginosa (strain UCBPP-PA14)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000000653",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 37,
+                "sequence_version": 1,
+                "role": "Native UCBPP-PA14 RhlA reference. Zhu and Rock amplified rhlA from PA14 and assayed an N-terminal His-tagged recombinant protein in E. coli BL21(DE3); this accession denotes the native protein, not that construct. The source directly establishes catalysis, while the database supplies native identity. Its submission label Rhamnosyltransferase chain A is not used to assign a rhamnosyl-transfer reaction to RhlA.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.00080-08",
+                    "snippet": "rhlA from strain PA14",
+                    "notes": "Methods, cloning paragraph and enzyme assays: PA14 template, heterologous expression, purified tagged enzyme and component controls. The UniProt entry is unreviewed."
+                  }
+                ]
+              }
+            ]
           },
           {
-            "node_id": "surfactant",
-            "label": "wetting surfactant",
+            "node_id": "hydroxyacyl_acp",
+            "label": "beta-hydroxyacyl-ACP substrate pool",
             "node_type": "CHEMICAL",
-            "description": "Secreted surfactant lowering surface tension to support spreading."
+            "description": "ACP-linked fatty-acid intermediates used by purified RhlA; the tested C10 substrate has the highest activity among C8, C10 and C12 substrates. This pool is not free fatty acid or acyl-CoA."
           },
           {
-            "node_id": "flagellar_motility",
-            "label": "bacterial flagellum-dependent cell motility",
+            "node_id": "haa_synthesis",
+            "label": "RhlA-dependent HAA synthesis",
             "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0071973",
-            "description": "Swimming/swarming motility driven by flagellar rotation."
+            "description": "Formation of hydroxyalkanoyloxy alkanoate lipid precursors from hydroxyacyl-ACP, established with a coupled substrate-generation assay and purified RhlA."
           },
           {
-            "node_id": "quorum_sensing",
-            "label": "quorum sensing",
+            "node_id": "haa",
+            "label": "hydroxyalkanoyloxy alkanoates",
+            "node_type": "CHEMICAL",
+            "description": "Sugarless HAA lipid precursors, distinct from mono- and dirhamnolipids; the source studies contain chain-length mixtures."
+          },
+          {
+            "node_id": "surface_wetting",
+            "label": "HAA-associated surface wetting",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cell-density signaling that regulates production of swarming-associated wetting surfactants.",
-            "grounding": "GO:0009372"
+            "description": "A permissive surfactant contribution to spreading on the tested agar. Drop-collapse assays support surface activity; they do not directly measure all colony-scale surface forces."
+          },
+          {
+            "node_id": "flic",
+            "label": "Flagellin FliC",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Flagellar filament subunit required for PA14 surface movement in the tested conditions.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Live IPR001029 is the N-terminal domain, not a whole-protein identifier. The native PA14 example does not stand for an assembled flagellum or a universal hyperflagellated state.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0H2Z7X1",
+                "protein_label": "Flagellin FliC",
+                "gene_symbol": "fliC",
+                "taxon_id": "NCBITaxon:208963",
+                "taxon_label": "Pseudomonas aeruginosa (strain UCBPP-PA14)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000000653",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 45,
+                "sequence_version": 1,
+                "role": "Native UCBPP-PA14 flagellin reference for the PA14 parent used by Morin and Deziel. It is not the deletion allele; the deletion phenotype establishes a contribution to movement, not sufficient activity of isolated flagellin.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.3390/biom11101468",
+                    "snippet": "depends on the flagellum",
+                    "notes": "Results, Figure 3 and Table 1: PA14 fliC deletion prevents spreading on all three tested gel formulations; swimming was checked to validate the mutant. Native sequence identity comes independently from the unreviewed UniProt entry."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "rhamnolipid_preparation",
+            "label": "rhamnolipid-containing extracellular preparations",
+            "node_type": "CHEMICAL",
+            "description": "WT or rhlC spent-medium preparations and extracted WT rhamnolipid mixtures used in colony assays. Composition, concentration and delivery differ; this node does not denote a pure ligand."
+          },
+          {
+            "node_id": "sadb",
+            "label": "SadB response-associated protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Protein implicated by mutation and complementation in responses to extracellular swarm-modulating preparations.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The experimentally supported identity is the SadB protein. No receptor family, direct ligand-binding activity or exact experimental allele accession is inferred from colony behavior."
+          },
+          {
+            "node_id": "rhamnolipid_response",
+            "label": "SadB-dependent swarm-modulation response",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Operational response to neighboring colonies or extracellular preparations; the underlying sensing and signal-transduction steps are unresolved here."
+          },
+          {
+            "node_id": "swarm_patterning",
+            "label": "swarm tendril patterning",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Formation and maintenance of tendrils and cell-free regions. Patterning is distinct from the ability to move outward at all."
+          },
+          {
+            "node_id": "surface_formulation",
+            "label": "surface and medium formulation",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Gel identity, concentration, hydration, medium and plate preparation. Alternative gel concentrations in the comparison are not physically matched substrates."
           },
           {
             "node_id": "swarm_expansion",
-            "label": "swarm expansion",
+            "label": "PA14 collective surface expansion",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Outward dendritic spreading of a multicellular swarm across a surface."
+            "description": "Outward surface movement in the tested PA14 swarm assays, distinguished from a merely spreading colony or from a specific tendril shape."
           }
         ],
         "edges": [
           {
-            "subject": "bacterial_flagellum",
-            "predicate": "confers",
-            "object": "swarming_trait",
-            "description": "Hyperflagellation provides the propulsive machinery for swarming.",
+            "subject": "rhla",
+            "predicate": "enables",
+            "object": "haa_synthesis",
+            "description": "Purified RhlA catalyzes HAA formation when its ACP-linked substrate is supplied.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro2405",
-                "notes": "Kearns defines swarming via increased flagella per cell."
+                "reference": "DOI:10.1128/JB.00080-08",
+                "snippet": "purified RhlA",
+                "notes": "Results and Figure 4: the HAA band depends on RhlA and substrate generation; enzyme purification and intact mass are described separately. This is a tagged recombinant enzyme assay, not direct observation of intracellular flux in a swarming colony."
+              }
+            ],
+            "predicate_id": "biolink:enables"
+          },
+          {
+            "subject": "hydroxyacyl_acp",
+            "predicate": "contributes to",
+            "object": "haa_synthesis",
+            "description": "ACP-linked hydroxyacyl chains supply the substrate for the represented reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00080-08",
+                "snippet": "\u03b2-hydroxydecanoyl-ACP substrate",
+                "notes": "Methods and Results: the coupled assay generates the ACP-linked substrate. The tested CoA-linked analogue does not yield detectable HAA even at higher RhlA concentration; ancillary in vivo routes are not globally excluded."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "haa_synthesis",
+            "predicate": "produces",
+            "object": "haa",
+            "description": "The reaction yields HAA lipid precursors.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00080-08",
+                "snippet": "HAA formed in vitro",
+                "notes": "Results and Figure 4: product comigrates with extracellular HAA, whose identity is supported by MS, hydrolysis and GC. Chain-length preference is not absolute specificity, and this edge does not describe export."
+              }
+            ]
+          },
+          {
+            "subject": "haa",
+            "predicate": "contributes to",
+            "object": "surface_wetting",
+            "description": "HAA-containing material contributes surface activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.21.7351-7361.2005",
+                "snippet": "surface-wetting properties",
+                "notes": "Results and Figure 4A: the HAA-retaining rhlB mutant has drop-collapse activity while rhlA does not. The anthrone TLC assay cannot detect HAAs, so chemical assignment draws on pathway genetics and separate biochemical evidence."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "surface_wetting",
+            "predicate": "contributes to",
+            "object": "swarm_expansion",
+            "description": "Surface activity is a permissive contribution to PA14 expansion on the tested agar.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.21.7351-7361.2005",
+                "snippet": "able to swarm",
+                "notes": "Results and Figure 4B: rhlB and rhlC mutants expand, whereas rhlA does not under the specified M8 agar conditions. The wetting interpretation is supported by drop-collapse phenotypes but is not a measurement of friction or sufficient movement without flagella. Alternative gels limit generalization."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "flic",
+            "predicate": "contributes to",
+            "object": "swarm_expansion",
+            "description": "Functional flagellin contributes to surface movement in the tested PA14 system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/biom11101468",
+                "snippet": "depends on the flagellum",
+                "notes": "Results and Figure 3: fliC deletion lacks movement on agar, carrageenan and gellan gum. This establishes a requirement for the flagellar branch under those conditions, not motor energetics, hyperflagellation or a complete mechanism from isolated FliC."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rhamnolipid_preparation",
+            "predicate": "modulates",
+            "object": "swarm_patterning",
+            "description": "Rhamnolipid-associated products alter tendril organization.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.21.7351-7361.2005",
+                "snippet": "patterning of swarming",
+                "notes": "Results and Figure 4B-C: rhlB/rhlC mutants retain expansion with altered tendrils and cell-free areas. Spent-medium comparisons support a role for rhamnolipids; a spatial concentration gradient was proposed rather than directly quantified."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "sadb",
+            "predicate": "contributes to",
+            "object": "rhamnolipid_response",
+            "description": "SadB function contributes to the response to extracellular swarm-modulating material.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.21.7351-7361.2005",
+                "snippet": "complemented the swarming phenotype",
+                "notes": "Results and Figure 5: sadB disruption alters avoidance and inhibition; plasmid complementation restores the tested pattern. Surfactant production was reported retained, with TLC/drop-collapse results not shown. This does not identify SadB as a direct receptor."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rhamnolipid_preparation",
+            "predicate": "contributes to",
+            "object": "rhamnolipid_response",
+            "description": "Extracellular preparations provide the experimentally tested stimulus context.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.21.7351-7361.2005",
+                "snippet": "extracellular swarm-modulating factors",
+                "notes": "Results and Figure 5C: WT and sadB cells differ on pre-established zones, WT spent medium and extracted rhamnolipids. Preparations are mixtures and the sensing route remains unresolved."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rhamnolipid_response",
+            "predicate": "modulates",
+            "object": "swarm_patterning",
+            "description": "The SadB-associated response changes tendril direction and spacing.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.21.7351-7361.2005",
+                "snippet": "broader tendrils",
+                "notes": "Results and Figure 5A-B: sadB cells form broader patterns and approach colonies that WT tendrils avoid. Shorter tendrils toward flgK indicate residual effects; the response is not an all-or-none direct ligand-binding assay."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "swarm_patterning",
+            "predicate": "modulates",
+            "object": "swarm_expansion",
+            "description": "Tendril organization changes where a moving colony occupies the surface.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.21.7351-7361.2005",
+                "snippet": "regions between tendrils",
+                "notes": "Results and Figure 4B: pattern mutants colonize areas that remain sparsely occupied in WT. This spatial organization does not imply that a WT tendril pattern is necessary for all surface movement."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "rhamnolipid_preparation",
+            "predicate": "inhibits",
+            "object": "swarm_expansion",
+            "description": "Some externally supplied preparations inhibit WT expansion under the tested conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.21.7351-7361.2005",
+                "snippet": "inhibited swarming",
+                "notes": "Results and Figures 3-4: WT extracts and rhlC spent medium inhibit, whereas rhlA/rhlB spent medium does not. The comparisons use defined additions such as 7.5% spent medium; inhibition is not a universal effect of every rhamnolipid concentration or chemical species."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "surface_formulation",
+            "predicate": "modulates",
+            "object": "swarm_expansion",
+            "description": "The physical and nutritional assay context changes which contributions are required for spreading.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/biom11101468",
+                "snippet": "other gelling agents",
+                "notes": "Results and Figure 2: rhlA spreads on alternative gels despite its agar defect. Agar/carrageenan/gellan concentrations, drying and medium differ; the authors leave classification of the alternative spreading phenotype uncertain. The result bounds the HAA requirement rather than establishing universal surfactant independence."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "swarm_expansion",
+            "predicate": "confers",
+            "object": "swarming_trait",
+            "description": "The coordinated PA14 agar-assay phenotype instantiates this representative swarming mechanism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/biom11101468",
+                "snippet": "swarming motility",
+                "notes": "PA14 agar controls and biosurfactant/flagellin comparisons anchor the representative trait. Alternative-gel spreading is not automatically assigned the same mechanistic classification, and Proteus hyperflagellation is outside this graph."
               }
             ],
             "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "surfactant",
-            "predicate": "confers",
-            "object": "swarming_trait",
-            "description": "Secreted wetting surfactant supports multicellular surface spreading.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2405",
-                "notes": "Kearns defines swarming via surfactant secretion accompanying hyperflagellation."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "swarming_trait",
-            "predicate": "participates in",
-            "object": "flagellar_motility",
-            "description": "Swarming is a flagella-driven surface-motility mode.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev.micro.57.030502.091014",
-                "notes": "Harshey places swarming among the surface-motility modes of bacteria."
-              }
-            ],
-            "predicate_id": "biolink:participates_in"
-          },
-          {
-            "subject": "quorum_sensing",
-            "predicate": "positively regulates",
-            "object": "surfactant",
-            "description": "Quorum sensing controls production of wetting surfactants (HAAs/rhamnolipids) required for swarm development.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1063/5.0128140",
-                "notes": "Bru et al. 2023 review: QS regulates HAA and rhamnolipid production needed for swarm development."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "surfactant",
-            "predicate": "positively regulates",
-            "object": "swarm_expansion",
-            "description": "Secreted wetting surfactants are required for normal swarm expansion and tendril formation; surfactant-deficient mutants fail to expand.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1063/5.0128140",
-                "notes": "Bru et al. 2023: mutants defective in rhamnolipid production are deficient in swarm expansion and fail to form tendrils."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "bacterial_flagellum",
-            "predicate": "positively regulates",
-            "object": "swarm_expansion",
-            "description": "Flagellar activity, alongside surfactant production, is essential for dendritic swarm expansion.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1063/5.0128140",
-                "notes": "Bru et al. 2023: two activities are essential for forming dendritic swarms - surfactant production and flagellar activity."
-              }
-            ],
-            "predicate_id": "RO:0002213"
           }
         ]
       }
@@ -203108,6 +203320,27 @@
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1038/nrmicro2405 (Kearns 2010 Europe PMC abstract, ACT-C10S4-DEF-SRC-013) to record-level evidence[0] to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-013 in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T11:10:16Z",
+        "curator": "codex",
+        "action": "REVISE_CONDITIONAL_SWARMING_MECHANISM",
+        "changes": "Replaced the generic review-led sketch with a primary-evidence PA14 graph separating RhlA-dependent HAA production, wetting, flagellin-dependent movement, rhamnolipid-associated patterning/inhibition and SadB-dependent responses. Added native PA14 RhlA/FliC examples and a PA14 canonical anchor; made strain, chemical-mixture and surface-condition limits explicit. Preserved the definition, record-level evidence, prior Proteus example and mapping status.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "swarming-lineage-surface-and-sensing-boundaries",
+        "prompt": "Extend swarming mechanisms by lineage and resolve extracellular-response and surface-condition effects.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "This graph covers a representative PA14 mechanism. Proteus hyperflagellation, other bacterial surfactants and direct quorum-sensing regulation require separate source-backed branches. The RhlB/RhlC biosynthetic steps, export, exact mixture composition and SadB-linked sensing chemistry are not resolved by the represented colony assays. Gel-dependent spreading cannot be assigned canonical swarming solely by colony expansion. Preserve these boundaries rather than requiring HAAs, rhamnolipids, SadB or a particular tendril pattern in every swarming bacterium.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "attaches_to": [
+          "causal_graphs#swarming_hyperflagellation_surfactant"
+        ]
       }
     ]
   },
