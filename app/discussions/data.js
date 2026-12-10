@@ -11761,18 +11761,22 @@ window.searchData = [
  },
  {
   "discussion_id": "rosette-cell-arrangement-mechanism-scope",
-  "prompt": "Keep organism-specific developmental and adhesion mechanisms separate.",
+  "prompt": "Resolve molecular activities and additional lineage-specific rosette mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "rosette cell arrangement",
   "source_id": "traitmech:000652",
   "source_file": "rosette_cell_arrangement.yaml",
-  "attaches_to": [],
-  "rationale": "The two primary studies support a shared morphological description, not one homologous developmental program. Wetzel et al.'s exclusion of aggregation concerns S. rosetta rosettes, whereas Fiebig describes polar adhesion in Caulobacter. Do not require clonal division or a bacterial holdfast for all rosettes. A causal graph is deferred pending separate organism-scoped perturbation and accession reviews, not because mechanisms are unknown. Holdfast-associated genes or predicted glycosyltransferases alone do not establish the observed arrangement. Quantitative shear, growth and cell-number thresholds are assay-specific. Additional bacterial canonical examples require strain-provenance and taxon verification; the CB15 evidence is retained without an unverified taxon row.",
+  "attaches_to": [
+   "causal_graphs#rosette_rosetteless_development"
+  ],
+  "rationale": "The added Rosetteless graph is bounded to S. rosetta developmental experiments and exact native reference identity. Direct ligand recognition, specific sugar binding, ECM crosslinking and secretion machinery remain unresolved in the selected studies. Wetzel2018 supports Jumble/Couscous genetic contributions and altered basal glycan staining, but specific glycosyltransferase substrates and direct Rosetteless glycosylation are hypotheses rather than measured reactions. Its Figure2 caption and Results also differ in the written direction of the Jumble amino-acid substitution, requiring adjudication before allele encoding. The final Combredet2025 paper, DOI10.1016/j.celrep.2025.116345, is a follow-up lead for independent knockouts and Hippo regulation; its published full text was not acquired, and its abstract is not used for graph edges. Caulobacter polar adhesion remains a distinct branch requiring its own perturbation and accession review. Shear, growth and cell-number thresholds are assay-specific, and the preserved hierarchy and canonical-example provenance are not re-adjudicated here.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.7554/eLife.04070"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/rosette_cell_arrangement.html#rosette-cell-arrangement-mechanism-scope"
  },
