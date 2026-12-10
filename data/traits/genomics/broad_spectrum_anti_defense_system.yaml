@@ -1,0 +1,155 @@
+identifier: traitmech:000750
+label: broad-spectrum anti-defense system
+definition: An anti-defense system in which a single phage or mobile genetic element
+  gene or module simultaneously inhibits, evades, or neutralizes multiple unrelated
+  prokaryotic antiviral defense system families.
+definition_source: DOI:10.1016/j.chom.2025.06.010
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: broad defense inhibitor
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1016/j.chom.2025.06.010
+- synonym_text: multi-defense anti-defense system
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1038/s41586-026-10934-5
+evidence:
+- reference: DOI:10.1016/j.chom.2025.06.010
+  snippet: two related broad defense inhibitors named Bdi1 and Bdi2 targeting four
+    defenses. A typical Pbunavirus encodes up to five known anti-defense genes, some
+    inhibiting four unrelated defense systems with distinct nucleic-acid-targeting
+    mechanisms.
+  notes: Establishes broad defense inhibitors (Bdi1/Bdi2) countering multiple unrelated
+    nucleic-acid-targeting defenses.
+- reference: DOI:10.1038/s41564-024-01851-2
+  snippet: Notably, JSS1_004 also phosphorylates other bacterial immune systems to
+    varying degrees, including CRISPR‒Cas, QatABCD, SIR2+HerA and DUF4297+HerA.
+  notes: Demonstrates broad multi-defense inactivation by the phage kinase JSS1_004
+    across five defense families.
+- reference: DOI:10.1038/s41586-026-10934-5
+  snippet: Moreover, by screening a large collection of E. coli strains, we provide
+    evidence of broad anti-defence abilities of T7K in nature, as counteracted strains
+    contain diverse bacterial defence systems.
+  notes: Establishes broad natural anti-defense capability of phage T7 kinase (T7K).
+canonical_examples:
+- taxon_id: NCBITaxon:10760
+  taxon_label: Escherichia phage T7
+  reference: DOI:10.1038/s41586-026-10934-5
+  note: Escherichia phage T7 encodes both T7K (broad phosphorylation-based anti-defense)
+    and Ocr (broad DNA-mimic counteracting Type I RM and BREX).
+- taxon_id: NCBITaxon:2972748
+  taxon_label: Salmonella phage JSS1
+  reference: DOI:10.1038/s41564-024-01851-2
+  note: Salmonella phage JSS1 encodes the broad-spectrum kinase JSS1_004 targeting
+    Dnd, CRISPR-Cas, QatABCD, SIR2+HerA, and DUF4297+HerA.
+causal_graphs:
+- graph_id: broad_spectrum_anti_defense_system_activity
+  title: Broad-spectrum anti-defense loci neutralize multiple unrelated host defenses
+  description: System-level sketch linking broad-spectrum anti-defense loci to multi-family
+    defense inactivation and broad-spectrum anti-defense system possession.
+  scope_status: NONMECHANISTIC
+  scope_notes: Groups broad-acting anti-defense systems (e.g., Bdi1/Bdi2, T7K, JSS1_004,
+    Ocr, NARP1, cross-family sponges) without implying one shared molecular mechanism.
+  nodes:
+  - node_id: broad_spectrum_anti_defense_system_locus
+    label: broad-spectrum anti-defense locus
+    node_type: GENETIC_ELEMENT
+    description: Phage or MGE gene or module active against multiple distinct bacterial
+      defense system families.
+  - node_id: multi_family_bacterial_defense_inactivation
+    label: simultaneous inactivation of multiple bacterial defense families
+    node_type: BIOLOGICAL_PROCESS
+    description: Counteraction of two or more unrelated prokaryotic antiviral defense
+      families by a single viral factor or pathway.
+  - node_id: broad_spectrum_anti_defense_system_trait
+    label: broad-spectrum anti-defense system
+    node_type: TRAIT
+    description: Possession of a genome-encoded broad-spectrum anti-defense system.
+    grounding: traitmech:000750
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: phage_defense_system_trait
+    label: phage defense system
+    node_type: TRAIT
+    description: Possession of one or more genome-encoded immune systems that inhibit
+      bacteriophage infection.
+    grounding: traitmech:000209
+  edges:
+  - subject: broad_spectrum_anti_defense_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: multi_family_bacterial_defense_inactivation
+    description: A broad-spectrum anti-defense locus encodes components executing
+      simultaneous inactivation of multiple bacterial defense families.
+    evidence:
+    - reference: DOI:10.1016/j.chom.2025.06.010
+      snippet: Structural homologs of broad-acting Bdi1 and Bdi2 are encoded across
+        diverse phage taxa infecting multiple bacterial hosts.
+      notes: Documents broad-acting defense inhibitors conserved across diverse phage
+        taxa.
+  - subject: multi_family_bacterial_defense_inactivation
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: phage_defense_system_trait
+    description: Simultaneous inactivation of multiple bacterial defense families
+      counteracts phage defense system.
+    evidence:
+    - reference: DOI:10.1038/s41586-026-10934-5
+      snippet: Here we identify a mechanism by which the T7 bacteriophage broadly
+        counteracts bacterial defences using protein phosphorylation.
+      notes: Demonstrates broad counteraction across diverse bacterial defense systems.
+  - subject: multi_family_bacterial_defense_inactivation
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: broad_spectrum_anti_defense_system_trait
+    description: Simultaneous inactivation of multiple bacterial defense families
+      realizes the broad-spectrum anti-defense system trait.
+    evidence:
+    - reference: DOI:10.1016/j.chom.2025.06.010
+      snippet: These findings show that phages face a variety of bacterial defenses,
+        driving them to evolve both specific and general strategies to overcome these
+        barriers.
+      notes: Establishes general/broad-spectrum anti-defense as a distinct evolutionary
+        strategy alongside target-specific anti-defenses.
+  - subject: broad_spectrum_anti_defense_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Broad-spectrum anti-defense system is a subclass of anti-defense
+      system.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: EVADES facilitates the systematic study of phage anti-defense strategies
+      notes: EVADES records multi-target ADPs countering two to five bacterial defense
+        families.
+discussions:
+- discussion_id: broad-spectrum-overlap-with-target-families
+  prompt: Clarify non-disjoint membership between broad-spectrum and single-target
+    anti-defense classes.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Broad-spectrum anti-defense systems (e.g., Ocr targeting Type I RM and
+    BREX; Tad1/Acb2 targeting CBASS and Thoeris; JSS1_004 targeting Dnd/CRISPR/QatABCD/SIR2+HerA/DUF4297+HerA;
+    Bdi1/Bdi2 targeting Druantia/Zorya/Hypnos/RADAR; T7K targeting Retron/TA/others)
+    overlap multiple target-family classes rather than being disjoint from them. Uncharacterized
+    broad counter-defense ORFs (ORF126, ORF148 from preprint DOI:10.1101/2023.04.06.535777)
+    are excluded as examples.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted broad-spectrum anti-defense system (traitmech:000750) from EVADES
+    (#2109, DOI:10.1002/pro.70888) microbiology reconciliation with >=2 independent
+    peer-reviewed literature sources, verbatim abstract snippets, and a NONMECHANISTIC
+    system-level causal graph; reserved METPO:1068914 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

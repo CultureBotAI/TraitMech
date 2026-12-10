@@ -1,0 +1,136 @@
+identifier: traitmech:000757
+label: anti-Gabija system
+definition: An anti-defense system in which a bacteriophage or mobile genetic element
+  encodes Gabija anti-defense proteins (such as Gad1, which forms an octameric web
+  encasing the GajAB complex, or Gad2) that inhibit bacterial Gabija antiphage DNA-cleavage
+  immunity.
+definition_source: DOI:10.1038/s41586-023-06869-w
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: anti-Gabija
+  synonym_type: EXACT_SYNONYM
+  source: DOI:10.1038/s41586-023-06869-w
+- synonym_text: Gad system
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1038/s41586-023-06855-2
+evidence:
+- reference: DOI:10.1038/s41586-023-06869-w
+  snippet: We show that the anti-Gabija protein Gad1 blocks the ability of the Gabija
+    defence complex to cleave phage-derived DNA.
+  notes: Yirmiya et al. discovered Gad1 and Gad2 inhibiting bacterial Gabija defense
+    across diverse phages.
+- reference: DOI:10.1038/s41586-023-06855-2
+  snippet: A cryo-EM structure of the virally inhibited state shows that Gad1 forms
+    an octameric web that encases the GajAB complex and inhibits DNA recognition and
+    cleavage.
+  notes: Antine et al. solved the cryo-EM mechanism of Gad1 encasing the 4:4 GajAB
+    complex.
+- reference: DOI:10.1111/1751-7915.70462
+  snippet: The phage defence protein Gad1 forms an octamer web that wraps around the
+    complex of the Gabija APS.
+  notes: 2026 review confirms Gad1 octameric-web inhibition of Gabija.
+causal_graphs:
+- graph_id: anti_gabija_system_activity
+  title: Anti-Gabija proteins encase and disable the GajAB endonuclease complex
+  description: System-level sketch linking anti-Gabija loci (gad1, gad2) to inhibition
+    of GajAB DNA recognition/cleavage and anti-Gabija system possession.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers EVADES Gabija-targeting ADPs Gad1 (resolved octameric-web mechanism)
+    and Gad2 (mechanism still unresolved).
+  nodes:
+  - node_id: anti_gabija_system_locus
+    label: anti-Gabija (gad) locus
+    node_type: GENETIC_ELEMENT
+    description: Phage gene encoding a Gabija anti-defense protein such as Gad1 or
+      Gad2.
+  - node_id: anti_gabija_gajab_inactivation
+    label: inactivation of the bacterial Gabija GajAB complex
+    node_type: BIOLOGICAL_PROCESS
+    description: Binding and steric encasement of the GajAB supramolecular complex
+      to block phage DNA recognition and cleavage.
+  - node_id: anti_gabija_system_trait
+    label: anti-Gabija system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-Gabija system.
+    grounding: traitmech:000757
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: gabija_system_trait
+    label: Gabija system
+    node_type: TRAIT
+    description: Possession of a genome-encoded Gabija GajAB antiphage defense system.
+    grounding: traitmech:000215
+  edges:
+  - subject: anti_gabija_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anti_gabija_gajab_inactivation
+    description: A anti-Gabija (gad) locus encodes components executing inactivation
+      of the bacterial Gabija GajAB complex.
+    evidence:
+    - reference: DOI:10.1038/s41586-023-06855-2
+      snippet: a phage-encoded protein, Gabija anti-defence 1 (Gad1), directly binds
+        to the Gabija GajAB complex and inactivates defence
+      notes: Antine et al. link Gad1 binding directly to GajAB complex inactivation.
+  - subject: anti_gabija_gajab_inactivation
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: gabija_system_trait
+    description: Inactivation of the bacterial Gabija GajAB complex counteracts Gabija
+      system.
+    evidence:
+    - reference: DOI:10.1038/s41586-023-06869-w
+      snippet: the anti-Gabija protein Gad1 blocks the ability of the Gabija defence
+        complex to cleave phage-derived DNA
+      notes: Yirmiya et al. demonstrate blockade of Gabija phage-DNA cleavage.
+  - subject: anti_gabija_gajab_inactivation
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_gabija_system_trait
+    description: Inactivation of the bacterial Gabija GajAB complex realizes the anti-Gabija
+      system trait.
+    evidence:
+    - reference: DOI:10.1038/s41586-023-06869-w
+      snippet: Homologues of these anti-defence proteins are found in hundreds of
+        phages that infect taxonomically diverse bacterial species.
+      notes: Establishes widespread occurrence of anti-Gabija systems across diverse
+        phages.
+  - subject: anti_gabija_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-Gabija system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1093/nar/gkad932
+      snippet: inhibit a variety of prokaryotic defense systems (e.g. RM, TA, CBASS,
+        Thoeris, Gabija)
+      notes: dbAPIS lists anti-Gabija among prokaryotic anti-defense systems.
+discussions:
+- discussion_id: anti-gabija-gad2-mechanism-and-exemplars
+  prompt: Resolve Gad2 molecular mechanism and verify canonical phage taxon IDs.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Gad1 acts via an octameric web encasing GajAB, whereas Gad2's molecular
+    mechanism remains uncharacterized in EVADES. Canonical phage species exemplars
+    are omitted pending NCBI TaxID verification of specific Bacillus phage isolates
+    (e.g., Phi3T/SBSphiJ derivatives) from the full text.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-Gabija system (traitmech:000757) from EVADES (#2109, DOI:10.1002/pro.70888)
+    microbiology reconciliation with >=2 independent peer-reviewed literature sources,
+    verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
+    METPO:1068921 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

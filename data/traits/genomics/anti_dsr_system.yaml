@@ -1,0 +1,140 @@
+identifier: traitmech:000762
+label: anti-DSR system
+definition: An anti-defense system in which a bacteriophage encodes either direct
+  DSR2 inhibitors (such as DSAD1, which competes with phage tail tube protein binding
+  to prevent SIR2 NADase activation) or NAD+ reconstitution enzymes (NARP1/NARP2)
+  that overcome bacterial defense-associated sirtuin (DSR) antiphage immunity.
+definition_source: DOI:10.1038/s41564-022-01207-8
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: anti-DSR2 system
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1038/s41564-022-01207-8
+- synonym_text: DSAD1 anti-defense
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1038/s41467-024-48291-4
+evidence:
+- reference: DOI:10.1038/s41564-022-01207-8
+  snippet: we further show that some phages express anti-DSR2 proteins that bind and
+    repress DSR2.
+  notes: Garb et al. discovered phage anti-DSR2 proteins (DSAD1) binding and repressing
+    Bacillus subtilis DSR2.
+- reference: DOI:10.1038/s41467-024-48291-4
+  snippet: DSR2 recognizes phage tail tube proteins and induces abortive infection
+    by depleting intracellular NAD+, a process that is counteracted by another phage-encoded
+    protein, DSR Anti Defense 1 (DSAD1).
+  notes: Resolves cryo-EM competitive inhibition of DSR2 NADase activation by DSAD1.
+- reference: DOI:10.1038/s41586-024-07986-w
+  snippet: Phages encoding NARP1 can overcome a diverse set of defence systems, including
+    Thoeris, DSR1, DSR2, SIR2-HerA and SEFIR, all of which deplete NAD+ as part of
+    their defensive mechanism.
+  notes: Osterman et al. demonstrate metabolic NAD+ reconstitution countering both
+    DSR1 and DSR2.
+canonical_examples:
+- taxon_id: NCBITaxon:2932878
+  taxon_label: Bacillus phage SPBc2
+  reference: DOI:10.1038/s41467-024-50410-0
+  note: Bacillus phage SPbeta (SPBc2) encodes DSAD1, which binds the C-terminal regulatory
+    cavity of DSR2 to block tail-tube activation.
+causal_graphs:
+- graph_id: anti_dsr_system_activity
+  title: Anti-DSR systems repress DSR2 NADase activation or rebuild depleted NAD+
+  description: System-level sketch linking anti-DSR loci (dsad1, NARP1/NARP2) to inhibition
+    or metabolic bypass of bacterial DSR immunity.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers EVADES DSR-targeting rows (dsad1 direct inhibitor + NARP1/NARP2
+    metabolic bypass pathways).
+  nodes:
+  - node_id: anti_dsr_system_locus
+    label: anti-DSR locus
+    node_type: GENETIC_ELEMENT
+    description: Phage gene or pathway encoding a direct DSR2 repressor (DSAD1) or
+      NAD+ salvage enzymes.
+  - node_id: anti_dsr_nadase_neutralization
+    label: repression or metabolic bypass of bacterial DSR NADase defense
+    node_type: BIOLOGICAL_PROCESS
+    description: Competitive/allosteric blockade of DSR2 SIR2 NADase activation by
+      DSAD1 or replenishment of depleted cellular NAD+.
+  - node_id: anti_dsr_system_trait
+    label: anti-DSR system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-DSR system.
+    grounding: traitmech:000762
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: dsr_system_trait
+    label: Dsr system
+    node_type: TRAIT
+    description: Possession of a genome-encoded bacterial defense-associated sirtuin
+      (DSR) system.
+    grounding: traitmech:000280
+  edges:
+  - subject: anti_dsr_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anti_dsr_nadase_neutralization
+    description: A anti-DSR locus encodes components executing repression or metabolic
+      bypass of bacterial DSR NADase defense.
+    evidence:
+    - reference: DOI:10.1038/s41467-024-48291-4
+      snippet: DSAD1 competes with Tube for binding to DSR2
+      notes: Shows DSAD1 competes with phage tail tube protein on the DSR2 sensor
+        domain.
+  - subject: anti_dsr_nadase_neutralization
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: dsr_system_trait
+    description: Repression or metabolic bypass of bacterial DSR NADase defense counteracts
+      Dsr system.
+    evidence:
+    - reference: DOI:10.1038/s41564-022-01207-8
+      snippet: some phages express anti-DSR2 proteins that bind and repress DSR2
+      notes: Garb et al. confirm direct repression of DSR2 antiphage activity.
+  - subject: anti_dsr_nadase_neutralization
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_dsr_system_trait
+    description: Repression or metabolic bypass of bacterial DSR NADase defense realizes
+      the anti-DSR system trait.
+    evidence:
+    - reference: DOI:10.1038/s41467-024-50410-0
+      snippet: suppressed by the SPbeta phage-encoded DSAD1 protein, enabling phages
+        to evade the host defense
+      notes: Links DSAD1 repression of DSR2 directly to phage immune evasion.
+  - subject: anti_dsr_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-DSR system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: diverse anti-defense proteins (ADPs) that counteract host immune systems
+      notes: EVADES catalogs DSAD1 and NARP1/NARP2 under the DSR target family.
+discussions:
+- discussion_id: anti-dsr-direct-vs-narp-split
+  prompt: Keep direct DSR2 repression (DSAD1) linked to metabolic bypass (NARP1/NARP2).
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Both direct binding repression (DSAD1) and downstream metabolite reconstitution
+    (NARP1/NARP2, traitmech:000748) counter DSR systems in EVADES (5 rows). Notice
+    Bacillus phage SPbeta resolves in NCBI Taxonomy as Bacillus phage SPBc2 (NCBITaxon:2932878).
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-DSR system (traitmech:000762) from EVADES (#2109, DOI:10.1002/pro.70888)
+    microbiology reconciliation with >=2 independent peer-reviewed literature sources,
+    verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
+    METPO:1068926 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

@@ -1,0 +1,117 @@
+identifier: traitmech:000739
+label: O-antigen-mediated phage resistance
+definition: A physiological phenotype in which surface lipopolysaccharide O-antigen
+  polysaccharide chains of a Gram-negative bacterium sterically shield underlying
+  outer-membrane or core-LPS receptors and impede bacteriophage adsorption and infection.
+definition_source: DOI:10.1371/journal.pbio.3003063
+trait_category: PHYSIOLOGY
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- METPO:1000059
+synonyms:
+- synonym_text: O-antigen barrier phage resistance
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1371/journal.pbio.3003063
+- synonym_text: O-antigen steric hindrance of phage
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1128/aem.01384-25
+evidence:
+- reference: DOI:10.1371/journal.pbio.3003063
+  snippet: Our results highlighted dominant roles of the O-antigen barrier for viral
+    host recognition and of restriction-modification systems in bacterial immunity.
+  notes: Maffei et al. (BASEL completion) establish the O-antigen barrier as a dominant
+    determinant of E. coli phage resistance.
+- reference: DOI:10.1128/aem.01384-25
+  snippet: We found that O-antigen-mediated steric hindrance contributes to this resistance,
+    which can be partially overcome by supplementation with the SP6 phage tailspike
+    protein (TSP).
+  notes: Shows O-antigen-mediated steric hindrance restricts phage Felix O1 infectivity
+    in Salmonella enterica serovar Typhimurium 4/74.
+- reference: DOI:10.1371/journal.pbio.3001424
+  snippet: We experimentally determined essential host receptors of all phages, quantified
+    their sensitivity to 11 defense systems across different layers of bacterial immunity
+  notes: BASEL collection analysis contextualizing surface-layer barriers alongside
+    intracellular bacterial defenses.
+canonical_examples:
+- taxon_id: NCBITaxon:28901
+  taxon_label: Salmonella enterica
+  reference: DOI:10.1128/aem.01384-25
+  note: Salmonella enterica serovar Typhimurium 4/74 exhibits O-antigen-mediated steric
+    hindrance against phage Felix O1.
+- taxon_id: NCBITaxon:562
+  taxon_label: Escherichia coli
+  reference: DOI:10.1371/journal.pbio.3003063
+  note: Restoring smooth O-antigen expression in Escherichia coli K-12 establishes
+    an O-antigen barrier governing phage host range across the BASEL collection.
+causal_graphs:
+- graph_id: o_antigen_phage_resistance_activity
+  title: O-antigen surface polysaccharides impede phage receptor access
+  description: System-level physiological sketch linking lipopolysaccharide O-antigen
+    chains to steric shielding of phage receptors and O-antigen-mediated phage resistance.
+  scope_status: NONMECHANISTIC
+  scope_notes: Applies to phages blocked by O-antigen steric shielding; does not generalize
+    to O-antigen-dependent phages that use O-antigen as an essential primary receptor.
+  nodes:
+  - node_id: lipopolysaccharide_o_antigen
+    label: lipopolysaccharide O-antigen layer
+    node_type: CELLULAR_LOCALIZATION
+    description: Outermost O-polysaccharide repeat layer of Gram-negative bacterial
+      lipopolysaccharide.
+  - node_id: o_antigen_steric_phage_shielding
+    label: O-antigen-mediated steric hindrance of phage adsorption
+    node_type: BIOLOGICAL_PROCESS
+    description: Physical shielding of underlying outer-membrane or core-LPS phage
+      receptors by surface O-antigen chains.
+  - node_id: o_antigen_mediated_phage_resistance_trait
+    label: O-antigen-mediated phage resistance
+    node_type: TRAIT
+    description: Physiological phage resistance conferred by a surface O-antigen polysaccharide
+      barrier.
+    grounding: traitmech:000739
+  edges:
+  - subject: lipopolysaccharide_o_antigen
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: o_antigen_steric_phage_shielding
+    description: Surface O-antigen polysaccharide layers create a steric barrier around
+      underlying bacterial receptors.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.3003063
+      snippet: dominant roles of the O-antigen barrier for viral host recognition
+      notes: Maffei et al. document the surface O-antigen barrier restricting viral
+        host recognition.
+  - subject: o_antigen_steric_phage_shielding
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: o_antigen_mediated_phage_resistance_trait
+    description: Steric hindrance of phage access to terminal receptors confers O-antigen-mediated
+      phage resistance.
+    evidence:
+    - reference: DOI:10.1128/aem.01384-25
+      snippet: O-antigen-mediated steric hindrance contributes to this resistance
+      notes: Demonstrates O-antigen steric hindrance directly contributing to phage
+        resistance in S. enterica.
+discussions:
+- discussion_id: o-antigen-barrier-vs-receptor-duality
+  prompt: Keep O-antigen steric shielding distinct from O-antigen receptor loss.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: 'O-antigen plays a dual, phage-specific role: it acts as a steric barrier
+    protecting inner receptors from many phages (captured here, matching EVADES target
+    ''O-antigen-based barrier''), while other podophages require O-antigen as a primary
+    receptor and lose infectivity when O-antigen biosynthesis is disrupted. EVADES
+    lists three uncharacterized anti-O-antigen-barrier candidates (Gnarl1-3) from
+    a 2023 preprint (DOI:10.1101/2023.04.06.535777); no anti-O-antigen-barrier trait
+    is minted until peer-reviewed mechanisms are established.'
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted O-antigen-mediated phage resistance (traitmech:000739) from EVADES
+    (#2109, DOI:10.1002/pro.70888) microbiology reconciliation with >=2 independent
+    peer-reviewed literature sources, verbatim abstract snippets, and a NONMECHANISTIC
+    system-level causal graph; reserved METPO:1068903 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

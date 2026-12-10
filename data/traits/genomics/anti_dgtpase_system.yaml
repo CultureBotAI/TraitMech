@@ -1,0 +1,142 @@
+identifier: traitmech:000765
+label: anti-dGTPase system
+definition: An anti-defense system in which a bacteriophage encodes a direct inhibitor
+  (such as phage T7 gene 1.2 protein Gp1.2) that binds and inactivates host bacterial
+  deoxyguanosine triphosphate triphosphohydrolase (dGTPase, Dgt), preventing dGTP
+  depletion and preserving the dGTP pool required for viral DNA replication.
+definition_source: DOI:10.1073/pnas.2123092119
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: dGTPase inhibitor system
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1073/pnas.87.7.2740
+evidence:
+- reference: DOI:10.1073/pnas.2123092119
+  snippet: T7 counteracts Dgt using an inhibitor, the gene 1.2 product (Gp1.2). This
+    interaction is a useful model system for studying the ongoing evolutionary virus/host
+    "arms race."
+  notes: Kleiner et al. determined cryo-EM/NMR structures showing Gp1.2 and GTP co-inhibit
+    E. coli dGTPase.
+- reference: DOI:10.1073/pnas.87.7.2740
+  snippet: An E. coli mutant, optA1, contains a 50-fold increased level of dGTPase
+    and cannot support the growth of phage T7 defective in [corrected] gene 1.2, whose
+    product is an inhibitor of dGTPase.
+  notes: Wurgler and Richardson established genetic essentiality of T7 gene 1.2 against
+    E. coli dGTPase.
+- reference: PMID:2155228
+  snippet: Bacteriophage T7 encodes a specific inhibitor of dGTPase, the gene 1.2
+    protein, that forms a tight complex with the enzyme.
+  notes: Huber et al. biochemically demonstrated tight complex formation between T7
+    gp1.2 and E. coli dGTPase.
+canonical_examples:
+- taxon_id: NCBITaxon:10760
+  taxon_label: Escherichia phage T7
+  reference: DOI:10.1073/pnas.2123092119
+  note: Escherichia phage T7 encodes Gp1.2 (gene 1.2), a direct inhibitor of E. coli
+    dGTPase (Dgt).
+causal_graphs:
+- graph_id: anti_dgtpase_system_activity
+  title: Phage anti-dGTPase inhibitors preserve cellular dGTP pools for viral DNA
+    synthesis
+  description: System-level sketch linking phage anti-dGTPase loci (T7 gene 1.2) to
+    direct inhibition of host dGTPase and preservation of dGTP pools.
+  scope_status: NONMECHANISTIC
+  scope_notes: Models EVADES dGTPase target family (gp1_2); broader viral dNTP-depletion
+    countermeasures (e.g., against dCTP deaminase) remain to be surveyed.
+  nodes:
+  - node_id: anti_dgtpase_system_locus
+    label: anti-dGTPase locus (gene 1.2)
+    node_type: GENETIC_ELEMENT
+    description: Phage gene encoding a specific inhibitor of host dGTP triphosphohydrolase
+      (such as T7 Gp1.2).
+  - node_id: anti_dgtpase_enzymatic_inhibition
+    label: direct inhibition of host dGTPase hydrolysis
+    node_type: BIOLOGICAL_PROCESS
+    description: Tight complex formation with host dGTPase (synergizing with GTP)
+      to halt dGTP cleavage and preserve viral DNA precursors.
+  - node_id: anti_dgtpase_system_trait
+    label: anti-dGTPase system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-dGTPase system.
+    grounding: traitmech:000765
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: dgtpase_system_trait
+    label: dGTPase system
+    node_type: TRAIT
+    description: Possession of a genome-encoded bacterial dGTPase nucleotide-depletion
+      defense system.
+    grounding: traitmech:000276
+  edges:
+  - subject: anti_dgtpase_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anti_dgtpase_enzymatic_inhibition
+    description: A anti-dGTPase locus (gene 1.2) encodes components executing direct
+      inhibition of host dGTPase hydrolysis.
+    evidence:
+    - reference: PMID:2155228
+      snippet: Bacteriophage T7 encodes a specific inhibitor of dGTPase, the gene
+        1.2 protein, that forms a tight complex with the enzyme.
+      notes: Huber et al. connect T7 gene 1.2 directly to tight dGTPase complex formation.
+  - subject: anti_dgtpase_enzymatic_inhibition
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: dgtpase_system_trait
+    description: Direct inhibition of host dGTPase hydrolysis counteracts dGTPase
+      system.
+    evidence:
+    - reference: DOI:10.1073/pnas.2123092119
+      snippet: the Dgt-Gp1.2 complex equilibrates with GTP to fully inactivate Dgt,
+        limiting dGTP hydrolysis and preserving the dGTP pool for viral DNA replication
+      notes: Kleiner et al. resolve complete enzymatic inactivation of Dgt by Gp1.2
+        + GTP.
+  - subject: anti_dgtpase_enzymatic_inhibition
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_dgtpase_system_trait
+    description: Direct inhibition of host dGTPase hydrolysis realizes the anti-dGTPase
+      system trait.
+    evidence:
+    - reference: DOI:10.1073/pnas.87.7.2740
+      snippet: gene 1.2, whose product is an inhibitor of dGTPase
+      notes: Links Gp1.2 dGTPase inhibition directly to phage survival against host
+        dGTPase.
+  - subject: anti_dgtpase_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-dGTPase system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: diverse anti-defense proteins (ADPs) that counteract host immune systems
+      notes: EVADES catalogs T7 gp1.2 under the dGTPase target family.
+discussions:
+- discussion_id: anti-dgtpase-broader-dntppase-countermeasures
+  prompt: Track whether phage inhibitors of defensive dCTP deaminases or non-T7 dGTPases
+    emerge.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: T7 Gp1.2 is currently the sole entry under dGTPase in EVADES, backed
+    by decades of independent genetic, biochemical, and cryo-EM structural studies
+    (1990 PNAS, 1990 JBC, 2022 PNAS).
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-dGTPase system (traitmech:000765) from EVADES (#2109, DOI:10.1002/pro.70888)
+    microbiology reconciliation with >=2 independent peer-reviewed literature sources,
+    verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
+    METPO:1068929 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

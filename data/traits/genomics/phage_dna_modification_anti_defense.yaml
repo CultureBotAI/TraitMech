@@ -1,0 +1,155 @@
+identifier: traitmech:000743
+label: phage DNA modification anti-defense
+definition: An anti-defense system in which a bacteriophage or archaeal virus encodes
+  enzymes that covalently modify bases in its own genomic DNA—such as glucosylated
+  5-hydroxymethylcytosine or 2'-deoxy-7-deazaguanine derivatives—to evade cleavage
+  by host restriction-modification and other nucleic-acid-targeting defenses.
+definition_source: DOI:10.1038/s41467-019-13384-y
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: viral DNA hypermodification anti-defense
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1038/s41467-019-13384-y
+evidence:
+- reference: DOI:10.1038/s41467-019-13384-y
+  snippet: Genetic studies with the Escherichia phage CAjan show that DpdA is essential
+    to insert the 7-deazaguanine base in phage genomic DNA and that 2'-deoxy-7-deazaguanine
+    modifications protect phage DNA from host restriction enzymes.
+  notes: Hutinet et al. demonstrate multicomponent 7-deazaguanine DNA modification
+    protecting phage DNA across 180 phages/archaeal viruses.
+- reference: DOI:10.1002/j.1460-2075.1994.tb06646.x
+  snippet: Bacteriophage T4 beta-glucosyltransferase (EC 2.4.1.27) catalyses the transfer
+    of glucose from uridine diphosphoglucose to hydroxymethyl groups of modified cytosine
+    bases in T4 duplex DNA forming beta-glycosidic linkages. The enzyme forms part
+    of a phage DNA protection system.
+  notes: Vrielink et al. characterize T4 beta-glucosyltransferase in T4 glucosylated
+    hmC DNA protection.
+- reference: DOI:10.1093/emboj/18.5.1104
+  snippet: Bacteriophage T4 deoxycytidylate hydroxymethylase (EC 2.1.2.8), a homodimer
+    of 246-residue subunits, catalyzes hydroxymethylation of the cytosine base in
+    deoxycytidylate (dCMP) to produce 5-hydroxymethyl-dCMP. It forms part of a phage
+    DNA protection system
+  notes: Song et al. link T4 dCMP hydroxymethylase to the multicomponent T4 DNA protection
+    pathway.
+canonical_examples:
+- taxon_id: NCBITaxon:1610828
+  taxon_label: Escherichia phage CAjan
+  reference: DOI:10.1038/s41467-019-13384-y
+  note: Escherichia phage CAjan uses DpdA-dependent 2'-deoxy-7-deazaguanine DNA modification
+    to resist host restriction enzymes.
+- taxon_id: NCBITaxon:2681598
+  taxon_label: Escherichia phage T4
+  reference: DOI:10.1002/j.1460-2075.1994.tb06646.x
+  note: Escherichia phage T4 incorporates and glucosylates 5-hydroxymethylcytosine
+    to protect its genomic DNA from host restriction.
+causal_graphs:
+- graph_id: phage_dna_modification_anti_defense_activity
+  title: Covalent phage DNA modification shields viral genomes from host restriction
+  description: System-level sketch linking phage DNA-modification operons to covalent
+    viral DNA base modification, evasion of restriction-modification defenses, and
+    the phage DNA modification anti-defense trait.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers multicomponent covalent DNA-modification anti-defense pathways
+    (such as T4 hmC glucosylation and 7-deazaguanine synthesis/insertion, matching
+    EVADES MoA category 'modifies phage molecules to avoid recognition').
+  nodes:
+  - node_id: phage_dna_modification_anti_defense_locus
+    label: phage DNA modification gene cluster
+    node_type: GENETIC_ELEMENT
+    description: Phage or archaeal-virus operon encoding DNA base-modifying enzymes
+      (e.g., hmC/glucosylation or 7-deazaguanine pathway).
+  - node_id: covalent_phage_dna_base_modification
+    label: covalent modification of phage genomic DNA bases
+    node_type: BIOLOGICAL_PROCESS
+    description: Enzymatic synthesis and incorporation or glucosylation of non-canonical
+      bases in phage genomic DNA.
+  - node_id: phage_dna_modification_anti_defense_trait
+    label: phage DNA modification anti-defense
+    node_type: TRAIT
+    description: Possession of a genome-encoded phage DNA modification anti-defense.
+    grounding: traitmech:000743
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: restriction_modification_system
+    label: restriction-modification system
+    node_type: TRAIT
+    description: Paired methyltransferase and restriction-endonuclease system for
+      self/non-self DNA discrimination.
+    grounding: traitmech:000095
+  edges:
+  - subject: phage_dna_modification_anti_defense_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: covalent_phage_dna_base_modification
+    description: A phage DNA modification gene cluster encodes components executing
+      covalent modification of phage genomic DNA bases.
+    evidence:
+    - reference: DOI:10.1093/emboj/18.5.1104
+      snippet: catalyzes hydroxymethylation of the cytosine base in deoxycytidylate
+        (dCMP) to produce 5-hydroxymethyl-dCMP
+      notes: Song et al. document enzymatic synthesis of modified cytosine precursors
+        in phage T4.
+  - subject: covalent_phage_dna_base_modification
+    predicate: prevents
+    predicate_id: RO:0002212
+    object: restriction_modification_system
+    description: Covalent modification of phage genomic DNA bases counteracts restriction-modification
+      system.
+    evidence:
+    - reference: DOI:10.1038/s41467-019-13384-y
+      snippet: 2'-deoxy-7-deazaguanine modifications protect phage DNA from host restriction
+        enzymes
+      notes: Hutinet et al. show covalent 7-deazaguanine DNA modification prevents
+        cleavage by host restriction enzymes.
+  - subject: covalent_phage_dna_base_modification
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: phage_dna_modification_anti_defense_trait
+    description: Covalent modification of phage genomic DNA bases realizes the phage
+      DNA modification anti-defense trait.
+    evidence:
+    - reference: DOI:10.1002/j.1460-2075.1994.tb06646.x
+      snippet: The enzyme forms part of a phage DNA protection system.
+      notes: Vrielink et al. link enzymatic phage DNA glucosylation to the phage DNA
+        protection trait.
+  - subject: phage_dna_modification_anti_defense_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Phage DNA modification anti-defense is a subclass of anti-defense
+      system.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: EVADES facilitates the systematic study of phage anti-defense strategies
+      notes: EVADES classifies viral component modification as a core phage anti-defense
+        strategy.
+discussions:
+- discussion_id: dna-modification-vs-type-iv-counter-adaptation
+  prompt: Track host modification-dependent Type IV restriction systems that counter
+    modified phage DNA.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Phage DNA modifications (glucosylated hmC, 7-deazaguanine, Mom carbamoylmethylation)
+    evade classical Types I-III RM systems but can themselves become targets of modification-dependent
+    Type IV restriction systems (such as GmrSD or McrBC), selecting for secondary
+    inhibitors like T4 IPI*.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted phage DNA modification anti-defense (traitmech:000743) from EVADES
+    (#2109, DOI:10.1002/pro.70888) microbiology reconciliation with >=2 independent
+    peer-reviewed literature sources, verbatim abstract snippets, and a NONMECHANISTIC
+    system-level causal graph; reserved METPO:1068907 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

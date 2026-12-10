@@ -1,0 +1,143 @@
+identifier: traitmech:000756
+label: anti-BREX system
+definition: An anti-defense system in which a bacteriophage or mobile genetic element
+  encodes inhibitors—such as the DNA mimic Ocr sequestering BrxX, the BrxC-ATPase
+  disruptor OrbA, or S-adenosylmethionine-depleting SAM lyase—that neutralize bacterial
+  bacteriophage exclusion (BREX) immunity.
+definition_source: DOI:10.1016/j.celrep.2023.112972
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: anti-BREX
+  synonym_type: EXACT_SYNONYM
+  source: DOI:10.1016/j.celrep.2023.112972
+evidence:
+- reference: DOI:10.1016/j.celrep.2023.112972
+  snippet: We show that SAMase also allows T3 to evade the BREX defense. Although
+    SAM depletion weakly affects BREX methylation, it completely inhibits the defensive
+    function of BREX
+  notes: Andriianov et al. show phage T3 SAM lyase neutralizes BREX via SAM cleavage
+    and MetK inhibition.
+- reference: DOI:10.1128/jb.00206-24
+  snippet: Here, we determine that OrbA inhibits BREX using a unique mechanism from
+    known BREX inhibitors by directly binding to the BREX component BrxC.
+  notes: Establishes vibriophage ICP1 OrbA as a direct inhibitor of the BREX BrxC
+    ATPase.
+- reference: DOI:10.1038/s41467-025-57006-2
+  snippet: Finally, we present a cryoEM structure of BrxX bound to a phage-encoded
+    inhibitor Ocr that sequesters BrxX in an inactive dimeric form.
+  notes: Resolves structural sequestration of BREX BrxX methyltransferase by phage
+    T7 Ocr.
+canonical_examples:
+- taxon_id: NCBITaxon:10759
+  taxon_label: Enterobacteria phage T3
+  reference: DOI:10.1016/j.celrep.2023.112972
+  note: Enterobacteria phage T3 encodes SAM lyase (SAMase) to overcome host BREX and
+    Type I RM defenses.
+- taxon_id: NCBITaxon:979525
+  taxon_label: Vibrio phage ICP1
+  reference: DOI:10.1128/jb.00206-24
+  note: Vibrio phage ICP1 encodes OrbA, which binds BrxC to abrogate SXT-encoded BREX
+    defense in Vibrio cholerae.
+causal_graphs:
+- graph_id: anti_brex_system_activity
+  title: Anti-BREX loci disable BREX complex subunits or deplete its SAM cofactor
+  description: System-level sketch linking anti-BREX loci to disruption of BREX subunits
+    (BrxX, BrxC) or depletion of its SAM cofactor.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers EVADES BREX-targeting ADPs with experimentally resolved mechanisms
+    (Ocr, OrbA, T3 SAM lyase); uncharacterized screening hits (orf46, orf72) remain
+    excluded as mechanistic exemplars.
+  nodes:
+  - node_id: anti_brex_system_locus
+    label: anti-BREX locus
+    node_type: GENETIC_ELEMENT
+    description: Phage gene encoding a BREX subunit inhibitor (Ocr, OrbA) or SAM-depleting
+      enzyme (SAM lyase).
+  - node_id: anti_brex_defense_disruption
+    label: inactivation of host BREX antiphage immunity
+    node_type: BIOLOGICAL_PROCESS
+    description: Sequestration of BrxX, disruption of BrxC multimerization, or depletion
+      of S-adenosylmethionine cofactor.
+  - node_id: anti_brex_system_trait
+    label: anti-BREX system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-BREX system.
+    grounding: traitmech:000756
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: brex_system_trait
+    label: BREX system
+    node_type: TRAIT
+    description: Possession of a genome-encoded BREX (bacteriophage exclusion) defense
+      system.
+    grounding: traitmech:000210
+  edges:
+  - subject: anti_brex_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anti_brex_defense_disruption
+    description: A anti-BREX locus encodes components executing inactivation of host
+      BREX antiphage immunity.
+    evidence:
+    - reference: DOI:10.1128/jb.00206-24
+      snippet: OrbA binding disrupts BrxC-BrxC interactions
+      notes: Shows phage OrbA directly disrupts BrxC subunit assembly.
+  - subject: anti_brex_defense_disruption
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: brex_system_trait
+    description: Inactivation of host BREX antiphage immunity counteracts BREX system.
+    evidence:
+    - reference: DOI:10.1016/j.celrep.2023.112972
+      snippet: The anti-BREX activity of T3 SAMase is mediated not just by enzymatic
+        degradation of SAM but also by direct inhibition of MetK, the host SAM synthase.
+      notes: Shows SAM depletion and MetK inhibition abolish BREX defense activity.
+  - subject: anti_brex_defense_disruption
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_brex_system_trait
+    description: Inactivation of host BREX antiphage immunity realizes the anti-BREX
+      system trait.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-57006-2
+      snippet: cryoEM structure of BrxX bound to a phage-encoded inhibitor Ocr that
+        sequesters BrxX in an inactive dimeric form
+      notes: Links BrxX sequestration directly to anti-BREX immune evasion.
+  - subject: anti_brex_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-BREX system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: diverse anti-defense proteins (ADPs) that counteract host immune systems
+      notes: EVADES catalogs Ocr, OrbA, and SAM lyase as anti-BREX ADPs.
+discussions:
+- discussion_id: anti-brex-allele-specificity
+  prompt: Document BREX allele specificity (e.g., OrbA active on VchInd5 but not VchBan9
+    BrxC).
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: 'Anti-BREX inhibitors differ in breadth: Ocr and SAMase act across Type
+    I BREX and RM, whereas OrbA is specific to VchInd5-type BrxC and fails against
+    divergent VchBan9 BrxC (DOI:10.1128/jb.00206-24).'
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-BREX system (traitmech:000756) from EVADES (#2109, DOI:10.1002/pro.70888)
+    microbiology reconciliation with >=2 independent peer-reviewed literature sources,
+    verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
+    METPO:1068920 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

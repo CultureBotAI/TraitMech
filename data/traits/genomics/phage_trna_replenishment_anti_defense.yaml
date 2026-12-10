@@ -1,0 +1,147 @@
+identifier: traitmech:000749
+label: phage tRNA replenishment anti-defense
+definition: An anti-defense system in which a bacteriophage encodes and expresses
+  its own tRNA genes—often in tRNA-rich genomic arrays or with nuclease-resistant
+  sequences—to replenish specific host tRNA isoacceptors degraded by bacterial tRNA-targeting
+  antiviral defense nucleases.
+definition_source: DOI:10.1038/s41467-024-53789-y
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: viral tRNA-mediated immune evasion
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1038/s41467-024-53789-y
+evidence:
+- reference: DOI:10.1038/s41467-024-53789-y
+  snippet: Here, we show that some phages can evade retrons and other defense systems
+    by producing specific tRNAs.
+  notes: Establishes phage-encoded tRNA expression (T5 tRNA-Tyr against Retron-Eco7
+    and T1/T7 tRNA-Lys against PrrC170) as an anti-defense mechanism.
+- reference: DOI:10.1093/nar/gkaf874
+  snippet: Phage-encoded threonyl-tRNAs with the same anticodon rescued P2-OLD-induced
+    cell death by replacing the degraded host version.
+  notes: Independently demonstrates phage-encoded tRNA-Thr replenishment rescuing
+    host cell death caused by P2-OLD tRNA amputation.
+- reference: DOI:10.1111/1751-7915.70462
+  snippet: Several APS cleave specific tRNA, phages responded by mutating cleavage
+    sites in tRNA (anti-PARIS) or increasing tRNA expression to compensate for their
+    destruction (anti-Septu).
+  notes: 2026 review confirms phage tRNA replenishment and cleavage-site escape across
+    tRNA-degrading defenses.
+canonical_examples:
+- taxon_id: NCBITaxon:2695836
+  taxon_label: Escherichia phage T5
+  reference: DOI:10.1038/s41467-024-53789-y
+  note: Escherichia phage T5 carries a tRNA-rich region including a highly expressed
+    tRNA-Tyr gene that confers protection against Retron-Eco7.
+causal_graphs:
+- graph_id: phage_trna_replenishment_anti_defense_activity
+  title: Phage-encoded tRNAs replenish host tRNAs cleaved by antiviral nucleases
+  description: System-level sketch linking phage tRNA gene arrays to replacement of
+    degraded host tRNAs and counteraction of tRNA-cleaving bacterial defenses.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers non-coding RNA-based phage tRNA replenishment countering tRNA-cleaving
+    defenses (Retron-Eco7, PrrC170, P2-OLD, PARIS, Septu); complements protein-only
+    ADP catalogs such as EVADES.
+  nodes:
+  - node_id: phage_trna_replenishment_anti_defense_locus
+    label: phage tRNA gene array
+    node_type: GENETIC_ELEMENT
+    description: Phage genomic locus encoding specific tRNA genes that replace cleaved
+      host tRNA isoacceptors.
+  - node_id: phage_trna_pool_replenishment
+    label: replenishment of degraded host tRNAs by phage-encoded tRNAs
+    node_type: BIOLOGICAL_PROCESS
+    description: Expression of phage-encoded tRNAs to substitute for host tRNAs destroyed
+      by antiviral RNases and sustain viral translation.
+  - node_id: phage_trna_replenishment_anti_defense_trait
+    label: phage tRNA replenishment anti-defense
+    node_type: TRAIT
+    description: Possession of a genome-encoded phage tRNA replenishment anti-defense.
+    grounding: traitmech:000749
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: phage_defense_system_trait
+    label: phage defense system
+    node_type: TRAIT
+    description: Possession of one or more genome-encoded immune systems that inhibit
+      bacteriophage infection.
+    grounding: traitmech:000209
+  edges:
+  - subject: phage_trna_replenishment_anti_defense_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: phage_trna_pool_replenishment
+    description: A phage tRNA gene array encodes components executing replenishment
+      of degraded host tRNAs by phage-encoded tRNAs.
+    evidence:
+    - reference: DOI:10.1038/s41467-024-53789-y
+      snippet: The genomes of T5 phages that evade retron-Eco7 include a tRNA-rich
+        region, including a highly expressed tRNATyr gene, which confers protection
+        against retron-Eco7.
+      notes: Connects phage tRNA loci directly to replenishment of degraded host tRNA-Tyr.
+  - subject: phage_trna_pool_replenishment
+    predicate: prevents
+    predicate_id: RO:0002212
+    object: phage_defense_system_trait
+    description: Replenishment of degraded host tRNAs by phage-encoded tRNAs counteracts
+      phage defense system.
+    evidence:
+    - reference: DOI:10.1093/nar/gkaf874
+      snippet: Phage-encoded threonyl-tRNAs with the same anticodon rescued P2-OLD-induced
+        cell death by replacing the degraded host version.
+      notes: Shows phage tRNA replacement neutralizes P2-OLD-mediated abortive cell
+        death.
+  - subject: phage_trna_pool_replenishment
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: phage_trna_replenishment_anti_defense_trait
+    description: Replenishment of degraded host tRNAs by phage-encoded tRNAs realizes
+      the phage tRNA replenishment anti-defense trait.
+    evidence:
+    - reference: DOI:10.1038/s41467-024-53789-y
+      snippet: other phages (T1, T7) can use a similar strategy, expressing a tRNALys,
+        to counteract a tRNA anticodon defense system (PrrC170)
+      notes: Generalizes phage tRNA replenishment across distinct phage families and
+        tRNA-targeting defenses.
+  - subject: phage_trna_replenishment_anti_defense_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Phage tRNA replenishment anti-defense is a subclass of anti-defense
+      system.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.70462
+      snippet: recent progress on phage-encoded anti-defence against bacterial anti-phage
+        systems (APS)
+      notes: 2026 review classifies phage tRNA replenishment among phage anti-defense
+        countermeasures.
+discussions:
+- discussion_id: noncoding-rna-anti-defense-outside-evades-proteins
+  prompt: Track non-coding RNA anti-defense strategies alongside protein-only ADP
+    databases.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Because EVADES catalogs anti-defense proteins (ADPs), non-coding RNA
+    countermeasures such as phage tRNA replenishment (identified in literature cited
+    by EVADES, DOI:10.1038/s41467-024-53789-y) are absent from EVADES's protein FASTA
+    despite being a widespread microbiological anti-defense trait.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted phage tRNA replenishment anti-defense (traitmech:000749) from EVADES
+    (#2109, DOI:10.1002/pro.70888) microbiology reconciliation with >=2 independent
+    peer-reviewed literature sources, verbatim abstract snippets, and a NONMECHANISTIC
+    system-level causal graph; reserved METPO:1068913 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

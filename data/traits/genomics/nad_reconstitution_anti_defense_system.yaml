@@ -1,0 +1,138 @@
+identifier: traitmech:000748
+label: NAD+ reconstitution anti-defense system
+definition: An anti-defense system in which a bacteriophage encodes a multienzyme
+  metabolic salvage pathway—such as NARP1 (ADPS and NAMAT) or NARP2 (NAMPT and NMNAT)—that
+  resynthesizes cellular NAD+ from cleavage products or precursors to counter NAD+-depleting
+  bacterial antiviral defense systems.
+definition_source: DOI:10.1038/s41586-024-07986-w
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: NARP anti-defense pathway
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1038/s41586-024-07986-w
+evidence:
+- reference: DOI:10.1038/s41586-024-07986-w
+  snippet: Here we show that a substantial fraction of phages possess enzymatic pathways
+    allowing reconstitution of NAD+ from its degradation products in infected cells.
+  notes: Osterman et al. discovered the phage-encoded NARP1 and NARP2 NAD+ reconstitution
+    pathways.
+- reference: DOI:10.1038/s41586-024-07986-w
+  snippet: Phages encoding NARP1 can overcome a diverse set of defence systems, including
+    Thoeris, DSR1, DSR2, SIR2-HerA and SEFIR, all of which deplete NAD+ as part of
+    their defensive mechanism.
+  notes: Demonstrates broad counteraction across NADase-based defense families by
+    NARP1.
+- reference: DOI:10.1111/1751-7915.70462
+  snippet: Many bacterial APS effectors are NADase, destroying the essential metabolite
+    NAD+. Phages evolved enzymes that resynthesize NAD+ from its cleavage products
+    or proteins directly inactivating the NADase.
+  notes: 2026 review confirms phage NAD+ resynthesis as a major countermeasure against
+    NADase defenses.
+causal_graphs:
+- graph_id: nad_reconstitution_anti_defense_system_activity
+  title: Phage NARP pathways rebuild cellular NAD+ to overcome NADase defenses
+  description: System-level sketch linking phage NAD+ reconstitution pathways (NARP1/NARP2)
+    to enzymatic NAD+ resynthesis and neutralization of NAD+-depleting defenses.
+  scope_status: NONMECHANISTIC
+  scope_notes: Models EVADES multicomponent NARP1 (adps + namat) and NARP2 (nampt
+    + nmnat) pathways countering Thoeris, DSR1, DSR2, SIR2-HerA, and SEFIR.
+  nodes:
+  - node_id: nad_reconstitution_anti_defense_system_locus
+    label: phage NAD+ reconstitution pathway locus (NARP1 or NARP2)
+    node_type: GENETIC_ELEMENT
+    description: Phage two-gene salvage module (NARP1 or NARP2) encoding NAD+ biosynthetic
+      enzymes.
+  - node_id: phage_enzymatic_nad_reconstitution
+    label: phage enzymatic reconstitution of cellular NAD+
+    node_type: BIOLOGICAL_PROCESS
+    description: Two-step enzymatic conversion of ADPR and nicotinamide (NARP1) or
+      PRPP and nicotinamide (NARP2) back into NAD+.
+  - node_id: nad_reconstitution_anti_defense_system_trait
+    label: NAD+ reconstitution anti-defense system
+    node_type: TRAIT
+    description: Possession of a genome-encoded NAD+ reconstitution anti-defense system.
+    grounding: traitmech:000748
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: phage_defense_system_trait
+    label: phage defense system
+    node_type: TRAIT
+    description: Possession of one or more genome-encoded immune systems that inhibit
+      bacteriophage infection.
+    grounding: traitmech:000209
+  edges:
+  - subject: nad_reconstitution_anti_defense_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: phage_enzymatic_nad_reconstitution
+    description: A phage NAD+ reconstitution pathway locus (NARP1 or NARP2) encodes
+      components executing phage enzymatic reconstitution of cellular NAD+.
+    evidence:
+    - reference: DOI:10.1038/s41586-024-07986-w
+      snippet: We describe NAD+ reconstitution pathway 1 (NARP1), a two-step pathway
+        in which one enzyme phosphorylates ADPR to generate ADPR pyrophosphate (ADPR-PP),
+        and the second enzyme conjugates ADPR-PP and nicotinamide to generate NAD+.
+      notes: Osterman et al. resolve the two-step NARP1 enzymatic salvage pathway.
+  - subject: phage_enzymatic_nad_reconstitution
+    predicate: prevents
+    predicate_id: RO:0002212
+    object: phage_defense_system_trait
+    description: Phage enzymatic reconstitution of cellular NAD+ counteracts phage
+      defense system.
+    evidence:
+    - reference: DOI:10.1038/s41586-024-07986-w
+      snippet: A second pathway, NARP2, allows phages to overcome bacterial defences
+        by building NAD+ using metabolites different from ADPR-PP.
+      notes: Osterman et al. show both NARP1 and NARP2 overcome NAD+-depleting bacterial
+        defenses.
+  - subject: phage_enzymatic_nad_reconstitution
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: nad_reconstitution_anti_defense_system_trait
+    description: Phage enzymatic reconstitution of cellular NAD+ realizes the NAD+
+      reconstitution anti-defense system trait.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.70462
+      snippet: Phages evolved enzymes that resynthesize NAD+ from its cleavage products
+      notes: 2026 review identifies enzymatic NAD+ resynthesis as a phage anti-defense
+        strategy.
+  - subject: nad_reconstitution_anti_defense_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: NAD+ reconstitution anti-defense system is a subclass of anti-defense
+      system.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: EVADES facilitates the systematic study of phage anti-defense strategies
+      notes: EVADES catalogs NARP1 and NARP2 under essential-molecule synthesis/restoration
+        ADPs.
+discussions:
+- discussion_id: narp1-narp2-canonical-phage-taxa
+  prompt: Add verified NCBI-resolved phage canonical examples for NARP1 and NARP2.
+  kind: CURATION_TODO
+  status: OPEN
+  rationale: Osterman et al. (DOI:10.1038/s41586-024-07986-w) show NARP1 and NARP2
+    across diverse phage families (and EVADES catalogs adps/namat and nampt/nmnat);
+    canonical phage species exemplars are omitted here until specific phage accessions
+    and NCBI TaxIDs are checked directly from full text.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted NAD+ reconstitution anti-defense system (traitmech:000748) from
+    EVADES (#2109, DOI:10.1002/pro.70888) microbiology reconciliation with >=2 independent
+    peer-reviewed literature sources, verbatim abstract snippets, and a NONMECHANISTIC
+    system-level causal graph; reserved METPO:1068912 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

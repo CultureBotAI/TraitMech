@@ -1,0 +1,152 @@
+identifier: traitmech:000759
+label: anti-RecBCD system
+definition: An anti-defense system in which a bacteriophage encodes proteins—such
+  as DNA mimics (lambda Gam, T7 gp5.9) or RecC-reprogramming factors (P22 Abc2)—that
+  inhibit or co-opt the bacterial RecBCD helicase-nuclease complex to prevent degradation
+  of linear viral DNA.
+definition_source: DOI:10.7554/eLife.83409
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: anti-RecBCD
+  synonym_type: EXACT_SYNONYM
+  source: DOI:10.1006/jmbi.1999.3486
+evidence:
+- reference: DOI:10.7554/eLife.83409
+  snippet: Gp5.9 completely inhibits RecBCD by preventing it from binding to DNA.
+    The RecBCD-gp5.9 structure shows that gp5.9 acts by substrate mimicry, binding
+    predominantly to the RecB arm domain and competing sterically for the DNA binding
+    site.
+  notes: Wilkinson et al. structurally resolved T7 gp5.9 inhibition and P22 Abc2 reprogramming
+    of RecBCD.
+- reference: DOI:10.1073/pnas.70.8.2215
+  snippet: We report here experiments that define the inhibitor as the protein product
+    of the gam gene ("gamma-protein") and that characterize the inhibition reaction
+    with highly purified preparations of gamma-protein and RecBC DNase.
+  notes: Sakaki et al. biochemically established bacteriophage lambda Gam as an inhibitor
+    of host RecBC(D).
+- reference: DOI:10.1006/jmbi.1999.3486
+  snippet: This mechanism of P22-mediated recombination distinguishes it from phage
+    lambda recombination, in which the phage recombination system (Red) and its anti-RecBCD
+    function (Gam) work independently.
+  notes: Murphy contrasts phage P22 Abc2 modification of RecBCD with phage lambda
+    anti-RecBCD Gam.
+canonical_examples:
+- taxon_id: NCBITaxon:2681611
+  taxon_label: Escherichia phage Lambda
+  reference: DOI:10.1073/pnas.70.8.2215
+  note: Escherichia phage Lambda encodes the Gam DNA-mimic inhibitor of host RecBCD.
+- taxon_id: NCBITaxon:10760
+  taxon_label: Escherichia phage T7
+  reference: DOI:10.7554/eLife.83409
+  note: Escherichia phage T7 encodes the coiled-coil DNA mimic gp5.9 inhibiting RecBCD.
+- taxon_id: NCBITaxon:2908168
+  taxon_label: Salmonella phage P22
+  reference: DOI:10.1006/jmbi.1999.3486
+  note: Salmonella phage P22 encodes Abc2, which binds RecC to reprogram host RecBCD.
+causal_graphs:
+- graph_id: anti_recbcd_system_activity
+  title: Anti-RecBCD proteins inhibit or co-opt the host RecBCD nuclease complex
+  description: System-level sketch linking phage anti-RecBCD loci (gam, gp5.9, abc2)
+    to inhibition or reprogramming of host RecBCD-mediated phage defense.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers EVADES RecBCD-targeting ADPs (Gam, gp5.9, Abc2, Abc1); note
+    that Gam also triggers secondary host guards such as Retron-Ec48 and P2 OLD.
+  nodes:
+  - node_id: anti_recbcd_system_locus
+    label: anti-RecBCD locus
+    node_type: GENETIC_ELEMENT
+    description: Phage gene encoding a RecBCD inhibitor or modulator such as lambda
+      gam, T7 gene 5.9, or P22 abc2.
+  - node_id: anti_recbcd_complex_modulation
+    label: inhibition or co-option of host RecBCD complex
+    node_type: BIOLOGICAL_PROCESS
+    description: Steric DNA-mimic blockade (Gam, gp5.9) or RecC-binding reprogramming
+      (Abc2) preventing destructive RecBCD exonuclease digestion.
+  - node_id: anti_recbcd_system_trait
+    label: anti-RecBCD system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-RecBCD system.
+    grounding: traitmech:000759
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: recbcd_mediated_phage_defense_trait
+    label: RecBCD-mediated phage defense
+    node_type: TRAIT
+    description: Physiological antiviral defense mediated by bacterial RecBCD degradation
+      of invading phage DNA.
+    grounding: traitmech:000741
+  edges:
+  - subject: anti_recbcd_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anti_recbcd_complex_modulation
+    description: A anti-RecBCD locus encodes components executing inhibition or co-option
+      of host RecBCD complex.
+    evidence:
+    - reference: DOI:10.7554/eLife.83409
+      snippet: These exemplify two contrasting mechanisms for control of DNA break
+        repair in which the RecBCD complex is either inhibited or co-opted for the
+        benefit of the invading phage.
+      notes: Wilkinson et al. distinguish direct inhibition (gp5.9) and co-option
+        (Abc2) of RecBCD.
+  - subject: anti_recbcd_complex_modulation
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: recbcd_mediated_phage_defense_trait
+    description: Inhibition or co-option of host RecBCD complex counteracts RecBCD-mediated
+      phage defense.
+    evidence:
+    - reference: DOI:10.1073/pnas.70.8.2215
+      snippet: This highly purified preparation inhibited all of the known catalytic
+        activities associated with the RecBC enzyme
+      notes: Sakaki et al. demonstrate full inhibition of host RecBC catalytic activities
+        by Gam.
+  - subject: anti_recbcd_complex_modulation
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_recbcd_system_trait
+    description: Inhibition or co-option of host RecBCD complex realizes the anti-RecBCD
+      system trait.
+    evidence:
+    - reference: DOI:10.1006/jmbi.1999.3486
+      snippet: the phage recombination system (Red) and its anti-RecBCD function (Gam)
+        work independently
+      notes: Murphy explicitly names the phage anti-RecBCD function.
+  - subject: anti_recbcd_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-RecBCD system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: diverse anti-defense proteins (ADPs) that counteract host immune systems
+      notes: EVADES catalogs Gam, gp5.9, Abc1, and Abc2 as anti-RecBCD ADPs.
+discussions:
+- discussion_id: anti-recbcd-guard-triggering
+  prompt: Document secondary defense-guard triggering by RecBCD inhibitors.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: As highlighted in EVADES (DOI:10.1002/pro.70888, DOI:10.26508/lsa.202603724),
+    phage anti-RecBCD inhibitors such as lambda Gam and T7 gp5.9 act as molecular
+    triggers for guard immunity systems including Retron-Ec48, Retron-Se72, and OLD
+    nuclease.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-RecBCD system (traitmech:000759) from EVADES (#2109, DOI:10.1002/pro.70888)
+    microbiology reconciliation with >=2 independent peer-reviewed literature sources,
+    verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
+    METPO:1068923 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

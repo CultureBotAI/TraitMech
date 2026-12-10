@@ -1,0 +1,152 @@
+identifier: traitmech:000745
+label: host-defense post-translational inactivation anti-defense
+definition: An anti-defense system in which a phage or mobile genetic element encodes
+  an enzyme that covalently attaches a post-translational modification—such as phosphorylation,
+  ADP-ribosylation, or acetylation—to host bacterial defense proteins to inactivate
+  antiviral immunity.
+definition_source: DOI:10.1038/s41564-024-01851-2
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: covalent modification anti-defense
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1038/s41586-026-10934-5
+evidence:
+- reference: DOI:10.1038/s41564-024-01851-2
+  snippet: we show that the protein JSS1_004 employs N-terminal Ser/Thr/Tyr protein
+    kinase activity to catalyse the multisite phosphorylation of host DndFGH.
+  notes: Demonstrates phage-encoded protein kinase JSS1_004 disarming Dnd and multiple
+    other defenses via phosphorylation.
+- reference: DOI:10.1038/s41586-026-10934-5
+  snippet: Here we identify a mechanism by which the T7 bacteriophage broadly counteracts
+    bacterial defences using protein phosphorylation.
+  notes: Establishes hyperpromiscuous phage T7 kinase (T7K) phosphorylation deactivating
+    DNA-targeting and DNA-containing defenses.
+- reference: DOI:10.1016/j.molcel.2020.09.015
+  snippet: Our structural and biochemical studies demonstrate that AcrIF11 functions
+    as a novel mono-ADP-ribosyltransferase (mART) to modify N250 of the Cas8f subunit,
+    a residue required for recognition of the protospacer-adjacent motif
+  notes: Niu et al. demonstrate covalent ADP-ribosylation of CRISPR-Cas8f by AcrIF11.
+canonical_examples:
+- taxon_id: NCBITaxon:2972748
+  taxon_label: Salmonella phage JSS1
+  reference: DOI:10.1038/s41564-024-01851-2
+  note: Salmonella phage JSS1 encodes the Ser/Thr/Tyr kinase JSS1_004 that phosphorylates
+    host DndFGH and other defense systems.
+- taxon_id: NCBITaxon:10760
+  taxon_label: Escherichia phage T7
+  reference: DOI:10.1038/s41586-026-10934-5
+  note: Escherichia phage T7 encodes the hyperpromiscuous kinase T7K that broadly
+    disarms bacterial defenses via phosphorylation.
+causal_graphs:
+- graph_id: host_defense_post_translational_inactivation_anti_defense_activity
+  title: Phage-encoded modifying enzymes covalently inactivate host defense proteins
+  description: System-level sketch linking phage PTM-enzyme loci to covalent post-translational
+    modification and deactivation of bacterial defense proteins.
+  scope_status: NONMECHANISTIC
+  scope_notes: Matches EVADES MoA category 'adds a post-translational modification
+    and deactivates bacterial defence' across kinases (T7K, JSS1_004), ADP-ribosyltransferases
+    (AcrIF11, T4 Alt), and acetyltransferases (AcrVA5).
+  nodes:
+  - node_id: host_defense_post_translational_inactivation_anti_defense_locus
+    label: defense-modifying PTM anti-defense locus
+    node_type: GENETIC_ELEMENT
+    description: Phage gene encoding a kinase, ADP-ribosyltransferase, acetyltransferase,
+      or other covalent protein-modifying enzyme.
+  - node_id: covalent_ptm_inactivation_of_host_defenses
+    label: covalent post-translational modification of host defense proteins
+    node_type: BIOLOGICAL_PROCESS
+    description: Enzymatic addition of phosphate, ADP-ribose, acetyl, or related groups
+      to host defense subunits.
+  - node_id: host_defense_post_translational_inactivation_anti_defense_trait
+    label: host-defense post-translational inactivation anti-defense
+    node_type: TRAIT
+    description: Possession of a genome-encoded host-defense post-translational inactivation
+      anti-defense.
+    grounding: traitmech:000745
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: phage_defense_system_trait
+    label: phage defense system
+    node_type: TRAIT
+    description: Possession of one or more genome-encoded immune systems that inhibit
+      bacteriophage infection.
+    grounding: traitmech:000209
+  edges:
+  - subject: host_defense_post_translational_inactivation_anti_defense_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: covalent_ptm_inactivation_of_host_defenses
+    description: A defense-modifying PTM anti-defense locus encodes components executing
+      covalent post-translational modification of host defense proteins.
+    evidence:
+    - reference: DOI:10.1038/s41586-026-10934-5
+      snippet: This highly stoichiometric phosphorylation enables the deactivation
+        of DNA-targeting or DNA-containing bacterial defence systems.
+      notes: Shows phage T7 kinase phosphorylation directly deactivates bacterial
+        defense systems.
+  - subject: covalent_ptm_inactivation_of_host_defenses
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: phage_defense_system_trait
+    description: Covalent post-translational modification of host defense proteins
+      counteracts phage defense system.
+    evidence:
+    - reference: DOI:10.1016/j.molcel.2020.09.015
+      snippet: The AcrIF11-mediated ADP-ribosylation of the Csy complex results in
+        complete loss of its double-stranded DNA (dsDNA) binding activity.
+      notes: Niu et al. show enzymatic ADP-ribosylation abolishes CRISPR-Cas surveillance
+        activity.
+  - subject: covalent_ptm_inactivation_of_host_defenses
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: host_defense_post_translational_inactivation_anti_defense_trait
+    description: Covalent post-translational modification of host defense proteins
+      realizes the host-defense post-translational inactivation anti-defense trait.
+    evidence:
+    - reference: DOI:10.1038/s41564-024-01851-2
+      snippet: we suggest that this strategy constitutes a family of immune evasion
+        proteins that increases the chances of phage proliferation even when a host
+        deploys multiple defence systems
+      notes: Establishes covalent phosphorylation as a widespread phage immune evasion
+        strategy.
+  - subject: host_defense_post_translational_inactivation_anti_defense_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Host-defense post-translational inactivation anti-defense is a subclass
+      of anti-defense system.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: EVADES facilitates the systematic study of phage anti-defense strategies
+      notes: EVADES classifies post-translational deactivation as a distinct ADP mechanism-of-action
+        category.
+discussions:
+- discussion_id: ptm-anti-defense-chemistry-subclasses
+  prompt: Document distinct covalent chemistries (phosphorylation, ADP-ribosylation,
+    acetylation) within this strategy.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: EVADES groups 6 characterized PTM anti-defense proteins spanning distinct
+    enzymatic chemistries (Ser/Thr/Tyr phosphorylation, mono-ADP-ribosylation, and
+    acetylation). Subclassing by modification chemistry can follow if additional multi-source
+    enzymatic families accumulate.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted host-defense post-translational inactivation anti-defense (traitmech:000745)
+    from EVADES (#2109, DOI:10.1002/pro.70888) microbiology reconciliation with >=2
+    independent peer-reviewed literature sources, verbatim abstract snippets, and
+    a NONMECHANISTIC system-level causal graph; reserved METPO:1068909 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

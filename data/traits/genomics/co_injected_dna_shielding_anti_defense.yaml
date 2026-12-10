@@ -1,0 +1,154 @@
+identifier: traitmech:000746
+label: co-injected DNA-shielding anti-defense
+definition: An anti-defense system in which a bacteriophage packages effector proteins
+  inside its virion capsid and co-injects them into the host cell together with the
+  viral genome upon infection so that they act immediately—prior to phage gene expression—to
+  shield viral DNA from host restriction endonucleases or exonucleases.
+definition_source: DOI:10.1016/0042-6822(87)90324-2
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: virion-packaged antirestriction system
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1111/mmi.13705
+evidence:
+- reference: DOI:10.1016/0042-6822(87)90324-2
+  snippet: The darA and darB gene products are found in the phage head and protect
+    any DNA packaged into a phage head, including transduced chromosomal markers,
+    from restriction. The proteins must, therefore, be injected into recipient cells
+    along with the DNA.
+  notes: Iida et al. established phage P1 DarA and DarB as capsid-packaged, cis-acting
+    co-injected antirestriction proteins.
+- reference: DOI:10.1111/mmi.13705
+  snippet: The temperate phage P1 packages several proteins into the virion that protect
+    the phage DNA from host restriction.
+  notes: Piya et al. resolved the six-component P1 Dar antirestriction system (DarA,
+    DarB, DdrA, DdrB, Hdf, Ulx) packaged during capsid morphogenesis.
+- reference: DOI:10.1016/j.jmb.2007.10.064
+  snippet: Phage T4 protects its DNA from the two-gene-encoded gmrS/gmrD (glucose-modified
+    hydroxymethylcytosine restriction endonuclease) CT of pathogenic Escherichia coli,
+    CT596, by injecting several hundred copies of the 76-amino-acid-residue nuclease
+    inhibitor, IPI*, into the infected host.
+  notes: Rifat et al. demonstrate virion co-injection of T4 IPI* through the portal
+    and tail tube to protect incoming T4 DNA.
+canonical_examples:
+- taxon_id: NCBITaxon:2886926
+  taxon_label: Escherichia phage P1
+  reference: DOI:10.1111/mmi.13705
+  note: Escherichia phage P1 packages the multicomponent DarA/DarB/DdrA/DdrB/Hdf/Ulx
+    antirestriction proteins into its virion.
+- taxon_id: NCBITaxon:2681598
+  taxon_label: Escherichia phage T4
+  reference: DOI:10.1016/j.jmb.2007.10.064
+  note: Escherichia phage T4 co-injects virion-packaged IPI* copies with its genome
+    to protect glucosylated hmC DNA against GmrSD.
+causal_graphs:
+- graph_id: co_injected_dna_shielding_anti_defense_activity
+  title: Virion-packaged co-injected proteins protect incoming phage DNA from restriction
+  description: System-level sketch linking capsid-packaged antirestriction loci to
+    virion co-injection of DNA-protective effectors and immediate protection against
+    host restriction.
+  scope_status: NONMECHANISTIC
+  scope_notes: Captures co-injected virion-packaged anti-defense systems (e.g., the
+    6-protein phage P1 Dar system and T4 IPI*), reflecting EVADES multicomponent P1
+    Dar and target-protection mechanisms.
+  nodes:
+  - node_id: co_injected_dna_shielding_anti_defense_locus
+    label: virion-packaged DNA-shielding anti-defense locus
+    node_type: GENETIC_ELEMENT
+    description: Phage genes encoding capsid-incorporated proteins co-injected with
+      viral DNA upon infection.
+  - node_id: virion_coinjected_dna_protection
+    label: co-injection of virion-packaged DNA-protective proteins
+    node_type: BIOLOGICAL_PROCESS
+    description: Delivery of capsid-packaged phage proteins alongside viral DNA to
+      block immediate host restriction prior to viral transcription.
+  - node_id: co_injected_dna_shielding_anti_defense_trait
+    label: co-injected DNA-shielding anti-defense
+    node_type: TRAIT
+    description: Possession of a genome-encoded co-injected DNA-shielding anti-defense.
+    grounding: traitmech:000746
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: restriction_modification_system
+    label: restriction-modification system
+    node_type: TRAIT
+    description: Paired methyltransferase and restriction-endonuclease system for
+      self/non-self DNA discrimination.
+    grounding: traitmech:000095
+  edges:
+  - subject: co_injected_dna_shielding_anti_defense_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: virion_coinjected_dna_protection
+    description: A virion-packaged DNA-shielding anti-defense locus encodes components
+      executing co-injection of virion-packaged DNA-protective proteins.
+    evidence:
+    - reference: DOI:10.1111/mmi.13705
+      snippet: The P1 antirestriction system is more complex than previously realized
+        and is comprised of multiple proteins including DdrA, DdrB, Hdf, and Ulx in
+        addition to DarA and DarB.
+      notes: Piya et al. link the six-gene P1 Dar system to virion packaging and antirestriction.
+  - subject: virion_coinjected_dna_protection
+    predicate: prevents
+    predicate_id: RO:0002212
+    object: restriction_modification_system
+    description: Co-injection of virion-packaged DNA-protective proteins counteracts
+      restriction-modification system.
+    evidence:
+    - reference: DOI:10.1016/0042-6822(87)90324-2
+      snippet: the dar+ genomes are protected from restriction while the dar- genomes
+        are efficiently restricted
+      notes: Iida et al. demonstrate cis-acting protection of co-injected phage DNA
+        from Type I restriction.
+  - subject: virion_coinjected_dna_protection
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: co_injected_dna_shielding_anti_defense_trait
+    description: Co-injection of virion-packaged DNA-protective proteins realizes
+      the co-injected DNA-shielding anti-defense trait.
+    evidence:
+    - reference: DOI:10.1016/j.jmb.2007.10.064
+      snippet: allows ejection of IPI* through the narrow 30-A portal and tail tube
+        apertures of the virion without unfolding
+      notes: Rifat et al. link compact virion co-injection to immediate antirestriction
+        immunity.
+  - subject: co_injected_dna_shielding_anti_defense_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Co-injected DNA-shielding anti-defense is a subclass of anti-defense
+      system.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: EVADES facilitates the systematic study of phage anti-defense strategies
+      notes: EVADES catalogs phage P1 DarA/DarB/DdrA/DdrB/Hdf/Ulx and T4 IPI* as phage
+        anti-defense systems.
+discussions:
+- discussion_id: coinjected-cis-shielding-vs-direct-inhibition
+  prompt: Separate cis-acting DNA shielding from co-injected direct endonuclease inhibition.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Phage P1 Dar proteins act strictly in cis by associating with packaged
+    DNA, whereas co-injected T4 IPI* binds the host GmrSD endonuclease directly; both
+    share the defining physiological strategy of virion packaging and pre-expression
+    co-injection with the viral genome.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted co-injected DNA-shielding anti-defense (traitmech:000746) from EVADES
+    (#2109, DOI:10.1002/pro.70888) microbiology reconciliation with >=2 independent
+    peer-reviewed literature sources, verbatim abstract snippets, and a NONMECHANISTIC
+    system-level causal graph; reserved METPO:1068910 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

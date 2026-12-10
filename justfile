@@ -508,6 +508,11 @@ curate-stage3-protein-examples *args:
 curate-stage5-review-findings *args:
     uv run python scripts/curate_stage5_review_findings.py {{args}}
 
+# Add the 32 microbiology traits reconciled from EVADES (#2109) and cohort v612 TSV.
+# Validated dry-run by default; pass --apply to write.
+add-evades-traits *args:
+    uv run python scripts/add_evades_traits.py {{args}}
+
 # ============== Curation history (append-only provenance) ==============
 # Records which model, using which tool, changed what, why, and under which
 # issue. ONE record per change under history/ -- per target for hand curation,

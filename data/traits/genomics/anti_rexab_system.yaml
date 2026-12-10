@@ -1,0 +1,136 @@
+identifier: traitmech:000764
+label: anti-RexAB system
+definition: An anti-defense system in which a bacteriophage encodes proteins—such
+  as the phage T4 rIIA/rIIB pair or phage lambda Ren—that enable productive viral
+  replication in hosts expressing prophage-encoded RexAB phage-exclusion systems.
+definition_source: DOI:10.1128/jvi.61.12.3790-3794.1987
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: anti-Rex exclusion system
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1128/jvi.61.12.3790-3794.1987
+evidence:
+- reference: DOI:10.1128/jvi.61.12.3790-3794.1987
+  snippet: The bacteriophage T4 rII genes and the lambda rex (r exclusion) genes interact;
+    rII mutants are unable to productively infect rex+ lambda lysogens.
+  notes: Shinedling et al. characterize the quantitative genetic antagonism between
+    T4 rII and lambda rex exclusion.
+- reference: DOI:10.1093/nar/gkae212
+  snippet: RexA and RexB function as an exclusion system that prevents bacteriophage
+    T4rII mutants from growing on Escherichia coli λ phage lysogens.
+  notes: Modern structural study reaffirming RexAB exclusion of T4 rII-deficient phages.
+- reference: DOI:10.1089/phage.2022.0020
+  snippet: Expression of the phage λ ren gene rescues this host UV sensitive phenotype;
+    Ren also rescues an aberrant lysis phenotype caused by RexA and RexB.
+  notes: Documents phage lambda Ren counteracting RexA/RexB exclusion/aberrant lysis
+    effects.
+canonical_examples:
+- taxon_id: NCBITaxon:2681598
+  taxon_label: Escherichia phage T4
+  reference: DOI:10.1128/jvi.61.12.3790-3794.1987
+  note: Escherichia phage T4 rIIA and rIIB genes enable productive growth on lambda
+    rex+ lysogens (whereas rII mutants are excluded).
+causal_graphs:
+- graph_id: anti_rexab_system_activity
+  title: Anti-RexAB phage loci overcome lambda-type RexAB phage exclusion
+  description: System-level sketch linking phage anti-RexAB loci (T4 rIIA/rIIB, lambda
+    ren) to overcoming RexAB phage exclusion.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers EVADES RexAB-targeting entries (T4 rIIA and rIIB) and lambda
+    Ren; the precise biochemical mechanism by which rIIA/rIIB bypass RexAB remains
+    open.
+  nodes:
+  - node_id: anti_rexab_system_locus
+    label: anti-RexAB locus (rIIA/rIIB or ren)
+    node_type: GENETIC_ELEMENT
+    description: Phage genes required to overcome prophage-encoded RexAB superinfection
+      exclusion.
+  - node_id: anti_rexab_exclusion_evasion
+    label: evasion of prophage RexAB exclusion
+    node_type: BIOLOGICAL_PROCESS
+    description: Counteraction of RexA/RexB-mediated abortive exclusion so infecting
+      phages complete productive lytic infection.
+  - node_id: anti_rexab_system_trait
+    label: anti-RexAB system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-RexAB system.
+    grounding: traitmech:000764
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: rexab_system_trait
+    label: RexAB system
+    node_type: TRAIT
+    description: Possession of a genome-encoded RexAB abortive-infection phage-exclusion
+      system.
+    grounding: traitmech:000324
+  edges:
+  - subject: anti_rexab_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anti_rexab_exclusion_evasion
+    description: A anti-RexAB locus (rIIA/rIIB or ren) encodes components executing
+      evasion of prophage RexAB exclusion.
+    evidence:
+    - reference: DOI:10.1128/jvi.61.12.3790-3794.1987
+      snippet: rII mutants are unable to productively infect rex+ lambda lysogens
+      notes: Shinedling et al. demonstrate that intact T4 rII genes are required to
+        overcome lambda rex exclusion.
+  - subject: anti_rexab_exclusion_evasion
+    predicate: prevents
+    predicate_id: RO:0002212
+    object: rexab_system_trait
+    description: Evasion of prophage RexAB exclusion counteracts RexAB system.
+    evidence:
+    - reference: DOI:10.1089/phage.2022.0020
+      snippet: Ren also rescues an aberrant lysis phenotype caused by RexA and RexB
+      notes: Shows phage Ren counteracts RexA/RexB-induced phenotypes.
+  - subject: anti_rexab_exclusion_evasion
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_rexab_system_trait
+    description: Evasion of prophage RexAB exclusion realizes the anti-RexAB system
+      trait.
+    evidence:
+    - reference: DOI:10.1093/nar/gkae212
+      snippet: RexA and RexB function as an exclusion system that prevents bacteriophage
+        T4rII mutants from growing on Escherichia coli λ phage lysogens
+      notes: Confirms T4 rII counter-exclusion of RexAB in E. coli lambda lysogens.
+  - subject: anti_rexab_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-RexAB system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: diverse anti-defense proteins (ADPs) that counteract host immune systems
+      notes: EVADES catalogs T4 rIIA and rIIB under the RexAB target family.
+discussions:
+- discussion_id: anti-rexab-riia-riib-mechanism-gap
+  prompt: Resolve exact biochemical mechanism of T4 rIIA/rIIB and note rIIB Gasdermin
+    trigger role.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Although T4 rIIA/rIIB vs lambda RexAB is one of the oldest classical
+    defense/anti-defense interactions in molecular genetics, the exact biochemical
+    mode of action of rIIA and rIIB remains unresolved (MoA category 'unknown' in
+    EVADES, which also notes that rIIB triggers bacterial Gasdermin defense).
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-RexAB system (traitmech:000764) from EVADES (#2109, DOI:10.1002/pro.70888)
+    microbiology reconciliation with >=2 independent peer-reviewed literature sources,
+    verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
+    METPO:1068928 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

@@ -1,0 +1,146 @@
+identifier: traitmech:000763
+label: anti-Lon counter-defense system
+definition: An anti-defense system in which a bacteriophage encodes proteins that
+  either directly inhibit the host bacterial ATP-dependent Lon protease (such as T4
+  PinA or PaoP5 Dap2) or bind and shield essential phage substrates from Lon-mediated
+  degradation (such as PaoP5 Dap1, acting synergistically with Dap2).
+definition_source: DOI:10.1038/s41564-024-01719-5
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: anti-Lon anti-defense system
+  synonym_type: EXACT_SYNONYM
+  source: DOI:10.1038/s44318-026-00740-0
+evidence:
+- reference: DOI:10.1038/s41564-024-01719-5
+  snippet: Dap1 directly binds to phage HNH endonuclease, prohibiting host Lon-mediated
+    HNH degradation and promoting phage genome packaging.
+  notes: Demonstrates Pseudomonas phage PaoP5 Dap1 shielding viral HNH endonuclease
+    from host Lon proteolysis.
+- reference: DOI:10.1038/s44318-026-00740-0
+  snippet: Finally, Dap2 synergizes with its genomically adjacent partner Dap1, a
+    previously identified HNH-binding protein providing partial Lon resistance, to
+    completely protect HNH against degradation.
+  notes: Demonstrates two-component synergistic Dap2+Dap1 neutralization of host Lon
+    antiviral defense.
+- reference: DOI:10.1074/jbc.273.1.518
+  snippet: The properties of PinA in vitro suggest that PinA inhibits protein degradation
+    in vivo by forming a tight, reversible complex with Lon protease.
+  notes: Hilliard et al. establish bacteriophage T4 PinA as a direct reversible inhibitor
+    of E. coli Lon protease.
+canonical_examples:
+- taxon_id: NCBITaxon:1716042
+  taxon_label: Pseudomonas phage PaoP5
+  reference: DOI:10.1038/s44318-026-00740-0
+  note: Pseudomonas phage PaoP5 encodes the synergistic adjacent counter-defense proteins
+    Dap1 and Dap2 neutralizing P. aeruginosa Lon protease.
+- taxon_id: NCBITaxon:2681598
+  taxon_label: Escherichia phage T4
+  reference: DOI:10.1074/jbc.273.1.518
+  note: Escherichia phage T4 encodes PinA, a specific inhibitor of E. coli ATP-dependent
+    Lon protease.
+causal_graphs:
+- graph_id: anti_lon_counter_defense_system_activity
+  title: Anti-Lon proteins block Lon protease or shield phage substrates
+  description: System-level sketch linking phage anti-Lon loci (dap1/dap2, pinA) to
+    protection of viral proteins from host Lon-mediated antiviral defense.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers EVADES multicomponent dap1 + dap2 system (PaoP5) and direct
+    Lon inhibitors such as phage T4 PinA.
+  nodes:
+  - node_id: anti_lon_counter_defense_system_locus
+    label: anti-Lon counter-defense locus
+    node_type: GENETIC_ELEMENT
+    description: Phage gene or adjacent gene pair (e.g., dap1/dap2 or pinA) counteracting
+      host Lon proteolysis.
+  - node_id: anti_lon_proteolysis_inhibition
+    label: inhibition of host Lon-mediated viral protein degradation
+    node_type: BIOLOGICAL_PROCESS
+    description: Direct inhibition of host Lon protease (Dap2, PinA) or steric shielding
+      of Lon substrates such as HNH endonuclease (Dap1).
+  - node_id: anti_lon_counter_defense_system_trait
+    label: anti-Lon counter-defense system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-Lon counter-defense system.
+    grounding: traitmech:000763
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: lon_mediated_antiviral_defense_trait
+    label: Lon-mediated antiviral defense
+    node_type: TRAIT
+    description: Physiological antiviral defense mediated by host Lon protease degradation
+      of viral proteins.
+    grounding: traitmech:000740
+  edges:
+  - subject: anti_lon_counter_defense_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anti_lon_proteolysis_inhibition
+    description: A anti-Lon counter-defense locus encodes components executing inhibition
+      of host Lon-mediated viral protein degradation.
+    evidence:
+    - reference: DOI:10.1038/s44318-026-00740-0
+      snippet: Dap2 also directly binds the host Lon protease to prevent degradation
+        of the phage-encoded HNH endonuclease
+      notes: Demonstrates direct Lon binding by Dap2 to prevent phage HNH proteolysis.
+  - subject: anti_lon_proteolysis_inhibition
+    predicate: prevents
+    predicate_id: RO:0002212
+    object: lon_mediated_antiviral_defense_trait
+    description: Inhibition of host Lon-mediated viral protein degradation counteracts
+      Lon-mediated antiviral defense.
+    evidence:
+    - reference: DOI:10.1038/s44318-026-00740-0
+      snippet: showcase a synergistic mechanism for complete neutralization of bacterial
+        defense system against which individual components provide only partial protection
+      notes: Shows combined Dap1+Dap2 completely neutralizes host Lon antiviral defense.
+  - subject: anti_lon_proteolysis_inhibition
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_lon_counter_defense_system_trait
+    description: Inhibition of host Lon-mediated viral protein degradation realizes
+      the anti-Lon counter-defense system trait.
+    evidence:
+    - reference: DOI:10.1074/jbc.273.1.518
+      snippet: PinA binds with high affinity to Lon protease (Kd approximately 10
+        nM for dimer binding)
+      notes: Hilliard et al. establish high-affinity phage inhibition of host Lon
+        protease.
+  - subject: anti_lon_counter_defense_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-Lon counter-defense system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: diverse anti-defense proteins (ADPs) that counteract host immune systems
+      notes: EVADES catalogs the multicomponent dap1 + dap2 system under Lon-mediated
+        antiviral defence.
+discussions:
+- discussion_id: anti-lon-dual-virulence-modulation
+  prompt: Note dual host-virulence modulation by Dap1 (DipA/c-di-GMP) and Dap2 (ExsA/T3SS).
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Both Dap1 and Dap2 exert pleiotropic effects on P. aeruginosa virulence
+    in addition to counteracting Lon-mediated HNH degradation. Note also that EVADES
+    classifies T4 PinA under TA (via stabilization of Lon-degraded antitoxins), illustrating
+    cross-talk between Lon inhibition and anti-TA activity.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-Lon counter-defense system (traitmech:000763) from EVADES (#2109,
+    DOI:10.1002/pro.70888) microbiology reconciliation with >=2 independent peer-reviewed
+    literature sources, verbatim abstract snippets, and a NONMECHANISTIC system-level
+    causal graph; reserved METPO:1068927 in proposals/metpo_traitmech_v612.
+  llm_assisted: true

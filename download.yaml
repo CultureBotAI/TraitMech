@@ -194,3 +194,38 @@
     (all_annotations_enriched.tsv, microtraits_enriched_v2.tsv) carry METPO, GO,
     InterPro and Rhea columns and are worth revisiting once those two are
     settled.
+
+# --- EVADES: Encyclopedia of bacterial virus anti-defense systems (#2109) ----
+-
+  url: https://www.ebi.ac.uk/finn-srv/evades/
+  name: EVADES (Encyclopedia of bacterial virus anti-defense systems)
+  source: evades
+  license: CC-BY-4.0 (article DOI:10.1002/pro.70888); bulk downloads/AlphaFold 3 models unclear (see upstream_licenses)
+  upstream_licenses:
+    - https://creativecommons.org/licenses/by/4.0/  # Protein Science 2027 article (PMC13836300)
+    - https://www.ebi.ac.uk/finn-srv/evades/  # web portal carries no explicit bulk download license
+    - https://github.com/google-deepmind/alphafold3/blob/main/OUTPUT_TERMS_OF_USE.md  # AlphaFold 3 structure models
+  status: enrichment
+  release: retrieved 2026-12-10 (Protein Science 36(1):e70888, DOI:10.1002/pro.70888, PMID:43136244)
+  trait_categories: [GENOMICS, PHYSIOLOGY]
+  note: >-
+    RECONCILED 2026-12-10 for TraitMech issue #2109. Bulk downloads
+    (downloads/metadata.tsv, 249,556 bytes, SHA-256
+    ec5dbc72ef88663b51f290c959f0632261d10ba0c241f4dc2447c0b4689f48d8;
+    downloads/sequences.fasta, 47,061 bytes, SHA-256
+    8b06bb96e9c8f6a81a3ccb97f311a20e334db3c85a720a7344a440e5b69dc26e) are NOT
+    committed to this repository because the EVADES web portal declares no
+    explicit redistribution license for bulk tables and AlphaFold 3 predicted
+    models carry separate output terms. Local archival copies were registered
+    in the shared literature catalog (doi:10.1002/pro.70888,
+    source:evades:metadata-tsv, source:evades:sequences-fasta).
+
+    MEASURED 2026-12-10: 268 TSV rows / 268 matching FASTA sequences
+    (reported as 266 non-redundant entries across 247 anti-defense systems
+    including 11 multicomponent systems) spanning 45 raw defense tokens (43
+    distinct families after collapsing SIR2-HerA / SIR2+HerA / Sir2+HerA).
+    Individual protein/ORF rows are NOT ingested as TraitRecords; instead,
+    reconciliation via scripts/add_evades_traits.py added 32 peer-reviewed
+    microbiology traits (6 missing prokaryotic defense/genomics traits and 26
+    viral/MGE anti-defense system traits; traitmech:000736-traitmech:000767),
+    with full disposition in reports/evades_2026_reconciliation.md.

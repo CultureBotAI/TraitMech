@@ -1,0 +1,157 @@
+identifier: traitmech:000755
+label: anti-toxin-antitoxin system
+definition: An anti-defense system in which a bacteriophage, archaeal virus, or mobile
+  genetic element encodes surrogate antitoxins, direct toxin inhibitors, protease
+  inhibitors stabilizing host antitoxins, or toxin-modifying enzymes that neutralize
+  prokaryotic toxin-antitoxin antiviral defense systems.
+definition_source: DOI:10.1111/j.1365-2958.2012.07975.x
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: anti-TA system
+  synonym_type: EXACT_SYNONYM
+  source: DOI:10.1111/1751-7915.70462
+- synonym_text: viral antitoxin anti-defense
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1111/j.1365-2958.2012.07974.x
+evidence:
+- reference: DOI:10.1111/j.1365-2958.2012.07975.x
+  snippet: Interestingly, T4 phage Dmd suppressed the toxicities of both RnlA and
+    LsoA by direct interaction, the first example of a phage with an antitoxin against
+    multiple toxins.
+  notes: Otsuka and Yonesaki discovered phage T4 Dmd as a multi-toxin phage antitoxin
+    against RnlAB and LsoAB.
+- reference: DOI:10.1073/pnas.95.26.15481
+  snippet: lambdaRexB inhibits the degradation of the antitoxic labile components
+    Phd and MazE of these systems, which are substrates of ClpP proteases.
+  notes: Engelberg-Kulka et al. demonstrated lambda RexB counteracting Phd-Doc and
+    MazEF TA modules by stabilizing host antitoxins.
+- reference: DOI:10.1038/s41467-024-48074-x
+  snippet: Experimental validation identified a CRISPR subtype I-A inhibitor and the
+    first virally encoded inhibitor of an archaeal toxin-antitoxin based immune system.
+  notes: Demonstrates archaeal virus SMV1 gp44 (ADG.17) directly neutralizing the
+    Saccharolobus islandicus Phd-Doc TA system.
+- reference: DOI:10.1111/1751-7915.70462
+  snippet: Phages counteract toxin-antitoxin APS by evolving their own antitoxin or
+    by blocking the toxin protein.
+  notes: 2026 review summarizes viral antitoxin mimicry and direct toxin blockade
+    across TA defenses.
+canonical_examples:
+- taxon_id: NCBITaxon:2681598
+  taxon_label: Escherichia phage T4
+  reference: DOI:10.1111/j.1365-2958.2012.07975.x
+  note: Escherichia phage T4 encodes Dmd, a surrogate phage antitoxin directly inhibiting
+    E. coli RnlA and LsoA toxins.
+- taxon_id: NCBITaxon:2681611
+  taxon_label: Escherichia phage Lambda
+  reference: DOI:10.1073/pnas.95.26.15481
+  note: Escherichia phage Lambda encodes RexB, which blocks ClpP-mediated degradation
+    of Phd and MazE antitoxins.
+causal_graphs:
+- graph_id: anti_toxin_antitoxin_system_activity
+  title: Anti-toxin-antitoxin loci neutralize prokaryotic TA defense toxins
+  description: System-level sketch linking viral anti-TA loci to toxin neutralization
+    or host-antitoxin stabilization and anti-toxin-antitoxin system possession.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers 12 EVADES TA-targeting rows across bacterial phages and archaeal
+    viruses (e.g., T4 Dmd, T7 gp4.5, lambda RexB, AdfA, Mga47, ADG.17/SMV1 gp44).
+  nodes:
+  - node_id: anti_toxin_antitoxin_system_locus
+    label: anti-toxin-antitoxin locus
+    node_type: GENETIC_ELEMENT
+    description: Phage or archaeal-virus gene encoding a surrogate antitoxin, direct
+      toxin inhibitor, or antitoxin-stabilizing factor.
+  - node_id: viral_neutralization_of_host_ta_systems
+    label: viral neutralization of host toxin-antitoxin defense systems
+    node_type: BIOLOGICAL_PROCESS
+    description: Direct inhibition of host TA toxins, surrogate antitoxin replacement,
+      or stabilization of host labile antitoxins.
+  - node_id: anti_toxin_antitoxin_system_trait
+    label: anti-toxin-antitoxin system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-toxin-antitoxin system.
+    grounding: traitmech:000755
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: toxin_antitoxin_system_trait
+    label: toxin-antitoxin system
+    node_type: TRAIT
+    description: Possession of a genome-encoded prokaryotic toxin-antitoxin system.
+    grounding: traitmech:000736
+  edges:
+  - subject: anti_toxin_antitoxin_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: viral_neutralization_of_host_ta_systems
+    description: A anti-toxin-antitoxin locus encodes components executing viral neutralization
+      of host toxin-antitoxin defense systems.
+    evidence:
+    - reference: DOI:10.1111/mmi.13420
+      snippet: Our structure-function studies demonstrate Dmd can recognize LsoA and
+        inhibit its toxicity by occupying the active site possibly via substrate mimicry.
+      notes: Wan et al. resolve direct active-site inhibition of LsoA toxin by T4
+        Dmd.
+  - subject: viral_neutralization_of_host_ta_systems
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: toxin_antitoxin_system_trait
+    description: Viral neutralization of host toxin-antitoxin defense systems counteracts
+      toxin-antitoxin system.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2012.07974.x
+      snippet: the Dmd protein acts as an alternative antitoxin to LsoA, thus preventing
+        its anti-bacteriophage activity
+      notes: Blower et al. show viral antitoxin activity prevents TA-mediated antiphage
+        defense.
+  - subject: viral_neutralization_of_host_ta_systems
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_toxin_antitoxin_system_trait
+    description: Viral neutralization of host toxin-antitoxin defense systems realizes
+      the anti-toxin-antitoxin system trait.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.70462
+      snippet: Phages counteract toxin-antitoxin APS by evolving their own antitoxin
+        or by blocking the toxin protein.
+      notes: 2026 review frames anti-TA neutralization as a major phage counter-defense
+        class.
+  - subject: anti_toxin_antitoxin_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-toxin-antitoxin system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1093/nar/gkad932
+      snippet: inhibit prokaryotic immune systems (e.g. restriction modification,
+        toxin-antitoxin, CRISPR-Cas)
+      notes: dbAPIS explicitly lists toxin-antitoxin inhibitors among anti-prokaryotic
+        immune systems.
+discussions:
+- discussion_id: anti-ta-mechanism-diversity
+  prompt: Separate surrogate RNA/protein antitoxin mimicry from host protease inhibition
+    (e.g., gp4.5/RexB/PinA).
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: EVADES groups 12 TA-targeting ADPs across bacterial and archaeal viruses
+    (targeting DarTG, RnlAB, LsoAB, MazEF, Phd-Doc, ToxIN, SanaTA, ShosTA, and CapRel).
+    Some act as direct surrogate antitoxins (Dmd, ADG.17), whereas others stabilize
+    host antitoxins by inhibiting Lon/ClpP proteases (T7 gp4.5, lambda RexB).
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-toxin-antitoxin system (traitmech:000755) from EVADES (#2109,
+    DOI:10.1002/pro.70888) microbiology reconciliation with >=2 independent peer-reviewed
+    literature sources, verbatim abstract snippets, and a NONMECHANISTIC system-level
+    causal graph; reserved METPO:1068919 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
