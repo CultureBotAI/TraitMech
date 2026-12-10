@@ -11658,6 +11658,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/rosette_cell_arrangement.html#rosette-cell-arrangement-mechanism-scope"
  },
  {
+  "discussion_id": "sulfur-globule-lineage-specific-formation-and-mobilization",
+  "prompt": "Resolve lineage-specific sulfur deposition, envelope function and stored-sulfur mobilization.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "sulfur globule",
+  "source_id": "traitmech:000069",
+  "source_file": "sulfur_globule.yaml",
+  "attaches_to": [
+   "causal_graphs#sulfur_globule_sulfur_oxidation_intermediate"
+  ],
+  "rationale": "The former PDO oxidizes sulfite edge pointed to a product rather than the GSSH substrate and joined unrelated experimental contexts. Rudenko et al. (DOI:10.3390/ijms252010962) measures recombinant Beggiatoa PDO activity and native expression during sulfur use, but the route from stored globules to PDO substrate and its physiological necessity remain proposed. Do not infer exclusive flux from expression or proteomic nondetection. SgpD association does not establish necessity; earlier SgpABC primary genetics still requires full-text review. Precise SQR paralog roles, native donor accession continuity, sulfur allotrope/chain distributions and envelope composition remain lineage-specific research needs.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/sulfur_globule.html#sulfur-globule-lineage-specific-formation-and-mobilization"
+ },
+ {
   "discussion_id": "swarming-lineage-surface-and-sensing-boundaries",
   "prompt": "Extend swarming mechanisms by lineage and resolve extracellular-response and surface-condition effects.",
   "kind": "KNOWLEDGE_GAP",
@@ -18848,9 +18867,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 947,
- "total_knowledge_gaps": 602,
- "total_source_entries": 652,
+ "total_discussions": 948,
+ "total_knowledge_gaps": 603,
+ "total_source_entries": 653,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

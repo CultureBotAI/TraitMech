@@ -203225,161 +203225,249 @@
         "taxon_label": "Thiomargarita namibiensis",
         "note": "Giant sulfur bacterium storing conspicuous intracellular sulfur globules. Beggiatoa is a co-canonical exemplar.",
         "reference": "PMID:10205058"
+      },
+      {
+        "taxon_id": "NCBITaxon:1224164",
+        "taxon_label": "Corynebacterium vitaeruminis DSM 20294",
+        "reference": "DOI:10.1128/aem.01941-21",
+        "note": "Native cells form cytoplasmic sulfur-rich inclusions after sulfide oxidation. The experiment does not identify the individual contribution of its two annotated SQR genes."
+      },
+      {
+        "taxon_id": "NCBITaxon:572477",
+        "taxon_label": "Allochromatium vinosum DSM 180",
+        "reference": "DOI:10.3390/microorganisms11071792",
+        "note": "Rif50 derivative used for native periplasmic globule imaging, SgpD fusion localization and sgpD deletion. The accession is a native component reference, not the fluorescent fusion construct."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "sulfur_globule_sulfur_oxidation_intermediate",
-        "title": "Sulfur globules store elemental sulfur during oxidative sulfur metabolism",
-        "description": "Evidence-backed causal sketch linking oxidative sulfur metabolism to deposition of elemental sulfur as intracellular/periplasmic globules.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "title": "Representative sulfur-globule formation and compartment architecture",
+        "description": "SQR-driven cytoplasmic S8 deposition and native SgpD association with periplasmic globules are distinct experimentally supported branches of the broad morphological trait.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The chemical formation branch represents C. pinatubonensis JMP134 SQR expressed in E. coli MG1655, compared with an empty-vector control, and native cytoplasmic inclusions in C. vitaeruminis DSM 20294. It does not attribute the donor protein to E. coli or identify which native Corynebacterium paralog is responsible. Membrane-fraction chemistry supports a polysulfide-to-S8 model without resolving every spontaneous chain-extension reaction. The architecture branch represents A. vinosum Rif50, a DSM 180 derivative, with SgpD-mCherry under a strong promoter. SgpD is associated with the globule envelope but is dispensable for formation and consumption in the tested batch conditions. These branches meet at the morphology trait; they are not one pathway operating in a single organism. S8 composition, cytoplasmic versus periplasmic location and envelope proteins are not universal. CpSQR accession Q46V88 is currently deleted; its archived Reut_B3588/AAZ62946 identity is retained in research provenance, not represented as an active protein example. Beggiatoa PDO-dependent globule mobilization remains a proposed route rather than an asserted formation edge.",
         "nodes": [
+          {
+            "node_id": "sulfur_sqr_protein",
+            "label": "sulfide:quinone oxidoreductase protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A sulfide-oxidizing protein family represented experimentally by the JMP134 donor SQR in engineered E. coli. IPR015904 is a family, explicitly linked by the archived native entry, rather than a generic FAD-binding domain. The protein is distinct from its GO:0070224 activity; native Q46V88 remains deleted and is not replaced by a convenient ortholog.",
+            "grounding": "InterPro:IPR015904"
+          },
+          {
+            "node_id": "sulfur_sqr_activity",
+            "label": "sulfide:quinone oxidoreductase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The sulfide oxidation activity that initiates the represented chemical branch; downstream soluble sulfur chemistry is distinguished from a direct enzyme product.",
+            "grounding": "GO:0070224"
+          },
+          {
+            "node_id": "sulfur_inorganic_polysulfides",
+            "label": "inorganic polysulfide intermediates",
+            "node_type": "CHEMICAL",
+            "description": "A pool of H2Sn species participating in the represented sulfide-oxidation chemistry. Chain-length recovery depends on derivatization; no single chain length or protonation state identifies the whole pool."
+          },
+          {
+            "node_id": "sulfur_s8_production",
+            "label": "conversion of polysulfidic sulfur to S8",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The net S8-producing chemistry supported by the membrane-fraction time courses. Specific spontaneous chain-extension sequences remain mechanistic models rather than separately proven reactions."
+          },
+          {
+            "node_id": "sulfur_cyclooctasulfur",
+            "label": "cyclooctasulfur",
+            "node_type": "CHEMICAL",
+            "description": "The S8 species measured by chromatography and mass spectrometry in the represented cytoplasmic formation system. Other sulfane-sulfur species coexist; this is not the composition of every sulfur globule.",
+            "grounding": "CHEBI:29385"
+          },
+          {
+            "node_id": "sulfur_cytoplasmic_inclusion",
+            "label": "cytoplasmic sulfur globule",
+            "node_type": "ORGANELLE",
+            "description": "The sulfur-rich intracellular inclusion observed in engineered E. coli and native C. vitaeruminis. Elemental mapping supports sulfur enrichment; carbon at its edge does not identify an Sgp protein coat."
+          },
           {
             "node_id": "sulfur_globule_trait",
             "label": "sulfur globule",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000069",
-            "description": "Intracellular / periplasmic inclusion of elemental sulfur."
+            "description": "The organism-level morphology of forming intracellular or periplasmic sulfur-rich inclusions.",
+            "grounding": "traitmech:000069"
           },
           {
-            "node_id": "elemental_sulfur",
-            "label": "elemental sulfur",
-            "node_type": "CHEMICAL",
-            "description": "S0 stored as a globule intermediate.",
-            "grounding": "CHEBI:26833"
-          },
-          {
-            "node_id": "oxidative_sulfur_metabolism",
-            "label": "oxidative sulfur metabolism",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Oxidation of reduced sulfur compounds (e.g. sulfide, thiosulfate)."
-          },
-          {
-            "node_id": "sqr",
-            "label": "sulfide:quinone oxidoreductase (SQR)",
+            "node_id": "sulfur_sgpd_protein",
+            "label": "sulfur globule envelope protein SgpD",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Flavoenzyme that oxidizes sulfide, initiating intracellular sulfur oxidation.",
-            "grounding": "GO:0070224"
-          },
-          {
-            "node_id": "sulfane_sulfur",
-            "label": "sulfane sulfur",
-            "node_type": "CHEMICAL",
-            "description": "Reactive zero-valent sulfur species produced during sulfide oxidation."
-          },
-          {
-            "node_id": "polysulfide",
-            "label": "polysulfide (H2Sn)",
-            "node_type": "CHEMICAL",
-            "description": "Short-chain inorganic polysulfide intermediate of sulfide oxidation."
-          },
-          {
-            "node_id": "persulfide_dioxygenase",
+            "description": "A native globule-associated structural component in the A. vinosum system. Association with the envelope does not imply that this protein catalyzes sulfur formation or is required for it.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "persulfide dioxygenase (PDO)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme oxidizing glutathione persulfide (GSSH) to sulfite."
-          },
-          {
-            "node_id": "sulfite",
-            "label": "sulfite",
-            "node_type": "CHEMICAL",
-            "description": "Oxidation product of glutathione persulfide via PDO."
-          }
-        ],
-        "edges": [
-          {
-            "subject": "oxidative_sulfur_metabolism",
-            "predicate": "has output",
-            "object": "elemental_sulfur",
-            "description": "Oxidation of reduced sulfur compounds generates elemental sulfur as an intermediate.",
-            "evidence": [
+            "grounding_notes": "The native entry has no exact curated whole-protein family identifier among its inspected cross-references. Predicted coiled coils, repeats and an AlphaFold model do not identify a validated structure or a universal sulfur-globule protein family.",
+            "protein_examples": [
               {
-                "reference": "DOI:10.1016/S0065-2911(08)00002-7",
-                "notes": "Frigaard & Dahl describe sulfur globules as sulfur-storage intermediates formed during oxidative sulfur metabolism."
-              }
-            ],
-            "predicate_id": "RO:0002234"
-          },
-          {
-            "subject": "elemental_sulfur",
-            "predicate": "located in",
-            "object": "sulfur_globule_trait",
-            "description": "The deposited elemental sulfur forms a globule inclusion.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41579-020-0413-0",
-                "notes": "Greening & Lithgow include sulfur globules among bacterial intracellular storage inclusions."
-              }
-            ],
-            "predicate_id": "biolink:located_in"
-          },
-          {
-            "subject": "sqr",
-            "predicate": "produces",
-            "object": "sulfane_sulfur",
-            "description": "SQR-catalyzed oxidation of sulfide generates sulfane sulfur intermediates.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/ijms252010962",
-                "notes": "Initial oxidation of sulfide occurs under the action of SQR, producing sulfane sulfur; generalizes broadly to intracellular sulfur oxidizers."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "sqr",
-            "predicate": "produces",
-            "object": "polysulfide",
-            "description": "SQR oxidizes sulfide to short-chain inorganic polysulfide (H2Sn, n>=2).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.01941-21",
-                "notes": "SQR oxidized H2S into short-chain inorganic polysulfide (H2Sn, n >= 2); broad sulfur-chemistry mechanism."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "polysulfide",
-            "predicate": "precursor of",
-            "object": "sulfur_globule_trait",
-            "description": "Polysulfide/sulfane sulfur spontaneously generates S8 that aggregates into sulfur globules.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.01941-21",
-                "notes": "SQR oxidized H2S to H2Sn, which spontaneously generated S8; S8 aggregated into sulfur globules."
+                "uniprot_id": "UniProtKB:D3RP35",
+                "protein_label": "Sulfur globule envelope protein SgpD",
+                "gene_symbol": "sgpD",
+                "taxon_id": "NCBITaxon:572477",
+                "taxon_label": "Allochromatium vinosum DSM 180",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000001441",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 53,
+                "sequence_version": 1,
+                "role": "Native Alvin_2515 component reference for the SgpD-mCherry localization experiments in the Rif50 derivative of DSM 180. The fusion associates with periplasmic globules; sgpD deletion retains formation and consumption under the tested conditions. This is a structural component, not an essential formation enzyme or a protein assayed in the SQR-expressing E. coli system.",
+                "evidence": [
+                  {
+                    "reference": "https://rest.uniprot.org/uniprotkb/D3RP35.json",
+                    "snippet": "Uncharacterized protein",
+                    "notes": "Exact active accession, Alvin_2515 locus, strain, reference proteome and versions verified. The automatic name does not establish the experimentally assessed role."
+                  },
+                  {
+                    "reference": "DOI:10.3390/microorganisms11071792",
+                    "snippet": "Alvin_2515",
+                    "notes": "The primary paper explicitly maps this locus to SgpD and links D3RP35. Fluorescent fusion and isolated globule microscopy establish association; the deletion experiment rules out necessity under the tested conditions."
+                  }
+                ]
               }
             ]
           },
           {
-            "subject": "persulfide_dioxygenase",
-            "predicate": "oxidizes",
-            "object": "sulfite",
-            "description": "PDO oxidizes glutathione persulfide (GSSH) to sulfite (GSSH + O2 + H2O -> GSH + SO3^2- + 2H+).",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/ijms252010962",
-                "notes": "PDO acts on GSSH: GSSH + O2 + H2O -> GSH + SO3^2- + 2H+; well-defined enzymatic edge."
-              }
-            ],
-            "predicate_id": "METPO:2007803"
+            "node_id": "sulfur_periplasmic_inclusion",
+            "label": "periplasmic sulfur globule",
+            "node_type": "ORGANELLE",
+            "description": "The protein-associated sulfur deposit in A. vinosum. Its sulfur speciation is not equated with the S8-rich cytoplasmic inclusions of the other branch."
           },
           {
-            "subject": "persulfide_dioxygenase",
-            "predicate": "participates in",
-            "object": "oxidative_sulfur_metabolism",
-            "description": "PDO acts downstream of SQR in the same sulfide-oxidation pathway that deposits elemental sulfur as globules.",
+            "node_id": "sulfur_periplasm",
+            "label": "periplasmic space",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "The extracytoplasmic compartment represented in A. vinosum, including the interior of chromatophore invaginations; it is not restricted to a thin outer rim in this organism.",
+            "grounding": "GO:0042597"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "sulfur_sqr_protein",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "sulfur_sqr_activity",
+            "description": "The introduced donor SQR supports sulfide oxidation in the engineered host.",
             "evidence": [
               {
-                "reference": "PMID:35653932",
-                "snippet": "Heterotrophic bacteria and human mitochondria often use sulfide: quinone oxidoreductase (SQR) and persulfide dioxygenase (PDO) to oxidize sulfide to sulfite and thiosulfate.",
-                "notes": "Places PDO in the same SQR-initiated sulfide-oxidation pathway the rest of this graph models, which is what attaches the PDO/sulfite branch to the globule mechanism rather than leaving it a free-standing enzymatic fact. Scope caveat (issue 297) - the quote covers heterotrophic bacteria and human mitochondria, not the Thiomargarita/Beggiatoa exemplars of this trait, so it supports the generic pathway claim the object node makes and no more."
+                "reference": "DOI:10.1128/aem.01941-21",
+                "snippet": "SQR oxidized",
+                "notes": "Heterologous expression versus empty vector and membrane-fraction assays support this enzyme activity. The fraction is not purified SQR; donor identity is distinct from the E. coli host and the native Corynebacterium comparison."
               }
-            ],
-            "predicate_id": "biolink:participates_in"
+            ]
+          },
+          {
+            "subject": "sulfur_sqr_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "sulfur_inorganic_polysulfides",
+            "description": "SQR-dependent sulfide oxidation generates polysulfidic intermediates in the represented system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.01941-21",
+                "snippet": "short-chain inorganic polysulfide",
+                "notes": "Derivatization-dependent chemical detection supports the pool, not a unique stable chain length or proof that all glutathione polysulfides are direct enzyme products."
+              }
+            ]
+          },
+          {
+            "subject": "sulfur_s8_production",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "sulfur_inorganic_polysulfides",
+            "description": "Polysulfidic sulfur supplies the net S8-producing chemistry.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.01941-21",
+                "snippet": "H2Sn is a key intermediate",
+                "notes": "The observed chemical time courses and mixing experiments support the net model. The three proposed chain-extension scenarios are not promoted to individually demonstrated reactions."
+              }
+            ]
+          },
+          {
+            "subject": "sulfur_s8_production",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "sulfur_cyclooctasulfur",
+            "description": "The represented sulfur chemistry yields measurable S8.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.01941-21",
+                "snippet": "S8 formation",
+                "notes": "Chromatographic/mass-spectrometric identification distinguishes S8 from total sulfane sulfur. GSH changes the rate and soluble products; the native Corynebacterium mycothiol context is not assumed to use the same GSH reactions."
+              }
+            ]
+          },
+          {
+            "subject": "sulfur_cyclooctasulfur",
+            "predicate": "located in",
+            "predicate_id": "biolink:located_in",
+            "object": "sulfur_cytoplasmic_inclusion",
+            "description": "The measured S8-rich deposits occur within the cytoplasm in this experimental branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.01941-21",
+                "snippet": "in their cytoplasm",
+                "notes": "Unstained TEM, sulfur elemental mapping and CTAB-dependent fluorescence support intracellular deposition. Not all cellular sulfane sulfur is S8; organic edge signals do not identify a specific envelope protein."
+              }
+            ]
+          },
+          {
+            "subject": "sulfur_cytoplasmic_inclusion",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "sulfur_globule_trait",
+            "description": "The observed cytoplasmic inclusion realizes the broad sulfur-globule morphology.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.01941-21",
+                "snippet": "dark globules",
+                "notes": "Structure-to-trait interpretation of the native and engineered microscopy observations. This does not establish a universal sulfur-storage benefit or attribute the observed growth lag specifically to globules."
+              }
+            ]
+          },
+          {
+            "subject": "sulfur_sgpd_protein",
+            "predicate": "located in",
+            "predicate_id": "biolink:located_in",
+            "object": "sulfur_periplasmic_inclusion",
+            "description": "SgpD associates with the envelope of the represented periplasmic sulfur globule.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/microorganisms11071792",
+                "snippet": "attached to sulfur globules",
+                "notes": "Full-length SgpD-mCherry rings colocalize with deposits, and isolated globules retain fluorescence. Signal-peptide-only mCherry is broadly periplasmic. The deletion still forms and consumes globules; no essentiality or catalytic reaction is inferred."
+              }
+            ]
+          },
+          {
+            "subject": "sulfur_periplasmic_inclusion",
+            "predicate": "located in",
+            "predicate_id": "biolink:located_in",
+            "object": "sulfur_periplasm",
+            "description": "The native phototrophic globule architecture is extracytoplasmic.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/microorganisms11071792",
+                "snippet": "targeted mCherry to the periplasm",
+                "notes": "Sec-signal reporter controls and fusion localization support this compartment assignment. Oxygen exposure matures the reporter after anaerobic growth; it is not evidence that oxygen induces globule formation."
+              }
+            ]
+          },
+          {
+            "subject": "sulfur_periplasmic_inclusion",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "sulfur_globule_trait",
+            "description": "The periplasmic inclusion realizes the same broad morphology through a different cellular architecture.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/microorganisms11071792",
+                "snippet": "form intracellular sulfur globules",
+                "notes": "The source uses intracellular to include the extracytoplasmic periplasm. Neither SgpD necessity nor identical sulfur speciation across the two branches follows."
+              }
+            ]
           }
         ]
       }
@@ -203461,6 +203549,27 @@
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1016/S0065-2911(08)00002-7 (Frigaard & Dahl 2008 Europe PMC abstract, ACT-C10S4-DEF-SRC-012) to record-level evidence[0] to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-012 in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T16:21:41Z",
+        "curator": "codex",
+        "action": "REBUILD_PRIMARY_SULFUR_GLOBULE_GRAPH",
+        "changes": "Rebuilt the generic sketch as distinct primary-supported cytoplasmic SQR/S8 formation and native periplasmic SgpD architecture branches. Separated protein, activity, chemical species, physical inclusion and morphology; corrected S8 identity to CHEBI:29385. Removed the reversed PDO product edge and unsupported universal pathway linkage, retaining explicit mobilization and lineage-specific gaps. Added the native SgpD reference and experimentally supported canonical contexts while preserving trait definition, hierarchy, mapping status and existing record-level evidence.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "sulfur-globule-lineage-specific-formation-and-mobilization",
+        "prompt": "Resolve lineage-specific sulfur deposition, envelope function and stored-sulfur mobilization.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The former PDO oxidizes sulfite edge pointed to a product rather than the GSSH substrate and joined unrelated experimental contexts. Rudenko et al. (DOI:10.3390/ijms252010962) measures recombinant Beggiatoa PDO activity and native expression during sulfur use, but the route from stored globules to PDO substrate and its physiological necessity remain proposed. Do not infer exclusive flux from expression or proteomic nondetection. SgpD association does not establish necessity; earlier SgpABC primary genetics still requires full-text review. Precise SQR paralog roles, native donor accession continuity, sulfur allotrope/chain distributions and envelope composition remain lineage-specific research needs.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "attaches_to": [
+          "causal_graphs#sulfur_globule_sulfur_oxidation_intermediate"
+        ]
       }
     ]
   },
