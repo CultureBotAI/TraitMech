@@ -10541,6 +10541,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/ferrosome.html#ferrosome-xref-gap"
  },
  {
+  "discussion_id": "flagellated-primary-assembly-scope",
+  "prompt": "Extend primary-supported flagellar biogenesis beyond the represented cap and junction branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "flagellated",
+  "source_id": "METPO:1000704",
+  "source_file": "flagellated.yaml",
+  "attaches_to": [
+   "causal_graphs#flagellated_cap_assembly_and_filament_retention"
+  ],
+  "rationale": "The representative graph replaces broad review-led motor, export and chemotaxis branches with directly assessed structural assembly and retention phenotypes. Motor switching and locomotion are not encoded as causes of appendage possession. This is not a finding that prior export or basal-body mechanisms are false; those assembly stages, other flagellins and taxa require separately bounded primary evidence. Domain-binding, fusion structures and ensemble maps do not establish a unique native kinetic cycle or a universal rigidity requirement. A single-replicate FlgK shearing result remains explicitly qualified. Existing definition, hierarchy, record-level evidence, mapping status and prior canonical examples are retained; the malformed inherited definition wording is outside this graph curation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/flagellated.html#flagellated-primary-assembly-scope"
+ },
+ {
   "discussion_id": "adhesive-column-scope-and-parent",
   "prompt": "Resolve a closer fungal trap-morphology parent.",
   "kind": "CURATION_TODO",
@@ -18658,9 +18677,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 937,
- "total_knowledge_gaps": 592,
- "total_source_entries": 648,
+ "total_discussions": 938,
+ "total_knowledge_gaps": 593,
+ "total_source_entries": 649,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
