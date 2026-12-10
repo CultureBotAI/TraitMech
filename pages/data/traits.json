@@ -199333,12 +199333,23 @@
       },
       {
         "discussion_id": "rosette-cell-arrangement-mechanism-scope",
-        "prompt": "Keep organism-specific developmental and adhesion mechanisms separate.",
+        "prompt": "Resolve molecular activities and additional lineage-specific rosette mechanisms.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The two primary studies support a shared morphological description, not one homologous developmental program. Wetzel et al.'s exclusion of aggregation concerns S. rosetta rosettes, whereas Fiebig describes polar adhesion in Caulobacter. Do not require clonal division or a bacterial holdfast for all rosettes. A causal graph is deferred pending separate organism-scoped perturbation and accession reviews, not because mechanisms are unknown. Holdfast-associated genes or predicted glycosyltransferases alone do not establish the observed arrangement. Quantitative shear, growth and cell-number thresholds are assay-specific. Additional bacterial canonical examples require strain-provenance and taxon verification; the CB15 evidence is retained without an unverified taxon row.",
+        "rationale": "The added Rosetteless graph is bounded to S. rosetta developmental experiments and exact native reference identity. Direct ligand recognition, specific sugar binding, ECM crosslinking and secretion machinery remain unresolved in the selected studies. Wetzel2018 supports Jumble/Couscous genetic contributions and altered basal glycan staining, but specific glycosyltransferase substrates and direct Rosetteless glycosylation are hypotheses rather than measured reactions. Its Figure2 caption and Results also differ in the written direction of the Jumble amino-acid substitution, requiring adjudication before allele encoding. The final Combredet2025 paper, DOI10.1016/j.celrep.2025.116345, is a follow-up lead for independent knockouts and Hippo regulation; its published full text was not acquired, and its abstract is not used for graph edges. Caulobacter polar adhesion remains a distinct branch requiring its own perturbation and accession review. Shear, growth and cell-number thresholds are assay-specific, and the preserved hierarchy and canonical-example provenance are not re-adjudicated here.",
         "posed_by": "codex",
-        "posed_date": "2026-10-06"
+        "posed_date": "2026-10-06",
+        "attaches_to": [
+          "causal_graphs#rosette_rosetteless_development"
+        ],
+        "evidence": [
+          {
+            "reference": "DOI:10.7554/eLife.04070",
+            "supports": "PARTIAL",
+            "snippet": "molecular mechanisms by which Rtls",
+            "explanation": "The Discussion presents ECM stabilization and signal recognition as possible mechanisms. Genetic and localization evidence support a bounded developmental contribution without establishing these molecular activities."
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -199348,6 +199359,145 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added rosette cell arrangement with two DOI-backed Results snippets, a provenance-qualified S. rosetta example, and explicit arrangement/mechanism boundaries. Ignored-and-hidden novelty searches and structured METPO review found no exact record. Reserved METPO:1060500 in v528; existing records unchanged.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T20:21:58Z",
+        "curator": "codex",
+        "action": "ADD_ROSETTE_ROSETTELESS_SUBMECHANISM",
+        "changes": "Added a representative five-node/four-edge S. rosetta graph separating Rosetteless genetic contribution, extracellular localization, an OMV induction regimen and the arrangement phenotype. Compared independent forward-genetic and targeted-insertion experiments with antibody perturbation and marker-only controls. Verified F2U5Y1 against the primary locus and exact antibody epitope; retained reference-stock boundaries and label-only generic identity. Did not encode proposed ligand binding, ECM crosslinking or direct glycosyltransferase chemistry. Updated the mechanism discussion and follow-up limits; preserved definition, hierarchy, original evidence, canonical example and PROPOSED status.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "rosette_rosetteless_development",
+        "title": "Rosetteless contribution to induced rosette development",
+        "description": "A representative S. rosetta mechanism links an experimentally perturbed extracellular protein and a bacterial-vesicle culture stimulus to organized rosette development.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Five nodes and four edges distinguish protein contribution, localization, induction and the resulting phenotype. Primary forward genetics and antibody perturbation in Levin2014 are complemented by targeted disruption and marker-only controls in Booth2020. The representative lineage is SrEpac, ATCC PRA-390; the native protein is the ATCC50818-derived species reference. Exact ligand binding, matrix crosslinking, secretion machinery, Hippo regulation and the Jumble/Couscous branch are not resolved by this graph. The broader trait retains bacterial polar-adhesion examples and does not universally require clonal development.",
+        "nodes": [
+          {
+            "node_id": "rosetteless_protein",
+            "label": "Rosetteless extracellular developmental protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Rosetteless protein with two predicted C-type lectin-like domains. Genetic disruption and antibody perturbation support a contribution to rosette development; a particular sugar ligand, receptor activity or ECM-crosslinking reaction is not established by these experiments.",
+            "gene_symbols": [
+              "rtls"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Native annotations identify C-type lectin-like domains and folds, including IPR001304, rather than an exact whole-protein Rosetteless identity. Broad domain matches and the submitted lung-surfactant annotation are not suitable exact groundings for this node. The native accession is an organism-specific example; no exhaustive ontology-absence claim is made.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:F2U5Y1",
+                "protein_label": "Rosetteless (Rtls; PTSG_03555)",
+                "gene_symbol": "rtls",
+                "taxon_id": "NCBITaxon:946362",
+                "taxon_label": "Salpingoeca rosetta",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000007799",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 45,
+                "sequence_version": 1,
+                "role": "Full-length PTSG_03555 reference mapped by EGD82922.1 and XP_004995286.1. The genome submission names ATCC50818; the experiments use its derived SrEpac lineage, ATCC PRA-390. This is not an independently resequenced experimental stock, a mutant allele or a recombinant epitope construct.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.7554/eLife.04070",
+                    "snippet": "a region of the protein that is unique to Rtls",
+                    "notes": "The primary paper identifies XP_004995286 and the antibody epitope at residues438\u2013539. Its 102-residue epitope sequence exactly matches the native F2U5Y1 reference at these positions. Native records give PTSG_03555, EGD82922.1, taxon946362, proteomeUP000007799, entry45/sequence1 and 1125 residues. The submitted lung-surfactant-protein-A name and predicted lectin domains do not establish lung function, animal orthology or an experimentally measured sugar-binding reaction."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "rosette_development",
+            "label": "organized multicellular rosette development",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The developmental program yielding organized radial rosettes in the represented S. rosetta SrEpac cultures. It is distinct from nonspecific aggregation, ordinary chain growth and the general phenotype shared with bacterial rosettes."
+          },
+          {
+            "node_id": "rosette_basal_ecm",
+            "label": "extracellular matrix at the rosette center",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "The extracellular central region underlying the basal poles of the represented rosette cells. Localization here does not identify every matrix constituent or prove that Rosetteless directly crosslinks the matrix."
+          },
+          {
+            "node_id": "algoriphagus_omv_regimen",
+            "label": "Algoriphagus outer-membrane-vesicle induction regimen",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The tested 48-hour exposure to 10 units per millilitre of A. machipongonensis outer membrane vesicles in S. rosetta culture. This preparation contains rosette-inducing factors and other material; it is not a purified RIF-1 molecule or a resolved receptor-ligand step."
+          },
+          {
+            "node_id": "rosette_arrangement_trait",
+            "label": "rosette cell arrangement",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000652",
+            "description": "The organized multicellular arrangement phenotype. The represented choanoflagellate developmental mechanism is not asserted for all organisms with this morphology."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "rosetteless_protein",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "rosette_development",
+            "description": "Rosetteless contributes to organized rosette development in the tested lineage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.56193",
+                "snippet": "Mutations in rosetteless eliminate rosette development",
+                "notes": "Figure3 and its two supplements compare a targeted exon4 premature-termination insertion, rtlsPTS1, in an rpl36aP56Q selectable background with the marker-only control, wild type and the earlier intron7 splice mutant. The targeted and splice mutants lack detectable rosettes under induction, while wild type and marker-only controls form them. Two targeted clones were isolated; one representative was characterized. This is not a whole-gene deletion or a biochemical reaction assay. Whole-genome off-target exclusion and complementation are not demonstrated in the inspected 2020 study. Similar proliferation curves do not prove statistical equivalence; the reported p<0.08 notation is not used as such proof."
+              },
+              {
+                "reference": "DOI:10.7554/eLife.04070",
+                "snippet": "inhibition of rosette formation",
+                "notes": "The 2014 intron7 splice variant cosegregates with the rosette defect in all177 genotyped haploid progeny, with segregation distortion rather than a simple1:1 ratio. It retains some correctly spliced transcript and reduced protein signal, so it is not a clean null. Independent anti-Rtls antibody treatment suppresses induced rosettes relative to BSA, preimmune serum and control IgG; cell density is not reduced in that assay. Figures4\u20136 and selected supplements were inspected. Neither experiment identifies a sugar-binding reaction or proves sufficiency of purified protein."
+              }
+            ]
+          },
+          {
+            "subject": "rosetteless_protein",
+            "predicate": "located in",
+            "predicate_id": "RO:0001025",
+            "object": "rosette_basal_ecm",
+            "description": "Rosetteless accumulates in the extracellular region beneath the basal cell poles of induced rosettes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.04070",
+                "snippet": "associated with the basal poles",
+                "notes": "Figure6B\u2013C and supplement2 distinguish specific basal/central immunofluorescence from faint diffuse cell-body background. Epitope competition removes the central meshwork and basal patches. A gap commonly occurs between neighboring cells, so a continuous complete coat is not required. The recombinant-epitope immunoblot is not a molecular-weight measurement of full-length endogenous Rosetteless. This localization relation is structural context, not itself a demonstrated causal biochemical step."
+              }
+            ]
+          },
+          {
+            "subject": "algoriphagus_omv_regimen",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "rosette_development",
+            "description": "The tested OMV-containing culture regimen induces rosette development in competent cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.56193",
+                "snippet": "Upon the addition of RIFs",
+                "notes": "Figure3C\u2013F compares cultures with and without induction; Methods specify OMVs, 10 units/mL and 48 hours. Wild type and the selectable-marker control respond, while the Rosetteless mutants do not. This is a conditional culture treatment, not universal sufficiency, a pure chemical input or direct Rosetteless recognition of the bacterial cue. The usual Echinicola pacifica feeder and growth conditions remain part of the experimental context."
+              }
+            ]
+          },
+          {
+            "subject": "rosette_development",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "rosette_arrangement_trait",
+            "description": "The observed developmental program realizes the organized rosette arrangement phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.56193",
+                "snippet": "develop into rosettes in the presence of RIFs",
+                "notes": "Figure3 and supplement1 connect the induced developmental outcome to microscopy and rosette counts. This is a process-to-phenotype interpretation. Clonal development and the assay-specific scoring conditions of S. rosetta are not a universal definition of rosette arrangement. The original trait also includes bacterial examples formed by polar adhesion; no homologous developmental program is asserted."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
