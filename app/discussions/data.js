@@ -14208,6 +14208,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/chemokinesis.html#chemokinesis-mechanism-grounding"
  },
  {
+  "discussion_id": "chemotaxis-lineage-and-assay-boundaries",
+  "prompt": "Extend chemotaxis mechanisms with explicit lineage, phosphostate and behavioral evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "chemotaxis",
+  "source_id": "traitmech:000086",
+  "source_file": "chemotaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#chemotaxis_gradient_response"
+  ],
+  "rationale": "The revised graph is an E. coli attractant pathway assembled from distinct reconstitution, attached-cell FRET, motor perturbation and free-swimming studies. Alternative phosphatases, adaptation routes, receptor architectures and non-enterobacterial navigation remain outside this graph. CheB phosphorylation and individual receptor modification chemistry require dedicated primary curation; whole-domain identifiers are not substitutes for full adaptation proteins. Temporal signaling alone does not establish spatial navigation, and the exact motor conformational transition remains unresolved here.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/chemotaxis.html#chemotaxis-lineage-and-assay-boundaries"
+ },
+ {
   "discussion_id": "chemotropism-growth-and-source-boundaries",
   "prompt": "Preserve direction, growth-rate and source-summary distinctions.",
   "kind": "CURATION_TODO",
@@ -18544,9 +18563,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 931,
- "total_knowledge_gaps": 586,
- "total_source_entries": 644,
+ "total_discussions": 932,
+ "total_knowledge_gaps": 587,
+ "total_source_entries": 645,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
