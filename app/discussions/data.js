@@ -10436,6 +10436,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/cyanophycin_granule.html#cyanophycin-granule-mechanism-scope"
  },
  {
+  "discussion_id": "cyanophycin-granule-priming-and-architecture",
+  "prompt": "Resolve native primer-generating protein identity and distinguish granule architecture from polymer-pathway physiology.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "cyanophycin granule",
+  "source_id": "traitmech:000673",
+  "source_file": "cyanophycin_granule.yaml",
+  "attaches_to": [
+   "causal_graphs#cyanophycin_synthesis_and_storage"
+  ],
+  "rationale": "The SuCphA1 construct supports N-domain primer release, but two bounded UniProt queries did not establish a native accession and no accession is inferred. The first de novo seed reaction remains a model. CphA-eGFP localization in a wild-type background and cphA-deletion physiology do not isolate nucleation, fusion, material phase or architectural necessity. Direct catabolic enzymes, isotope-traced nitrogen mobilization and distinct native lineages require additional evidence.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/cyanophycin_granule.html#cyanophycin-granule-priming-and-architecture"
+ },
+ {
   "discussion_id": "expansion-sliding-scope-and-naming",
   "prompt": "Retain the qualified expansion-driven scope without settling broader sliding terminology.",
   "kind": "CONTROVERSY",
@@ -18791,8 +18810,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 944,
- "total_knowledge_gaps": 599,
+ "total_discussions": 945,
+ "total_knowledge_gaps": 600,
  "total_source_entries": 651,
  "kinds": [
   "CONTROVERSY",

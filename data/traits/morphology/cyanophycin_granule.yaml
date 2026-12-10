@@ -26,6 +26,13 @@ evidence:
     storage granules serving as a temporary nitrogen reserve (abstract: "cyanophycin
     can be used as a temporary nitrogen storage"). Supports the record definition
     and definition_source.'
+- reference: DOI:10.1038/s41467-022-31542-7
+  snippet: primer-independent activity
+  notes: Original main Results, Methods, Table 1 and Figures 2–4 inspected. Supports
+    the conditional primer-generating CphA1 branch. Heterologous yields sum soluble
+    and insoluble polymer and use wet biomass; they are not granule counts or a native
+    strain phenotype. Other supplementary originals and raw data were not independently
+    analyzed.
 canonical_examples:
 - taxon_id: NCBITaxon:43989
   taxon_label: Crocosphaera subtropica ATCC 51142
@@ -36,26 +43,47 @@ canonical_examples:
     The directly read scientific abstract of the original isolation paper, https://doi.org/10.1128/jb.175.5.1284-1292.1993,
     places BH68 in intertidal sands of the Texas Gulf coast. This is provenance support,
     not an independent cyanophycin assay.'
+- taxon_id: NCBITaxon:1148
+  taxon_label: Synechocystis sp. PCC 6803
+  reference: DOI:10.1128/AEM.01298-18
+  note: Native PCC6803 from the Pasteur Culture Collection, with granules induced
+    during nitrogen resuscitation. CphA-eGFP is carried on a plasmid in wild type;
+    the separate deletion is not a fusion rescue. NCBI taxonomy 1148 identifies PCC6803
+    without assigning the study to a sequenced substrain or Kazusa-specific protein
+    accession.
 causal_graphs:
 - graph_id: cyanophycin_synthesis_and_storage
-  title: CphA supplies polymer for cyanophycin storage granules
+  title: Cyanophycin elongation, conditional primer supply and granule nitrogen storage
+  description: A representative synthesis-to-inclusion mechanism distinguishes purified-enzyme
+    reactions, a primer-generating CphA1 subtype and condition-dependent PCC6803 granule
+    physiology.
   scope_status: MECHANISTIC
-  description: A source-bounded synthesis, material-localization and nitrogen-storage
-    sketch, not a claim that every inclusion shares one regulation.
-  scope_notes: Integrates PCC 6308 enzyme expression/purification with PCC 6803 cell
-    biology. It is not one experiment or a strain-specific mechanism demonstrated
-    in the ATCC 51142 canonical example. The sequence-family match establishes identity,
-    not granule formation. No universal growth benefit, magnesium dependence in vivo,
-    degradation enzyme, or granule-surface organizer is inferred.
+  scope_notes: 'PCC6308 CphA purified from recombinant TOP10 supports amino-acid incorporation
+    into polymer. Sharon et al. studies a separate SuCphA1 construct from Synechocystis
+    UTEX2470 and a primer-dependent comparator: N-domain cleavage supplies effective
+    primers in the represented subtype, not every CphA or CphA2. Exact native UniProt
+    mapping of SuCphA1 was not resolved by two bounded queries, so no accession-specific
+    example is inferred for that branch. The whole-protein subtype remains explicitly
+    label-only. Watzer and Forchhammer studies PCC6803 from the Pasteur collection
+    without a sequenced substrain: nitrate resuscitation, CphA-eGFP localization and
+    cphA-deletion comparisons support granule formation and conditional nitrogen storage.
+    The fusion is plasmid-borne in wild type, not a deletion rescue. Granule-loss
+    confirmation is reported as data not shown and no complementation is claimed.
+    Dark nitrate preloading is followed by light with residual nitrate, not nitrogen-free
+    medium. Polymer-pathway effects do not isolate granule architecture. Fusion of
+    granules, a liquid phase, universal magnesium dependence in vivo, unconditional
+    growth benefit and direct field ecological advantage are not asserted. The earlier
+    ATCC51142 canonical example remains separate context.'
   nodes:
   - node_id: cyanophycin_synthetase_cpha
     label: cyanophycin synthetase CphA
     node_type: GENE_OR_PROTEIN
+    description: The full enzyme family, represented by PCC6308 CphA. Family membership
+      alone does not establish primer independence or a particular intracellular inclusion
+      phenotype.
     grounding: InterPro:IPR011810
     gene_symbols:
     - cphA
-    description: Cyanophycin synthetase family, verified at the InterPro authority;
-      not an isolated ATP-grasp domain.
     protein_examples:
     - uniprot_id: UniProtKB:P56947
       protein_label: Cyanophycin synthetase
@@ -63,79 +91,219 @@ causal_graphs:
       taxon_id: NCBITaxon:113355
       taxon_label: Geminocystis herdmanii PCC 6308
       entry_status: REVIEWED
-      retrieved_on: '2026-10-08'
+      retrieved_on: '2026-12-10'
       entry_version: 91
       sequence_version: 2
-      role: PCC 6308 enzyme catalyzes cyanophycin synthesis; functional expression
-        and purification used recombinant E. coli, not a natural E. coli phenotype.
+      role: Native PCC6308 reference for the enzyme expressed and purified from recombinant
+        E. coli TOP10 in the 2001 study. It anchors polymer elongation; the separate
+        UTEX2470 primer-generating N-domain activity is not assigned to this accession.
       evidence:
-      - reference: DOI:10.1007/s002030000206
-        snippet: The functionality of cphA was proven by heterologous expression of
-          active enzyme and synthesis of cyanophycin in Escherichia coli
-        notes: Aboulmagd et al. (2000), scientific abstract directly read in DOI-matched
-          Europe PMC core metadata (PMID:11131019); full paper not inspected. UniProt
-          REST P56947 links this paper and AF220099/AAF43647.2 to PCC 6308; its entry
-          version 91, sequence version 2 and NCBITaxon:113355 were checked live. The
-          paper's Synechocystis name is historical. The accession is not PCC 6803
-          or the heterologous expression host.
+      - reference: https://rest.uniprot.org/uniprotkb/P56947.json
+        snippet: Cyanophycin synthetase
+        notes: Current reviewed entry 91/sequence 2, taxon 113355 and EMBL AF220099/AAF43647.2
+          verified. No reference proteome is supplied. The native reference is distinct
+          from the expression host and does not independently sequence the historical
+          experimental stock.
+      - reference: DOI:10.1128/AEM.67.5.2176-2182.2001
+        snippet: purified cyanophycin synthetase
+        notes: Original Methods identifies TOP10 carrying pSK::cphAco; purification,
+          radiometric incorporation and substrate/primer controls were inspected.
+          This full text supplies enzyme evidence without relying solely on the earlier
+          molecular-characterization abstract.
+  - node_id: cyanophycin_primer_generating_cpha1
+    label: CphA1 with an active N-terminal cyanophycinase site
+    node_type: GENE_OR_PROTEIN
+    description: Whole CphA1 proteins with the experimentally represented primer-generating
+      N-domain activity. This is a functional subtype, distinct from an isolated domain
+      or all members of the CphA family.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The primary SuCphA1 constructs, active-site perturbations and
+      cleavage assays define the represented subtype. IPR011810 identifies the broader
+      family and does not distinguish active from inactive N-domain sites; an N-terminal
+      domain entry would not identify this whole protein. No exact subtype ontology
+      term or native UniProt accession was established in this bounded inspection.
+  - node_id: cyanophycin_primer_release
+    label: release of cyanophycin oligomer primers
+    node_type: BIOLOGICAL_PROCESS
+    description: Slow endo-cleavage of existing cyanophycin segments by the represented
+      CphA1 N domain. The first de novo seed-generating reaction remains a proposed
+      explanation.
+  - node_id: cyanophycin_oligomer_primers
+    label: cyanophycin oligomer primers
+    node_type: CHEMICAL
+    description: Short beta-Asp-Arg-containing segments able to support elongation
+      in the tested enzyme assays. Tetramer products were prominent in the cleavage
+      assays; no universal minimum length is imposed.
   - node_id: cyanophycin_synthesis
     label: cyanophycin synthesis
     node_type: BIOLOGICAL_PROCESS
-    description: Nonribosomal polymer synthesis from arginine and aspartate.
+    description: ATP-dependent nonribosomal elongation incorporating aspartate and
+      arginine. Purified-enzyme rates and stoichiometry are assay-specific.
   - node_id: cyanophycin_macromolecule
     label: cyanophycin macromolecule
     node_type: CHEMICAL
+    description: The aspartate-backbone, arginine-side-group macromolecule, distinct
+      from a bulk polymer material or intracellular granule. The ChEBI reference does
+      not assign an exact intracellular protonation state.
     grounding: CHEBI:65318
-    description: Authority-verified aspartate-backbone, arginine-side-group polymer;
-      chemical identity is not the granule phenotype.
+  - node_id: cyanophycin_nitrate_resupply
+    label: nitrate resupply after nitrogen starvation
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The represented PCC6803 resuscitation perturbation; not constitutive
+      synthesis under all nitrogen conditions.
+  - node_id: cyanophycin_granule_biogenesis
+    label: intracellular cyanophycin granule accumulation
+    node_type: BIOLOGICAL_PROCESS
+    description: Appearance of opaque, Sakaguchi-positive intracellular inclusions
+      during the represented resuscitation time course. Foci preceding inclusions
+      do not prove a molecular nucleation pathway.
   - node_id: cyanophycin_granule_trait
     label: cyanophycin granule
     node_type: TRAIT
+    description: The intracellular particulate inclusion phenotype, distinguished
+      from soluble or extracted polymer abundance.
     grounding: traitmech:000673
   - node_id: temporary_nitrogen_storage
     label: temporary nitrogen storage
     node_type: BIOLOGICAL_PROCESS
-    description: Retention of assimilated nitrogen for subsequent utilization.
+    description: Retention of assimilated nitrogen in cyanophycin for subsequent utilization
+      under the tested environmental sequence.
+  - node_id: cyanophycin_nitrogen_limited_recovery
+    label: recovery from chlorosis after nocturnal nitrate loading
+    node_type: BIOLOGICAL_PROCESS
+    description: Regreening and growth recovery in light with low residual nitrate
+      following dark nitrogen loading. This is distinct from a universal fitness benefit
+      or direct isotope-traced nitrogen flux.
   edges:
   - subject: cyanophycin_synthetase_cpha
     predicate: enables
     predicate_id: RO:0002327
     object: cyanophycin_synthesis
-    description: Purified PCC 6308 CphA catalyzes polymer synthesis.
+    description: PCC6308 CphA catalyzes polymer elongation in the purified-enzyme
+      assay.
     evidence:
     - reference: DOI:10.1128/AEM.67.5.2176-2182.2001
-      snippet: which catalyzed the incorporation of arginine and aspartic acid into
-        cyanophycin
-      notes: 'Aboulmagd et al. (2001), scientific abstract: the quoted relative clause
-        describes the native enzyme purified from recombinant E. coli. Publisher full-text
-        Methods and substrate/primer Results were read, including Tables 2 and 3.
-        No actual figure images were inspected.'
+      snippet: purified cyanophycin synthetase
+      notes: 'Original Methods and Tables 2–4: radiolabeled amino-acid incorporation
+        into insoluble polymer requires both substrates and is strongly dependent
+        on ATP, magnesium and primer under the tested conditions. Residual activity
+        is not zero. Apparent mass does not determine a fixed oligomeric state.'
+  - subject: cyanophycin_primer_generating_cpha1
+    predicate: enables
+    predicate_id: RO:0002327
+    object: cyanophycin_primer_release
+    description: The represented active CphA1 N domain catalyzes endo-cleavage that
+      generates short primers.
+    evidence:
+    - reference: DOI:10.1038/s41467-022-31542-7
+      snippet: N domain cleaves
+      notes: Original Figures 2–4 combine active-site variants, domain chimeras, co-complex
+        structures and mass spectra. E82Q and the primer-dependent comparator lack
+        the reported product peaks. The isolated N-domain construct required solubilizing
+        substitutions. Metal identity is tentative; no universal zinc requirement
+        or direct native-cell assay is asserted.
+  - subject: cyanophycin_macromolecule
+    predicate: participates in
+    predicate_id: RO:0000056
+    object: cyanophycin_primer_release
+    description: Accessible cyanophycin chains provide the substrate for primer-generating
+      cleavage.
+    evidence:
+    - reference: DOI:10.1038/s41467-022-31542-7
+      snippet: purified cyanophycin
+      notes: The source reports slow loss of purified polymer over days and faster
+        mass-spectrometric resolution of products from defined synthetic segments.
+        Accessibility of chains in an intact intracellular granule is not directly
+        quantified; no universal granule-mobilization pathway is inferred.
+  - subject: cyanophycin_primer_release
+    predicate: has output
+    predicate_id: RO:0002234
+    object: cyanophycin_oligomer_primers
+    description: Endo-cleavage yields short cyanophycin segments that can act as primers.
+    evidence:
+    - reference: DOI:10.1038/s41467-022-31542-7
+      snippet: fragments as products
+      notes: Mass spectra of modified octamer and longer synthetic substrates support
+        predominantly tetramer products in the represented reactions. Deconvolution
+        artifacts are identified by the authors. This is not exhaustive natural primer
+        speciation or proof of the first de novo seed-generating reaction.
+  - subject: cyanophycin_oligomer_primers
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: cyanophycin_synthesis
+    description: Effective oligomer primers accelerate elongation and shorten lag
+      in the tested CphA1 reactions.
+    evidence:
+    - reference: DOI:10.1038/s41467-022-31542-7
+      snippet: cyanophycin primers
+      notes: The primer-length and addition experiments distinguish synthesis rate
+        from lag time. A beta-Asp-Arg-Asp intermediate can prime the tested enzymes;
+        longer segments are more effective. This does not require externally supplied
+        primers for every CphA1 or transfer SuCphA1 hydrolytic activity to PCC6308
+        P56947.
   - subject: cyanophycin_synthesis
     predicate: has output
     predicate_id: RO:0002234
     object: cyanophycin_macromolecule
-    description: The assayed reaction incorporates amino acids into cyanophycin.
+    description: The assayed synthesis reaction incorporates amino acids into cyanophycin.
     evidence:
     - reference: DOI:10.1128/AEM.67.5.2176-2182.2001
-      snippet: which catalyzed the incorporation of arginine and aspartic acid into
-        cyanophycin
-      notes: Same abstract clause supports the product as well as catalysis. Radiometric
-        incorporation into insoluble polymer is the assay readout. This does not equate
-        soluble synthesis or engineered amino-acid variants with a cellular granule.
+      snippet: purified cyanophycin synthetase
+      notes: Purified PCC6308 enzyme and radiometric product recovery establish polymer
+        production. The coupled ADP assay was performed separately; measured ATP cost
+        is not forced to exact integer stoichiometry. Soluble engineered products
+        and modified amino-acid incorporation do not alone establish native cellular
+        granules.
+  - subject: cyanophycin_nitrate_resupply
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: cyanophycin_granule_biogenesis
+    description: Nitrate resupply induces transient granule accumulation in nitrogen-starved
+      PCC6803.
+    evidence:
+    - reference: DOI:10.1128/AEM.01298-18
+      snippet: nitrate addition
+      notes: 'Original Figure 2 and main Results: CphA-eGFP foci precede opaque, Sakaguchi-positive
+        inclusions after the four-day-starvation protocol. Cell counts and three biological
+        replicates are distinct. This intervention does not identify a direct nitrogen
+        sensor or prove that foci cause nucleation.'
+  - subject: cyanophycin_macromolecule
+    predicate: participates in
+    predicate_id: RO:0000056
+    object: cyanophycin_granule_biogenesis
+    description: Accumulating cyanophycin provides the material of the intracellular
+      inclusion.
+    evidence:
+    - reference: DOI:10.1128/AEM.01298-18
+      snippet: Cyanophycin accumulates
+      notes: Main microscopy, staining and extraction observations support the material-to-inclusion
+        interpretation. Chemical abundance alone is insufficient to establish particulate
+        morphology; no universal phase transition, fixed shape or fixed polymer stoichiometry
+        is inferred.
+  - subject: cyanophycin_granule_biogenesis
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: cyanophycin_granule_trait
+    description: Formation of intracellular cyanophycin-rich inclusions realizes the
+      granule phenotype.
+    evidence:
+    - reference: DOI:10.1128/AEM.01298-18
+      snippet: the granules are opaque
+      notes: Operational process-to-trait interpretation of the original microscopy
+        and biochemical observations. Larger amorphous bodies and proposed fusion
+        are not treated as direct proof of fusion or liquid-liquid phase separation.
   - subject: cyanophycin_macromolecule
     predicate: located in
     predicate_id: biolink:located_in
     object: cyanophycin_granule_trait
-    description: Accumulated cyanophycin forms the material of the inclusion.
+    description: Cyanophycin is the storage material localized in the represented
+      granules.
     evidence:
     - reference: DOI:10.1128/AEM.01298-18
-      snippet: Cyanophycin accumulates in the form of opaque and light-scattering
-        granules in the cell
-      notes: Watzer and Forchhammer (2018), Introduction, directly read in publisher
-        HTML. Results report microscopy and arginine-specific Sakaguchi staining during
-        nitrogen resuscitation in the engineered PCC 6803 CphA-eGFP strain. Main text,
-        Methods and supplemental captions were read; actual figure images were not
-        inspected.
+      snippet: occurrence of cyanophycin granules
+      notes: The macromolecule and the inclusion remain separate entities. The morphology
+        observations concern PCC6803; the purified PCC6308 enzyme and SuCphA1 constructs
+        are distinct experimental systems.
   - subject: cyanophycin_granule_trait
     predicate: contributes to
     predicate_id: RO:0002326
@@ -143,12 +311,27 @@ causal_graphs:
     description: The inclusion retains cyanophycin as a temporary nitrogen reserve.
     evidence:
     - reference: DOI:10.1128/AEM.01298-18
-      snippet: cyanophycin can be used as a temporary nitrogen storage
-      notes: Scientific abstract clause. PCC 6803 wild-type versus cphA-deletion comparisons
-        support condition-dependent storage during fluctuating or limiting nitrogen
-        supply and light/dark cycles, not a universal fitness advantage. Granule-loss
-        confirmation is reported as data not shown; no complementation experiment
+      snippet: nitrogen storage
+      notes: Wild-type versus cphA-deletion comparisons and accumulated polymer support
+        storage under limiting/fluctuating nitrogen and day/night conditions. The
+        perturbation removes polymer synthesis, not granule architecture alone. Loss
+        of mutant granules is reported as data not shown, and no rescue experiment
         is claimed.
+  - subject: temporary_nitrogen_storage
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: cyanophycin_nitrogen_limited_recovery
+    description: Previously stored nitrogen supports recovery after dark nitrate loading
+      followed by light and low nitrate.
+    evidence:
+    - reference: DOI:10.1128/AEM.01298-18
+      snippet: internal nitrogen
+      notes: 'Original Figure 8: wild type accumulates polymer during dark nitrate
+        exposure and subsequently regreens and grows more than the deletion mutant.
+        The light phase contains 0.5 mM nitrate. Pigments, OD and colony appearance
+        are different readouts; this is an integrated storage interpretation rather
+        than isotope tracing. Under continuous nitrogen-rich light the deletion can
+        recover faster.'
 discussions:
 - discussion_id: cyanophycin-granule-identity
   prompt: Keep inclusion morphology distinct from polymer and sequence identity.
@@ -176,6 +359,21 @@ discussions:
     in-vivo assembly requirement.
   posed_by: codex
   posed_date: '2026-10-07'
+- discussion_id: cyanophycin-granule-priming-and-architecture
+  prompt: Resolve native primer-generating protein identity and distinguish granule
+    architecture from polymer-pathway physiology.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The SuCphA1 construct supports N-domain primer release, but two bounded
+    UniProt queries did not establish a native accession and no accession is inferred.
+    The first de novo seed reaction remains a model. CphA-eGFP localization in a wild-type
+    background and cphA-deletion physiology do not isolate nucleation, fusion, material
+    phase or architectural necessity. Direct catabolic enzymes, isotope-traced nitrogen
+    mobilization and distinct native lineages require additional evidence.
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#cyanophycin_synthesis_and_storage
 curation_history:
 - timestamp: '2026-10-08T04:30:00Z'
   curator: codex
@@ -201,4 +399,15 @@ curation_history:
   changes: 'Added DOI:10.1128/AEM.01298-18 with verified verbatim snippet to record-level
     evidence to match definition_source (Stage 5 remediation of F-DEF-SRC-CYANOPHYCIN-001
     in group G-STAGE4-RECORD-LEVEL-DEFINITION-SOURCE, issue #1981).'
+  llm_assisted: true
+- timestamp: '2026-12-10T15:08:14Z'
+  curator: codex
+  action: DEEPEN_PRIMARY_CYANOPHYCIN_GRANULE_GRAPH
+  changes: Expanded the synthesis/storage sketch with a source-bounded primer-generating
+    CphA1 branch, nitrate-induced granule accumulation and conditional recovery after
+    nocturnal nitrogen loading. Refreshed the verified PCC6308 protein example from
+    original full-text enzyme evidence, preserved full-family and chemical identity,
+    added native PCC6803 canonical context and an explicit primer/architecture gap.
+    Kept taxon and construct boundaries, no-rescue and assay limits, prior trait identity,
+    definition, hierarchy, mapping status and historical evidence.
   llm_assisted: true
