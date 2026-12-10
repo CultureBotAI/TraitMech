@@ -42,6 +42,7 @@ def test_trait_spec_invariants() -> None:
         refs = {e["reference"] for e in rec["evidence"]}
         assert rec["definition_source"] in refs
         assert len(refs) >= 2
+        assert rec.get("canonical_examples"), f"{spec.slug} missing canonical_examples"
         assert all(
             e.get("snippet") and len(e["snippet"]) >= 12 and "..." not in e["snippet"]
             for e in rec["evidence"]

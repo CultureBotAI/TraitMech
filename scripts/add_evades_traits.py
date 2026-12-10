@@ -2007,7 +2007,28 @@ TRAIT_SPECS: list[TraitSpec] = [
                 "2026 review confirms phage NAD+ resynthesis as a major countermeasure against NADase defenses.",
             ),
         ),
-        canonical_examples=(),
+        canonical_examples=(
+            (
+                "NCBITaxon:2852035",
+                "Escherichia phage JohannRWettstein",
+                "DOI:10.1038/s41586-024-07986-w",
+                (
+                    "GenBank MZ501086.1 (BASEL phage Bas63, NCBI-resolved to Escherichia phage "
+                    "JohannRWettstein) carries the two-enzyme NARP1 pathway (adps + namat) "
+                    "documented in Osterman et al. and EVADES (DOI:10.1002/pro.70888)."
+                ),
+            ),
+            (
+                "NCBITaxon:75320",
+                "Vibrio phage KVP40",
+                "DOI:10.1038/s41586-024-07986-w",
+                (
+                    "GenBank NC_005083.2 (NCBI-resolved to Vibrio phage KVP40) carries the "
+                    "two-enzyme NARP2 pathway (nampt + nmnat) documented in Osterman et al. and "
+                    "EVADES (DOI:10.1002/pro.70888)."
+                ),
+            ),
+        ),
         graph=_anti_defense_graph(
             slug="nad_reconstitution_anti_defense_system",
             label="NAD+ reconstitution anti-defense system",
@@ -2057,14 +2078,15 @@ TRAIT_SPECS: list[TraitSpec] = [
         ),
         discussion={
             "discussion_id": "narp1-narp2-canonical-phage-taxa",
-            "prompt": "Add verified NCBI-resolved phage canonical examples for NARP1 and NARP2.",
+            "prompt": "Curate taxon-paired UniProt protein_examples for NARP1 (ADPS/NAMAT) and NARP2 (NAMPT/NMNAT).",
             "kind": "CURATION_TODO",
             "status": "OPEN",
             "rationale": (
-                "Osterman et al. (DOI:10.1038/s41586-024-07986-w) show NARP1 and NARP2 across "
-                "diverse phage families (and EVADES catalogs adps/namat and nampt/nmnat); "
-                "canonical phage species exemplars are omitted here until specific phage "
-                "accessions and NCBI TaxIDs are checked directly from full text."
+                "Osterman et al. (DOI:10.1038/s41586-024-07986-w) and EVADES "
+                "(DOI:10.1002/pro.70888) document NARP1 in Escherichia phage JohannRWettstein "
+                "(Bas63, MZ501086.1) and NARP2 in Vibrio phage KVP40 (NC_005083.2). "
+                "Taxon-paired UniProt protein_examples and a protein-resolved MECHANISTIC graph "
+                "remain future curation work."
             ),
             "posed_by": CURATOR,
             "posed_date": POSED_DATE,
@@ -3137,7 +3159,18 @@ TRAIT_SPECS.extend([
                 "2026 review confirms Gad1 octameric-web inhibition of Gabija.",
             ),
         ),
-        canonical_examples=(),
+        canonical_examples=(
+            (
+                "NCBITaxon:10736",
+                "Bacillus phage phi3T",
+                "DOI:10.1038/s41586-023-06855-2",
+                (
+                    "Antine et al. (PMC10781630) and EVADES (GenBank KY030782.1, NCBI-resolved "
+                    "to Bacillus phage phi3T) establish Bacillus phage phi3T as the source of "
+                    "Gad1, which encases the Gabija GajAB complex as an octameric web."
+                ),
+            ),
+        ),
         graph=_anti_defense_graph(
             slug="anti_gabija_system",
             label="anti-Gabija system",
@@ -3186,14 +3219,13 @@ TRAIT_SPECS.extend([
         ),
         discussion={
             "discussion_id": "anti-gabija-gad2-mechanism-and-exemplars",
-            "prompt": "Resolve Gad2 molecular mechanism and verify canonical phage taxon IDs.",
+            "prompt": "Resolve Gad2 molecular mechanism and curate UniProt protein_examples for Gad1/Gad2.",
             "kind": "KNOWLEDGE_GAP",
             "status": "OPEN",
             "rationale": (
-                "Gad1 acts via an octameric web encasing GajAB, whereas Gad2's molecular "
-                "mechanism remains uncharacterized in EVADES. Canonical phage species exemplars "
-                "are omitted pending NCBI TaxID verification of specific Bacillus phage isolates "
-                "(e.g., Phi3T/SBSphiJ derivatives) from the full text."
+                "Gad1 (Bacillus phage phi3T, KY030782.1, NCBITaxon:10736) acts via an octameric "
+                "web encasing GajAB, whereas Gad2's molecular mechanism remains uncharacterized "
+                "in EVADES. Taxon-paired UniProt protein_examples remain future curation work."
             ),
             "posed_by": CURATOR,
             "posed_date": POSED_DATE,
