@@ -237278,7 +237278,7 @@
       {
         "reference": "DOI:10.1073/pnas.1620945114",
         "snippet": "We discuss how the speed changes we observe can lead to steady-state bacterial accumulation.",
-        "notes": "Abstract, exact-matched at Europe PMC (PMID:28874571); full text and supplement not systematically inspected. Escherichia coli motor and population-swimming measurements concern stepwise osmotic changes. The snippet states a proposed link from measured speed changes to accumulation, not a direct spatial-gradient migration result from those measurements. Osmokinesis and motor bias may contribute to osmotaxis but are not exact synonyms or sufficient evidence of net migration on their own; no molecular causal edge is inferred."
+        "notes": "Original main Results, Discussion and Methods inspected; original figures and supplement not yet inspected. Rosko et al. measure single-motor responses and population swimming after uniform sucrose shocks in distinct engineered E. coli backgrounds. The accumulation connection is modeled or proposed, not a direct spatial-gradient measurement. CheY deletion, transient recovery, long-term motor bias and speed, viscosity and sealed-capillary oxygen depletion constrain interpretation. This source remains motor context rather than direct support for the graph's spatial migration edge."
       }
     ],
     "discussions": [
@@ -237299,6 +237299,18 @@
         "rationale": "The studies support a microbial osmotic-gradient response without identifying one universal receptor or movement apparatus. Inspect full studies and relevant supplements, distinguish spatial observations from temporal-shock measurements and model interpretations, and resolve taxon-paired protein accessions before adding molecular causal graphs. Verify unperturbed natural strain provenance and NCBI identity before adding canonical examples; promastigote observations must retain their life-stage restriction. A NONMECHANISTIC graph must not bypass those requirements.",
         "posed_by": "codex",
         "posed_date": "2026-10-04"
+      },
+      {
+        "discussion_id": "osmotaxis-primary-assay-and-sensor-boundaries",
+        "prompt": "Resolve osmosensing chemistry and cross-assay mediation beyond the representative bacterial branch.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The added K-12 branch addresses receptor contributions and motor response under the mild-shock conditions, with spatial coupling explicitly inferred across primary assays. Large-shock pseudotumbling, possible channel or membrane mechanisms, receptor-level chemistry and long-term speed effects require distinct evidence. A retrieved LmAQP1 study measures glucose-capillary accumulation in L. donovani expressing an L. major protein; chemical specificity and osmotic mediation are not isolated by that assay alone. The Leslie and Barros record citations remain abstract-level context, and no Leishmania mechanism is added from them. Exact experimental receptor alleles remain unresolved.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "attaches_to": [
+          "causal_graphs#osmotaxis_ecoli_mild_upshift_pathway"
+        ]
       }
     ],
     "curation_history": [
@@ -237308,6 +237320,287 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added osmotaxis with three primary DOI citations and exact abstract snippets. Ignored-and-hidden searches and structured OWL review found no exact live record or METPO term. Reserved METPO:1054600 in v469. Distinguished spatial migration from uniform-shock motility measurements, retained coexistence with solute-specific chemotaxis, and deferred unverified strain examples, molecular mechanisms and external equivalents.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T13:31:34Z",
+        "curator": "codex",
+        "action": "ADD_PRIMARY_OSMOTAXIS_GRAPH",
+        "changes": "Added a primary-supported E. coli receptor/mild-upshift/motor mechanism with an explicit inferred connection to separate spatial migration assays. Distinguished true tumbling from large-shock pseudotumbling, preserved chemical and baseline-motility qualifications, added three native reference-protein examples and an AW405-qualified K-12 canonical example. Updated the Rosko source-inspection note while preserving definition, hierarchy, proposed status and earlier abstract evidence.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "osmotaxis_ecoli_mild_upshift_pathway",
+        "title": "Receptor-dependent mild osmotic response and inferred coupling to E. coli migration",
+        "description": "Representative E. coli receptor complementation and motor-response experiments are connected to separate spatial osmotic-gradient migration assays, with the cross-assay connection explicitly identified as a mechanism inference.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Li et al. 1988 measured AW405/K-12 spatial avoidance of high-concentration solute plugs and mutant responses; Li and Adler 1993 tested RP437-derived temporal responses, receptor complementation and tethered-cell rotation. The graph represents the chemotaxis-dependent response to the tested mild upshifts, not all osmotic shocks. Tsr, Tar or Trg complementation in CP362 restores strong temporal responses; this is conditional sufficiency with retained signaling machinery, not individual necessity or direct osmolyte binding. The four-receptor deletion retains weak salt responses; Tap complementation is weak and confounded by baseline smooth swimming. Loss in a strain lacking four receptors and six Che proteins supports pathway involvement without identifying each phosphotransfer reaction. Small and large shocks must remain distinct: the large-shock stopping/pseudotumbling regime retains counterclockwise rotation and can occur without the chemotaxis system. Plasmolysis, bundle disruption and mechanosensitive channels are hypotheses, not demonstrated osmosensors. The motor-to-migration edge is an inference across temporal/tethered-cell and spatial assays, supported by the mutant pattern but not a same-cell mediation experiment. Basal swimming bias confounds some loss-of-ring phenotypes. Concentrations in agar plugs are not local concentrations encountered by bacteria, and assay-specific thresholds are not universal. This branch does not establish Leishmania sensory chemistry, a universal osmolarity optimum, growth tolerance, passive redistribution or speed-only sufficiency for taxis.",
+        "nodes": [
+          {
+            "node_id": "osmotaxis_trait",
+            "label": "osmotaxis",
+            "node_type": "TRAIT",
+            "description": "Disposition for active migration in response to an external osmotic gradient.",
+            "grounding": "traitmech:000592"
+          },
+          {
+            "node_id": "osmotaxis_tsr",
+            "label": "Tsr chemoreceptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Named full-length methyl-accepting chemoreceptor contributing to the represented mild-upshift response.",
+            "gene_symbols": [
+              "tsr"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Inspected IPR004090 includes Tar, Tsr, Trg, Tap and related signaling receptors; it is broader than this named receptor. Shared HAMP, methylation-site, ligand-binding and signaling domains do not identify the whole named protein. No narrower exact identifier is asserted from the inspected candidates.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P02942",
+                "protein_label": "Methyl-accepting chemotaxis protein I",
+                "gene_symbol": "tsr",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli K-12",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 210,
+                "sequence_version": 2,
+                "role": "Native K-12 reference identity for Tsr. Li and Adler 1993 tested plasmid complementation of CP362 and an RP437 parent; exact equality to those alleles or to the AW405 spatial-assay strain is unverified. The reference sequence does not itself demonstrate osmotaxis.",
+                "evidence": [
+                  {
+                    "reference": "https://rest.uniprot.org/uniprotkb/P02942.json",
+                    "snippet": "Methyl-accepting chemotaxis protein I",
+                    "notes": "Original reviewed UniProt API response: primary gene name, taxon83333, proteomeUP000000625, sequence length and entry/sequence versions verified. This citation supports reference identity only; the graph edge cites the primary functional experiment."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "osmotaxis_tar",
+            "label": "Tar chemoreceptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Named full-length methyl-accepting chemoreceptor contributing to the represented mild-upshift response.",
+            "gene_symbols": [
+              "tar"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Inspected IPR004090 includes Tar, Tsr, Trg, Tap and related signaling receptors; it is broader than this named receptor. Shared HAMP, methylation-site, ligand-binding and signaling domains do not identify the whole named protein. No narrower exact identifier is asserted from the inspected candidates.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P07017",
+                "protein_label": "Methyl-accepting chemotaxis protein II",
+                "gene_symbol": "tar",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli K-12",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 209,
+                "sequence_version": 2,
+                "role": "Native K-12 reference identity for Tar. Li and Adler 1993 tested plasmid complementation of CP362 and an RP437 parent; exact equality to those alleles or to the AW405 spatial-assay strain is unverified. The reference sequence does not itself demonstrate osmotaxis.",
+                "evidence": [
+                  {
+                    "reference": "https://rest.uniprot.org/uniprotkb/P07017.json",
+                    "snippet": "Methyl-accepting chemotaxis protein II",
+                    "notes": "Original reviewed UniProt API response: primary gene name, taxon83333, proteomeUP000000625, sequence length and entry/sequence versions verified. This citation supports reference identity only; the graph edge cites the primary functional experiment."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "osmotaxis_trg",
+            "label": "Trg chemoreceptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Named full-length methyl-accepting chemoreceptor contributing to the represented mild-upshift response.",
+            "gene_symbols": [
+              "trg"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Inspected IPR004090 includes Tar, Tsr, Trg, Tap and related signaling receptors; it is broader than this named receptor. Shared HAMP, methylation-site, ligand-binding and signaling domains do not identify the whole named protein. No narrower exact identifier is asserted from the inspected candidates.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P05704",
+                "protein_label": "Methyl-accepting chemotaxis protein III",
+                "gene_symbol": "trg",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli K-12",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 193,
+                "sequence_version": 3,
+                "role": "Native K-12 reference identity for Trg. Li and Adler 1993 tested plasmid complementation of CP362 and an RP437 parent; exact equality to those alleles or to the AW405 spatial-assay strain is unverified. The reference sequence does not itself demonstrate osmotaxis.",
+                "evidence": [
+                  {
+                    "reference": "https://rest.uniprot.org/uniprotkb/P05704.json",
+                    "snippet": "Methyl-accepting chemotaxis protein III",
+                    "notes": "Original reviewed UniProt API response: primary gene name, taxon83333, proteomeUP000000625, sequence length and entry/sequence versions verified. This citation supports reference identity only; the graph edge cites the primary functional experiment."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "osmotaxis_mild_upshift",
+            "label": "mild external osmotic upshift",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The small uniform upshifts in the Li and Adler assay; the tested range and solute permeability are context, not a universal threshold."
+          },
+          {
+            "node_id": "osmotaxis_pathway_response",
+            "label": "receptor-dependent response to mild osmotic upshift",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "An aggregate chemotaxis-pathway response inferred from receptor complementation and the gutted-strain comparison; individual kinase, methylation and phosphotransfer reactions were not measured."
+          },
+          {
+            "node_id": "osmotaxis_motor_response",
+            "label": "clockwise motor response to mild osmotic upshift",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The true tumbling response associated with clockwise rotation in tethered-cell observations, distinct from large-shock pseudotumbling."
+          },
+          {
+            "node_id": "osmotaxis_spatial_gradient",
+            "label": "spatial external osmotic gradient",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The gradient established around a high-concentration solute plug in the spatial assay; local cell-experienced osmolarity was not directly mapped."
+          },
+          {
+            "node_id": "osmotaxis_migration",
+            "label": "osmotic-gradient-directed E. coli migration",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Active spatial avoidance and ring formation under the represented assay conditions, distinct from a uniform-shock speed or angular-motion endpoint."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "osmotaxis_tsr",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "osmotaxis_pathway_response",
+            "description": "Tsr supports the represented mild-upshift response when supplied to the receptor-deletion strain.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.9.2564-2567.1993",
+                "snippet": "Tsr, Tar, or Trg",
+                "notes": "Original pages2564\u20132565, Table1: CP362 expressing plasmid Tsr responds strongly to the tested mild shocks. Expression was induced and checked by Western blot. Conditional complementation does not establish individual necessity, a native expression level or direct osmolyte binding."
+              }
+            ]
+          },
+          {
+            "subject": "osmotaxis_tar",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "osmotaxis_pathway_response",
+            "description": "Tar supports the represented mild-upshift response in the complementation assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.9.2564-2567.1993",
+                "snippet": "not specific to any one transducer",
+                "notes": "Original page2565 and Table1: plasmid Tar complements CP362 for strong temporal responses to NaNO3, KCl, ribitol and glycerol under the tested conditions. Chemical sensing can coexist with osmotic responses, particularly for permeant glycerol; this is not proof that each solute acts only through osmolarity."
+              }
+            ]
+          },
+          {
+            "subject": "osmotaxis_trg",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "osmotaxis_pathway_response",
+            "description": "Trg supports the represented mild-upshift response in the complementation assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.9.2564-2567.1993",
+                "snippet": "at least Tsr, Tar, and Trg",
+                "notes": "Original page2565 and Table1: Trg complementation supports the contribution. Tap gives weak responses, with low production or poor tumbling capacity offered as explanations; Tap is not declared incapable of sensing. The four-receptor deletion retains weak salt responses, so these three proteins are not asserted to exhaust sensing."
+              }
+            ]
+          },
+          {
+            "subject": "osmotaxis_mild_upshift",
+            "predicate": "modulates",
+            "predicate_id": "RO:0002211",
+            "object": "osmotaxis_pathway_response",
+            "description": "Mild external upshifts elicit the receptor-dependent behavioral pathway response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.9.2564-2567.1993",
+                "snippet": "immediate tumbling",
+                "notes": "Original pages2564\u20132565: the tested small upshifts elicit transient tumbling in RP437 and complemented backgrounds. The receptorless and gutted comparisons distinguish this regime from the later large-shock response. No exact universal osmolarity cutoff, isolated membrane force or receptor conformational transition is inferred."
+              }
+            ]
+          },
+          {
+            "subject": "osmotaxis_pathway_response",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "osmotaxis_motor_response",
+            "description": "The chemotaxis-dependent response contributes to clockwise motor behavior under the mild-shock conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.9.2564-2567.1993",
+                "snippet": "clockwise rotation",
+                "notes": "Original page2566, tethered-cell Results and Discussion: conditions producing true tumbling produce clockwise tethered-cell rotation; the large-shock pseudotumbling regime instead retains counterclockwise rotation after stopping. The gutted-strain comparison supports aggregate network involvement, not direct measurement of CheA activity or CheY phosphorylation. Tethered cells do not measure migration."
+              }
+            ]
+          },
+          {
+            "subject": "osmotaxis_motor_response",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "osmotaxis_migration",
+            "description": "Regulated motor responses contribute to the represented spatial avoidance mechanism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.85.24.9451",
+                "snippet": "chemotaxis machinery",
+                "notes": "Mechanism inference across Li1988 spatial rings/mutants and Li1993 temporal and tethered-cell observations, not same-cell causal mediation. Loss of rings in smooth or tumbly chemotaxis mutants is consistent with the connection but also reflects baseline motor-bias differences. No quantitative drift law, complete run statistics, exclusive motor mechanism or proof that a uniform-shock response alone is taxis is asserted."
+              },
+              {
+                "reference": "DOI:10.1128/jb.175.9.2564-2567.1993",
+                "snippet": "spatial assay",
+                "notes": "Original page2566 explicitly relates the mild chemotaxis-dependent temporal mechanism to the previous spatial assays. This is the authors' and curator's bounded cross-assay interpretation, not a new spatial experiment or proof of every intermediate step."
+              }
+            ]
+          },
+          {
+            "subject": "osmotaxis_spatial_gradient",
+            "predicate": "modulates",
+            "predicate_id": "RO:0002211",
+            "object": "osmotaxis_migration",
+            "description": "External solute gradients guide spatial avoidance under the osmotic-assay conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.85.24.9451",
+                "snippet": "cleared a zone near a plug",
+                "notes": "Original pages9451\u20139453, Figure1 and Tables1\u20132: AW405 forms clearance zones/rings around sufficiently concentrated solute plugs. Ribitol and varied solutes support the osmotic interpretation, while chemical attraction or repulsion can coexist at other concentrations. Plug molarity is not the local gradient experienced by cells; not every solute has the same potency or effect."
+              }
+            ]
+          },
+          {
+            "subject": "osmotaxis_migration",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "osmotaxis_trait",
+            "description": "Observed active spatial migration realizes the represented osmotaxis phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.85.24.9451",
+                "snippet": "ring outside the cleared area",
+                "notes": "Original spatial assay and nonmotile controls support an active locomotor contribution. The assay uses thirty-minute incubation at30C and is separate from uniform-shock tracking. This is an operational link from measured migration to the disposition, not a growth, tolerance or passive-water-flow claim."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:83333",
+        "taxon_label": "Escherichia coli K-12",
+        "reference": "DOI:10.1073/pnas.85.24.9451",
+        "note": "Li et al. identify all strains as K-12 derivatives and directly show spatial avoidance/rings for chemically wild-type AW405. This is a lineage-level behavioral anchor, not a claim that all K-12 derivatives share the phenotype or that AW405 equals the native reference-protein alleles. RP437/CP362 complementation and the gutted strain in the follow-up are distinct experimental backgrounds."
       }
     ]
   },

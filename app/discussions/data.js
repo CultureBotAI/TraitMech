@@ -16918,6 +16918,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/osmotaxis.html#osmotaxis-mechanism-and-canonical-strains"
  },
  {
+  "discussion_id": "osmotaxis-primary-assay-and-sensor-boundaries",
+  "prompt": "Resolve osmosensing chemistry and cross-assay mediation beyond the representative bacterial branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "osmotaxis",
+  "source_id": "traitmech:000592",
+  "source_file": "osmotaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#osmotaxis_ecoli_mild_upshift_pathway"
+  ],
+  "rationale": "The added K-12 branch addresses receptor contributions and motor response under the mild-shock conditions, with spatial coupling explicitly inferred across primary assays. Large-shock pseudotumbling, possible channel or membrane mechanisms, receptor-level chemistry and long-term speed effects require distinct evidence. A retrieved LmAQP1 study measures glucose-capillary accumulation in L. donovani expressing an L. major protein; chemical specificity and osmotic mediation are not isolated by that assay alone. The Leslie and Barros record citations remain abstract-level context, and no Leishmania mechanism is added from them. Exact experimental receptor alleles remain unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/osmotaxis.html#osmotaxis-primary-assay-and-sensor-boundaries"
+ },
+ {
   "discussion_id": "paedogamy-scope-and-hierarchy",
   "prompt": "Separate gamete-cell fusion from autogamy and broader selfing.",
   "kind": "CURATION_TODO",
@@ -18715,8 +18734,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 940,
- "total_knowledge_gaps": 595,
+ "total_discussions": 941,
+ "total_knowledge_gaps": 596,
  "total_source_entries": 649,
  "kinds": [
   "CONTROVERSY",
