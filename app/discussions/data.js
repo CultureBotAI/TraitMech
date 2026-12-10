@@ -11319,6 +11319,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/hormogonium_formation.html#hormogonium-formation-stage-and-mechanism-grounding"
  },
  {
+  "discussion_id": "magnetosome-primary-biogenesis-scope",
+  "prompt": "Extend primary-supported magnetosome biogenesis beyond the representative MamB branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "magnetosome",
+  "source_id": "traitmech:000071",
+  "source_file": "magnetosome.yaml",
+  "attaches_to": [
+   "causal_graphs#magnetosome_mamb_membrane_and_mineral_biogenesis"
+  ],
+  "rationale": "The revised graph separates experimentally supported membrane and mineral contributions without turning inferred transport, recruitment, membrane scission or DMM maturation into demonstrated molecular steps. It replaces a broader review-led sketch; this scope change is not a finding that all former contextual claims are false. The mamAB sufficiency claim needs explicit host/background and phenotype criteria: the seven-gene membrane cassette in Raschdorf 2016 retains other MAI genes, produces irregular compartments and does not restore normal magnetic mineralization. Greigite and environmental mineral-selection branches require taxon-specific primary evidence. Awal 2023 supports bounded MamK-related chain organization and heterologous complementation, but chain organization is not necessary for the existence of every magnetosome; the companion magnetotaxis graph represents its navigation consequence. Native MamB reference identity is not exact experimental-allele identity. Definition, prior record-level evidence, mapping status and canonical example remain preserved context.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/magnetosome.html#magnetosome-primary-biogenesis-scope"
+ },
+ {
   "discussion_id": "microbial-haustorium-scope-and-hierarchy",
   "prompt": "Resolve a closer parent and the haustorium/arbuscule boundary.",
   "kind": "CURATION_TODO",
@@ -16297,6 +16316,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/macropinocytosis.html#macropinocytosis-native-mechanism"
  },
  {
+  "discussion_id": "magnetotaxis-native-tethers-and-sensory-coupling",
+  "prompt": "Resolve native molecular tethering and sensory coupling beyond the structural alignment branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "magnetotaxis",
+  "source_id": "traitmech:000176",
+  "source_file": "magnetotaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#magnetotaxis_magnetoskeleton_field_alignment"
+  ],
+  "rationale": "The primary-evidence graph links MamK/MamJ-associated chain configuration and MamY-associated positioning to controlled-field swimming in MSR-1. Native MamY-to-chain binding chemistry, potential active magnetosensory signaling and oxygen-gradient integration are not established by these experiments. Engineered nanobody tethering demonstrates mechanical capacity without proving native binding. Reduced MamJ-mutant speed may include additional genetic or physiological effects. Other taxa, paralogs and chain geometries require separate evidence; the inspected studies do not establish universal protein requirements. Detailed newer mechanisms remain outside this graph, not declared absent from the literature.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/magnetotaxis.html#magnetotaxis-native-tethers-and-sensory-coupling"
+ },
+ {
   "discussion_id": "mating-type-switching-scope",
   "prompt": "Preserve reversible and irreversible switching without equating it with self-fertility.",
   "kind": "CURATION_TODO",
@@ -18620,9 +18658,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 935,
- "total_knowledge_gaps": 590,
- "total_source_entries": 646,
+ "total_discussions": 937,
+ "total_knowledge_gaps": 592,
+ "total_source_entries": 648,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

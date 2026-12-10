@@ -64,75 +64,279 @@ curation_history:
   changes: Added NONMECHANISTIC causal_graphs entry (magnetotaxis_magnetosome_navigation_sketch)
     anchored on existing verbatim record evidence snippets.
   llm_assisted: true
+- timestamp: '2026-12-10T12:27:43Z'
+  curator: codex
+  action: REPLACE_MAGNETOTAXIS_SKETCH_WITH_PRIMARY_MECHANISM
+  changes: Replaced the generic magnetoreception sketch with primary-evidence MamK/MamJ
+    chain-configuration and MamY positioning contributions to controlled-field swimming.
+    Added three qualified native MSR-1 protein references, explicit assay and residual-phenotype
+    boundaries, and unresolved native-tether/sensory coupling discussion. Preserved
+    definition, mapping status, canonical example and record-level evidence.
+  llm_assisted: true
 causal_graphs:
-- graph_id: magnetotaxis_magnetosome_navigation_sketch
-  title: Magnetosome chain alignment and geomagnetic navigation
-  description: Evidence-backed physiological sketch linking magnetosome chain alignment
-    to magnetoreception and directed motility along geomagnetic field lines.
-  scope_status: NONMECHANISTIC
-  scope_notes: Organelle-to-behavior sketch backed by DOI:10.1128/JB.00398-20, DOI:10.1038/s41396-018-0098-9,
-    and DOI:10.1128/mbio.01649-23; MamK/MamJ magnetoskeleton protein examples are
-    curated on the companion `data/traits/morphology/magnetosome.yaml` organelle record
-    rather than duplicated here without a protein node.
+- graph_id: magnetotaxis_magnetoskeleton_field_alignment
+  title: Magnetoskeleton organization and field-guided swimming in MSR-1
+  description: Representative molecular contributions to magnetosome chain configuration
+    and positioning, connected to live-cell swimming alignment in defined weak magnetic
+    fields.
+  scope_status: MECHANISTIC
+  scope_notes: Representative Magnetospirillum gryphiswaldense MSR-1 branch combining
+    structural perturbation experiments from Toro-Nahuelpan et al. 2019 with live-cell
+    tracking of R3/S1-derived strains from Pfeiffer and Schueler 2020. TEM/cryo-ET
+    chain organization, fluorescence localization, fixed-cell magnetic response, soft-agar
+    halos and live swimming are distinct measurements. Homogeneous fields of 50–400
+    microtesla follow cancellation of the geomagnetic field; these experiments test
+    alignment along either direction of the field axis, not attraction toward increasing
+    field strength, preferred magnetic pole, or an oxygen-gradient trajectory. MamK
+    and MamY mutants retain partial alignment; stronger fields compensate within the
+    tested range. MamJ mutants mostly cluster magnetosomes but retain occasional short
+    arrangements and weak residual alignment. Genetic pleiotropy and the unresolved
+    slower swimming of the MamJ mutant prevent assigning all speed effects directly
+    to chain structure. This graph does not assert native MamY–MamJ binding, a MamK-to-chemoreceptor
+    signaling route, sufficiency of synthetic tethering for a native pathway, universal
+    protein requirements, or field-driven propulsion.
   nodes:
   - node_id: magnetotaxis_trait
     label: magnetotaxis
     node_type: TRAIT
+    description: Active swimming oriented along magnetic field lines in this representative
+      organism.
     grounding: traitmech:000176
-    description: Behavioral physiology in which magnetosome-bearing motile cells align
-      and navigate along geomagnetic field lines.
-  - node_id: magnetotaxis_magnetosome_organelle
-    label: magnetosome
-    node_type: ORGANELLE
-    grounding: GO:0110143
-    description: Membrane-bounded magnetic-mineral organelle aligned into intracellular
-      chains in magnetotactic bacteria.
-  - node_id: magnetotaxis_magnetoreception
-    label: magnetoreception
+  - node_id: mamk_protein
+    label: MamK
+    node_type: GENE_OR_PROTEIN
+    description: MamK contributes to coherent organization of magnetosomes into chains;
+      loss leaves fragmented chains in this organism.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The taxon-agnostic node denotes this named protein, not an entire
+      cytoskeletal assembly or a broad shared domain. No inspected exact semantic
+      family identifier is assigned. The native accession is retained as a qualified
+      example.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q6NE59
+      protein_label: Actin-like protein MamK
+      gene_symbol: mamK
+      taxon_id: NCBITaxon:431944
+      taxon_label: Magnetospirillum gryphiswaldense (strain DSM 6361 / JCM 21280 /
+        NBRC 15271 / MSR-1)
+      entry_status: REVIEWED
+      proteome_id: UP000018922
+      retrieved_on: '2026-12-10'
+      entry_version: 87
+      sequence_version: 1
+      role: MamK contributes to coherent organization of magnetosomes into chains;
+        loss leaves fragmented chains in this organism. Native MSR-1 reference; not
+        a deletion, tagged protein, truncation or synthetic tether. Exact sequence
+        equality to every R3/S1 derivative and experimental construct is not asserted.
+      evidence:
+      - reference: DOI:10.1038/s41564-019-0512-8
+        snippet: fragmented magnetosome chains
+        notes: Original Figure 1 or 2 and associated Results support the protein contribution
+          in MSR-1. The separately inspected native UniProt entry establishes accession,
+          gene, taxon, proteome and versions; phenotype is not inferred from the database
+          annotation alone.
+  - node_id: mamj_protein
+    label: MamJ
+    node_type: GENE_OR_PROTEIN
+    description: MamJ contributes to coherent chain configuration; loss predominantly
+      yields clustered magnetosomes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The taxon-agnostic node denotes this named protein, not an entire
+      cytoskeletal assembly or a broad shared domain. No inspected exact semantic
+      family identifier is assigned. The native accession is retained as a qualified
+      example.
+    protein_examples:
+    - uniprot_id: UniProtKB:V6F519
+      protein_label: Magnetosome-associated protein MamJ
+      gene_symbol: mamJ
+      taxon_id: NCBITaxon:431944
+      taxon_label: Magnetospirillum gryphiswaldense (strain DSM 6361 / JCM 21280 /
+        NBRC 15271 / MSR-1)
+      entry_status: REVIEWED
+      proteome_id: UP000018922
+      retrieved_on: '2026-12-10'
+      entry_version: 38
+      sequence_version: 1
+      role: MamJ contributes to coherent chain configuration; loss predominantly yields
+        clustered magnetosomes. Native MSR-1 reference; not a deletion, tagged protein,
+        truncation or synthetic tether. Exact sequence equality to every R3/S1 derivative
+        and experimental construct is not asserted.
+      evidence:
+      - reference: DOI:10.1038/s41564-019-0512-8
+        snippet: presents aggregated magnetosomes
+        notes: Original Figure 1 or 2 and associated Results support the protein contribution
+          in MSR-1. The separately inspected native UniProt entry establishes accession,
+          gene, taxon, proteome and versions; phenotype is not inferred from the database
+          annotation alone.
+  - node_id: mamy_protein
+    label: MamY
+    node_type: GENE_OR_PROTEIN
+    description: MamY contributes to positioning the chain along the geodetic cell
+      axis, distinguished from chain continuity and native binding chemistry.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The taxon-agnostic node denotes this named protein, not an entire
+      cytoskeletal assembly or a broad shared domain. No inspected exact semantic
+      family identifier is assigned. The native accession is retained as a qualified
+      example.
+    protein_examples:
+    - uniprot_id: UniProtKB:V6F5F3
+      protein_label: Liposome tubulation protein MamY
+      gene_symbol: mamY
+      taxon_id: NCBITaxon:431944
+      taxon_label: Magnetospirillum gryphiswaldense (strain DSM 6361 / JCM 21280 /
+        NBRC 15271 / MSR-1)
+      entry_status: REVIEWED
+      proteome_id: UP000018922
+      retrieved_on: '2026-12-10'
+      entry_version: 45
+      sequence_version: 1
+      role: MamY contributes to positioning the chain along the geodetic cell axis,
+        distinguished from chain continuity and native binding chemistry. Native MSR-1
+        reference; not a deletion, tagged protein, truncation or synthetic tether.
+        Exact sequence equality to every R3/S1 derivative and experimental construct
+        is not asserted.
+      evidence:
+      - reference: DOI:10.1038/s41564-019-0512-8
+        snippet: MCs were detached
+        notes: Original Figure 1 or 2 and associated Results support the protein contribution
+          in MSR-1. The separately inspected native UniProt entry establishes accession,
+          gene, taxon, proteome and versions; phenotype is not inferred from the database
+          annotation alone.
+  - node_id: magnetosome_chain_configuration
+    label: magnetosome chain configuration
+    node_type: STATE
+    description: Continuity and arrangement of magnetosomes as coherent, fragmented
+      or clustered assemblies. This is an organizational state of organelles, not
+      the mineral synthesis process.
+  - node_id: magnetosome_chain_position
+    label: magnetosome chain position relative to the motility axis
+    node_type: STATE
+    description: Three-dimensional placement of the chain along the positive inner
+      curvature/geodetic axis or displaced toward negative curvature. TEM projections
+      and cryo-ET observations are distinguished.
+  - node_id: magnetic_field
+    label: defined magnetic field
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Homogeneous applied fields following cancellation of all geomagnetic
+      components, with zero-field controls. The field supplies an orientation axis;
+      it does not replace cellular propulsion.
+  - node_id: field_guided_swimming
+    label: field-guided swimming alignment
     node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0050958
-    description: Detection and alignment with Earth's geomagnetic field for cellular
-      orientation and navigation.
-  - node_id: magnetotaxis_directed_motility
-    label: taxis
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0042330
-    description: Directed microbial motility along geomagnetic field lines.
+    description: Active swimming trajectories biased toward either direction of the
+      applied field axis. Absolute heading cosine measures alignment, not pole preference,
+      speed alone or direct sensing by a signaling receptor.
   edges:
-  - subject: magnetotaxis_magnetosome_organelle
-    predicate: enables
-    predicate_id: RO:0002327
-    object: magnetotaxis_magnetoreception
-    description: Alignment of magnetosome organelles into chains enables geomagnetic
-      field navigation.
+  - subject: mamk_protein
+    predicate: contributes to
+    object: magnetosome_chain_configuration
+    description: MamK contributes to chain continuity and organization.
+    predicate_id: RO:0002326
     evidence:
-    - reference: DOI:10.1128/mbio.01649-23
-      snippet: To efficiently navigate within the geomagnetic field, magnetotactic
-        bacteria (MTB) align their magnetosome organelles into chains
-      notes: Awal et al. state that magnetotactic bacteria align their magnetosome
-        organelles into chains to navigate within the geomagnetic field.
-  - subject: magnetotaxis_magnetoreception
-    predicate: enables
-    predicate_id: RO:0002327
-    object: magnetotaxis_directed_motility
-    description: Prokaryotic magnetoreception enables detection of Earth's magnetic
-      field for orientation and directed navigation.
+    - reference: DOI:10.1038/s41564-019-0512-8
+      snippet: fragmented magnetosome chains
+      notes: Figure 2A shows fragmented chains in the mamK deletion; the mamKY double
+        deletion aggregates magnetosomes in Figure 2B. This supports a conditional
+        contribution, not absolute MamK necessity for every short chain or direct
+        proof of every molecular tether. Main-text complementation descriptions are
+        contextual; original supplementary images were not independently inspected.
+  - subject: mamj_protein
+    predicate: contributes to
+    object: magnetosome_chain_configuration
+    description: MamJ contributes to coherent chain organization.
+    predicate_id: RO:0002326
     evidence:
-    - reference: DOI:10.1038/s41396-018-0098-9
-      snippet: The origin and evolution of magnetoreception, which in diverse prokaryotes
-        and protozoa is known as magnetotaxis and enables these microorganisms to
-        detect Earth's magnetic field for orientation and navigation
-      notes: Lin et al. describe magnetotaxis as prokaryotic magnetoreception enabling
-        detection of Earth's magnetic field for orientation and navigation.
-  - subject: magnetotaxis_directed_motility
+    - reference: DOI:10.1038/s41564-019-0512-8
+      snippet: presents aggregated magnetosomes
+      notes: Figure 2C directly shows the mamJ mutant configuration; Pfeiffer 2020
+        Figure 1A separately confirms the clustered phenotype. The graph does not
+        infer that every individual magnetosome arrangement is identical or that native
+        MamY binds MamJ directly.
+  - subject: mamy_protein
+    predicate: contributes to
+    object: magnetosome_chain_position
+    description: MamY contributes to positioning chains along the geodetic cell axis.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1038/s41564-019-0512-8
+      snippet: MCs were detached
+      notes: Figure 1A–J compares wild type and mamY deletion by TEM and cryo-ET;
+        chain displacement is distinguished from a two-dimensional projection artifact.
+        Figure 3K–L shows displacement after a C-terminal truncation despite retained
+        MamY localization. Supplementary rescue is reported in the main text but its
+        original images were not inspected. Synthetic nanobody tethering in Figure
+        5 is an engineered bypass and is not assigned as native binding chemistry.
+  - subject: magnetosome_chain_configuration
+    predicate: contributes to
+    object: field_guided_swimming
+    description: Coherent chain organization contributes to efficient alignment during
+      swimming.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1128/AEM.01976-19
+      snippet: partially impaired in magnetotaxis
+      notes: Figures 1A, 3 and 4 compare structure and live trajectories of mamK and
+        mamJ mutants with wild type and a nonmagnetic mamAB-operon deletion. MamK
+        retains partial alignment; MamJ is weakly aligned, not universally zero. Structure
+        and tracking are separate assays and genetic effects need not be exclusively
+        mediated by the represented state. The MamK soft-agar halo difference is not
+        significant in the combined experiment, so it is not used as independent proof
+        of that effect.
+  - subject: magnetosome_chain_position
+    predicate: contributes to
+    object: field_guided_swimming
+    description: Alignment of the chain with the cell axis contributes to efficient
+      field-guided swimming.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1128/AEM.01976-19
+      snippet: partially impaired in magnetotaxis
+      notes: MamY deletion gives mispositioned chains and reduced alignment in Figures
+        1A, 3 and 4. Stronger fields compensate within the tested range. Fixed-cell
+        or roughly 100-millitesla Cmag responses are not equated to weak-field swimming;
+        no universal numerical efficiency or optimality is encoded.
+  - subject: magnetic_field
+    predicate: modulates
+    object: field_guided_swimming
+    description: Applied field strength changes the distribution of swimming directions.
+    predicate_id: RO:0002211
+    evidence:
+    - reference: DOI:10.1128/AEM.01976-19
+      snippet: increasing field strengths
+      notes: Zero-field and 50/100/200/400-microtesla tracking conditions are shown
+        in Figures 3–4. The increasing sequence, selected motile tracks and uncontrolled
+        oxic wet mounts limit generalization. Absolute heading cosine includes both
+        directions along the field and has a nonzero random baseline. No field gradient,
+        oxygen-gradient coupling or universal monotonic speed response is asserted.
+  - subject: field_guided_swimming
     predicate: confers
-    predicate_id: METPO:2007700
     object: magnetotaxis_trait
-    description: Directed motility guided by Earth's magnetic field confers the magnetotaxis
+    description: Field-oriented active trajectories instantiate the represented magnetotaxis
       phenotype.
+    predicate_id: METPO:2007700
     evidence:
-    - reference: DOI:10.1128/JB.00398-20
-      snippet: Magnetotactic bacteria are aquatic or sediment-dwelling microorganisms
-        able to take advantage of the Earth's magnetic field for directed motility
-      notes: Muller et al. define magnetotactic bacteria by their ability to use Earth's
-        magnetic field for directed motility.
+    - reference: DOI:10.1128/AEM.01976-19
+      snippet: swim perfectly aligned
+      notes: Figures 3–4 and tracking Methods anchor direction relative to a defined
+        field. Tracks pooled over different-day experiments are not assumed independent
+        biological replicates. Growth-dependent soft-agar halos and high-field light-scattering
+        measurements are additional assays, not substitutes for the observed trajectories.
+discussions:
+- discussion_id: magnetotaxis-native-tethers-and-sensory-coupling
+  prompt: Resolve native molecular tethering and sensory coupling beyond the structural
+    alignment branch.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The primary-evidence graph links MamK/MamJ-associated chain configuration
+    and MamY-associated positioning to controlled-field swimming in MSR-1. Native
+    MamY-to-chain binding chemistry, potential active magnetosensory signaling and
+    oxygen-gradient integration are not established by these experiments. Engineered
+    nanobody tethering demonstrates mechanical capacity without proving native binding.
+    Reduced MamJ-mutant speed may include additional genetic or physiological effects.
+    Other taxa, paralogs and chain geometries require separate evidence; the inspected
+    studies do not establish universal protein requirements. Detailed newer mechanisms
+    remain outside this graph, not declared absent from the literature.
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#magnetotaxis_magnetoskeleton_field_alignment
