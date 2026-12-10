@@ -38,180 +38,375 @@ canonical_examples:
   reference: DOI:10.3389/fmicb.2022.971917
 - taxon_id: NCBITaxon:381666
   taxon_label: Cupriavidus necator H16
-  note: 'Polyhydroxybutyrate storage granule: the reference PHB-accumulating organism,
-    whose PhaM activator and PhaP phasins set granule number, surface properties,
-    and partitioning. Review-level synthesis of primary studies; exemplifies the storage-granule
-    type only.'
-  reference: DOI:10.1093/femsre/fuaa058
+  note: Native H16 PHB bodies exemplify the storage-inclusion branch. Catalytic comparisons
+    and chromosomal fluorescent fusions are distinguished from separate plasmid and
+    deletion experiments; this example does not establish one pathway for every inclusion
+    type.
+  reference: DOI:10.1128/AEM.00505-17
 - taxon_id: NCBITaxon:431944
   taxon_label: Magnetospirillum gryphiswaldense MSR-1
   note: 'Magnetosome: a membrane-bounded magnetite inclusion; the organism carries
     over 30 magnetosome-associated proteins, with the mamAB operon required for magnetosome
     membrane formation. Exemplifies the mineral-bearing organelle type only.'
   reference: DOI:10.1111/mmi.15330
+- taxon_id: NCBITaxon:1166
+  taxon_label: Dolichospermum flosaquae
+  note: The paper uses the name Anabaena flos-aquae and native CCAP 1403/13F vesicles.
+    GvpA/GvpC reference sequences, native images and recombinant reinforcement assays
+    have distinct provenance.
+  reference: DOI:10.1016/j.cell.2023.01.041
 causal_graphs:
-- graph_id: inclusion_compartmentalization
-  scope_status: NONMECHANISTIC
-  scope_notes: Intracellular inclusion is an upper morphology class spanning unrelated
-    gas vesicles, storage granules, and bacterial microcompartments. Its graph presents
-    alternatives and is not one shared protein-mediated mechanism.
-  title: Intracellular inclusions compartmentalize prokaryotic cytoplasm
-  description: Evidence-backed causal sketch linking discrete intracellular inclusions
-    (storage granules, gas vesicles, microcompartments) to cytoplasmic compartmentalization.
+- graph_id: inclusion_phb_polymerization
+  title: PHB polymerization produces a representative storage inclusion
+  description: A representative H16 branch separates the synthase protein, catalytic
+    activity, substrate, polymer and discrete physical body.
+  scope_status: MECHANISTIC
+  scope_notes: The experiments represent Cupriavidus necator H16 PHB. Tagged proteins
+    produced in E. coli, in-vitro granules and native H16 microscopy have distinct
+    contexts. The assay reagent is racemic, while the represented incorporated monomer
+    is the R stereoisomer. CoA-release assays require controls for DTNB inhibition.
+    Polymerization and physical granule organization are distinct; PhaM activation,
+    nucleoid attachment and inheritance are treated in the child record. GO0070088
+    is declined for the physical body because its phospholipid-monolayer definition
+    is unsupported by the represented native reporter experiments. That detection-limited
+    result does not establish absolute lipid absence. Other PHA classes and nutrient-control
+    mechanisms are not generalized from this branch.
   nodes:
-  - node_id: inclusion_trait
+  - node_id: pha_synthase_phac
+    label: class I PHA synthase PhaC
+    node_type: GENE_OR_PROTEIN
+    description: The class I polymerase family represented here by native H16 PhaC1.
+      The whole-protein family is distinct from its activity and from its N-terminal
+      domain.
+    grounding: InterPro:IPR010963
+    protein_examples:
+    - uniprot_id: UniProtKB:P23608
+      protein_label: Class I PHB synthase PhaC
+      gene_symbol: phaC
+      taxon_id: NCBITaxon:381666
+      taxon_label: Cupriavidus necator H16
+      entry_status: REVIEWED
+      proteome_id: UP000008210
+      retrieved_on: '2026-12-10'
+      entry_version: 139
+      sequence_version: 1
+      role: Native H16 component reference for the recombinant His-tagged PhaC1 polymerization
+        assays and native-background fluorescent PhaC experiments. The reference sequence
+        is not the tagged or C319A construct.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/P23608.json
+        snippet: Poly(3-hydroxyalkanoate) polymerase subunit PhaC
+        notes: Exact active accession, native locus, H16 taxon, reference proteome
+          and versions verified. Database naming is identity context, not independent
+          functional proof.
+      - reference: DOI:10.1128/AEM.02935-13
+        snippet: PHB synthase
+        notes: The gene was amplified from H16 genomic DNA and assayed after recombinant
+          expression. Bresan 2017 also maps the PhaC constructs to A1437 and distinguishes
+          active from C319A proteins.
+  - node_id: pha_phb_polymerization
+    label: PHB synthase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Catalytic polymerization of R-3-hydroxybutanoyl units from CoA thioesters
+      into PHB. CoA release and granule formation are measured separately; no universal
+      kinetic or oligomeric model is imposed.
+  - node_id: pha_r3hb_coa
+    label: (R)-3-hydroxybutanoyl-CoA
+    node_type: CHEMICAL
+    description: The stereospecific substrate identity; CHEBI:15452 denotes the neutral
+      parent representation, not the complete ionization state or racemic composition
+      of the assay solution.
+    grounding: CHEBI:15452
+  - node_id: pha_phb_polymer
+    label: poly[(R)-3-hydroxybutyrate]
+    node_type: CHEMICAL
+    description: The PHB polymer represented in the H16 branch, rather than every
+      short- or medium-chain-length PHA.
+    grounding: CHEBI:131525
+  - node_id: pha_phb_inclusion
+    label: PHB granule
+    node_type: ORGANELLE
+    description: The physical PHB-rich inclusion observed in H16. Native phospholipid-reporter
+      experiments do not detect a membrane coat under the tested conditions; their
+      negative signal does not chemically exclude every lipid. GO:0070088 matches
+      the broad granule label, but its inspected definition requires a surrounding
+      phospholipid monolayer and names associated protein classes. That extra architecture
+      is not supported for the native H16 granule represented here. The term is therefore
+      not used as an exact grounding; the physical inclusion remains distinct from
+      its PHB polymer and the organism-level trait.
+  - node_id: inclusion_phb_trait
     label: intracellular inclusion
     node_type: TRAIT
     grounding: traitmech:000066
-    description: Discrete intracellular body compartmentalizing material or function.
-  - node_id: cytoplasmic_compartmentalization
-    label: cytoplasmic compartmentalization
-    node_type: QUALITY
-    description: Spatial segregation of material or activity within the cytoplasm.
-  - node_id: bacterial_microcompartment
-    label: bacterial microcompartment
-    node_type: CELLULAR_LOCALIZATION
-    grounding: GO:0031469
-    description: Protein-shelled prokaryotic organelle (e.g. carboxysome).
-  - node_id: pha_synthase_pathway
-    label: PhaA/PhaB/PhaC pathway
-    node_type: PATHWAY
-    description: Beta-ketothiolase/reductase/PHA synthase pathway producing polyhydroxyalkanoate.
-  - node_id: pha_granule
-    label: PHA granule
-    node_type: CELLULAR_LOCALIZATION
-    description: Polyhydroxyalkanoate storage inclusion body.
-    grounding: GO:0070088
-  - node_id: nitrogen_depletion
-    label: nitrogen depletion
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Nutrient limitation (low N) triggering carbon storage accumulation.
-  - node_id: polyphosphate_kinase
-    label: polyphosphate kinase (Ppk)
+    description: The upper morphological trait, realized here by a representative
+      PHB storage body.
+  edges:
+  - subject: pha_synthase_phac
+    predicate: enables
+    predicate_id: RO:0002327
+    object: pha_phb_polymerization
+    description: H16 PhaC supplies the polymerization activity.
+    evidence:
+    - reference: DOI:10.1128/AEM.02935-13
+      snippet: PHB synthase
+      notes: Purified tagged PhaC1 supports CoA release and granule synthesis. Native-background
+        complementation in Bresan 2017 distinguishes functional PhaC from catalytic
+        C319A without equating protein interaction with catalysis.
+  - subject: pha_phb_polymerization
+    predicate: has input
+    predicate_id: RO:0002233
+    object: pha_r3hb_coa
+    description: The polymerization reaction uses the R-3-hydroxybutanoyl-CoA substrate.
+    evidence:
+    - reference: DOI:10.1128/AEM.02935-13
+      snippet: substrate (3HB-CoA)
+      notes: The experimental reagent is d,l-3HB-CoA. Its use does not demonstrate
+        polymerization of the S enantiomer; the graph represents the stereospecific
+        PHB reaction.
+  - subject: pha_phb_polymerization
+    predicate: has output
+    predicate_id: RO:0002234
+    object: pha_phb_polymer
+    description: The reaction produces PHB.
+    evidence:
+    - reference: DOI:10.1128/AEM.02935-13
+      snippet: polymerization
+      notes: Discontinuous CoA-release assays and Nile-red microscopy support polymer
+        production. Continuous DTNB exposure inhibits the enzyme and is not used to
+        infer sustained kinetics.
+  - subject: pha_phb_polymer
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: pha_phb_inclusion
+    description: PHB constitutes the storage polymer of the physical inclusion.
+    evidence:
+    - reference: DOI:10.1128/AEM.00505-17
+      snippet: PHB granules
+      notes: Native H16 microscopy and PHB measurements support the inclusion identity.
+        The polymer, inclusion and organism-level morphology remain separate nodes.
+  - subject: pha_phb_inclusion
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: inclusion_phb_trait
+    description: The discrete PHB body realizes one storage-inclusion form of the
+      upper morphology trait.
+    evidence:
+    - reference: DOI:10.1128/AEM.00505-17
+      snippet: PHB granules
+      notes: This is a representative structure-to-trait relation, not evidence that
+        all PHA granules share H16 composition or organization. This is an explicit
+        structure-to-upper-trait interpretation, not a shared mechanism of every inclusion.
+- graph_id: inclusion_gas_shell_reinforcement
+  title: Gas-vesicle protein shell and conditional mechanical reinforcement
+  description: A distinct representative inclusion mechanism connects shell proteins
+    and pressure-dependent structural integrity to the physical organelle.
+  scope_status: MECHANISTIC
+  scope_notes: Huber2023 studies native Anabaena/Dolichospermum CCAP1403/13F vesicles
+    and separately resolves selected narrow B.megaterium GvpA2/GvpB shells produced
+    by a heterologous operon. Native cyanobacterial 2D classes, GvpC stripping and
+    recombinant re-addition support the represented shell and reinforcement branch.
+    Native P10397/P09413 are sequence references, not independent sequencing of the
+    culture or engineered variants. GvpC is absent from the B.megaterium construct
+    and is not a universal prerequisite for vesicle formation. Docking polarity, mutant
+    folding, binding constants, nucleation and complete assembly kinetics remain unresolved.
+    Collapse curves are preparation-specific optical measurements; no universal pressure
+    threshold, permeability measurement or environmental positioning response is added.
+    Broad Biolink effects retain direction and context in the human-readable labels
+    and evidence.
+  nodes:
+  - node_id: gvpa_protein
+    label: GvpA major gas-vesicle shell protein family
     node_type: GENE_OR_PROTEIN
-    description: Enzyme catalyzing polyphosphate synthesis.
-    grounding: GO:0008976
-  - node_id: polyphosphate_granule
-    label: polyphosphate granule
-    node_type: CELLULAR_LOCALIZATION
-    description: Inorganic polyphosphate (volutin) storage inclusion.
-  - node_id: gas_vesicle_proteins
+    description: The major rib-forming structural protein. The B. megaterium study
+      calls its GvpB paralogue GvpA2; that nomenclature does not equate all accessory
+      GvpA-like proteins with the major shell protein.
+    grounding: InterPro:IPR047870
+    protein_examples:
+    - uniprot_id: UniProtKB:P10397
+      protein_label: Gas vesicle protein A
+      gene_symbol: gvpA
+      taxon_id: NCBITaxon:1166
+      taxon_label: Dolichospermum flosaquae
+      entry_status: REVIEWED
+      entry_version: 88
+      sequence_version: 3
+      retrieved_on: '2026-12-10'
+      role: Native species reference explicitly used for the A. flos-aquae GvpA homology
+        model and comparison with native CCAP 1403/13F vesicle images. Current entry
+        88/sequence 3 is not independent sequencing of that culture, and the high-resolution
+        B. megaterium structure is a different protein.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/P10397.json
+        snippet: Gas vesicle protein A
+        notes: Current primary accession, reviewed status, native taxon and versions
+          verified. No reference proteome is supplied by the entry. Native identity
+          is distinct from experimental function and does not independently sequence
+          the culture or tagged constructs.
+      - reference: DOI:10.1016/j.cell.2023.01.041
+        snippet: GvpA monomers
+        notes: Original main Methods explicitly identifies this accession. The native
+          vesicles, homology models and recombinant constructs have distinct roles.
+          The paper supplies functional evidence with the limitations stated in the
+          node and edge notes.
+  - node_id: gvpc_protein
+    label: GvpC shell-reinforcement protein
+    node_type: GENE_OR_PROTEIN
+    description: The whole cyanobacterial accessory protein, distinct from an isolated
+      repeat and from the engineered tagged variants.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The module contains multiple distinct structural and assembly
-      protein families, so no single exact term denotes the complete protein set.
-    label: gas vesicle structural and assembly proteins
-    node_type: GENE_OR_PROTEIN
-    description: gvp operon encoding gas vesicle structural and assembly proteins.
-    gene_symbols:
-    - gvpA
-    - gvpC
-    - gvpN
-    operon: gvp
-  - node_id: gas_vesicle
+    grounding_notes: Native P09413 and original Methods identify the whole represented
+      protein. Inspected InterPro IPR002003 is explicitly a repeat entry, despite
+      its short protein-like label, and cannot ground the whole protein. The current
+      entry also carries repeat-specific IPR018185; no full-protein exact identity
+      was established by this bounded inspection.
+    protein_examples:
+    - uniprot_id: UniProtKB:P09413
+      protein_label: Gas vesicle protein C
+      gene_symbol: gvpC
+      taxon_id: NCBITaxon:1166
+      taxon_label: Dolichospermum flosaquae
+      entry_status: REVIEWED
+      entry_version: 83
+      sequence_version: 1
+      retrieved_on: '2026-12-10'
+      role: Native sequence reference explicitly used to design wild-type and repeat-mutant
+        recombinant GvpC. The linker/His tag and substituted repeats are experimental
+        modifications, not the native reference sequence. Current reviewed entry 83/sequence
+        1.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/P09413.json
+        snippet: Gas vesicle protein C
+        notes: Current primary accession, reviewed status, native taxon and versions
+          verified. No reference proteome is supplied by the entry. Native identity
+          is distinct from experimental function and does not independently sequence
+          the culture or tagged constructs.
+      - reference: DOI:10.1016/j.cell.2023.01.041
+        snippet: GvpC mutants
+        notes: Original main Methods explicitly identifies this accession. The native
+          vesicles, homology models and recombinant constructs have distinct roles.
+          The paper supplies functional evidence with the limitations stated in the
+          node and edge notes.
+  - node_id: gas_vesicle_shell
+    label: gas vesicle shell
+    node_type: CELLULAR_LOCALIZATION
+    description: The proteinaceous wall of the represented cyanobacterial vesicle,
+      comprising major GvpA ribs and an exterior accessory GvpC component. It is not
+      a lipid membrane.
+    grounding: GO:0033172
+  - node_id: gas_vesicle_organelle
     label: gas vesicle
     node_type: ORGANELLE
-    description: Hollow gas-filled protein nanocompartment.
+    description: A discrete hollow, gas-filled protein organelle. Individual vesicles
+      are distinct from an aggregate historically termed a gas vacuole.
     grounding: GO:0031411
-  - node_id: buoyancy
-    label: buoyancy
-    node_type: TRAIT
-    description: Capacity for vertical positioning in the water column.
-    grounding: traitmech:000528
-  - node_id: bmc_metabolic_cargo
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Bacterial-microcompartment cargo varies by pathway and combines
-      unrelated enzyme families; one protein-family grounding would overgeneralize.
-    label: encapsulated metabolic enzymes
-    node_type: GENE_OR_PROTEIN
-    description: Enzymes/pathway segment sequestered within a microcompartment shell.
-  - node_id: sulfide_oxidation
-    label: sulfide oxidation
+  - node_id: hydrostatic_pressure
+    label: hydrostatic pressure
+    node_type: ENVIRONMENTAL_FACTOR
+    description: External pressure applied to isolated vesicles in the source assay.
+      Collapse depends on structure and preparation; no universal threshold is asserted.
+    grounding: PATO:0001025
+  - node_id: gas_vesicle_collapse
+    label: pressure-induced gas-vesicle collapse
     node_type: BIOLOGICAL_PROCESS
-    description: Oxidation of sulfide via elemental sulfur intermediate.
-    grounding: GO:0019418
-  - node_id: sulfur_globule
-    label: intracellular sulfur globule
-    node_type: CELLULAR_LOCALIZATION
-    description: Intracellular elemental sulfur (S0) storage inclusion.
+    description: Loss of the intact gas-filled structure under sufficient pressure;
+      source assays use normalized optical scattering/absorbance as the readout.
+  - node_id: inclusion_gas_trait
+    label: intracellular inclusion
+    node_type: TRAIT
+    grounding: traitmech:000066
+    description: The upper morphological trait, realized here by a representative
+      gas-filled protein inclusion.
   edges:
-  - subject: inclusion_trait
-    predicate: manifests as
-    object: cytoplasmic_compartmentalization
-    description: Inclusions partition activities within the prokaryotic cytoplasm.
+  - subject: gvpa_protein
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: gas_vesicle_shell
+    description: GvpA forms the principal structural ribs of the represented shell.
     evidence:
-    - reference: DOI:10.1038/s41579-020-0413-0
-      notes: Greening & Lithgow review formation and function of bacterial organelles/inclusions.
-    predicate_id: METPO:2007400
-  - subject: bacterial_microcompartment
-    predicate: example of
-    object: inclusion_trait
-    description: Bacterial microcompartments are protein-bounded inclusion organelles.
+    - reference: DOI:10.1016/j.cell.2023.01.041
+      snippet: GvpA monomers
+      notes: Original Figure 2 and reconstruction resolve the folded core of GvpA2
+        in a selected narrow vesicle subset. Native cyanobacterial 2D classes support
+        conserved architecture. Heterologous operon expression does not establish
+        that purified GvpA alone is sufficient for organelle biogenesis.
+  - subject: gvpc_protein
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: gas_vesicle_shell
+    description: GvpC forms an exterior accessory component of the represented cyanobacterial
+      shell.
     evidence:
-    - reference: DOI:10.1038/nrmicro.2018.10
-      notes: Kerfeld et al. review bacterial microcompartments as protein-bounded
-        intracellular organelles.
-    predicate_id: rdfs:subClassOf
-  - subject: pha_synthase_pathway
-    predicate: has output
-    object: pha_granule
-    description: The Pha biosynthetic pathway synthesizes PHA chains that form storage
-      granules.
+    - reference: DOI:10.1016/j.cell.2023.01.041
+      snippet: GvpC binds on
+      notes: Original Figure 6 compares native and stripped vesicles; additional density
+        is consistent with an exterior helical protein. Precise atomic contacts and
+        binding orientation are docking-inferred rather than uniquely resolved. This
+        component is absent from the B. megaterium preparation.
+  - subject: gvpc_protein
+    predicate: inhibits
+    predicate_id: biolink:affects_likelihood_of
+    object: gas_vesicle_collapse
+    description: Bound GvpC increases resistance to pressure-induced collapse in the
+      cyanobacterial preparation.
     evidence:
-    - reference: DOI:10.3390/molecules29102293
-      notes: '"Synthesized PHA chains form intracellular inclusion bodies commonly
-        called PHA granules"; storage-granule subclass.'
-    predicate_id: RO:0002234
-  - subject: nitrogen_depletion
-    predicate: increases accumulation of
-    object: pha_granule
-    description: Depletion of N (and S, P) is a broad trigger for PHA granule accumulation.
+    - reference: DOI:10.1016/j.cell.2023.01.041
+      snippet: critical collapse
+      notes: WT re-addition restores a higher collapse threshold than stripped vesicles
+        or tested repeat-substitution variants. Three independent re-additions and
+        fitted OD500 curves support the effect; fitted uncertainty is not a universal
+        natural pressure distribution. Original Figure S6 purification controls were
+        inspected, but mutant folding and binding constants were not independently
+        measured.
+  - subject: hydrostatic_pressure
+    predicate: promotes
+    predicate_id: biolink:affects_likelihood_of
+    object: gas_vesicle_collapse
+    description: Sufficient applied pressure causes collapse in the represented isolated-vesicle
+      assay.
     evidence:
-    - reference: DOI:10.3390/molecules29102293
-      notes: '"Environmental and cultivation triggers for accumulation include...
-        depletion of N, S, P"; broad, not species-specific.'
-  - subject: polyphosphate_kinase
-    predicate: synthesizes
-    object: polyphosphate_granule
-    description: Ppk catalyzes polyphosphate synthesis forming the polyP/volutin granule.
+    - reference: DOI:10.1016/j.cell.2023.01.041
+      snippet: collapse pressure
+      notes: Stepwise external pressure and OD500 curves identify preparation-specific
+        loss of the gas-filled scattering structure. Pressure is an experimental physical
+        input; no universal depth limit, acoustic threshold or immediate cellular
+        survival outcome is inferred.
+  - subject: gas_vesicle_shell
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: gas_vesicle_organelle
+    description: The proteinaceous wall bounds the individual gas-vesicle organelle.
     evidence:
-    - reference: DOI:10.3390/foods14132211
-      notes: '"polyP synthesis is catalyzed by polyphosphate kinase (Ppk)".'
-  - subject: gas_vesicle_proteins
-    predicate: assembles
-    object: gas_vesicle
-    description: Gvp structural and assembly proteins form the gas vesicle organelle.
+    - reference: DOI:10.1016/j.cell.2023.01.041
+      snippet: thin-walled gas-filled protein shells
+      notes: The native cyanobacterial images and 2D wall classes are distinguished
+        from the selected narrow recombinant B.megaterium 3D reconstruction. This
+        component relation does not transfer every dimension or accessory protein
+        to all taxa.
+  - subject: gas_vesicle_collapse
+    predicate: disrupts
+    predicate_id: biolink:affects
+    object: gas_vesicle_organelle
+    description: Collapse disrupts the intact hollow structure of the affected vesicle.
     evidence:
-    - reference: DOI:10.1186/s13036-024-00426-3
-      snippet: hollow, gas-filled protein nanoparticles
-      notes: Supports the protein composition of gas vesicles; gvp operon membership
-        is retained as node metadata rather than a primary gene-cluster node.
-  - subject: gas_vesicle
+    - reference: DOI:10.1016/j.cell.2023.01.041
+      snippet: collapsed GVs
+      notes: The text distinguishes intact vesicles from collapsed wall segments.
+        In the controlled cyanobacterial pressure assay, normalized OD500 is a proxy
+        for loss of the gas-filled scattering structure. Static collapsed-wall images
+        are not a time-resolved reconstruction of pressure-driven failure. No complete
+        elimination or cellular survival claim is inferred.
+  - subject: gas_vesicle_organelle
     predicate: confers
-    object: buoyancy
-    description: Gas vesicles confer buoyancy enabling positioning in the water column.
-    evidence:
-    - reference: DOI:10.1186/s13036-024-00426-3
-      notes: '"enabling buoyancy for microbes"; core phenotype/function edge.'
     predicate_id: METPO:2007700
-  - subject: bacterial_microcompartment
-    predicate: encapsulates
-    object: bmc_metabolic_cargo
-    description: BMC shells encapsulate a segment of a metabolic pathway in a selectively
-      permeable shell.
+    object: inclusion_gas_trait
+    description: A discrete intracellular gas-filled protein body realizes the gas-inclusion
+      form of the upper morphology trait.
     evidence:
-    - reference: DOI:10.1042/bst20230229
-      notes: '"encapsulate a segment of a metabolic pathway within a selectively permeable
-        protein shell"; direct BMC definition.'
-  - subject: sulfide_oxidation
-    predicate: forms
-    object: sulfur_globule
-    description: Sulfide oxidation proceeds via intracellular accumulation of elemental
-      sulfur globules.
-    evidence:
-    - reference: DOI:10.1371/journal.pone.0310265
-      notes: '"oxidized to sulfate through an intermediate accumulation of elemental
-        sulfur (S0) within the cell in the form of sulfur globules"; definitional.'
-    predicate_id: biolink:produces
+    - reference: DOI:10.1016/j.cell.2023.01.041
+      snippet: gas vesicles
+      notes: Native cyanobacterial culture, purification and microscopy support this
+        explicit structure-to-upper-trait interpretation. This edge does not independently
+        establish flotation, adaptive depth positioning or a universal assembly pathway.
 curation_history:
 - timestamp: '2026-06-03T00:00:00Z'
   curator: claude
@@ -339,3 +534,36 @@ curation_history:
     to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-005
     in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-10T17:34:51Z'
+  curator: codex
+  action: REBUILD_REPRESENTATIVE_INCLUSION_GRAPHS
+  changes: Replaced the generic cross-subtype sketch with separate primary-supported
+    H16 PHB polymerization/body and cyanobacterial gas-shell/reinforcement graphs
+    (13 nodes, 12 edges). Distinguished protein identity, activity, chemical polymer,
+    physical inclusion and upper trait; declined the unsupported GO phospholipid-monolayer
+    grounding for the PHB body. Verified native PhaC/GvpA/GvpC references, family-versus-repeat
+    identity and broad event-effect predicates with explicit polarity. Updated the
+    H16 canonical source, added the native cyanobacterial example and retained an
+    explicit gap for other inclusion mechanisms. Preserved definition, hierarchy,
+    mapping status, record-level evidence and legacy canonical examples outside this
+    review.
+  llm_assisted: true
+discussions:
+- discussion_id: inclusion-representative-mechanisms-and-boundaries
+  prompt: Extend the upper inclusion record with separately evidenced mechanisms for
+    additional inclusion types.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The two graphs represent PHB storage bodies and cyanobacterial gas-vesicle
+    shells. Polyphosphate, cyanophycin, mineral-bearing organelles, sulfur bodies
+    and bacterial microcompartments have distinct chemical, spatial and boundary mechanisms;
+    child-record evidence must be checked for each extension. The previous generic
+    Ppk protein was misgrounded to an activity, and polymer synthesis cannot alone
+    assert assembly of a physical granule. Broad nutrient triggers and universal compartmentalization
+    are not established by the represented experiments. Legacy haloarchaeal and magnetosome
+    canonical sources remain outside this graph-focused review.
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#inclusion_phb_polymerization
+  - causal_graphs#inclusion_gas_shell_reinforcement

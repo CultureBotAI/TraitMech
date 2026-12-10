@@ -11414,6 +11414,26 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/hormogonium_formation.html#hormogonium-formation-stage-and-mechanism-grounding"
  },
  {
+  "discussion_id": "inclusion-representative-mechanisms-and-boundaries",
+  "prompt": "Extend the upper inclusion record with separately evidenced mechanisms for additional inclusion types.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "intracellular inclusion",
+  "source_id": "traitmech:000066",
+  "source_file": "intracellular_inclusion.yaml",
+  "attaches_to": [
+   "causal_graphs#inclusion_phb_polymerization",
+   "causal_graphs#inclusion_gas_shell_reinforcement"
+  ],
+  "rationale": "The two graphs represent PHB storage bodies and cyanobacterial gas-vesicle shells. Polyphosphate, cyanophycin, mineral-bearing organelles, sulfur bodies and bacterial microcompartments have distinct chemical, spatial and boundary mechanisms; child-record evidence must be checked for each extension. The previous generic Ppk protein was misgrounded to an activity, and polymer synthesis cannot alone assert assembly of a physical granule. Broad nutrient triggers and universal compartmentalization are not established by the represented experiments. Legacy haloarchaeal and magnetosome canonical sources remain outside this graph-focused review.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/intracellular_inclusion.html#inclusion-representative-mechanisms-and-boundaries"
+ },
+ {
   "discussion_id": "magnetosome-primary-biogenesis-scope",
   "prompt": "Extend primary-supported magnetosome biogenesis beyond the representative MamB branch.",
   "kind": "KNOWLEDGE_GAP",
@@ -18886,9 +18906,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 949,
- "total_knowledge_gaps": 604,
- "total_source_entries": 654,
+ "total_discussions": 950,
+ "total_knowledge_gaps": 605,
+ "total_source_entries": 655,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
