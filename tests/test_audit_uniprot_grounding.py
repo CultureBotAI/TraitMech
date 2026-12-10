@@ -7,17 +7,22 @@ import sys
 import urllib.error
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from audit_uniprot_grounding import (  # noqa: E402
     FIELDS,
+    LEGACY_FIELDS,
     audit_uses,
     check_inventory,
     fetch,
+    experimental_structure_links,
     iter_nodes,
     iter_uses,
     load_report_rows,
     main,
+    result_row,
     write_report,
 )
 
@@ -149,6 +154,125 @@ def test_declared_proteome_is_compared_with_all_resolved_proteomes():
 
     mismatch = _audit(_node(_example(proteome_id="UP000999999")))
     assert "PROTEOME_MISMATCH" in mismatch["finding"]
+
+
+def _structure_example(**updates):
+    return _example(
+        entry_status="UNREVIEWED", experimental_structure="PDB:2YNK",
+        evidence=[{"reference": "DOI:10.1016/j.str.2013.03.010",
+                   "snippet": "binds the K30 carbohydrate polymer",
+                   "notes": "Primary source distinguishes native protein and construct."}],
+        **updates,
+    )
+
+
+def _structure_resolved(**updates):
+    value = _resolved(status="unreviewed", entry_status="UNREVIEWED", proteome_ids="",
+                      protein_existence="1: Evidence at protein level",
+                      experimental_structures={"PDB:2YNK": ["DOI:10.1016/j.str.2013.03.010"]})
+    value.update(updates)
+    return value
+
+
+def test_matching_structure_and_primary_citation_support_unreviewed_example():
+    row = _audit(_node(_structure_example()), _structure_resolved())
+    assert row["finding"] == ""
+    assert row["declared_experimental_structure"] == "PDB:2YNK"
+    assert "10.1016/j.str.2013.03.010" in row["experimental_structures"]
+
+
+@pytest.mark.parametrize("updates,finding", [
+    ({"protein_existence": "4: Predicted"}, "NO_PROTEIN_LEVEL_EVIDENCE"),
+    ({"experimental_structures": {}}, "NOT_VERIFIED"),
+    ({"experimental_structures": {"PDB:1ABC": ["DOI:10.1016/j.str.2013.03.010"]}}, "NOT_VERIFIED"),
+    ({"experimental_structures": {"PDB:2YNK": ["DOI:10.1000/unrelated"]}}, "CITATION_MISMATCH"),
+    ({"experimental_structures": {"PDB:2YNK": [{}]}}, "NOT_VERIFIED"),
+])
+def test_structure_route_rejects_missing_or_unrelated_native_proof(updates, finding):
+    row = _audit(_node(_structure_example()), _structure_resolved(**updates))
+    assert "EXPERIMENTAL_STRUCTURE_" + finding in row["finding"]
+
+
+def test_structure_route_preserves_accession_taxon_and_version_checks():
+    row = _audit(_node(_structure_example()), _structure_resolved(
+        primary_accession="Q8GNN6", taxon_id="573", entry_version=181, sequence_version=2))
+    assert set(row["finding"].split("|")) == {
+        "NOT_PRIMARY_ACCESSION", "TAXON_MISMATCH", "ENTRY_VERSION_MISMATCH", "SEQUENCE_VERSION_MISMATCH"}
+
+
+def test_structure_parser_requires_experimental_method_and_same_citation_link():
+    raw = {
+        "uniProtKBCrossReferences": [
+            {"database": "PDB", "id": "2YNK", "properties": [{"key": "Method", "value": "X-ray"}]},
+            {"database": "PDB", "id": "1ABC", "properties": [{"key": "Method", "value": "Model"}]},
+            {"database": "AlphaFoldDB", "id": "Q8GNN6"},
+        ],
+        "references": [{"citation": {"citationCrossReferences": [
+            {"database": "DOI", "id": "10.1016/J.STR.2013.03.010"},
+            {"database": "PubMed", "id": "23623732"}]},
+            "evidences": [{"source": "PDB", "id": "2YNK"}, {"source": "PDB", "id": "1ABC"}]},
+            {"citation": {"citationCrossReferences": [{"database": "DOI", "id": "10.1000/unrelated"}]}}],
+    }
+    assert experimental_structure_links(raw) == {
+        "PDB:2YNK": ["DOI:10.1016/j.str.2013.03.010", "PMID:23623732"]}
+
+
+def test_structure_evidence_change_or_removed_native_proof_prevents_reuse():
+    use, = iter_uses([(Path("f.yaml"), "g", _node(_structure_example()))])
+    row = result_row(use, _structure_resolved(), 1)
+    calls = []
+    def resolver(acc, delay):
+        calls.append(acc)
+        return _structure_resolved()
+    assert audit_uses([use], existing_rows=[row], resolver=resolver)[0]["finding"] == ""
+    assert calls == []
+    row["experimental_structures"] = "{}"
+    audit_uses([use], existing_rows=[row], resolver=resolver)
+    assert calls == ["P0A6Y8"]
+    calls.clear()
+    row = result_row(use, _structure_resolved(), 1)
+    use["example"]["evidence"][0]["reference"] = "DOI:10.1000/other"
+    result, = audit_uses([use], existing_rows=[row], resolver=resolver)
+    assert calls == ["P0A6Y8"]
+    assert "CITATION_MISMATCH" in result["finding"]
+
+
+def test_legacy_report_migration_does_not_prove_new_structure_declaration(tmp_path):
+    report = tmp_path / "legacy.tsv"
+    old_row = _audit(_node(_example()))
+    with report.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=LEGACY_FIELDS, delimiter="\t")
+        writer.writeheader()
+        writer.writerow({key: old_row[key] for key in LEGACY_FIELDS})
+    rows = load_report_rows(report)
+    assert rows[0]["experimental_structures"] == ""
+    calls = []
+    use, = iter_uses([(Path("f.yaml"), "g", _node(_structure_example()))])
+    def resolver(acc, delay):
+        calls.append(acc)
+        return _structure_resolved()
+    result, = audit_uses([use], existing_rows=rows, resolver=resolver)
+    assert calls == ["P0A6Y8"]
+    assert result["finding"] == ""
+
+
+def test_offline_inventory_rechecks_structure_proof_and_repeated_uses(tmp_path):
+    import yaml
+    category = tmp_path / "morphology"
+    category.mkdir()
+    node = _node(_structure_example())
+    # Same accession and node with different declaration: neither use may hide
+    # another's missing proof through a dict keyed only by accession and node.
+    node["protein_examples"].append(_example())
+    (category / "capsule.yaml").write_text(yaml.safe_dump({"causal_graphs": [{"graph_id": "g", "nodes": [node]}]}))
+    uses = iter_uses(iter_nodes(tmp_path))
+    rows = [result_row(uses[0], _structure_resolved(), 1), result_row(uses[1], _resolved(), 1)]
+    report = tmp_path / "audit.tsv"
+    write_report(rows, report)
+    assert check_inventory(tmp_path, report) == []
+    rows[0]["experimental_structures"] = "{}"
+    write_report(rows, report)
+    assert any("EXPERIMENTAL_STRUCTURE_NOT_VERIFIED" in error for error in check_inventory(tmp_path, report))
 
 
 def test_resolver_called_once_for_reused_accession():

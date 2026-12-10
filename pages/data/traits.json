@@ -173495,189 +173495,205 @@
     "causal_graphs": [
       {
         "graph_id": "capsule_polysaccharide_protection",
-        "title": "Capsule polysaccharide layer mediates adhesion and immune evasion",
-        "description": "Evidence-backed causal sketch linking capsular polysaccharide biosynthesis to a surface polysaccharide layer that mediates adhesion, desiccation resistance, and immune evasion.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "title": "Wzi binding and cell-surface capsule organization",
+        "description": "A representative group 1 capsule mechanism links Wzi polysaccharide binding and outer-membrane localization to organization of a cell-associated physical layer.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Rahn2003 E. coli B44/E69 loss-and-rescue experiments and Bushell2013 purified B44 Wzi binding with K. pneumoniae 889/50 K20 complementation support this bounded pathway. Native Wzi family identity is taxon-agnostic; Q8GNN6 is an unreviewed B44-linked reference backed by native experimental structure/citation links, not sequencing of the experimental stock. Singh2022 B5055 O1:K2 data show a weaker Wzi contribution than the WaaL/O-antigen contribution; the graph makes no universal-dominance claim. Other capsule assembly classes, upstream polymer synthesis/export, Wzc phosphorylation cycling and host outcomes require separate primary-source review. Wzi-dependent nucleation, exact contact chemistry and continuous anchor requirements remain models. The historical graph identifier is retained; its old protection title does not define the new scope.",
         "nodes": [
           {
-            "node_id": "capsule_trait",
-            "label": "capsule",
-            "node_type": "TRAIT",
-            "grounding": "traitmech:000063",
-            "description": "Possession of a well-organized external polysaccharide layer."
+            "node_id": "capsule_wzi",
+            "label": "capsule assembly protein Wzi",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A Wzi-family outer-membrane lectin supporting group 1 capsular polysaccharide association and organization at the cell surface. The represented protein is distinct from the Wza export channel.",
+            "grounding": "InterPro:IPR026950",
+            "gene_symbols": [
+              "wzi"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q8GNN6",
+                "protein_label": "Capsule assembly Wzi family protein",
+                "taxon_id": "NCBITaxon:562",
+                "taxon_label": "Escherichia coli",
+                "entry_status": "UNREVIEWED",
+                "entry_version": 79,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-10",
+                "experimental_structure": "PDB:2YNK",
+                "role": "Native E. coli B44 Wzi reference: the nucleotide-source reference identifies B44 and EMBL AAN52285.1/AF503612; the entry links the Bushell2013 structure 2YNK. B44 is the protein source, TOP10/B834 are expression hosts, and K. pneumoniae 889/50 is the separate in-vivo complementation background. This unreviewed sequence is not independent sequencing of the experimental stock or tagged constructs.",
+                "evidence": [
+                  {
+                    "reference": "https://rest.uniprot.org/uniprotkb/Q8GNN6.json",
+                    "snippet": "Capsule assembly Wzi family protein",
+                    "notes": "Native accession, taxon, entry/sequence versions, B44 source comment, EMBL and PDB cross-references checked. The recommended name is automatically annotated; functional support comes from the primary experiments on the graph edges. No native gene field or proteome identifier is supplied."
+                  },
+                  {
+                    "reference": "DOI:10.1016/j.str.2013.03.010",
+                    "snippet": "novel outer-membrane lectin",
+                    "notes": "Bushell2013 directly tests the B44 Wzi source identified as AAN52285. Native UniProt links this primary citation and experimental structure 2YNK, maps the deposited chain to residues 24\u2013479, and reports evidence at protein level. The paper describes an ordered C-terminal residue L477; neither every residue being resolved nor independent experimental-stock sequencing is implied."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "capsule_wzi_polysaccharide_binding",
+            "label": "Wzi binding to capsular polysaccharide",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Direct binding of Wzi to the represented K30/K20 polymer, measured with purified components. This is not a demonstration of covalent anchoring, nucleation kinetics or polymer synthesis."
           },
           {
             "node_id": "capsular_polysaccharide",
             "label": "capsular polysaccharide",
             "node_type": "CHEMICAL",
-            "description": "High-MW (often acidic) polysaccharide attached external to the cell envelope.",
+            "description": "The polysaccharide material in the represented group 1 capsule. Polymer production is distinct from its organization into a cell-associated layer.",
             "grounding": "CHEBI:3379"
           },
           {
-            "node_id": "capsule_assembly",
-            "label": "capsular polysaccharide assembly",
+            "node_id": "capsule_outer_membrane",
+            "label": "cell outer membrane",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "The outer-membrane compartment containing native Wzi in the represented Gram-negative cells.",
+            "grounding": "GO:0009279"
+          },
+          {
+            "node_id": "capsule_surface_organization",
+            "label": "cell-surface capsule organization",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Synthesis, export, and surface assembly of capsule polymers."
+            "description": "Retention and organization of pre-existing polysaccharide into a coherent cell-associated layer. This bounded assembly step does not specify upstream repeat-unit synthesis, polymerization or export."
           },
           {
-            "node_id": "immune_evasion",
-            "label": "host immune evasion",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Reduced recognition and clearance by host innate immunity."
+            "node_id": "capsule_surface_layer",
+            "label": "cell-associated capsule layer",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "The organized physical extracellular capsule structure, distinguished from its chemical polymer constituents and from cell-free secreted polymer.",
+            "grounding": "GO:0042603"
           },
           {
-            "node_id": "wzx_flippase",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "Wzx flippase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Inner-membrane flippase that translocates lipid-linked capsule repeat units across the inner membrane in the Wzx/Wzy-dependent pathway."
-          },
-          {
-            "node_id": "lipid_linked_repeat_unit",
-            "label": "lipid-linked capsule repeat unit",
-            "node_type": "CHEMICAL",
-            "description": "Undecaprenyl-linked oligosaccharide repeat unit assembled on the cytoplasmic face of the inner membrane."
-          },
-          {
-            "node_id": "wzy_polymerase",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "Wzy polymerase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Polymerase that links capsule repeat units into a growing polysaccharide chain in the Wzx/Wzy-dependent pathway."
-          },
-          {
-            "node_id": "wzb_phosphatase_cycle",
-            "label": "Wzb phosphatase cycle",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Wzb-catalyzed phosphorylation/dephosphorylation cycle of the Wzc tyrosine autokinase regulating capsule assembly."
-          },
-          {
-            "node_id": "wzc_capsule_assembly",
-            "label": "Wzc-regulated capsule assembly",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Capsule polymerization and export controlled by the Wzc polysaccharide copolymerase/tyrosine autokinase."
-          },
-          {
-            "node_id": "wza_export_protein",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "Wza outer-membrane export protein",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Outer-membrane polysaccharide export protein that translocates capsule polymer across the outer membrane."
-          },
-          {
-            "node_id": "kpsmt_abc_transporter",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "KpsMT ABC transporter",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "ATP-binding cassette transporter that exports capsule polysaccharide chains across the inner membrane in the ABC-dependent pathway."
+            "node_id": "capsule_trait",
+            "label": "capsule",
+            "node_type": "TRAIT",
+            "description": "The morphology trait realized by an organized cell-associated extracellular layer.",
+            "grounding": "traitmech:000063"
           }
         ],
         "edges": [
           {
-            "subject": "capsule_assembly",
-            "predicate": "produces",
+            "subject": "capsule_wzi",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "capsule_wzi_polysaccharide_binding",
+            "description": "Wzi carries the measured capsular-polysaccharide binding activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.str.2013.03.010",
+                "snippet": "binds the K30 carbohydrate polymer",
+                "notes": "Bushell2013 Figure3 and SPR Results: purified Wzi binds the authentic polymer. Polymer heterogeneity prevents a reliable molecular affinity estimate; the reported apparent affinity assumes a mean molecular mass. No precise binding-site structure or covalent linkage is established."
+              }
+            ]
+          },
+          {
+            "subject": "capsule_wzi_polysaccharide_binding",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
             "object": "capsular_polysaccharide",
-            "description": "Capsule biosynthesis synthesizes and exports the high-MW capsular polysaccharide.",
+            "description": "The represented capsular polymer is the binding substrate.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev.biochem.75.103004.142545",
-                "notes": "Whitfield reviews biosynthesis, export, and surface assembly of the capsular polysaccharide polymer."
+                "reference": "DOI:10.1016/j.str.2013.03.010",
+                "snippet": "polymeric K30",
+                "notes": "Bushell2013 Figure3: binding was tested with capsular polymer purified from K. pneumoniae 889/50 K20, whose structure matches E. coli K30 in this comparison. The input is not claimed to be consumed or chemically transformed. This does not generalize specificity to every capsule polymer."
               }
-            ],
-            "predicate_id": "biolink:produces"
+            ]
           },
           {
-            "subject": "capsule_assembly",
-            "predicate": "confers",
-            "object": "capsule_trait",
-            "description": "Surface assembly of capsule polymers realizes the capsulated phenotype.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev.biochem.75.103004.142545",
-                "notes": "Whitfield reviews biosynthesis and assembly of capsular polysaccharides."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "capsule_trait",
+            "subject": "capsule_wzi_polysaccharide_binding",
             "predicate": "contributes to",
-            "object": "immune_evasion",
-            "description": "The capsule masks surface antigens and reduces phagocytic uptake.",
+            "predicate_id": "RO:0002326",
+            "object": "capsule_surface_organization",
+            "description": "Wzi carbohydrate recognition contributes to surface capsule organization.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev.micro.50.1.285",
-                "notes": "Roberts frames capsular polysaccharide as an immune-evasion and adhesion structure."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "wzx_flippase",
-            "predicate": "flips",
-            "object": "lipid_linked_repeat_unit",
-            "description": "Wzx flippase turns the completed lipid-linked repeat unit outward across the inner membrane.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41522-024-00497-6",
-                "notes": "\"the complete repeat unit is turned outward by the Wzx flip enzyme\"; general Wzx/Wzy capsule biosynthesis, not taxon-specific."
+                "reference": "DOI:10.1016/j.str.2013.03.010",
+                "snippet": "loss of function in vivo",
+                "notes": "Bushell2013 Figures2/3 and Results: extracellular-loop variants losing polymer binding also lose function in the cell-pelleting complementation assay, whereas another tested loop variant retains both. This supports a binding-dependent assembly contribution without proving the proposed nucleation template, its kinetics or continuous anchoring requirement. Low-expression helix variants are not treated as clean binding-site evidence."
               }
             ]
           },
           {
-            "subject": "wzy_polymerase",
-            "predicate": "polymerizes",
-            "object": "capsular_polysaccharide",
-            "description": "Wzy polymerase attaches the growing chain to new repeat units, building the capsular polysaccharide.",
+            "subject": "capsule_wzi",
+            "predicate": "is causal agent in",
+            "predicate_id": "RO:0002608",
+            "object": "capsule_surface_organization",
+            "description": "Wzi contributes to formation and retention of the coherent cell-surface layer.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41522-024-00497-6",
-                "notes": "\"the Wzy polymerase attaches the growing polymer chain to the newly formed repeat unit\"; general Wzx/Wzy pathway."
+                "reference": "DOI:10.1128/JB.185.19.5882-5890.2003",
+                "snippet": "wzi mutation was complemented",
+                "notes": "Rahn2003 Figures4/5: nonpolar disruption and in-trans rescue in E. coli B44 support causality; the E69 background has a similar reported phenotype. Ferritin microscopy resolves the organized layer, while cell-associated and cell-free polysaccharide measurements distinguish retention from production. Quantitative rescue is partial under the reported glucose conditions; polymer is still produced in the mutant."
+              },
+              {
+                "reference": "DOI:10.1128/spectrum.01517-21",
+                "snippet": "loss-of-capsule phenotype was greater",
+                "notes": "Singh2022 B5055 O1:K2 comparisons show a smaller capsule-retention defect for Wzi than for WaaL, with distinct contributions in the double mutant. This limits generalization of the B44/K30 mechanism: Wzi is not assumed to be the dominant or sole anchor in all group 1 capsules. The O-antigen interaction forces and direct ligation alternative remain unresolved."
               }
             ]
           },
           {
-            "subject": "wzb_phosphatase_cycle",
-            "predicate": "required for",
-            "object": "wzc_capsule_assembly",
-            "description": "The Wzb-catalyzed phosphorylation cycle of Wzc is a crucial step for capsule assembly.",
+            "subject": "capsule_wzi",
+            "predicate": "located in",
+            "predicate_id": "biolink:located_in",
+            "object": "capsule_outer_membrane",
+            "description": "Wzi is located in the cell outer membrane.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41522-024-00497-6",
-                "notes": "\"The phosphorylation cycle of Wzc, catalyzed by Wzb, is a crucial step.\"; general capsule biosynthesis."
+                "reference": "DOI:10.1128/JB.185.19.5882-5890.2003",
+                "snippet": "outer membrane protein",
+                "notes": "Rahn2003 fractionation Results and Figure2 distinguish native B44 outer membrane from inner membrane and soluble fractions. Bushell2013 structure and topology experiments provide compatible context. The protein is not assigned an export-channel activity merely because it has a beta-barrel fold."
               }
             ]
           },
           {
-            "subject": "wza_export_protein",
-            "predicate": "exports",
-            "object": "capsular_polysaccharide",
-            "description": "Wza translocates the assembled capsule polymer across the outer membrane.",
+            "subject": "capsule_surface_organization",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "capsule_surface_layer",
+            "description": "Surface organization yields a coherent cell-associated capsule structure.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41522-024-00497-6",
-                "notes": "\"The polymer translocates across the outer membrane via Wza\"; Wzx/Wzy-dependent pathway, broad mechanistic statement."
+                "reference": "DOI:10.1128/JB.185.19.5882-5890.2003",
+                "snippet": "coherent capsule structure",
+                "notes": "Rahn2003 Figure4: wild-type and complemented cells display the organized ferritin-labeled layer, whereas the wzi mutant loses coherent coverage. The output is organization and association of existing polymer, not a claim that Wzi synthesizes or exports it."
               }
-            ],
-            "predicate_id": "METPO:2007804"
+            ]
           },
           {
-            "subject": "kpsmt_abc_transporter",
-            "predicate": "exports",
+            "subject": "capsule_surface_layer",
+            "predicate": "includes",
+            "predicate_id": "biolink:has_part",
             "object": "capsular_polysaccharide",
-            "description": "The KpsMT ABC transporter exports capsule polysaccharide chains across the inner membrane in the ABC-dependent pathway.",
+            "description": "The represented capsule layer includes the capsular polysaccharide material.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41522-024-00497-6",
-                "notes": "\"the ABC transporter (KpsMT) plays a pivotal role in exporting these chains\"; general ABC-dependent capsule export."
+                "reference": "DOI:10.1128/JB.185.19.5882-5890.2003",
+                "snippet": "cell-associated form",
+                "notes": "Rahn2003 Figure5 and accompanying Results quantify cell-associated K30 antigen separately from cell-free polymer. This is a physical-composition relation; the CHEBI chemical class and GO cellular structure are not treated as identical entities."
               }
-            ],
-            "predicate_id": "METPO:2007804"
+            ]
+          },
+          {
+            "subject": "capsule_surface_layer",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "capsule_trait",
+            "description": "The organized cell-associated layer realizes the capsule morphology trait.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.185.19.5882-5890.2003",
+                "snippet": "covering the cell surface",
+                "notes": "Rahn2003 Figure4 and Results support the physical phenotype. The structure-to-trait edge is an explicit interpretation of that observation, not an independent claim of host immune evasion, adhesion strength or desiccation resistance."
+              }
+            ]
           }
         ]
       }
@@ -173780,6 +173796,27 @@
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1146/annurev.micro.50.1.285 (Roberts 1996 Europe PMC abstract, ACT-C10S4-DEF-SRC-001) to record-level evidence[0] to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-001 in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T18:42:52Z",
+        "curator": "codex",
+        "action": "REBUILD_CAPSULE_SURFACE_ORGANIZATION_MECHANISM",
+        "changes": "Replaced the disconnected broad synthesis/protection sketch with a representative Wzi binding and cell-surface organization mechanism (7 nodes, 8 edges), preserving the graph identifier. Distinguished chemical polymer, binding activity, physical capsule layer and morphology trait. Added the exact B44-linked Q8GNN6 reference through a native-verified experimental PDB/citation route, with source/host/construct limits. Recorded Singh2022 strain-dependent retention and unresolved upstream/alternative pathways, without treating Wzb as the phosphorylation enzyme or encoding unverified immune outcomes. Preserved definition, hierarchy, canonical example and legacy record-level evidence outside this graph review.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "capsule-assembly-scope-and-binding-mechanism",
+        "prompt": "Resolve Wzi binding-to-organization chemistry and add independently supported upstream and alternative capsule assembly pathways.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "attaches_to": [
+          "causal_graphs#capsule_polysaccharide_protection"
+        ],
+        "rationale": "The representative graph supports direct binding and cell-surface organization, not all capsule biogenesis. Wzx/Wzy synthesis, Wza export, Wzc autophosphorylation/Wzb dephosphorylation and ABC-dependent or polypeptide capsule systems need separate primary evidence and native identities. The previous wording incorrectly attributed the phosphorylation cycle to Wzb alone. Dong2006 Wza structure is inspected background, not direct proof of proposed gating or polymer flux. Wzi nucleation kinetics, exact polymer contacts and continuing anchor requirements remain unresolved. Quantitative mutant complementation can depend on expression conditions. Singh2022 (DOI:10.1128/spectrum.01517-21) supports additional WaaL/O-antigen-dependent retention in B5055, with unresolved forces and no direct proof of capsule-polymer ligation. This independent pathway needs a separately grounded graph; Chedid, B5055 and 889/50 proteins must not be silently substituted. The unchanged definition, canonical example and record-level evidence are outside this graph-focused review."
       }
     ]
   },

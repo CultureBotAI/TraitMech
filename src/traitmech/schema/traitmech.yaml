@@ -472,10 +472,21 @@ classes:
         range: UniProtEntryStatusEnum
       proteome_id:
         description: >-
-          UniProt proteome accession. Required by policy when an unreviewed
-          reference-proteome entry is used as the only available exact example.
+          UniProt proteome accession. An unreviewed example requires a verified
+          proteome or the independently checked experimental_structure route.
         range: string
         pattern: "^UP[0-9]{9}$"
+      experimental_structure:
+        description: >-
+          Experimental PDB structure linked by the native UniProt entry to a
+          primary citation in this example's evidence. For an unreviewed example
+          without a proteome, the native audit also requires evidence at protein
+          level, matching entry/sequence versions and an experimental structure
+          method. A predicted model or a structure from another protein does not
+          qualify. Notes must distinguish native protein and assayed construct;
+          a structure alone does not establish the mechanistic role.
+        range: string
+        pattern: '^PDB:[0-9][A-Z0-9]{3}$'
       retrieved_on:
         description: Date on which the UniProt metadata was verified.
         required: true

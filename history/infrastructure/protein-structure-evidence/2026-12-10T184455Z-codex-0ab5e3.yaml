@@ -1,0 +1,33 @@
+history_version: 1
+target:
+  kind: infrastructure
+  path: scripts/audit_uniprot_grounding.py
+  slug: protein-structure-evidence
+session:
+  id: 2026-12-10T184455Z-codex-0ab5e3
+  timestamp: '2026-12-10T18:44:55Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - schema
+  - validation
+  - grounding
+  - tests
+  - documentation
+  summary: Validate exact experimental structures as unreviewed protein provenance
+  details: Adds an optional PDB experimental_structure declaration to ProteinExample and a
+    narrow alternative to the proteome requirement for unreviewed sequences. Static checks
+    require primary evidence and positive native versions; online and saved-audit checks require
+    protein-level existence and the declared experimental PDB entry linked to the same primary
+    DOI or PMID. Predicted models, mismatched citation links, malformed proof and stale declarations
+    fail. The maintained report migration preserves existing metadata without inventing structure
+    proof. Schema, policy, protein skill and focused tests are updated together. Motivation
+    is the exact experimental B44 Wzi sequence and the inspected UniProt retention policy,
+    not a general waiver of accession, taxon or status checks. Full QC and source-pinned code
+    review follow separately.

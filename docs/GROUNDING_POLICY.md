@@ -99,6 +99,10 @@ check:
   a 2025 policy limiting TrEMBL to reference-proteome sequences is projected
   to cut UniProtKB from ~253M to ~141M entries, executing across releases
   2025_04 → ~2026_02. Deleted TrEMBL entries usually have no forwarding.
+  This policy has an explicit exception for entries with significant functional
+  information, including experimental structures ([UniProt Consortium 2025](https://doi.org/10.1093/nar/gkae1010)).
+  An exact organism-specific example can therefore use the checked structure
+  route below; this never permits an instance accession as a generic node anchor.
   (Note: the `A0A` prefix means accession-space exhaustion, *not* unreviewed
   status — classify by the `entryType` field.)
 - GO Consortium policy explicitly hosts **species-agnostic** complexes and
@@ -194,6 +198,32 @@ release-pinned and treated as commentary, not as the anchor.
 5. **UniProt metadata is resolvable.** `just audit-uniprot` verifies primary
    accession, entry type, protein/taxon identity, entry version, sequence
    version, declared reference-proteome membership, and inactive/merged state.
+
+### Experimental structures for unreviewed examples
+
+Prefer reviewed exact examples. An unreviewed example normally requires a
+live-verifiable `proteome_id`. If the exact experimentally studied entry has
+no proteome, it may instead declare `experimental_structure: PDB:2YNK` (using
+the actual structure identifier), provided all of the following hold:
+
+- The example supplies positive entry and sequence versions and complete
+  primary DOI/PMID evidence. Its role and notes distinguish the native protein,
+  source strain, expression host, structure fragment and experimental construct.
+- The native UniProt entry reports evidence at protein level and a PDB
+  cross-reference with an experimental method: X-ray, NMR, EM or neutron.
+- That same native entry links the same PDB identifier to a citation whose DOI
+  or PMID occurs in the example's evidence. Merely finding a structure elsewhere,
+  citing an unrelated paper, or having an AlphaFold/predicted model is insufficient.
+- Primary-source scientific review establishes the represented mechanistic role;
+  a structure, family assignment or database annotation alone does not do so.
+
+`just audit-graph-protein-taxa` checks the declaration and evidence shape;
+`just audit-uniprot` checks the native links and all existing accession, taxon,
+status and version constraints. Saved audit rows include the structure and
+citation proof. Changing that declaration or its primary references invalidates
+reuse, and an old report cannot certify a new declaration. Original source and
+native metadata snapshots must retain acquisition provenance. This route does
+not assert permanent accession retention or dispense with future live checks.
 
 Versioned genome accessions on `canonical_examples` remain a separate future
 extension; they are not required for protein/taxon graph coverage.

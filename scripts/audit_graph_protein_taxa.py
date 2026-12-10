@@ -34,6 +34,8 @@ from typing import Any, Iterable
 
 import yaml
 
+from traitmech.validation.protein_example import structure_declaration_errors
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TRAITS = REPO_ROOT / "data" / "traits"
 REPORT = REPO_ROOT / "reports" / "graph_protein_taxon_coverage.tsv"
@@ -52,6 +54,9 @@ ERROR_CODES = {
     "PROTEIN_EXAMPLE_MISSING_EVIDENCE",
     "PROTEIN_EXAMPLE_EVIDENCE_INCOMPLETE",
     "UNREVIEWED_EXAMPLE_MISSING_PROTEOME",
+    "EXPERIMENTAL_STRUCTURE_INVALID_ID",
+    "EXPERIMENTAL_STRUCTURE_MISSING_PRIMARY_EVIDENCE",
+    "EXPERIMENTAL_STRUCTURE_MISSING_VERSIONS",
     "LABEL_ONLY_STATUS_WITH_GROUNDING",
 }
 
@@ -240,7 +245,13 @@ def graph_row(
             elif any(not _evidence_is_complete(item) for item in evidence):
                 _issue(issues, "PROTEIN_EXAMPLE_EVIDENCE_INCOMPLETE", ex_label)
 
-            if ex.get("entry_status") == "UNREVIEWED" and not ex.get("proteome_id"):
+            for code in structure_declaration_errors(ex):
+                _issue(issues, code, ex_label)
+            if (
+                ex.get("entry_status") == "UNREVIEWED"
+                and not ex.get("proteome_id")
+                and not ex.get("experimental_structure")
+            ):
                 _issue(issues, "UNREVIEWED_EXAMPLE_MISSING_PROTEOME", ex_label)
 
             if valid_protein_node:

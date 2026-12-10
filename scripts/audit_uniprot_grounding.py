@@ -27,6 +27,12 @@ from typing import Any, Iterable
 
 import yaml
 
+from traitmech.validation.protein_example import (
+    primary_reference,
+    structure_declaration_errors,
+    structure_references,
+)
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 REPO = REPO_ROOT
 TRAITS = REPO_ROOT / "data" / "traits"
@@ -77,6 +83,75 @@ FIELDS = [
     "reused_in_n_files",
     "finding",
 ]
+
+# Legacy clean rows may be migrated by --merge-existing. They cannot establish
+# a new structure declaration: the inventory and native proof checks reject it.
+LEGACY_FIELDS = FIELDS.copy()
+INVENTORY_FIELDS += ("declared_experimental_structure", "declared_structure_references")
+FIELDS[-1:-1] = [
+    "declared_experimental_structure",
+    "declared_structure_references",
+    "protein_existence",
+    "experimental_structures",
+]
+EXPERIMENTAL_PDB_METHODS = frozenset({"X-ray", "NMR", "EM", "Neutron"})
+
+
+def experimental_structure_links(data: dict[str, Any]) -> dict[str, list[str]]:
+    """Match experimental PDB cross-references to their native citation evidence."""
+    structures = {
+        str(xref.get("id"))
+        for xref in data.get("uniProtKBCrossReferences") or []
+        if xref.get("database") == "PDB"
+        and any(
+            prop.get("key") == "Method" and prop.get("value") in EXPERIMENTAL_PDB_METHODS
+            for prop in xref.get("properties") or []
+        )
+    }
+    linked: dict[str, set[str]] = {}
+    for reference in data.get("references") or []:
+        citations = {
+            ref
+            for xref in (reference.get("citation") or {}).get("citationCrossReferences") or []
+            if (ref := primary_reference(
+                ("PMID" if xref.get("database") == "PubMed" else str(xref.get("database")))
+                + ":" + str(xref.get("id") or "")
+            ))
+        }
+        for evidence in reference.get("evidences") or []:
+            if evidence.get("source") == "PDB" and evidence.get("id") in structures:
+                linked.setdefault("PDB:" + evidence["id"], set()).update(citations)
+    return {key: sorted(value) for key, value in sorted(linked.items())}
+
+
+def _structure_findings(example: dict[str, Any], resolved: dict[str, Any]) -> list[str]:
+    """Verify a declared route from live fields or the same saved native fields."""
+    structure = str(example.get("experimental_structure") or "")
+    if not structure:
+        return []
+    findings = structure_declaration_errors(example)
+    if not str(resolved.get("protein_existence") or "").startswith("1:"):
+        findings.append("EXPERIMENTAL_STRUCTURE_NO_PROTEIN_LEVEL_EVIDENCE")
+    links = resolved.get("experimental_structures") or {}
+    if isinstance(links, str):
+        try:
+            links = json.loads(links)
+        except json.JSONDecodeError:
+            links = {}
+    refs = links.get(structure) if isinstance(links, dict) else None
+    if not isinstance(refs, list) or not refs or not all(isinstance(ref, str) for ref in refs):
+        findings.append("EXPERIMENTAL_STRUCTURE_NOT_VERIFIED")
+    elif not set(structure_references(example)).intersection(refs):
+        findings.append("EXPERIMENTAL_STRUCTURE_CITATION_MISMATCH")
+    return findings
+
+
+def _declared_structure_fields(example: dict[str, Any]) -> dict[str, str]:
+    structure = str(example.get("experimental_structure") or "")
+    return {
+        "declared_experimental_structure": structure,
+        "declared_structure_references": json.dumps(structure_references(example), separators=(",", ":")) if structure else "",
+    }
 
 
 def iter_nodes(traits_dir: Path = TRAITS):
@@ -222,6 +297,8 @@ def fetch(
         "entry_version": audit.get("entryVersion", ""),
         "sequence_version": audit.get("sequenceVersion", ""),
         "proteome_ids": ",".join(proteomes),
+        "protein_existence": str(data.get("proteinExistence") or ""),
+        "experimental_structures": experimental_structure_links(data),
     }
 
 
@@ -272,6 +349,7 @@ def result_row(use: dict[str, Any], resolved: dict[str, Any], reuse: int) -> dic
         findings.append("SEQUENCE_VERSION_MISMATCH")
     if proteome_match == "NO":
         findings.append("PROTEOME_MISMATCH")
+    findings.extend(_structure_findings(example, resolved))
 
     path: Path = use["path"]
     try:
@@ -291,6 +369,7 @@ def result_row(use: dict[str, Any], resolved: dict[str, Any], reuse: int) -> dic
         "declared_entry_status": example.get("entry_status", ""),
         "declared_entry_version": example.get("entry_version", ""),
         "declared_sequence_version": example.get("sequence_version", ""),
+        **_declared_structure_fields(example),
         "status": status,
         "primary_accession": resolved.get("primary_accession", ""),
         "primary_accession_match": primary_match,
@@ -307,6 +386,8 @@ def result_row(use: dict[str, Any], resolved: dict[str, Any], reuse: int) -> dic
         "sequence_version": resolved.get("sequence_version", ""),
         "sequence_version_match": sequence_version_match,
         "proteome_ids": resolved.get("proteome_ids", ""),
+        "protein_existence": resolved.get("protein_existence", "") if example.get("experimental_structure") else "",
+        "experimental_structures": json.dumps(resolved.get("experimental_structures") or {}, sort_keys=True, separators=(",", ":")) if example.get("experimental_structure") else "",
         "replacement": resolved.get("replacement", ""),
         "reused_in_n_files": reuse,
         "finding": "|".join(findings),
@@ -360,6 +441,8 @@ def _is_reusable_existing_row(use: dict[str, Any], row: dict[str, str]) -> bool:
         return False
     if _contains(use["example"].get("proteome_id"), row.get("proteome_ids", "")) == "NO":
         return False
+    if _structure_findings(use["example"], row):
+        return False
     return True
 
 
@@ -369,7 +452,7 @@ def load_report_rows(report_path: Path = REPORT) -> list[dict[str, str]]:
         return []
     with report_path.open(encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle, delimiter="\t")
-        if list(reader.fieldnames or []) != FIELDS:
+        if list(reader.fieldnames or []) not in (FIELDS, LEGACY_FIELDS):
             raise ValueError(f"header mismatch in {report_path}: got {reader.fieldnames}")
         return [
             {field: str(row.get(field, "") or "") for field in FIELDS}
@@ -480,6 +563,7 @@ def declared_inventory_row(use: dict[str, Any]) -> dict[str, str]:
         "declared_entry_status": str(example.get("entry_status", "") or ""),
         "declared_entry_version": "" if entry_version is None else str(entry_version),
         "declared_sequence_version": "" if sequence_version is None else str(sequence_version),
+        **_declared_structure_fields(example),
     }
 
 
@@ -558,6 +642,11 @@ def check_inventory(traits_dir: Path = TRAITS, report_path: Path = REPORT) -> li
                     f"expected {expected_reuse!r}"
                 )
         row_label = f"row {idx} ({r.get('file', '')}#{r.get('graph_id', '')}:{r.get('node_id', '')} {acc})"
+        # The inventory comparison above binds order and multiplicity, including
+        # repeated accession uses. Do not collapse their declarations by key.
+        example = uses[idx - 1]["example"] if idx <= len(uses) else {}
+        for finding in _structure_findings(example, r):
+            errors.append(f"{row_label} has invalid experimental structure proof: {finding}")
         if str(r.get("primary_accession_match", "") or "") != "YES" or acc != str(
             r.get("primary_accession", "") or ""
         ):

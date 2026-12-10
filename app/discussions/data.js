@@ -10334,6 +10334,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/baeocyte_formation.html#baeocyte-formation-mechanism"
  },
  {
+  "discussion_id": "capsule-assembly-scope-and-binding-mechanism",
+  "prompt": "Resolve Wzi binding-to-organization chemistry and add independently supported upstream and alternative capsule assembly pathways.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "capsule",
+  "source_id": "traitmech:000063",
+  "source_file": "capsule.yaml",
+  "attaches_to": [
+   "causal_graphs#capsule_polysaccharide_protection"
+  ],
+  "rationale": "The representative graph supports direct binding and cell-surface organization, not all capsule biogenesis. Wzx/Wzy synthesis, Wza export, Wzc autophosphorylation/Wzb dephosphorylation and ABC-dependent or polypeptide capsule systems need separate primary evidence and native identities. The previous wording incorrectly attributed the phosphorylation cycle to Wzb alone. Dong2006 Wza structure is inspected background, not direct proof of proposed gating or polymer flux. Wzi nucleation kinetics, exact polymer contacts and continuing anchor requirements remain unresolved. Quantitative mutant complementation can depend on expression conditions. Singh2022 (DOI:10.1128/spectrum.01517-21) supports additional WaaL/O-antigen-dependent retention in B5055, with unresolved forces and no direct proof of capsule-polymer ligation. This independent pathway needs a separately grounded graph; Chedid, B5055 and 889/50 proteins must not be silently substituted. The unchanged definition, canonical example and record-level evidence are outside this graph-focused review.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/capsule.html#capsule-assembly-scope-and-binding-mechanism"
+ },
+ {
   "discussion_id": "carboxysome-assembly-and-permeability-scope",
   "prompt": "Resolve native transport, assembly chronology and lineage-specific carbon-concentrating mechanisms.",
   "kind": "KNOWLEDGE_GAP",
@@ -18946,9 +18965,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 952,
- "total_knowledge_gaps": 607,
- "total_source_entries": 656,
+ "total_discussions": 953,
+ "total_knowledge_gaps": 608,
+ "total_source_entries": 657,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
