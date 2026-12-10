@@ -11688,6 +11688,27 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/polyphosphate_granule.html#polyphosphate-granule-architecture-and-native-enzymes"
  },
  {
+  "discussion_id": "prosthecate-mechanism-scope",
+  "prompt": "Resolve the polar recruitment cue, lineage-specific accessory mechanisms and functional consequences of stalks.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "prosthecate",
+  "source_id": "traitmech:000065",
+  "source_file": "prosthecate.yaml",
+  "attaches_to": [
+   "causal_graphs#prosthecate_polar_cell_wall_growth"
+  ],
+  "rationale": "The primary-backed formation graph replaces the disconnected review-derived sketch. The upstream cue that recruits the machinery, accessory enzyme chemistry, crossband barriers and nutrient-acquisition benefits require distinct causal assessments. Jacq2025 is the published successor to the older Asticcacaulis preprint and distinguishes BacA-dependent elongation from absolute polymerization-dependent initiation: F134R cells can still make short stalks. Its main text and captions were read, but panels, strain table and native experimental-stock linkage were not reviewed for an additional graph. Caulobacter BacA and Asticcacaulis BacA are not assumed to have identical roles. The broader definition, original evidence and REVIEWED mapping status are preserved.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pgen.1011542"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/prosthecate.html#prosthecate-mechanism-scope"
+ },
+ {
   "discussion_id": "pseudohyphal-growth-scope-and-hierarchy",
   "prompt": "Review a yeast growth-form parent and exact external mappings.",
   "kind": "CURATION_TODO",
@@ -18986,9 +19007,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 954,
- "total_knowledge_gaps": 609,
- "total_source_entries": 658,
+ "total_discussions": 955,
+ "total_knowledge_gaps": 610,
+ "total_source_entries": 659,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
