@@ -14830,12 +14830,31 @@ window.searchData = [
   "source_id": "traitmech:000590",
   "source_file": "energy_taxis.yaml",
   "attaches_to": [],
-  "rationale": "Electron-transport perturbations support energy-dependent locomotor control without identifying one universal receptor or deciding redox-state versus ion-motive-force sensing. Inspect full mutant, complementation and domain-function evidence and resolve taxon-paired protein accessions before adding causal edges. Do not substitute a protein/domain sequence feature for this organismal phenotype or use a NONMECHANISTIC graph to bypass molecular grounding.",
+  "rationale": "The added graph now represents inspected mutant, complementation, binding and optogenetic evidence, with native Tlp1 Q64I05 resolved through the original sequence deposit and current reference proteome. The primary molecular input linking electron transport to Tlp1 remains unspecified; redox-state versus ion-motive-force sensing and other microbial branches need separate evidence. Partial domains remain distinct from whole-receptor identity.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/energy_taxis.html#energy-taxis-signal-and-protein-grounding"
+ },
+ {
+  "discussion_id": "energy-taxis-primary-input-and-mediation",
+  "prompt": "Resolve the primary Tlp1 input and quantitative coupling of energy sensing to migration.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "energy taxis",
+  "source_id": "traitmech:000590",
+  "source_file": "energy_taxis.yaml",
+  "attaches_to": [
+   "causal_graphs#energy_taxis_sp7_transport_tlp1_modulation"
+  ],
+  "rationale": "The represented experiments support electron-transport-dependent locomotor control and Tlp1 modulation by c-di-GMP, without identifying the molecular link between electron transport and the primary periplasmic input of Tlp1. Mutant baseline behavior, other receptors and global second-messenger effects remain relevant. Carbon-history effects do not by themselves prove exclusive c-di-GMP mediation. Exact experimental stocks, unavailable supplementary controls and calibrated spatial energy/oxygen measurements require separate evidence; no complete Che phosphorelay or universal c-di-GMP motility law is asserted.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/energy_taxis.html#energy-taxis-primary-input-and-mediation"
  },
  {
   "discussion_id": "transcriptional-memory-endpoint-and-hierarchy",
@@ -18734,8 +18753,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 941,
- "total_knowledge_gaps": 596,
+ "total_discussions": 942,
+ "total_knowledge_gaps": 597,
  "total_source_entries": 649,
  "kinds": [
   "CONTROVERSY",

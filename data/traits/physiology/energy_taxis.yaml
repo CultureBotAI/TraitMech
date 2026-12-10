@@ -12,23 +12,23 @@ evidence:
 - reference: DOI:10.1128/jb.182.21.6042-6048.2000
   snippet: behavioral responses to most stimuli in A. brasilense are triggered by
     changes in the electron transport system.
-  notes: Abstract exact-matched at Europe PMC (PMID:11029423). Publisher Methods,
-    Results and Discussion also inspected. Sp7 (ATCC 29145), wild type for chemotaxis,
-    is distinguished from the cytN mutant FAJ851. Spatial and temporal assays, metabolic
-    inhibition and electron-donor bypass support the sensing interpretation beyond
-    growth correlation. Nitrate and DMSO taxis are reported under anaerobic conditions.
-    The study does not decide whether redox state or ion motive force is the sensed
-    signal; capillary aerotaxis can confound apparent substrate chemotaxis. No universal
-    substrate range is inferred.
+  notes: Original PMC main Methods, Results, Discussion, tables and Figures 1–3 inspected.
+    Sp7/ATCC 29145 and cytN mutant FAJ851 are distinct backgrounds. Metabolic controls,
+    respiratory inhibition and transient electron-donor bypass support an informational
+    role of electron transport beyond propulsion. Aeration-specific cytN effects,
+    endogenous PHB and growth-phase differences, and capillary aerotaxis constrain
+    interpretation. Redox-state versus ion-motive-force sensing remains unresolved
+    in this source.
 - reference: DOI:10.1128/jb.186.19.6595-6604.2004
   snippet: Motility responses triggered by changes in the electron transport system
     are collectively known as energy taxis.
-  notes: Abstract exact-matched at Europe PMC (PMID:15375141); full text not fully
-    inspected. The tlp1 mutant is deficient in responses to oxidizable substrates,
-    terminal electron acceptors and redox conditions. The proposed sensory domain's
-    function remains unknown in this source. Root-colonization impairment supports
-    an ecological hypothesis, not universal host specificity or an identified direct
-    ligand. No complete protein-resolved pathway is inferred from the abstract.
+  notes: Original PMC main Methods, Results, Discussion, tables and Figures 1/4/5/6
+    inspected; root image Figure 7 was not inspected. SG323 is an insertion mutant,
+    with residual taxis and assay-dependent defects. Baseline swimming and growth
+    controls were reported. The primary sensory input of Tlp1 is not identified here;
+    later complementation and c-di-GMP-binding evidence are cited on graph edges.
+    Root-colonization observations do not establish universal host specificity or
+    exclusive chemotactic mediation.
 canonical_examples:
 - taxon_id: NCBITaxon:192
   taxon_label: Azospirillum brasilense
@@ -38,6 +38,10 @@ canonical_examples:
     energy taxis under the reported conditions. Environmental provenance is independently
     documented at https://www.atcc.org/products/29145. NCBI resolved 192 on 2026-10-04
     at species rank; it is not an exact strain accession or a claim about all strains.
+    The graph uses this same Sp7/ATCC 29145 lineage, with SG323 and plasmid-bearing
+    derivatives distinguished. Current native reference Q64I05 has the exact deposited
+    Tlp1 translation and belongs to reference proteome UP001277471 for ATCC 29145;
+    later laboratory stocks and constructs are not independently sequence-verified.
 discussions:
 - discussion_id: energy-taxis-stimulus-and-mapping-boundaries
   prompt: Keep energy sensing distinct from stimulus-defined taxis classes.
@@ -57,14 +61,31 @@ discussions:
   prompt: Verify the sensed signal and taxon-paired molecular branches.
   kind: CURATION_TODO
   status: OPEN
-  rationale: Electron-transport perturbations support energy-dependent locomotor control
-    without identifying one universal receptor or deciding redox-state versus ion-motive-force
-    sensing. Inspect full mutant, complementation and domain-function evidence and
-    resolve taxon-paired protein accessions before adding causal edges. Do not substitute
-    a protein/domain sequence feature for this organismal phenotype or use a NONMECHANISTIC
-    graph to bypass molecular grounding.
+  rationale: The added graph now represents inspected mutant, complementation, binding
+    and optogenetic evidence, with native Tlp1 Q64I05 resolved through the original
+    sequence deposit and current reference proteome. The primary molecular input linking
+    electron transport to Tlp1 remains unspecified; redox-state versus ion-motive-force
+    sensing and other microbial branches need separate evidence. Partial domains remain
+    distinct from whole-receptor identity.
   posed_by: codex
   posed_date: '2026-10-04'
+- discussion_id: energy-taxis-primary-input-and-mediation
+  prompt: Resolve the primary Tlp1 input and quantitative coupling of energy sensing
+    to migration.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The represented experiments support electron-transport-dependent locomotor
+    control and Tlp1 modulation by c-di-GMP, without identifying the molecular link
+    between electron transport and the primary periplasmic input of Tlp1. Mutant baseline
+    behavior, other receptors and global second-messenger effects remain relevant.
+    Carbon-history effects do not by themselves prove exclusive c-di-GMP mediation.
+    Exact experimental stocks, unavailable supplementary controls and calibrated spatial
+    energy/oxygen measurements require separate evidence; no complete Che phosphorelay
+    or universal c-di-GMP motility law is asserted.
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#energy_taxis_sp7_transport_tlp1_modulation
 curation_history:
 - timestamp: '2026-10-04T06:51:06Z'
   curator: codex
@@ -82,3 +103,306 @@ curation_history:
     evidence and retained the stable strain-provenance URL in the canonical example
     note. Both primary DOI studies and their verified abstract snippets remain.'
   llm_assisted: true
+- timestamp: '2026-12-10T13:52:57Z'
+  curator: codex
+  action: ADD_PRIMARY_ENERGY_TAXIS_GRAPH
+  changes: Added a representative Sp7 electron-transport and Tlp1/c-di-GMP mechanism
+    from four inspected primary studies, with direct binding, complementation, optogenetic
+    and assay-specific qualifications. Resolved native Tlp1 Q64I05 by exact agreement
+    with the original deposited sequence and current reference-proteome metadata.
+    Updated source-inspection notes and preserved identity, definition, hierarchy,
+    proposed status and source snippets. Kept unmeasured molecular connections and
+    cross-assay mediation explicit.
+  llm_assisted: true
+causal_graphs:
+- graph_id: energy_taxis_sp7_transport_tlp1_modulation
+  title: Sp7 electron-transport-dependent locomotor control with Tlp1 modulation by
+    c-di-GMP
+  description: Representative Azospirillum brasilense Sp7 experiments connect electron-transport
+    perturbations to locomotor control and identify a Tlp1/c-di-GMP contribution to
+    energy-taxis behavior. The molecular connection from electron transport to the
+    primary input of Tlp1 remains unspecified.
+  scope_status: MECHANISTIC
+  scope_notes: Alexandre et al. (2000) separates electron-transport-dependent behavioral
+    responses from propulsion alone using substrate controls, inhibitors and a transient
+    electron-donor bypass. Greer-Phillips et al. (2004) tests the insertion mutant
+    SG323, with retained responses and baseline-motility controls; it does not provide
+    the later complementation evidence. Russell et al. (2013) supplies Tlp1 complementation,
+    purified C-terminal MBP fusion binding and distinct air-addition/removal responses.
+    O’Neal et al. (2017) uses global optogenetic c-di-GMP perturbations to support
+    modulation of receptor contribution and adaptation rather than an intracellular
+    attractant or repellent in the tested steady-state assays. The graph does not
+    draw an unmeasured electron-transport-to-Tlp1 molecular reaction, a complete Che
+    phosphorelay, an exclusive receptor set or a universal positive relation between
+    c-di-GMP and swimming. Baseline speed and reversal frequency vary in mutant and
+    plasmid backgrounds; Tlp1-deficient cells retain taxis. The binding measurements
+    use a receptor fragment, not intact membrane Tlp1. Coupling of temporal locomotor
+    responses to spatial bands is a bounded mechanism inference across assays. Band
+    position is not a direct local oxygen or ATP measurement. Carbon-history effects,
+    root colonization, long-term clumping, other receptors and other taxa are outside
+    this represented mechanism. Original main texts and selected figures were inspected;
+    unavailable supplementary figures are not claimed as verified.
+  nodes:
+  - node_id: energy_taxis_trait
+    label: energy taxis
+    node_type: TRAIT
+    description: Disposition for active locomotion informed by changes associated
+      with energy-generating electron transport.
+    grounding: traitmech:000590
+  - node_id: energy_taxis_tlp1
+    label: Tlp1 energy-taxis receptor
+    node_type: GENE_OR_PROTEIN
+    description: The named receptor represented by Sp7 Tlp1; this label does not assert
+      equivalence of all proteins called Tlp1 in other taxa. The periplasmic primary
+      input is not identified by the represented experiments.
+    gene_symbols:
+    - tlp1
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Inspected IPR009875 is the PilZ domain, also present in other
+      protein architectures, and is not an exact whole-Tlp1 identity. The current
+      reference entry also carries HAMP, MCPsignal and sCache domain annotations.
+      These partial domains and generic receptor functions are not substituted for
+      the named full-length receptor.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q64I05
+      protein_label: Cache domain-containing protein
+      gene_symbol: tlp1
+      taxon_id: NCBITaxon:192
+      taxon_label: Azospirillum brasilense
+      entry_status: UNREVIEWED
+      proteome_id: UP001277471
+      retrieved_on: '2026-12-10'
+      entry_version: 79
+      sequence_version: 1
+      role: Native reference-proteome protein for Sp7/ATCC 29145 Tlp1. Its complete
+        664-residue sequence exactly matches the deposited AY584240.1/AAT76671.1 translation
+        associated with Greer-Phillips et al. (2004). UniProt now names it Cache domain-containing
+        protein with locus SIM66_30110; tlp1 is the experimental symbol. Sequence
+        equality does not independently sequence later laboratory stocks or expression
+        constructs.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/Q64I05.json
+        snippet: Cache domain-containing protein
+        notes: Current primary accession, unreviewed status, taxon 192, reference
+          proteome UP001277471, locus SIM66_30110 and versions verified. Original
+          ENA AY584240 links Sp7 Tlp1 to Q64I05 and supplies the matching translation;
+          the separately inspected proteome API identifies ATCC 29145. This citation
+          supports identity, not functional proof.
+      - reference: DOI:10.1128/mbio.00001-13
+        snippet: tlp1 (GenBank accession number AY584240)
+        notes: Original Methods identifies the deposited gene used for complementation.
+          Main Results and Figures 3–5 show receptor complementation, binding-fragment
+          experiments and PilZ-variant effects. This establishes a source-specific
+          mechanistic role; it does not transfer the fragment binding constant to
+          the intact receptor or equate every mutant with loss of all taxis.
+  - node_id: energy_taxis_energy_conditions
+    label: electron-donor, electron-acceptor and redox conditions
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The substrate, terminal-acceptor and redox perturbations tested in
+      the Sp7 behavioral assays; growth alone does not establish sensory activity.
+  - node_id: energy_taxis_electron_transport
+    label: respiratory electron transport
+    node_type: BIOLOGICAL_PROCESS
+    description: Electron transport implicated by inhibitor and donor-bypass experiments.
+      Redox-state versus ion-motive-force sensing is unresolved in the represented
+      early experiments.
+  - node_id: energy_taxis_aeration
+    label: changes in oxygen availability
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Temporal air removal/addition and spatial diffusion gradients are
+      distinct assays. Direction, prior adaptation and assay timing qualify the individual
+      edges.
+  - node_id: energy_taxis_cdigmp
+    label: cyclic di-GMP
+    node_type: CHEMICAL
+    description: The intracellular second messenger measured in cell extracts; global
+      concentration is not a direct measure of receptor-local occupancy.
+  - node_id: energy_taxis_binding
+    label: c-di-GMP binding to the Tlp1 C-terminal PilZ region
+    node_type: BIOLOGICAL_PROCESS
+    description: Binding directly assayed with an MBP fusion containing the C-terminal
+      MCP/PilZ region; full-length receptor variant behavior supports its physiological
+      contribution.
+  - node_id: energy_taxis_tlp1_signal
+    label: Tlp1 contribution to energy-taxis signaling
+    node_type: BIOLOGICAL_PROCESS
+    description: Receptor contribution inferred from mutant, complementation and binding-variant
+      behavior. No individual downstream kinase or phosphotransfer step is asserted.
+  - node_id: energy_taxis_motility_response
+    label: regulated swimming speed and reversal responses
+    node_type: BIOLOGICAL_PROCESS
+    description: Stimulus-dependent locomotor responses with adaptation, distinct
+      from basal motility, growth and a spatial migration endpoint.
+  - node_id: energy_taxis_migration
+    label: energy-dependent directional migration
+    node_type: BIOLOGICAL_PROCESS
+    description: Spatial responses to energy-related gradients, including aerotactic
+      band formation under the represented Sp7 conditions.
+  edges:
+  - subject: energy_taxis_energy_conditions
+    predicate: modulates
+    predicate_id: RO:0002211
+    object: energy_taxis_electron_transport
+    description: Tested donor, acceptor and redox conditions perturb the respiratory
+      context associated with energy taxis.
+    evidence:
+    - reference: DOI:10.1128/jb.182.21.6042-6048.2000
+      snippet: electron transport system
+      notes: Original Results and Figure 3 integrate substrate oxidation, terminal
+        acceptors and respiratory perturbations. The pathway cartoon is an interpretation
+        of the experiments, not direct measurement of every depicted reaction. Nonmetabolizable
+        analogs and selective NaF effects constrain a direct substrate-sensing interpretation;
+        nitrate/DMSO responses under anaerobic conditions differ from aerobic respiration.
+  - subject: energy_taxis_electron_transport
+    predicate: modulates
+    predicate_id: RO:0002211
+    object: energy_taxis_motility_response
+    description: Changes in electron transport inform locomotor responses beyond merely
+      supplying motor energy.
+    evidence:
+    - reference: DOI:10.1128/jb.182.21.6042-6048.2000
+      snippet: smooth swimming
+      notes: 'Original Results and Figure 1: respiratory inhibitors alter reversal
+        behavior; ascorbate/TMPD bypass produces a transient smooth response after
+        bc1 inhibition while baseline swimming and alternative responses constrain
+        nonspecific paralysis. The response subsequently adapts; no persistent rescue
+        or particular universal redox/ion-motive-force sensor is established. CytN
+        effects depend on aeration conditions and are not universal requirements.'
+  - subject: energy_taxis_tlp1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: energy_taxis_tlp1_signal
+    description: Tlp1 contributes to the represented energy-taxis sensory response.
+    evidence:
+    - reference: DOI:10.1128/jb.186.19.6595-6604.2004
+      snippet: impaired in chemotaxis
+      notes: Original SG323 insertion-mutant comparisons show reduced responses to
+        several energy-related stimuli with retained swimming, growth and residual
+        taxis. The mutant is not null for all responses; fructose swarm behavior differs
+        from some other assays. Later receptor complementation is supported separately,
+        not attributed to this source.
+    - reference: DOI:10.1128/mbio.00001-13
+      snippet: Tlp1 in trans
+      notes: 'Original Figure 3B supplies the receptor-complementation evidence: plasmid
+        wild-type Tlp1 restores the band phenotype in SG323. PilZ variants do not
+        fully reproduce the parental response; protein abundance and baseline behavior
+        constrain interpretation.'
+  - subject: energy_taxis_tlp1
+    predicate: participates in
+    predicate_id: RO:0000056
+    object: energy_taxis_binding
+    description: The Tlp1 C-terminal region provides the experimentally tested binding
+      component.
+    evidence:
+    - reference: DOI:10.1128/mbio.00001-13
+      snippet: MBP-cTlp1 bound c-di-GMP
+      notes: Original Methods and Figure 3A use purified MBP-Tlp1 amino acids 344–660.
+        Binding-mutant controls support a PilZ-region contribution, but the measured
+        affinity and binding capacity apply to that fusion rather than the intact
+        membrane receptor. Supplementary original S1/S2 images were not acquired successfully;
+        main Methods and figure data are the verified basis.
+  - subject: energy_taxis_cdigmp
+    predicate: participates in
+    predicate_id: RO:0000056
+    object: energy_taxis_binding
+    description: c-di-GMP is the ligand in the measured Tlp1-fragment binding interaction.
+    evidence:
+    - reference: DOI:10.1128/mbio.00001-13
+      snippet: bound c-di-GMP
+      notes: Equilibrium dialysis and HPLC quantify binding of c-di-GMP to the C-terminal
+        fusion; R562A reduces binding and other tested substitutions eliminate detectable
+        binding under the assay. Apparent affinity is not directly measured cellular
+        occupancy, and no intact-receptor structure is inferred.
+  - subject: energy_taxis_aeration
+    predicate: modulates
+    predicate_id: RO:0002211
+    object: energy_taxis_cdigmp
+    description: Changing aeration produces rapid, time-dependent changes in cellular
+      c-di-GMP content.
+    evidence:
+    - reference: DOI:10.1128/mbio.00001-13
+      snippet: fluctuated by more than 2-fold
+      notes: Original Figure 2B and LC-MS/MS Methods show population-average changes
+        after air removal and addition. Initial and later phases differ, including
+        a transient increase after air removal; the relationship is not uniformly
+        positive with oxygen. ChsA-mutant comparisons do not establish a purified
+        ChsA oxygen-sensing reaction or identify every metabolic enzyme.
+  - subject: energy_taxis_binding
+    predicate: modulates
+    predicate_id: RO:0002211
+    object: energy_taxis_tlp1_signal
+    description: c-di-GMP binding modulates the contribution and sensitivity of Tlp1
+      to the represented aerotaxis response.
+    evidence:
+    - reference: DOI:10.1128/jb.00020-17
+      snippet: not null for aerotaxis
+      notes: Original Figures 3–4 and Tables 1–3 distinguish global optogenetic c-di-GMP
+        perturbations from immediate attractant/repellent responses. Tlp1 and binding-variant
+        complementation support receptor modulation, with residual responses in its
+        absence. Global perturbations can also affect other receptors/effectors. Effects
+        depend on treatment timing and starting conditions; no monotonic increase
+        in speed or obligatory loss of all taxis is asserted.
+    - reference: DOI:10.1128/mbio.00001-13
+      snippet: sensitivity of Tlp1
+      notes: Original binding and physiological experiments support the modulation
+        interpretation. Fragment binding, cellular protein abundance and downstream
+        behavioral readouts are distinct levels of evidence; causal mediation is not
+        exhaustively isolated.
+  - subject: energy_taxis_tlp1_signal
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: energy_taxis_motility_response
+    description: Tlp1-dependent signaling contributes to transient swimming responses
+      under the tested aeration conditions.
+    evidence:
+    - reference: DOI:10.1128/mbio.00001-13
+      snippet: restored the wild-type
+      notes: 'Original Figures 4–5 show wild-type-receptor complementation and altered
+        speed/reversal responses in PilZ variants. Air removal and addition differ,
+        and variant baseline biases are not matched. The graph keeps the output aggregate:
+        main Table 1 includes a Che-background-specific retained response, and unavailable
+        original supplementary S3 is not used to certify a complete Che1-versus-other-pathway
+        mechanism.'
+  - subject: energy_taxis_motility_response
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: energy_taxis_migration
+    description: Stimulus-dependent locomotor control contributes to spatial accumulation
+      in energy-related gradients.
+    evidence:
+    - reference: DOI:10.1128/jb.186.19.6595-6604.2004
+      snippet: aerotactic band
+      notes: Mechanism inference connecting temporal swimming-response experiments
+        with separate spatial band, plug and swarm assays. Basal motility controls
+        and mutant patterns support the connection, but the studies do not track a
+        complete causal chain in the same cell. Swarm diameter includes growth. The
+        2004 and 2013 reports describe different directions of mutant band displacement;
+        no universal direction is assigned.
+  - subject: energy_taxis_aeration
+    predicate: modulates
+    predicate_id: RO:0002211
+    object: energy_taxis_migration
+    description: A spatial oxygen gradient guides the represented aerotactic migration.
+    evidence:
+    - reference: DOI:10.1128/jb.00020-17
+      snippet: spatial gradient of air
+      notes: Original Figures 3–4 show time-dependent band formation after nitrogen-equilibrated
+        cells encounter an oxygen diffusion gradient, with vector, light and mutant
+        controls. Image intensity supports population distribution, not a single-cell
+        trajectory or calibrated local oxygen concentration. Changing c-di-GMP after
+        an established band often has little effect; pretreatment and genetic background
+        matter.
+  - subject: energy_taxis_migration
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: energy_taxis_trait
+    description: The observed energy-dependent spatial behavior realizes the represented
+      energy-taxis phenotype.
+    evidence:
+    - reference: DOI:10.1128/jb.186.19.6595-6604.2004
+      snippet: energy taxis
+      notes: Operational link from the spatial phenotype interpreted with electron-transport
+        and receptor experiments to the disposition. Motility powered by metabolism
+        alone is insufficient. This does not make every aerotactic response in every
+        organism energy taxis, establish universal root specificity or equate a temporal
+        speed change with directional migration.
