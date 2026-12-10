@@ -40,232 +40,295 @@ canonical_examples:
   reference: PMID:16964242
 - taxon_id: NCBITaxon:381666
   taxon_label: Cupriavidus necator H16
-  note: Strain-level PhaC granule-biosynthesis exemplar.
-  reference: PMID:16964242
+  note: Native H16 PHB-granule formation and PhaM/PhaC localization, with chromosomal
+    fluorescent fusions, deletion backgrounds and separately described plasmid constructs.
+  reference: DOI:10.1128/AEM.00505-17
 causal_graphs:
 - graph_id: pha_granule_carbon_energy_storage
-  title: PHA granules store carbon and energy as polyhydroxyalkanoate
-  description: Evidence-backed causal sketch linking polyhydroxyalkanoate biosynthesis
-    to intracellular storage granules serving as carbon and energy reserves.
+  title: PHB polymerization and PhaM-dependent granule organization in H16
+  description: A representative PHB branch separates synthase activity and polymer
+    identity from physical granules, PhaM-mediated activation and nucleoid-associated
+    inheritance.
   scope_status: MECHANISTIC
-  scope_notes: The taxon-matched protein example anchors one experimentally supported
-    causal branch; it is not presented as a universal mechanism for every taxon or
-    every contextual branch in this graph.
+  scope_notes: This graph represents Cupriavidus necator H16, named Ralstonia eutropha
+    in the primary papers, and recombinant assays of its proteins in E. coli. PHB
+    is one PHA subclass; the mechanism is not universal across synthase classes or
+    other PHA polymers. Pfeiffer 2014 uses tagged purified proteins and a racemic
+    3HB-CoA reagent; the R-specific chemical node is not a claim that both reagent
+    enantiomers are polymerized. Discontinuous CoA-release assays avoid the inhibition
+    caused by continuous DTNB exposure. PhaM shortens the lag and increases synthase
+    activity but is not necessary for every polymerization event. Bresan 2017 separates
+    DNA attachment from activation with C-terminal mutants and contrasts native-locus
+    fluorescent fusions with constitutively expressed plasmid variants. The granule-attachment
+    and daughter-distribution branch does not establish a particular DNA recognition
+    sequence or universal stoichiometry. Loss of granule-associated fluorescence at
+    later stages is observed, but its cause and effect on growth arrest remain unresolved.
+    Nutrient control, phasin/PhaR regulation, depolymerization and fitness benefits
+    require additional primary-source curation; they are not inferred from a review
+    or a proposed regulatory model.
   nodes:
-  - node_id: pha_granule_trait
-    label: polyhydroxyalkanoate granule
-    node_type: TRAIT
-    grounding: traitmech:000067
-    description: Cytoplasmic granule composed of polyhydroxyalkanoate (e.g. PHB).
-  - node_id: polyhydroxyalkanoate
-    label: polyhydroxyalkanoate
-    node_type: CHEMICAL
-    description: Polyester carbon/energy storage polymer (chiefly PHB).
-  - node_id: carbon_energy_storage
-    label: carbon and energy storage
-    node_type: BIOLOGICAL_PROCESS
-    description: Accumulation of carbon/energy reserves under nutrient excess.
-  - node_id: nutrient_limitation_high_cn
-    label: nutrient limitation / high C:N ratio
-    node_type: ENVIRONMENTAL_FACTOR
-    description: High carbon-to-nitrogen ratio and depletion of N, S, or P with excess
-      carbon.
-  - node_id: pha_accumulation
-    label: polyhydroxyalkanoate accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Intracellular accumulation of PHA/PHB polymer.
   - node_id: pha_synthase_phac
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
+    label: class I PHA synthase PhaC
+    node_type: GENE_OR_PROTEIN
+    description: The class I polymerase family represented here by native H16 PhaC1.
+      The whole-protein family is distinct from its activity and from its N-terminal
+      domain.
+    grounding: InterPro:IPR010963
     protein_examples:
     - uniprot_id: UniProtKB:P23608
-      protein_label: Polyhydroxyalkanoate synthase PhaC
+      protein_label: Class I PHB synthase PhaC
       gene_symbol: phaC
       taxon_id: NCBITaxon:381666
       taxon_label: Cupriavidus necator H16
       entry_status: REVIEWED
       proteome_id: UP000008210
-      retrieved_on: '2026-10-22'
-      entry_version: 138
+      retrieved_on: '2026-12-10'
+      entry_version: 139
       sequence_version: 1
-      role: H16 PhaC polymerizes hydroxyacyl-CoA into PHA and directly supplies polymer
-        to storage granules.
+      role: Native H16 component reference for the recombinant His-tagged PhaC1 polymerization
+        assays and native-background fluorescent PhaC experiments. The reference sequence
+        is not the tagged or C319A construct.
       evidence:
-      - reference: PMID:16964242
-        snippet: PhaC catalyzes polyhydroxyalkanoate polymerization
-        notes: The cited source supports the represented protein-to-trait branch;
-          UniProt verifies this current strain-matched protein entry.
-    label: PHA synthase (PhaC)
+      - reference: https://rest.uniprot.org/uniprotkb/P23608.json
+        snippet: Poly(3-hydroxyalkanoate) polymerase subunit PhaC
+        notes: Exact active accession, native locus, H16 taxon, reference proteome
+          and versions verified. Database naming is identity context, not independent
+          functional proof.
+      - reference: DOI:10.1128/AEM.02935-13
+        snippet: PHB synthase
+        notes: The gene was amplified from H16 genomic DNA and assayed after recombinant
+          expression. Bresan 2017 also maps the PhaC constructs to A1437 and distinguishes
+          active from C319A proteins.
+  - node_id: pha_phb_polymerization
+    label: PHB synthase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Catalytic polymerization of R-3-hydroxybutanoyl units from CoA thioesters
+      into PHB. CoA release and granule formation are measured separately; no universal
+      kinetic or oligomeric model is imposed.
+  - node_id: pha_r3hb_coa
+    label: (R)-3-hydroxybutanoyl-CoA
+    node_type: CHEMICAL
+    description: The stereospecific substrate identity; CHEBI:15452 denotes the neutral
+      parent representation, not the complete ionization state or racemic composition
+      of the assay solution.
+    grounding: CHEBI:15452
+  - node_id: pha_phb_polymer
+    label: poly[(R)-3-hydroxybutyrate]
+    node_type: CHEMICAL
+    description: The PHB polymer represented in the H16 branch, rather than every
+      short- or medium-chain-length PHA.
+    grounding: CHEBI:131525
+  - node_id: pha_phb_inclusion
+    label: PHB granule
+    node_type: ORGANELLE
+    description: The physical PHB-rich inclusion observed in H16. Native phospholipid-reporter
+      experiments do not detect a membrane coat under the tested conditions; their
+      negative signal does not chemically exclude every lipid. GO:0070088 matches
+      the broad granule label, but its inspected definition requires a surrounding
+      phospholipid monolayer and names associated protein classes. That extra architecture
+      is not supported for the native H16 granule represented here. The term is therefore
+      not used as an exact grounding; the physical inclusion remains distinct from
+      its PHB polymer and the organism-level trait.
+  - node_id: pha_granule_trait
+    label: polyhydroxyalkanoate granule
+    node_type: TRAIT
+    description: The organism-level morphology realized by the representative PHB
+      inclusion; broader than this one polymer and taxon.
+    grounding: traitmech:000067
+  - node_id: pha_pham_protein
+    label: PHB granule-associated protein PhaM
     node_type: GENE_OR_PROTEIN
-    description: Polymerase that condenses (R)-3-hydroxyacyl-CoA into PHA/PHB polymer.
-  - node_id: phasin_phap
+    description: The multifunctional granule protein with separable synthase-activation
+      and DNA-attachment roles in H16.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: phasin (PhaP)
-    node_type: GENE_OR_PROTEIN
-    description: Granule-associated protein coating and stabilizing PHB chains at
-      the granule surface.
-  - node_id: phb_granule_size_number
-    label: PHB granule size and number
-    node_type: QUALITY
-    description: Morphological quality of granule dimensions and count per cell.
-  - node_id: phar_regulator
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: PhaR regulator
-    node_type: GENE_OR_PROTEIN
-    description: Transcriptional repressor that binds phaP promoters.
-  - node_id: phap_transcription
-    label: phaP transcription
+    grounding_notes: Inspected InterPro IPR050026 and its NCBIfam NF043076 member
+      describe the N-terminal domain, not the whole protein including the C-terminal
+      DNA-binding region. Neither is substituted for the complete dual-function protein;
+      the native locus anchors the example.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q0KFC8
+      protein_label: PHB granule-associated protein PhaM
+      gene_symbol: phaM
+      taxon_id: NCBITaxon:381666
+      taxon_label: Cupriavidus necator H16
+      entry_status: UNREVIEWED
+      proteome_id: UP000008210
+      retrieved_on: '2026-12-10'
+      entry_version: 86
+      sequence_version: 1
+      role: Native H16 component reference for synthase activation, DNA binding and
+        granule organization. The experiments include recombinant His-tagged proteins,
+        chromosomal fluorescent fusions and plasmid-expressed mutants; those constructs
+        are not identical to the reference sequence.
+      evidence:
+      - reference: https://rest.uniprot.org/uniprotkb/Q0KFC8.json
+        snippet: Hypothetical membrane associated protein
+        notes: Exact active accession, native locus, H16 taxon, reference proteome
+          and versions verified. Database naming is identity context, not independent
+          functional proof.
+      - reference: DOI:10.1128/AEM.00505-17
+        snippet: H16_A0141
+        notes: The paper maps this locus to the 263-residue PhaM and tests its C-terminal
+          DNA-binding function separately from synthase activation. The automatic
+          membrane-associated name does not establish membrane localization.
+  - node_id: pha_synthase_activation
+    label: PhaM-mediated activation of PHB synthase
     node_type: BIOLOGICAL_PROCESS
-    description: Transcriptional production of phasin-encoding phaP RNA.
-  - node_id: pha_depolymerase_phaz
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: PHA depolymerase (PhaZ)
-    node_type: GENE_OR_PROTEIN
-    description: Intracellular depolymerase cleaving PHB to 3-hydroxybutyrate.
-  - node_id: phb_mobilization
-    label: PHB mobilization
+    description: The experimentally observed shortening of the polymerization lag
+      and increase in activity. Complex formation is supported, but a unique molecular
+      stoichiometry and every priming intermediate are unresolved.
+  - node_id: pha_nucleoid_attachment
+    label: attachment of PHB granules to the nucleoid
     node_type: BIOLOGICAL_PROCESS
-    description: Degradation and utilization of stored PHB as carbon/energy reserve.
-  - node_id: carbon_starvation
-    label: carbon starvation
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Starvation or exogenous carbon depletion.
-  - node_id: phb_degradation
-    label: PHB degradation
+    description: PhaM-dependent positioning of granules at the bacterial nucleoid.
+      C-terminal DNA-binding perturbations alter attachment while preserving synthase
+      activation; attachment is not identical to polymer synthesis.
+  - node_id: pha_bacterial_nucleoid
+    label: bacterial nucleoid
+    node_type: CELLULAR_LOCALIZATION
+    description: The DNA-containing cellular region involved in granule attachment.
+      This does not place PHB inside the DNA polymer or specify a recognized DNA sequence.
+    grounding: GO:0043590
+  - node_id: pha_granule_partition
+    label: distribution of PHB granules to daughter cells
     node_type: BIOLOGICAL_PROCESS
-    description: Breakdown of stored PHB polymer.
+    description: Orderly partitioning of pre-existing PHB granules during division
+      in the represented H16 context. Cells lacking an inherited granule can subsequently
+      synthesize one when carbon remains available.
   edges:
-  - subject: polyhydroxyalkanoate
-    predicate: located in
-    object: pha_granule_trait
-    description: PHA polymer accumulates inside cytoplasmic granules.
-    evidence:
-    - reference: DOI:10.1128/mr.54.4.450-472.1990
-      notes: Anderson & Dawes describe PHAs (chiefly PHB) as carbon/energy reserves
-        stored as cytoplasmic granules.
-    predicate_id: biolink:located_in
-  - subject: pha_granule_trait
-    predicate: enables
-    object: carbon_energy_storage
-    description: PHA granules realize the carbon/energy storage function.
-    evidence:
-    - reference: DOI:10.1038/s41579-020-0413-0
-      notes: Greening & Lithgow include PHA bodies among bacterial intracellular organelles.
-    predicate_id: RO:0002327
-  - subject: nutrient_limitation_high_cn
-    predicate: increases
-    object: pha_accumulation
-    description: High C/N ratio and N/S/P depletion stimulate PHA accumulation.
-    evidence:
-    - reference: DOI:10.3390/molecules29102293
-      notes: PHA accumulation is stimulated by a high C/N ratio, depletion of N, S,
-        and P, or a low rate of respiration.
-    predicate_id: RO:0002213
-  - subject: nutrient_limitation_high_cn
-    predicate: induces
-    object: pha_accumulation
-    description: Nutrient limitation with excess carbon induces PHA accumulation.
-    evidence:
-    - reference: DOI:10.1016/j.jbc.2024.107523
-      notes: Environmental triggers include nutrient limitation and excess carbon
-        that induce PHA accumulation.
   - subject: pha_synthase_phac
-    predicate: catalyzes
-    object: polyhydroxyalkanoate
-    description: PhaC polymerizes hydroxyacyl-CoA into PHA/PHB polymer.
+    predicate: enables
+    predicate_id: RO:0002327
+    object: pha_phb_polymerization
+    description: H16 PhaC supplies the polymerization activity.
     evidence:
-    - reference: DOI:10.3390/polym15143027
-      notes: PhbC polymerizing beta-hydroxybutyryl-CoA into PHB.
-    predicate_id: biolink:catalyzes
-  - subject: phasin_phap
-    predicate: stabilizes
-    object: polyhydroxyalkanoate
-    description: Phasins coat and stabilize PHB chains at the granule surface.
+    - reference: DOI:10.1128/AEM.02935-13
+      snippet: PHB synthase
+      notes: Purified tagged PhaC1 supports CoA release and granule synthesis. Native-background
+        complementation in Bresan 2017 distinguishes functional PhaC from catalytic
+        C319A without equating protein interaction with catalysis.
+  - subject: pha_phb_polymerization
+    predicate: has input
+    predicate_id: RO:0002233
+    object: pha_r3hb_coa
+    description: The polymerization reaction uses the R-3-hydroxybutanoyl-CoA substrate.
     evidence:
-    - reference: DOI:10.3390/polym15143027
-      notes: Phasins are GAPs that coat and stabilize PHB chains.
-  - subject: phasin_phap
-    predicate: controls
-    object: phb_granule_size_number
-    description: Phasins control the size and number of PHB granules.
+    - reference: DOI:10.1128/AEM.02935-13
+      snippet: substrate (3HB-CoA)
+      notes: The experimental reagent is d,l-3HB-CoA. Its use does not demonstrate
+        polymerization of the S enantiomer; the graph represents the stereospecific
+        PHB reaction.
+  - subject: pha_phb_polymerization
+    predicate: has output
+    predicate_id: RO:0002234
+    object: pha_phb_polymer
+    description: The reaction produces PHB.
     evidence:
-    - reference: DOI:10.3390/polym15143027
-      notes: Phasins control the size of the PHB granules.
-    predicate_id: RO:0002211
-  - subject: phar_regulator
-    predicate: represses transcription of
-    object: phap_transcription
-    description: PhaR binds phaP promoters and represses transcription.
+    - reference: DOI:10.1128/AEM.02935-13
+      snippet: polymerization
+      notes: Discontinuous CoA-release assays and Nile-red microscopy support polymer
+        production. Continuous DTNB exposure inhibits the enzyme and is not used to
+        infer sustained kinetics.
+  - subject: pha_phb_polymer
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: pha_phb_inclusion
+    description: PHB constitutes the storage polymer of the physical inclusion.
     evidence:
-    - reference: DOI:10.1016/j.jbc.2024.107523
-      snippet: PhaR binds phaP promoters and represses their transcription
-      notes: PhaR is a transcriptional repressor that binds phaP promoters and represses
-        their transcription.
-  - subject: phap_transcription
-    predicate: produces
-    object: phasin_phap
-    description: Expression of phaP produces the phasin protein coating PHA granules.
-    evidence:
-    - reference: DOI:10.1016/j.jbc.2024.107523
-      snippet: phaP encodes the granule-associated phasin PhaP
-      notes: The study links phaP transcriptional regulation to phasin production.
-  - subject: pha_depolymerase_phaz
-    predicate: mediates
-    object: phb_mobilization
-    description: PHB depolymerase cleaves PHB to 3-hydroxybutyrate, mediating mobilization.
-    evidence:
-    - reference: DOI:10.3390/polym15143027
-      notes: PHB mobilization involves a PHB depolymerase (PhbZ/PhaZ) that cleaves
-        PHB to beta-hydroxybutyrate.
-  - subject: carbon_starvation
-    predicate: triggers
-    object: phb_degradation
-    description: Starvation or exogenous carbon depletion triggers PHB degradation.
-    evidence:
-    - reference: DOI:10.3390/polym15143027
-      notes: PHB is degraded during starvation/exogenous carbon depletion or stationary
-        phase.
-  - subject: pha_accumulation
-    predicate: contributes to
+    - reference: DOI:10.1128/AEM.00505-17
+      snippet: PHB granules
+      notes: Native H16 microscopy and PHB measurements support the inclusion identity.
+        The polymer, inclusion and organism-level morphology remain separate nodes.
+  - subject: pha_phb_inclusion
+    predicate: confers
+    predicate_id: METPO:2007700
     object: pha_granule_trait
-    description: Intracellular accumulation of amorphous PHA produces the polymer
-      body represented by the granule trait.
+    description: The native PHB inclusion realizes the broader PHA-granule morphology.
     evidence:
-    - reference: DOI:10.1016/j.jbc.2024.107523
-      snippet: When synthetized, PHA aggregates in an amorphous state surrounded by
-        several PHA granule-associated proteins forming the so called carbonosomes
-      notes: Verified against the open Europe PMC full text.
-    predicate_id: RO:0002326
-  - subject: phb_mobilization
-    predicate: contributes to
-    object: carbon_energy_storage
-    description: Mobilization makes stored PHA available for utilization and is part
-      of the granule's carbon-and-energy reserve function.
+    - reference: DOI:10.1128/AEM.00505-17
+      snippet: PHB granules
+      notes: This is a representative structure-to-trait relation, not evidence that
+        all PHA granules share H16 composition or organization.
+  - subject: pha_pham_protein
+    predicate: enables
+    predicate_id: RO:0002327
+    object: pha_synthase_activation
+    description: PhaM mediates activation of the represented synthase.
     evidence:
-    - reference: DOI:10.1016/j.jbc.2024.107523
-      snippet: Phasins and PHA degrading enzymes are important for PHA storage and
-        utilization
-      notes: Verified against the open Europe PMC full text; the edge covers reserve
-        utilization rather than claiming degradation creates storage.
-    predicate_id: RO:0002326
-  - subject: phb_degradation
-    predicate: contributes to
-    object: phb_mobilization
-    description: Degradation of accumulated PHB contributes to reserve mobilization.
+    - reference: DOI:10.1128/AEM.02935-13
+      snippet: Addition of PhaM
+      notes: Purified PhaM changes activity whereas BSA and PhaP5 do not reproduce
+        the effect. Trypsin reduces activation; heat treatment does not abolish it.
+        DNA is unnecessary for the in vitro activation assay.
+  - subject: pha_synthase_activation
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: pha_phb_polymerization
+    description: Activation shortens the lag and increases the measured polymerization
+      activity.
     evidence:
-    - reference: DOI:10.1016/j.jbc.2024.107523
-      snippet: reduced ppGpp alarmone levels leading to enhanced degradation of PHA
-        suggesting that ppGpp acts as repressor of the PHA mobilization system (PhaZ1)
-      notes: Verified against the open Europe PMC full text; the connector links the
-        existing starvation/degradation and PhaZ/mobilization branches.
-    predicate_id: RO:0002326
+    - reference: DOI:10.1128/AEM.02935-13
+      snippet: reduction of the lag phase
+      notes: The process-to-process relation describes the kinetic effect. PhaC still
+        polymerizes without PhaM, and size-exclusion resolution does not establish
+        a unique activating stoichiometry.
+  - subject: pha_pham_protein
+    predicate: enables
+    predicate_id: RO:0002327
+    object: pha_nucleoid_attachment
+    description: PhaM supports attachment of granules to the nucleoid.
+    evidence:
+    - reference: DOI:10.1128/AEM.00505-17
+      snippet: binding of PhaM to DNA
+      notes: C-terminal deletion and lysine substitutions disrupt DNA binding or attachment
+        while retaining activation in the tested constructs. Plasmid-expression results
+        are distinguished from native-locus fusion observations.
+  - subject: pha_phb_inclusion
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: pha_nucleoid_attachment
+    description: The granule is the inclusion positioned by the attachment process.
+    evidence:
+    - reference: DOI:10.1128/AEM.00505-17
+      snippet: detachment from the nucleoid
+      notes: Mutant localization and Nile-red imaging support altered attachment.
+        Fluorescent foci preceding optically resolved granules do not prove that no
+        polymer existed earlier.
+  - subject: pha_bacterial_nucleoid
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: pha_nucleoid_attachment
+    description: The nucleoid supplies the cellular site of attachment.
+    evidence:
+    - reference: DOI:10.1128/AEM.00505-17
+      snippet: bacterial nucleoid
+      notes: DNA-binding assays and cellular colocalization support this site without
+        a sequence-specific recognition claim. A physical region participating in
+        attachment is not a chemical substrate consumed by it.
+  - subject: pha_nucleoid_attachment
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: pha_granule_partition
+    description: Nucleoid attachment supports orderly distribution of existing granules
+      during division.
+    evidence:
+    - reference: DOI:10.1128/AEM.00505-17
+      snippet: daughter cells
+      notes: Loss of PhaM or perturbation of its DNA-binding region disrupts granule
+        positioning and inheritance. Granule synthesis persists, so the result does
+        not show an absolute requirement for forming PHB.
+  - subject: pha_pham_protein
+    predicate: located in
+    predicate_id: biolink:located_in
+    object: pha_phb_inclusion
+    description: PhaM associates with a subset of PHB granules during the observed
+      growth stages.
+    evidence:
+    - reference: DOI:10.1128/AEM.00505-17
+      snippet: colocalization
+      notes: Native-locus fluorescence and Nile-red imaging support association. Later
+        loss of granule-associated fluorescence is not proof of protein degradation
+        or a demonstrated cause of granule growth arrest.
 curation_history:
 - timestamp: '2026-06-03T00:00:00Z'
   curator: claude
@@ -331,3 +394,44 @@ curation_history:
     evidence[0] to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-008
     in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-10T16:56:30Z'
+  curator: codex
+  action: REBUILD_PRIMARY_PHA_GRANULE_GRAPH
+  changes: Rebuilt the generic PHA sketch as a primary-supported H16 PHB polymerization
+    and PhaM organization branch. Separated protein, activity, stereospecific substrate,
+    polymer, physical inclusion and morphology; added process-level activation, attachment
+    and partitioning. Refreshed the exact native PhaC example and added PhaM with
+    partial-domain grounding explicitly excluded. Replaced unsupported generic regulation
+    and mobilization edges with explicit research gaps, updated the strain-level canonical
+    source, and preserved definition, hierarchy, record-level evidence and mapping
+    status.
+  llm_assisted: true
+- timestamp: '2026-12-10T17:02:15Z'
+  curator: codex
+  action: DECLINE_OVERSTATED_PHA_GRANULE_GROUNDING
+  changes: Removed GO:0070088 from the native H16 physical PHB-granule node because
+    the inspected definition adds a phospholipid-monolayer architecture unsupported
+    by the represented reporter evidence. Retained the ungrounded physical-node identity
+    with an explicit rationale and detection limits; no claim of absolute lipid absence
+    is added. All edges, protein examples, chemical identities and experimental scope
+    remain unchanged.
+  llm_assisted: true
+discussions:
+- discussion_id: pha-granule-lineage-regulation-and-mobilization
+  prompt: Extend PHA granule mechanisms beyond H16 PHB and resolve regulation, surface
+    composition and mobilization.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Primary H16 polymerization and PhaM organization are represented. Broader
+    synthase classes, phasins, PhaR regulation, exact depolymerase reactions, nutrient
+    responses and reserve-dependent fitness require source-specific curation. Santolin
+    2024 (DOI:10.1016/j.jbc.2024.107523) combines engineered Re2058/pCB113 extracts,
+    binding assays and E. coli reporter tests; its working model is not a fully demonstrated
+    native H16 cycle. Bresan 2016 (DOI:10.1038/srep26612) finds no detectable native
+    granule coating with a phospholipid-binding reporter, but this is not chemical
+    exclusion of every lipid in every taxon. The legacy GO granule definition must
+    not silently impose a phospholipid monolayer.
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#pha_granule_carbon_energy_storage
