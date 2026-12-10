@@ -204154,246 +204154,323 @@
       {
         "taxon_id": "NCBITaxon:208964",
         "taxon_label": "Pseudomonas aeruginosa PAO1",
-        "note": "Strain-level PilT twitching-motility exemplar.",
-        "reference": "DOI:10.1128/jb.00359-24"
+        "reference": "DOI:10.1128/JB.01390-09",
+        "note": "PAO1 ATCC 15692 is the stated background for pilus extension/retraction mutants and chromosomal complementation. Tala et al. refer to this strain series for label-free pilus imaging and dynamics; the three native protein examples match this reference proteome."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "twitching_type_iv_pilus_retraction",
-        "title": "Twitching motility via type IV pilus extension and retraction",
-        "description": "Evidence-backed causal sketch linking type-IV-pilus dynamics (extension, surface attachment, retraction) to flagella-independent surface translocation.",
+        "title": "PAO1 pilus exposure, attachment and retraction-driven twitching",
+        "description": "Primary genetic, structural and live-cell evidence links pilus production and surface engagement to cell displacement.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The taxon-matched protein example anchors one experimentally supported causal branch; it is not presented as a universal mechanism for every taxon or every contextual branch in this graph.",
+        "scope_notes": "Representative PAO1 mechanism assembled from distinct experiments. Native protein identities match the PAO1 ATCC 15692 reference background. Genetic assays, cryo-ET with model fitting, and live-cell imaging have different evidentiary scope. GO:0043107 identifies pilus-dependent motility, not assembly. PilY1 gate keeping, individual motor contacts, motor stoichiometry and contact-sensor identity are not inferred as resolved mechanisms; PilU assistance is load-dependent.",
         "nodes": [
           {
-            "node_id": "twitching_trait",
-            "label": "twitching motility",
-            "node_type": "TRAIT",
-            "grounding": "traitmech:000061",
-            "description": "Flagella-independent surface motility on moist substrates."
-          },
-          {
-            "node_id": "type_iv_pilus",
-            "label": "type IV pilus",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Surface filament that extends, attaches, and retracts to pull the cell forward.",
-            "grounding": "GO:0044096"
-          },
-          {
-            "node_id": "pilus_assembly",
-            "label": "type IV pilus assembly",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0043107",
-            "description": "Polymerization and disassembly cycles driving pilus extension and retraction."
-          },
-          {
-            "node_id": "pilb_extension_atpase",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "PilB extension ATPase",
+            "node_id": "pila",
+            "label": "type IV pilin family",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Cytoplasmic motor ATPase that powers type IV pilus filament extension."
+            "grounding": "InterPro:IPR001082",
+            "description": "Pilin family represented here by the PAO1 major pilin PilA. No universal filament stoichiometry or interchangeability with every pilin-like protein is implied.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P04739",
+                "protein_label": "Type IV pilin PilA",
+                "gene_symbol": "pilA",
+                "taxon_id": "NCBITaxon:208964",
+                "taxon_label": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002438",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 160,
+                "sequence_version": 1,
+                "role": "Native PAO1 PilA; not a deleted allele or fluorescently labelled construct. Tala et al. use label-free imaging and deletion/complementation, with their strain series traced through Bertrand et al. to PAO1 ATCC 15692.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41564-019-0378-9",
+                    "snippet": "pilA displayed no such slender structures",
+                    "notes": "Figure 1d: no slender pili in pilA deletion cells and restored pili in the complemented strain. This supports PilA-dependent filament production without claiming an atomic filament structure or universal pilin stoichiometry."
+                  }
+                ]
+              }
+            ]
           },
           {
-            "node_id": "pilt_retraction_atpase",
+            "node_id": "pilb",
+            "label": "type IV-A pilus assembly ATPase PilB",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR013374",
+            "description": "Type IV-A PilB family, distinguished from the broader GspE/type-II secretion ATPase superfamily; PAO1 is the experimental exemplar.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P22608",
+                "protein_label": "Type IV pilus assembly ATPase PilB",
+                "gene_symbol": "pilB",
+                "taxon_id": "NCBITaxon:208964",
+                "taxon_label": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002438",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 152,
+                "sequence_version": 2,
+                "role": "Native PAO1 PilB matches the ATCC 15692 background used for in-frame deletion and endogenous-locus complementation. Genetic function is not recast as purified enzyme kinetics.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.01390-09",
+                    "snippet": "the \u0394pilB mutant lacked surface pili",
+                    "notes": "Results/Figure 2: whole-cell versus sheared-surface PilA immunoblots and chromosomal complementation support extension-dependent surface presentation. Flagellin and phage assays provide additional controls."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "pilt",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
+            "grounding_notes": "The node is PilT, not the combined PilT/PilU group or the broader type-II-secretion ATPase superfamily present in its live InterPro cross-references. The native PAO1 accession is a protein example, not the family identity.",
+            "label": "PilT retraction ATPase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "PilT retraction motor in the representative PAO1 system; PilU can assist at higher load and is not universally dispensable.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P24559",
                 "protein_label": "Type IV pilus retraction ATPase PilT",
                 "gene_symbol": "pilT",
                 "taxon_id": "NCBITaxon:208964",
-                "taxon_label": "Pseudomonas aeruginosa PAO1",
+                "taxon_label": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
                 "entry_status": "REVIEWED",
                 "proteome_id": "UP000002438",
                 "retrieved_on": "2026-12-10",
                 "entry_version": 149,
                 "sequence_version": 1,
-                "role": "PAO1 PilT powers type-IV-pilus retraction that pulls the cell across a surface.",
+                "role": "Native PAO1 PilT, matching the ATCC 15692 background in Bertrand et al. and the strain series referenced by Tala et al.; not the deleted allele or an assertion that PilU is unnecessary under all loads.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1128/jb.00359-24",
-                    "snippet": "retraction is driven by PilT",
-                    "notes": "The cited source supports the represented protein-to-trait branch; UniProt verifies this current strain-matched protein entry."
+                    "reference": "DOI:10.1038/s41564-019-0378-9",
+                    "snippet": "could not retract",
+                    "notes": "Results/Figure 3: pilT-fliC- cells fail to retract within the imaging timescale. The strain series is traced through Methods reference 20 to Bertrand et al., whose Methods identify PAO1 ATCC 15692. UniProt verifies the native protein identity."
                   }
                 ]
               }
-            ],
-            "label": "PilT retraction ATPase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Cytoplasmic motor ATPase that powers type IV pilus retraction."
+            ]
           },
           {
             "node_id": "pilus_extension",
             "label": "type IV pilus extension",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Polymerization of pilin subunits extending the pilus filament."
+            "description": "Growth of an extracellular type IV pilus. The genetic/surface-pilin assay distinguishes the extension requirement from overall transcription or twitching-zone growth."
           },
           {
             "node_id": "pilus_retraction",
             "label": "type IV pilus retraction",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Depolymerization of pilin subunits retracting the pilus and pulling the cell."
+            "description": "Shortening of a cell-surface type IV pilus, directly followed by iSCAT in PAO1-derived cells."
+          },
+          {
+            "node_id": "twitching_trait",
+            "label": "twitching motility",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000061",
+            "description": "Capacity for type IV pilus-driven surface translocation; pilus presence or colony expansion alone does not establish this trait."
+          },
+          {
+            "node_id": "pilus_dependent_translocation",
+            "label": "type IV pilus-dependent motility",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0043107",
+            "description": "Cell-body displacement along a surface caused by attached pilus retraction. The surrounding liquid in the glass imaging assay does not make this free swimming."
+          },
+          {
+            "node_id": "pilus_surface_attachment",
+            "label": "type IV pilus tip attachment to surface",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Attachment of an exposed pilus tip to the glass substrate, observed before productive retraction."
+          },
+          {
+            "node_id": "pilus_surface_exposure",
+            "label": "type IV pilus surface exposure",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Presentation of a growing pilus outside the outer membrane, through the channel observed in the cell-envelope machine."
           },
           {
             "node_id": "pilq_secretin",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "PilQ secretin",
+            "label": "PilQ secretin complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Outer-membrane secretin channel through which the pilus filament is exposed to the cell surface."
-          },
-          {
-            "node_id": "pilus_filament_surface_exposure",
-            "label": "type IV pilus surface exposure",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Exposure of the assembled pilus filament beyond the cell envelope to the external surface."
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This node denotes the assembled PilQ secretin, not all type II/type IV secretion secretins or one monomer accession. The primary structural study supports its composition and position; no exact complex ontology identity is asserted.",
+            "description": "Oligomeric PilQ outer-membrane channel; the complex is distinct from the broader secretin protein family."
           },
           {
             "node_id": "pilmnop_alignment_complex",
-            "label": "PilM/N/O/P alignment complex",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Inner-membrane/periplasmic alignment subcomplex of the type IV pilus machine."
+            "label": "PilM/N/O/P alignment subcomplex",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A specific four-component complex, not a cellular location or one member protein. The fitted architecture does not establish every predicted contact or a universal stoichiometry.",
+            "description": "Cell-envelope alignment subcomplex assigned by integrated cryo-ET maps, prior structures and fitted AlphaFold models."
           },
           {
             "node_id": "t4p_machine",
-            "label": "type IV pilus machine",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Multiprotein nanomachine assembling, extending and retracting the type IV pilus."
+            "label": "type IV pilus cell-envelope machine",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The whole machine is distinct from its extracellular pilus filament and from individual Pil proteins. No single exact semantic identifier is selected for the complete represented complex.",
+            "description": "The PAO1 multicomponent envelope assembly through which the filament is exposed."
           }
         ],
         "edges": [
           {
-            "subject": "type_iv_pilus",
-            "predicate": "confers",
-            "object": "twitching_trait",
-            "description": "Type IV pili are the molecular engines of twitching motility.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev.micro.56.012302.160938",
-                "notes": "Mattick describes twitching as type-IV-pilus-driven surface translocation."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "pilus_assembly",
-            "predicate": "confers",
-            "object": "twitching_trait",
-            "description": "Extension\u2013attachment\u2013retraction cycles pull the cell across the surface.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev.micro.57.030502.091014",
-                "notes": "Harshey treats twitching as a distinct surface-translocation strategy."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "pilb_extension_atpase",
-            "predicate": "drives",
+            "subject": "pila",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
             "object": "pilus_extension",
-            "description": "PilB ATPase powers extension of the type IV pilus filament.",
+            "description": "The major pilin supports production of extendable extracellular filaments.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/jb.00359-24",
-                "notes": "Roberge & Burrows 2024: \"Extension is driven by PilB bound to PilC\"; T4P undergo cycles of extension/retraction powered by cytoplasmic motor ATPases."
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "pilA displayed no such slender structures",
+                "notes": "Results/Figure 1: label-free imaging distinguishes pili from flagella using pilA and fliC deletion controls. Loss/restoration of pili supports PilA-dependent filament production; direct subunit insertion kinetics were not measured."
               }
             ]
           },
           {
-            "subject": "pilt_retraction_atpase",
-            "predicate": "drives",
+            "subject": "pilb",
+            "predicate": "enables",
+            "predicate_id": "biolink:enables",
+            "object": "pilus_extension",
+            "description": "PilB supports extension and cell-surface pilus production.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01390-09",
+                "snippet": "the \u0394pilB mutant lacked surface pili",
+                "notes": "Results/Figure 2 and Methods: in-frame deletion and endogenous-locus complementation in PAO1 ATCC 15692; sheared-surface versus intracellular pilin immunoblots, phage sensitivity and subsurface assays. Residual mutant zones reflect colony growth."
+              }
+            ]
+          },
+          {
+            "subject": "pilt",
+            "predicate": "enables",
+            "predicate_id": "biolink:enables",
             "object": "pilus_retraction",
-            "description": "PilT ATPase powers retraction of the type IV pilus filament.",
+            "description": "PilT supports pilus retraction in the tested imaging conditions.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/jb.00359-24",
-                "notes": "Roberge & Burrows 2024: \"Retraction is driven by PilT, which engages with PilC within the same cytoplasmic socket.\""
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "could not retract",
+                "notes": "Results/Figure 3: pilT-fliC- cells lack detectable retraction during the movies. PilU-deficient cells retain retraction on glass in liquid; high-friction conditions impose different requirements."
               }
             ]
-          },
-          {
-            "subject": "pilus_retraction",
-            "predicate": "confers",
-            "object": "twitching_trait",
-            "description": "Pilus retraction pulls the cell across the surface, producing twitching translocation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/jb.00442-23",
-                "notes": "Geiger et al. 2024: twitching is movement that pulls the cell across a surface through cooperative binding, pulling, and unbinding."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
           },
           {
             "subject": "pilq_secretin",
-            "predicate": "enables surface exposure of",
-            "object": "pilus_filament_surface_exposure",
-            "description": "PilQ secretin is required for surface exposure of the assembled pilus filament.",
+            "predicate": "part of",
+            "predicate_id": "BFO:0000050",
+            "object": "t4p_machine",
+            "description": "The PilQ secretin forms the outer-membrane channel of the representative machine.",
             "evidence": [
               {
-                "reference": "DOI:10.1099/mic.0.001311",
-                "notes": "Pelicic 2023: pilQ pilT mutants assemble filaments trapped in the periplasm, indicating PilQ is required for surface exposure."
+                "reference": "DOI:10.1038/s41467-024-53638-y",
+                "snippet": "core of PilQ-TsaP",
+                "notes": "Results/Figures 1-2: experimentally resolved PilQ/TsaP structures and predicted domains are fitted to the cryo-ET map. This supports the gross component assignment, not an independently resolved atomic interface or a new PilQ-deletion necessity experiment."
               }
             ]
           },
           {
             "subject": "pilmnop_alignment_complex",
             "predicate": "part of",
+            "predicate_id": "BFO:0000050",
             "object": "t4p_machine",
-            "description": "The PilM/N/O/P alignment subcomplex is a structural part of the type IV pilus machine.",
+            "description": "The PilM/N/O/P alignment subcomplex is part of the cell-envelope machine.",
             "evidence": [
               {
                 "reference": "DOI:10.1038/s41467-024-53638-y",
-                "notes": "Guo et al. 2024: the T4P machine includes an alignment subcomplex consisting of PilP, PilO, PilN, and PilM."
+                "snippet": "PilM, PilN, PilO, and PilP",
+                "notes": "Results/Figure 3: integrated cryo-ET, prior biochemical/structural knowledge and fitted AlphaFold-Multimer models assign the subcomplex. Exact contacts, PilC stoichiometry and motor identity are not treated as directly resolved observations."
               }
-            ],
-            "predicate_id": "biolink:part_of"
-          },
-          {
-            "subject": "pilus_extension",
-            "predicate": "contributes to",
-            "object": "pilus_assembly",
-            "description": "Extension polymerizes pilin subunits into the assembled type IV pilus fiber.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/jb.00359-24",
-                "snippet": "PilA subunits are ultimately extracted from their reservoir in the cytoplasmic membrane and polymerized to form a pilus fiber",
-                "notes": "Verified against the open Europe PMC full text."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "pilus_filament_surface_exposure",
-            "predicate": "contributes to",
-            "object": "type_iv_pilus",
-            "description": "Extrusion through the secretin exposes the assembled type IV pilus beyond the outer membrane.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/jb.00359-24",
-                "snippet": "The pilus is extruded through the periplasm, guided by the cylindrical alignment subcomplex, and finally through a gated secretin pore in the outer membrane",
-                "notes": "Verified against the open Europe PMC full text."
-              }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
           },
           {
             "subject": "t4p_machine",
             "predicate": "enables",
-            "object": "pilus_assembly",
-            "description": "The envelope-spanning type IV pilus machine enables motor-driven assembly and disassembly of the pilus filament.",
+            "predicate_id": "biolink:enables",
+            "object": "pilus_surface_exposure",
+            "description": "The envelope-spanning machine provides the channel for external presentation of the pilus.",
             "evidence": [
               {
                 "reference": "DOI:10.1038/s41467-024-53638-y",
-                "snippet": "PilC is the inner membrane platform protein that coordinates with ATPase motors to drive assembly and disassembly of major pilin subunits into the extending and retracting pilus, respectively",
-                "notes": "Verified against the open Europe PMC full text."
+                "snippet": "exits the outer membrane",
+                "notes": "Results/Figure 1: the pilus occupies the central channel in the piliated structure. This is an imaged structural route, not a direct measurement of transit speed, mechanical force or every component requirement. PAO1 and mutant backgrounds are stated in the Results."
               }
-            ],
-            "predicate_id": "RO:0002327"
+            ]
+          },
+          {
+            "subject": "pilus_extension",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "pilus_surface_exposure",
+            "description": "Pilus extension produces the extracellular filament available for substrate interaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "micrometer-long extracellular filaments",
+                "notes": "Results/Figures 1-2: extracellular fibers and extension/retraction are imaged. PilA deletion/complementation and fliC deletion distinguish pili from flagella; PilB genetic support is separately represented."
+              }
+            ]
+          },
+          {
+            "subject": "pilus_surface_exposure",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "pilus_surface_attachment",
+            "description": "The exposed filament presents its tip to the substrate for attachment.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "tip attachment",
+                "notes": "Results/Figure 4: sequential images and timing measurements follow a surface-exposed pilus tip attaching before tension develops. No specific adhesin or molecular sensor is assigned by this edge."
+              }
+            ]
+          },
+          {
+            "subject": "pilus_surface_attachment",
+            "predicate": "stimulates",
+            "predicate_id": "RO:0002213",
+            "object": "pilus_retraction",
+            "description": "Surface contact is followed rapidly by retraction in the tested configuration.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "attachment stimulates retraction",
+                "notes": "Results/Figure 4: attachment/tension timing supports contact-associated retraction. It does not resolve the molecular sensor or prove that every retraction event requires the same signal."
+              }
+            ]
+          },
+          {
+            "subject": "pilus_retraction",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "pilus_dependent_translocation",
+            "description": "Retraction of an attached pilus generates cell-body displacement along the surface.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "displacement per retraction",
+                "notes": "Results/Figure 3e: displacements per retraction are measured on glass in liquid, comparing fliC- and pilU-fliC- cells. PilT-deficient cells lack observed retraction. Higher-friction agarose assays differ; retraction without attachment is not sufficient for translocation."
+              }
+            ]
+          },
+          {
+            "subject": "pilus_dependent_translocation",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "twitching_trait",
+            "description": "Observed pilus-driven surface displacement realizes the twitching disposition.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "cell body displacements",
+                "notes": "Results: repeated live-cell filament/cell measurements and mutant comparisons establish the phenotype. Colony growth, piliation and structural imaging alone are not substituted for motion."
+              }
+            ]
           }
         ]
       }
@@ -204475,6 +204552,27 @@
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed P24559 annotation version 148 to 149 and retrieval date after the selected live accession audit exposed this stale use. Primary accession, taxon, sequence version and proteome were verified unchanged. No mechanistic evidence or graph claim was changed or newly scientifically reviewed.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T10:09:00Z",
+        "curator": "codex",
+        "action": "REVISE_TWITCHING_CAUSAL_GRAPH",
+        "changes": "Replaced review-led motor and assembly claims with PAO1 primary genetic, structural and live-cell evidence; corrected GO:0043107 to pilus-dependent motility; explicitly represented surface exposure, attachment and productive retraction. Added live PilA/PilB/PilT examples, typed protein complexes as machinery, and preserved the distinction between imaged architecture, model fitting and unresolved gate mechanisms. Preserved mapping status and recorded remaining scope.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "twitching-mechanism-scope",
+        "prompt": "Extend twitching with experimentally resolved motor coupling and taxon-specific regulation.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The graph now distinguishes pilus-dependent motility from assembly and supports PAO1 exposure, attachment and retraction with primary evidence. Guo et al. integrate cryo-ET with fitted models; detailed motor contacts and PilY1 gate-keeping are not fully resolved by those data. Direct ATPase coupling, directional signaling, load-dependent PilU mechanisms and other taxa remain separate curation tasks. The broad definition and older species-level example are retained as context, not newly reviewed.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "attaches_to": [
+          "causal_graphs#twitching_type_iv_pilus_retraction"
+        ]
       }
     ]
   },
@@ -204525,8 +204623,8 @@
       {
         "taxon_id": "NCBITaxon:208964",
         "taxon_label": "Pseudomonas aeruginosa PAO1",
-        "note": "The PAO1 type IV pilus is a canonical model for PilB/PilT-driven pilus extension and retraction.",
-        "reference": "DOI:10.1128/jb.00359-24"
+        "reference": "DOI:10.1128/JB.01390-09",
+        "note": "PAO1 ATCC 15692 is the stated background for pilus extension/retraction mutants and chromosomal complementation. Tala et al. refer to this strain series for label-free pilus imaging and dynamics; the three native protein examples match this reference proteome."
       }
     ],
     "curation_history": [
@@ -204550,88 +204648,236 @@
         "action": "CURATE_CAUSAL_GRAPH",
         "changes": "Added NONMECHANISTIC causal_graphs entry (type_iv_pilus_extension_retraction_sketch) anchored on existing verbatim record evidence snippets.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T10:08:37Z",
+        "curator": "codex",
+        "action": "REVISE_TYPE_IV_PILUS_CAUSAL_GRAPH",
+        "changes": "Replaced the morphology sketch with source-bounded PAO1 PilA/PilB/PilT extension-retraction steps and three live-verified protein examples. Removed unrelated GO:0071972, separated pilus dynamics from cell displacement, grounded the pilin and PilB families, and anchored PAO1 to primary strain provenance. Preserved definition/mapping status and recorded unresolved machinery and lineage scope.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "type_iv_pilus_extension_retraction_sketch",
-        "title": "Type IV pilus cell-surface appendage and dynamic extension-retraction",
-        "description": "Evidence-backed morphology sketch linking cell-surface type IV pili fibers and their dynamic extension and retraction to the type IV pilus trait.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "Appendage-and-dynamics sketch backed by DOI:10.1093/femsre/fuab053 and DOI:10.1042/BST20160221; PilA/PilB/PilT protein nodes with strain-matched UniProtKB accessions for Pseudomonas aeruginosa PAO1 remain to be curated.",
+        "title": "PAO1 type IV pilus extension and retraction",
+        "description": "Primary genetic and live-cell evidence links a pilin subunit, extension motor and retraction motor to dynamic cell-surface filaments.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Representative bacterial type IV-A mechanism in P. aeruginosa PAO1 and its derivatives. Bertrand et al. explicitly identify ATCC 15692; Tala et al. refer to that strain series and compare wild type with flagellum-deficient derivatives. The graph describes production and dynamics of pili, not sufficient conditions for twitching displacement. It does not generalize these three proteins to all bacterial or archaeal pili, resolve the complete assembly platform, or infer ATP turnover from genetic assays. Extension/retraction dynamics have no exact grounding selected; the former GO:0071972 identifier is an unrelated peptidoglycan enzyme activity and is removed.",
         "nodes": [
           {
             "node_id": "type_iv_pilus_trait",
             "label": "type IV pilus",
             "node_type": "TRAIT",
             "grounding": "traitmech:000175",
-            "description": "Morphology trait in which a cell produces extracellular type IV pilus filaments that dynamically extend and retract."
+            "description": "The record morphology trait: production of extracellular filaments capable of extension and retraction. The curated branch is a bacterial exemplar of the broader record."
           },
           {
-            "node_id": "type_iv_pilus_appendage",
-            "label": "type IV pilus complex",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "grounding": "GO:0044096",
-            "description": "Hair-like prokaryotic surface appendage composed of type IV pilin subunits."
+            "node_id": "pila",
+            "label": "type IV pilin family",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR001082",
+            "description": "Pilin family represented here by the PAO1 major pilin PilA. No universal filament stoichiometry or interchangeability with every pilin-like protein is implied.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P04739",
+                "protein_label": "Type IV pilin PilA",
+                "gene_symbol": "pilA",
+                "taxon_id": "NCBITaxon:208964",
+                "taxon_label": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002438",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 160,
+                "sequence_version": 1,
+                "role": "Native PAO1 PilA; not a deleted allele or fluorescently labelled construct. Tala et al. use label-free imaging and deletion/complementation, with their strain series traced through Bertrand et al. to PAO1 ATCC 15692.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41564-019-0378-9",
+                    "snippet": "pilA displayed no such slender structures",
+                    "notes": "Figure 1d: no slender pili in pilA deletion cells and restored pili in the complemented strain. This supports PilA-dependent filament production without claiming an atomic filament structure or universal pilin stoichiometry."
+                  }
+                ]
+              }
+            ]
           },
           {
-            "node_id": "type_iv_pilus_extension_retraction",
-            "label": "pilus-dependent motility",
+            "node_id": "pilb",
+            "label": "type IV-A pilus assembly ATPase PilB",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR013374",
+            "description": "Type IV-A PilB family, distinguished from the broader GspE/type-II secretion ATPase superfamily; PAO1 is the experimental exemplar.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P22608",
+                "protein_label": "Type IV pilus assembly ATPase PilB",
+                "gene_symbol": "pilB",
+                "taxon_id": "NCBITaxon:208964",
+                "taxon_label": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002438",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 152,
+                "sequence_version": 2,
+                "role": "Native PAO1 PilB matches the ATCC 15692 background used for in-frame deletion and endogenous-locus complementation. Genetic function is not recast as purified enzyme kinetics.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.01390-09",
+                    "snippet": "the \u0394pilB mutant lacked surface pili",
+                    "notes": "Results/Figure 2: whole-cell versus sheared-surface PilA immunoblots and chromosomal complementation support extension-dependent surface presentation. Flagellin and phage assays provide additional controls."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "pilt",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The node is PilT, not the combined PilT/PilU group or the broader type-II-secretion ATPase superfamily present in its live InterPro cross-references. The native PAO1 accession is a protein example, not the family identity.",
+            "label": "PilT retraction ATPase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "PilT retraction motor in the representative PAO1 system; PilU can assist at higher load and is not universally dispensable.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P24559",
+                "protein_label": "Type IV pilus retraction ATPase PilT",
+                "gene_symbol": "pilT",
+                "taxon_id": "NCBITaxon:208964",
+                "taxon_label": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002438",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 149,
+                "sequence_version": 1,
+                "role": "Native PAO1 PilT, matching the ATCC 15692 background in Bertrand et al. and the strain series referenced by Tala et al.; not the deleted allele or an assertion that PilU is unnecessary under all loads.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41564-019-0378-9",
+                    "snippet": "could not retract",
+                    "notes": "Results/Figure 3: pilT-fliC- cells fail to retract within the imaging timescale. The strain series is traced through Methods reference 20 to Bertrand et al., whose Methods identify PAO1 ATCC 15692. UniProt verifies the native protein identity."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "pilus_extension",
+            "label": "type IV pilus extension",
             "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0071972",
-            "description": "Dynamic extension and retraction of type IV pilus fibers."
+            "description": "Growth of an extracellular type IV pilus. The genetic/surface-pilin assay distinguishes the extension requirement from overall transcription or twitching-zone growth."
           },
           {
-            "node_id": "type_iv_pilus_cell_surface",
-            "label": "cell surface",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "grounding": "GO:0009986",
-            "description": "Bacterial or archaeal cell surface from which type IV pili extend."
+            "node_id": "pilus_retraction",
+            "label": "type IV pilus retraction",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Shortening of a cell-surface type IV pilus, directly followed by iSCAT in PAO1-derived cells."
+          },
+          {
+            "node_id": "pilus_dynamics",
+            "label": "type IV pilus extension-retraction dynamics",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Observed cycles of filament extension and retraction. This process is distinct from pilus-dependent cell motility and from the unrelated activity formerly assigned GO:0071972."
           }
         ],
         "edges": [
           {
-            "subject": "type_iv_pilus_appendage",
+            "subject": "pila",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "pilus_extension",
+            "description": "The major pilin supports production of extendable extracellular filaments.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "pilA displayed no such slender structures",
+                "notes": "Results/Figure 1: label-free imaging distinguishes pili from flagella using pilA and fliC deletion controls. Loss/restoration of pili supports PilA-dependent filament production; direct subunit insertion kinetics were not measured."
+              }
+            ]
+          },
+          {
+            "subject": "pilb",
+            "predicate": "enables",
+            "predicate_id": "biolink:enables",
+            "object": "pilus_extension",
+            "description": "PilB supports extension and cell-surface pilus production.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01390-09",
+                "snippet": "the \u0394pilB mutant lacked surface pili",
+                "notes": "Results/Figure 2 and Methods: in-frame deletion and endogenous-locus complementation in PAO1 ATCC 15692; sheared-surface versus intracellular pilin immunoblots, phage sensitivity and subsurface assays. Residual mutant zones reflect colony growth."
+              }
+            ]
+          },
+          {
+            "subject": "pilt",
+            "predicate": "enables",
+            "predicate_id": "biolink:enables",
+            "object": "pilus_retraction",
+            "description": "PilT supports pilus retraction in the tested imaging conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "could not retract",
+                "notes": "Results/Figure 3: pilT-fliC- cells lack detectable retraction during the movies. PilU-deficient cells retain retraction on glass in liquid; high-friction conditions impose different requirements."
+              }
+            ]
+          },
+          {
+            "subject": "pilus_extension",
+            "predicate": "part of",
+            "predicate_id": "BFO:0000050",
+            "object": "pilus_dynamics",
+            "description": "Extension is a component of the observed filament cycle.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "extension-retraction events",
+                "notes": "Results: live-cell iSCAT captures successive events with cell-body tracking. This compositional edge does not assert that extension causes retraction without attachment or regulatory context."
+              }
+            ]
+          },
+          {
+            "subject": "pilus_retraction",
+            "predicate": "part of",
+            "predicate_id": "BFO:0000050",
+            "object": "pilus_dynamics",
+            "description": "Retraction is a component of the observed filament cycle.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "TFP attachment and retraction",
+                "notes": "Results: direct length changes and mutant comparisons support the retraction component. Neither a particular molecular contact sensor nor an obligatory PilU contribution is inferred."
+              }
+            ]
+          },
+          {
+            "subject": "pilus_dynamics",
             "predicate": "confers",
             "predicate_id": "METPO:2007700",
             "object": "type_iv_pilus_trait",
-            "description": "Production of type IV pili appendages confers the type IV pilus morphology trait.",
+            "description": "Observed dynamic extracellular filaments realize this morphology trait in the representative strain.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuab053",
-                "snippet": "Bacteria and archaea rely on appendages called type IV pili (T4P)",
-                "notes": "Ellison et al. review type IV pili (T4P) as prokaryotic appendages across bacteria and archaea."
-              }
-            ]
-          },
-          {
-            "subject": "type_iv_pilus_appendage",
-            "predicate": "enables",
-            "predicate_id": "RO:0002327",
-            "object": "type_iv_pilus_extension_retraction",
-            "description": "Type IV pilus fibers dynamically extend and retract.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuab053",
-                "snippet": "T4P are broadly distributed fibers that dynamically extend and retract",
-                "notes": "Ellison et al. describe T4P as broadly distributed fibers that dynamically extend and retract."
-              }
-            ]
-          },
-          {
-            "subject": "type_iv_pilus_appendage",
-            "predicate": "located in",
-            "predicate_id": "biolink:located_in",
-            "object": "type_iv_pilus_cell_surface",
-            "description": "Type IV pili are hair-like appendages localized on the bacterial cell surface.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1042/BST20160221",
-                "snippet": "Type IV pili are hair-like bacterial surface appendages",
-                "notes": "Piepenbrink and Sundberg characterize type IV pili as hair-like bacterial surface appendages."
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "micrometer-long extracellular filaments",
+                "notes": "Results/Figures 1-3 establish surface filaments and their dynamics. This is the phenotype interpretation of those observations; the graph does not require successful surface displacement to identify the pilus morphology."
               }
             ]
           }
+        ]
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "type-iv-pilus-mechanism-scope",
+        "prompt": "Extend the pilus graph with source-specific assembly-platform and lineage mechanisms.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The graph supports the PAO1 PilA/PilB/PilT core using genetic and imaging evidence. The complete PilMNOP/PilQ/PilC assembly platform, purified ATPase mechanisms, regulatory cofactors, and non-PAO1 bacterial or archaeal systems need separate primary-source curation. The broad record definition and mapping status remain unchanged. GO:0071972 was removed because live QuickGO identifies an unrelated peptidoglycan enzyme activity; no exact process identity is forced onto extension-retraction dynamics.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "attaches_to": [
+          "causal_graphs#type_iv_pilus_extension_retraction_sketch"
         ]
       }
     ]

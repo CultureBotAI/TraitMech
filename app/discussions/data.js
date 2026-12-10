@@ -11575,6 +11575,44 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/synnema_formation.html#synnema-formation-development-and-mechanism"
  },
  {
+  "discussion_id": "twitching-mechanism-scope",
+  "prompt": "Extend twitching with experimentally resolved motor coupling and taxon-specific regulation.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "twitching motility",
+  "source_id": "traitmech:000061",
+  "source_file": "twitching_motility.yaml",
+  "attaches_to": [
+   "causal_graphs#twitching_type_iv_pilus_retraction"
+  ],
+  "rationale": "The graph now distinguishes pilus-dependent motility from assembly and supports PAO1 exposure, attachment and retraction with primary evidence. Guo et al. integrate cryo-ET with fitted models; detailed motor contacts and PilY1 gate-keeping are not fully resolved by those data. Direct ATPase coupling, directional signaling, load-dependent PilU mechanisms and other taxa remain separate curation tasks. The broad definition and older species-level example are retained as context, not newly reviewed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/twitching_motility.html#twitching-mechanism-scope"
+ },
+ {
+  "discussion_id": "type-iv-pilus-mechanism-scope",
+  "prompt": "Extend the pilus graph with source-specific assembly-platform and lineage mechanisms.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "type IV pilus",
+  "source_id": "traitmech:000175",
+  "source_file": "type_iv_pilus.yaml",
+  "attaches_to": [
+   "causal_graphs#type_iv_pilus_extension_retraction_sketch"
+  ],
+  "rationale": "The graph supports the PAO1 PilA/PilB/PilT core using genetic and imaging evidence. The complete PilMNOP/PilQ/PilC assembly platform, purified ATPase mechanisms, regulatory cofactors, and non-PAO1 bacterial or archaeal systems need separate primary-source curation. The broad record definition and mapping status remain unchanged. GO:0071972 was removed because live QuickGO identifies an unrelated peptidoglycan enzyme activity; no exact process identity is forced onto extension-retraction dynamics.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/type_iv_pilus.html#type-iv-pilus-mechanism-scope"
+ },
+ {
   "discussion_id": "catalase-negative-assay-parent-gap",
   "prompt": "Resolve a non-assay parent for negative catalase-test phenotypes before narrowing parent_traits below phenotype.",
   "kind": "CURATION_TODO",
@@ -18486,9 +18524,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 928,
- "total_knowledge_gaps": 583,
- "total_source_entries": 641,
+ "total_discussions": 930,
+ "total_knowledge_gaps": 585,
+ "total_source_entries": 643,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
