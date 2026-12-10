@@ -1,8 +1,9 @@
 identifier: traitmech:000190
 label: lipolysis
-definition: A metabolism in which a microorganism hydrolyzes triacylglycerols into
-  fatty acids and glycerol through lipase-catalyzed ester cleavage.
-definition_source: DOI:10.1186/s12934-020-01428-8
+definition: A metabolism in which a microorganism hydrolyzes ester bonds in triacylglycerols
+  through lipase activity, releasing fatty acids and forming partial glycerides or
+  glycerol.
+definition_source: DOI:10.1111/j.1432-1033.1993.tb18127.x
 trait_category: METABOLISM
 term_kind: CLASS
 mapping_status: PROPOSED
@@ -18,6 +19,11 @@ evidence:
     relevant enzymes
   notes: Gupta et al. review bacterial lipases as microbial enzymes for triacylglycerol
     hydrolysis.
+- reference: DOI:10.1111/j.1432-1033.1993.tb18127.x
+  snippet: active toward p-nitrophenyl esters and triacylglycerides
+  notes: Purified bacterial lipase directly hydrolyzes triacylglycerols. Figure 7
+    shows partial glyceride products, so the definition no longer requires every lipolytic
+    enzyme to release free glycerol.
 discussions:
 - discussion_id: lipolysis-xref-gap
   prompt: Resolve an exact external ontology xref for organism-level microbial lipolysis
@@ -37,10 +43,13 @@ discussions:
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries two general definition snippets for microbial
-    lipases EC 3.1.1.3 (DOI:10.1186/s12934-020-01428-8, DOI:10.1007/s00253-004-1568-8)
-    without a cited canonical example or multi-step catabolic mechanism quotes.
+  - causal_graphs#lipolysis_extracellular_lipa_hydrolysis
+  rationale: 'The LipA graph now has primary secretion and purified-enzyme evidence
+    plus a strain-matched protein and canonical example. The original request also
+    included uptake and complete downstream metabolism: these remain unestablished
+    in the inspected sources. The graph stops at observed partial glycerides and fatty-acid
+    release; do not add glycerol production, transport or growth edges without direct
+    evidence.'
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
@@ -52,6 +61,11 @@ discussions:
       diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme
       quotes and strain-matched UniProtKB protein accessions needed for a connected
       causal graph.
+  - reference: DOI:10.1111/j.1432-1033.1993.tb18127.x
+    supports: PARTIAL
+    snippet: 2-monooleyl glycerol accumulated
+    explanation: Figure 7 establishes a partial-glyceride product; it does not identify
+      a monoacylglycerol-to-glycerol step or uptake machinery.
 curation_history:
 - timestamp: '2026-09-14T21:00:00Z'
   curator: codex
@@ -66,3 +80,165 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (lipolysis-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-10T09:04:24Z'
+  curator: codex
+  action: ADD_SOURCE_BOUNDED_LIPOLYSIS_GRAPH
+  changes: Added primary-source LipA acylglycerol hydrolysis graph, strain-168 canonical
+    and P37957 protein examples, and precise product scope. Refined the definition
+    to include partial glycerides. Retained the open downstream uptake/completion
+    gap.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:224308
+  taxon_label: Bacillus subtilis (strain 168)
+  reference: DOI:10.1016/S0014-5793(01)02665-5
+  note: Wild-type strain 168 secretes LipA in the tested rich and glucose minimal
+    media (Figure 1). Triacylglycerol cleavage and product identities were established
+    with purified LipA from the BCL1051 overproducer in Lesuisse et al. 1993; whole-cell
+    substrate uptake or growth on triolein was not established by these assays.
+causal_graphs:
+- graph_id: lipolysis_extracellular_lipa_hydrolysis
+  title: Extracellular LipA-mediated acylglycerol hydrolysis
+  description: A source-bounded bacterial lipase example links triacylglycerol substrate
+    cleavage to fatty acids and partial glycerides.
+  scope_status: MECHANISTIC
+  scope_notes: Representative B. subtilis 168 LipA branch, with biochemical purification
+    from its BCL1051 overproducer. Native secretion and purified-enzyme catalysis
+    are separate experimental evidence tiers. The aggregate product edges do not imply
+    a one-step stoichiometry, universal positional specificity, complete glycerol
+    release, substrate uptake or growth on lipids. Other microbial lipases and intracellular
+    lipid mobilization may use different machinery.
+  nodes:
+  - node_id: lipolysis_trait
+    label: lipolysis
+    node_type: TRAIT
+    description: Microbial capacity for lipase-mediated triacylglycerol ester hydrolysis.
+    grounding: traitmech:000190
+  - node_id: extracellular_acylglycerol_hydrolysis
+    label: extracellular acylglycerol hydrolysis
+    node_type: BIOLOGICAL_PROCESS
+    description: Aggregate LipA-mediated ester cleavage, including partial glyceride
+      products measured over time. Output edges describe the product mixture, not
+      a balanced single reaction or complete conversion to glycerol.
+  - node_id: triacylglycerol_lipase
+    label: triacylglycerol lipase
+    node_type: GENE_OR_PROTEIN
+    description: Enzyme function exemplified by secreted B. subtilis LipA/EstA. GO
+      grounds the triacylglycerol-cleaving activity; the source experiment also follows
+      subsequent partial-glyceride formation.
+    gene_symbols:
+    - lipA
+    - estA
+    protein_examples:
+    - uniprot_id: UniProtKB:P37957
+      protein_label: Lipase EstA
+      gene_symbol: estA
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      proteome_id: UP000001570
+      retrieved_on: '2026-12-10'
+      entry_version: 161
+      sequence_version: 2
+      role: LipA/EstA of B. subtilis 168; the biochemical preparation used the overproducing
+        derivative BCL1051. This is the native lipase sequence, not a LipB variant.
+      evidence:
+      - reference: DOI:10.1111/j.1432-1033.1993.tb18127.x
+        snippet: active toward p-nitrophenyl esters and triacylglycerides
+        notes: 'Abstract and Methods, pp. 155-156: purified extracellular LipA from
+          BCL1051; UniProt links the strain-168 lip gene M74010/AAA22574.1 and this
+          characterization to P37957.'
+      - reference: DOI:10.1006/jmbi.2001.4659
+        snippet: Ser77, Asp133 and His156 are arranged
+        notes: 'Results, p. 217, catalytic triad: the structure places these mature-protein
+          residues together. Numbering excludes the signal peptide; this is structural
+          evidence, not a new mutagenesis result.'
+    grounding: GO:0004806
+  - node_id: triacylglycerol
+    label: triglyceride
+    node_type: CHEMICAL
+    description: Substrate class; the product-identification experiment uses trioleyl
+      glycerol.
+    grounding: CHEBI:17855
+  - node_id: diacylglycerol
+    label: diglyceride
+    node_type: CHEMICAL
+    description: Partial hydrolysis products; predominantly 1,2(2,3)-dioleyl glycerol
+      in the representative experiment.
+    grounding: CHEBI:18035
+  - node_id: monoacylglycerol
+    label: monoacylglycerol
+    node_type: CHEMICAL
+    description: Partial hydrolysis product; 2-monooleyl glycerol accumulates in the
+      representative experiment.
+    grounding: CHEBI:17408
+  - node_id: fatty_acid
+    label: fatty acid
+    node_type: CHEMICAL
+    description: Released acyl chains; oleic acid is the representative trioleyl-glycerol
+      hydrolysis product.
+    grounding: CHEBI:35366
+  edges:
+  - subject: triacylglycerol_lipase
+    predicate: enables
+    predicate_id: biolink:enables
+    object: extracellular_acylglycerol_hydrolysis
+    description: Purified LipA catalyzes acylglycerol ester hydrolysis.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1993.tb18127.x
+      snippet: active toward p-nitrophenyl esters and triacylglycerides
+      notes: Abstract; Table 2 and Figure 7 distinguish synthetic-ester assays from
+        triacylglycerol hydrolysis and product identification.
+  - subject: extracellular_acylglycerol_hydrolysis
+    predicate: has input
+    predicate_id: RO:0002233
+    object: triacylglycerol
+    description: Triacylglycerol supplies esterified fatty-acyl groups.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1993.tb18127.x
+      snippet: Using trioleyl glycerol as substrate
+      notes: 'Abstract and Methods, p. 156: the TLC experiment begins with trioleyl
+        glycerol and purified enzyme.'
+  - subject: extracellular_acylglycerol_hydrolysis
+    predicate: has output
+    predicate_id: RO:0002234
+    object: diacylglycerol
+    description: Partial ester cleavage yields diacylglycerols.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1993.tb18127.x
+      snippet: amount of 1,2(2,3)-dioleyl glycerol
+      notes: 'Results, p. 159 and Figure 7: this positional product predominates over
+        1,3-dioleyl glycerol.'
+  - subject: extracellular_acylglycerol_hydrolysis
+    predicate: has output
+    predicate_id: RO:0002234
+    object: monoacylglycerol
+    description: Further cleavage produces a monoacylglycerol intermediate.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1993.tb18127.x
+      snippet: 2-monooleyl glycerol accumulated
+      notes: Results, p. 159 and Figure 7. Verified visually because PDF text extraction
+        misreads monooleyl. This does not demonstrate subsequent free-glycerol formation.
+  - subject: extracellular_acylglycerol_hydrolysis
+    predicate: has output
+    predicate_id: RO:0002234
+    object: fatty_acid
+    description: Ester cleavage releases fatty acids.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1993.tb18127.x
+      snippet: released fatty acids
+      notes: Enzyme assays, p. 156, measures acid release; Figure 7 identifies the
+        oleic-acid product relative to a standard.
+  - subject: extracellular_acylglycerol_hydrolysis
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: lipolysis_trait
+    description: Secreted lipase activity provides a representative microbial lipolytic
+      capability.
+    evidence:
+    - reference: DOI:10.1016/S0014-5793(01)02665-5
+      snippet: The wild-type strain B. subtilis 168 secretes at least two
+      notes: 'Results section 3.1 and Figure 1: native strain-168 supernatants contain
+        LipA and exhibit extracellular esterase activity. Combined with the purified-LipA
+        triacylglycerol assays, this supports the organismal capability; the supernatant
+        assay alone used p-nitrophenyl palmitate, not triolein.'

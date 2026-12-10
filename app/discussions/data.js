@@ -9734,13 +9734,14 @@ window.searchData = [
   "source_id": "traitmech:000190",
   "source_file": "lipolysis.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#lipolysis_extracellular_lipa_hydrolysis"
   ],
-  "rationale": "The current record carries two general definition snippets for microbial lipases EC 3.1.1.3 (DOI:10.1186/s12934-020-01428-8, DOI:10.1007/s00253-004-1568-8) without a cited canonical example or multi-step catabolic mechanism quotes.",
+  "rationale": "The LipA graph now has primary secretion and purified-enzyme evidence plus a strain-matched protein and canonical example. The original request also included uptake and complete downstream metabolism: these remain unestablished in the inspected sources. The graph stops at observed partial glycerides and fatty-acid release; do not add glycerol production, transport or growth edges without direct evidence.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 2,
   "evidence_refs": [
-   "DOI:10.1186/s12934-020-01428-8"
+   "DOI:10.1186/s12934-020-01428-8",
+   "DOI:10.1111/j.1432-1033.1993.tb18127.x"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/lipolysis.html#lipolysis-causal-graph-source-gap"
