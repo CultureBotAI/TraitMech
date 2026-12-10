@@ -10911,18 +10911,22 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-chlamydospore-function-and-mechanism",
-  "prompt": "Separate morphological identification from survival and regulation.",
+  "prompt": "Resolve downstream morphogenesis and other fungal mechanisms while preserving phenotype boundaries.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal chlamydospore formation",
   "source_id": "traitmech:000658",
   "source_file": "fungal_chlamydospore_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Wall thickening alone does not establish long-term survival, dormancy, infectivity or a dispersal function. Preserve species-, strain-, age- and medium-specific endpoints. Do not require one arrangement, nucleus count, nutrient trigger or illumination regime. The USDA Phytophthora report documents a nonfungal terminology boundary, not additional fungal replication. Formation and later germination are different observations. A causal graph is deferred pending reconciliation of primary perturbations and supplementary strain identities with natural-host provenance and taxon-paired protein accessions. Gene possession alone is not a chlamydospore phenotype. Li et al. (2012), PMID:22932866, report formation inside conidia as well as from hyphae and germ tubes under the tested treatment. Issue #1772 corrected the initial hypha-only restriction; retain formation-site neutrality and do not promote the separately reported chlamydospore-like structures to confirmed chlamydospores.",
+  "attaches_to": [
+   "causal_graphs#chlamydospore_candida_regulation"
+  ],
+  "rationale": "The added Candida graph resolves a bounded genetic mechanism using primary perturbations, supplementary strain identities and four native protein references. RME1 RNA, protein fusion localization, promoter reporters, ChIP association and morphology remain distinct. Sfl1/Ndt80 RNA effects are conditional and do not establish direct promoter binding. Rme1-dependent marker expression does not show that each marker is necessary for wall formation. The Nrg1 branch combines controlled expression/promoter comparisons with deletion phenotypes while retaining donor-host distinctions, background differences and medium-specific exceptions. Positive RME1 feedback is supported by separate reporter experiments but is not expanded into a complete molecular feedback model here. Downstream wall synthesis, environmental sensing and additional fungal lineages require further primary evidence. Formation, later germination and survival remain different observations. Preserve the conidial-route correction from issue1772, the existing Candida dubliniensis natural-isolate example and the nonfungal Phytophthora boundary. No universal nutrient trigger, illumination regime, durable dormancy or infectivity is inferred.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-020-20010-9"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_chlamydospore_formation.html#fungal-chlamydospore-function-and-mechanism"
  },
