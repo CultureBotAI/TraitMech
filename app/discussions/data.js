@@ -9476,6 +9476,27 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/complete_ammonia_oxidation.html#complete-ammonia-oxidation-protein-example-gap"
  },
  {
+  "discussion_id": "complete-ammonia-oxidation-comammox-intermediate-enzymology",
+  "prompt": "Resolve comammox HAO products and the NO-to-nitrite catalyst before adding individual catalytic edges.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "complete ammonia oxidation",
+  "source_id": "traitmech:000187",
+  "source_file": "complete_ammonia_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#complete_ammonia_oxidation_comammox_sketch"
+  ],
+  "rationale": "Kits et al. 2019 infers a likely NO-forming comammox HAO from homology and reports NO-scavenger sensitivity, but explicitly calls for protein characterization. PTIO inhibition has alternative cytotoxic explanations. The present graph therefore retains an aggregate ammonia-to-nitrite process and does not assign a direct HAO product or invent a nitric oxide oxidoreductase accession. This limitation applies to the representative Nitrospira branch, not to every nitrification lineage.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-019-09790-x"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/complete_ammonia_oxidation.html#complete-ammonia-oxidation-comammox-intermediate-enzymology"
+ },
+ {
   "discussion_id": "dark-hydrogen-oxidation-causal-graph-source-gap",
   "prompt": "Add primary literature evidence for uptake [NiFe]-hydrogenase catalysis, terminal electron-acceptor coupling, and a strain-matched canonical example before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
@@ -9840,13 +9861,13 @@ window.searchData = [
   "discussion_id": "nitrification-causal-graph-source-gap",
   "prompt": "Add a second independent evidence snippet covering ammonia monooxygenase / hydroxylamine oxidoreductase and nitrite oxidoreductase steps plus a strain-matched canonical example before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "nitrification",
   "source_id": "METPO:1005001",
   "source_file": "nitrification.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#nitrification_coupled_oxidation"
   ],
   "rationale": "The current record carries a single overview snippet (DOI:10.3389/fmicb.2020.01900) describing two-step oxidation of ammonia to nitrite and nitrate; a connected multi-edge graph requires at least two independent verbatim snippets without clause-splitting.",
   "num_experiments": 0,
@@ -9856,6 +9877,27 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/nitrification.html#nitrification-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "nitrification-comammox-intermediate-enzymology",
+  "prompt": "Resolve comammox HAO products and the NO-to-nitrite catalyst before adding individual catalytic edges.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "nitrification",
+  "source_id": "METPO:1005001",
+  "source_file": "nitrification.yaml",
+  "attaches_to": [
+   "causal_graphs#nitrification_coupled_oxidation"
+  ],
+  "rationale": "Kits et al. 2019 infers a likely NO-forming comammox HAO from homology and reports NO-scavenger sensitivity, but explicitly calls for protein characterization. PTIO inhibition has alternative cytotoxic explanations. The present graph therefore retains an aggregate ammonia-to-nitrite process and does not assign a direct HAO product or invent a nitric oxide oxidoreductase accession. This limitation applies to the representative Nitrospira branch, not to every nitrification lineage.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-019-09790-x"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/nitrification.html#nitrification-comammox-intermediate-enzymology"
  },
  {
   "discussion_id": "nitrite-respiration-causal-graph-source-gap",
@@ -18422,8 +18464,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 925,
- "total_knowledge_gaps": 580,
+ "total_discussions": 927,
+ "total_knowledge_gaps": 582,
  "total_source_entries": 640,
  "kinds": [
   "CONTROVERSY",
