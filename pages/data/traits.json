@@ -190365,101 +190365,100 @@
         "reference": "PMID:11029417"
       },
       {
-        "taxon_id": "NCBITaxon:83333",
-        "taxon_label": "Escherichia coli K-12",
-        "note": "Strain-level CheY swimming-motility exemplar.",
-        "reference": "DOI:10.1073/pnas.1000935107"
+        "taxon_id": "NCBITaxon:511145",
+        "taxon_label": "Escherichia coli str. K-12 substr. MG1655",
+        "reference": "DOI:10.1016/j.cell.2010.01.018",
+        "note": "Wild-type E. coli K-12 MG1655 is the parental background identified in Extended Experimental Procedures. Figure 2B and liquid video tracking compare wild-type and engineered derivatives in TB and TB plus 10% Ficoll. Tracks were recorded near the coverslip and are not unrestricted three-dimensional trajectories. This canonical example is the wild type, not a claim that every mutant has the same swimming behavior."
+      },
+      {
+        "taxon_id": "NCBITaxon:208964",
+        "taxon_label": "Pseudomonas aeruginosa PAO1",
+        "reference": "DOI:10.1128/JB.01390-09",
+        "note": "PAO1 ATCC 15692 is the stated wild-type background for extension/retraction mutants and endogenous-locus complementation. The wild-type subsurface twitching phenotype anchors active surface motility; Tala et al. refer to this strain series for direct pilus and displacement imaging."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "motile_energy_dependent_locomotion",
-        "title": "Energy-dependent bacterial locomotion",
-        "description": "Evidence-backed causal sketch linking motile phenotype to metabolic energy, ion motive force, flagella, pili, and directional regulation.",
+        "title": "Representative bacterial propulsion and motor control",
+        "description": "Source-specific bacterial swimming, twitching and gliding branches, with optional control of flagellar rotation.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The taxon-matched protein example anchors one experimentally supported causal branch; it is not presented as a universal mechanism for every taxon or every contextual branch in this graph.",
+        "scope_notes": "Representative mechanisms from distinct experimental systems, not one organism possessing every branch: E. coli flagellar studies, PAO1-derived type IV pilus studies, and F. johnsoniae UW101 gliding. The proton-driven branch does not cover sodium motors or every microbial motility system. CheY-mediated switching regulates movement and is not required for the motile disposition. Genetic complementation, live-cell imaging, biochemical binding and physical-model inference are distinguished per edge; no stator stoichiometry, universal speed law or complete gliding motor architecture is asserted.",
         "nodes": [
           {
             "node_id": "motile_trait",
             "label": "motile",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000702",
-            "description": "Ability to move independently using metabolic energy."
+            "description": "Capacity for independent energy-dependent movement; this parent trait encompasses the representative propulsion processes shown here.",
+            "grounding": "METPO:1000702"
           },
           {
-            "node_id": "metabolic_energy",
-            "label": "metabolic energy",
+            "node_id": "proton_motive_force",
+            "label": "proton motive force",
+            "node_type": "STATE",
+            "description": "Electrochemical proton gradient across the cytoplasmic membrane supplies energy to the representative proton-driven motor. No universal linear speed law is asserted. The existing repository mapping uses the proposed METPO:1007500 identity; its proposal provenance is retained in mappings/node_grounding.tsv.",
+            "grounding": "METPO:1007500"
+          },
+          {
+            "node_id": "mota",
+            "label": "proteobacterial flagellar motor stator protein MotA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "MotA subunit family in the representative E. coli branch; it functions with MotB and the rotor rather than as a complete autonomous motor.",
+            "gene_symbols": [
+              "motA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P09348",
+                "protein_label": "Motility protein A",
+                "gene_symbol": "motA",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 182,
+                "sequence_version": 1,
+                "role": "Native K-12 MotA, represented in the MG1655 background of Boehm et al. The accession is not a G93 or S96 mutant sequence and is not the complete MotAB complex. UniProt taxon 83333 is retained; the canonical organism uses the independently verified MG1655 child taxon 511145.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1016/j.cell.2010.01.018",
+                    "snippet": "Four different suppressor mutations altering two specific residues",
+                    "notes": "Results, MotA suppressor mapping and Figure 2: G93 and S96 variants change swimming in a viscosity-dependent manner. Extended Methods identify MG1655-derived strains; UniProt explicitly links this experiment to K12/MG1655 MotA. The native accession identifies the experimental protein, not a universal mutant effect."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR022522"
+          },
+          {
+            "node_id": "stator_complex",
+            "label": "bacterial-type flagellum stator complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The proton-driven MotA-MotB stator in this branch couples membrane energization to the rotor. GO identifies the complex class, including other ion specificities; this graph does not inherit the legacy A4B2 stoichiometry in the retrieved GO definition or assert a subunit count.",
+            "gene_symbols": [
+              "motA",
+              "motB"
+            ],
+            "grounding": "GO:0120101"
+          },
+          {
+            "node_id": "flagellar_rotation",
+            "label": "flagellar motor rotation",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Energy generated by cellular metabolism and converted into ion gradients or ATP-dependent movement."
+            "description": "Stator-dependent rotation transmitted through the hook to helical flagellar filaments. Tethered-cell rotation is a motor assay, not by itself proof of free swimming."
           },
           {
-            "node_id": "ion_motive_force",
-            "label": "ion motive force",
+            "node_id": "flagellar_swimming",
+            "label": "bacterial-type flagellum-dependent swimming motility",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Electrochemical gradient used by many motility motors."
-          },
-          {
-            "node_id": "flagellar_motor",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "flagellar motor",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Rotary motor that turns bacterial flagella."
-          },
-          {
-            "node_id": "type_iv_pilus",
-            "label": "type IV pilus",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Pilus machinery that extends, adheres, and retracts.",
-            "grounding": "GO:0044096"
-          },
-          {
-            "node_id": "chemotaxis_signaling",
-            "label": "chemotaxis signaling",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Regulatory system that biases movement toward favorable conditions.",
-            "grounding": "GO:0006935"
-          },
-          {
-            "node_id": "motab_stator",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "MotA-MotB stator complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane-embedded stator complex of the flagellar motor that conducts ions."
-          },
-          {
-            "node_id": "stator_proton_channel",
-            "label": "transmembrane H+ channel activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Proton-conducting channel function of the MotA-MotB stator across the cytoplasmic membrane."
-          },
-          {
-            "node_id": "motor_torque",
-            "label": "flagellar motor torque",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Rotational torque generated by ion flux through the stator acting on the rotor."
-          },
-          {
-            "node_id": "flig_rotor",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FliG rotor protein",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "C-ring rotor protein that electrostatically interacts with the stator to generate torque."
-          },
-          {
-            "node_id": "chea_kinase",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "CheA histidine kinase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Autophosphorylating chemotaxis histidine kinase."
+            "description": "Active liquid translation driven by rotating helical flagellar filaments. AW405 imaging and MG1655-derived liquid tracking establish compatible parts of this representative mechanism in distinct experimental backgrounds.",
+            "grounding": "GO:0071977"
           },
           {
             "node_id": "chey_response_regulator",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
+            "grounding_notes": "The node denotes CheY, not every response regulator or receiver-domain protein. Live P0AE67 cross-references identify broader receiver/signal-transduction families; those are not adopted as exact CheY family identities.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P0AE67",
@@ -190469,22 +190468,22 @@
                 "taxon_label": "Escherichia coli K-12",
                 "entry_status": "REVIEWED",
                 "proteome_id": "UP000000625",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 161,
+                "retrieved_on": "2026-12-10",
+                "entry_version": 162,
                 "sequence_version": 2,
-                "role": "Phosphorylated CheY binds the E. coli flagellar switch and changes motor rotation during swimming.",
+                "role": "Native K-12 CheY identity. Sarkar et al. test engineered FliM1-34-CheY constructs in RP3098 and FliM variants in DFB228; this accession is not a fusion or mutant sequence, and these strains are not equated with the separate MG1655 propulsion exemplar.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1073/pnas.1000935107",
-                    "snippet": "CheY binds to the rotor protein FliN",
-                    "notes": "The cited source supports the represented protein-to-trait branch; UniProt verifies this current strain-matched protein entry."
+                    "snippet": "swam smoothly in liquid media",
+                    "notes": "Results distinguish liquid swimming from loss of normal switching. Binding assays use the FliM1-34-CheY fusion in RP3098; motor/behavior assays use DFB228 complemented with FliM variants. UniProt grounds native CheY identity but does not prove the fusion sequence or an exact source-strain match."
                   }
                 ]
               }
             ],
             "label": "CheY response regulator",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Response regulator that, when phosphorylated, binds the flagellar switch."
+            "description": "CheY response regulator; the phosphorylated form participates in switch-complex binding and changes motor direction. The native protein example is not the FliM1-34-CheY fusion used in the binding experiment."
           },
           {
             "node_id": "flagellar_c_ring",
@@ -190492,23 +190491,44 @@
             "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
             "label": "flagellar C-ring switch complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Switch complex (FliM/FliN/FliG) that controls direction of motor rotation."
+            "description": "FliG/FliM/FliN switch assembly that controls the direction of flagellar rotation; it is downstream of CheY input, not a generator of upstream chemotaxis signaling."
           },
           {
             "node_id": "pilb_atpase",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "PilB extension ATPase",
+            "label": "type IV-A pilus assembly ATPase PilB family",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "ATPase that powers type IV pilus extension/assembly."
+            "description": "PilB extension motor. PAO1 deletion and endogenous-locus complementation support its role in pilus extension; this graph does not treat that genetic experiment as a purified ATP-hydrolysis assay.",
+            "grounding": "InterPro:IPR013374"
           },
           {
             "node_id": "pilt_atpase",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
+            "grounding_notes": "The node is PilT, not the combined PilT/PilU group or the broader type-II-secretion ATPase superfamily present in its live InterPro cross-references. The native PAO1 accession is a protein example, not the family identity.",
             "label": "PilT retraction ATPase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "ATPase that powers type IV pilus retraction/disassembly."
+            "description": "PilT retraction motor. Live imaging of PAO1-derived mutants supports retraction in the tested conditions; PilU has a context-dependent contribution under higher load and is not declared dispensable in every twitching assay.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P24559",
+                "protein_label": "Type IV pilus retraction ATPase PilT",
+                "gene_symbol": "pilT",
+                "taxon_id": "NCBITaxon:208964",
+                "taxon_label": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002438",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 149,
+                "sequence_version": 1,
+                "role": "Native PAO1 PilT, matching the ATCC 15692 background in Bertrand et al. and the strain series referenced by Tala et al.; not the deleted allele or an assertion that PilU is unnecessary under all loads.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41564-019-0378-9",
+                    "snippet": "could not retract",
+                    "notes": "Results/Figure 3: pilT-fliC- cells fail to retract within the imaging timescale. The strain series is traced through Methods reference 20 to Bertrand et al., whose Methods identify PAO1 ATCC 15692. UniProt verifies the native protein identity."
+                  }
+                ]
+              }
+            ]
           },
           {
             "node_id": "t4p_extension",
@@ -190520,7 +190540,7 @@
             "node_id": "t4p_retraction",
             "label": "type IV pilus retraction",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Disassembly-driven shortening of the type IV pilus."
+            "description": "Shortening of a type IV pilus; productive cell displacement requires its mechanical attachment to a substrate."
           },
           {
             "node_id": "twitching_motility",
@@ -190533,262 +190553,250 @@
             "node_id": "sprb_adhesin_movement",
             "label": "SprB adhesin surface movement",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Movement of the SprB cell-surface adhesin along the outer membrane."
+            "description": "Movement of cell-surface SprB in F. johnsoniae UW101; fluorescence tracks and perturbations support the branch, while the exact helical track geometry is a model."
           },
           {
             "node_id": "gliding_motility",
             "label": "gliding motility",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Non-flagellar surface motility driven by adhesin surface movement."
+            "description": "F. johnsoniae surface translation coupled to moving adhesins and substrate attachment; not a universal mechanism for all organisms called gliding."
+          },
+          {
+            "node_id": "pilus_surface_attachment",
+            "label": "type IV pilus tip attachment to surface",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Observed pilus-tip attachment to glass before productive retraction; this is a surface interaction even when the surrounding medium is liquid."
           }
         ],
         "edges": [
           {
-            "subject": "metabolic_energy",
-            "predicate": "generates",
-            "object": "ion_motive_force",
-            "description": "Metabolism supports ion gradients that can power motility.",
+            "subject": "mota",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "stator_complex",
+            "description": "MotA is a constituent of the bacterial flagellar stator, not an accession standing in for the entire complex.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2021.659464",
-                "snippet": "ion motive force powering the bacterial flagellar motor",
-                "notes": "Supports energy transduction from ion gradients into motor function."
-              }
-            ],
-            "predicate_id": "biolink:produces"
-          },
-          {
-            "subject": "ion_motive_force",
-            "predicate": "powers",
-            "object": "flagellar_motor",
-            "description": "Ion motive force powers rotation of the flagellar motor.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2021.659464",
-                "snippet": "The Dynamic Ion Motive Force Powering",
-                "notes": "Review directly addresses ion motive force powering flagellar motors."
-              }
-            ],
-            "predicate_id": "METPO:2007900"
-          },
-          {
-            "subject": "flagellar_motor",
-            "predicate": "confers",
-            "object": "motile_trait",
-            "description": "Flagellar rotation enables independent bacterial movement.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/biom9070279",
-                "snippet": "responsible for motility",
-                "notes": "Supports flagella-driven motility."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "type_iv_pilus",
-            "predicate": "confers",
-            "object": "motile_trait",
-            "description": "Type IV pilus extension and retraction enable surface motility.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41579-019-0195-4",
-                "snippet": "enable T4P to perform",
-                "notes": "Supports pilus-mediated twitching and related motility functions."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "chemotaxis_signaling",
-            "predicate": "directs",
-            "object": "motile_trait",
-            "description": "Chemotaxis signaling regulates motility direction in response to environmental changes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/biom9070279",
-                "snippet": "migrate towards more desirable environments",
-                "notes": "Supports chemotaxis regulation of motile behavior."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "motab_stator",
-            "predicate": "acts as",
-            "object": "stator_proton_channel",
-            "description": "The MotA-MotB stator acts as a transmembrane H+ channel.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/biom14121488",
-                "notes": "it can act as a transmembrane H+ channel"
+                "reference": "DOI:10.1038/s41564-020-0788-8",
+                "snippet": "five copies of MotA fully enclosing the TMHs",
+                "notes": "Stator architecture Results and Figure 2 directly resolve MotA with MotB in V. mimicus, C. sporogenes and B. subtilis complexes. This supports subunit membership; no E. coli-specific stoichiometry or K-12 identity is inferred from the separate strain-W constructs."
               }
             ]
           },
           {
-            "subject": "stator_proton_channel",
-            "predicate": "generates",
-            "object": "motor_torque",
-            "description": "H+ flux through the stator generates torque via electrostatic interaction with FliG.",
+            "subject": "proton_motive_force",
+            "predicate": "powers",
+            "predicate_id": "METPO:2007900",
+            "object": "stator_complex",
+            "description": "Membrane energization supplies the representative proton-driven stator/motor system.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/biom14121488",
-                "notes": "conducts H+ through the channel to generate torque by electrostatic interactions between MotA and FliG"
-              }
-            ],
-            "predicate_id": "biolink:produces"
-          },
-          {
-            "subject": "motor_torque",
-            "predicate": "acts on",
-            "object": "flig_rotor",
-            "description": "Torque is generated by electrostatic interaction between the stator and the FliG rotor.",
-            "evidence": [
+                "reference": "DOI:10.1073/pnas.1533395100",
+                "snippet": "both motors slowed down",
+                "notes": "Methods and Figure 2: E. coli KAF95 cells with sheared sticky filaments were tethered to glass and beads; azide or CCCP induced de-energization and reduced rotation. This demonstrates energetic dependence of the motor system, not an isolated-stator proton-flux measurement or free-swimming phenotype. Stator identity is supplied by the separate structural and MotA experiments."
+              },
               {
-                "reference": "DOI:10.3390/biom14121488",
-                "notes": "electrostatic interactions between MotA and FliG generate torque on the rotor"
+                "reference": "DOI:10.1038/s41564-020-0788-8",
+                "snippet": "couple ion flow across the cytoplasmic membrane to torque generation",
+                "notes": "Abstract provides the established stator-level coupling context for the primary structural results. Combined with the separate motor de-energization experiment; no new isolated-stator flux assay is claimed."
               }
             ]
           },
           {
-            "subject": "motor_torque",
-            "predicate": "powers",
-            "object": "flagellar_motor",
-            "description": "Torque generation drives rotation of the flagellar motor.",
+            "subject": "stator_complex",
+            "predicate": "enables",
+            "predicate_id": "biolink:enables",
+            "object": "flagellar_rotation",
+            "description": "The MotA-containing stator is required for active rotation in the tested bacterial background.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/biom14121488",
-                "notes": "a membrane-embedded rotary motor fueled by an ion motive force across the cytoplasmic membrane"
+                "reference": "DOI:10.1016/j.cell.2010.01.018",
+                "snippet": "showed no actively rotating cells",
+                "notes": "Results, Figure 4A: the delta-yhjH delta-motA strain lacks active tethered-cell rotation while passive rotation remains possible. This perturbation supports the stator contribution, not sufficiency of MotA alone or equivalence of passive rotation to swimming."
               }
-            ],
-            "predicate_id": "METPO:2007900"
+            ]
           },
           {
-            "subject": "chea_kinase",
-            "predicate": "phosphorylates",
-            "object": "chey_response_regulator",
-            "description": "Phosphorylated CheA transfers phosphate to the response regulator CheY.",
+            "subject": "flagellar_rotation",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "flagellar_swimming",
+            "description": "Rotating helical filaments generate propulsion through liquid in the representative peritrichous bacterium.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/biom14121488",
-                "notes": "Phosphorylated CheA transfers its phosphate group to a response regulator called CheY"
+                "reference": "DOI:10.1128/JB.01501-06",
+                "snippet": "their filaments form bundles that drive the cells forward",
+                "notes": "Abstract, Methods and Results with Figures 1-3/Table 1: Cy3-labeled E. coli AW405 cells were imaged at 500 frames/s in motility buffer with or without methylcellulose. Bundle rotation and cell translation were measured in free-swimming cells. Quantitative torque estimates rely on hydrodynamic modeling and are not encoded as direct measurements here."
+              }
+            ]
+          },
+          {
+            "subject": "flagellar_swimming",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "motile_trait",
+            "description": "Observed active liquid propulsion is one realization of the broader motile disposition.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cell.2010.01.018",
+                "snippet": "swimming speeds of individual cells",
+                "notes": "Results and Figure 2B use video tracking in liquid TB, with a separate 10% Ficoll condition. The wild-type MG1655 background swims; mutant effects depend on assay viscosity. Soft-agar colony spreading is not used as a substitute for these liquid observations."
               }
             ]
           },
           {
             "subject": "chey_response_regulator",
             "predicate": "binds",
+            "predicate_id": "biolink:physically_interacts_with",
             "object": "flagellar_c_ring",
-            "description": "Phosphorylated CheY binds the C-ring switch complex to control rotation direction.",
+            "description": "Phosphorylated CheY interacts with switch components; FliM capture conditions the subsequent FliN interaction.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/biom14121488",
-                "notes": "Phosphorylated CheY (CheY-P) binds to the C-ring"
+                "reference": "DOI:10.1073/pnas.1000935107",
+                "snippet": "occupied by the N-terminal segment of FliM",
+                "notes": "Results/Figures 2-3: phosphorylation-dependent FliM1-34-CheY/GST-FliN pull-down, D57A control and FliM mutations. Native CheY is not interchangeable with the fusion; absence of binding in a stringent assay is not proof of no in vivo interaction."
               }
             ]
           },
           {
             "subject": "flagellar_c_ring",
             "predicate": "regulates",
-            "object": "chemotaxis_signaling",
-            "description": "CheY-P binding to the C-ring switches motor rotation direction, implementing chemotactic responses.",
+            "predicate_id": "RO:0002211",
+            "object": "flagellar_rotation",
+            "description": "The switch assembly regulates rotation direction; it does not cause upstream chemotaxis signaling.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/biom14121488",
-                "notes": "allowing the motor to switch the direction of rotation from CCW to CW"
+                "reference": "DOI:10.1073/pnas.1000935107",
+                "snippet": "the motors rotated exclusively CCW in a tethering experiment",
+                "notes": "Results/Figure 3: E10W FliM in complemented DFB228 retains smooth liquid swimming but loses normal direction switching; the corresponding binding perturbation supplies mechanistic support. Soft-agar migration, tethered rotation and liquid swimming are separate observations."
               }
-            ],
-            "predicate_id": "RO:0002211"
+            ]
           },
           {
             "subject": "pilb_atpase",
-            "predicate": "promotes",
+            "predicate": "enables",
+            "predicate_id": "biolink:enables",
             "object": "t4p_extension",
-            "description": "PilB ATPase powers type IV pilus extension/assembly.",
+            "description": "PilB supports pilus extension in the tested PAO1 background.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/msphere.00390-24",
-                "notes": "PilB (extension ATPase)"
+                "reference": "DOI:10.1128/JB.01390-09",
+                "snippet": "the \u0394pilB mutant lacked surface pili",
+                "notes": "Results/Figure 2: in-frame deletion and endogenous-locus complementation, sheared-surface pilin immunoblot, phage sensitivity and subsurface twitching assays. Residual colony zones in non-twitching mutants reflect growth. This is genetic/assembly evidence, not direct ATP turnover."
               }
-            ],
-            "predicate_id": "RO:0002213"
+            ]
           },
           {
             "subject": "pilt_atpase",
-            "predicate": "promotes",
+            "predicate": "enables",
+            "predicate_id": "biolink:enables",
             "object": "t4p_retraction",
-            "description": "PilT ATPase powers type IV pilus retraction/disassembly.",
+            "description": "PilT supports retraction of type IV pili.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/msphere.00390-24",
-                "notes": "PilT (retraction ATPase)"
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "could not retract on the timescales of our visualizations",
+                "notes": "Results/Figure 3: pilT-fliC- cells lack observed retraction, whereas pilU-fliC- cells still retract and displace along glass in liquid. Strains trace to the PAO1 series in Bertrand et al.; high-friction agar assays differ."
               }
-            ],
-            "predicate_id": "RO:0002213"
+            ]
           },
           {
             "subject": "t4p_extension",
-            "predicate": "enables",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
             "object": "twitching_motility",
-            "description": "Cycles of T4P extension and retraction power twitching surface motility.",
+            "description": "Pilus extension supplies the extracellular filament used in subsequent attached retraction.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/msphere.00390-24",
-                "notes": "recurrent cycles of T4P assembly (extension) and disassembly (retraction) power surface movement"
+                "reference": "DOI:10.1128/JB.01390-09",
+                "snippet": "could be complemented by reintroduction of each of the genes",
+                "notes": "Results/Figure 2: chromosomal restoration of the deleted extension genes restores these phenotypes. An extended pilus alone is not sufficient for displacement; attachment and retraction are separately represented."
               }
-            ],
-            "predicate_id": "RO:0002327"
+            ]
+          },
+          {
+            "subject": "pilus_surface_attachment",
+            "predicate": "stimulates",
+            "predicate_id": "RO:0002213",
+            "object": "t4p_retraction",
+            "description": "In the imaging assay, retraction usually follows contact of the pilus tip with glass.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "TFP attachment stimulates retraction",
+                "notes": "Results/Figure 4: directly timed attachment/tension events support contact-associated retraction. The molecular identity of a proposed contact sensor is not inferred."
+              }
+            ]
           },
           {
             "subject": "t4p_retraction",
-            "predicate": "enables",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
             "object": "twitching_motility",
-            "description": "Cycles of T4P extension and retraction power twitching surface motility.",
+            "description": "Retraction of an attached pilus produces surface displacement in the tested configuration.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/msphere.00390-24",
-                "notes": "recurrent cycles of T4P assembly (extension) and disassembly (retraction) power surface movement"
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "each retraction generates",
+                "notes": "Results/Figure 3e: displacement per retraction compared between fliC- and pilU-fliC- on glass in liquid. Free solution refers to the surrounding medium; this is surface twitching, not flagellar swimming."
               }
-            ],
-            "predicate_id": "RO:0002327"
+            ]
           },
           {
             "subject": "twitching_motility",
             "predicate": "confers",
+            "predicate_id": "METPO:2007700",
             "object": "motile_trait",
-            "description": "Twitching motility is a form of independent surface movement.",
+            "description": "Observed active surface displacement realizes the motile disposition.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/msphere.00390-24",
-                "notes": "recurrent cycles of T4P assembly and disassembly power surface movement (twitching motility)"
+                "reference": "DOI:10.1038/s41564-019-0378-9",
+                "snippet": "monitoring cell body displacements",
+                "notes": "Results: live-cell iSCAT records repeated extension/retraction with cell-body movement. Wild type and fliC- comparisons support the pilus-driven process; raw movies were not independently reanalyzed."
               }
-            ],
-            "predicate_id": "METPO:2007700"
+            ]
+          },
+          {
+            "subject": "proton_motive_force",
+            "predicate": "enables",
+            "predicate_id": "biolink:enables",
+            "object": "sprb_adhesin_movement",
+            "description": "Membrane energization is required for SprB movement in the tested F. johnsoniae cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1219753110",
+                "snippet": "stopped moving within 3 s after addition of CCCP",
+                "notes": "Results/Figure S7: SprB and cells stop after CCCP and resume after washout; arsenate lowers ATP without an immediate motion effect. This is whole-cell energetic perturbation, not isolation of a particular Gld motor or direct proton-flux measurement."
+              }
+            ]
           },
           {
             "subject": "sprb_adhesin_movement",
-            "predicate": "drives",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
             "object": "gliding_motility",
-            "description": "Movement of the SprB adhesin along the outer membrane drives gliding motility.",
+            "description": "Moving SprB, when coupled to the substrate, supports gliding; SprB motion alone is not sufficient.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/jb.00068-24",
-                "notes": "gliding... is driven by the surface movement of adhesins (notably SprB) along the outer membrane"
+                "reference": "DOI:10.1073/pnas.1219753110",
+                "snippet": "sprB deletion mutant exhibited little net movement",
+                "notes": "Results/Figures 2-4: UW101 live-cell immunofluorescence tracks moving SprB; deletion and antiserum perturb motility/adhesion. SprB also moves in nontranslocating cells, so attachment is essential to the proposed mechanical coupling. Helical-track geometry is an inferred model, not a directly resolved track."
               }
             ]
           },
           {
             "subject": "gliding_motility",
             "predicate": "confers",
+            "predicate_id": "METPO:2007700",
             "object": "motile_trait",
-            "description": "Gliding motility is a non-flagellar mechanism of independent movement.",
+            "description": "Directly observed surface translation realizes the motile disposition in this bacterium.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/jb.00068-24",
-                "notes": "gliding is a form of surface motility driven by adhesin movement"
+                "reference": "DOI:10.1073/pnas.1219753110",
+                "snippet": "moved rapidly on glass surfaces",
+                "notes": "Results and Methods: F. johnsoniae UW101/ATCC 17061, with CJ1922 sprB deletion comparator. This is distinct from F. columnare virulence studies and does not establish a universal gliding mechanism."
               }
-            ],
-            "predicate_id": "METPO:2007700"
+            ]
           }
         ]
       }
@@ -190961,6 +190969,34 @@
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:P0AE67 (160 -> 161 on chey_response_regulator).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T09:45:55Z",
+        "curator": "codex",
+        "action": "REVISE_MOTILITY_CAUSAL_GRAPH",
+        "changes": "Replaced the broad sketch with primary-source bacterial propulsion branches, corrected motor-switch causal direction, typed PMF as a state, distinguished assays and genetic constructs, refreshed CheY identity, and added source-verified MG1655/MotA and PAO1/PilT anchors. Preserved record mapping status and documented remaining mechanism scope.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T09:48:55Z",
+        "curator": "codex",
+        "action": "GROUND_PILB_PROTEIN_FAMILY",
+        "changes": "Replaced the inherited PilB label-only decision with the live-verified InterPro:IPR013374 type IV-A pilus assembly ATPase family, matching the representative PAO1 branch. Family identity is distinct from an organism-specific accession and from the broader GspE superfamily.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "motile-mechanism-scope",
+        "prompt": "Extend source-bounded motility mechanisms without conflating propulsion and regulation.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The revised graph supports representative bacterial swimming, PAO1-derived twitching and UW101 gliding. It replaces the reversed switch-to-chemotaxis edge and removes unsupported precision about generic metabolic-energy, stator-channel/torque and CheA steps from this synthesis. Those finer steps, sodium-driven motors, other gliding systems, archaella and microbial eukaryotic propulsion require their own source-specific curation. Older examples and the broad definition are retained as context, not claimed as newly reviewed here.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "attaches_to": [
+          "causal_graphs#motile_energy_dependent_locomotion"
+        ]
       }
     ]
   },
@@ -204172,8 +204208,8 @@
                 "taxon_label": "Pseudomonas aeruginosa PAO1",
                 "entry_status": "REVIEWED",
                 "proteome_id": "UP000002438",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 148,
+                "retrieved_on": "2026-12-10",
+                "entry_version": 149,
                 "sequence_version": 1,
                 "role": "PAO1 PilT powers type-IV-pilus retraction that pulls the cell across a surface.",
                 "evidence": [
@@ -204431,6 +204467,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1146/annurev.micro.56.012302.160938 (Mattick 2002 Europe PMC abstract, ACT-C10S4-DEF-SRC-014) to record-level evidence[0] to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-014 in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T09:50:33Z",
+        "curator": "codex",
+        "action": "REFRESH_UNIPROT_ENTRY_VERSION",
+        "changes": "Refreshed P24559 annotation version 148 to 149 and retrieval date after the selected live accession audit exposed this stale use. Primary accession, taxon, sequence version and proteome were verified unchanged. No mechanistic evidence or graph claim was changed or newly scientifically reviewed.",
         "llm_assisted": true
       }
     ]
@@ -221722,8 +221765,8 @@
                 "taxon_label": "Escherichia coli K-12",
                 "entry_status": "REVIEWED",
                 "proteome_id": "UP000000625",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 161,
+                "retrieved_on": "2026-12-10",
+                "entry_version": 162,
                 "sequence_version": 2,
                 "role": "Phosphorylated CheY binds the E. coli flagellar switch and raises the probability of clockwise motor rotation.",
                 "evidence": [
@@ -221995,6 +222038,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1038/nrm1524 (Wadhams & Armitage 2004, PMID:15573139) to record-level evidence[0] to match definition_source (Cycle 9 Stage 5 remediation of F-C9S4-DEF-SRC-003 in group G-C9S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T09:50:33Z",
+        "curator": "codex",
+        "action": "REFRESH_UNIPROT_ENTRY_VERSION",
+        "changes": "Refreshed P0AE67 annotation version 161 to 162 and retrieval date after the selected live accession audit exposed this stale use. Primary accession, taxon, sequence version and proteome were verified unchanged. No mechanistic evidence or graph claim was changed or newly scientifically reviewed.",
         "llm_assisted": true
       }
     ]

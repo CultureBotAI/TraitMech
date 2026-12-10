@@ -11333,6 +11333,25 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/microbial_haustorium_formation.html#microbial-haustorium-formation-and-function"
  },
  {
+  "discussion_id": "motile-mechanism-scope",
+  "prompt": "Extend source-bounded motility mechanisms without conflating propulsion and regulation.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "motile",
+  "source_id": "METPO:1000702",
+  "source_file": "motile.yaml",
+  "attaches_to": [
+   "causal_graphs#motile_energy_dependent_locomotion"
+  ],
+  "rationale": "The revised graph supports representative bacterial swimming, PAO1-derived twitching and UW101 gliding. It replaces the reversed switch-to-chemotaxis edge and removes unsupported precision about generic metabolic-energy, stator-channel/torque and CheA steps from this synthesis. Those finer steps, sodium-driven motors, other gliding systems, archaella and microbial eukaryotic propulsion require their own source-specific curation. Older examples and the broad definition are retained as context, not claimed as newly reviewed here.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/motile.html#motile-mechanism-scope"
+ },
+ {
   "discussion_id": "necridium-formation-scope",
   "prompt": "Review a closer parent and separation-cell terminology.",
   "kind": "CURATION_TODO",
@@ -18467,9 +18486,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 927,
- "total_knowledge_gaps": 582,
- "total_source_entries": 640,
+ "total_discussions": 928,
+ "total_knowledge_gaps": 583,
+ "total_source_entries": 641,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
