@@ -29,35 +29,52 @@ canonical_examples:
     in microfluidic gradients (Figures 1C and 2D-E; Methods: Strains and plasmids).
     It is not the engineered VS223 FRET reporter or the MG1655 growth assay.'
 causal_graphs:
-- graph_id: thermotaxis_tar_response
-  title: Tar-mediated control of thermal migration
-  description: A receptor-modification-dependent thermal response changes swimming
-    bias and realizes thermotaxis.
+- graph_id: thermotaxis_receptor_pathway_motor_response
+  title: Conditional Tar/Tsr pathway responses and motor control in thermotaxis
+  description: Representative E. coli experiments connect Tar/Tsr-dependent thermal
+    pathway responses, condition-dependent motor switching and separately measured
+    migration in temperature gradients.
   scope_status: MECHANISTIC
-  scope_notes: The E. coli Tar-mediated arm, not a universal microbial mechanism or
-    a complete Tar/Tsr accumulation model. Engineered receptor experiments establish
-    the Tar transitions. Interplay with Tsr and chemical adaptation changes the intact-cell
-    response.
+  scope_notes: Representative E. coli experiments combine Paulick et al. 2017 FRET,
+    receptor-expression and microfluidic assays with Paster and Ryu 2008 tethered-cell
+    motor measurements. The link from motor control to spatial migration is a mechanism
+    inference joining these complementary assays, not a direct same-cell mediation
+    test. VS223 is an engineered cheY-cheZ/flgM deletion FRET reporter called wild
+    type in the paper; receptor-only VS181 plasmid strains, AW405 behavioral cells
+    and MG1655 growth cultures are distinct. The FRET ratio reports phosphorylation-dependent
+    CheY/CheZ interaction as a proxy for pathway kinase activity, with direct fluorophore-temperature
+    effects controlled by cheA deletion. The graph does not turn the FRET baseline
+    into signaling or assert every intermediate phosphotransfer reaction was directly
+    measured. Thermal response direction depends on ambient temperature, chemical
+    adaptation, receptor composition and assay history. Buffer-adapted cells remain
+    warm-seeking in the Paulick flow assay; high ligand stimulation can suppress or
+    invert responses. Asymmetric ligand stimulation produces crossover and intermediate
+    accumulation in tested mixed-receptor cells. Single-receptor strains show ligand-dependent
+    inversion without the same temperature crossover. Paster assay-specific inversion
+    and Paulick findings retain their separate contexts; residual chemical stimulation
+    is a proposed reconciliation, not a proven correction. Methylation shifts were
+    measured, but the saturation/imperfect-adaptation model is not encoded as a demonstrated
+    molecular chain. No universal preferred temperature, direct motor-heating mechanism,
+    growth optimum, passive thermophoresis or complete microbial thermosensing pathway
+    is claimed.
   nodes:
-  - node_id: thermotaxis_temperature_change
-    label: temperature change during movement
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Temporal thermal stimulus encountered in a spatial gradient.
-  - node_id: thermotaxis_tar_modification
-    label: Tar covalent modification state
-    node_type: STATE
-    description: Deamidation and methylation of Tar adaptation sites; unprocessed,
-      unmethylated and heavily methylated forms differ.
+  - node_id: thermotaxis_trait
+    label: thermotaxis
+    node_type: TRAIT
+    description: Organism-level disposition for temperature-guided active movement.
+    grounding: traitmech:000580
   - node_id: thermotaxis_tar_receptor
-    label: Tar aspartate chemoreceptor
+    label: Tar chemoreceptor
     node_type: GENE_OR_PROTEIN
+    description: The named full-length chemoreceptor contributes to the temperature
+      response of the represented E. coli signaling pathway.
     gene_symbols:
     - tar
-    description: The full-length Tar receptor, including its thermal signaling role.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: InterPro IPR003122 resolves to a Tar-related ligand-binding domain,
-      not the full receptor; IPR004090 covers the broader MCP family. Neither is an
-      exact whole-Tar grounding. The reviewed K-12 protein remains an instance example.
+    grounding_notes: The inspected IPR004090 family includes Tar, Tsr, Trg, Tap and
+      related receptors and is broader than the named receptor. Shared HAMP, signaling
+      and ligand-binding domains do not denote the whole named protein. No exact narrower
+      identifier is asserted from the inspected candidates.
     protein_examples:
     - uniprot_id: UniProtKB:P07017
       protein_label: Methyl-accepting chemotaxis protein II
@@ -65,89 +82,205 @@ causal_graphs:
       taxon_id: NCBITaxon:83333
       taxon_label: Escherichia coli K-12
       entry_status: REVIEWED
-      retrieved_on: '2026-10-03'
-      entry_version: 208
+      proteome_id: UP000000625
+      retrieved_on: '2026-12-10'
+      entry_version: 209
       sequence_version: 2
-      role: Tar component of the K-12 thermal response; not the entire receptor array.
+      role: Native K-12 reference for Tar. It is not an asserted exact sequence match
+        to every RP437-derived reporter, AW405 behavioral strain, plasmid-expressed
+        receptor or modification-site construct. The canonical example describes AW405
+        migration, not the FRET reporter.
       evidence:
       - reference: DOI:10.7554/eLife.26607
         snippet: both Tar- and Tsr-only cells exhibited thermophilic responses
-        notes: Results, Figure 3A and Methods identify K-12 Tar-only receptor experiments;
-          UniProt verifies protein identity.
-  - node_id: thermotaxis_swimming_control
-    label: thermal control of run-and-tumble bias
+        notes: Original Figure 3 and strain/plasmid Methods support the receptor role.
+          Receptorless VS181 carrying plasmid receptors and the fluorescent reporter
+          is distinct from AW405 behavior and MG1655 growth. Individual UniProt responses
+          verify native reference identity and versions.
+  - node_id: thermotaxis_tsr_receptor
+    label: Tsr chemoreceptor
+    node_type: GENE_OR_PROTEIN
+    description: The named full-length chemoreceptor contributes to the temperature
+      response of the represented E. coli signaling pathway.
+    gene_symbols:
+    - tsr
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The inspected IPR004090 family includes Tar, Tsr, Trg, Tap and
+      related receptors and is broader than the named receptor. Shared HAMP, signaling
+      and ligand-binding domains do not denote the whole named protein. No exact narrower
+      identifier is asserted from the inspected candidates.
+    protein_examples:
+    - uniprot_id: UniProtKB:P02942
+      protein_label: Methyl-accepting chemotaxis protein I
+      gene_symbol: tsr
+      taxon_id: NCBITaxon:83333
+      taxon_label: Escherichia coli K-12
+      entry_status: REVIEWED
+      proteome_id: UP000000625
+      retrieved_on: '2026-12-10'
+      entry_version: 210
+      sequence_version: 2
+      role: Native K-12 reference for Tsr. It is not an asserted exact sequence match
+        to every RP437-derived reporter, AW405 behavioral strain, plasmid-expressed
+        receptor or modification-site construct. The canonical example describes AW405
+        migration, not the FRET reporter.
+      evidence:
+      - reference: DOI:10.7554/eLife.26607
+        snippet: both Tar- and Tsr-only cells exhibited thermophilic responses
+        notes: Original Figure 3 and strain/plasmid Methods support the receptor role.
+          Receptorless VS181 carrying plasmid receptors and the fluorescent reporter
+          is distinct from AW405 behavior and MG1655 growth. Individual UniProt responses
+          verify native reference identity and versions.
+  - node_id: thermotaxis_temperature_change
+    label: temporal temperature change
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Measured step or impulse in temperature; cells can encounter temporal
+      changes while moving in a spatial gradient.
+  - node_id: thermotaxis_ligand_adaptation
+    label: prior exposure to receptor ligands
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The tested MeAsp and serine concentrations and adaptation conditions,
+      not a pure isolated methylation-state intervention.
+  - node_id: thermotaxis_pathway_response
+    label: chemotaxis-pathway response to temperature
     node_type: BIOLOGICAL_PROCESS
-    description: Receptor signaling changes smooth-swimming versus tumbling; this
-      is not merely a change in swimming speed.
+    description: Temperature-dependent pathway output monitored by the CheY/CheZ FRET
+      reporter. This aggregate process does not resolve every receptor, kinase, phosphatase
+      or adaptation reaction.
+  - node_id: thermotaxis_motor_bias
+    label: thermal control of flagellar motor switching
+    node_type: BIOLOGICAL_PROCESS
+    description: Condition-dependent changes in clockwise/counterclockwise motor bias
+      measured in tethered cells; an output distinct from swimming speed or spatial
+      accumulation.
+  - node_id: thermotaxis_thermal_gradient
+    label: spatial temperature gradient
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The calibrated transverse gradient in the microfluidic behavioral
+      assay.
   - node_id: thermotaxis_migration_process
     label: thermotaxis
     node_type: BIOLOGICAL_PROCESS
+    description: Biased active migration in a spatial temperature gradient under the
+      specified chemical and strain conditions.
     grounding: GO:0043052
-    description: Directed migration in response to a temperature gradient.
-  - node_id: thermotaxis_trait
-    label: thermotaxis
-    node_type: TRAIT
-    grounding: traitmech:000580
-    description: Organism-level disposition for temperature-guided active movement.
   edges:
+  - subject: thermotaxis_tar_receptor
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: thermotaxis_pathway_response
+    description: Tar contributes to the thermal response of the signaling pathway.
+    evidence:
+    - reference: DOI:10.7554/eLife.26607
+      snippet: both Tar- and Tsr-only cells exhibited thermophilic responses
+      notes: 'Original Figure 3A: plasmid Tar in receptorless VS181 supports FRET
+        responses, altered by ligand adaptation and ambient temperature. This is not
+        universal necessity, a direct thermal-binding measurement or sufficiency without
+        the retained pathway.'
+  - subject: thermotaxis_tsr_receptor
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: thermotaxis_pathway_response
+    description: Tsr contributes to the thermal response of the signaling pathway.
+    evidence:
+    - reference: DOI:10.7554/eLife.26607
+      snippet: adaptation to their respective attractants also decreased and inverted
+        the thermophilic response
+      notes: 'Original Figure 3B: Tsr-only cells respond and can invert with serine
+        exposure. The contribution is not restricted to warm sensing. At a fixed ligand
+        level the tested sole-receptor strain does not show the mixed-receptor temperature
+        crossover.'
   - subject: thermotaxis_temperature_change
     predicate: modulates
     predicate_id: RO:0002211
-    object: thermotaxis_tar_receptor
-    description: Temperature changes elicit a Tar response when its modification state
-      permits thermosensing.
+    object: thermotaxis_pathway_response
+    description: Temperature changes alter the measured signaling-pathway response.
     evidence:
-    - reference: DOI:10.1074/jbc.271.30.17932
-      snippet: Tar comes to function as a thermoreceptor
-      notes: 'Abstract: deamidation enables the thermal response; the primary translational
-        product is not a thermoreceptor.'
-  - subject: thermotaxis_tar_modification
+    - reference: DOI:10.7554/eLife.26607
+      snippet: This transient response was specific because it was not observed in
+        a Δ cheA strain
+      notes: 'Original Figure 1 and supplement 1-1: rapid transient FRET response
+        is separated from the direct temperature dependence of yellow/cyan fluorescence.
+        The reporter is a kinase-activity proxy, not direct isolated CheA catalysis
+        or native receptor occupancy.'
+  - subject: thermotaxis_ligand_adaptation
     predicate: modulates
     predicate_id: RO:0002211
-    object: thermotaxis_tar_receptor
-    description: Covalent modification changes the receptor's warm, cold or null response
-      state.
+    object: thermotaxis_pathway_response
+    description: Prior ligand exposure changes thermal response magnitude and direction.
     evidence:
-    - reference: DOI:10.1128/jb.179.21.6573-6580.1997
-      snippet: thermosensing function that is modulated by covalent modification of
-        its four methylation sites
-      notes: 'Abstract: the mutational study distinguishes deamidation from methylation
-        and tests receptor thermosensing, not a universal preferred temperature.'
-  - subject: thermotaxis_tar_receptor
-    predicate: regulates
-    predicate_id: RO:0002211
-    object: thermotaxis_swimming_control
-    description: Tar-mediated signaling changes swimming bias, with the response sign
-      depending on receptor modification.
+    - reference: DOI:10.7554/eLife.26607
+      snippet: adaptation to either attractant weakened the thermophilic response
+      notes: Original Figures 2–3 distinguish combined approximately matched stimulation
+        from asymmetric stimulation. Receptor methylation profiles in Figure 3C and
+        supplements support covalent-state association, but this exposure intervention
+        also changes other pathway conditions; exclusive mediation by methylation
+        or the model saturation kinetics is not asserted.
+  - subject: thermotaxis_pathway_response
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: thermotaxis_motor_bias
+    description: Thermal pathway signaling contributes to the condition-dependent
+      motor-switching response.
     evidence:
-    - reference: DOI:10.1074/jbc.271.30.17932
-      snippet: eliciting a smooth-swimming signal upon increase of temperature
-      notes: 'Abstract: this warm response applies to deamidated, unmethylated Tar;
-        the heavily methylated form instead signals smooth swimming on cooling. Intermediate
-        phosphorelay steps are compressed, not bypassed.'
-  - subject: thermotaxis_swimming_control
+    - reference: DOI:10.1073/pnas.0709903105
+      snippet: the wild-type thermal response results only from signaling upstream
+        from the motor
+      notes: 'Main Results, impulse-response experiment and original Figures 2–4:
+        thermal pulses change tethered-cell motor bias; a CheY** bypass strain near
+        one-half CCW bias shows no response. The inference is bounded to this pulse
+        assay, not all direct temperature effects on motors. Repeated cycles within
+        cells are not independent biological replicates, and full strain genotypes
+        are not specified in the main Methods.'
+  - subject: thermotaxis_motor_bias
     predicate: contributes to
     predicate_id: RO:0002326
     object: thermotaxis_migration_process
-    description: Temperature-dependent run-and-tumble statistics bias migration along
-      a thermal gradient.
+    description: Temperature-dependent motor control contributes to biased migration
+      in a thermal gradient.
     evidence:
+    - reference: DOI:10.7554/eLife.26607
+      snippet: These results were generally consistent with the behavioral response
+        of motile cells in a thermal gradient
+      notes: This is a mechanism inference joining primary motor-switching observations
+        in Paster and Ryu with separately measured AW405 migration and pathway responses
+        in Paulick. Original Figure 1C and Figure 2D/E provide the migration readout;
+        no exact same-cell mediation, complete run statistics or exclusion of every
+        speed effect is claimed. Paster alone is not a spatial migration experiment.
     - reference: DOI:10.1073/pnas.0709903105
-      snippet: This stochastic strategy biases the cell's random walk
-      notes: 'Introduction: temporal temperature sensing biases runs and tumbles,
-        giving net movement along spatial gradients. The separate motor assay is not
-        itself a migration measurement.'
+      snippet: initial increase in CCW bias
+      notes: Original Figure 2 measures the motor component of the inferred motor-to-migration
+        connection. Tethering prevents spatial migration, and cycle averages do not
+        measure free-swimming run statistics. The companion Paulick citation provides
+        the separate gradient-migration observation.
+  - subject: thermotaxis_thermal_gradient
+    predicate: modulates
+    predicate_id: RO:0002211
+    object: thermotaxis_migration_process
+    description: A spatial temperature gradient directs the measured migration under
+      the stated adaptation conditions.
+    evidence:
+    - reference: DOI:10.7554/eLife.26607
+      snippet: cells accumulated towards the warmer side of the gradient
+      notes: Original Figure 1C includes a no-gradient control; Figure 2 shows chemical-condition-dependent
+        changes and intermediate accumulation. Empirical motile-track filtering and
+        brief individual exposure remain assay limits. The reported TMC formula has
+        a sign inconsistency relative to its description; no recalculated coefficient
+        or exact universal optimum is encoded.
   - subject: thermotaxis_migration_process
     predicate: confers
     predicate_id: METPO:2007700
     object: thermotaxis_trait
-    description: Temperature-guided migration realizes the organismal thermotaxis
+    description: Measured temperature-guided active migration realizes the thermotaxis
       phenotype.
     evidence:
     - reference: DOI:10.7554/eLife.26607
-      snippet: cells accumulated towards the warmer side of the gradient
-      notes: 'Results, Figure 1C: buffer-adapted swimming cells; chemical adaptation
-        can alter the direction (Figure 2).'
+      snippet: Such accumulation was indeed observed in the presence of serine
+      notes: 'Original Figure 2E and main Results: cell distributions support active
+        temperature-guided movement under the tested conditions. This is distinct
+        from MG1655 growth experiments, passive accumulation, receptor-only FRET and
+        tethered-cell motor output. Both unidirectional and conditional bidirectional
+        responses fit the trait.'
 discussions:
 - discussion_id: thermotaxis-context-and-mapping-boundaries
   prompt: Resolve assay-dependent response inversion without imposing a universal
@@ -165,6 +298,24 @@ discussions:
     every thermotactic microbe.
   posed_by: codex
   posed_date: '2026-10-03'
+- discussion_id: thermotaxis-primary-assay-and-model-boundaries
+  prompt: Resolve molecular adaptation kinetics and causal mediation across thermal-response
+    assays.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The expanded primary-supported branch includes both Tar and Tsr, chemical
+    adaptation, pathway output, motor control and migration, with separate assay scopes.
+    Measured methylation shifts support context but do not by themselves prove the
+    modeled saturation-based crossover mechanism. Earlier abstract-led deamidation/site-modification
+    edges are outside this reassessment, not declared false; they require original-study
+    inspection before a detailed molecular extension. The motor-to-migration connection
+    is an explicit mechanism inference across studies. Source formula/caption inconsistencies,
+    repeated-cycle sampling and engineered strains prevent copying universal quantitative
+    thresholds. Growth optimization and residual chemical explanations remain interpretations.
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#thermotaxis_receptor_pathway_motor_response
 curation_history:
 - timestamp: '2026-10-03T22:20:00Z'
   curator: codex
@@ -174,4 +325,15 @@ curation_history:
     and GO:0043052 at authorities. Ignored-and-hidden searches found no exact record
     or METPO term; reserved METPO:1053400 in proposal v457. Kept assay-dependent inversion
     separate from growth-temperature preference.
+  llm_assisted: true
+- timestamp: '2026-12-10T13:10:50Z'
+  curator: codex
+  action: REFINE_PRIMARY_THERMOTAXIS_GRAPH
+  changes: Replaced the abstract-led Tar-only sketch with primary-supported Tar/Tsr,
+    chemical-adaptation, pathway-response, motor-control and migration contributions.
+    Explicitly distinguished complementary assays and the motor-to-migration mechanism
+    inference, direct fluorophore effects, model assumptions and strain/replicate
+    scopes. Refreshed native Tar and added native Tsr reference examples while preserving
+    definition, hierarchy, proposed status, prior evidence and AW405-qualified canonical
+    example.
   llm_assisted: true

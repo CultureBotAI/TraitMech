@@ -238610,7 +238610,7 @@
       {
         "reference": "DOI:10.1128/jb.00491-19",
         "snippet": "This bacterium was found to perform bidirectional taxis in response to external pH gradients, enabling it to preferentially migrate to neutral environments.",
-        "notes": "Abstract, exact-matched at Europe PMC (PMID:31685537). The antecedent is Bacillus subtilis. This observation supports external-gradient-directed movement, including responses from both acidic and alkaline environments in this study. It does not establish neutral pH as a universal preferred destination. Full text was not systematically inspected; receptor-chimera findings in the abstract are not converted into a molecular causal graph or an unqualified natural-strain example."
+        "notes": "The existing exact abstract snippet supports external-gradient-directed movement in Bacillus subtilis. Subsequent curation inspected main Results/Discussion/Methods, selected strain rows and original Figures 1, 2, 4, 5 and 6. Capillary CFU measurements and receptor perturbations support the representative graph; predicted structures and protonation models remain separate. Original supplementary payloads were not inspected. Neutral-pH attraction is not generalized to every organism."
       },
       {
         "reference": "DOI:10.1128/jb.188.7.2656-2665.2006",
@@ -238636,6 +238636,18 @@
         "rationale": "The primary abstracts establish pH-tactic behavior, not a single universal receptor mechanism. Before adding canonical examples, verify the unperturbed reference strains against primary strain-provenance sources and resolve their NCBI taxon identities. Before adding a causal graph, inspect the full studies and relevant supplements, distinguish observed perturbation effects from proposed sensing models, and resolve taxon-paired protein accessions. A NONMECHANISTIC graph must not bypass those requirements.",
         "posed_by": "codex",
         "posed_date": "2026-10-04"
+      },
+      {
+        "discussion_id": "ph-taxis-primary-receptor-scope",
+        "prompt": "Extend the representative mechanism while resolving strain and sensing chemistry limits.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The 2026-12-10 primary assessment addresses the Bacillus portion of the earlier mechanism request. Whole-cell phenotype is anchored at species level to OI1085 experiments; native strain 168 references are separately qualified. Direct protonation, hydrogen bonds, receptor phosphorylation and complete motor coupling were not measured by the selected experiments. The Helicobacter citation remains abstract-level context and requires a separate primary mechanism review. Residual taxis, additional adaptation systems, expression-dependent TlpA behavior and other microbial lineages remain extension targets. A shared domain or historical gene alias is not an exact receptor identity.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "attaches_to": [
+          "causal_graphs#ph_taxis_bacillus_receptor_contributions"
+        ]
       }
     ],
     "curation_history": [
@@ -238645,6 +238657,390 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added pH taxis with two primary DOI citations and exact abstract snippets. Ignored-and-hidden searches and structured OWL review found no exact live record or METPO term. Reserved METPO:1054500 in v468. Deferred unverified strain examples, molecular graph grounding and external equivalents; retained directional scope without universal neutral-pH or bidirectionality requirements.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T13:10:47Z",
+        "curator": "codex",
+        "action": "ADD_PRIMARY_PH_TAXIS_GRAPH",
+        "changes": "Added a primary-supported Bacillus receptor and CheB contribution graph with condition-specific lower- and higher-pH migration branches. Added a qualified species-level OI1085 phenotype anchor, five native strain 168 protein references and inspected whole-CheB family grounding. Updated the earlier abstract-only evidence note, preserved the other citation, definition, hierarchy and proposed mapping status, and recorded unresolved sensing chemistry and cross-strain limits. Rejected historical-alias off-target protein hits.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "ph_taxis_bacillus_receptor_contributions",
+        "title": "Bacillus receptor contributions to opposite directions of pH-guided migration",
+        "description": "McpA/TlpA and McpB/TlpB contribute to migration toward lower and higher pH, respectively, with a CheB-dependent contribution to both responses in the tested lineage.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Representative Bacillus subtilis OI1085-derived capillary assays at 37 degrees C, using a pH 7 capillary against acidic or alkaline cell suspensions. Four receptors and CheB are supported by deletion and single-receptor expression experiments; receptor chimeras and residue swaps support sensory-region specificity without proving the proposed protonation or hydrogen-bond mechanism. These are aggregate pathway contributions to measured migration, not a complete phosphorelay or a claim that a receptor alone supplies propulsion. TlpA alone responds only when overexpressed; its native-promoter contribution is inferred from the mcpA/tlpA double deletion despite a nonsignificant single deletion. Its overexpression-only base response is not encoded as a normal native branch. The four-receptor deletion retains residual taxis. CheB deletion suppresses the assay response but is not a direct assay of receptor demethylation or a separation of every basal motility effect. Three day-separated biological replicates are distinguished from technical triplicates. Capillary CFU accumulation is not direct single-cell run tracking or growth-pH preference. Neutral-pH attraction and bidirectionality are properties of this branch, not universal requirements of the trait. Species-level phenotype identity and strain 168 protein references are intentionally distinct.",
+        "nodes": [
+          {
+            "node_id": "ph_taxis_trait",
+            "label": "pH taxis",
+            "node_type": "TRAIT",
+            "description": "Directional active movement in response to an external pH gradient.",
+            "grounding": "traitmech:000591"
+          },
+          {
+            "node_id": "ph_taxis_mcpa",
+            "label": "McpA chemoreceptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "McpA contributes to migration toward lower pH in the tested Bacillus lineage.",
+            "gene_symbols": [
+              "mcpA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P39214",
+                "protein_label": "Methyl-accepting chemotaxis protein McpA",
+                "gene_symbol": "mcpA",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001570",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 153,
+                "sequence_version": 2,
+                "role": "McpA contributes to migration toward lower pH in the tested Bacillus lineage. Native strain 168 reference. Receptor cassettes were amplified from strain 168 and assayed in OI1085-derived backgrounds; the CheB reference is not an asserted exact OI1085 allele. None is a chimera, residue swap or proof of the phenotype in unmodified strain 168.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.00491-19",
+                    "snippet": "McpA as its sole chemoreceptor was capable of acid sensing",
+                    "notes": "The primary capillary experiments support the represented role; Methods distinguish OI1085-derived experimental strains from the strain 168 receptor DNA donor. Individual UniProt entry, recommended gene, locus and proteome verify the reference identity. Historical aliases yielding CheY or spore protein Tlp were rejected."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The node denotes the named whole receptor. Inspected IPR033479 is a shared partial dCache_1 sensing domain; HAMP, MCP signaling and sensor-like domain/superfamily cross-references also do not distinguish this whole receptor from its paralogues. No exact whole-receptor term is asserted from the inspected candidates."
+          },
+          {
+            "node_id": "ph_taxis_mcpb",
+            "label": "McpB chemoreceptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "McpB contributes to migration toward higher pH in the tested Bacillus lineage.",
+            "gene_symbols": [
+              "mcpB"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P39215",
+                "protein_label": "Methyl-accepting chemotaxis protein McpB",
+                "gene_symbol": "mcpB",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001570",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 155,
+                "sequence_version": 2,
+                "role": "McpB contributes to migration toward higher pH in the tested Bacillus lineage. Native strain 168 reference. Receptor cassettes were amplified from strain 168 and assayed in OI1085-derived backgrounds; the CheB reference is not an asserted exact OI1085 allele. None is a chimera, residue swap or proof of the phenotype in unmodified strain 168.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.00491-19",
+                    "snippet": "strains expressing McpB or TlpB as their sole chemoreceptors",
+                    "notes": "The primary capillary experiments support the represented role; Methods distinguish OI1085-derived experimental strains from the strain 168 receptor DNA donor. Individual UniProt entry, recommended gene, locus and proteome verify the reference identity. Historical aliases yielding CheY or spore protein Tlp were rejected."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The node denotes the named whole receptor. Inspected IPR033479 is a shared partial dCache_1 sensing domain; HAMP, MCP signaling and sensor-like domain/superfamily cross-references also do not distinguish this whole receptor from its paralogues. No exact whole-receptor term is asserted from the inspected candidates."
+          },
+          {
+            "node_id": "ph_taxis_tlpa",
+            "label": "TlpA chemoreceptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "TlpA supplies a conditional contribution to the lower-pH response, resolved most clearly when McpA is also removed.",
+            "gene_symbols": [
+              "tlpA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P39216",
+                "protein_label": "Methyl-accepting chemotaxis protein TlpA",
+                "gene_symbol": "tlpA",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001570",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 156,
+                "sequence_version": 1,
+                "role": "TlpA supplies a conditional contribution to the lower-pH response, resolved most clearly when McpA is also removed. Native strain 168 reference. Receptor cassettes were amplified from strain 168 and assayed in OI1085-derived backgrounds; the CheB reference is not an asserted exact OI1085 allele. None is a chimera, residue swap or proof of the phenotype in unmodified strain 168.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.00491-19",
+                    "snippet": "TlpA contributes to pH sensing when expressed from its native promoter",
+                    "notes": "The primary capillary experiments support the represented role; Methods distinguish OI1085-derived experimental strains from the strain 168 receptor DNA donor. Individual UniProt entry, recommended gene, locus and proteome verify the reference identity. Historical aliases yielding CheY or spore protein Tlp were rejected."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The node denotes the named whole receptor. Inspected IPR033479 is a shared partial dCache_1 sensing domain; HAMP, MCP signaling and sensor-like domain/superfamily cross-references also do not distinguish this whole receptor from its paralogues. No exact whole-receptor term is asserted from the inspected candidates."
+          },
+          {
+            "node_id": "ph_taxis_tlpb",
+            "label": "TlpB chemoreceptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "TlpB contributes to migration toward higher pH in the tested Bacillus lineage.",
+            "gene_symbols": [
+              "tlpB"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P39217",
+                "protein_label": "Methyl-accepting chemotaxis protein TlpB",
+                "gene_symbol": "tlpB",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001570",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 158,
+                "sequence_version": 1,
+                "role": "TlpB contributes to migration toward higher pH in the tested Bacillus lineage. Native strain 168 reference. Receptor cassettes were amplified from strain 168 and assayed in OI1085-derived backgrounds; the CheB reference is not an asserted exact OI1085 allele. None is a chimera, residue swap or proof of the phenotype in unmodified strain 168.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.00491-19",
+                    "snippet": "strains expressing McpB or TlpB as their sole chemoreceptors",
+                    "notes": "The primary capillary experiments support the represented role; Methods distinguish OI1085-derived experimental strains from the strain 168 receptor DNA donor. Individual UniProt entry, recommended gene, locus and proteome verify the reference identity. Historical aliases yielding CheY or spore protein Tlp were rejected."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The node denotes the named whole receptor. Inspected IPR033479 is a shared partial dCache_1 sensing domain; HAMP, MCP signaling and sensor-like domain/superfamily cross-references also do not distinguish this whole receptor from its paralogues. No exact whole-receptor term is asserted from the inspected candidates."
+          },
+          {
+            "node_id": "ph_taxis_cheb",
+            "label": "CheB adaptation enzyme",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "CheB contributes to both measured directions of pH taxis in the tested Bacillus lineage; the represented edge is a genetic contribution, not direct catalytic measurement.",
+            "gene_symbols": [
+              "cheB"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q05522",
+                "protein_label": "Protein-glutamate methylesterase/protein-glutamine glutaminase",
+                "gene_symbol": "cheB",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001570",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 162,
+                "sequence_version": 2,
+                "role": "CheB contributes to both measured directions of pH taxis in the tested Bacillus lineage; the represented edge is a genetic contribution, not direct catalytic measurement. Native strain 168 reference. Receptor cassettes were amplified from strain 168 and assayed in OI1085-derived backgrounds; the CheB reference is not an asserted exact OI1085 allele. None is a chimera, residue swap or proof of the phenotype in unmodified strain 168.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.00491-19",
+                    "snippet": "the \u0394cheB mutant was unable to perform pH taxis",
+                    "notes": "The primary capillary experiments support the represented role; Methods distinguish OI1085-derived experimental strains from the strain 168 receptor DNA donor. Individual UniProt entry, recommended gene, locus and proteome verify the reference identity. Historical aliases yielding CheY or spore protein Tlp were rejected."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR008248",
+            "grounding_notes": "Inspected whole CheB-type methylesterase/glutaminase family, supported by HAMAP MF_00099 and PIRSF000876. The domain-only IPR000673 does not identify this entire protein. Family identity does not itself prove pH-specific catalysis."
+          },
+          {
+            "node_id": "ph_taxis_acid_gradient",
+            "label": "external gradient toward lower pH",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The tested alkaline suspension versus pH 7 capillary; a lower-pH destination is available."
+          },
+          {
+            "node_id": "ph_taxis_base_gradient",
+            "label": "external gradient toward higher pH",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The tested acidic suspension versus pH 7 capillary; a higher-pH destination is available."
+          },
+          {
+            "node_id": "ph_taxis_acid_migration",
+            "label": "migration toward lower pH",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The receptor-dependent lower-pH response measured by capillary accumulation under the stated conditions."
+          },
+          {
+            "node_id": "ph_taxis_base_migration",
+            "label": "migration toward higher pH",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The receptor-dependent higher-pH response measured by capillary accumulation under the stated conditions."
+          },
+          {
+            "node_id": "ph_taxis_directed_migration",
+            "label": "external-pH-guided migration",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Aggregate directional migration in the represented external pH gradients, encompassing the two condition-specific branches."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "ph_taxis_mcpa",
+            "predicate": "contributes to",
+            "object": "ph_taxis_acid_migration",
+            "description": "McpA contributes to the lower-pH migration response.",
+            "predicate_id": "RO:0002326",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00491-19",
+                "snippet": "we observed a reduction in acid sensing",
+                "notes": "Original Figure 2A/B: sole-receptor expression and deletion support a contribution, not universal necessity or direct proton binding. Weak opposite-direction repulsion is distinct from the main attraction assay."
+              }
+            ]
+          },
+          {
+            "subject": "ph_taxis_tlpa",
+            "predicate": "contributes to",
+            "object": "ph_taxis_acid_migration",
+            "description": "TlpA contributes to the lower-pH response in the native receptor ensemble.",
+            "predicate_id": "RO:0002326",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00491-19",
+                "snippet": "the acid response was almost completely eliminated",
+                "notes": "Figure 2B: mcpA/tlpA double deletion strongly reduces the acid response; tlpA deletion alone is nonsignificant. Figure 2A inset overexpression has a broader response but does not establish the same behavior at native abundance. Proposed heterologous receptor amplification remains a hypothesis."
+              }
+            ]
+          },
+          {
+            "subject": "ph_taxis_mcpb",
+            "predicate": "contributes to",
+            "object": "ph_taxis_base_migration",
+            "description": "McpB contributes to the higher-pH migration response.",
+            "predicate_id": "RO:0002326",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00491-19",
+                "snippet": "the base response was reduced",
+                "notes": "Figure 2A/B: sole-receptor expression responds to increased pH; deletion reduces the response and combined mcpB/tlpB deletion eliminates it under the tested conditions. The retained cell machinery is required; the protein is not sufficient for migration by itself."
+              }
+            ]
+          },
+          {
+            "subject": "ph_taxis_tlpb",
+            "predicate": "contributes to",
+            "object": "ph_taxis_base_migration",
+            "description": "TlpB contributes to the higher-pH migration response.",
+            "predicate_id": "RO:0002326",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00491-19",
+                "snippet": "the base response was completely eliminated",
+                "notes": "Figure 2A/B: sole-receptor and individual/combined-deletion phenotypes support the contribution. Chimeras and swaps in Figures 4\u20135 alter response polarity while also affecting other ligand responses, so exact protonation chemistry is not inferred."
+              }
+            ]
+          },
+          {
+            "subject": "ph_taxis_cheb",
+            "predicate": "contributes to",
+            "object": "ph_taxis_acid_migration",
+            "description": "CheB contributes to the lower-pH response measured in this assay.",
+            "predicate_id": "RO:0002326",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00491-19",
+                "snippet": "the \u0394cheB mutant was unable to perform pH taxis",
+                "notes": "Figure 1B: deletion suppresses the response relative to wild type. This does not directly measure CheB catalysis, methylation-site occupancy, phosphorylation or independent baseline motor behavior; it is not a claim that CheB is a pH receptor. CheR mutants were not assayed because baseline tumbling impaired motility."
+              }
+            ]
+          },
+          {
+            "subject": "ph_taxis_cheb",
+            "predicate": "contributes to",
+            "object": "ph_taxis_base_migration",
+            "description": "CheB contributes to the higher-pH response measured in this assay.",
+            "predicate_id": "RO:0002326",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00491-19",
+                "snippet": "the \u0394cheB mutant was unable to perform pH taxis",
+                "notes": "Figure 1B: deletion suppresses the response in the opposite gradient direction as well. CheC and CheV mutants retain reduced responses, and those additional adaptation branches are outside the represented molecular subgraph."
+              }
+            ]
+          },
+          {
+            "subject": "ph_taxis_acid_gradient",
+            "predicate": "modulates",
+            "object": "ph_taxis_acid_migration",
+            "description": "The external lower-pH gradient supplies the directional stimulus for this response.",
+            "predicate_id": "RO:0002211",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00491-19",
+                "snippet": "cells suspended in buffer at different pHs",
+                "notes": "Figure 1A and Methods compare pH 7 capillaries with varied suspension pH, including a no-gradient control. CFU after one hour is the readout. Original reciprocal-gradient supplement was not inspected; no edge depends on its exact values."
+              }
+            ]
+          },
+          {
+            "subject": "ph_taxis_base_gradient",
+            "predicate": "modulates",
+            "object": "ph_taxis_base_migration",
+            "description": "The external higher-pH gradient supplies the directional stimulus for this response.",
+            "predicate_id": "RO:0002211",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00491-19",
+                "snippet": "capillaries filled with buffer at pH 7.0",
+                "notes": "Figure 1A and Methods include acidic suspensions and a pH 7 no-gradient control. Motility decreases outside the tested useful range were stated as data not shown and do not establish a universal cutoff."
+              }
+            ]
+          },
+          {
+            "subject": "ph_taxis_acid_migration",
+            "predicate": "contributes to",
+            "object": "ph_taxis_directed_migration",
+            "description": "The lower-pH response is one measured branch of external-pH-guided migration.",
+            "predicate_id": "RO:0002326",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00491-19",
+                "snippet": "preferentially migrates to neutral (pH 7) environments",
+                "notes": "Original Figures 1\u20132 establish this direction in alkaline suspensions. This aggregate link does not invent another molecular reaction or require both directions for every pH-tactic organism."
+              }
+            ]
+          },
+          {
+            "subject": "ph_taxis_base_migration",
+            "predicate": "contributes to",
+            "object": "ph_taxis_directed_migration",
+            "description": "The higher-pH response is another measured branch of external-pH-guided migration.",
+            "predicate_id": "RO:0002326",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00491-19",
+                "snippet": "either acidic or alkaline buffer",
+                "notes": "Original Figures 1\u20132 establish the opposite direction in acidic suspensions. The overall phenotype depends on receptor context and retained motility machinery; four-receptor deletion still leaves residual taxis."
+              }
+            ]
+          },
+          {
+            "subject": "ph_taxis_directed_migration",
+            "predicate": "confers",
+            "object": "ph_taxis_trait",
+            "description": "Observed external-pH-directed migration realizes the represented pH taxis phenotype.",
+            "predicate_id": "METPO:2007700",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00491-19",
+                "snippet": "B. subtilis exhibits bidirectional taxis to pH gradients",
+                "notes": "Figure 1A and capillary Methods supply the phenotype anchor. The broad trait also permits other directional pH responses; this graph does not claim a universal neutral optimum or convert growth tolerance into taxis."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:1423",
+        "taxon_label": "Bacillus subtilis",
+        "reference": "DOI:10.1128/jb.00491-19",
+        "note": "Species-level anchor for the OI1085 laboratory lineage (trpF7 hisH2 metC che+) tested in Figure 1 and Methods; not a claim about every strain. Native receptor genes from strain 168 were separately introduced into OI1085-derived receptorless backgrounds. The native 168 protein examples are not an asserted exact sequence match to all OI1085 derivatives or proof of unmodified 168 behavior. Official NCBI taxonomy resolves 1423 at species rank."
       }
     ]
   },
@@ -245983,34 +246379,29 @@
     ],
     "causal_graphs": [
       {
-        "graph_id": "thermotaxis_tar_response",
-        "title": "Tar-mediated control of thermal migration",
-        "description": "A receptor-modification-dependent thermal response changes swimming bias and realizes thermotaxis.",
+        "graph_id": "thermotaxis_receptor_pathway_motor_response",
+        "title": "Conditional Tar/Tsr pathway responses and motor control in thermotaxis",
+        "description": "Representative E. coli experiments connect Tar/Tsr-dependent thermal pathway responses, condition-dependent motor switching and separately measured migration in temperature gradients.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The E. coli Tar-mediated arm, not a universal microbial mechanism or a complete Tar/Tsr accumulation model. Engineered receptor experiments establish the Tar transitions. Interplay with Tsr and chemical adaptation changes the intact-cell response.",
+        "scope_notes": "Representative E. coli experiments combine Paulick et al. 2017 FRET, receptor-expression and microfluidic assays with Paster and Ryu 2008 tethered-cell motor measurements. The link from motor control to spatial migration is a mechanism inference joining these complementary assays, not a direct same-cell mediation test. VS223 is an engineered cheY-cheZ/flgM deletion FRET reporter called wild type in the paper; receptor-only VS181 plasmid strains, AW405 behavioral cells and MG1655 growth cultures are distinct. The FRET ratio reports phosphorylation-dependent CheY/CheZ interaction as a proxy for pathway kinase activity, with direct fluorophore-temperature effects controlled by cheA deletion. The graph does not turn the FRET baseline into signaling or assert every intermediate phosphotransfer reaction was directly measured. Thermal response direction depends on ambient temperature, chemical adaptation, receptor composition and assay history. Buffer-adapted cells remain warm-seeking in the Paulick flow assay; high ligand stimulation can suppress or invert responses. Asymmetric ligand stimulation produces crossover and intermediate accumulation in tested mixed-receptor cells. Single-receptor strains show ligand-dependent inversion without the same temperature crossover. Paster assay-specific inversion and Paulick findings retain their separate contexts; residual chemical stimulation is a proposed reconciliation, not a proven correction. Methylation shifts were measured, but the saturation/imperfect-adaptation model is not encoded as a demonstrated molecular chain. No universal preferred temperature, direct motor-heating mechanism, growth optimum, passive thermophoresis or complete microbial thermosensing pathway is claimed.",
         "nodes": [
           {
-            "node_id": "thermotaxis_temperature_change",
-            "label": "temperature change during movement",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Temporal thermal stimulus encountered in a spatial gradient."
-          },
-          {
-            "node_id": "thermotaxis_tar_modification",
-            "label": "Tar covalent modification state",
-            "node_type": "STATE",
-            "description": "Deamidation and methylation of Tar adaptation sites; unprocessed, unmethylated and heavily methylated forms differ."
+            "node_id": "thermotaxis_trait",
+            "label": "thermotaxis",
+            "node_type": "TRAIT",
+            "description": "Organism-level disposition for temperature-guided active movement.",
+            "grounding": "traitmech:000580"
           },
           {
             "node_id": "thermotaxis_tar_receptor",
-            "label": "Tar aspartate chemoreceptor",
+            "label": "Tar chemoreceptor",
             "node_type": "GENE_OR_PROTEIN",
+            "description": "The named full-length chemoreceptor contributes to the temperature response of the represented E. coli signaling pathway.",
             "gene_symbols": [
               "tar"
             ],
-            "description": "The full-length Tar receptor, including its thermal signaling role.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "InterPro IPR003122 resolves to a Tar-related ligand-binding domain, not the full receptor; IPR004090 covers the broader MCP family. Neither is an exact whole-Tar grounding. The reviewed K-12 protein remains an instance example.",
+            "grounding_notes": "The inspected IPR004090 family includes Tar, Tsr, Trg, Tap and related receptors and is broader than the named receptor. Shared HAMP, signaling and ligand-binding domains do not denote the whole named protein. No exact narrower identifier is asserted from the inspected candidates.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P07017",
@@ -246019,95 +246410,193 @@
                 "taxon_id": "NCBITaxon:83333",
                 "taxon_label": "Escherichia coli K-12",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-03",
-                "entry_version": 208,
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 209,
                 "sequence_version": 2,
-                "role": "Tar component of the K-12 thermal response; not the entire receptor array.",
+                "role": "Native K-12 reference for Tar. It is not an asserted exact sequence match to every RP437-derived reporter, AW405 behavioral strain, plasmid-expressed receptor or modification-site construct. The canonical example describes AW405 migration, not the FRET reporter.",
                 "evidence": [
                   {
                     "reference": "DOI:10.7554/eLife.26607",
                     "snippet": "both Tar- and Tsr-only cells exhibited thermophilic responses",
-                    "notes": "Results, Figure 3A and Methods identify K-12 Tar-only receptor experiments; UniProt verifies protein identity."
+                    "notes": "Original Figure 3 and strain/plasmid Methods support the receptor role. Receptorless VS181 carrying plasmid receptors and the fluorescent reporter is distinct from AW405 behavior and MG1655 growth. Individual UniProt responses verify native reference identity and versions."
                   }
                 ]
               }
             ]
           },
           {
-            "node_id": "thermotaxis_swimming_control",
-            "label": "thermal control of run-and-tumble bias",
+            "node_id": "thermotaxis_tsr_receptor",
+            "label": "Tsr chemoreceptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The named full-length chemoreceptor contributes to the temperature response of the represented E. coli signaling pathway.",
+            "gene_symbols": [
+              "tsr"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The inspected IPR004090 family includes Tar, Tsr, Trg, Tap and related receptors and is broader than the named receptor. Shared HAMP, signaling and ligand-binding domains do not denote the whole named protein. No exact narrower identifier is asserted from the inspected candidates.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P02942",
+                "protein_label": "Methyl-accepting chemotaxis protein I",
+                "gene_symbol": "tsr",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli K-12",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 210,
+                "sequence_version": 2,
+                "role": "Native K-12 reference for Tsr. It is not an asserted exact sequence match to every RP437-derived reporter, AW405 behavioral strain, plasmid-expressed receptor or modification-site construct. The canonical example describes AW405 migration, not the FRET reporter.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.7554/eLife.26607",
+                    "snippet": "both Tar- and Tsr-only cells exhibited thermophilic responses",
+                    "notes": "Original Figure 3 and strain/plasmid Methods support the receptor role. Receptorless VS181 carrying plasmid receptors and the fluorescent reporter is distinct from AW405 behavior and MG1655 growth. Individual UniProt responses verify native reference identity and versions."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "thermotaxis_temperature_change",
+            "label": "temporal temperature change",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Measured step or impulse in temperature; cells can encounter temporal changes while moving in a spatial gradient."
+          },
+          {
+            "node_id": "thermotaxis_ligand_adaptation",
+            "label": "prior exposure to receptor ligands",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The tested MeAsp and serine concentrations and adaptation conditions, not a pure isolated methylation-state intervention."
+          },
+          {
+            "node_id": "thermotaxis_pathway_response",
+            "label": "chemotaxis-pathway response to temperature",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Receptor signaling changes smooth-swimming versus tumbling; this is not merely a change in swimming speed."
+            "description": "Temperature-dependent pathway output monitored by the CheY/CheZ FRET reporter. This aggregate process does not resolve every receptor, kinase, phosphatase or adaptation reaction."
+          },
+          {
+            "node_id": "thermotaxis_motor_bias",
+            "label": "thermal control of flagellar motor switching",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Condition-dependent changes in clockwise/counterclockwise motor bias measured in tethered cells; an output distinct from swimming speed or spatial accumulation."
+          },
+          {
+            "node_id": "thermotaxis_thermal_gradient",
+            "label": "spatial temperature gradient",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The calibrated transverse gradient in the microfluidic behavioral assay."
           },
           {
             "node_id": "thermotaxis_migration_process",
             "label": "thermotaxis",
             "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0043052",
-            "description": "Directed migration in response to a temperature gradient."
-          },
-          {
-            "node_id": "thermotaxis_trait",
-            "label": "thermotaxis",
-            "node_type": "TRAIT",
-            "grounding": "traitmech:000580",
-            "description": "Organism-level disposition for temperature-guided active movement."
+            "description": "Biased active migration in a spatial temperature gradient under the specified chemical and strain conditions.",
+            "grounding": "GO:0043052"
           }
         ],
         "edges": [
           {
+            "subject": "thermotaxis_tar_receptor",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "thermotaxis_pathway_response",
+            "description": "Tar contributes to the thermal response of the signaling pathway.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.26607",
+                "snippet": "both Tar- and Tsr-only cells exhibited thermophilic responses",
+                "notes": "Original Figure 3A: plasmid Tar in receptorless VS181 supports FRET responses, altered by ligand adaptation and ambient temperature. This is not universal necessity, a direct thermal-binding measurement or sufficiency without the retained pathway."
+              }
+            ]
+          },
+          {
+            "subject": "thermotaxis_tsr_receptor",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "thermotaxis_pathway_response",
+            "description": "Tsr contributes to the thermal response of the signaling pathway.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.26607",
+                "snippet": "adaptation to their respective attractants also decreased and inverted the thermophilic response",
+                "notes": "Original Figure 3B: Tsr-only cells respond and can invert with serine exposure. The contribution is not restricted to warm sensing. At a fixed ligand level the tested sole-receptor strain does not show the mixed-receptor temperature crossover."
+              }
+            ]
+          },
+          {
             "subject": "thermotaxis_temperature_change",
             "predicate": "modulates",
             "predicate_id": "RO:0002211",
-            "object": "thermotaxis_tar_receptor",
-            "description": "Temperature changes elicit a Tar response when its modification state permits thermosensing.",
+            "object": "thermotaxis_pathway_response",
+            "description": "Temperature changes alter the measured signaling-pathway response.",
             "evidence": [
               {
-                "reference": "DOI:10.1074/jbc.271.30.17932",
-                "snippet": "Tar comes to function as a thermoreceptor",
-                "notes": "Abstract: deamidation enables the thermal response; the primary translational product is not a thermoreceptor."
+                "reference": "DOI:10.7554/eLife.26607",
+                "snippet": "This transient response was specific because it was not observed in a \u0394 cheA strain",
+                "notes": "Original Figure 1 and supplement 1-1: rapid transient FRET response is separated from the direct temperature dependence of yellow/cyan fluorescence. The reporter is a kinase-activity proxy, not direct isolated CheA catalysis or native receptor occupancy."
               }
             ]
           },
           {
-            "subject": "thermotaxis_tar_modification",
+            "subject": "thermotaxis_ligand_adaptation",
             "predicate": "modulates",
             "predicate_id": "RO:0002211",
-            "object": "thermotaxis_tar_receptor",
-            "description": "Covalent modification changes the receptor's warm, cold or null response state.",
+            "object": "thermotaxis_pathway_response",
+            "description": "Prior ligand exposure changes thermal response magnitude and direction.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/jb.179.21.6573-6580.1997",
-                "snippet": "thermosensing function that is modulated by covalent modification of its four methylation sites",
-                "notes": "Abstract: the mutational study distinguishes deamidation from methylation and tests receptor thermosensing, not a universal preferred temperature."
+                "reference": "DOI:10.7554/eLife.26607",
+                "snippet": "adaptation to either attractant weakened the thermophilic response",
+                "notes": "Original Figures 2\u20133 distinguish combined approximately matched stimulation from asymmetric stimulation. Receptor methylation profiles in Figure 3C and supplements support covalent-state association, but this exposure intervention also changes other pathway conditions; exclusive mediation by methylation or the model saturation kinetics is not asserted."
               }
             ]
           },
           {
-            "subject": "thermotaxis_tar_receptor",
-            "predicate": "regulates",
-            "predicate_id": "RO:0002211",
-            "object": "thermotaxis_swimming_control",
-            "description": "Tar-mediated signaling changes swimming bias, with the response sign depending on receptor modification.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1074/jbc.271.30.17932",
-                "snippet": "eliciting a smooth-swimming signal upon increase of temperature",
-                "notes": "Abstract: this warm response applies to deamidated, unmethylated Tar; the heavily methylated form instead signals smooth swimming on cooling. Intermediate phosphorelay steps are compressed, not bypassed."
-              }
-            ]
-          },
-          {
-            "subject": "thermotaxis_swimming_control",
+            "subject": "thermotaxis_pathway_response",
             "predicate": "contributes to",
             "predicate_id": "RO:0002326",
-            "object": "thermotaxis_migration_process",
-            "description": "Temperature-dependent run-and-tumble statistics bias migration along a thermal gradient.",
+            "object": "thermotaxis_motor_bias",
+            "description": "Thermal pathway signaling contributes to the condition-dependent motor-switching response.",
             "evidence": [
               {
                 "reference": "DOI:10.1073/pnas.0709903105",
-                "snippet": "This stochastic strategy biases the cell's random walk",
-                "notes": "Introduction: temporal temperature sensing biases runs and tumbles, giving net movement along spatial gradients. The separate motor assay is not itself a migration measurement."
+                "snippet": "the wild-type thermal response results only from signaling upstream from the motor",
+                "notes": "Main Results, impulse-response experiment and original Figures 2\u20134: thermal pulses change tethered-cell motor bias; a CheY** bypass strain near one-half CCW bias shows no response. The inference is bounded to this pulse assay, not all direct temperature effects on motors. Repeated cycles within cells are not independent biological replicates, and full strain genotypes are not specified in the main Methods."
+              }
+            ]
+          },
+          {
+            "subject": "thermotaxis_motor_bias",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "thermotaxis_migration_process",
+            "description": "Temperature-dependent motor control contributes to biased migration in a thermal gradient.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.26607",
+                "snippet": "These results were generally consistent with the behavioral response of motile cells in a thermal gradient",
+                "notes": "This is a mechanism inference joining primary motor-switching observations in Paster and Ryu with separately measured AW405 migration and pathway responses in Paulick. Original Figure 1C and Figure 2D/E provide the migration readout; no exact same-cell mediation, complete run statistics or exclusion of every speed effect is claimed. Paster alone is not a spatial migration experiment."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.0709903105",
+                "snippet": "initial increase in CCW bias",
+                "notes": "Original Figure 2 measures the motor component of the inferred motor-to-migration connection. Tethering prevents spatial migration, and cycle averages do not measure free-swimming run statistics. The companion Paulick citation provides the separate gradient-migration observation."
+              }
+            ]
+          },
+          {
+            "subject": "thermotaxis_thermal_gradient",
+            "predicate": "modulates",
+            "predicate_id": "RO:0002211",
+            "object": "thermotaxis_migration_process",
+            "description": "A spatial temperature gradient directs the measured migration under the stated adaptation conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.26607",
+                "snippet": "cells accumulated towards the warmer side of the gradient",
+                "notes": "Original Figure 1C includes a no-gradient control; Figure 2 shows chemical-condition-dependent changes and intermediate accumulation. Empirical motile-track filtering and brief individual exposure remain assay limits. The reported TMC formula has a sign inconsistency relative to its description; no recalculated coefficient or exact universal optimum is encoded."
               }
             ]
           },
@@ -246116,12 +246605,12 @@
             "predicate": "confers",
             "predicate_id": "METPO:2007700",
             "object": "thermotaxis_trait",
-            "description": "Temperature-guided migration realizes the organismal thermotaxis phenotype.",
+            "description": "Measured temperature-guided active migration realizes the thermotaxis phenotype.",
             "evidence": [
               {
                 "reference": "DOI:10.7554/eLife.26607",
-                "snippet": "cells accumulated towards the warmer side of the gradient",
-                "notes": "Results, Figure 1C: buffer-adapted swimming cells; chemical adaptation can alter the direction (Figure 2)."
+                "snippet": "Such accumulation was indeed observed in the presence of serine",
+                "notes": "Original Figure 2E and main Results: cell distributions support active temperature-guided movement under the tested conditions. This is distinct from MG1655 growth experiments, passive accumulation, receptor-only FRET and tethered-cell motor output. Both unidirectional and conditional bidirectional responses fit the trait."
               }
             ]
           }
@@ -246137,6 +246626,18 @@
         "rationale": "DOI:10.1073/pnas.0709903105 reports thermal-response inversion under its tethered-cell conditions. DOI:10.7554/eLife.26607 instead finds continued warm-seeking in buffer under flow; its Discussion suggests residual chemical stimulation as one explanation of earlier results, not a proven correction. Retain medium, adaptation, strain and assay context. Growth optima, passive thermophoresis and temperature-dependent speed alone do not establish thermotaxis. GO:0043052 is a biological process (QuickGO checked 2026-10-03), so it grounds the process node rather than an equivalent xref on the disposition. The Tar arm does not describe every thermotactic microbe.",
         "posed_by": "codex",
         "posed_date": "2026-10-03"
+      },
+      {
+        "discussion_id": "thermotaxis-primary-assay-and-model-boundaries",
+        "prompt": "Resolve molecular adaptation kinetics and causal mediation across thermal-response assays.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The expanded primary-supported branch includes both Tar and Tsr, chemical adaptation, pathway output, motor control and migration, with separate assay scopes. Measured methylation shifts support context but do not by themselves prove the modeled saturation-based crossover mechanism. Earlier abstract-led deamidation/site-modification edges are outside this reassessment, not declared false; they require original-study inspection before a detailed molecular extension. The motor-to-migration connection is an explicit mechanism inference across studies. Source formula/caption inconsistencies, repeated-cycle sampling and engineered strains prevent copying universal quantitative thresholds. Growth optimization and residual chemical explanations remain interpretations.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-10",
+        "attaches_to": [
+          "causal_graphs#thermotaxis_receptor_pathway_motor_response"
+        ]
       }
     ],
     "curation_history": [
@@ -246145,6 +246646,13 @@
         "curator": "codex",
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added thermotaxis with four primary DOI sources, exact snippets, a K-12 behavioral example and a Tar-mediated causal graph. Verified P07017, NCBITaxon:83333 and GO:0043052 at authorities. Ignored-and-hidden searches found no exact record or METPO term; reserved METPO:1053400 in proposal v457. Kept assay-dependent inversion separate from growth-temperature preference.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-10T13:10:50Z",
+        "curator": "codex",
+        "action": "REFINE_PRIMARY_THERMOTAXIS_GRAPH",
+        "changes": "Replaced the abstract-led Tar-only sketch with primary-supported Tar/Tsr, chemical-adaptation, pathway-response, motor-control and migration contributions. Explicitly distinguished complementary assays and the motor-to-migration mechanism inference, direct fluorophore effects, model assumptions and strain/replicate scopes. Refreshed native Tar and added native Tsr reference examples while preserving definition, hierarchy, proposed status, prior evidence and AW405-qualified canonical example.",
         "llm_assisted": true
       }
     ]

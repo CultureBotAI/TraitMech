@@ -12,12 +12,12 @@ evidence:
 - reference: DOI:10.1128/jb.00491-19
   snippet: This bacterium was found to perform bidirectional taxis in response to
     external pH gradients, enabling it to preferentially migrate to neutral environments.
-  notes: Abstract, exact-matched at Europe PMC (PMID:31685537). The antecedent is
-    Bacillus subtilis. This observation supports external-gradient-directed movement,
-    including responses from both acidic and alkaline environments in this study.
-    It does not establish neutral pH as a universal preferred destination. Full text
-    was not systematically inspected; receptor-chimera findings in the abstract are
-    not converted into a molecular causal graph or an unqualified natural-strain example.
+  notes: The existing exact abstract snippet supports external-gradient-directed movement
+    in Bacillus subtilis. Subsequent curation inspected main Results/Discussion/Methods,
+    selected strain rows and original Figures 1, 2, 4, 5 and 6. Capillary CFU measurements
+    and receptor perturbations support the representative graph; predicted structures
+    and protonation models remain separate. Original supplementary payloads were not
+    inspected. Neutral-pH attraction is not generalized to every organism.
 - reference: DOI:10.1128/jb.188.7.2656-2665.2006
   snippet: Bacteria in more-alkaline regions did not swim toward the acid, suggesting
     the pH taxis is a form of negative chemotaxis.
@@ -53,6 +53,24 @@ discussions:
     those requirements.
   posed_by: codex
   posed_date: '2026-10-04'
+- discussion_id: ph-taxis-primary-receptor-scope
+  prompt: Extend the representative mechanism while resolving strain and sensing chemistry
+    limits.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The 2026-12-10 primary assessment addresses the Bacillus portion of the
+    earlier mechanism request. Whole-cell phenotype is anchored at species level to
+    OI1085 experiments; native strain 168 references are separately qualified. Direct
+    protonation, hydrogen bonds, receptor phosphorylation and complete motor coupling
+    were not measured by the selected experiments. The Helicobacter citation remains
+    abstract-level context and requires a separate primary mechanism review. Residual
+    taxis, additional adaptation systems, expression-dependent TlpA behavior and other
+    microbial lineages remain extension targets. A shared domain or historical gene
+    alias is not an exact receptor identity.
+  posed_by: codex
+  posed_date: '2026-12-10'
+  attaches_to:
+  - causal_graphs#ph_taxis_bacillus_receptor_contributions
 curation_history:
 - timestamp: '2026-10-04T08:03:18Z'
   curator: codex
@@ -63,3 +81,399 @@ curation_history:
     molecular graph grounding and external equivalents; retained directional scope
     without universal neutral-pH or bidirectionality requirements.
   llm_assisted: true
+- timestamp: '2026-12-10T13:10:47Z'
+  curator: codex
+  action: ADD_PRIMARY_PH_TAXIS_GRAPH
+  changes: Added a primary-supported Bacillus receptor and CheB contribution graph
+    with condition-specific lower- and higher-pH migration branches. Added a qualified
+    species-level OI1085 phenotype anchor, five native strain 168 protein references
+    and inspected whole-CheB family grounding. Updated the earlier abstract-only evidence
+    note, preserved the other citation, definition, hierarchy and proposed mapping
+    status, and recorded unresolved sensing chemistry and cross-strain limits. Rejected
+    historical-alias off-target protein hits.
+  llm_assisted: true
+causal_graphs:
+- graph_id: ph_taxis_bacillus_receptor_contributions
+  title: Bacillus receptor contributions to opposite directions of pH-guided migration
+  description: McpA/TlpA and McpB/TlpB contribute to migration toward lower and higher
+    pH, respectively, with a CheB-dependent contribution to both responses in the
+    tested lineage.
+  scope_status: MECHANISTIC
+  scope_notes: Representative Bacillus subtilis OI1085-derived capillary assays at
+    37 degrees C, using a pH 7 capillary against acidic or alkaline cell suspensions.
+    Four receptors and CheB are supported by deletion and single-receptor expression
+    experiments; receptor chimeras and residue swaps support sensory-region specificity
+    without proving the proposed protonation or hydrogen-bond mechanism. These are
+    aggregate pathway contributions to measured migration, not a complete phosphorelay
+    or a claim that a receptor alone supplies propulsion. TlpA alone responds only
+    when overexpressed; its native-promoter contribution is inferred from the mcpA/tlpA
+    double deletion despite a nonsignificant single deletion. Its overexpression-only
+    base response is not encoded as a normal native branch. The four-receptor deletion
+    retains residual taxis. CheB deletion suppresses the assay response but is not
+    a direct assay of receptor demethylation or a separation of every basal motility
+    effect. Three day-separated biological replicates are distinguished from technical
+    triplicates. Capillary CFU accumulation is not direct single-cell run tracking
+    or growth-pH preference. Neutral-pH attraction and bidirectionality are properties
+    of this branch, not universal requirements of the trait. Species-level phenotype
+    identity and strain 168 protein references are intentionally distinct.
+  nodes:
+  - node_id: ph_taxis_trait
+    label: pH taxis
+    node_type: TRAIT
+    description: Directional active movement in response to an external pH gradient.
+    grounding: traitmech:000591
+  - node_id: ph_taxis_mcpa
+    label: McpA chemoreceptor
+    node_type: GENE_OR_PROTEIN
+    description: McpA contributes to migration toward lower pH in the tested Bacillus
+      lineage.
+    gene_symbols:
+    - mcpA
+    protein_examples:
+    - uniprot_id: UniProtKB:P39214
+      protein_label: Methyl-accepting chemotaxis protein McpA
+      gene_symbol: mcpA
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      proteome_id: UP000001570
+      retrieved_on: '2026-12-10'
+      entry_version: 153
+      sequence_version: 2
+      role: McpA contributes to migration toward lower pH in the tested Bacillus lineage.
+        Native strain 168 reference. Receptor cassettes were amplified from strain
+        168 and assayed in OI1085-derived backgrounds; the CheB reference is not an
+        asserted exact OI1085 allele. None is a chimera, residue swap or proof of
+        the phenotype in unmodified strain 168.
+      evidence:
+      - reference: DOI:10.1128/jb.00491-19
+        snippet: McpA as its sole chemoreceptor was capable of acid sensing
+        notes: The primary capillary experiments support the represented role; Methods
+          distinguish OI1085-derived experimental strains from the strain 168 receptor
+          DNA donor. Individual UniProt entry, recommended gene, locus and proteome
+          verify the reference identity. Historical aliases yielding CheY or spore
+          protein Tlp were rejected.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node denotes the named whole receptor. Inspected IPR033479
+      is a shared partial dCache_1 sensing domain; HAMP, MCP signaling and sensor-like
+      domain/superfamily cross-references also do not distinguish this whole receptor
+      from its paralogues. No exact whole-receptor term is asserted from the inspected
+      candidates.
+  - node_id: ph_taxis_mcpb
+    label: McpB chemoreceptor
+    node_type: GENE_OR_PROTEIN
+    description: McpB contributes to migration toward higher pH in the tested Bacillus
+      lineage.
+    gene_symbols:
+    - mcpB
+    protein_examples:
+    - uniprot_id: UniProtKB:P39215
+      protein_label: Methyl-accepting chemotaxis protein McpB
+      gene_symbol: mcpB
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      proteome_id: UP000001570
+      retrieved_on: '2026-12-10'
+      entry_version: 155
+      sequence_version: 2
+      role: McpB contributes to migration toward higher pH in the tested Bacillus
+        lineage. Native strain 168 reference. Receptor cassettes were amplified from
+        strain 168 and assayed in OI1085-derived backgrounds; the CheB reference is
+        not an asserted exact OI1085 allele. None is a chimera, residue swap or proof
+        of the phenotype in unmodified strain 168.
+      evidence:
+      - reference: DOI:10.1128/jb.00491-19
+        snippet: strains expressing McpB or TlpB as their sole chemoreceptors
+        notes: The primary capillary experiments support the represented role; Methods
+          distinguish OI1085-derived experimental strains from the strain 168 receptor
+          DNA donor. Individual UniProt entry, recommended gene, locus and proteome
+          verify the reference identity. Historical aliases yielding CheY or spore
+          protein Tlp were rejected.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node denotes the named whole receptor. Inspected IPR033479
+      is a shared partial dCache_1 sensing domain; HAMP, MCP signaling and sensor-like
+      domain/superfamily cross-references also do not distinguish this whole receptor
+      from its paralogues. No exact whole-receptor term is asserted from the inspected
+      candidates.
+  - node_id: ph_taxis_tlpa
+    label: TlpA chemoreceptor
+    node_type: GENE_OR_PROTEIN
+    description: TlpA supplies a conditional contribution to the lower-pH response,
+      resolved most clearly when McpA is also removed.
+    gene_symbols:
+    - tlpA
+    protein_examples:
+    - uniprot_id: UniProtKB:P39216
+      protein_label: Methyl-accepting chemotaxis protein TlpA
+      gene_symbol: tlpA
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      proteome_id: UP000001570
+      retrieved_on: '2026-12-10'
+      entry_version: 156
+      sequence_version: 1
+      role: TlpA supplies a conditional contribution to the lower-pH response, resolved
+        most clearly when McpA is also removed. Native strain 168 reference. Receptor
+        cassettes were amplified from strain 168 and assayed in OI1085-derived backgrounds;
+        the CheB reference is not an asserted exact OI1085 allele. None is a chimera,
+        residue swap or proof of the phenotype in unmodified strain 168.
+      evidence:
+      - reference: DOI:10.1128/jb.00491-19
+        snippet: TlpA contributes to pH sensing when expressed from its native promoter
+        notes: The primary capillary experiments support the represented role; Methods
+          distinguish OI1085-derived experimental strains from the strain 168 receptor
+          DNA donor. Individual UniProt entry, recommended gene, locus and proteome
+          verify the reference identity. Historical aliases yielding CheY or spore
+          protein Tlp were rejected.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node denotes the named whole receptor. Inspected IPR033479
+      is a shared partial dCache_1 sensing domain; HAMP, MCP signaling and sensor-like
+      domain/superfamily cross-references also do not distinguish this whole receptor
+      from its paralogues. No exact whole-receptor term is asserted from the inspected
+      candidates.
+  - node_id: ph_taxis_tlpb
+    label: TlpB chemoreceptor
+    node_type: GENE_OR_PROTEIN
+    description: TlpB contributes to migration toward higher pH in the tested Bacillus
+      lineage.
+    gene_symbols:
+    - tlpB
+    protein_examples:
+    - uniprot_id: UniProtKB:P39217
+      protein_label: Methyl-accepting chemotaxis protein TlpB
+      gene_symbol: tlpB
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      proteome_id: UP000001570
+      retrieved_on: '2026-12-10'
+      entry_version: 158
+      sequence_version: 1
+      role: TlpB contributes to migration toward higher pH in the tested Bacillus
+        lineage. Native strain 168 reference. Receptor cassettes were amplified from
+        strain 168 and assayed in OI1085-derived backgrounds; the CheB reference is
+        not an asserted exact OI1085 allele. None is a chimera, residue swap or proof
+        of the phenotype in unmodified strain 168.
+      evidence:
+      - reference: DOI:10.1128/jb.00491-19
+        snippet: strains expressing McpB or TlpB as their sole chemoreceptors
+        notes: The primary capillary experiments support the represented role; Methods
+          distinguish OI1085-derived experimental strains from the strain 168 receptor
+          DNA donor. Individual UniProt entry, recommended gene, locus and proteome
+          verify the reference identity. Historical aliases yielding CheY or spore
+          protein Tlp were rejected.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node denotes the named whole receptor. Inspected IPR033479
+      is a shared partial dCache_1 sensing domain; HAMP, MCP signaling and sensor-like
+      domain/superfamily cross-references also do not distinguish this whole receptor
+      from its paralogues. No exact whole-receptor term is asserted from the inspected
+      candidates.
+  - node_id: ph_taxis_cheb
+    label: CheB adaptation enzyme
+    node_type: GENE_OR_PROTEIN
+    description: CheB contributes to both measured directions of pH taxis in the tested
+      Bacillus lineage; the represented edge is a genetic contribution, not direct
+      catalytic measurement.
+    gene_symbols:
+    - cheB
+    protein_examples:
+    - uniprot_id: UniProtKB:Q05522
+      protein_label: Protein-glutamate methylesterase/protein-glutamine glutaminase
+      gene_symbol: cheB
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      proteome_id: UP000001570
+      retrieved_on: '2026-12-10'
+      entry_version: 162
+      sequence_version: 2
+      role: CheB contributes to both measured directions of pH taxis in the tested
+        Bacillus lineage; the represented edge is a genetic contribution, not direct
+        catalytic measurement. Native strain 168 reference. Receptor cassettes were
+        amplified from strain 168 and assayed in OI1085-derived backgrounds; the CheB
+        reference is not an asserted exact OI1085 allele. None is a chimera, residue
+        swap or proof of the phenotype in unmodified strain 168.
+      evidence:
+      - reference: DOI:10.1128/jb.00491-19
+        snippet: the ΔcheB mutant was unable to perform pH taxis
+        notes: The primary capillary experiments support the represented role; Methods
+          distinguish OI1085-derived experimental strains from the strain 168 receptor
+          DNA donor. Individual UniProt entry, recommended gene, locus and proteome
+          verify the reference identity. Historical aliases yielding CheY or spore
+          protein Tlp were rejected.
+    grounding: InterPro:IPR008248
+    grounding_notes: Inspected whole CheB-type methylesterase/glutaminase family,
+      supported by HAMAP MF_00099 and PIRSF000876. The domain-only IPR000673 does
+      not identify this entire protein. Family identity does not itself prove pH-specific
+      catalysis.
+  - node_id: ph_taxis_acid_gradient
+    label: external gradient toward lower pH
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The tested alkaline suspension versus pH 7 capillary; a lower-pH
+      destination is available.
+  - node_id: ph_taxis_base_gradient
+    label: external gradient toward higher pH
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The tested acidic suspension versus pH 7 capillary; a higher-pH destination
+      is available.
+  - node_id: ph_taxis_acid_migration
+    label: migration toward lower pH
+    node_type: BIOLOGICAL_PROCESS
+    description: The receptor-dependent lower-pH response measured by capillary accumulation
+      under the stated conditions.
+  - node_id: ph_taxis_base_migration
+    label: migration toward higher pH
+    node_type: BIOLOGICAL_PROCESS
+    description: The receptor-dependent higher-pH response measured by capillary accumulation
+      under the stated conditions.
+  - node_id: ph_taxis_directed_migration
+    label: external-pH-guided migration
+    node_type: BIOLOGICAL_PROCESS
+    description: Aggregate directional migration in the represented external pH gradients,
+      encompassing the two condition-specific branches.
+  edges:
+  - subject: ph_taxis_mcpa
+    predicate: contributes to
+    object: ph_taxis_acid_migration
+    description: McpA contributes to the lower-pH migration response.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1128/jb.00491-19
+      snippet: we observed a reduction in acid sensing
+      notes: 'Original Figure 2A/B: sole-receptor expression and deletion support
+        a contribution, not universal necessity or direct proton binding. Weak opposite-direction
+        repulsion is distinct from the main attraction assay.'
+  - subject: ph_taxis_tlpa
+    predicate: contributes to
+    object: ph_taxis_acid_migration
+    description: TlpA contributes to the lower-pH response in the native receptor
+      ensemble.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1128/jb.00491-19
+      snippet: the acid response was almost completely eliminated
+      notes: 'Figure 2B: mcpA/tlpA double deletion strongly reduces the acid response;
+        tlpA deletion alone is nonsignificant. Figure 2A inset overexpression has
+        a broader response but does not establish the same behavior at native abundance.
+        Proposed heterologous receptor amplification remains a hypothesis.'
+  - subject: ph_taxis_mcpb
+    predicate: contributes to
+    object: ph_taxis_base_migration
+    description: McpB contributes to the higher-pH migration response.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1128/jb.00491-19
+      snippet: the base response was reduced
+      notes: 'Figure 2A/B: sole-receptor expression responds to increased pH; deletion
+        reduces the response and combined mcpB/tlpB deletion eliminates it under the
+        tested conditions. The retained cell machinery is required; the protein is
+        not sufficient for migration by itself.'
+  - subject: ph_taxis_tlpb
+    predicate: contributes to
+    object: ph_taxis_base_migration
+    description: TlpB contributes to the higher-pH migration response.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1128/jb.00491-19
+      snippet: the base response was completely eliminated
+      notes: 'Figure 2A/B: sole-receptor and individual/combined-deletion phenotypes
+        support the contribution. Chimeras and swaps in Figures 4–5 alter response
+        polarity while also affecting other ligand responses, so exact protonation
+        chemistry is not inferred.'
+  - subject: ph_taxis_cheb
+    predicate: contributes to
+    object: ph_taxis_acid_migration
+    description: CheB contributes to the lower-pH response measured in this assay.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1128/jb.00491-19
+      snippet: the ΔcheB mutant was unable to perform pH taxis
+      notes: 'Figure 1B: deletion suppresses the response relative to wild type. This
+        does not directly measure CheB catalysis, methylation-site occupancy, phosphorylation
+        or independent baseline motor behavior; it is not a claim that CheB is a pH
+        receptor. CheR mutants were not assayed because baseline tumbling impaired
+        motility.'
+  - subject: ph_taxis_cheb
+    predicate: contributes to
+    object: ph_taxis_base_migration
+    description: CheB contributes to the higher-pH response measured in this assay.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1128/jb.00491-19
+      snippet: the ΔcheB mutant was unable to perform pH taxis
+      notes: 'Figure 1B: deletion suppresses the response in the opposite gradient
+        direction as well. CheC and CheV mutants retain reduced responses, and those
+        additional adaptation branches are outside the represented molecular subgraph.'
+  - subject: ph_taxis_acid_gradient
+    predicate: modulates
+    object: ph_taxis_acid_migration
+    description: The external lower-pH gradient supplies the directional stimulus
+      for this response.
+    predicate_id: RO:0002211
+    evidence:
+    - reference: DOI:10.1128/jb.00491-19
+      snippet: cells suspended in buffer at different pHs
+      notes: Figure 1A and Methods compare pH 7 capillaries with varied suspension
+        pH, including a no-gradient control. CFU after one hour is the readout. Original
+        reciprocal-gradient supplement was not inspected; no edge depends on its exact
+        values.
+  - subject: ph_taxis_base_gradient
+    predicate: modulates
+    object: ph_taxis_base_migration
+    description: The external higher-pH gradient supplies the directional stimulus
+      for this response.
+    predicate_id: RO:0002211
+    evidence:
+    - reference: DOI:10.1128/jb.00491-19
+      snippet: capillaries filled with buffer at pH 7.0
+      notes: Figure 1A and Methods include acidic suspensions and a pH 7 no-gradient
+        control. Motility decreases outside the tested useful range were stated as
+        data not shown and do not establish a universal cutoff.
+  - subject: ph_taxis_acid_migration
+    predicate: contributes to
+    object: ph_taxis_directed_migration
+    description: The lower-pH response is one measured branch of external-pH-guided
+      migration.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1128/jb.00491-19
+      snippet: preferentially migrates to neutral (pH 7) environments
+      notes: Original Figures 1–2 establish this direction in alkaline suspensions.
+        This aggregate link does not invent another molecular reaction or require
+        both directions for every pH-tactic organism.
+  - subject: ph_taxis_base_migration
+    predicate: contributes to
+    object: ph_taxis_directed_migration
+    description: The higher-pH response is another measured branch of external-pH-guided
+      migration.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1128/jb.00491-19
+      snippet: either acidic or alkaline buffer
+      notes: Original Figures 1–2 establish the opposite direction in acidic suspensions.
+        The overall phenotype depends on receptor context and retained motility machinery;
+        four-receptor deletion still leaves residual taxis.
+  - subject: ph_taxis_directed_migration
+    predicate: confers
+    object: ph_taxis_trait
+    description: Observed external-pH-directed migration realizes the represented
+      pH taxis phenotype.
+    predicate_id: METPO:2007700
+    evidence:
+    - reference: DOI:10.1128/jb.00491-19
+      snippet: B. subtilis exhibits bidirectional taxis to pH gradients
+      notes: Figure 1A and capillary Methods supply the phenotype anchor. The broad
+        trait also permits other directional pH responses; this graph does not claim
+        a universal neutral optimum or convert growth tolerance into taxis.
+canonical_examples:
+- taxon_id: NCBITaxon:1423
+  taxon_label: Bacillus subtilis
+  reference: DOI:10.1128/jb.00491-19
+  note: Species-level anchor for the OI1085 laboratory lineage (trpF7 hisH2 metC che+)
+    tested in Figure 1 and Methods; not a claim about every strain. Native receptor
+    genes from strain 168 were separately introduced into OI1085-derived receptorless
+    backgrounds. The native 168 protein examples are not an asserted exact sequence
+    match to all OI1085 derivatives or proof of unmodified 168 behavior. Official
+    NCBI taxonomy resolves 1423 at species rank.

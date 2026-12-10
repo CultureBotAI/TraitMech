@@ -17088,6 +17088,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/ph_taxis.html#ph-taxis-mechanism-and-canonical-strains"
  },
  {
+  "discussion_id": "ph-taxis-primary-receptor-scope",
+  "prompt": "Extend the representative mechanism while resolving strain and sensing chemistry limits.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "pH taxis",
+  "source_id": "traitmech:000591",
+  "source_file": "ph_taxis.yaml",
+  "attaches_to": [
+   "causal_graphs#ph_taxis_bacillus_receptor_contributions"
+  ],
+  "rationale": "The 2026-12-10 primary assessment addresses the Bacillus portion of the earlier mechanism request. Whole-cell phenotype is anchored at species level to OI1085 experiments; native strain 168 references are separately qualified. Direct protonation, hydrogen bonds, receptor phosphorylation and complete motor coupling were not measured by the selected experiments. The Helicobacter citation remains abstract-level context and requires a separate primary mechanism review. Residual taxis, additional adaptation systems, expression-dependent TlpA behavior and other microbial lineages remain extension targets. A shared domain or historical gene alias is not an exact receptor identity.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/ph_taxis.html#ph-taxis-primary-receptor-scope"
+ },
+ {
   "discussion_id": "ph-tropism-growth-direction-and-assay-boundaries",
   "prompt": "Keep pH-directed growth distinct from taxis, tolerance and growth rate.",
   "kind": "CURATION_TODO",
@@ -18218,6 +18237,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/thermotaxis.html#thermotaxis-context-and-mapping-boundaries"
  },
  {
+  "discussion_id": "thermotaxis-primary-assay-and-model-boundaries",
+  "prompt": "Resolve molecular adaptation kinetics and causal mediation across thermal-response assays.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "thermotaxis",
+  "source_id": "traitmech:000580",
+  "source_file": "thermotaxis.yaml",
+  "attaches_to": [
+   "causal_graphs#thermotaxis_receptor_pathway_motor_response"
+  ],
+  "rationale": "The expanded primary-supported branch includes both Tar and Tsr, chemical adaptation, pathway output, motor control and migration, with separate assay scopes. Measured methylation shifts support context but do not by themselves prove the modeled saturation-based crossover mechanism. Earlier abstract-led deamidation/site-modification edges are outside this reassessment, not declared false; they require original-study inspection before a detailed molecular extension. The motor-to-migration connection is an explicit mechanism inference across studies. Source formula/caption inconsistencies, repeated-cycle sampling and engineered strains prevent copying universal quantitative thresholds. Growth optimization and residual chemical explanations remain interpretations.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/thermotaxis.html#thermotaxis-primary-assay-and-model-boundaries"
+ },
+ {
   "discussion_id": "thigmotropism-growth-and-contact-boundaries",
   "prompt": "Keep contact-directed growth distinct from locomotion and passive bending.",
   "kind": "CURATION_TODO",
@@ -18677,8 +18715,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 938,
- "total_knowledge_gaps": 593,
+ "total_discussions": 940,
+ "total_knowledge_gaps": 595,
  "total_source_entries": 649,
  "kinds": [
   "CONTROVERSY",
