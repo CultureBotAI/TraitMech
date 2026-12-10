@@ -107,6 +107,13 @@ taxa. Protein-example citations distinguish native identity from primary
 functional evidence. The existing species-level Sp7 canonical example remains
 qualified by its experimental lineage.
 
+The existing curated mapping for cyclic di-GMP is
+[CHEBI:49537](https://www.ebi.ac.uk/chebi/CHEBI:49537). The original ChEBI entity
+page was inspected, including its reference formula, neutral charge and conjugate
+base CHEBI:58805. The mapping identifies the conventional reference entity; it
+does not establish cellular or assay protonation. Context7 did not return ChEBI
+API documentation, so this verification used the official entity page.
+
 ## Validation and provenance
 
 Fifteen graph/protein excerpts were verified against original article-derived
@@ -116,13 +123,21 @@ excerpts as too short; revised exact phrases passed the repeated check. The
 isolated graph, predicate, snippet and protein/taxon audits pass. Full corpus
 validation, regeneration and native review are required after guarded application.
 
-The source manifest records twenty-seven original objects whose hashes match
+The source manifest records twenty-eight original objects whose hashes match
 actual library receipts. All are durable locally and pending Drive publication.
 The final empty-query publication attempt also completed with exit 2; an earlier
-pending/publishing receipt snapshot remains private provenance. All twenty-seven
-completed registration commands returned exit 2, with publication still pending.
+pending/publishing receipt snapshot remains private provenance. All twenty-eight
+completed successful registration commands returned exit 2, with publication still pending.
 Pending Drive publication is not described as shared. A provenance
 retry corrected an unsupported query parameter while preserving the source and
-failed attempt. Original source rights are retained; full articles and figures
+failed attempt. The ChEBI registration also required a retry: a date-only
+modification value was replaced with an unknown timestamp, preserving the reported
+date in provenance text and retaining the failed attempt. Original source rights are retained; full articles and figures
 are not committed. This is curator self-review, not independent review or human
 approval. No paid research, author contact or access-control bypass was used.
+
+The first full QC run on commit 0dbe4a6b1c failed the unapplied-grounding gate
+because the new c-di-GMP node omitted that existing curated mapping. The source
+was verified before the guarded correction. The private canary now checks for
+unapplied curated mappings as well. The failed run remains preserved, and full
+QC must pass again on the corrected committed state before native review.
