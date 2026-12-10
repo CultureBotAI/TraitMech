@@ -10280,7 +10280,7 @@ window.searchData = [
  },
  {
   "discussion_id": "akinete-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for cyanobacterial akinete differentiation regulators (e.g. AvaK, HepA) and envelope glycolipid/polysaccharide biosynthesis before constructing causal_graphs.",
+  "prompt": "Resolve insertion polarity, HglB reaction chemistry and additional akinete differentiation pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -10288,13 +10288,13 @@ window.searchData = [
   "source_id": "traitmech:000185",
   "source_file": "akinete.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#akinete_envelope_glycolipid_formation"
   ],
-  "rationale": "The current record carries morphological and ecological-survival snippets in Nostocales (DOI:10.1159/000517443, DOI:10.3389/fmicb.2025.1677844) without developmental gene or biosynthetic pathway quotes.",
+  "rationale": "Primary main texts, Garg2021 Figures3\u20135 and the complete three-page supplement now support a bounded envelope-layer graph and an exact Ava_2595 reference. The insertion-only HglB evidence lacks rescue and alters downstream hetN expression during heterocyst induction. Nonpolar alleles, complementation and matched developmental-stage controls would resolve specific contributions to lipid synthesis, deposition, differentiation timing and stress survival. The catalytic reaction and proposed water-efflux or mechanical-protection mechanism were not directly measured. AvaK expression is not by itself proof of regulatory causality. HepA, hopanoid, peptidoglycan and upstream signaling branches require separate primary-source and native-identity review; their discovery leads are not encoded here. The canonical example, definition and PROPOSED status remain unchanged.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1159/000517443"
+   "DOI:10.3389/fmicb.2021.645028"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/morphology/akinete.html#akinete-causal-graph-source-gap"

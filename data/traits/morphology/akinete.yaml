@@ -46,27 +46,33 @@ discussions:
   posed_by: codex
   posed_date: '2026-09-14'
 - discussion_id: akinete-causal-graph-source-gap
-  prompt: Add primary literature evidence for cyanobacterial akinete differentiation
-    regulators (e.g. AvaK, HepA) and envelope glycolipid/polysaccharide biosynthesis
-    before constructing causal_graphs.
+  prompt: Resolve insertion polarity, HglB reaction chemistry and additional akinete
+    differentiation pathways.
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries morphological and ecological-survival snippets
-    in Nostocales (DOI:10.1159/000517443, DOI:10.3389/fmicb.2025.1677844) without
-    developmental gene or biosynthetic pathway quotes.
+  - causal_graphs#akinete_envelope_glycolipid_formation
+  rationale: Primary main texts, Garg2021 Figures3–5 and the complete three-page supplement
+    now support a bounded envelope-layer graph and an exact Ava_2595 reference. The
+    insertion-only HglB evidence lacks rescue and alters downstream hetN expression
+    during heterocyst induction. Nonpolar alleles, complementation and matched developmental-stage
+    controls would resolve specific contributions to lipid synthesis, deposition,
+    differentiation timing and stress survival. The catalytic reaction and proposed
+    water-efflux or mechanical-protection mechanism were not directly measured. AvaK
+    expression is not by itself proof of regulatory causality. HepA, hopanoid, peptidoglycan
+    and upstream signaling branches require separate primary-source and native-identity
+    review; their discovery leads are not encoded here. The canonical example, definition
+    and PROPOSED status remain unchanged.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.1159/000517443
+  - reference: DOI:10.3389/fmicb.2021.645028
     supports: PARTIAL
-    snippet: Some cyanobacteria of the order Nostocales can form akinetes, spore-like
-      dormant cells resistant to various unfavorable environmental fluctuations.
-    explanation: Existing record-level evidence supports the trait definition and
-      diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme
-      quotes and strain-matched UniProtKB protein accessions needed for a connected
-      causal graph.
+    snippet: polar effects on the downstream genes
+    explanation: Discussion and Supplementary FigureS3 identify the cassette-associated
+      hetN expression effect. The assay is during heterocyst induction; its role in
+      delayed akinete formation is explicitly unresolved. Lipid and morphology phenotypes
+      support the bounded graph without resolving this causal specificity gap.
 curation_history:
 - timestamp: '2026-09-14T15:47:55Z'
   curator: codex
@@ -81,3 +87,183 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (akinete-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-10T19:43:33Z'
+  curator: codex
+  action: ADD_AKINETE_ENVELOPE_SUBMECHANISM
+  changes: Added a representative six-node/five-edge ATCC29413 FD graph separating
+    the HglB genetic contribution, envelope-layer assembly, physical layers, induction
+    regimen and differentiation trait. Verified the exact Ava_2595/Q3M9X6 reference
+    and kept its generic identity explicitly label-only; automated activity annotations
+    do not establish catalytic chemistry. Inspected the 2021 main paper, Figures3–5
+    and all supplement pages plus the 2022 main text/captions. Retained insertion
+    polarity, absent rescue and unresolved developmental timing as explicit limits,
+    without attributing ordinary germination or stress resistance universally to HglB.
+    Updated the mechanism discussion; preserved definition, hierarchy, canonical example,
+    original record evidence and PROPOSED status.
+  llm_assisted: true
+causal_graphs:
+- graph_id: akinete_envelope_glycolipid_formation
+  title: Akinete differentiation and HglB-dependent envelope-layer formation
+  description: A representative ATCC29413 FD mechanism connects a genetic contribution
+    to envelope-layer formation with its place in the akinete differentiation program.
+  scope_status: MECHANISTIC
+  scope_notes: Garg2021 genetic disruption, lipid analysis and microscopy support
+    a bounded HglB contribution; Garg2022 gives developmental structural context.
+    The six nodes and five edges distinguish the protein, assembly process, physical
+    layers, induction regimen and morphology trait. The uncomplemented insertion changes
+    downstream hetN expression in a heterocyst assay, so HglB-specific control of
+    developmental timing and catalytic chemistry are not asserted. Morphologically
+    mature-looking mutant cells retain ordinary germination; stress survival is a
+    separate phenotype. This is a representative submechanism, not a complete regulatory
+    pathway or universal cyanobacterial rule.
+  nodes:
+  - node_id: hglB_protein
+    label: HglB envelope-glycolipid biosynthesis protein
+    node_type: GENE_OR_PROTEIN
+    description: HglB protein represented by the experimentally targeted Ava_2595
+      locus. Its genetic contribution to envelope glycolipid formation is distinguished
+      from an uncharacterized catalytic reaction.
+    gene_symbols:
+    - hglB
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Inspected native annotations identify carrier, NAD-binding and
+      thioester-reductase-like domains, not an exact whole-protein HglB family identity.
+      Broad domain or automated enzyme-activity annotations would overstate the node
+      semantics. The native accession is retained only as a protein example; no exhaustive
+      claim of ontology absence is made.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q3M9X6
+      protein_label: Thioester reductase
+      gene_symbol: hglB
+      taxon_id: NCBITaxon:240292
+      taxon_label: Trichormus variabilis (strain ATCC 29413 / PCC 7937)
+      entry_status: UNREVIEWED
+      proteome_id: UP000002533
+      retrieved_on: '2026-12-10'
+      entry_version: 107
+      sequence_version: 1
+      role: Native full-length Ava_2595 reference for T. variabilis ATCC29413/PCC7937.
+        Garg2021 studies the ATCC29413 FD lineage and its cassette-insertion derivative
+        DR752. This reference is not the insertion allele, a PCC7120 ortholog, or
+        independent sequencing of the experimental FD stock.
+      evidence:
+      - reference: DOI:10.3389/fmicb.2021.645028
+        snippet: Ava_2595
+        notes: Main Methods/Results and Supplementary FigureS1 identify the exact
+          disrupted locus. Native UniProt maps it to Q3M9X6, taxon240292, proteomeUP000002533,
+          506 residues, entry107/sequence1 and EMBL ABA22210.1/CP000117. The submitted
+          reductase name, EC1.2.1.31 and computational GO annotations are not experimental
+          characterization of the HglB reaction. The native genome citation supports
+          reference identity; causal evidence comes from the primary mutation experiments.
+  - node_id: akinete_glycolipid_layer_formation
+    label: akinete envelope glycolipid-layer formation
+    node_type: BIOLOGICAL_PROCESS
+    description: Formation of the laminated glycolipid-containing layers of the developing
+      akinete envelope. The represented experiments do not separate HglB catalytic
+      chemistry, lipid transport and physical deposition into individual steps.
+  - node_id: akinete_laminated_layers
+    label: akinete envelope laminated glycolipid layers
+    node_type: CELLULAR_LOCALIZATION
+    description: The thin and thick laminated layers observed between the outer membrane
+      and outer polysaccharide envelope in the represented wild-type akinetes. These
+      physical layers are distinct from the whole akinete, chemical lipid identity
+      and the morphology trait.
+  - node_id: akinete_differentiation
+    label: cyanobacterial akinete differentiation
+    node_type: BIOLOGICAL_PROCESS
+    description: Development of enlarged, coated dormant cells in the represented
+      ATCC29413 FD cultures. Layer assembly is a constituent subprocess, not a demonstrated
+      sole trigger of differentiation or a universal requirement for germination.
+  - node_id: akinete_low_light_regimen
+    label: low-light akinete induction regimen
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The reported nitrate-containing BG11 culture regimen at 2–3 micromol
+      photons per square metre per second with gentle shaking. This is an experimental
+      bundle; it does not isolate light intensity from medium, growth phase and shaking
+      changes.
+  - node_id: akinete_trait
+    label: akinete
+    node_type: TRAIT
+    grounding: traitmech:000185
+    description: The cyanobacterial differentiated dormant-cell morphology trait,
+      not a bacterial endospore or a particular envelope layer.
+  edges:
+  - subject: hglB_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: akinete_glycolipid_layer_formation
+    description: HglB contributes to formation of the normal glycolipid-containing
+      akinete envelope.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.645028
+      snippet: is involved in the synthesis
+      notes: Figure4A–C and Supplementary FigureS1 compare wild type with one PCR-segregated
+        Ava_2595 cassette-insertion clone DR752. Mature induced mutant cultures lack
+        the corresponding TLC band, outlined BODIPY signal and both dark laminated
+        layers, while retaining the outer polysaccharide layer. This is a genetic
+        contribution, not a purified-enzyme assay. No rescue experiment is supplied
+        in the inspected main paper or supplement. The cassette also changes downstream
+        hetN expression in the heterocyst assay, so indirect or polar contributions
+        remain a limitation; the graph does not attribute the delayed differentiation
+        phenotype solely to HglB.
+  - subject: akinete_glycolipid_layer_formation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: akinete_laminated_layers
+    description: Envelope-layer formation yields the physical laminated structures
+      observed in wild-type akinetes.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.645028
+      snippet: laminated layers
+      notes: Figure4A–C combines fluorescent staining, TLC and TEM of mature induced
+        cultures. TEM resolves two dark layers in wild type and their absence in DR752;
+        the outer polysaccharide layer persists. The empty space in the sections is
+        described as a dehydration artifact. TLC mobility supports the authors’ glycolipid
+        assignment but is not independent structural elucidation here. BODIPY background
+        signal is distinguished from a defined envelope outline.
+  - subject: akinete_glycolipid_layer_formation
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: akinete_differentiation
+    description: Envelope-layer formation is a constituent of the represented differentiation
+      program.
+    evidence:
+    - reference: DOI:10.3390/life12030429
+      snippet: thick envelope coat
+      notes: Garg2022 Results3.1 and the FIB/SEM description place multilayered envelope
+        development within akinete differentiation. Garg2021 Figure4 provides the
+        corresponding lipid-layer evidence. This is a process-composition relation,
+        not proof that layer assembly initiates the developmental program, determines
+        its timing, or is required for every mature-looking akinete. Garg2022 main
+        text and captions were read; its actual image panels and tomographic stacks
+        were not independently inspected.
+  - subject: akinete_low_light_regimen
+    predicate: causes
+    predicate_id: biolink:causes
+    object: akinete_differentiation
+    description: The reported induction regimen promotes akinete differentiation in
+      the tested cultures.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.645028
+      snippet: low light conditions
+      notes: Methods and Figure3A describe transfer of late-exponential/stationary
+        cultures to nitrate-containing BG11 under low light and gentle shaking, followed
+        over days. This relation represents the whole tested regimen, not isolated
+        proof of a light sensor, a universal intensity threshold, nitrogen starvation,
+        or sufficiency across cyanobacteria. The mutant differentiation delay is not
+        assigned to HglB because the insertion has a neighboring-gene expression effect.
+  - subject: akinete_differentiation
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: akinete_trait
+    description: The observed differentiated-cell program realizes the akinete morphology
+      trait.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2021.645028
+      snippet: mature akinetes
+      notes: Figure3A shows the enlarged, coated cell morphology, and Figure3B shows
+        subsequent vegetative outgrowth under favorable conditions. This is an explicit
+        process-to-trait interpretation. DR752 can eventually form mature-looking
+        cells and germinate under standard conditions despite defective glycolipid
+        layers. Stress-survival spot assays in Figure5 do not establish a universal
+        requirement for the lipid layers in germination or every dormant-cell state.
