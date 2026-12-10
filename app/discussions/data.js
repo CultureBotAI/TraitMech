@@ -11697,6 +11697,27 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/rosette_cell_arrangement.html#rosette-cell-arrangement-mechanism-scope"
  },
  {
+  "discussion_id": "s-layer-taxonomic-assembly-and-attachment-diversity",
+  "prompt": "Add separately supported S-layer assembly and anchoring mechanisms beyond the representative RsaA branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "S-layer",
+  "source_id": "traitmech:000064",
+  "source_file": "s_layer.yaml",
+  "attaches_to": [
+   "causal_graphs#s_layer_rsaa_assembly_and_attachment"
+  ],
+  "rationale": "Sagmeister2024 distinguishes Lactobacillus SlpA N-terminal assembly regions from C-terminal teichoic-acid-binding domains, while related lineages may reverse that arrangement. Its detailed lattice is a model combining crystal contacts, predictions and earlier experimental data. Recombinant-domain binding to commercial B. subtilis LTA and synthetic glycerol-phosphate fragments does not alone resolve the native anchoring polymer or establish complete cell-surface assembly. The earlier Smit2001 full-text acquisition attempts did not yield an inspected original in this review. Preserve bacterial and archaeal diversity; do not generalize the former class-wide N-terminal assembly assertion. The legacy Geobacillus canonical example and unchanged definition sources remain outside this graph-focused review.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.2401686121"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/s_layer.html#s-layer-taxonomic-assembly-and-attachment-diversity"
+ },
+ {
   "discussion_id": "sulfur-globule-lineage-specific-formation-and-mobilization",
   "prompt": "Resolve lineage-specific sulfur deposition, envelope function and stored-sulfur mobilization.",
   "kind": "KNOWLEDGE_GAP",
@@ -18906,9 +18927,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 950,
- "total_knowledge_gaps": 605,
- "total_source_entries": 655,
+ "total_discussions": 951,
+ "total_knowledge_gaps": 606,
+ "total_source_entries": 656,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
