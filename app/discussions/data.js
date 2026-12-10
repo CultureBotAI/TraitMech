@@ -10945,18 +10945,22 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-conidiation-development-and-mechanism",
-  "prompt": "Separate developmental routes and organism-specific mechanisms.",
+  "prompt": "Resolve other conidiation routes and the molecular basis of genetic regulation.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal conidiation",
   "source_id": "traitmech:000657",
   "source_file": "fungal_conidiation.yaml",
-  "attaches_to": [],
-  "rationale": "The class covers outgrowth and conversion of existing hyphal cells, rather than only one Aspergillus-like conidiophore architecture. Do not require an aerial stalk, a synnema, one cell or nucleus per conidium, a particular pigment, immediate detachment, dormancy or a universal nutritional trigger. Early proconidial chains alone need not establish committed development. Distinguish production from conidial germination, sexual spore formation and spores formed by cleavage within a sporangium. Do not infer the trait from a gene inventory or ordinary yeast budding without source identification of conidial production. A causal graph is deferred pending direct perturbation details, natural-strain provenance and taxon-paired protein accessions; no universal BrlA, WetA or autophagy dependence is asserted.",
+  "attaches_to": [
+   "causal_graphs#fungal_conidiation_central_regulators"
+  ],
+  "rationale": "The added representative A. nidulans graph separates development, transcript-dependence evidence and late conidial maturation. Direct promoter occupancy, protein-abundance changes and precise zinc-binding chemistry were not established by the selected genetic experiments. Current P10069 is a 432-residue regulator; Q12474 is a 41-residue upstream ORF and is excluded. The 1990 paper names a second mutated cysteine at 353, whereas the current native annotation maps that experiment to 357 and residue 353 is tryptophan; specific mutant-sequence encoding requires adjudication. the 2018 UrdA study shows that brlA overexpression does not restore normal conidiation in a delta-urdA veA+ background, limiting claims of universal sufficiency. Other fungi can produce conidia through different outgrowth or hyphal-conversion routes. An aerial stalk, synnema, one nucleus, pigmentation, detachment, dormancy, a nutritional trigger and universal BrlA/WetA dependence are not required by the trait. Germination, sexual spores, sporangial cleavage and ordinary yeast budding remain distinct. The original hierarchy and prior Cephalotrichum example are preserved.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.3390/genes9120570"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_conidiation.html#fungal-conidiation-development-and-mechanism"
  },
