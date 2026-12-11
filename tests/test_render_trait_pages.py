@@ -130,7 +130,10 @@ def test_graph_and_umap_use_one_category_filter_and_graph_draws_links():
 def test_text_map_counts_distinct_current_records_in_full_and_partial_projections():
     from render_trait_pages import template_environment, text_map_coverage
 
-    template = template_environment().get_template("map.html")
+    env = template_environment()
+    landing = env.get_template("index.html").render(total_traits=2, category_counts={})
+    assert '<a class="btn" href="map.html">Text map &rarr;</a>' in landing
+    template = env.get_template("map.html")
     catalogue = {"trait:a", "trait:b"}
     for ids, expected in [
         (["trait:a", "trait:b"], "2 of 2"),
