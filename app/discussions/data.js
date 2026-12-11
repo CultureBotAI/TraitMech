@@ -9079,7 +9079,7 @@ window.searchData = [
  },
  {
   "discussion_id": "anaerobic-ammonium-oxidation-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for nitrite reduction to nitric oxide (NirS), hydrazine synthase (HzsABC), and hydrazine dehydrogenase (Hdh) plus a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Resolve the upstream nitrite-reducing carrier, native electron-transfer and energy-coupling machinery, experimental stock identity and lineage-specific alternatives.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -9087,9 +9087,9 @@ window.searchData = [
   "source_id": "traitmech:000188",
   "source_file": "anaerobic_ammonium_oxidation.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#anammox_kuenenia_hydrazine_pathway"
   ],
-  "rationale": "The current record carries overall stoichiometry and substrate-affinity snippets (DOI:10.1038/22749, DOI:10.1128/AEM.65.7.3248-3250.1999, DOI:10.1038/nature10453) without intermediate hydrazine-pathway enzyme quotes or a cited canonical example.",
+  "rationale": "The bounded Kuenenia hydrazine pathway now has source-backed protein-family, activity and chemical nodes plus a species-matched enrichment example. NirS expression is not a necessity test. Exact stock identity, missing original figures/supplementary material, physiological donor/acceptor partners and proposed intracomplex chemistry remain unresolved; do not promote these to established edges.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [

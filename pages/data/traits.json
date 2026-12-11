@@ -141585,7 +141585,7 @@
       {
         "reference": "DOI:10.1038/nature10453",
         "snippet": "anammox converts ammonia and nitrite into dinitrogen (N2) gas",
-        "notes": "Kartal et al. review the pathway scope and support anammox as the established exact synonym."
+        "notes": "Kartal et al. report primary whole-cell and biochemical experiments on the anammox pathway; this source is not a review."
       }
     ],
     "discussions": [
@@ -141600,13 +141600,13 @@
       },
       {
         "discussion_id": "anaerobic-ammonium-oxidation-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for nitrite reduction to nitric oxide (NirS), hydrazine synthase (HzsABC), and hydrazine dehydrogenase (Hdh) plus a strain-matched canonical example before constructing causal_graphs.",
+        "prompt": "Resolve the upstream nitrite-reducing carrier, native electron-transfer and energy-coupling machinery, experimental stock identity and lineage-specific alternatives.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#anammox_kuenenia_hydrazine_pathway"
         ],
-        "rationale": "The current record carries overall stoichiometry and substrate-affinity snippets (DOI:10.1038/22749, DOI:10.1128/AEM.65.7.3248-3250.1999, DOI:10.1038/nature10453) without intermediate hydrazine-pathway enzyme quotes or a cited canonical example.",
+        "rationale": "The bounded Kuenenia hydrazine pathway now has source-backed protein-family, activity and chemical nodes plus a species-matched enrichment example. NirS expression is not a necessity test. Exact stock identity, missing original figures/supplementary material, physiological donor/acceptor partners and proposed intracomplex chemistry remain unresolved; do not promote these to established edges.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
@@ -141614,7 +141614,7 @@
             "reference": "DOI:10.1038/22749",
             "supports": "PARTIAL",
             "snippet": "This new process combines ammonia and nitrite directly into dinitrogen gas",
-            "explanation": "Existing record-level evidence supports the trait definition and diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme quotes and strain-matched UniProtKB protein accessions needed for a connected causal graph."
+            "explanation": "The earlier record-level evidence remains context for the broad trait. New graph evidence supports a bounded hydrazine branch while the narrower carrier, coupling and stock-identity questions remain open."
           }
         ]
       }
@@ -141633,6 +141633,403 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (anaerobic-ammonium-oxidation-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T04:15:28Z",
+        "curator": "codex",
+        "action": "CURATE_ANAMMOX_HYDRAZINE_MECHANISM",
+        "changes": "Added a bounded Kuenenia anammox hydrazine pathway with separate HZS subunit families, Hdh, activities, intermediates and a species-matched enrichment example. Corrected the description of Kartal2011 as primary research. Native reference identities and exact excerpts were checked; retained the Hdh alternative-start caution, coupled-assay auxiliaries, source-image/supplement availability limits and proposed-chemistry boundaries. NirS is not assigned as a required carrier; stock identity, native electron transfer and energy coupling remain OPEN. Preserved concept identity, definition, hierarchy and mapping status.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "anammox_kuenenia_hydrazine_pathway",
+        "title": "Kuenenia anammox through hydrazine synthesis and oxidation",
+        "description": "Distinct HZS subunit families, Hdh, catalytic activities and chemical intermediates connect a bounded anammox mechanism.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Representative Kuenenia enrichment pathway, supported by whole-cell isotope work, coupled enzyme assays, purified Hdh and the HZS structure. NirS is not assigned as a required carrier. The 2011 text extraction lacks original figure images; the 2016 accepted manuscript lacks main plots; separate supplements are unavailable. Assay auxiliaries, proposed intracomplex chemistry, native electron delivery, energy coupling and all-lineage universality are outside this graph. References are species matched, not certified experimental-stock genomes.",
+        "nodes": [
+          {
+            "node_id": "hzs_alpha",
+            "label": "Hydrazine synthase subunit alpha",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR064216",
+            "gene_symbols": [
+              "kuste2861"
+            ],
+            "description": "Taxon-agnostic protein family represented by a checked Kuenenia reference. The represented function belongs to the intact alpha/beta/gamma complex; this subunit is not the complete enzyme.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q1Q0T2",
+                "protein_label": "Hydrazine synthase subunit alpha",
+                "gene_symbol": "kuste2861",
+                "taxon_id": "NCBITaxon:174633",
+                "taxon_label": "Kuenenia stuttgartiensis",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 56,
+                "sequence_version": 1,
+                "role": "Source-locus-matched reference for one subunit of the isolated HZS complex. Native UniProt links the Dietl structure to this subunit; no isolated-subunit sufficiency or exact experimental-stock genome identity is asserted.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/nature15517",
+                    "snippet": "kuste2861",
+                    "notes": "Purified-material identification and native reference cross-links support this component assignment; taxon matching does not certify a deposited experimental stock."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "hzs_beta",
+            "label": "Hydrazine synthase subunit beta",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR064217",
+            "gene_symbols": [
+              "kuste2859"
+            ],
+            "description": "Taxon-agnostic protein family represented by a checked Kuenenia reference. The represented function belongs to the intact alpha/beta/gamma complex; this subunit is not the complete enzyme.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q1Q0T4",
+                "protein_label": "Hydrazine synthase subunit beta",
+                "gene_symbol": "kuste2859",
+                "taxon_id": "NCBITaxon:174633",
+                "taxon_label": "Kuenenia stuttgartiensis",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 60,
+                "sequence_version": 1,
+                "role": "Source-locus-matched reference for one subunit of the isolated HZS complex. Native UniProt links the Dietl structure to this subunit; no isolated-subunit sufficiency or exact experimental-stock genome identity is asserted.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/nature15517",
+                    "snippet": "kuste2859",
+                    "notes": "Purified-material identification and native reference cross-links support this component assignment; taxon matching does not certify a deposited experimental stock."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "hzs_gamma",
+            "label": "Hydrazine synthase subunit gamma",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR064219",
+            "gene_symbols": [
+              "kuste2860"
+            ],
+            "description": "Taxon-agnostic protein family represented by a checked Kuenenia reference. The represented function belongs to the intact alpha/beta/gamma complex; this subunit is not the complete enzyme.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q1Q0T3",
+                "protein_label": "Hydrazine synthase subunit gamma",
+                "gene_symbol": "kuste2860",
+                "taxon_id": "NCBITaxon:174633",
+                "taxon_label": "Kuenenia stuttgartiensis",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 65,
+                "sequence_version": 1,
+                "role": "Source-locus-matched reference for one subunit of the isolated HZS complex. Native UniProt links the Dietl structure to this subunit; no isolated-subunit sufficiency or exact experimental-stock genome identity is asserted.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/nature15517",
+                    "snippet": "kuste2860",
+                    "notes": "Purified-material identification and native reference cross-links support this component assignment; taxon matching does not certify a deposited experimental stock."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "hdh",
+            "label": "Hydrazine dehydrogenase",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR064221",
+            "gene_symbols": [
+              "kustc0694"
+            ],
+            "description": "Taxon-agnostic protein family represented by a checked Kuenenia reference. Hdh is distinct from the hydroxylamine-oxidizing kustc1061 HOX used in the earlier coupled HZS assay.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q1PW30",
+                "protein_label": "Hydrazine dehydrogenase",
+                "gene_symbol": "kustc0694",
+                "taxon_id": "NCBITaxon:174633",
+                "taxon_label": "Kuenenia stuttgartiensis",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 59,
+                "sequence_version": 2,
+                "role": "Source-locus-matched reference for purified Hdh. The original extended translation has an alternative-initiation caution; current sequence version2 is not an exact copy of that original translation. Discriminating peptides identify kustc0694 rather than its close paralog.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1074/jbc.M116.735530",
+                    "snippet": "kustc0694",
+                    "notes": "Purified-material identification and native reference cross-links support this component assignment; taxon matching does not certify a deposited experimental stock."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "nitrite_to_no",
+            "label": "nitrite reductase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0098809",
+            "description": "Broad nitrite-reductase activity identity; the source establishes the represented NO-producing direction. No specific electron donor or required protein is assigned. NirS expression alone is not a purified-enzyme or gene-necessity test."
+          },
+          {
+            "node_id": "hydrazine_synthesis",
+            "label": "hydrazine synthase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0140304",
+            "description": "Overall NO/ammonium-to-hydrazine activity of the intact complex. Native GO writes the reverse reaction convention; the primary experiments establish the direction represented here. Internal hydroxylamine transfer, gating and physiological electron delivery remain unresolved here."
+          },
+          {
+            "node_id": "hydrazine_oxidation",
+            "label": "hydrazine dehydrogenase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0140287",
+            "description": "Hydrazine-to-dinitrogen oxidation, distinct from its protein carrier and from hydroxylamine oxidation."
+          },
+          {
+            "node_id": "nitrite",
+            "label": "nitrite",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:16301",
+            "description": "Nitrite anion supplied to the represented anaerobic pathway."
+          },
+          {
+            "node_id": "nitric_oxide",
+            "label": "nitric oxide",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:16480",
+            "description": "NO intermediate; probe signals alone do not identify a unique enzyme."
+          },
+          {
+            "node_id": "ammonium",
+            "label": "ammonium",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:28938",
+            "description": "Ammonium substrate identity; ammonia/ammonium speciation depends on assay conditions."
+          },
+          {
+            "node_id": "hydrazine",
+            "label": "hydrazine",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15571",
+            "description": "Hydrazine intermediate linking synthesis and oxidation."
+          },
+          {
+            "node_id": "dinitrogen",
+            "label": "dinitrogen",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:17997",
+            "description": "N2 product identity; no environmental production fraction is asserted."
+          },
+          {
+            "node_id": "anammox_trait",
+            "label": "anaerobic ammonium oxidation",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000188",
+            "description": "The organismal anammox trait, illustrated by the Kuenenia enrichment rather than all lineages."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "hzs_alpha",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "hydrazine_synthesis",
+            "description": "This subunit contributes within the intact HZS complex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature15517",
+                "snippet": "dimer of heterotrimers",
+                "notes": "The isolated three-subunit complex and substrate-free structure establish component membership. Catalytic activity is assigned to the complex by the earlier coupled assay. No individual-subunit necessity, sufficiency or proposed internal catalytic sequence is inferred."
+              }
+            ]
+          },
+          {
+            "subject": "hzs_beta",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "hydrazine_synthesis",
+            "description": "This subunit contributes within the intact HZS complex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature15517",
+                "snippet": "all three subunits",
+                "notes": "The isolated three-subunit complex and substrate-free structure establish component membership. Catalytic activity is assigned to the complex by the earlier coupled assay. No individual-subunit necessity, sufficiency or proposed internal catalytic sequence is inferred."
+              }
+            ]
+          },
+          {
+            "subject": "hzs_gamma",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "hydrazine_synthesis",
+            "description": "This subunit contributes within the intact HZS complex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature15517",
+                "snippet": "subunits of the HZS",
+                "notes": "The isolated three-subunit complex and substrate-free structure establish component membership. Catalytic activity is assigned to the complex by the earlier coupled assay. No individual-subunit necessity, sufficiency or proposed internal catalytic sequence is inferred."
+              }
+            ]
+          },
+          {
+            "subject": "hdh",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "hydrazine_oxidation",
+            "description": "Hdh supplies hydrazine-oxidizing activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M116.735530",
+                "snippet": "four-electron oxidation",
+                "notes": "Purified kustc0694 material oxidizes hydrazine with artificial cytochrome c. Discriminating peptides distinguish the close paralog; hydroxylamine is not an Hdh substrate. This does not identify the physiological electron acceptor."
+              }
+            ]
+          },
+          {
+            "subject": "nitrite_to_no",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nitrite",
+            "description": "Nitrite supplies the upstream NO-producing step.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature10453",
+                "snippet": "nitrite reduction",
+                "notes": "Substrate-dependent NO observations and scavenger inhibition support this step; expression does not establish NirS necessity."
+              }
+            ]
+          },
+          {
+            "subject": "nitrite_to_no",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "nitric_oxide",
+            "description": "The represented reduction generates NO.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature10453",
+                "snippet": "nitric oxide",
+                "notes": "Online NO measurements supplement a reactive fluorescent probe. Neither observation assigns a unique catalytic protein."
+              }
+            ]
+          },
+          {
+            "subject": "hydrazine_synthesis",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nitric_oxide",
+            "description": "The represented HZS reaction consumes NO.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature10453",
+                "snippet": "NO and ammonium",
+                "notes": "The coupled assay requires NO; substituting candidate alternative nitrogen intermediates does not establish the same activity."
+              }
+            ]
+          },
+          {
+            "subject": "hydrazine_synthesis",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "ammonium",
+            "description": "The represented HZS reaction incorporates ammonium-derived nitrogen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature10453",
+                "snippet": "ammonium and NO",
+                "notes": "Isotope tracing and substrate-omission controls support incorporation; damaged extraction units are not used quantitatively."
+              }
+            ]
+          },
+          {
+            "subject": "hydrazine_synthesis",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "hydrazine",
+            "description": "The intact complex supplies the hydrazine intermediate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature10453",
+                "snippet": "hydrazine synthesis",
+                "notes": "The assay couples HZS to kustc1061 HOX, artificial cytochrome c and a hydrazine seed. It is not an isolated HZS/Hdh reconstruction."
+              }
+            ]
+          },
+          {
+            "subject": "hydrazine_oxidation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "hydrazine",
+            "description": "Hydrazine is consumed by the represented Hdh reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M116.735530",
+                "snippet": "hydrazine oxidation",
+                "notes": "Biochemical turnover is substrate-selective in the reported assays. Hydrazine oxidation by other proteins does not make this activity alone diagnostic of anammox."
+              }
+            ]
+          },
+          {
+            "subject": "hydrazine_oxidation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "dinitrogen",
+            "description": "Hdh-catalyzed oxidation produces N2.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M116.735530",
+                "snippet": "double-labeled N2",
+                "notes": "Labelled hydrazine-to-N2 conversion is reported by headspace mass spectrometry. The accepted manuscript provides the text and Fig5 legend but not the plotted figure; inconsistent enzyme quantities are not adopted."
+              }
+            ]
+          },
+          {
+            "subject": "hydrazine_synthesis",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "anammox_trait",
+            "description": "Hydrazine synthesis contributes to the represented organismal anammox pathway.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nature10453",
+                "snippet": "anammox metabolism",
+                "notes": "Whole-cell isotope experiments connect the intermediate to the trait. Neither purified enzyme nor any individual subunit is sufficient for cellular anammox."
+              }
+            ]
+          },
+          {
+            "subject": "anammox_trait",
+            "predicate": "has electron acceptor",
+            "predicate_id": "METPO:2007702",
+            "object": "nitrite",
+            "description": "Nitrite is the acceptor in this representative anammox branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M116.735530",
+                "snippet": "nitrite as the electron acceptor",
+                "notes": "This describes the pathway context of the enzyme study, not a new measurement of cellular energy conservation. No direct proton pump, ATP yield or complete donor chain is represented."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:174633",
+        "taxon_label": "Kuenenia stuttgartiensis",
+        "reference": "DOI:10.1038/nature10453",
+        "note": "Planktonic enrichment used for whole-cell isotope and enzyme experiments. This is not a pure culture or an identified deposited strain; no MBR1 assignment is inferred."
       }
     ]
   },
