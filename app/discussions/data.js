@@ -9626,6 +9626,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/dimethyl_sulfoxide_respiration.html#dimethyl-sulfoxide-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "dmso-respiration-electron-transfer-energy-gaps",
+  "prompt": "Resolve physiological electron transfer, complete reductase architecture and energetic coupling with primary measurements.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dimethyl sulfoxide respiration",
+  "source_id": "traitmech:000201",
+  "source_file": "dimethyl_sulfoxide_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#dmso_respiration_reductase_sketch"
+  ],
+  "rationale": "The selected studies support native genetic contributions, tagged-DmsB localization, activity induction and conditional growth. Direct partner-to-partner electron transfer, whole-complex structure, direct DMS/ATP balances and proton stoichiometry remain unresolved. Moorella dmsAB omics associations do not prove which system is necessary or sufficient.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dimethyl_sulfoxide_respiration.html#dmso-respiration-electron-transfer-energy-gaps"
+ },
+ {
   "discussion_id": "dnra-alternative-routes-regulation-energy-source-gap",
   "prompt": "Source-check alternative Nar/NirBD routes, lineage-specific regulators, environmental competition and complete native electron/energy coupling before extending the bounded Wolinella Nap/Nrf graph.",
   "kind": "KNOWLEDGE_GAP",
@@ -19199,8 +19218,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 962,
- "total_knowledge_gaps": 617,
+ "total_discussions": 963,
+ "total_knowledge_gaps": 618,
  "total_source_entries": 661,
  "kinds": [
   "CONTROVERSY",
