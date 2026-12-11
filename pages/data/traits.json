@@ -140372,20 +140372,22 @@
         "discussion_id": "acetoclastic-methanogenesis-xref-gap",
         "prompt": "Resolve an exact external ontology xref for acetate-splitting methanogenesis before adding a TraitRecord xref.",
         "kind": "CURATION_TODO",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "rationale": "The pinned METPO snapshot contains only obsolete METPO:1000865 Acetoclastic methanogenesis. GO:0015948 methane biosynthetic process is exact only for the broader methanogenesis parent, and no exact active external class has yet been resolved for the acetate-splitting branch.",
         "posed_by": "codex",
-        "posed_date": "2026-09-14"
+        "posed_date": "2026-09-14",
+        "resolved_date": "2026-12-11",
+        "resolution_note": "Native GO:0019385 is active and denotes methanogenesis, from acetate. Added this process-level exact xref after checking its name, definition and native MetaCyc cross-reference; obsolete METPO:1000865 remains unused. This does not promote the PROPOSED record status."
       },
       {
         "discussion_id": "acetoclastic-methanogenesis-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for acetate activation (AckA-Pta or Acs), acetyl-CoA decarbonylase/synthase (CdhCDE), and methyl-CoM reductase (McrABG) plus a strain-matched canonical example before constructing causal_graphs.",
+        "prompt": "Extend the supported Methanosarcina activation/ACDS branch through methyl-carrier transfer, Mtr/Mcr and energy conservation, and separately assess Methanothrix Acs routes.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#methanosarcina_acetate_activation_acds"
         ],
-        "rationale": "The current record carries two broad overview snippets (DOI:10.1007/s00253-023-12700-3, DOI:10.3389/fmicb.2017.01198) stating that acetoclastic methanogens split acetate to CH4 and CO2, without enzymatic step quotes or a cited canonical example.",
+        "rationale": "Primary biochemical and genetic studies now support Ack/Pta chemistry, ACDS carbonyl cleavage, C2A locus-matched protein examples and a derivative-qualified canonical example. The graph does not certify a complete net acetate-to-methane reaction sequence, terminal Mcr chemistry, native electron-transfer stoichiometry or universal genus-wide activation rules.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
@@ -140393,7 +140395,7 @@
             "reference": "DOI:10.1007/s00253-023-12700-3",
             "supports": "PARTIAL",
             "snippet": "the acetoclastic methanogens split acetate to CH4 and CO2",
-            "explanation": "Existing record-level evidence supports the trait definition and diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme quotes and strain-matched UniProtKB protein accessions needed for a connected causal graph."
+            "explanation": "Preserved overview evidence establishes the trait context; the new branch has primary edge evidence with explicit purified-enzyme, isotope-exchange and genetic-growth boundaries. Downstream extension remains OPEN."
           }
         ]
       }
@@ -140412,7 +140414,302 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (acetoclastic-methanogenesis-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T06:30:04Z",
+        "curator": "codex",
+        "action": "CURATE_ACETOCLASTIC_ACTIVATION_ACDS_MECHANISM",
+        "changes": "Added a bounded Methanosarcina Ack/Pta activation and ACDS cleavage branch with 10 nodes and 10 primary-evidenced edges. Distinguished purified TM1 enzyme chemistry, isotope exchange and engineered C2A growth genetics; added two native locus/reference-proteome protein examples and a derivative-qualified canonical example. Retained label-only protein/complex and ACDS activity decisions after checking incompatible broader-family, domain and partial-function mappings. Added active GO:0019385 exact process xref and resolved its historical discussion. Downstream methyl transfer, Mtr/Mcr, energetic stoichiometry and alternative Acs routes remain OPEN. Preserved trait identity, definition, parent and PROPOSED status.",
+        "llm_assisted": true
       }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "methanosarcina_acetate_activation_acds",
+        "title": "Methanosarcina acetate activation and ACDS branch",
+        "description": "Source-bounded acetate activation chemistry joined to ACDS cleavage and complementary genetic growth evidence.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Purified recombinant TM1 Ack/Pta and native TM1 ACDS support chemistry; C2A-derived WWM60 and WWM1 genetic studies support physiological contributions. Reference C2A proteins are not exact engineered-stock sequence certificates. This connected branch is not a complete net acetate-to-methane reconstruction: methyl-carrier transfer, Mtr/Mcr, respiratory energy conservation and alternative Methanothrix Acs routes remain explicit follow-up. Isotope exchange, lysate activity and growth are distinct evidence tiers.",
+        "nodes": [
+          {
+            "node_id": "acetoclastic_ack",
+            "label": "acetate kinase",
+            "node_type": "GENE_OR_PROTEIN",
+            "gene_symbols": [
+              "ackA"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR004372 includes acetate/propionate kinases and is broader than this functional protein class. The exact catalytic function is grounded separately; no exhaustive absence of a narrower family is asserted.",
+            "description": "Taxon-agnostic enzyme class. Purified recombinant M. thermophila TM1 enzyme establishes the represented chemistry; independent C2A-derived genetics establishes the physiological role of the native Ack/Pta pair.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q8TK19",
+                "protein_label": "acetate kinase",
+                "gene_symbol": "ackA",
+                "taxon_id": "NCBITaxon:188937",
+                "taxon_label": "Methanosarcina acetivorans (strain ATCC 35395 / DSM 2834 / JCM 12185 / C2A)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002487",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 122,
+                "sequence_version": 1,
+                "role": "C2A reference locus MA_3606 maps to the deleted and complemented native ack-pta module. WWM60 is an engineered C2A-derived strain with hpt replacement and other listed variants; this reference does not certify the exact stock sequence. Native UniProt reports homology-level protein existence; biochemical characterization of purified TM1 enzymes is separate. The deletion/rescue tests the pair, not isolated sufficiency of this protein.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.00448-25",
+                    "snippet": "ack-pta",
+                    "notes": "Published Figure2, Methods and native-locus complementation plus supplementary TablesS2/S9/S10 establish module-level genetic context. UniProt locus and reference-proteome identity were checked independently."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "acetoclastic_pta",
+            "label": "phosphate acetyltransferase",
+            "node_type": "GENE_OR_PROTEIN",
+            "gene_symbols": [
+              "pta"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR004614 is a domain entry, not an entire Pta protein. Retain a reviewed protein-class label with the catalytic function grounded separately; an individual UniProt instance is not a generic grounding.",
+            "description": "Taxon-agnostic enzyme class. Purified recombinant M. thermophila TM1 enzyme establishes the represented chemistry; independent C2A-derived genetics establishes the physiological role of the native Ack/Pta pair.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q8TK18",
+                "protein_label": "phosphate acetyltransferase",
+                "gene_symbol": "pta",
+                "taxon_id": "NCBITaxon:188937",
+                "taxon_label": "Methanosarcina acetivorans (strain ATCC 35395 / DSM 2834 / JCM 12185 / C2A)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000002487",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 104,
+                "sequence_version": 1,
+                "role": "C2A reference locus MA_3607 maps to the deleted and complemented native ack-pta module. WWM60 is an engineered C2A-derived strain with hpt replacement and other listed variants; this reference does not certify the exact stock sequence. Native UniProt reports homology-level protein existence; biochemical characterization of purified TM1 enzymes is separate. The deletion/rescue tests the pair, not isolated sufficiency of this protein.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.00448-25",
+                    "snippet": "ack-pta",
+                    "notes": "Published Figure2, Methods and native-locus complementation plus supplementary TablesS2/S9/S10 establish module-level genetic context. UniProt locus and reference-proteome identity were checked independently."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "acetoclastic_acetate_kinase_activity",
+            "label": "acetate kinase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0008776",
+            "description": "ATP-dependent phosphorylation of acetate in the activation direction. ATP/ADP are contextual cosubstrate/product and are not separate nodes."
+          },
+          {
+            "node_id": "acetoclastic_phosphate_acetyltransferase_activity",
+            "label": "phosphate acetyltransferase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0008959",
+            "description": "Reversible phosphotransacetylase chemistry represented here in the acetyl-CoA-forming direction with acetyl phosphate and HS-CoA. The GO reaction is conventionally written in the reverse direction; the cited assay establishes the direction represented here."
+          },
+          {
+            "node_id": "acetoclastic_acetate",
+            "label": "acetate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:30089",
+            "description": "Acetate substrate of the characterized activation pathway."
+          },
+          {
+            "node_id": "acetoclastic_acetyl_phosphate",
+            "label": "acetyl phosphate(2-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:22191",
+            "description": "The acetyl-phosphate intermediate represented using the native dianion identity. The experiment does not establish an exact dominant protonation state."
+          },
+          {
+            "node_id": "acetoclastic_acetyl_coa",
+            "label": "acetyl-CoA",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15351",
+            "description": "Activated acetyl substrate supplied by the Ack/Pta route. This standard ChEBI identity is not a measured assay protonation state."
+          },
+          {
+            "node_id": "acetoclastic_acds_complex",
+            "label": "acetyl-CoA decarbonylase/synthase complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Native IPR004460 represents CdhA alpha subunits, not the complete five-subunit complex; GO:0043884 is a molecular function for partial chemistry. Neither is an exact complex identity. Retain the source-defined complex label without claiming exhaustive ontology absence.",
+            "description": "Archaeal multienzyme ACDS/CODH-ACS complex. Purified M. thermophila TM1 complex supports carbonyl-exchange chemistry. C2A-derived Cdh1/Cdh2 systems provide complementary genetic physiology; either isoform can sustain acetate growth after adaptation, so both are not universally required simultaneously. No individual subunit accession is presented as the entire complex."
+          },
+          {
+            "node_id": "acetoclastic_acds_cleavage_activity",
+            "label": "ACDS-dependent acetyl carbon-carbon bond cleavage",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The represented whole-complex cleavage step is supported by carbonyl isotope exchange. Inspected GO:0043884 specifies a CO-methylating partial reaction with a corrinoid acceptor; it does not encode the complete coupled ACDS chemistry. No exact equivalence is asserted.",
+            "description": "Acetyl carbon-carbon bond cleavage within the archaeal ACDS complex. Gencic2010 Figure1 demonstrates exchange of acetyl-CoA carbonyl label with CO/CO2 under specified reducing conditions, not net methane formation. Methyl-carrier transfer, ferredoxin output and terminal methane chemistry are not expanded into independently certified edges here."
+          },
+          {
+            "node_id": "acetoclastic_methanogenesis_trait",
+            "label": "acetoclastic methanogenesis",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000191",
+            "description": "Organismal methane-producing use of acetate. This graph represents the supported Methanosarcina activation/ACDS branch and does not claim that these enzymes alone are sufficient for the complete trait."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "acetoclastic_ack",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "acetoclastic_acetate_kinase_activity",
+            "description": "The characterized Ack enzyme supplies acetate kinase activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.21.6822-6829.1993",
+                "snippet": "acetate kinase",
+                "notes": "Native scanned pages6823\u20136827: cloned TM1 ack expressed in E. coli and purified; hydroxamate activity assay, Table1 and Figure4 support enzyme activity. This is not purified C2A Ack or evidence of an Ack/Pta physical complex."
+              }
+            ]
+          },
+          {
+            "subject": "acetoclastic_acetate_kinase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetoclastic_acetate",
+            "description": "Acetate is phosphorylated using ATP in the tested activation direction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.21.6822-6829.1993",
+                "snippet": "acetate and ATP",
+                "notes": "Page6823 Enzyme assays defines the acetate-kinase assay direction; ATP is the cosubstrate. The pair-level C2A lysate assay alone would not resolve individual reaction chemistry."
+              }
+            ]
+          },
+          {
+            "subject": "acetoclastic_acetate_kinase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetoclastic_acetyl_phosphate",
+            "description": "Acetate kinase produces the acetyl-phosphate intermediate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.21.6822-6829.1993",
+                "snippet": "acetylphosphate",
+                "notes": "Page6823 Enzyme assays and Table1 activity units identify the acetyl-phosphate-forming reaction. Hydroxamate assay signal is not an in-vivo metabolite-flux measurement."
+              }
+            ]
+          },
+          {
+            "subject": "acetoclastic_pta",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "acetoclastic_phosphate_acetyltransferase_activity",
+            "description": "The characterized Pta enzyme supplies phosphate acetyltransferase activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.21.6822-6829.1993",
+                "snippet": "phosphotransacetylase",
+                "notes": "Native pages6823\u20136827: recombinant TM1 Pta was recovered from inclusion bodies, refolded and purified; measured acetyl-CoA-forming activity establishes chemistry under these conditions. Do not transfer its measured rate to native C2A Pta."
+              }
+            ]
+          },
+          {
+            "subject": "acetoclastic_phosphate_acetyltransferase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetoclastic_acetyl_phosphate",
+            "description": "Acetyl phosphate supplies the acetyl group for reaction with HS-CoA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.21.6822-6829.1993",
+                "snippet": "acetylphosphate and HS-CoA",
+                "notes": "Page6823 Enzyme assays explicitly specifies both substrates for acetyl-CoA formation; the illustrated direction is conditional on substrate supply, not an irreversible Pta reaction."
+              }
+            ]
+          },
+          {
+            "subject": "acetoclastic_phosphate_acetyltransferase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetoclastic_acetyl_coa",
+            "description": "The activation-direction Pta reaction forms acetyl-CoA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.21.6822-6829.1993",
+                "snippet": "acetyl-CoA formation",
+                "notes": "Page6823 assay definition and the purified-Pta Results support this output. The separate Downing2026 lysate hydroxamate assay is not by itself specific in-vivo acetyl-CoA flux evidence."
+              }
+            ]
+          },
+          {
+            "subject": "acetoclastic_acds_complex",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "acetoclastic_acds_cleavage_activity",
+            "description": "The intact archaeal ACDS complex supports acetyl carbon-carbon bond cleavage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M109.080994",
+                "snippet": "carbonyl exchange",
+                "notes": "Native Figure1 and Methods demonstrate [1-14C]acetyl-CoA isotope exchange using purified M. thermophila ACDS, M. barkeri ferredoxin and specified artificial reducing conditions. Cleavage is supported by exchange; this is not net methane formation or a direct C2A-complex assay. Truncated recombinant beta and bacterial ACS comparisons are not isolated-full-native-beta sufficiency tests."
+              }
+            ]
+          },
+          {
+            "subject": "acetoclastic_acds_cleavage_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetoclastic_acetyl_coa",
+            "description": "The cleavage reaction acts on the acetyl group of acetyl-CoA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M109.080994",
+                "snippet": "carbonyl group of acetyl-CoA",
+                "notes": "Figure1 and its legend identify the labeled carbonyl group exchanged with CO/CO2. The graph omits net product stoichiometry because this experiment measures isotope exchange. Structural/conformational models in Schemes3\u20135 are not added as proven atomistic edges."
+              }
+            ]
+          },
+          {
+            "subject": "acetoclastic_phosphate_acetyltransferase_activity",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "acetoclastic_methanogenesis_trait",
+            "description": "The Pta reaction contributes to the native Ack/Pta acetate-activation module required for the tested methanogenic growth context.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.00448-25",
+                "snippet": "growth on acetate",
+                "notes": "Published Figure2/Table1 and Methods: combined ack-pta deletion in C2A-derived WWM60 prevents growth on 40mM acetate; native-pair complementation restores growth and lysate activity. This is conditional joint-module evidence, not Pta-alone sufficiency, a direct methane measurement or universal exclusion of Acs routes. TMA-grown inoculum carryover, long lag and batch-specific growth rates are explicit assay limits."
+              }
+            ]
+          },
+          {
+            "subject": "acetoclastic_acds_cleavage_activity",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "acetoclastic_methanogenesis_trait",
+            "description": "ACDS-dependent acetate catabolism contributes to the tested C2A-derived methanogenic growth phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00881-12",
+                "snippet": "strict requirement of either Cdh1 or Cdh2",
+                "notes": "Whole-operon mutants, native Figures2\u20134 and Results support an ACDS-system requirement for growth on acetate. Single-system loss is compensated after adaptation; combined loss prevents growth (six-month negative observation is reported as data not shown). Crude CO/methylviologen assays are not direct acetyl-CoA-cleavage or methane-flux measurements. Enzyme chemistry and growth genetics are complementary cross-species evidence, not a single reconstructed C2A pathway."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:188937",
+        "taxon_label": "Methanosarcina acetivorans (strain ATCC 35395 / DSM 2834 / JCM 12185 / C2A)",
+        "reference": "DOI:10.1128/jb.00448-25",
+        "note": "C2A reference lineage represented experimentally by engineered WWM60: native Ack/Pta loss and complementation control growth in 40mM acetate medium after TMA pregrowth. The source calls WWM60 WT for its experiments, but it carries hpt replacement and listed inherited variants. This entry does not certify unmodified C2A stock identity or direct methane yield; Cdh experiments use the separately described WWM1 derivative."
+      }
+    ],
+    "xrefs": [
+      "GO:0019385"
     ]
   },
   {

@@ -8967,7 +8967,7 @@ window.searchData = [
   "discussion_id": "acetoclastic-methanogenesis-xref-gap",
   "prompt": "Resolve an exact external ontology xref for acetate-splitting methanogenesis before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Other discussion",
   "source_name": "acetoclastic methanogenesis",
   "source_id": "traitmech:000191",
@@ -8982,7 +8982,7 @@ window.searchData = [
  },
  {
   "discussion_id": "acetoclastic-methanogenesis-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for acetate activation (AckA-Pta or Acs), acetyl-CoA decarbonylase/synthase (CdhCDE), and methyl-CoM reductase (McrABG) plus a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the supported Methanosarcina activation/ACDS branch through methyl-carrier transfer, Mtr/Mcr and energy conservation, and separately assess Methanothrix Acs routes.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -8990,9 +8990,9 @@ window.searchData = [
   "source_id": "traitmech:000191",
   "source_file": "acetoclastic_methanogenesis.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#methanosarcina_acetate_activation_acds"
   ],
-  "rationale": "The current record carries two broad overview snippets (DOI:10.1007/s00253-023-12700-3, DOI:10.3389/fmicb.2017.01198) stating that acetoclastic methanogens split acetate to CH4 and CO2, without enzymatic step quotes or a cited canonical example.",
+  "rationale": "Primary biochemical and genetic studies now support Ack/Pta chemistry, ACDS carbonyl cleavage, C2A locus-matched protein examples and a derivative-qualified canonical example. The graph does not certify a complete net acetate-to-methane reaction sequence, terminal Mcr chemistry, native electron-transfer stoichiometry or universal genus-wide activation rules.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
