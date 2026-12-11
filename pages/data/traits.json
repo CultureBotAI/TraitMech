@@ -151439,213 +151439,283 @@
       {
         "taxon_id": "NCBITaxon:211586",
         "taxon_label": "Shewanella oneidensis MR-1",
-        "note": "Strain-level dissimilatory metal reducer paired to the MtrC surface decaheme cytochrome example supporting the Fe(III)-reduction branch.",
-        "reference": "DOI:10.1073/pnas.0604517103"
+        "note": "MR-1 supplies the protein and whole-cell perturbation branch. Purified MtrCAB and assembly-confounded mutants support its terminal metal-reduction role; growth and ATP yield are not measured by the proteoliposome assay.",
+        "reference": "DOI:10.1073/pnas.0900086106"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "dir_ferric_iron_respiration",
-        "title": "Dissimilatory iron reduction respires Fe(III) to Fe(II)",
-        "description": "Evidence-backed causal sketch linking ferric iron as terminal electron acceptor to anaerobic respiration in Geobacter and Shewanella.",
+        "title": "Growth-coupled metal reduction and experimentally bounded terminal mechanisms",
+        "description": "Separate strain-specific respiratory physiology and protein-level evidence with explicit acceptor/product measurements.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph combines Geobacter and Shewanella routes. The taxon-paired MtrC example supports the extracellular Fe(III)-reduction branch in S. oneidensis MR-1 and is not asserted as a universal component of all iron reducers.",
+        "scope_notes": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. Purified/reconstituted MtrCAB establishes terminal transmembrane iron reduction, with substrate-dependent MtrC requirements; it does not establish native upstream donors or energetic stoichiometry. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed.",
         "nodes": [
           {
             "node_id": "dir_trait",
             "label": "dissimilatory iron reduction",
             "node_type": "TRAIT",
             "grounding": "traitmech:000031",
-            "description": "Anaerobic respiration on Fe(III) as terminal electron acceptor."
+            "description": "The respiratory disposition exemplified by explicitly separate physiological and protein experiments."
           },
           {
-            "node_id": "ferric_iron",
-            "label": "iron(3+)",
+            "node_id": "metal_acetate",
+            "label": "acetate",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:29034",
-            "description": "Terminal electron acceptor reduced in DIR."
+            "grounding": "CHEBI:30089",
+            "description": "Consumed electron donor and carbon source in the GS-15 growth experiments. No specific acetate-oxidation enzyme or first protein donor is assigned."
           },
           {
-            "node_id": "ferrous_iron",
-            "label": "iron(2+)",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:29033",
-            "description": "Soluble product released after Fe(III) reduction."
-          },
-          {
-            "node_id": "anaerobic_respiration",
-            "label": "energy-conserving anaerobic respiration",
+            "node_id": "metal_gs15_iron",
+            "label": "GS-15 acetate-coupled Fe(III) respiration",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Anaerobic respiratory metabolism conserving energy via a terminal electron acceptor."
+            "description": "Historical isolate GS-15 consumes acetate while producing reduced metal and increasing cell numbers under the specified anaerobic culture conditions. This source does not assign a modern species or identify its respiratory proteins.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0009061 is the general anaerobic-respiration parent concept, not an exact identity for this strain- and substrate-specific process."
           },
           {
-            "node_id": "organic_matter_oxidation",
-            "label": "oxidation of organic matter",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Oxidation of organic carbon serving as the electron donor in DIR."
-          },
-          {
-            "node_id": "hydrogen_oxidation",
-            "label": "H2 oxidation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Oxidation of molecular hydrogen as an electron donor coupled to Fe(III) reduction."
-          },
-          {
-            "node_id": "dissolved_fe3_om_complex",
-            "label": "dissolved Fe(III)-organic-matter complex",
+            "node_id": "metal_ferric_pool",
+            "label": "assayed Fe(III) acceptor pool",
             "node_type": "CHEMICAL",
-            "description": "Soluble Fe(III) bound to organic matter; reduced faster than solid Fe(III) minerals."
+            "description": "Ferric iron supplied as amorphic oxide or ferric citrate in GS-15 cultures, and as ferric citrate or specified oxides in the separate MtrCAB assays. The physical preparations are distinguished in edge evidence.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "CHEBI:29034 denotes the free iron(3+) ion, not the tested chelates or mineral preparations. Their shared oxidation state does not make all experimental reagents one exact free-ion entity."
           },
           {
-            "node_id": "solid_fe3_mineral",
-            "label": "solid Fe(III) mineral",
+            "node_id": "metal_ferrous_pool",
+            "label": "assayed Fe(II) product pool",
             "node_type": "CHEMICAL",
-            "description": "Insoluble Fe(III) oxide mineral phase serving as terminal electron acceptor."
+            "description": "Chemically measured ferrous iron. Depending on assay and time it can be aqueous, extracted from solids, or incorporated into magnetite or vivianite; it is not always freely dissolved.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "CHEBI:29033 denotes the free iron(2+) ion. The measured operational pool includes complexes and/or mineral-associated Fe(II), so a free-ion identity is not asserted."
           },
           {
-            "node_id": "mtrc",
-            "label": "MtrC-family surface decaheme c-type cytochrome",
+            "node_id": "metal_mtrcab",
+            "label": "MtrCAB outer-membrane electron-transfer complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Cell-surface decaheme cytochrome supporting extracellular reduction of ferric iron in Shewanella.",
-            "grounding": "InterPro:IPR020014",
+            "description": "The MR-1 porin-cytochrome assembly tested by purification, component assembly and proteoliposome electron transfer. Its three reference accessions each denote one component.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The checked IPR020014 family includes MtrC/OmcA/MtrF surface cytochromes, not a complete MtrCAB assembly. A bounded GO exact-label search for extracellular electron transfer also does not establish an exact complex identifier.",
+            "gene_symbols": [
+              "mtrC",
+              "mtrA",
+              "mtrB"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:Q8EG34",
                 "protein_label": "Extracellular iron oxide respiratory system surface decaheme cytochrome c component MtrC",
                 "gene_symbol": "mtrC",
                 "taxon_id": "NCBITaxon:211586",
-                "taxon_label": "Shewanella oneidensis MR-1",
+                "taxon_label": "Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686 / LMG 19005 / NCIMB 14063 / MR-1)",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000008186",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 126,
+                "retrieved_on": "2026-12-11",
+                "entry_version": 127,
                 "sequence_version": 1,
-                "role": "MtrC cell-surface component implicated in efficient Fe(III) reduction; this accession is not presented as the complete MtrCAB conduit.",
+                "role": "Surface decaheme MtrC component, SO_1778/AAN54831.1, 671 residues; one subunit rather than the complete conduit.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1073/pnas.0604517103",
-                    "snippet": "The decaheme c-type cytochrome MtrC (SO1778) had been implicated in efficient reduction of Fe(III) and Mn(IV) by MR-1.",
-                    "notes": "The primary S. oneidensis MR-1 study supports the MtrC role in metal reduction. UniProtKB Q8EG34 is the exact unreviewed MtrC entry from reference proteome UP000008186 and verifies the strain taxon."
+                    "reference": "DOI:10.1073/pnas.0900086106",
+                    "notes": "The primary experiment identifies this MR-1 component. The complete native AE014299.2 CDS translation and UniProt sequence/MD5 match; the reference proteome identifies MR-1. This does not certify an engineered stock or complete expression construct.",
+                    "snippet": "1:1:1 ratio"
+                  }
+                ]
+              },
+              {
+                "uniprot_id": "UniProtKB:Q8EG35",
+                "protein_label": "Extracelllular iron oxide respiratory system periplasmic decaheme cytochrome c component MtrA",
+                "gene_symbol": "mtrA",
+                "taxon_id": "NCBITaxon:211586",
+                "taxon_label": "Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686 / LMG 19005 / NCIMB 14063 / MR-1)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000008186",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 127,
+                "sequence_version": 1,
+                "role": "Periplasmic decaheme MtrA component, SO_1777/AAN54830.1, 333 residues; one subunit rather than the complete conduit.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.0900086106",
+                    "notes": "The primary experiment identifies this MR-1 component. The complete native AE014299.2 CDS translation and UniProt sequence/MD5 match; the reference proteome identifies MR-1. This does not certify an engineered stock or complete expression construct.",
+                    "snippet": "1:1:1 ratio"
+                  }
+                ]
+              },
+              {
+                "uniprot_id": "UniProtKB:Q8CVD4",
+                "protein_label": "Extracellular iron oxide respiratory system outer membrane component MtrB",
+                "gene_symbol": "mtrB",
+                "taxon_id": "NCBITaxon:211586",
+                "taxon_label": "Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686 / LMG 19005 / NCIMB 14063 / MR-1)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000008186",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 93,
+                "sequence_version": 1,
+                "role": "Porin MtrB component, SO_1776/AAN54829.1, 697 residues; not itself a cytochrome or the whole complex.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.0900086106",
+                    "notes": "The primary experiment identifies this MR-1 component. The complete native AE014299.2 CDS translation and UniProt sequence/MD5 match; the reference proteome identifies MR-1. This does not certify an engineered stock or complete expression construct.",
+                    "snippet": "1:1:1 ratio"
                   }
                 ]
               }
             ]
+          },
+          {
+            "node_id": "metal_mtrcab_fe_transfer",
+            "label": "MtrCAB-mediated transmembrane ferric-acceptor reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Electron exchange from encapsulated reduced methyl viologen across reconstituted lipid membranes to external ferric acceptors. This is an artificial-donor biochemical assay, not a complete physiological respiratory chain or growth assay.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A generic electron-transfer function does not exactly identify this tested combined donor, membrane complex and ferric-acceptor activity."
           }
         ],
         "edges": [
           {
-            "subject": "ferric_iron",
-            "predicate": "oxidized to",
-            "object": "ferrous_iron",
-            "description": "Fe(III) is reduced to Fe(II) as DIR terminal-acceptor chemistry.",
+            "subject": "metal_gs15_iron",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "dir_trait",
+            "description": "The measured growth-coupled process exemplifies the respiratory trait in GS-15.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mr.55.2.259-287.1991",
-                "notes": "Lovley establishes Fe(III) reduction coupled to organic-matter oxidation as energy-conserving anaerobic respiration."
-              }
-            ],
-            "predicate_id": "METPO:2007405"
-          },
-          {
-            "subject": "dir_trait",
-            "predicate": "has electron acceptor",
-            "object": "ferric_iron",
-            "description": "Fe(III) acts as terminal electron acceptor enabling DIR.",
-            "evidence": [
-              {
-                "reference": "PMID:7826009",
-                "notes": "Nealson & Saffarini support Fe(III) as a terminal electron acceptor competitive with nitrate."
-              }
-            ],
-            "predicate_id": "METPO:2007702"
-          },
-          {
-            "subject": "dir_trait",
-            "predicate": "is a",
-            "object": "anaerobic_respiration",
-            "description": "DIR is a form of energy-conserving anaerobic respiration.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mr.55.2.259-287.1991",
-                "notes": "Organisms can obtain energy by completely oxidizing organic compounds to CO2 with Fe(III) or Mn(IV) as the sole acceptor."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "organic_matter_oxidation",
-            "predicate": "coupled to",
-            "object": "ferric_iron",
-            "description": "Oxidation of organic matter is coupled to Fe(III) reduction in DIR.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mr.55.2.259-287.1991",
-                "notes": "The oxidation of organic matter coupled to the reduction of Fe(III) or Mn(IV) is the direct result of enzymatic activity of specialized microorganisms."
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure3 and Table1, pages1474-1476: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase.",
+                "snippet": "microbial growth"
               }
             ]
           },
           {
-            "subject": "hydrogen_oxidation",
-            "predicate": "coupled to",
-            "object": "ferric_iron",
-            "description": "H2 oxidation can serve as the electron donor coupled to Fe(III) reduction.",
+            "subject": "metal_gs15_iron",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "metal_acetate",
+            "description": "Acetate is consumed during the measured growth and metal reduction.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mr.55.2.259-287.1991",
-                "notes": "Abundant evidence that H2 oxidation can be coupled to Fe(III)/Mn(IV) reduction in sediments."
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure3 and Table1, pages1474-1476: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase. Carbon can also enter biomass; the graph does not equate all consumed acetate with measured carbon dioxide.",
+                "snippet": "oxidized acetate"
               }
             ]
           },
           {
-            "subject": "dissolved_fe3_om_complex",
-            "predicate": "reduced faster than",
-            "object": "solid_fe3_mineral",
-            "description": "Dissolved Fe(III)-OM complexes are reduced at significantly higher rates than solid Fe(III) minerals.",
+            "subject": "metal_gs15_iron",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "metal_ferric_pool",
+            "description": "The supplied oxidized metal serves as the respiratory acceptor.",
             "evidence": [
               {
-                "reference": "DOI:10.1007/s10533-024-01186-4",
-                "notes": "The reduction rates of dissolved Fe(III)-OM complexes are significantly higher than those observed for solid Fe(III) minerals."
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure3 and Table1, pages1474-1476: Amorphic Fe(III) oxide and soluble ferric citrate support separate assays. Citrate alone does not support the phenotype. Crystalline minerals perform differently; no universal soluble-versus-solid rate ordering is inferred.",
+                "snippet": "amorphic Fe(III) oxide"
+              }
+            ]
+          },
+          {
+            "subject": "metal_gs15_iron",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "metal_ferrous_pool",
+            "description": "Reduced metal accumulates in the whole-cell assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure3 and Table1, pages1474-1476: Ferrozine/oxalate measurements quantify Fe(II). Magnetite forms with residual Fe(III); ferric-citrate cultures later form vivianite. Mineral precipitation is not assigned to an enzyme.",
+                "snippet": "Fe(III) to Fe(II)"
               }
             ]
           },
           {
             "subject": "dir_trait",
             "predicate": "has electron acceptor",
-            "object": "solid_fe3_mineral",
-            "description": "Insoluble Fe(III) oxides are the environmentally dominant terminal electron acceptor for DIR, which is why the trait requires extracellular electron transfer.",
+            "predicate_id": "METPO:2007702",
+            "object": "metal_ferric_pool",
+            "description": "This acceptor supports the represented respiratory phenotype.",
             "evidence": [
               {
-                "reference": "PMID:15518832",
-                "snippet": "Unlike other commonly considered electron acceptors, Fe(III) and Mn(IV) oxides, the most prevalent form of Fe(III) and Mn(IV) in most environments, are insoluble.",
-                "notes": "Lovley et al. identify insoluble Fe(III)/Mn(IV) oxides as the prevalent environmental form of the acceptor, which is what ties the solid-mineral pool to the trait rather than leaving it a free-standing geochemical observation."
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure3 and Table1, pages1474-1476: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase.",
+                "snippet": "sole electron acceptor"
               }
-            ],
-            "predicate_id": "METPO:2007702"
+            ]
           },
           {
             "subject": "dir_trait",
-            "predicate": "has electron acceptor",
-            "object": "dissolved_fe3_om_complex",
-            "description": "Solubilised Fe(III) is a second terminal electron acceptor pool, reachable without direct contact with the mineral surface.",
+            "predicate": "has electron donor",
+            "predicate_id": "METPO:2007701",
+            "object": "metal_acetate",
+            "description": "Acetate is the donor in the represented GS-15 respiratory cultures.",
             "evidence": [
               {
-                "reference": "PMID:15518832",
-                "snippet": "In contrast, Shewanella and Geothrix species produce chelators that solubilize Fe(III) and release electron-shuttling compounds that transfer electrons from the cell surface to the surface of Fe(III) oxides not in direct contact with the cells.",
-                "notes": "Establishes that a solubilised, non-contact Fe(III) pool is respired, which is what attaches the dissolved-vs-solid rate comparison to the trait. Scope caveat kept explicit (issue 297) - the quote is about chelators the organism itself secretes, whereas this node is ambient Fe(III)-organic-matter complex, so it supports the existence of the pool rather than its origin."
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Acetate consumption, reduced metal and cell growth are measured together. This donor assignment belongs to GS-15; it is not the artificial methyl-viologen donor in proteoliposomes or the mixed substrates in MR-1 manganese assays.",
+                "snippet": "sole electron donor"
               }
-            ],
-            "predicate_id": "METPO:2007702"
+            ]
           },
           {
-            "subject": "mtrc",
-            "predicate": "enables reduction of",
-            "object": "solid_fe3_mineral",
-            "description": "Cell-surface MtrC supports efficient extracellular reduction of insoluble Fe(III) acceptors in S. oneidensis MR-1.",
+            "subject": "metal_mtrcab",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "metal_mtrcab_fe_transfer",
+            "description": "The reconstituted complex supports transmembrane electron transfer to the tested ferric acceptors.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.0604517103",
-                "snippet": "The decaheme c-type cytochrome MtrC (SO1778) had been implicated in efficient reduction of Fe(III) and Mn(IV) by MR-1.",
-                "notes": "This primary-source edge is restricted to the Shewanella MR-1 branch; Geobacter and other iron reducers can use different extracellular electron-transfer machinery."
+                "reference": "DOI:10.1073/pnas.0900086106",
+                "notes": "Main Figure3 and purification/reconstitution experiments establish transmembrane exchange and a 1:1:1 assembly. Native deletion phenotypes also affect component localization/assembly; they do not isolate one catalytic step.",
+                "snippet": "lipid bilayer"
+              },
+              {
+                "reference": "DOI:10.1073/pnas.1220074110",
+                "notes": "Main Figures1 and3: topology/protease controls support MtrC outside and MtrA protected. MtrCAB and MtrAB both exchange with ferric citrate, whereas MtrC absence/removal prevents the tested goethite exchange. This substrate-specific requirement is not universal MtrC necessity for every iron compound.",
+                "snippet": "absence of MtrC"
+              }
+            ]
+          },
+          {
+            "subject": "metal_mtrcab_fe_transfer",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "metal_ferric_pool",
+            "description": "External ferric citrate or specified iron oxides accept electrons in separate reconstituted assays.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1220074110",
+                "notes": "Main Figures3-4 and Table1 distinguish ferric citrate, goethite, hematite and lepidocrocite. Internal methyl viologen was reduced with controlled dithionite additions; main text describes leakage and residual-reductant controls, but their supplementary plots were not inspected.",
+                "snippet": "Fe(III) citrate"
+              }
+            ]
+          },
+          {
+            "subject": "metal_mtrcab_fe_transfer",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "metal_ferrous_pool",
+            "description": "Ferrous iron is measured alongside loss of the reduced internal donor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1220074110",
+                "notes": "Main Figure4A compares aqueous Fe(II) with internal donor consumption. The assay supports reduction without establishing a native donor chain, growth yield or exact proton/ATP coupling. Figure4 reports at least three replicate experiments with SD; preparation-level independence is not established.",
+                "snippet": "aqueous Fe(II)"
+              }
+            ]
+          },
+          {
+            "subject": "metal_mtrcab_fe_transfer",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "dir_trait",
+            "description": "This terminal electron-transfer activity supplies a mechanistic arm of the represented metal-respiration trait.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0900086106",
+                "notes": "Native MR-1 mutant metal-reduction time courses and component assembly connect the purified system to cellular metal reduction. This edge identifies a terminal mechanistic contribution; the reconstituted reaction alone does not establish respiratory growth, and the GS-15 growth branch does not imply that GS-15 uses MtrCAB.",
+                "snippet": "reduction deficiencies"
               }
             ]
           }
@@ -151715,6 +151785,27 @@
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:Q8EG34 (125 -> 126 on mtrc).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T15:45:47Z",
+        "curator": "codex",
+        "action": "CURATE_PRIMARY_METAL_MECHANISM",
+        "changes": "Corrected the Fe(III)-to-Fe(II) oxidation predicate and trait/process subclass mismatch; removed an unbounded soluble-versus-solid rate ordering. Rebuilt the graph from separately scoped GS-15 growth physiology and MR-1 protein experiments, with 7 nodes and 10 source-backed edges. Corrected oxidation-direction/type mistakes and acceptor-role/free-ion/mineral conflation using measured input/output pools. Replaced background-only MtrC support with primary component assembly/reconstitution or conditional native mutant contributions; retained localization, substrate, replication and access limitations. Refreshed exact reference-proteome examples and complete CDS links without treating an accession as a whole complex. Retained broad IPR020014 as contextual rather than exact identity and preserved the two printed primer discrepancies. Updated the MR-1 canonical note and added an OPEN native-chain/energetics/other-route gap. Definitions, hierarchy, REVIEWED status, other canonical examples and inherited record evidence remain outside comprehensive revalidation.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "metal-native-chain-and-route-boundaries",
+        "prompt": "Resolve native upstream electron delivery, direct energetic coupling and additional microbial routes using independently tested strain and substrate contexts.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "posed_by": "codex",
+        "posed_date": "2026-12-11",
+        "attaches_to": [
+          "causal_graphs#dir_ferric_iron_respiration"
+        ],
+        "rationale": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. Purified/reconstituted MtrCAB establishes terminal transmembrane iron reduction, with substrate-dependent MtrC requirements; it does not establish native upstream donors or energetic stoichiometry. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed. Existing definition sources and non-MR-1 canonical examples were retained outside the focused graph reassessment."
       }
     ]
   },
@@ -151757,87 +151848,124 @@
       {
         "taxon_id": "NCBITaxon:211586",
         "taxon_label": "Shewanella oneidensis MR-1",
-        "note": "Strain-level metal reducer paired to the MtrC surface decaheme cytochrome example supporting efficient Mn(IV) reduction.",
-        "reference": "DOI:10.1073/pnas.0604517103"
+        "note": "MR-1 supplies the protein and whole-cell perturbation branch. Historical OmcB is MtrC. MtrC/OmcA insertion mutants retain manganese reduction, with cytochrome-localization confounds; neither protein is asserted universally necessary.",
+        "reference": "DOI:10.1128/AEM.67.1.260-269.2001"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "dmr_mn_oxide_respiration",
-        "title": "Dissimilatory manganese reduction respires Mn(IV) to Mn(II)",
-        "description": "Evidence-backed causal sketch linking Mn(IV) oxide as terminal electron acceptor to soluble Mn(II) and anaerobic respiration.",
+        "title": "Growth-coupled metal reduction and experimentally bounded terminal mechanisms",
+        "description": "Separate strain-specific respiratory physiology and protein-level evidence with explicit acceptor/product measurements.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The MtrC protein example and protein-to-Mn(IV) edge are specific to the extracellular metal-reduction route characterized in S. oneidensis MR-1; they are not asserted as universal across manganese reducers.",
+        "scope_notes": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. MtrC/OmcA perturbations retain Mn reduction and include localization confounds; they do not establish a unique isolated manganese reductase. Two printed primer discrepancies remain unresolved. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed.",
         "nodes": [
           {
             "node_id": "dmr_trait",
             "label": "dissimilatory manganese reduction",
             "node_type": "TRAIT",
             "grounding": "traitmech:000108",
-            "description": "Anaerobic respiration on Mn(IV) oxide as terminal acceptor."
+            "description": "The respiratory disposition exemplified by explicitly separate physiological and protein experiments."
           },
           {
-            "node_id": "mn_iv_oxide",
-            "label": "Mn(IV) oxide",
+            "node_id": "metal_acetate",
+            "label": "acetate",
             "node_type": "CHEMICAL",
-            "description": "Insoluble Mn(IV) oxide used as terminal electron acceptor."
+            "grounding": "CHEBI:30089",
+            "description": "Consumed electron donor and carbon source in the GS-15 growth experiments. No specific acetate-oxidation enzyme or first protein donor is assigned."
           },
           {
-            "node_id": "mn_ii",
-            "label": "manganese(2+)",
-            "node_type": "CHEMICAL",
-            "description": "Soluble Mn(II) released after reduction.",
-            "grounding": "CHEBI:29035"
-          },
-          {
-            "node_id": "organic_matter",
-            "label": "organic matter",
-            "node_type": "CHEMICAL",
-            "description": "Organic carbon electron donor oxidized during Mn(IV) respiration."
-          },
-          {
-            "node_id": "hydrogen",
-            "label": "dihydrogen",
-            "node_type": "CHEMICAL",
-            "description": "H2 used as electron donor for dissimilatory manganese reduction.",
-            "grounding": "CHEBI:18276"
-          },
-          {
-            "node_id": "anoxia",
-            "label": "anoxic conditions",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Absence of oxygen permitting anaerobic Mn(IV) respiration."
-          },
-          {
-            "node_id": "methane_oxidation",
-            "label": "anaerobic methane oxidation",
+            "node_id": "metal_gs15_manganese",
+            "label": "GS-15 acetate-coupled Mn(IV) respiration",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Anaerobic oxidation of methane (AOM) coupled to metal-oxide reduction."
+            "description": "Historical isolate GS-15 consumes acetate while producing reduced metal and increasing cell numbers under the specified anaerobic culture conditions. This source does not assign a modern species or identify its respiratory proteins.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0009061 is the general anaerobic-respiration parent concept, not an exact identity for this strain- and substrate-specific process."
           },
           {
-            "node_id": "mtrc",
-            "label": "MtrC-family surface decaheme c-type cytochrome",
+            "node_id": "metal_mno2",
+            "label": "manganese dioxide",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:136511",
+            "description": "MnO2 chemical identity. GS-15 assays used a poorly crystalline birnessite-like preparation, while Myers et al. used delta-MnO2 described as vernadite. This grounding does not identify a specific mineral polymorph or particle surface."
+          },
+          {
+            "node_id": "metal_mnii_pool",
+            "label": "assayed Mn(II) product pool",
+            "node_type": "CHEMICAL",
+            "description": "Reduced manganese measured in filtered MR-1 assay samples or acid-extracted GS-15 cultures. GS-15 also precipitates rhodochrosite, so the latter pool is not exclusively soluble.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "CHEBI:29035 identifies the free manganese(2+) ion, whereas the GS-15 extraction includes MnCO3. Keep the measured pool distinct from a free-ion identity."
+          },
+          {
+            "node_id": "metal_mr1_mn_reduction",
+            "label": "MR-1 whole-cell manganese-dioxide reduction",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Reduction of delta-MnO2 by native MR-1 and insertion mutants in medium containing both lactate and formate plus Casamino Acids. Filtered Mn(II) accumulation is measured directly.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This strain- and medium-defined whole-cell assay is distinct from a purified manganese-reductase activity or general anaerobic-respiration class."
+          },
+          {
+            "node_id": "metal_mtrC",
+            "label": "MtrC surface decaheme cytochrome",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Cell-surface decaheme cytochrome supporting extracellular reduction of manganese oxide in Shewanella.",
-            "grounding": "InterPro:IPR020014",
+            "description": "The specifically named MR-1 surface component. Myers et al. call MtrC OmcB; this historical synonym does not denote a second protein.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Native IPR020014 spans OmcA/MtrC and other homologues, including MtrF; it is broader than this specifically named protein. Individual reference accessions are examples, not generic node groundings.",
+            "gene_symbols": [
+              "mtrC"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:Q8EG34",
                 "protein_label": "Extracellular iron oxide respiratory system surface decaheme cytochrome c component MtrC",
                 "gene_symbol": "mtrC",
                 "taxon_id": "NCBITaxon:211586",
-                "taxon_label": "Shewanella oneidensis MR-1",
+                "taxon_label": "Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686 / LMG 19005 / NCIMB 14063 / MR-1)",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000008186",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 126,
+                "retrieved_on": "2026-12-11",
+                "entry_version": 127,
                 "sequence_version": 1,
-                "role": "MtrC cell-surface component implicated in efficient Mn(IV) reduction; this accession is not presented as the complete MtrCAB conduit.",
+                "role": "Historical OmcB/MtrC reference SO_1778/AAN54831.1; the 19 identified N-terminal residues match positions26-44, while the initial experimental X remains unidentified. The B5 printed primer has two reference mismatches.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1073/pnas.0604517103",
-                    "snippet": "The decaheme c-type cytochrome MtrC (SO1778) had been implicated in efficient reduction of Fe(III) and Mn(IV) by MR-1.",
-                    "notes": "The primary S. oneidensis MR-1 study supports the MtrC role in metal reduction. UniProtKB Q8EG34 is the exact unreviewed MtrC entry from reference proteome UP000008186 and verifies the strain taxon."
+                    "reference": "DOI:10.1128/AEM.67.1.260-269.2001",
+                    "notes": "The primary experiment identifies this MR-1 component. The complete native AE014299.2 CDS translation and UniProt sequence/MD5 match; the reference proteome identifies MR-1. This does not certify an engineered stock or complete expression construct.",
+                    "snippet": "OmcB"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "metal_omcA",
+            "label": "OmcA surface decaheme cytochrome",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The specifically named MR-1 surface component. OmcA is distinct from MtrC even though both belong to the broader decaheme family.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Native IPR020014 spans OmcA/MtrC and other homologues, including MtrF; it is broader than this specifically named protein. Individual reference accessions are examples, not generic node groundings.",
+            "gene_symbols": [
+              "omcA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q8EG33",
+                "protein_label": "Extracelllular iron oxide respiratory system surface decaheme cytochrome c component OmcA",
+                "gene_symbol": "omcA",
+                "taxon_id": "NCBITaxon:211586",
+                "taxon_label": "Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686 / LMG 19005 / NCIMB 14063 / MR-1)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000008186",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 128,
+                "sequence_version": 1,
+                "role": "OmcA reference SO_1779/AAN54832.1. Printed primer A5 contains an unresolved R-versus-T mismatch. This is a reference sequence, not full mutant-stock or construct verification.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/AEM.67.1.260-269.2001",
+                    "notes": "The primary experiment identifies this MR-1 component. The complete native AE014299.2 CDS translation and UniProt sequence/MD5 match; the reference proteome identifies MR-1. This does not certify an engineered stock or complete expression construct.",
+                    "snippet": "OmcA"
                   }
                 ]
               }
@@ -151846,91 +151974,161 @@
         ],
         "edges": [
           {
-            "subject": "mn_iv_oxide",
-            "predicate": "oxidized to",
-            "object": "mn_ii",
-            "description": "Mn(IV) oxide is reduced to soluble Mn(II).",
+            "subject": "metal_gs15_manganese",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "dmr_trait",
+            "description": "The measured growth-coupled process exemplifies the respiratory trait in GS-15.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mr.55.2.259-287.1991",
-                "notes": "Lovley establishes Mn(IV) reduction coupled to organic-matter oxidation as energy-conserving anaerobic respiration."
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure5 and manganese-reduction Results, pages1476-1477: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase.",
+                "snippet": "microbial growth"
               }
-            ],
-            "predicate_id": "METPO:2007405"
+            ]
+          },
+          {
+            "subject": "metal_gs15_manganese",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "metal_acetate",
+            "description": "Acetate is consumed during the measured growth and metal reduction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure5 and manganese-reduction Results, pages1476-1477: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase. Carbon can also enter biomass; the graph does not equate all consumed acetate with measured carbon dioxide.",
+                "snippet": "oxidized acetate"
+              }
+            ]
+          },
+          {
+            "subject": "metal_gs15_manganese",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "metal_mno2",
+            "description": "The supplied oxidized metal serves as the respiratory acceptor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure5 and manganese-reduction Results, pages1476-1477: Uninoculated controls do not reduce the oxide, and repeated transfers sustain reduction. The nitrate-grown inoculum was used after nitrate depletion.",
+                "snippet": "Mn(IV)-reducing microorganism"
+              }
+            ]
+          },
+          {
+            "subject": "metal_gs15_manganese",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "metal_mnii_pool",
+            "description": "Reduced metal accumulates in the whole-cell assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure5 and manganese-reduction Results, pages1476-1477: Acid extraction and atomic absorption quantify Mn(II), including rhodochrosite identified by X-ray diffraction. The Mn measurement pools material from three counted cultures per timepoint; it is not three independent instrumental readings.",
+                "snippet": "reduced to Mn(II)"
+              }
+            ]
           },
           {
             "subject": "dmr_trait",
             "predicate": "has electron acceptor",
-            "object": "mn_iv_oxide",
-            "description": "Mn(IV) acts as terminal electron acceptor enabling DMR.",
+            "predicate_id": "METPO:2007702",
+            "object": "metal_mno2",
+            "description": "This acceptor supports the represented respiratory phenotype.",
             "evidence": [
               {
-                "reference": "PMID:7826009",
-                "notes": "Nealson & Saffarini place Mn(IV) as a terminal electron acceptor in anaerobic respiration."
-              }
-            ],
-            "predicate_id": "METPO:2007702"
-          },
-          {
-            "subject": "organic_matter",
-            "predicate": "is oxidized coupled to",
-            "object": "dmr_trait",
-            "description": "Oxidation of organic matter is coupled to Mn(IV) reduction.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mr.55.2.259-287.1991",
-                "notes": "Lovley: oxidation of organic matter coupled to reduction of Fe(III) or Mn(IV); fatty acids and aromatics fully oxidized with Mn(IV) as sole acceptor."
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure5 and manganese-reduction Results, pages1476-1477: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase.",
+                "snippet": "sole electron acceptor"
               }
             ]
           },
           {
-            "subject": "hydrogen",
-            "predicate": "donates electrons to",
-            "object": "dmr_trait",
-            "description": "H2 serves as electron donor for dissimilatory manganese reduction.",
+            "subject": "dmr_trait",
+            "predicate": "has electron donor",
+            "predicate_id": "METPO:2007701",
+            "object": "metal_acetate",
+            "description": "Acetate is the donor in the represented GS-15 respiratory cultures.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mr.55.2.259-287.1991",
-                "notes": "Lovley: organisms with Mn(IV) as sole electron acceptor can completely oxidize hydrogen."
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Acetate consumption, reduced metal and cell growth are measured together. This donor assignment belongs to GS-15; it is not the artificial methyl-viologen donor in proteoliposomes or the mixed substrates in MR-1 manganese assays.",
+                "snippet": "sole electron donor"
               }
-            ],
-            "predicate_id": "METPO:2007403"
+            ]
           },
           {
-            "subject": "anoxia",
+            "subject": "metal_mtrC",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "metal_mr1_mn_reduction",
+            "description": "The component contributes to normal manganese-reduction activity under the tested MR-1 conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.1.260-269.2001",
+                "notes": "Table4 and Figure9, with Figures1-2 and7-8: Independent omcB insertion mutants retain partial Mn reduction and mislocalize other outer-membrane cytochromes. Thus the phenotype includes assembly/localization effects and does not prove isolated MtrC catalysis. The approximately25percent rate statement is not the Figure9 endpoint ratio. Two parallel independent experiments use range bars, not SD; the rate is calculated to the observed maximum over four days. No rescue experiment is established by these selected figures.",
+                "snippet": "markedly deficient"
+              },
+              {
+                "reference": "DOI:10.1128/AEM.01142-09",
+                "notes": "The separate in-frame MR-1 mtrC mutant retains partial activity in a lactate/MnO2 assay measuring remaining Mn(IV). Complementation is reported for PV-4, not MR-1. Table3/prose relative activities and Fe-assay replication descriptions disagree, so no pooled exact effect size is asserted.",
+                "snippet": "still able to reduce"
+              }
+            ]
+          },
+          {
+            "subject": "metal_omcA",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "metal_mr1_mn_reduction",
+            "description": "The component contributes to normal manganese-reduction activity under the tested MR-1 conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.1.260-269.2001",
+                "notes": "Table4 and Figure9, with Figures1-2 and7-8: The omcA insertion mutant retains partial Mn reduction. The study supports a contribution to the normal measured rate, not absolute necessity or isolated OmcA sufficiency. Two parallel independent experiments use range bars, not SD; the rate is calculated to the observed maximum over four days. No rescue experiment is established by these selected figures.",
+                "snippet": "OmcA contributes"
+              }
+            ]
+          },
+          {
+            "subject": "metal_mr1_mn_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "metal_mno2",
+            "description": "The supplied delta-MnO2 is reduced in the whole-cell assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.1.260-269.2001",
+                "notes": "Methods and Figure9 use 5mM delta-MnO2 (vernadite), 15mM lactate and 15mM formate with Casamino Acids. This mixed medium does not isolate a lactate-specific electron-delivery pathway.",
+                "snippet": "\u03b4MnO 2 (vernadite)"
+              }
+            ]
+          },
+          {
+            "subject": "metal_mr1_mn_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "metal_mnii_pool",
+            "description": "Filtered Mn(II) accumulation reports the reduction product.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.1.260-269.2001",
+                "notes": "Methods specify formaldoxime measurement of filtered Mn(II). Residual mutant activity can include redox cycling of the medium iron; it does not prove an alternative named Mn reductase.",
+                "snippet": "formaldoxime method"
+              }
+            ]
+          },
+          {
+            "subject": "metal_mr1_mn_reduction",
             "predicate": "confers",
+            "predicate_id": "METPO:2007700",
             "object": "dmr_trait",
-            "description": "Anoxic conditions enable anaerobic Mn(IV) respiration.",
+            "description": "The measured terminal reduction supplies a mechanistic component of the manganese-respiration phenotype.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mr.55.2.259-287.1991",
-                "notes": "Lovley frames Mn(IV) reduction as anaerobic respiration in aquatic sediments, soils, and groundwater under anaerobic conditions."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "methane_oxidation",
-            "predicate": "is coupled to",
-            "object": "dmr_trait",
-            "description": "Anaerobic methane oxidation can be coupled to Mn reduction (Fe-Mn-AOM).",
-            "evidence": [
-              {
-                "reference": "DOI:10.5194/egusphere-2024-1829",
-                "notes": "Sivan: AOM coupled with Fe-Mn reduction (Fe-Mn-AOM) is a globally important biogeochemical process with MnO2-coupled AOM reactions."
-              }
-            ]
-          },
-          {
-            "subject": "mtrc",
-            "predicate": "enables reduction of",
-            "object": "mn_iv_oxide",
-            "description": "Cell-surface MtrC supports efficient extracellular reduction of Mn(IV) acceptors in S. oneidensis MR-1.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.0604517103",
-                "snippet": "The decaheme c-type cytochrome MtrC (SO1778) had been implicated in efficient reduction of Fe(III) and Mn(IV) by MR-1.",
-                "notes": "This primary-source edge is restricted to the S. oneidensis MR-1 route; methane-coupled and other manganese-reduction mechanisms may use different proteins."
+                "reference": "DOI:10.1128/AEM.67.1.260-269.2001",
+                "notes": "The native cellular perturbations identify contributions to metal reduction; these kinetics are not a direct energy-yield assay. The separate GS-15 branch supplies growth-coupled physiology without transferring the Shewanella proteins to that isolate.",
+                "snippet": "anaerobic conditions"
               }
             ]
           }
@@ -152007,6 +152205,27 @@
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1128/mr.55.2.259-287.1991 (already present on parent record dissimilatory_metal_reduction.yaml evidence[0]) to record-level evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-012 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T15:45:47Z",
+        "curator": "codex",
+        "action": "CURATE_PRIMARY_METAL_MECHANISM",
+        "changes": "Corrected the Mn(IV)-to-Mn(II) oxidation predicate and simple anoxia-to-trait shortcut; replaced background-only MtrC necessity with partial MtrC/OmcA contributions and localization caveats. Rebuilt the graph from separately scoped GS-15 growth physiology and MR-1 protein experiments, with 8 nodes and 11 source-backed edges. Corrected oxidation-direction/type mistakes and acceptor-role/free-ion/mineral conflation using measured input/output pools. Replaced background-only MtrC support with primary component assembly/reconstitution or conditional native mutant contributions; retained localization, substrate, replication and access limitations. Refreshed exact reference-proteome examples and complete CDS links without treating an accession as a whole complex. Retained broad IPR020014 as contextual rather than exact identity and preserved the two printed primer discrepancies. Updated the MR-1 canonical note and added an OPEN native-chain/energetics/other-route gap. Definitions, hierarchy, REVIEWED status, other canonical examples and inherited record evidence remain outside comprehensive revalidation.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "metal-native-chain-and-route-boundaries",
+        "prompt": "Resolve native upstream electron delivery, direct energetic coupling and additional microbial routes using independently tested strain and substrate contexts.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "posed_by": "codex",
+        "posed_date": "2026-12-11",
+        "attaches_to": [
+          "causal_graphs#dmr_mn_oxide_respiration"
+        ],
+        "rationale": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. MtrC/OmcA perturbations retain Mn reduction and include localization confounds; they do not establish a unique isolated manganese reductase. Two printed primer discrepancies remain unresolved. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed. Existing definition sources and non-MR-1 canonical examples were retained outside the focused graph reassessment."
       }
     ]
   },
@@ -152049,222 +152268,378 @@
       {
         "taxon_id": "NCBITaxon:211586",
         "taxon_label": "Shewanella oneidensis MR-1",
-        "note": "Strain-level metal reducer paired to the MtrC surface component of the MtrCAB extracellular electron-transfer conduit.",
-        "reference": "DOI:10.1073/pnas.0604517103"
+        "note": "MR-1 supplies the protein and whole-cell perturbation branch. Purified MtrCAB and assembly-confounded mutants support its terminal metal-reduction role; growth and ATP yield are not measured by the proteoliposome assay.",
+        "reference": "DOI:10.1073/pnas.0900086106"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "metal_reduction_anaerobic_respiration",
-        "title": "Dissimilatory metal reduction couples organic oxidation to metal respiration",
-        "description": "Evidence-backed causal sketch linking oxidation of organic matter or hydrogen to reduction of metal terminal electron acceptors.",
+        "title": "Growth-coupled metal reduction and experimentally bounded terminal mechanisms",
+        "description": "Separate strain-specific respiratory physiology and protein-level evidence with explicit acceptor/product measurements.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph combines broad metal respiration with a Shewanella MtrCAB branch and other extracellular-transfer routes. The MtrC protein example supports only the S. oneidensis MR-1 branch and does not imply that all metal reducers encode MtrCAB.",
+        "scope_notes": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. Purified/reconstituted MtrCAB establishes terminal transmembrane iron reduction, with substrate-dependent MtrC requirements; it does not establish native upstream donors or energetic stoichiometry. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed.",
         "nodes": [
           {
             "node_id": "metal_reduction_trait",
             "label": "dissimilatory metal reduction",
             "node_type": "TRAIT",
             "grounding": "traitmech:000039",
-            "description": "Energy-conserving anaerobic respiration with a metal acceptor."
+            "description": "The respiratory disposition exemplified by explicitly separate physiological and protein experiments."
           },
           {
-            "node_id": "metal_terminal_acceptor",
-            "label": "terminal electron acceptor",
+            "node_id": "metal_acetate",
+            "label": "acetate",
             "node_type": "CHEMICAL",
-            "grounding": "METPO:1007504",
-            "description": "Fe(III) or Mn(IV) oxide acting as terminal electron acceptor."
+            "grounding": "CHEBI:30089",
+            "description": "Consumed electron donor and carbon source in the GS-15 growth experiments. No specific acetate-oxidation enzyme or first protein donor is assigned."
           },
           {
-            "node_id": "anaerobic_respiration",
-            "label": "anaerobic respiration",
+            "node_id": "metal_gs15_iron",
+            "label": "GS-15 acetate-coupled Fe(III) respiration",
             "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0009061",
-            "description": "Energy-conserving respiration with non-O2 acceptor."
-          },
-          {
-            "node_id": "organic_matter_oxidation",
-            "label": "organic compound oxidation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Oxidation of organic compounds providing electrons for metal reduction."
-          },
-          {
-            "node_id": "fe3_reduction",
-            "label": "Fe(III) reduction",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Reduction of ferric iron to ferrous iron."
-          },
-          {
-            "node_id": "mtrcab_complex",
-            "label": "MtrCAB outer-membrane complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Outer-membrane porin-cytochrome complex forming an electron-transfer conduit.",
+            "description": "Historical isolate GS-15 consumes acetate while producing reduced metal and increasing cell numbers under the specified anaerobic culture conditions. This source does not assign a modern species or identify its respiratory proteins.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "MtrCAB is a multisubunit porin-cytochrome conduit; the verified MtrC family term denotes one surface component rather than the complete complex represented by this node.",
+            "grounding_notes": "GO:0009061 is the general anaerobic-respiration parent concept, not an exact identity for this strain- and substrate-specific process."
+          },
+          {
+            "node_id": "metal_ferric_pool",
+            "label": "assayed Fe(III) acceptor pool",
+            "node_type": "CHEMICAL",
+            "description": "Ferric iron supplied as amorphic oxide or ferric citrate in GS-15 cultures, and as ferric citrate or specified oxides in the separate MtrCAB assays. The physical preparations are distinguished in edge evidence.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "CHEBI:29034 denotes the free iron(3+) ion, not the tested chelates or mineral preparations. Their shared oxidation state does not make all experimental reagents one exact free-ion entity."
+          },
+          {
+            "node_id": "metal_ferrous_pool",
+            "label": "assayed Fe(II) product pool",
+            "node_type": "CHEMICAL",
+            "description": "Chemically measured ferrous iron. Depending on assay and time it can be aqueous, extracted from solids, or incorporated into magnetite or vivianite; it is not always freely dissolved.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "CHEBI:29033 denotes the free iron(2+) ion. The measured operational pool includes complexes and/or mineral-associated Fe(II), so a free-ion identity is not asserted."
+          },
+          {
+            "node_id": "metal_gs15_manganese",
+            "label": "GS-15 acetate-coupled Mn(IV) respiration",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Historical isolate GS-15 consumes acetate while producing reduced metal and increasing cell numbers under the specified anaerobic culture conditions. This source does not assign a modern species or identify its respiratory proteins.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0009061 is the general anaerobic-respiration parent concept, not an exact identity for this strain- and substrate-specific process."
+          },
+          {
+            "node_id": "metal_mno2",
+            "label": "manganese dioxide",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:136511",
+            "description": "MnO2 chemical identity. GS-15 assays used a poorly crystalline birnessite-like preparation, while Myers et al. used delta-MnO2 described as vernadite. This grounding does not identify a specific mineral polymorph or particle surface."
+          },
+          {
+            "node_id": "metal_mnii_pool",
+            "label": "assayed Mn(II) product pool",
+            "node_type": "CHEMICAL",
+            "description": "Reduced manganese measured in filtered MR-1 assay samples or acid-extracted GS-15 cultures. GS-15 also precipitates rhodochrosite, so the latter pool is not exclusively soluble.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "CHEBI:29035 identifies the free manganese(2+) ion, whereas the GS-15 extraction includes MnCO3. Keep the measured pool distinct from a free-ion identity."
+          },
+          {
+            "node_id": "metal_mtrcab",
+            "label": "MtrCAB outer-membrane electron-transfer complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The MR-1 porin-cytochrome assembly tested by purification, component assembly and proteoliposome electron transfer. Its three reference accessions each denote one component.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The checked IPR020014 family includes MtrC/OmcA/MtrF surface cytochromes, not a complete MtrCAB assembly. A bounded GO exact-label search for extracellular electron transfer also does not establish an exact complex identifier.",
+            "gene_symbols": [
+              "mtrC",
+              "mtrA",
+              "mtrB"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:Q8EG34",
                 "protein_label": "Extracellular iron oxide respiratory system surface decaheme cytochrome c component MtrC",
                 "gene_symbol": "mtrC",
                 "taxon_id": "NCBITaxon:211586",
-                "taxon_label": "Shewanella oneidensis MR-1",
+                "taxon_label": "Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686 / LMG 19005 / NCIMB 14063 / MR-1)",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000008186",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 126,
+                "retrieved_on": "2026-12-11",
+                "entry_version": 127,
                 "sequence_version": 1,
-                "role": "Cell-surface MtrC component of the MtrCAB conduit; this accession is not presented as the complete three-component complex.",
+                "role": "Surface decaheme MtrC component, SO_1778/AAN54831.1, 671 residues; one subunit rather than the complete conduit.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1073/pnas.0604517103",
-                    "snippet": "The decaheme c-type cytochrome MtrC (SO1778) had been implicated in efficient reduction of Fe(III) and Mn(IV) by MR-1.",
-                    "notes": "The primary S. oneidensis MR-1 study supports MtrC in metal reduction. UniProtKB Q8EG34 is the exact unreviewed MtrC entry from reference proteome UP000008186 and verifies the strain taxon."
+                    "reference": "DOI:10.1073/pnas.0900086106",
+                    "notes": "The primary experiment identifies this MR-1 component. The complete native AE014299.2 CDS translation and UniProt sequence/MD5 match; the reference proteome identifies MR-1. This does not certify an engineered stock or complete expression construct.",
+                    "snippet": "1:1:1 ratio"
+                  }
+                ]
+              },
+              {
+                "uniprot_id": "UniProtKB:Q8EG35",
+                "protein_label": "Extracelllular iron oxide respiratory system periplasmic decaheme cytochrome c component MtrA",
+                "gene_symbol": "mtrA",
+                "taxon_id": "NCBITaxon:211586",
+                "taxon_label": "Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686 / LMG 19005 / NCIMB 14063 / MR-1)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000008186",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 127,
+                "sequence_version": 1,
+                "role": "Periplasmic decaheme MtrA component, SO_1777/AAN54830.1, 333 residues; one subunit rather than the complete conduit.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.0900086106",
+                    "notes": "The primary experiment identifies this MR-1 component. The complete native AE014299.2 CDS translation and UniProt sequence/MD5 match; the reference proteome identifies MR-1. This does not certify an engineered stock or complete expression construct.",
+                    "snippet": "1:1:1 ratio"
+                  }
+                ]
+              },
+              {
+                "uniprot_id": "UniProtKB:Q8CVD4",
+                "protein_label": "Extracellular iron oxide respiratory system outer membrane component MtrB",
+                "gene_symbol": "mtrB",
+                "taxon_id": "NCBITaxon:211586",
+                "taxon_label": "Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686 / LMG 19005 / NCIMB 14063 / MR-1)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000008186",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 93,
+                "sequence_version": 1,
+                "role": "Porin MtrB component, SO_1776/AAN54829.1, 697 residues; not itself a cytochrome or the whole complex.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.0900086106",
+                    "notes": "The primary experiment identifies this MR-1 component. The complete native AE014299.2 CDS translation and UniProt sequence/MD5 match; the reference proteome identifies MR-1. This does not certify an engineered stock or complete expression construct.",
+                    "snippet": "1:1:1 ratio"
                   }
                 ]
               }
             ]
           },
           {
-            "node_id": "extracellular_acceptor",
-            "label": "extracellular electron acceptor",
-            "node_type": "CHEMICAL",
-            "description": "Insoluble or extracellular acceptor receiving respiratory electrons."
-          },
-          {
-            "node_id": "flavin_shuttle",
-            "label": "flavin electron shuttle",
-            "node_type": "CHEMICAL",
-            "description": "Redox-active flavin mediating electron transfer to distant substrates."
-          },
-          {
-            "node_id": "insoluble_metal_substrate",
-            "label": "oxidized insoluble metal",
-            "node_type": "CHEMICAL",
-            "description": "Oxidized insoluble/crystalline metal serving as respiratory substrate."
-          },
-          {
-            "node_id": "anaerobic_subsurface_env",
-            "label": "anaerobic subsurface environment",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Anaerobic subsurface where Fe(III) is present as insoluble/crystalline forms."
+            "node_id": "metal_mtrcab_fe_transfer",
+            "label": "MtrCAB-mediated transmembrane ferric-acceptor reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Electron exchange from encapsulated reduced methyl viologen across reconstituted lipid membranes to external ferric acceptors. This is an artificial-donor biochemical assay, not a complete physiological respiratory chain or growth assay.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A generic electron-transfer function does not exactly identify this tested combined donor, membrane complex and ferric-acceptor activity."
           }
         ],
         "edges": [
           {
+            "subject": "metal_gs15_iron",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "metal_reduction_trait",
+            "description": "The measured growth-coupled process exemplifies the respiratory trait in GS-15.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure3 and Table1, pages1474-1476: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase.",
+                "snippet": "microbial growth"
+              }
+            ]
+          },
+          {
+            "subject": "metal_gs15_iron",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "metal_acetate",
+            "description": "Acetate is consumed during the measured growth and metal reduction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure3 and Table1, pages1474-1476: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase. Carbon can also enter biomass; the graph does not equate all consumed acetate with measured carbon dioxide.",
+                "snippet": "oxidized acetate"
+              }
+            ]
+          },
+          {
+            "subject": "metal_gs15_iron",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "metal_ferric_pool",
+            "description": "The supplied oxidized metal serves as the respiratory acceptor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure3 and Table1, pages1474-1476: Amorphic Fe(III) oxide and soluble ferric citrate support separate assays. Citrate alone does not support the phenotype. Crystalline minerals perform differently; no universal soluble-versus-solid rate ordering is inferred.",
+                "snippet": "amorphic Fe(III) oxide"
+              }
+            ]
+          },
+          {
+            "subject": "metal_gs15_iron",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "metal_ferrous_pool",
+            "description": "Reduced metal accumulates in the whole-cell assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure3 and Table1, pages1474-1476: Ferrozine/oxalate measurements quantify Fe(II). Magnetite forms with residual Fe(III); ferric-citrate cultures later form vivianite. Mineral precipitation is not assigned to an enzyme.",
+                "snippet": "Fe(III) to Fe(II)"
+              }
+            ]
+          },
+          {
             "subject": "metal_reduction_trait",
             "predicate": "has electron acceptor",
-            "object": "metal_terminal_acceptor",
-            "description": "Metal-ion acceptors enable energy-conserving anaerobic respiration on metals.",
+            "predicate_id": "METPO:2007702",
+            "object": "metal_ferric_pool",
+            "description": "This acceptor supports the represented respiratory phenotype.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mr.55.2.259-287.1991",
-                "notes": "Lovley establishes dissimilatory metal (Fe(III)/Mn(IV)) reduction as energy-conserving anaerobic respiration."
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure3 and Table1, pages1474-1476: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase.",
+                "snippet": "sole electron acceptor"
               }
-            ],
-            "predicate_id": "METPO:2007702"
+            ]
+          },
+          {
+            "subject": "metal_gs15_manganese",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "metal_reduction_trait",
+            "description": "The measured growth-coupled process exemplifies the respiratory trait in GS-15.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure5 and manganese-reduction Results, pages1476-1477: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase.",
+                "snippet": "microbial growth"
+              }
+            ]
+          },
+          {
+            "subject": "metal_gs15_manganese",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "metal_acetate",
+            "description": "Acetate is consumed during the measured growth and metal reduction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure5 and manganese-reduction Results, pages1476-1477: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase. Carbon can also enter biomass; the graph does not equate all consumed acetate with measured carbon dioxide.",
+                "snippet": "oxidized acetate"
+              }
+            ]
+          },
+          {
+            "subject": "metal_gs15_manganese",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "metal_mno2",
+            "description": "The supplied oxidized metal serves as the respiratory acceptor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure5 and manganese-reduction Results, pages1476-1477: Uninoculated controls do not reduce the oxide, and repeated transfers sustain reduction. The nitrate-grown inoculum was used after nitrate depletion.",
+                "snippet": "Mn(IV)-reducing microorganism"
+              }
+            ]
+          },
+          {
+            "subject": "metal_gs15_manganese",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "metal_mnii_pool",
+            "description": "Reduced metal accumulates in the whole-cell assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure5 and manganese-reduction Results, pages1476-1477: Acid extraction and atomic absorption quantify Mn(II), including rhodochrosite identified by X-ray diffraction. The Mn measurement pools material from three counted cultures per timepoint; it is not three independent instrumental readings.",
+                "snippet": "reduced to Mn(II)"
+              }
+            ]
           },
           {
             "subject": "metal_reduction_trait",
-            "predicate": "participates in",
-            "object": "anaerobic_respiration",
-            "description": "Metal reduction is a class of anaerobic respiration.",
+            "predicate": "has electron acceptor",
+            "predicate_id": "METPO:2007702",
+            "object": "metal_mno2",
+            "description": "This acceptor supports the represented respiratory phenotype.",
             "evidence": [
               {
-                "reference": "PMID:7826009",
-                "notes": "Nealson & Saffarini place iron and manganese as terminal electron acceptors within anaerobic respiration."
-              }
-            ],
-            "predicate_id": "biolink:participates_in"
-          },
-          {
-            "subject": "organic_matter_oxidation",
-            "predicate": "donates electrons to",
-            "object": "fe3_reduction",
-            "description": "Oxidation of organic compounds donates electrons to Fe(III) reduction in metal-reducing bacteria.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s11783-019-1173-9",
-                "notes": "FeRB transfers electrons to Fe(III), Fe(III) is reduced to Fe(II), and organic compounds are mineralized (Jiang et al., 2019); general respiratory coupling."
-              }
-            ],
-            "predicate_id": "METPO:2007403"
-          },
-          {
-            "subject": "mtrcab_complex",
-            "predicate": "transfers electrons to",
-            "object": "extracellular_acceptor",
-            "description": "The MtrCAB outer-membrane complex creates a pathway transferring electrons to an extracellular acceptor.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.00044-24",
-                "notes": "The outer membrane complex MtrCAB creates a pathway that transfers electrons to an extracellular acceptor (Hsu et al., 2024); generalized EET conduit role."
-              }
-            ],
-            "predicate_id": "METPO:2007403"
-          },
-          {
-            "subject": "flavin_shuttle",
-            "predicate": "facilitates electron transfer to",
-            "object": "extracellular_acceptor",
-            "description": "Flavin shuttles facilitate electron transfer to substrates distant from the cell surface.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/fermentation11070381",
-                "notes": "Redox-active small molecules (flavins) facilitate electron transfer to substrates distant from the cell surface (Soares et al., 2025); mediated EET especially where metal oxides are spatially inaccessible."
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Figure5 and manganese-reduction Results, pages1476-1477: coupled acetate loss, reduced-metal formation and cell counts establish the represented physiology. The paper does not measure an ATP/proton yield or isolate a terminal reductase.",
+                "snippet": "sole electron acceptor"
               }
             ]
           },
           {
-            "subject": "insoluble_metal_substrate",
-            "predicate": "serves as respiratory substrate for",
+            "subject": "metal_reduction_trait",
+            "predicate": "has electron donor",
+            "predicate_id": "METPO:2007701",
+            "object": "metal_acetate",
+            "description": "Acetate is the donor in the represented GS-15 respiratory cultures.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.6.1472-1480.1988",
+                "notes": "Acetate consumption, reduced metal and cell growth are measured together. This donor assignment belongs to GS-15; it is not the artificial methyl-viologen donor in proteoliposomes or the mixed substrates in MR-1 manganese assays.",
+                "snippet": "sole electron donor"
+              }
+            ]
+          },
+          {
+            "subject": "metal_mtrcab",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "metal_mtrcab_fe_transfer",
+            "description": "The reconstituted complex supports transmembrane electron transfer to the tested ferric acceptors.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0900086106",
+                "notes": "Main Figure3 and purification/reconstitution experiments establish transmembrane exchange and a 1:1:1 assembly. Native deletion phenotypes also affect component localization/assembly; they do not isolate one catalytic step.",
+                "snippet": "lipid bilayer"
+              },
+              {
+                "reference": "DOI:10.1073/pnas.1220074110",
+                "notes": "Main Figures1 and3: topology/protease controls support MtrC outside and MtrA protected. MtrCAB and MtrAB both exchange with ferric citrate, whereas MtrC absence/removal prevents the tested goethite exchange. This substrate-specific requirement is not universal MtrC necessity for every iron compound.",
+                "snippet": "absence of MtrC"
+              }
+            ]
+          },
+          {
+            "subject": "metal_mtrcab_fe_transfer",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "metal_ferric_pool",
+            "description": "External ferric citrate or specified iron oxides accept electrons in separate reconstituted assays.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1220074110",
+                "notes": "Main Figures3-4 and Table1 distinguish ferric citrate, goethite, hematite and lepidocrocite. Internal methyl viologen was reduced with controlled dithionite additions; main text describes leakage and residual-reductant controls, but their supplementary plots were not inspected.",
+                "snippet": "Fe(III) citrate"
+              }
+            ]
+          },
+          {
+            "subject": "metal_mtrcab_fe_transfer",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "metal_ferrous_pool",
+            "description": "Ferrous iron is measured alongside loss of the reduced internal donor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1220074110",
+                "notes": "Main Figure4A compares aqueous Fe(II) with internal donor consumption. The assay supports reduction without establishing a native donor chain, growth yield or exact proton/ATP coupling. Figure4 reports at least three replicate experiments with SD; preparation-level independence is not established.",
+                "snippet": "aqueous Fe(II)"
+              }
+            ]
+          },
+          {
+            "subject": "metal_mtrcab_fe_transfer",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
             "object": "metal_reduction_trait",
-            "description": "Oxidized insoluble metals serve as an abundant respiratory substrate for metal reduction.",
+            "description": "This terminal electron-transfer activity supplies a mechanistic arm of the represented metal-respiration trait.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/aem.00044-24",
-                "notes": "Oxidized, insoluble metals are an abundant electron acceptor that microbes could utilize as a respiratory substrate (Hsu et al., 2024); trait-defining."
+                "reference": "DOI:10.1073/pnas.0900086106",
+                "notes": "Native MR-1 mutant metal-reduction time courses and component assembly connect the purified system to cellular metal reduction. This edge identifies a terminal mechanistic contribution; the reconstituted reaction alone does not establish respiratory growth, and the GS-15 growth branch does not imply that GS-15 uses MtrCAB.",
+                "snippet": "reduction deficiencies"
               }
             ]
-          },
-          {
-            "subject": "anaerobic_subsurface_env",
-            "predicate": "provides condition for",
-            "object": "fe3_reduction",
-            "description": "Fe(III) reduction occurs under anaerobic subsurface conditions where Fe(III) is insoluble/crystalline.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s11783-019-1173-9",
-                "notes": "Fe(III) has solubility ~10^-9 M at neutral pH and is generally present as insoluble or crystalline forms under anaerobic subsurface environments (Jiang et al., 2019); environmental/chemical constraint."
-              }
-            ]
-          },
-          {
-            "subject": "fe3_reduction",
-            "predicate": "contributes to",
-            "object": "metal_reduction_trait",
-            "description": "Ferric-iron reduction is a defining process within dissimilatory metal reduction.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s11783-019-1173-9",
-                "snippet": "FeRB transfers electrons to Fe(III), Fe(III) is reduced to Fe(II), and organic compounds are mineralized",
-                "notes": "Verified against the free public article text."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "insoluble_metal_substrate",
-            "predicate": "example of",
-            "object": "extracellular_acceptor",
-            "description": "Oxidized insoluble metals are extracellular respiratory electron acceptors.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.00044-24",
-                "snippet": "oxidized, insoluble metals are an abundant electron acceptor that microbes could potentially utilize as a respiratory substrate",
-                "notes": "Verified against the free public article text."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
           }
         ]
       }
@@ -152325,6 +152700,27 @@
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:Q8EG34 (125 -> 126 on mtrcab_complex).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T15:45:46Z",
+        "curator": "codex",
+        "action": "CURATE_PRIMARY_METAL_MECHANISM",
+        "changes": "Replaced the terminal-acceptor role typed as a chemical and the trait-to-process participation shortcut; scoped the generic mixed-transfer sketch to GS-15 physiology and MR-1 MtrCAB. Rebuilt the graph from separately scoped GS-15 growth physiology and MR-1 protein experiments, with 10 nodes and 15 source-backed edges. Corrected oxidation-direction/type mistakes and acceptor-role/free-ion/mineral conflation using measured input/output pools. Replaced background-only MtrC support with primary component assembly/reconstitution or conditional native mutant contributions; retained localization, substrate, replication and access limitations. Refreshed exact reference-proteome examples and complete CDS links without treating an accession as a whole complex. Retained broad IPR020014 as contextual rather than exact identity and preserved the two printed primer discrepancies. Updated the MR-1 canonical note and added an OPEN native-chain/energetics/other-route gap. Definitions, hierarchy, REVIEWED status, other canonical examples and inherited record evidence remain outside comprehensive revalidation.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "metal-native-chain-and-route-boundaries",
+        "prompt": "Resolve native upstream electron delivery, direct energetic coupling and additional microbial routes using independently tested strain and substrate contexts.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "posed_by": "codex",
+        "posed_date": "2026-12-11",
+        "attaches_to": [
+          "causal_graphs#metal_reduction_anaerobic_respiration"
+        ],
+        "rationale": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. Purified/reconstituted MtrCAB establishes terminal transmembrane iron reduction, with substrate-dependent MtrC requirements; it does not establish native upstream donors or energetic stoichiometry. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed. Existing definition sources and non-MR-1 canonical examples were retained outside the focused graph reassessment."
       }
     ]
   },
@@ -154890,8 +155286,8 @@
                 "taxon_label": "Shewanella oneidensis MR-1",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000008186",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 126,
+                "retrieved_on": "2026-12-11",
+                "entry_version": 127,
                 "sequence_version": 1,
                 "role": "MtrC-family c-type cytochrome mediating extracellular electron transfer to Fe(III) and Mn(IV) acceptors in S. oneidensis MR-1.",
                 "evidence": [
@@ -155342,6 +155738,13 @@
         "curator": "claude",
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:Q8EG34 (125 -> 126 on cytochrome).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T15:49:36Z",
+        "curator": "codex",
+        "action": "REFRESH_SHARED_MTRC_ENTRY_VERSION",
+        "changes": "Refreshed the shared MR-1 MtrC example UniProtKB:Q8EG34 entry_version126 to127 and retrieval date from the verified native2026_04 source during metal-respiration curation. Sequence version1, taxon, accession, role, evidence, graph, definition and status are otherwise preserved. The corpus-wide accession audit exposed this stale declaration; this metadata refresh does not complete the scientific review of Electron transfer.",
         "llm_assisted": true
       }
     ]

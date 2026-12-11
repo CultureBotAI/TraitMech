@@ -9664,6 +9664,63 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/dimethyl_sulfoxide_respiration.html#dmso-respiration-electron-transfer-energy-gaps"
  },
  {
+  "discussion_id": "metal-native-chain-and-route-boundaries",
+  "prompt": "Resolve native upstream electron delivery, direct energetic coupling and additional microbial routes using independently tested strain and substrate contexts.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dissimilatory iron reduction",
+  "source_id": "traitmech:000031",
+  "source_file": "dissimilatory_iron_reduction.yaml",
+  "attaches_to": [
+   "causal_graphs#dir_ferric_iron_respiration"
+  ],
+  "rationale": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. Purified/reconstituted MtrCAB establishes terminal transmembrane iron reduction, with substrate-dependent MtrC requirements; it does not establish native upstream donors or energetic stoichiometry. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed. Existing definition sources and non-MR-1 canonical examples were retained outside the focused graph reassessment.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dissimilatory_iron_reduction.html#metal-native-chain-and-route-boundaries"
+ },
+ {
+  "discussion_id": "metal-native-chain-and-route-boundaries",
+  "prompt": "Resolve native upstream electron delivery, direct energetic coupling and additional microbial routes using independently tested strain and substrate contexts.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dissimilatory manganese reduction",
+  "source_id": "traitmech:000108",
+  "source_file": "dissimilatory_manganese_reduction.yaml",
+  "attaches_to": [
+   "causal_graphs#dmr_mn_oxide_respiration"
+  ],
+  "rationale": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. MtrC/OmcA perturbations retain Mn reduction and include localization confounds; they do not establish a unique isolated manganese reductase. Two printed primer discrepancies remain unresolved. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed. Existing definition sources and non-MR-1 canonical examples were retained outside the focused graph reassessment.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dissimilatory_manganese_reduction.html#metal-native-chain-and-route-boundaries"
+ },
+ {
+  "discussion_id": "metal-native-chain-and-route-boundaries",
+  "prompt": "Resolve native upstream electron delivery, direct energetic coupling and additional microbial routes using independently tested strain and substrate contexts.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dissimilatory metal reduction",
+  "source_id": "traitmech:000039",
+  "source_file": "dissimilatory_metal_reduction.yaml",
+  "attaches_to": [
+   "causal_graphs#metal_reduction_anaerobic_respiration"
+  ],
+  "rationale": "GS-15 growth-coupled physiology and MR-1 protein experiments are separate evidence branches, not a composite organism or a complete conserved electron chain. The historical GS-15 paper does not assign a modern species and is not silently equated with the retained Geobacter sulfurreducens PCA example. Defined acceptor and product pools replace generic role-as-chemical or free-ion/mineral conflation. Purified/reconstituted MtrCAB establishes terminal transmembrane iron reduction, with substrate-dependent MtrC requirements; it does not establish native upstream donors or energetic stoichiometry. Hydrogen-fed routes, flavin mediation, methane-associated communities, other taxa and complete ATP/proton coupling are outside this selected graph. Native selected figures and all GS-15 scanned pages were inspected; supplements, raw data, full constructs and experimental-stock sequences were not fully assessed. Existing definition sources and non-MR-1 canonical examples were retained outside the focused graph reassessment.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dissimilatory_metal_reduction.html#metal-native-chain-and-route-boundaries"
+ },
+ {
   "discussion_id": "dnra-alternative-routes-regulation-energy-source-gap",
   "prompt": "Source-check alternative Nar/NirBD routes, lineage-specific regulators, environmental competition and complete native electron/energy coupling before extending the bounded Wolinella Nap/Nrf graph.",
   "kind": "KNOWLEDGE_GAP",
@@ -19332,9 +19389,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 969,
- "total_knowledge_gaps": 624,
- "total_source_entries": 661,
+ "total_discussions": 972,
+ "total_knowledge_gaps": 627,
+ "total_source_entries": 664,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
