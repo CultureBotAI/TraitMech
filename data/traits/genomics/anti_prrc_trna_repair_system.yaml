@@ -16,9 +16,11 @@ synonyms:
   source: DOI:10.1016/j.virol.2011.03.022
 evidence:
 - reference: DOI:10.1002/j.1460-2075.1987.tb02532.x
-  snippet: Polynucleotide kinase converts them into a 3'-OH and 5' P pair joined in
-    turn by RNA ligase. Presumably, lysine tRNA depletion, in the absence of polynucleotide
-    kinase and RNA ligase mediated repair, underlies prr restriction.
+  snippet: Thus, the T4-induced anticodon nuclease cleaves lysine tRNA 5' to the wobble
+    position, yielding 2':3'-P greater than and 5'-OH termini. Polynucleotide kinase
+    converts them into a 3'-OH and 5' P pair joined in turn by RNA ligase. Presumably,
+    lysine tRNA depletion, in the absence of polynucleotide kinase and RNA ligase
+    mediated repair, underlies prr restriction.
   notes: Amitsur et al. discovered the two-enzyme T4 Pnk + RNA ligase pathway repairing
     PrrC-cleaved host tRNA(Lys).
 - reference: DOI:10.1016/j.virol.2011.03.022
@@ -45,7 +47,7 @@ causal_graphs:
     system documented in EVADES (pnk + rna_ligase).
   nodes:
   - node_id: anti_prrc_trna_repair_system_locus
-    label: phage pnk and rnl1 tRNA-repair genes
+    label: phage pnk-rnl1 tRNA-repair locus
     node_type: GENETIC_ELEMENT
     description: Phage genes encoding 5'-polynucleotide kinase/3'-phosphatase (Pnk)
       and RNA ligase 1 (Rnl1).
@@ -76,12 +78,13 @@ causal_graphs:
     predicate: contributes to
     predicate_id: RO:0002326
     object: phage_cleaved_trna_end_healing_and_ligation
-    description: A phage pnk and rnl1 tRNA-repair genes encodes components executing
-      healing and ligation of PrrC-cleaved host lysine tRNA.
+    description: A phage pnk-rnl1 tRNA-repair locus encodes components executing healing
+      and ligation of PrrC-cleaved host lysine tRNA.
     evidence:
     - reference: DOI:10.1002/j.1460-2075.1987.tb02532.x
-      snippet: Polynucleotide kinase converts them into a 3'-OH and 5' P pair joined
-        in turn by RNA ligase.
+      snippet: Thus, the T4-induced anticodon nuclease cleaves lysine tRNA 5' to the
+        wobble position, yielding 2':3'-P greater than and 5'-OH termini. Polynucleotide
+        kinase converts them into a 3'-OH and 5' P pair joined in turn by RNA ligase.
       notes: Amitsur et al. define the sequential two-enzyme tRNA repair reaction.
   - subject: phage_cleaved_trna_end_healing_and_ligation
     predicate: prevents
@@ -91,7 +94,11 @@ causal_graphs:
       PrrC system.
     evidence:
     - reference: DOI:10.1016/j.virol.2011.03.022
-      snippet: Hence, only tRNA repair-deficient phages succumb to PrrC's restriction.
+      snippet: The anticodon nuclease (ACNase) PrrC is silenced in Escherichia coli
+        by an associated DNA restriction-modification protein, activated by the phage
+        T4-encoded anti-DNA restriction factor Stp and counteracted by T4's tRNA repair
+        enzymes polynucleotide kinase and RNA ligase 1. Hence, only tRNA repair-deficient
+        phages succumb to PrrC's restriction.
       notes: Klaiman et al. confirm that Pnk/Rnl1 tRNA repair neutralizes PrrC restriction.
   - subject: phage_cleaved_trna_end_healing_and_ligation
     predicate: confers
@@ -101,8 +108,10 @@ causal_graphs:
       anti-PrrC tRNA repair system trait.
     evidence:
     - reference: DOI:10.1016/j.virol.2011.03.022
-      snippet: counteracted by T4's tRNA repair enzymes polynucleotide kinase and
-        RNA ligase 1
+      snippet: The anticodon nuclease (ACNase) PrrC is silenced in Escherichia coli
+        by an associated DNA restriction-modification protein, activated by the phage
+        T4-encoded anti-DNA restriction factor Stp and counteracted by T4's tRNA repair
+        enzymes polynucleotide kinase and RNA ligase 1.
       notes: Klaiman et al. establish Pnk and Rnl1 as T4's anti-PrrC tRNA repair system.
   - subject: anti_prrc_trna_repair_system_trait
     predicate: is a
@@ -110,10 +119,12 @@ causal_graphs:
     object: anti_defense_system_trait
     description: Anti-PrrC tRNA repair system is a subclass of anti-defense system.
     evidence:
-    - reference: DOI:10.1002/pro.70888
-      snippet: EVADES facilitates the systematic study of phage anti-defense strategies
-      notes: EVADES catalogs the multicomponent pnk + rna_ligase system under essential-molecule
-        restoration ADPs.
+    - reference: DOI:10.1002/j.1460-2075.1987.tb02532.x
+      snippet: Host tRNAs cleaved near the anticodon occur specifically in T4-infected
+        Escherichia coli prr strains which restrict polynucleotide kinase (pnk) or
+        RNA ligase (rli) phage mutants.
+      notes: Amitsur et al. classify phage Pnk/Rnl1 tRNA repair as a counter-defense
+        mechanism against host prr restriction.
 discussions:
 - discussion_id: anti-prrc-repair-vs-replenishment
   prompt: Keep enzymatic tRNA repair distinct from phage-encoded tRNA gene replenishment.
@@ -132,4 +143,13 @@ curation_history:
     DOI:10.1002/pro.70888) microbiology reconciliation with >=2 independent peer-reviewed
     literature sources, verbatim abstract snippets, and a NONMECHANISTIC system-level
     causal graph; reserved METPO:1068911 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
   llm_assisted: true

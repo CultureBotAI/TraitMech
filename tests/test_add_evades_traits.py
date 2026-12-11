@@ -47,9 +47,17 @@ def test_trait_spec_invariants() -> None:
             e.get("snippet") and len(e["snippet"]) >= 12 and "..." not in e["snippet"]
             for e in rec["evidence"]
         )
-        assert rec["curation_history"][-1]["action"] == "MINTED_TRAITMECH_ID"
+        assert rec["curation_history"][0]["action"] == "MINTED_TRAITMECH_ID"
+        assert rec["curation_history"][0]["llm_assisted"] is True
+        assert rec["curation_history"][0]["timestamp"] == writer.TIMESTAMP
+        assert rec["curation_history"][-1]["action"] == "REVIEW_REMEDIATION"
         assert rec["curation_history"][-1]["llm_assisted"] is True
-        assert rec["curation_history"][-1]["timestamp"] == writer.TIMESTAMP
+        assert rec["curation_history"][-1]["timestamp"] == writer.REVIEW_TIMESTAMP
+        for graph in rec["causal_graphs"]:
+            for edge in graph["edges"]:
+                desc = edge["description"]
+                assert "A anti-" not in desc, f"grammar error in {spec.slug}: {desc}"
+                assert "genes encodes" not in desc, f"grammar error in {spec.slug}: {desc}"
 
 
 def test_proposal_tsv_structure() -> None:
@@ -108,3 +116,39 @@ def test_dry_run_apply_idempotent_and_fail_closed(tmp_path: Path) -> None:
     conflict_tsv.write_text("bad\ttsv\n", encoding="utf-8")
     with pytest.raises(SystemExit):
         writer.run(apply=True, root=tmp_path)
+
+
+def test_late_yaml_conflict_leaves_tree_unmodified(tmp_path: Path) -> None:
+    """A conflict on a later record must not write earlier records (#2111)."""
+    late_spec = writer.TRAIT_SPECS[1]
+    conflict_yaml = tmp_path / late_spec.rel_path
+    conflict_yaml.parent.mkdir(parents=True, exist_ok=True)
+    conflict_yaml.write_text("conflicting: true\n", encoding="utf-8")
+    before = _snapshot(tmp_path)
+
+    with pytest.raises(SystemExit):
+        writer.run(apply=True, root=tmp_path)
+
+    assert _snapshot(tmp_path) == before
+
+
+def test_proposal_tsv_conflict_leaves_tree_unmodified(tmp_path: Path) -> None:
+    """A conflict on the final proposal TSV must not write any TraitRecord YAMLs (#2111)."""
+    conflict_tsv = tmp_path / writer.PROPOSAL_TSV.relative_to(writer.ROOT)
+    conflict_tsv.parent.mkdir(parents=True, exist_ok=True)
+    conflict_tsv.write_text("bad\ttsv\n", encoding="utf-8")
+    before = _snapshot(tmp_path)
+
+    with pytest.raises(SystemExit):
+        writer.run(apply=True, root=tmp_path)
+
+    assert _snapshot(tmp_path) == before
+
+
+def test_proposal_tsv_respects_explicit_definition_sources() -> None:
+    """Context-only evidence excluded via definition_sources must not leak into IAO:0000119 (#2119)."""
+    tsv_text = writer.render_proposal_tsv()
+    rows = {r[10]: r for r in list(csv.reader(io.StringIO(tsv_text), delimiter="\t"))[2:]}
+    assert "DOI:10.1038/s41564-025-02063-y" not in rows["traitmech:000766"][3]
+    assert "DOI:10.1111/1751-7915.70462" in rows["traitmech:000766"][3]
+    assert "DOI:10.1074/jbc.273.1.518" not in rows["traitmech:000740"][3]

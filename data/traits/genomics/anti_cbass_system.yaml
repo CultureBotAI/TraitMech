@@ -28,8 +28,10 @@ evidence:
 - reference: DOI:10.1016/j.cell.2022.12.041
   snippet: In response, phages express an anti-CBASS protein ("Acb2") that forms a
     hexamer with three 3',3'-cGAMP molecules and reduces phospholipase activity.
-  notes: Huiting et al. established Acb2 hexameric sponge sequestration neutralizing
-    endogenous P. aeruginosa CBASS.
+  notes: 'Huiting et al. established Acb2 hexameric sponge sequestration neutralizing
+    endogenous P. aeruginosa CBASS (published erratum DOI:10.1016/j.cell.2025.08.009
+    / PMC12483331 verified: corrects four NCBI contig/locus-tag identifiers in P.
+    aeruginosa BWHPSA011 methods without altering Acb2/3'',3''-cGAMP findings).'
 - reference: DOI:10.1016/j.celrep.2023.112305
   snippet: Here, we identify a family of bacteriophage nucleotidyltransferases (NTases)
     that synthesize competitor cyclic dinucleotide (CDN) ligands and inhibit TIR NADase
@@ -83,12 +85,12 @@ causal_graphs:
     predicate: contributes to
     predicate_id: RO:0002326
     object: anti_cbass_signal_neutralization
-    description: A anti-CBASS (acb) locus encodes components executing neutralization
+    description: An anti-CBASS (acb) locus encodes components executing neutralization
       of CBASS cyclic oligonucleotide signaling.
     evidence:
     - reference: DOI:10.1016/j.cell.2022.12.041
-      snippet: phages express an anti-CBASS protein ("Acb2") that forms a hexamer
-        with three 3',3'-cGAMP molecules and reduces phospholipase activity
+      snippet: In response, phages express an anti-CBASS protein ("Acb2") that forms
+        a hexamer with three 3',3'-cGAMP molecules and reduces phospholipase activity.
       notes: Huiting et al. connect Acb2 expression to sequestration of 3',3'-cGAMP
         and effector reduction.
   - subject: anti_cbass_signal_neutralization
@@ -112,18 +114,21 @@ causal_graphs:
     evidence:
     - reference: DOI:10.1016/j.cell.2022.12.041
       snippet: Upon Acb2 deletion, CBASS blocks lytic phage replication and lysogenic
-        induction
-      notes: Confirms Acb2 is required for phage evasion of endogenous CBASS immunity.
+        induction, but rare phages evade CBASS through major capsid gene mutations.
+      notes: Huiting et al. confirm Acb2 is required for phage evasion of endogenous
+        CBASS immunity.
   - subject: anti_cbass_system_trait
     predicate: is a
     predicate_id: rdfs:subClassOf
     object: anti_defense_system_trait
     description: Anti-CBASS system is a subclass of anti-defense system.
     evidence:
-    - reference: DOI:10.1093/nar/gkad932
-      snippet: inhibit a variety of prokaryotic defense systems (e.g. RM, TA, CBASS,
-        Thoeris, Gabija)
-      notes: dbAPIS classifies anti-CBASS among prokaryotic anti-defense systems.
+    - reference: DOI:10.1038/s41586-022-04716-y
+      snippet: Here we show that phages encode anti-CBASS (Acb) and anti-Pycsar (Apyc)
+        proteins that counteract defence by specifically degrading cyclic nucleotide
+        signals that activate host immunity.
+      notes: Hobbs et al. classify anti-CBASS systems as phage anti-defense systems
+        neutralizing cyclic-nucleotide immunity.
 discussions:
 - discussion_id: anti-cbass-cross-family-sponges
   prompt: Track cross-family sponges active against both CBASS and Thoeris.
@@ -142,4 +147,13 @@ curation_history:
     microbiology reconciliation with >=2 independent peer-reviewed literature sources,
     verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
     METPO:1068917 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
   llm_assisted: true

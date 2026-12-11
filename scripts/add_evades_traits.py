@@ -34,6 +34,7 @@ PROPOSAL_DIR = ROOT / "proposals/metpo_traitmech_v612"
 PROPOSAL_TSV = PROPOSAL_DIR / "metpo_proposal_classes_robot.tsv"
 SUBSET_TAG = "metpo_traitmech_2026_12"
 TIMESTAMP = "2026-12-10T08:16:52Z"
+REVIEW_TIMESTAMP = "2026-12-11T01:46:37Z"
 CURATOR = "antigravity"
 POSED_DATE = "2026-12-10"
 
@@ -64,6 +65,7 @@ class TraitSpec:
     discussion: dict
     priority: str = "MEDIUM"
     observation: str = ""
+    definition_sources: tuple[str, ...] | None = None
 
     @property
     def rel_path(self) -> Path:
@@ -110,6 +112,12 @@ def _edge(
     }
 
 
+def _indefinite_article(phrase: str) -> str:
+    """Return 'An' before vowel-initial English phrases and 'A' otherwise."""
+    stripped = phrase.lstrip()
+    return "An" if stripped and stripped[0].lower() in "aeiou" else "A"
+
+
 def _anti_defense_graph(
     *,
     slug: str,
@@ -154,7 +162,7 @@ def _anti_defense_graph(
             "contributes to",
             "RO:0002326",
             process_id,
-            f"A {locus_label} encodes components executing {process_label}.",
+            f"{_indefinite_article(locus_label)} {locus_label} encodes components executing {process_label}.",
             [_ev(*ev_locus_to_process)],
         ),
         _edge(
@@ -218,8 +226,8 @@ TRAIT_SPECS: list[TraitSpec] = [
         definition_source="DOI:10.1016/j.molcel.2018.01.003",
         parent_traits=("METPO:1000188",),
         synonyms=(
-            ("TA system", "EXACT_SYNONYM", "DOI:10.1038/s41579-021-00661-1"),
-            ("toxin-antitoxin module", "EXACT_SYNONYM", "DOI:10.1016/j.molcel.2018.01.003"),
+            ("TA system", "EXACT_SYNONYM", "DOI:10.1111/j.1365-2958.2012.07974.x"),
+            ("toxin-antitoxin module", "EXACT_SYNONYM", "DOI:10.1038/nchembio.1364"),
         ),
         evidence=(
             (
@@ -234,30 +242,38 @@ TRAIT_SPECS: list[TraitSpec] = [
             (
                 "DOI:10.1038/s41579-021-00661-1",
                 (
-                    "This shifted the paradigm of the functions of toxin-antitoxin systems to "
-                    "roles related to interactions between hosts and their mobile genetic "
-                    "elements, such as viral defence or plasmid stability."
+                    "Toxin-antitoxin systems are widespread in bacterial genomes. They are "
+                    "usually composed of two elements: a toxin that inhibits an essential "
+                    "cellular process and an antitoxin that counteracts its cognate toxin."
                 ),
-                "Jurenas et al. review the prevalence and biological roles of TA systems in viral defense and plasmid stability.",
+                "Jurenas et al. review the prevalence, two-component architecture, and viral defense / plasmid stability roles of TA systems.",
+            ),
+            (
+                "DOI:10.1534/genetics.110.121798",
+                (
+                    "Ectopic expression of RnlA caused inhibition of cell growth and rapid "
+                    "degradation of mRNAs in ΔrnlAB cells. On the other hand, RnlB neutralized "
+                    "these RnlA effects."
+                ),
+                "Koga et al. establish the endogenous Escherichia coli K-12 chromosomal rnlA-rnlB locus as an antiphage toxin-antitoxin system.",
             ),
             (
                 "DOI:10.1016/j.molcel.2013.02.002",
                 (
-                    "Clustering of these genes revealed TA families widespread in bacterial "
-                    "genomes, some of which deviate from the classical characteristics previously "
-                    "described for such modules."
+                    "Toxin-antitoxin (TA) modules, composed of a toxic protein and a "
+                    "counteracting antitoxin, play important roles in bacterial physiology."
                 ),
-                "Sberro et al. demonstrate widespread diverse TA families across bacterial genomes and antiphage resistance.",
+                "Sberro et al. heterologously screened 388 microbial genomes in E. coli to uncover widespread bacterial TA families and antiphage defense modules.",
             ),
         ),
         canonical_examples=(
             (
                 "NCBITaxon:562",
                 "Escherichia coli",
-                "DOI:10.1016/j.molcel.2013.02.002",
+                "DOI:10.1534/genetics.110.121798",
                 (
-                    "Escherichia coli is a canonical model host harboring diverse chromosomal and "
-                    "plasmid-borne TA systems and used to validate antiphage TA modules."
+                    "Escherichia coli K-12 natively harbors the chromosomal rnlA-rnlB "
+                    "toxin-antitoxin system, which antagonizes bacteriophage T4 dmd mutants."
                 ),
             ),
         ),
@@ -312,7 +328,7 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             "DOI:10.1016/j.molcel.2018.01.003",
-                            "Antitoxins are proteins or RNAs that often control their cognate toxins through direct interactions",
+                            "Antitoxins are proteins or RNAs that often control their cognate toxins through direct interactions and, in conjunction with other signaling elements, through transcriptional and translational regulation of TA module expression.",
                             "Harms et al. describe protein and RNA antitoxin control of cognate toxins.",
                         )
                     ],
@@ -326,7 +342,7 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             "DOI:10.1038/s41579-021-00661-1",
-                            "a toxin that inhibits an essential cellular process and an antitoxin that counteracts its cognate toxin",
+                            "Toxin-antitoxin systems are widespread in bacterial genomes. They are usually composed of two elements: a toxin that inhibits an essential cellular process and an antitoxin that counteracts its cognate toxin.",
                             "Jurenas et al. define cognate antitoxin counteraction of toxin activity.",
                         )
                     ],
@@ -365,6 +381,11 @@ TRAIT_SPECS: list[TraitSpec] = [
         },
         priority="HIGH",
         observation="Umbrella class for bacterial and archaeal TA systems referenced by EVADES.",
+        definition_sources=(
+            "DOI:10.1016/j.molcel.2018.01.003",
+            "DOI:10.1038/s41579-021-00661-1",
+            "DOI:10.1534/genetics.110.121798",
+        ),
     ),
     TraitSpec(
         identifier="traitmech:000737",
@@ -406,8 +427,10 @@ TRAIT_SPECS: list[TraitSpec] = [
             (
                 "DOI:10.1038/nchembio.2078",
                 (
-                    "To address how the antitoxin IDR is involved in transcription regulation, we "
-                    "studied the phd-doc operon from bacteriophage P1."
+                    "We provide evidence that the IDR of Phd provides an entropic barrier "
+                    "precluding full operon repression in the absence of Doc. Binding of Doc "
+                    "results in a cooperativity switch and consequent strong operon repression, "
+                    "enabling context-specific modulation of the regulatory process."
                 ),
                 "Garcia-Pino et al. characterized conditional cooperativity in Phd-Doc transcriptional regulation.",
             ),
@@ -474,7 +497,7 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             "DOI:10.1038/nchembio.1364",
-                            "Doc from the doc-phd toxin-antitoxin module is a member of the Fic family and inhibits bacterial translation",
+                            "Doc is a new type of kinase that inhibits bacterial translation by phosphorylating the conserved threonine (Thr382) of the translation elongation factor EF-Tu, rendering EF-Tu unable to bind aminoacylated tRNAs.",
                             "Castro-Roa et al. link Doc from the doc-phd module to bacterial translation inhibition.",
                         )
                     ],
@@ -488,7 +511,7 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             "DOI:10.1006/jmbi.1993.1521",
-                            "In cells that retain P1 the killing is prevented by the product of a gene named phd (prevent host death)",
+                            "In cells that retain P1 the killing is prevented by the product of a gene named phd (prevent host death), encoding a 73 amino acid protein.",
                             "Lehnherr et al. show Phd prevents Doc-mediated host killing in P1 lysogens.",
                         )
                     ],
@@ -501,9 +524,9 @@ TRAIT_SPECS: list[TraitSpec] = [
                     "Phd-Doc system possession is a type II toxin-antitoxin system trait.",
                     [
                         _ev(
-                            "DOI:10.1038/nchembio.2078",
-                            "Conditional cooperativity is a common mechanism involved in transcriptional regulation of prokaryotic type II toxin-antitoxin operons",
-                            "Garcia-Pino et al. classify phd-doc as a prokaryotic type II toxin-antitoxin operon.",
+                            "DOI:10.1038/nchembio.1364",
+                            "Doc from the doc-phd toxin-antitoxin module is a member of the Fic family and inhibits bacterial translation by an unknown mechanism.",
+                            "Castro-Roa et al. explicitly classify doc-phd as a toxin-antitoxin module.",
                         )
                     ],
                 ),
@@ -547,20 +570,24 @@ TRAIT_SPECS: list[TraitSpec] = [
             (
                 "DOI:10.1111/j.1365-2958.2012.07975.x",
                 (
-                    "Here, we report that lsoA (ORF1) encodes a toxin and lsoB (ORF2) an "
-                    "antitoxin. In spite of the homologies, RnlB and LsoB functioned as "
-                    "antitoxins against only their cognate toxins and not interchangeably with "
-                    "each other."
+                    "Enterohaemorrhagic Escherichia coli O157:H7 harbours a cryptic plasmid, "
+                    "pOSAK1, that carries only three ORFs: mobA (involved in plasmid "
+                    "mobilization), ORF1 and ORF2. Predicted proteins encoded by these two ORFs "
+                    "were found to share a weak homology with RnlA and RnlB, respectively, a "
+                    "toxin–antitoxin system encoded on the E. coli K-12 chromosome. Here, we "
+                    "report that lsoA (ORF1) encodes a toxin and lsoB (ORF2) an antitoxin."
                 ),
                 "Otsuka and Yonesaki discovered and defined the plasmid pOSAK1 lsoAB toxin-antitoxin system in E. coli O157:H7.",
             ),
             (
                 "DOI:10.1111/j.1365-2958.2012.07974.x",
                 (
-                    "describes a new plasmid-encoded TA system, lsoAB, which confers resistance "
-                    "to a dmd(-) mutant of bacteriophage T4 through the activity of the LsoA toxin."
+                    "The study by Otsuka and Yonesaki, published in this issue of Molecular "
+                    "Microbiology, describes a new plasmid-encoded TA system, lsoAB, which "
+                    "confers resistance to a dmd(-) mutant of bacteriophage T4 through the "
+                    "activity of the LsoA toxin."
                 ),
-                "Blower et al. summarize LsoAB as a plasmid-encoded antiphage TA system active against T4 dmd mutants.",
+                "Short et al. summarize LsoAB as a plasmid-encoded antiphage TA system active against T4 dmd mutants.",
             ),
             (
                 "DOI:10.1111/mmi.13420",
@@ -634,8 +661,8 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             "DOI:10.1111/j.1365-2958.2012.07974.x",
-                            "a new plasmid-encoded TA system, lsoAB, which confers resistance to a dmd(-) mutant of bacteriophage T4 through the activity of the LsoA toxin",
-                            "Blower et al. link lsoAB directly to LsoA-mediated phage resistance.",
+                            "The study by Otsuka and Yonesaki, published in this issue of Molecular Microbiology, describes a new plasmid-encoded TA system, lsoAB, which confers resistance to a dmd(-) mutant of bacteriophage T4 through the activity of the LsoA toxin.",
+                            "Short et al. link lsoAB directly to LsoA-mediated phage resistance.",
                         )
                     ],
                 ),
@@ -648,7 +675,7 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             "DOI:10.1111/mmi.13420",
-                            "conserved Dmd-binding residues (R243, E246 and R305) of LsoA are vital for its toxicity",
+                            "Further mutagenesis identified the conserved Dmd-binding residues (R243, E246 and R305) of LsoA are vital for its toxicity, and suggested Dmd and LsoB may possess different inhibitory mechanisms against LsoA toxicity.",
                             "Wan et al. confirm active-site residues essential for LsoA toxicity.",
                         )
                     ],
@@ -661,9 +688,9 @@ TRAIT_SPECS: list[TraitSpec] = [
                     "LsoAB system possession is a toxin-antitoxin system trait.",
                     [
                         _ev(
-                            "DOI:10.1111/j.1365-2958.2012.07975.x",
-                            "lsoA (ORF1) encodes a toxin and lsoB (ORF2) an antitoxin",
-                            "Otsuka and Yonesaki define lsoA and lsoB as a cognate toxin-antitoxin pair.",
+                            "DOI:10.1111/j.1365-2958.2012.07974.x",
+                            "The study by Otsuka and Yonesaki, published in this issue of Molecular Microbiology, describes a new plasmid-encoded TA system, lsoAB, which confers resistance to a dmd(-) mutant of bacteriophage T4 through the activity of the LsoA toxin.",
+                            "Short et al. classify lsoAB as a plasmid-encoded toxin-antitoxin (TA) system.",
                         )
                     ],
                 ),
@@ -712,25 +739,28 @@ TRAIT_SPECS: list[TraitSpec] = [
                     "host recognition and of restriction-modification systems in bacterial "
                     "immunity."
                 ),
-                "Maffei et al. (BASEL completion) establish the O-antigen barrier as a dominant determinant of E. coli phage resistance.",
+                "Humolli et al. (BASEL completion) establish the O-antigen barrier as a dominant determinant of phage resistance using genetically restored wbbL(+) E. coli K-12.",
             ),
             (
                 "DOI:10.1128/aem.01384-25",
                 (
-                    "We found that O-antigen-mediated steric hindrance contributes to this "
-                    "resistance, which can be partially overcome by supplementation with the SP6 "
-                    "phage tailspike protein (TSP)."
+                    "Despite its broad host range, we observed significantly reduced efficiency "
+                    "of plating (EOP) on a subset of Salmonella enterica strains, including "
+                    "serovar Typhimurium 4/74 (S. 4/74). We found that O-antigen-mediated steric "
+                    "hindrance contributes to this resistance, which can be partially overcome by "
+                    "supplementation with the SP6 phage tailspike protein (TSP)."
                 ),
-                "Shows O-antigen-mediated steric hindrance restricts phage Felix O1 infectivity in Salmonella enterica serovar Typhimurium 4/74.",
+                "Bosma et al. demonstrate that O-antigen-mediated steric hindrance restricts phage Felix O1 infectivity in wild-type Salmonella enterica serovar Typhimurium 4/74.",
             ),
             (
                 "DOI:10.1371/journal.pbio.3001424",
                 (
-                    "We experimentally determined essential host receptors of all phages, "
-                    "quantified their sensitivity to 11 defense systems across different layers "
-                    "of bacterial immunity"
+                    "Importantly, the adsorption to many potential hosts is blocked by long "
+                    "O-antigen chains on the lipopolysaccharide (LPS) and other "
+                    "exopolysaccharides that effectively shield the cell surface unless they can "
+                    "be degraded or specifically serve as the phage’s primary receptor [33–36]."
                 ),
-                "BASEL collection analysis contextualizing surface-layer barriers alongside intracellular bacterial defenses.",
+                "Maffei et al. (PMC8594841 full text) summarize how long surface LPS O-antigen chains shield Gram-negative cell surfaces from bacteriophage adsorption.",
             ),
         ),
         canonical_examples=(
@@ -739,17 +769,8 @@ TRAIT_SPECS: list[TraitSpec] = [
                 "Salmonella enterica",
                 "DOI:10.1128/aem.01384-25",
                 (
-                    "Salmonella enterica serovar Typhimurium 4/74 exhibits O-antigen-mediated "
-                    "steric hindrance against phage Felix O1."
-                ),
-            ),
-            (
-                "NCBITaxon:562",
-                "Escherichia coli",
-                "DOI:10.1371/journal.pbio.3003063",
-                (
-                    "Restoring smooth O-antigen expression in Escherichia coli K-12 establishes "
-                    "an O-antigen barrier governing phage host range across the BASEL collection."
+                    "Wild-type Salmonella enterica serovar Typhimurium 4/74 exhibits "
+                    "O-antigen-mediated steric hindrance against phage Felix O1."
                 ),
             ),
         ),
@@ -796,8 +817,8 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             "DOI:10.1371/journal.pbio.3003063",
-                            "dominant roles of the O-antigen barrier for viral host recognition",
-                            "Maffei et al. document the surface O-antigen barrier restricting viral host recognition.",
+                            "Our results highlighted dominant roles of the O-antigen barrier for viral host recognition and of restriction-modification systems in bacterial immunity.",
+                            "Humolli et al. document the surface O-antigen barrier restricting viral host recognition.",
                         )
                     ],
                 ),
@@ -810,8 +831,8 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             "DOI:10.1128/aem.01384-25",
-                            "O-antigen-mediated steric hindrance contributes to this resistance",
-                            "Demonstrates O-antigen steric hindrance directly contributing to phage resistance in S. enterica.",
+                            "Here, we report that S. 4/74 restricts FO1 through a combination of O-antigen-associated interference and a novel prophage-encoded resistance gene.",
+                            "Bosma et al. demonstrate O-antigen steric interference directly restricting phage Felix O1 in S. enterica serovar Typhimurium 4/74.",
                         )
                     ],
                 ),
@@ -852,16 +873,18 @@ TRAIT_SPECS: list[TraitSpec] = [
         definition_source="DOI:10.1038/s41564-024-01719-5",
         parent_traits=("METPO:1000059",),
         synonyms=(
-            ("Lon-mediated antiphage defense", "EXACT_SYNONYM", "DOI:10.1038/s44318-026-00740-0"),
+            ("Lon-mediated antiphage defense", "RELATED_SYNONYM", "DOI:10.1038/s44318-026-00740-0"),
         ),
         evidence=(
             (
                 "DOI:10.1038/s41564-024-01719-5",
                 (
-                    "In this case, Dap1 directly binds to phage HNH endonuclease, prohibiting "
-                    "host Lon-mediated HNH degradation and promoting phage genome packaging."
+                    "Results also show that deletion of dap1 in PaoP5 significantly reduces "
+                    "genome packaging. In this case, Dap1 directly binds to phage HNH "
+                    "endonuclease, prohibiting host Lon-mediated HNH degradation and promoting "
+                    "phage genome packaging."
                 ),
-                "Demonstrates Pseudomonas aeruginosa host Lon protease degradation of phage PaoP5 HNH endonuclease as an antiphage barrier.",
+                "Le et al. demonstrate Pseudomonas aeruginosa host Lon protease degradation of phage PaoP5 HNH endonuclease as an antiphage barrier.",
             ),
             (
                 "DOI:10.1038/s44318-026-00740-0",
@@ -869,16 +892,7 @@ TRAIT_SPECS: list[TraitSpec] = [
                     "Furthermore, Dap2 also directly binds the host Lon protease to prevent "
                     "degradation of the phage-encoded HNH endonuclease."
                 ),
-                "Confirms host Lon-mediated degradation of phage HNH endonuclease as an antiphage defense countered synergistically by Dap1 and Dap2.",
-            ),
-            (
-                "DOI:10.1074/jbc.273.1.518",
-                (
-                    "Purified PinA inhibited ATP-dependent protein degradation by Lon protease "
-                    "in vitro; it did not inhibit the activity of other E. coli ATP-dependent "
-                    "proteases, ClpAP or ClpYQ."
-                ),
-                "Hilliard et al. establish bacteriophage T4 PinA as a specific inhibitor of E. coli Lon protease.",
+                "Zhao et al. confirm host Lon-mediated degradation of phage HNH endonuclease as an antiphage defense countered synergistically by Dap1 and Dap2.",
             ),
         ),
         canonical_examples=(
@@ -949,8 +963,8 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             "DOI:10.1038/s41564-024-01719-5",
-                            "prohibiting host Lon-mediated HNH degradation and promoting phage genome packaging",
-                            "Links host Lon-mediated HNH degradation directly to antiphage restriction.",
+                            "Results also show that deletion of dap1 in PaoP5 significantly reduces genome packaging. In this case, Dap1 directly binds to phage HNH endonuclease, prohibiting host Lon-mediated HNH degradation and promoting phage genome packaging.",
+                            "Le et al. link host Lon-mediated HNH degradation directly to antiphage restriction.",
                         )
                     ],
                 ),
@@ -988,7 +1002,7 @@ TRAIT_SPECS: list[TraitSpec] = [
         definition_source="DOI:10.7554/eLife.83409",
         parent_traits=("METPO:1000059",),
         synonyms=(
-            ("RecBCD antiphage defense", "EXACT_SYNONYM", "DOI:10.7554/eLife.83409"),
+            ("RecBCD antiphage defense", "RELATED_SYNONYM", "DOI:10.7554/eLife.83409"),
         ),
         evidence=(
             (
@@ -1013,7 +1027,10 @@ TRAIT_SPECS: list[TraitSpec] = [
                 "DOI:10.1006/jmbi.1999.3486",
                 (
                     "Productive growth of phage P22 in wild-type Salmonella typhimurium "
-                    "correlates with the presence of Abc2"
+                    "correlates with the presence of Abc2, but is independent of the absolute "
+                    "level of ATP-dependent nuclease activity, suggesting a qualitative change "
+                    "in the nature of Abc2-modified RecBCD nuclease activity relative to the "
+                    "native enzyme."
                 ),
                 "Murphy demonstrates that productive Salmonella phage P22 growth requires countering host RecBCD.",
             ),
@@ -1075,7 +1092,7 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             "DOI:10.7554/eLife.83409",
-                            "two phage proteins, gp5.9 and Abc2, which target the DNA break resection complex RecBCD",
+                            "Following infection of bacterial cells, bacteriophage modulate double-stranded DNA break repair pathways to protect themselves from host immunity systems and prioritise their own recombinases. Here, we present biochemical and structural analysis of two phage proteins, gp5.9 and Abc2, which target the DNA break resection complex RecBCD.",
                             "Wilkinson et al. frame the DNA break resection complex RecBCD as an antiviral immunity hub.",
                         )
                     ],
@@ -1118,7 +1135,7 @@ TRAIT_SPECS: list[TraitSpec] = [
         parent_traits=("METPO:1000188",),
         synonyms=(
             ("anti-defence system", "EXACT_SYNONYM", EVADES_MOA_DOI),
-            ("counter-defense system", "EXACT_SYNONYM", "DOI:10.1016/j.chom.2025.06.010"),
+            ("counter-defense system", "RELATED_SYNONYM", "DOI:10.1016/j.chom.2025.06.010"),
             ("anti-prokaryotic immune system", "RELATED_SYNONYM", DBAPIS_DOI),
         ),
         evidence=(
@@ -1249,7 +1266,7 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             EVADES_DOI,
-                            "diverse anti-defense proteins (ADPs) that counteract host immune systems",
+                            "The ongoing arms race between bacteriophages and their bacterial hosts has driven the evolution of diverse anti-defense proteins (ADPs) that counteract host immune systems.",
                             "EVADES defines anti-defense systems by their counteraction of bacterial host immune systems.",
                         )
                     ],
@@ -1263,7 +1280,7 @@ TRAIT_SPECS: list[TraitSpec] = [
                     [
                         _ev(
                             DBAPIS_DOI,
-                            "inhibit prokaryotic immune systems (e.g. restriction modification, toxin-antitoxin, CRISPR-Cas)",
+                            "Anti-prokaryotic immune system (APIS) proteins, typically encoded by phages, prophages, and plasmids, inhibit prokaryotic immune systems (e.g. restriction modification, toxin-antitoxin, CRISPR-Cas).",
                             "dbAPIS enumerates CRISPR-Cas inhibitors among anti-prokaryotic immune systems.",
                         )
                     ],
@@ -1276,9 +1293,9 @@ TRAIT_SPECS: list[TraitSpec] = [
                     "Anti-restriction-modification system possession is a canonical anti-defense system class.",
                     [
                         _ev(
-                            EVADES_DOI,
-                            "systematically curates and integrates data for 266 non-redundant ADPs targeting 45 families of bacterial defense systems",
-                            "EVADES catalogs anti-RM systems among the 45 targeted bacterial defense families.",
+                            DBAPIS_DOI,
+                            "Anti-prokaryotic immune system (APIS) proteins, typically encoded by phages, prophages, and plasmids, inhibit prokaryotic immune systems (e.g. restriction modification, toxin-antitoxin, CRISPR-Cas).",
+                            "dbAPIS explicitly enumerates restriction-modification inhibitors among anti-prokaryotic immune systems.",
                         )
                     ],
                 ),
@@ -1295,7 +1312,8 @@ TRAIT_SPECS: list[TraitSpec] = [
                 "(traitmech:000751-000767); one phage locus can simultaneously instantiate both "
                 "(for example, T4 Pnk+Rnl1 is an anti-PrrC tRNA repair system; JSS1_004 is both "
                 "a post-translational inactivation and broad-spectrum anti-defense system). "
-                "Single-study, preprint-only, paywalled-only, or unknown-MoA EVADES entries "
+                "Single-study, preprint-only, paywalled-only, and uncharacterized unknown-MoA "
+                "EVADES entries "
                 "(anti-Gasdermin, anti-Zorya, anti-Hachiman, anti-Dnd, anti-Avs, anti-Druantia, "
                 "TerI/anti-TerI, DRT, Septu, AbiH, AbiU, NLR/bNACHT, Tmn, hhe, Sir2+HerA, Ugi, "
                 "and Gnarl1-3) are deliberately deferred in reports/evades_2026_reconciliation.md "
@@ -1355,7 +1373,9 @@ TRAIT_SPECS: list[TraitSpec] = [
                     "Bacteriophage T4 deoxycytidylate hydroxymethylase (EC 2.1.2.8), a homodimer "
                     "of 246-residue subunits, catalyzes hydroxymethylation of the cytosine base "
                     "in deoxycytidylate (dCMP) to produce 5-hydroxymethyl-dCMP. It forms part of "
-                    "a phage DNA protection system"
+                    "a phage DNA protection system and appears to function in vivo as a component "
+                    "of a multienzyme complex called deoxyribonucleoside triphosphate (dNTP) "
+                    "synthetase."
                 ),
                 "Song et al. link T4 dCMP hydroxymethylase to the multicomponent T4 DNA protection pathway.",
             ),
@@ -1409,23 +1429,23 @@ TRAIT_SPECS: list[TraitSpec] = [
             ),
             ev_locus_to_process=(
                 "DOI:10.1093/emboj/18.5.1104",
-                "catalyzes hydroxymethylation of the cytosine base in deoxycytidylate (dCMP) to produce 5-hydroxymethyl-dCMP",
+                "Bacteriophage T4 deoxycytidylate hydroxymethylase (EC 2.1.2.8), a homodimer of 246-residue subunits, catalyzes hydroxymethylation of the cytosine base in deoxycytidylate (dCMP) to produce 5-hydroxymethyl-dCMP.",
                 "Song et al. document enzymatic synthesis of modified cytosine precursors in phage T4.",
             ),
             ev_process_to_target=(
                 "DOI:10.1038/s41467-019-13384-y",
-                "2'-deoxy-7-deazaguanine modifications protect phage DNA from host restriction enzymes",
+                "Genetic studies with the Escherichia phage CAjan show that DpdA is essential to insert the 7-deazaguanine base in phage genomic DNA and that 2'-deoxy-7-deazaguanine modifications protect phage DNA from host restriction enzymes.",
                 "Hutinet et al. show covalent 7-deazaguanine DNA modification prevents cleavage by host restriction enzymes.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1002/j.1460-2075.1994.tb06646.x",
-                "The enzyme forms part of a phage DNA protection system.",
+                "Bacteriophage T4 beta-glucosyltransferase (EC 2.4.1.27) catalyses the transfer of glucose from uridine diphosphoglucose to hydroxymethyl groups of modified cytosine bases in T4 duplex DNA forming beta-glycosidic linkages. The enzyme forms part of a phage DNA protection system.",
                 "Vrielink et al. link enzymatic phage DNA glucosylation to the phage DNA protection trait.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "EVADES facilitates the systematic study of phage anti-defense strategies",
-                "EVADES classifies viral component modification as a core phage anti-defense strategy.",
+                "DOI:10.1038/s41467-019-13384-y",
+                "Genome modifications are central components of the continuous arms race between viruses and their hosts. The archaeosine base (G+), which was thought to be found only in archaeal tRNAs, was recently detected in genomic DNA of Enterobacteria phage 9g and was proposed to protect phage DNA from a wide variety of restriction enzymes.",
+                "Hutinet et al. classify phage genomic DNA modification as a core viral anti-defense strategy against host restriction.",
             ),
             target_predicate="prevents",
         ),
@@ -1486,9 +1506,9 @@ TRAIT_SPECS: list[TraitSpec] = [
             (
                 "DOI:10.1016/j.celrep.2023.112972",
                 (
-                    "This work provides insights in the versatility of bacteriophage "
-                    "counterdefense mechanisms and highlights the role of SAM as a co-factor of "
-                    "diverse bacterial immunity systems."
+                    "The anti-BREX activity of T3 SAMase is mediated not just by enzymatic "
+                    "degradation of SAM but also by direct inhibition of MetK, the host SAM "
+                    "synthase."
                 ),
                 "Andriianov et al. demonstrate cofactor depletion (SAM cleavage and MetK inhibition) neutralizing BREX and Type I RM.",
             ),
@@ -1550,12 +1570,12 @@ TRAIT_SPECS: list[TraitSpec] = [
             ),
             ev_locus_to_process=(
                 "DOI:10.1038/s41586-022-04716-y",
-                "phages encode anti-CBASS (Acb) and anti-Pycsar (Apyc) proteins that counteract defence by specifically degrading cyclic nucleotide signals that activate host immunity",
+                "Here we show that phages encode anti-CBASS (Acb) and anti-Pycsar (Apyc) proteins that counteract defence by specifically degrading cyclic nucleotide signals that activate host immunity.",
                 "Hobbs et al. link Acb/Apyc genes to degradation of host cyclic nucleotide signals.",
             ),
             ev_process_to_target=(
                 "DOI:10.1038/s41586-022-05375-9",
-                "decoupling phage sensing from immune effector activation and rendering Thoeris inactive",
+                "We found that Tad1 proteins are 'sponges' that bind and sequester the immune signalling molecule produced by TIR-domain proteins, thus decoupling phage sensing from immune effector activation and rendering Thoeris inactive.",
                 "Leavitt et al. show signal sequestration decouples phage sensing from bacterial defense effector activation.",
             ),
             ev_process_to_trait=(
@@ -1564,9 +1584,9 @@ TRAIT_SPECS: list[TraitSpec] = [
                 "2026 review confirms sponge sequestration as a conserved phage anti-defense strategy.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "diverse anti-defense proteins (ADPs) that counteract host immune systems",
-                "EVADES groups signal-degrading and signal-sequestering ADPs under anti-defense systems.",
+                "DOI:10.1038/s41586-022-04716-y",
+                "Active Acb1 and Apyc1 enzymes are conserved in phylogenetically diverse phages, demonstrating that cleavage of host cyclic nucleotide signals is a key strategy of immune evasion in phage biology.",
+                "Hobbs et al. establish depletion/sequestration of host immune signaling molecules as a core phage anti-defense strategy.",
             ),
         ),
         discussion={
@@ -1607,10 +1627,11 @@ TRAIT_SPECS: list[TraitSpec] = [
             (
                 "DOI:10.1038/s41564-024-01851-2",
                 (
-                    "we show that the protein JSS1_004 employs N-terminal Ser/Thr/Tyr protein "
-                    "kinase activity to catalyse the multisite phosphorylation of host DndFGH."
+                    "Using quantitative proteomic and phosphoproteomic analyses, we show that "
+                    "the protein JSS1_004 employs N-terminal Ser/Thr/Tyr protein kinase activity "
+                    "to catalyse the multisite phosphorylation of host DndFGH."
                 ),
-                "Demonstrates phage-encoded protein kinase JSS1_004 disarming Dnd and multiple other defenses via phosphorylation.",
+                "Jiang et al. demonstrate phage-encoded protein kinase JSS1_004 disarming Dnd and multiple other defenses via phosphorylation.",
             ),
             (
                 "DOI:10.1038/s41586-026-10934-5",
@@ -1618,7 +1639,7 @@ TRAIT_SPECS: list[TraitSpec] = [
                     "Here we identify a mechanism by which the T7 bacteriophage broadly "
                     "counteracts bacterial defences using protein phosphorylation."
                 ),
-                "Establishes hyperpromiscuous phage T7 kinase (T7K) phosphorylation deactivating DNA-targeting and DNA-containing defenses.",
+                "Bartolec et al. establish hyperpromiscuous phage T7 kinase (T7K) phosphorylation deactivating DNA-targeting and DNA-containing defenses.",
             ),
             (
                 "DOI:10.1016/j.molcel.2020.09.015",
@@ -1626,7 +1647,8 @@ TRAIT_SPECS: list[TraitSpec] = [
                     "Our structural and biochemical studies demonstrate that AcrIF11 functions as "
                     "a novel mono-ADP-ribosyltransferase (mART) to modify N250 of the Cas8f "
                     "subunit, a residue required for recognition of the protospacer-adjacent "
-                    "motif"
+                    "motif, within the crRNA-guided surveillance (Csy) complex from Pseudomonas "
+                    "aeruginosa."
                 ),
                 "Niu et al. demonstrate covalent ADP-ribosylation of CRISPR-Cas8f by AcrIF11.",
             ),
@@ -1679,8 +1701,8 @@ TRAIT_SPECS: list[TraitSpec] = [
             ),
             ev_locus_to_process=(
                 "DOI:10.1038/s41586-026-10934-5",
-                "This highly stoichiometric phosphorylation enables the deactivation of DNA-targeting or DNA-containing bacterial defence systems.",
-                "Shows phage T7 kinase phosphorylation directly deactivates bacterial defense systems.",
+                "Stoichiometry analysis of phosphorylation sites revealed strong bias in T7K activity towards nucleic-acid-binding substrates mediated by its C-terminal DNA-binding domain. This highly stoichiometric phosphorylation enables the deactivation of DNA-targeting or DNA-containing bacterial defence systems.",
+                "Bartolec et al. show phage T7 kinase phosphorylation directly deactivates bacterial defense systems.",
             ),
             ev_process_to_target=(
                 "DOI:10.1016/j.molcel.2020.09.015",
@@ -1689,13 +1711,13 @@ TRAIT_SPECS: list[TraitSpec] = [
             ),
             ev_process_to_trait=(
                 "DOI:10.1038/s41564-024-01851-2",
-                "we suggest that this strategy constitutes a family of immune evasion proteins that increases the chances of phage proliferation even when a host deploys multiple defence systems",
-                "Establishes covalent phosphorylation as a widespread phage immune evasion strategy.",
+                "Given that JSS1_004 and its homologues are widespread in phylogenetically diverse phages, we suggest that this strategy constitutes a family of immune evasion proteins that increases the chances of phage proliferation even when a host deploys multiple defence systems.",
+                "Jiang et al. establish covalent phosphorylation as a widespread phage immune evasion strategy.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "EVADES facilitates the systematic study of phage anti-defense strategies",
-                "EVADES classifies post-translational deactivation as a distinct ADP mechanism-of-action category.",
+                "DOI:10.1038/s41586-026-10934-5",
+                "Here we identify a mechanism by which the T7 bacteriophage broadly counteracts bacterial defences using protein phosphorylation.",
+                "Bartolec et al. classify covalent post-translational inactivation of host defense proteins as a phage anti-defense mechanism.",
             ),
         ),
         discussion={
@@ -1816,18 +1838,18 @@ TRAIT_SPECS: list[TraitSpec] = [
             ),
             ev_process_to_target=(
                 "DOI:10.1016/0042-6822(87)90324-2",
-                "the dar+ genomes are protected from restriction while the dar- genomes are efficiently restricted",
+                "For example, upon double infection of restricting cells with dar+ and dar- P1 phages, the dar+ genomes are protected from restriction while the dar- genomes are efficiently restricted.",
                 "Iida et al. demonstrate cis-acting protection of co-injected phage DNA from Type I restriction.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1016/j.jmb.2007.10.064",
-                "allows ejection of IPI* through the narrow 30-A portal and tail tube apertures of the virion without unfolding",
-                "Rifat et al. link compact virion co-injection to immediate antirestriction immunity.",
+                "Phage T4 protects its DNA from the two-gene-encoded gmrS/gmrD (glucose-modified hydroxymethylcytosine restriction endonuclease) CT of pathogenic Escherichia coli, CT596, by injecting several hundred copies of the 76-amino-acid-residue nuclease inhibitor, IPI*, into the infected host.",
+                "Rifat et al. link virion co-injection of IPI* directly to immediate antirestriction immunity.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "EVADES facilitates the systematic study of phage anti-defense strategies",
-                "EVADES catalogs phage P1 DarA/DarB/DdrA/DdrB/Hdf/Ulx and T4 IPI* as phage anti-defense systems.",
+                "DOI:10.1111/mmi.13705",
+                "The temperate phage P1 packages several proteins into the virion that protect the phage DNA from host restriction.",
+                "Piya et al. classify virion-packaged co-injected proteins as a phage anti-defense strategy against host restriction.",
             ),
             target_predicate="prevents",
         ),
@@ -1869,10 +1891,11 @@ TRAIT_SPECS: list[TraitSpec] = [
             (
                 "DOI:10.1002/j.1460-2075.1987.tb02532.x",
                 (
-                    "Polynucleotide kinase converts them into a 3'-OH and 5' P pair joined in "
-                    "turn by RNA ligase. Presumably, lysine tRNA depletion, in the absence of "
-                    "polynucleotide kinase and RNA ligase mediated repair, underlies prr "
-                    "restriction."
+                    "Thus, the T4-induced anticodon nuclease cleaves lysine tRNA 5' to the wobble "
+                    "position, yielding 2':3'-P greater than and 5'-OH termini. Polynucleotide "
+                    "kinase converts them into a 3'-OH and 5' P pair joined in turn by RNA "
+                    "ligase. Presumably, lysine tRNA depletion, in the absence of polynucleotide "
+                    "kinase and RNA ligase mediated repair, underlies prr restriction."
                 ),
                 "Amitsur et al. discovered the two-enzyme T4 Pnk + RNA ligase pathway repairing PrrC-cleaved host tRNA(Lys).",
             ),
@@ -1911,7 +1934,7 @@ TRAIT_SPECS: list[TraitSpec] = [
                 "Models the classic multicomponent Pnk + RNA ligase 1 anti-PrrC tRNA-repair "
                 "system documented in EVADES (pnk + rna_ligase)."
             ),
-            locus_label="phage pnk and rnl1 tRNA-repair genes",
+            locus_label="phage pnk-rnl1 tRNA-repair locus",
             locus_desc="Phage genes encoding 5'-polynucleotide kinase/3'-phosphatase (Pnk) and RNA ligase 1 (Rnl1).",
             process_id="phage_cleaved_trna_end_healing_and_ligation",
             process_label="healing and ligation of PrrC-cleaved host lysine tRNA",
@@ -1925,23 +1948,23 @@ TRAIT_SPECS: list[TraitSpec] = [
             ),
             ev_locus_to_process=(
                 "DOI:10.1002/j.1460-2075.1987.tb02532.x",
-                "Polynucleotide kinase converts them into a 3'-OH and 5' P pair joined in turn by RNA ligase.",
+                "Thus, the T4-induced anticodon nuclease cleaves lysine tRNA 5' to the wobble position, yielding 2':3'-P greater than and 5'-OH termini. Polynucleotide kinase converts them into a 3'-OH and 5' P pair joined in turn by RNA ligase.",
                 "Amitsur et al. define the sequential two-enzyme tRNA repair reaction.",
             ),
             ev_process_to_target=(
                 "DOI:10.1016/j.virol.2011.03.022",
-                "Hence, only tRNA repair-deficient phages succumb to PrrC's restriction.",
+                "The anticodon nuclease (ACNase) PrrC is silenced in Escherichia coli by an associated DNA restriction-modification protein, activated by the phage T4-encoded anti-DNA restriction factor Stp and counteracted by T4's tRNA repair enzymes polynucleotide kinase and RNA ligase 1. Hence, only tRNA repair-deficient phages succumb to PrrC's restriction.",
                 "Klaiman et al. confirm that Pnk/Rnl1 tRNA repair neutralizes PrrC restriction.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1016/j.virol.2011.03.022",
-                "counteracted by T4's tRNA repair enzymes polynucleotide kinase and RNA ligase 1",
+                "The anticodon nuclease (ACNase) PrrC is silenced in Escherichia coli by an associated DNA restriction-modification protein, activated by the phage T4-encoded anti-DNA restriction factor Stp and counteracted by T4's tRNA repair enzymes polynucleotide kinase and RNA ligase 1.",
                 "Klaiman et al. establish Pnk and Rnl1 as T4's anti-PrrC tRNA repair system.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "EVADES facilitates the systematic study of phage anti-defense strategies",
-                "EVADES catalogs the multicomponent pnk + rna_ligase system under essential-molecule restoration ADPs.",
+                "DOI:10.1002/j.1460-2075.1987.tb02532.x",
+                "Host tRNAs cleaved near the anticodon occur specifically in T4-infected Escherichia coli prr strains which restrict polynucleotide kinase (pnk) or RNA ligase (rli) phage mutants.",
+                "Amitsur et al. classify phage Pnk/Rnl1 tRNA repair as a counter-defense mechanism against host prr restriction.",
             ),
             target_predicate="prevents",
         ),
@@ -2066,13 +2089,13 @@ TRAIT_SPECS: list[TraitSpec] = [
             ),
             ev_process_to_trait=(
                 REV2026_DOI,
-                "Phages evolved enzymes that resynthesize NAD+ from its cleavage products",
-                "2026 review identifies enzymatic NAD+ resynthesis as a phage anti-defense strategy.",
+                "Phages evolved enzymes that resynthesize NAD+ from its cleavage products or proteins directly inactivating the NADase.",
+                "Brüssow (2026) identifies enzymatic NAD+ resynthesis as a phage anti-defense strategy.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "EVADES facilitates the systematic study of phage anti-defense strategies",
-                "EVADES catalogs NARP1 and NARP2 under essential-molecule synthesis/restoration ADPs.",
+                "DOI:10.1038/s41586-024-07986-w",
+                "Our findings reveal a unique immune evasion strategy in which viruses rebuild molecules depleted by defence systems, thus overcoming host immunity.",
+                "Osterman et al. classify phage NAD+ reconstitution as a viral immune-evasion anti-defense strategy.",
             ),
             target_predicate="prevents",
         ),
@@ -2187,13 +2210,13 @@ TRAIT_SPECS: list[TraitSpec] = [
             ),
             ev_process_to_trait=(
                 "DOI:10.1038/s41467-024-53789-y",
-                "other phages (T1, T7) can use a similar strategy, expressing a tRNALys, to counteract a tRNA anticodon defense system (PrrC170)",
-                "Generalizes phage tRNA replenishment across distinct phage families and tRNA-targeting defenses.",
+                "Furthermore, we show that other phages (T1, T7) can use a similar strategy, expressing a tRNALys, to counteract a tRNA anticodon defense system (PrrC170).",
+                "Azam et al. generalize phage tRNA replenishment across distinct phage families and tRNA-targeting defenses.",
             ),
             ev_isa=(
                 REV2026_DOI,
-                "recent progress on phage-encoded anti-defence against bacterial anti-phage systems (APS)",
-                "2026 review classifies phage tRNA replenishment among phage anti-defense countermeasures.",
+                "Several APS cleave specific tRNA, phages responded by mutating cleavage sites in tRNA (anti-PARIS) or increasing tRNA expression to compensate for their destruction (anti-Septu).",
+                "Brüssow (2026) classifies phage tRNA replenishment among phage anti-defense countermeasures against tRNA-cleaving APS.",
             ),
             target_predicate="prevents",
         ),
@@ -2235,12 +2258,16 @@ TRAIT_SPECS: list[TraitSpec] = [
             (
                 "DOI:10.1016/j.chom.2025.06.010",
                 (
-                    "two related broad defense inhibitors named Bdi1 and Bdi2 targeting four "
-                    "defenses. A typical Pbunavirus encodes up to five known anti-defense genes, "
-                    "some inhibiting four unrelated defense systems with distinct "
-                    "nucleic-acid-targeting mechanisms."
+                    "Examining the variable regions in Pseudomonas model phages of the "
+                    "Pbunavirus genus revealed five anti-defense genes, including one inhibiting "
+                    "Druantia type III named DadIII-1, another targeting Thoeris type III named "
+                    "TadIII-1, one inhibiting Zorya type I named ZadI-1, and two related broad "
+                    "defense inhibitors named Bdi1 and Bdi2 targeting four defenses. A typical "
+                    "Pbunavirus encodes up to five known anti-defense genes, some inhibiting "
+                    "four unrelated defense systems with distinct nucleic-acid-targeting "
+                    "mechanisms."
                 ),
-                "Establishes broad defense inhibitors (Bdi1/Bdi2) countering multiple unrelated nucleic-acid-targeting defenses.",
+                "Costa et al. establish broad defense inhibitors (Bdi1/Bdi2) countering multiple unrelated nucleic-acid-targeting defenses.",
             ),
             (
                 "DOI:10.1038/s41564-024-01851-2",
@@ -2317,13 +2344,13 @@ TRAIT_SPECS: list[TraitSpec] = [
             ),
             ev_process_to_trait=(
                 "DOI:10.1016/j.chom.2025.06.010",
-                "These findings show that phages face a variety of bacterial defenses, driving them to evolve both specific and general strategies to overcome these barriers.",
-                "Establishes general/broad-spectrum anti-defense as a distinct evolutionary strategy alongside target-specific anti-defenses.",
+                "Structural homologs of broad-acting Bdi1 and Bdi2 are encoded across diverse phage taxa infecting multiple bacterial hosts. These findings show that phages face a variety of bacterial defenses, driving them to evolve both specific and general strategies to overcome these barriers.",
+                "Costa et al. establish general/broad-spectrum anti-defense as a distinct evolutionary strategy alongside target-specific anti-defenses.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "EVADES facilitates the systematic study of phage anti-defense strategies",
-                "EVADES records multi-target ADPs countering two to five bacterial defense families.",
+                "DOI:10.1038/s41586-026-10934-5",
+                "Moreover, by screening a large collection of E. coli strains, we provide evidence of broad anti-defence abilities of T7K in nature, as counteracted strains contain diverse bacterial defence systems.",
+                "Bartolec et al. classify broad-spectrum multi-defense counteraction as an anti-defense system class.",
             ),
         ),
         discussion={
@@ -2381,7 +2408,10 @@ TRAIT_SPECS.extend([
             (
                 "DOI:10.1038/nrmicro.2017.120",
                 (
-                    "This suggests that the ability to evade CRISPR-Cas immunity must also be "
+                    "CRISPR-Cas adaptive immune systems are widespread among bacteria and "
+                    "archaea. Recent studies have shown that these systems have minimal "
+                    "long-term evolutionary effects in limiting horizontal gene transfer. This "
+                    "suggests that the ability to evade CRISPR-Cas immunity must also be "
                     "widespread in phages and other mobile genetic elements."
                 ),
                 "Pawluk et al. review anti-CRISPR discovery, mechanisms, and widespread carriage in phages and MGEs.",
@@ -2391,7 +2421,7 @@ TRAIT_SPECS.extend([
                 (
                     "Anti-CRISPR proteins, which are powerful molecules that inhibit the "
                     "CRISPR-Cas system, may have the potential to promote better utilization of "
-                    "the CRISPR-Cas system in gene editing"
+                    "the CRISPR-Cas system in gene editing, especially for gene therapy."
                 ),
                 "Dong et al. (Anti-CRISPRdb) catalog diverse anti-CRISPR families across bacteria, archaea, and phages.",
             ),
@@ -2441,18 +2471,18 @@ TRAIT_SPECS.extend([
             ),
             ev_process_to_target=(
                 "DOI:10.1038/nrmicro.2017.120",
-                "how phages inactivate CRISPR-Cas systems by using anti-CRISPR proteins",
+                "In this Progress article, we discuss recent discoveries that highlight how phages inactivate CRISPR-Cas systems by using anti-CRISPR proteins, and we outline evolutionary and biotechnological implications of their activity.",
                 "Pawluk et al. document anti-CRISPR inactivation of CRISPR-Cas immunity.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1038/nature11723",
                 "Phage-encoded anti-CRISPR genes may represent a widespread mechanism for phages to overcome the highly prevalent CRISPR/Cas systems.",
-                "Connects anti-CRISPR evasion to the anti-CRISPR system trait.",
+                "Bondy-Denomy et al. connect anti-CRISPR evasion to the anti-CRISPR system trait.",
             ),
             ev_isa=(
                 DBAPIS_DOI,
-                "inhibit prokaryotic immune systems (e.g. restriction modification, toxin-antitoxin, CRISPR-Cas)",
-                "Places CRISPR-Cas inhibitors within prokaryotic anti-defense systems.",
+                "Anti-prokaryotic immune system (APIS) proteins, typically encoded by phages, prophages, and plasmids, inhibit prokaryotic immune systems (e.g. restriction modification, toxin-antitoxin, CRISPR-Cas).",
+                "Yan et al. (dbAPIS) place CRISPR-Cas inhibitors within prokaryotic anti-defense systems.",
             ),
         ),
         discussion={
@@ -2490,24 +2520,27 @@ TRAIT_SPECS.extend([
         definition_source="DOI:10.1016/j.mib.2005.06.003",
         parent_traits=("traitmech:000742",),
         synonyms=(
-            ("anti-RM system", "EXACT_SYNONYM", "DOI:10.1016/j.mib.2005.06.003"),
-            ("antirestriction system", "EXACT_SYNONYM", "DOI:10.1128/jb.174.15.5079-5085.1992"),
+            ("anti-RM system", "RELATED_SYNONYM", "DOI:10.1016/j.mib.2005.06.003"),
+            ("antirestriction system", "EXACT_SYNONYM", "DOI:10.1111/mmi.13705"),
         ),
         evidence=(
             (
                 "DOI:10.1016/j.mib.2005.06.003",
                 (
                     "The phenomena of prokaryotic restriction and modification, as well as "
-                    "anti-restriction, were first discovered five decades ago"
+                    "anti-restriction, were first discovered five decades ago but have yielded "
+                    "only gradually to rigorous analysis."
                 ),
                 "Tock and Dryden review prokaryotic restriction-modification and viral/plasmid anti-restriction systems.",
             ),
             (
                 "DOI:10.1016/s1097-2765(02)00435-5",
                 (
-                    "This ocr protein, encoded by gene 0.3 of bacteriophage T7, mimics the size "
-                    "and shape of a bent DNA molecule and the arrangement of negative charges "
-                    "along the phosphate backbone of B-form DNA."
+                    "We have solved, by X-ray crystallography to a resolution of 1.8 A, the "
+                    "structure of a protein capable of mimicking approximately 20 base pairs of "
+                    "B-form DNA. This ocr protein, encoded by gene 0.3 of bacteriophage T7, "
+                    "mimics the size and shape of a bent DNA molecule and the arrangement of "
+                    "negative charges along the phosphate backbone of B-form DNA."
                 ),
                 "Walkinshaw et al. establish phage T7 Ocr DNA mimicry inhibiting all Type I RM families.",
             ),
@@ -2568,23 +2601,23 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1128/jb.174.15.5079-5085.1992",
-                "carries a gene (ardA, for alleviation of restriction of DNA) encoding an antirestriction function",
+                "The IncN plasmid pKM101 (a derivative of R46), like the IncI1 plasmid ColIb-P9, carries a gene (ardA, for alleviation of restriction of DNA) encoding an antirestriction function.",
                 "Belogurov et al. link plasmid ardA loci to antirestriction activity.",
             ),
             ev_process_to_target=(
                 "DOI:10.1016/s1097-2765(02)00435-5",
-                "ocr is an efficient inhibitor in vivo of all known families of the complex type I DNA restriction enzymes",
+                "We also demonstrate that ocr is an efficient inhibitor in vivo of all known families of the complex type I DNA restriction enzymes.",
                 "Walkinshaw et al. demonstrate potent in vivo inhibition of Type I restriction enzymes.",
             ),
             ev_process_to_trait=(
-                "DOI:10.1016/j.mib.2005.06.003",
-                "shed light on the still developing field of restriction-modification and on the newly re-emerging field of anti-restriction",
-                "Tock and Dryden establish anti-restriction as a distinct biological counter-defense class.",
+                "DOI:10.1128/jb.174.15.5079-5085.1992",
+                "The Ard proteins are believed to overcome the host restriction barrier during bacterial conjugation.",
+                "Belogurov et al. connect Ard antirestriction activity to overcoming host restriction barriers.",
             ),
             ev_isa=(
                 DBAPIS_DOI,
-                "inhibit prokaryotic immune systems (e.g. restriction modification, toxin-antitoxin, CRISPR-Cas)",
-                "dbAPIS classifies anti-RM among prokaryotic anti-defense systems.",
+                "Anti-prokaryotic immune system (APIS) proteins, typically encoded by phages, prophages, and plasmids, inhibit prokaryotic immune systems (e.g. restriction modification, toxin-antitoxin, CRISPR-Cas).",
+                "Yan et al. (dbAPIS) classify restriction-modification inhibitors among prokaryotic anti-defense systems.",
             ),
         ),
         discussion={
@@ -2641,7 +2674,7 @@ TRAIT_SPECS.extend([
                     "In response, phages express an anti-CBASS protein (\"Acb2\") that forms a "
                     "hexamer with three 3',3'-cGAMP molecules and reduces phospholipase activity."
                 ),
-                "Huiting et al. established Acb2 hexameric sponge sequestration neutralizing endogenous P. aeruginosa CBASS.",
+                "Huiting et al. established Acb2 hexameric sponge sequestration neutralizing endogenous P. aeruginosa CBASS (published erratum DOI:10.1016/j.cell.2025.08.009 / PMC12483331 verified: corrects four NCBI contig/locus-tag identifiers in P. aeruginosa BWHPSA011 methods without altering Acb2/3',3'-cGAMP findings).",
             ),
             (
                 "DOI:10.1016/j.celrep.2023.112305",
@@ -2692,7 +2725,7 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1016/j.cell.2022.12.041",
-                "phages express an anti-CBASS protein (\"Acb2\") that forms a hexamer with three 3',3'-cGAMP molecules and reduces phospholipase activity",
+                "In response, phages express an anti-CBASS protein (\"Acb2\") that forms a hexamer with three 3',3'-cGAMP molecules and reduces phospholipase activity.",
                 "Huiting et al. connect Acb2 expression to sequestration of 3',3'-cGAMP and effector reduction.",
             ),
             ev_process_to_target=(
@@ -2702,13 +2735,13 @@ TRAIT_SPECS.extend([
             ),
             ev_process_to_trait=(
                 "DOI:10.1016/j.cell.2022.12.041",
-                "Upon Acb2 deletion, CBASS blocks lytic phage replication and lysogenic induction",
-                "Confirms Acb2 is required for phage evasion of endogenous CBASS immunity.",
+                "Upon Acb2 deletion, CBASS blocks lytic phage replication and lysogenic induction, but rare phages evade CBASS through major capsid gene mutations.",
+                "Huiting et al. confirm Acb2 is required for phage evasion of endogenous CBASS immunity.",
             ),
             ev_isa=(
-                DBAPIS_DOI,
-                "inhibit a variety of prokaryotic defense systems (e.g. RM, TA, CBASS, Thoeris, Gabija)",
-                "dbAPIS classifies anti-CBASS among prokaryotic anti-defense systems.",
+                "DOI:10.1038/s41586-022-04716-y",
+                "Here we show that phages encode anti-CBASS (Acb) and anti-Pycsar (Apyc) proteins that counteract defence by specifically degrading cyclic nucleotide signals that activate host immunity.",
+                "Hobbs et al. classify anti-CBASS systems as phage anti-defense systems neutralizing cyclic-nucleotide immunity.",
             ),
         ),
         discussion={
@@ -2776,12 +2809,13 @@ TRAIT_SPECS.extend([
         ),
         canonical_examples=(
             (
-                "NCBITaxon:2045370",
-                "Bacillus phage SBSphiJ",
+                "NCBITaxon:2930344",
+                "Bacillus phage SBSphiJ7",
                 "DOI:10.1038/s41586-022-05375-9",
                 (
-                    "Bacillus phage SBSphiJ encodes Tad1, the founding anti-Thoeris gcADPR "
-                    "sponge (confirmed alongside Bacillus phages in Yirmiya et al.)."
+                    "Bacillus phage SBSphiJ7 (GenBank OM982674.1, NCBITaxon:2930344) encodes "
+                    "Tad1, the founding anti-Thoeris gcADPR sponge, whereas closely related "
+                    "Bacillus phage SBSphiJ (NCBITaxon:2045370) lacks Tad1 and is Thoeris-sensitive."
                 ),
             ),
         ),
@@ -2812,23 +2846,23 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1038/s41586-022-05375-9",
-                "Tad1 proteins are 'sponges' that bind and sequester the immune signalling molecule produced by TIR-domain proteins",
+                "We found that Tad1 proteins are 'sponges' that bind and sequester the immune signalling molecule produced by TIR-domain proteins, thus decoupling phage sensing from immune effector activation and rendering Thoeris inactive.",
                 "Leavitt et al. link Tad1 to sequestration of Thoeris TIR signaling molecules.",
             ),
             ev_process_to_target=(
                 REV2026_DOI,
                 "Tad3 to 7 interact directly with the ThsB sensor and Tad8 with the ThsA effector of the Thoeris APS.",
-                "2026 review documents direct inactivation of Thoeris ThsB and ThsA subunits.",
+                "Brüssow (2026) documents direct inactivation of Thoeris ThsB and ThsA subunits.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1038/s41586-023-06869-w",
-                "discovered four distinct families of anti-defence proteins that inhibit the Gabija, Thoeris and Hachiman systems",
+                "Here we analysed groups of closely related Bacillus phages that showed differential sensitivity to bacterial defence systems, and discovered four distinct families of anti-defence proteins that inhibit the Gabija, Thoeris and Hachiman systems.",
                 "Yirmiya et al. establish anti-Thoeris systems as a distinct phage counter-defense class.",
             ),
             ev_isa=(
-                DBAPIS_DOI,
-                "inhibit a variety of prokaryotic defense systems (e.g. RM, TA, CBASS, Thoeris, Gabija)",
-                "dbAPIS places anti-Thoeris among prokaryotic anti-defense systems.",
+                "DOI:10.1038/s41586-023-06869-w",
+                "Here we analysed groups of closely related Bacillus phages that showed differential sensitivity to bacterial defence systems, and discovered four distinct families of anti-defence proteins that inhibit the Gabija, Thoeris and Hachiman systems.",
+                "Yirmiya et al. classify Thoeris inhibitors as phage anti-defense systems.",
             ),
         ),
         discussion={
@@ -2837,10 +2871,11 @@ TRAIT_SPECS.extend([
             "kind": "KNOWLEDGE_GAP",
             "status": "OPEN",
             "rationale": (
-                "EVADES includes 16 Thoeris-targeting ADPs across 8 DOIs spanning gcADPR sponges, "
-                "direct ThsB/ThsA binders, TadIII-1 (against Thoeris type III), and NARP1/NARP2 "
-                "metabolic bypass. Note that Bacillus phage SBSphiJ7 is the specific Tad1 isolate "
-                "within species Bacillus phage SBSphiJ (NCBITaxon:2045370)."
+                "EVADES includes 16 Thoeris-targeting ADPs across 8 DOIs spanning gcADPR sponges "
+                "(Tad1 from Bacillus phage SBSphiJ7, GenBank OM982674.1, NCBITaxon:2930344; "
+                "Tad2 from Bacillus phage SPO1, NC_011421.1), direct ThsB/ThsA binders "
+                "(Tad3-Tad8), TadIII-1 (against Thoeris type III), and NARP1/NARP2 metabolic "
+                "bypass."
             ),
             "posed_by": CURATOR,
             "posed_date": POSED_DATE,
@@ -2864,7 +2899,7 @@ TRAIT_SPECS.extend([
         definition_source="DOI:10.1111/j.1365-2958.2012.07975.x",
         parent_traits=("traitmech:000742",),
         synonyms=(
-            ("anti-TA system", "EXACT_SYNONYM", REV2026_DOI),
+            ("anti-TA system", "RELATED_SYNONYM", REV2026_DOI),
             ("viral antitoxin anti-defense", "RELATED_SYNONYM", "DOI:10.1111/j.1365-2958.2012.07974.x"),
         ),
         evidence=(
@@ -2880,8 +2915,13 @@ TRAIT_SPECS.extend([
             (
                 "DOI:10.1073/pnas.95.26.15481",
                 (
-                    "lambdaRexB inhibits the degradation of the antitoxic labile components Phd "
-                    "and MazE of these systems, which are substrates of ClpP proteases."
+                    "Here we show that the product of lambdarexB, one of the few genes expressed "
+                    "in the lysogenic state of bacteriophage lambda, prevents cell death directed "
+                    "by each of two addiction modules, phd-doc of plasmid prophage P1 and the rel "
+                    "mazEF of E. coli, which is induced by the signal molecule guanosine "
+                    "3',5'-bispyrophosphate (ppGpp) and thus by amino acid starvation. lambdaRexB "
+                    "inhibits the degradation of the antitoxic labile components Phd and MazE of "
+                    "these systems, which are substrates of ClpP proteases."
                 ),
                 "Engelberg-Kulka et al. demonstrated lambda RexB counteracting Phd-Doc and MazEF TA modules by stabilizing host antitoxins.",
             ),
@@ -2955,18 +2995,18 @@ TRAIT_SPECS.extend([
             ),
             ev_process_to_target=(
                 "DOI:10.1111/j.1365-2958.2012.07974.x",
-                "the Dmd protein acts as an alternative antitoxin to LsoA, thus preventing its anti-bacteriophage activity",
-                "Blower et al. show viral antitoxin activity prevents TA-mediated antiphage defense.",
+                "Infections with wild-type T4, however, are unaffected as the Dmd protein acts as an alternative antitoxin to LsoA, thus preventing its anti-bacteriophage activity.",
+                "Short et al. show viral antitoxin activity prevents TA-mediated antiphage defense.",
             ),
             ev_process_to_trait=(
                 REV2026_DOI,
                 "Phages counteract toxin-antitoxin APS by evolving their own antitoxin or by blocking the toxin protein.",
-                "2026 review frames anti-TA neutralization as a major phage counter-defense class.",
+                "Brüssow (2026) frames anti-TA neutralization as a major phage counter-defense class.",
             ),
             ev_isa=(
                 DBAPIS_DOI,
-                "inhibit prokaryotic immune systems (e.g. restriction modification, toxin-antitoxin, CRISPR-Cas)",
-                "dbAPIS explicitly lists toxin-antitoxin inhibitors among anti-prokaryotic immune systems.",
+                "Anti-prokaryotic immune system (APIS) proteins, typically encoded by phages, prophages, and plasmids, inhibit prokaryotic immune systems (e.g. restriction modification, toxin-antitoxin, CRISPR-Cas).",
+                "Yan et al. (dbAPIS) explicitly list toxin-antitoxin inhibitors among anti-prokaryotic immune systems.",
             ),
         ),
         discussion={
@@ -3010,7 +3050,9 @@ TRAIT_SPECS.extend([
                 (
                     "We show that SAMase also allows T3 to evade the BREX defense. Although SAM "
                     "depletion weakly affects BREX methylation, it completely inhibits the "
-                    "defensive function of BREX"
+                    "defensive function of BREX, suggesting that SAM could be a co-factor for "
+                    "BREX-mediated exclusion of phage DNA, similar to its anti-defense role in "
+                    "type I R-M."
                 ),
                 "Andriianov et al. show phage T3 SAM lyase neutralizes BREX via SAM cleavage and MetK inhibition.",
             ),
@@ -3079,23 +3121,23 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1128/jb.00206-24",
-                "OrbA binding disrupts BrxC-BrxC interactions",
-                "Shows phage OrbA directly disrupts BrxC subunit assembly.",
+                "Furthermore, we find that OrbA binding disrupts BrxC-BrxC interactions.",
+                "Oshiro et al. show phage OrbA directly disrupts BrxC subunit assembly.",
             ),
             ev_process_to_target=(
                 "DOI:10.1016/j.celrep.2023.112972",
                 "The anti-BREX activity of T3 SAMase is mediated not just by enzymatic degradation of SAM but also by direct inhibition of MetK, the host SAM synthase.",
-                "Shows SAM depletion and MetK inhibition abolish BREX defense activity.",
+                "Andriianov et al. show SAM depletion and MetK inhibition abolish BREX defense activity.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1038/s41467-025-57006-2",
-                "cryoEM structure of BrxX bound to a phage-encoded inhibitor Ocr that sequesters BrxX in an inactive dimeric form",
-                "Links BrxX sequestration directly to anti-BREX immune evasion.",
+                "Finally, we present a cryoEM structure of BrxX bound to a phage-encoded inhibitor Ocr that sequesters BrxX in an inactive dimeric form.",
+                "Drobiazko et al. link BrxX sequestration directly to anti-BREX immune evasion.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "diverse anti-defense proteins (ADPs) that counteract host immune systems",
-                "EVADES catalogs Ocr, OrbA, and SAM lyase as anti-BREX ADPs.",
+                "DOI:10.1016/j.celrep.2023.112972",
+                "Although SAM depletion weakly affects BREX methylation, it completely inhibits the defensive function of BREX, suggesting that SAM could be a co-factor for BREX-mediated exclusion of phage DNA, similar to its anti-defense role in type I R-M.",
+                "Andriianov et al. classify anti-BREX counteraction as an anti-defense mechanism parallel to anti-RM.",
             ),
         ),
         discussion={
@@ -3198,23 +3240,23 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1038/s41586-023-06855-2",
-                "a phage-encoded protein, Gabija anti-defence 1 (Gad1), directly binds to the Gabija GajAB complex and inactivates defence",
+                "We show that a phage-encoded protein, Gabija anti-defence 1 (Gad1), directly binds to the Gabija GajAB complex and inactivates defence.",
                 "Antine et al. link Gad1 binding directly to GajAB complex inactivation.",
             ),
             ev_process_to_target=(
                 "DOI:10.1038/s41586-023-06869-w",
-                "the anti-Gabija protein Gad1 blocks the ability of the Gabija defence complex to cleave phage-derived DNA",
+                "We show that the anti-Gabija protein Gad1 blocks the ability of the Gabija defence complex to cleave phage-derived DNA.",
                 "Yirmiya et al. demonstrate blockade of Gabija phage-DNA cleavage.",
             ),
             ev_process_to_trait=(
-                "DOI:10.1038/s41586-023-06869-w",
-                "Homologues of these anti-defence proteins are found in hundreds of phages that infect taxonomically diverse bacterial species.",
-                "Establishes widespread occurrence of anti-Gabija systems across diverse phages.",
+                "DOI:10.1038/s41586-023-06855-2",
+                "Our results reveal the structural basis of assembly of the Gabija anti-phage defence complex and define a unique mechanism of viral immune evasion.",
+                "Antine et al. establish Gad1-mediated inactivation as a viral immune evasion mechanism.",
             ),
             ev_isa=(
-                DBAPIS_DOI,
-                "inhibit a variety of prokaryotic defense systems (e.g. RM, TA, CBASS, Thoeris, Gabija)",
-                "dbAPIS lists anti-Gabija among prokaryotic anti-defense systems.",
+                "DOI:10.1038/s41586-023-06869-w",
+                "Here we analysed groups of closely related Bacillus phages that showed differential sensitivity to bacterial defence systems, and discovered four distinct families of anti-defence proteins that inhibit the Gabija, Thoeris and Hachiman systems.",
+                "Yirmiya et al. classify Gabija inhibitors as phage anti-defense systems.",
             ),
         ),
         discussion={
@@ -3248,7 +3290,7 @@ TRAIT_SPECS.extend([
         definition_source="DOI:10.1038/s41586-022-05091-4",
         parent_traits=("traitmech:000742",),
         synonyms=(
-            ("anti-retron", "EXACT_SYNONYM", "DOI:10.1038/s41467-024-53789-y"),
+            ("anti-retron", "RELATED_SYNONYM", "DOI:10.1038/s41467-024-53789-y"),
         ),
         evidence=(
             (
@@ -3325,23 +3367,23 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1038/s41586-026-10934-5",
-                "T7K weakens DNA-containing Retron-Eco9 through specific phosphorylation events",
-                "Demonstrates T7K phosphorylation disabling Retron-Eco9.",
+                "We provide mechanistic insights into how T7K weakens DNA-containing Retron-Eco9 through specific phosphorylation events, with single phosphomimetic mutations in key sites of the toxin abolishing defence.",
+                "Bartolec et al. demonstrate T7K phosphorylation disabling Retron-Eco9.",
             ),
             ev_process_to_target=(
                 "DOI:10.1038/s41586-022-05091-4",
-                "prophage proteins circumvent retrons by directly blocking RcaT",
+                "By contrast, prophage proteins circumvent retrons by directly blocking RcaT.",
                 "Bobonis et al. show prophage anti-retron proteins block the RcaT toxin effector.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1038/s41467-024-53789-y",
-                "some phages can evade retrons and other defense systems by producing specific tRNAs",
-                "Confirms phage evasion of bacterial retron immunity.",
+                "Here, we show that some phages can evade retrons and other defense systems by producing specific tRNAs.",
+                "Azam et al. confirm phage evasion of bacterial retron immunity.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "diverse anti-defense proteins (ADPs) that counteract host immune systems",
-                "EVADES catalogs five Retron-targeting ADPs across six DOIs.",
+                "DOI:10.1038/s41467-024-53789-y",
+                "Here, we show that some phages can evade retrons and other defense systems by producing specific tRNAs.",
+                "Azam et al. classify retron evasion alongside other phage anti-defense systems.",
             ),
         ),
         discussion={
@@ -3401,8 +3443,10 @@ TRAIT_SPECS.extend([
             (
                 "DOI:10.1006/jmbi.1999.3486",
                 (
-                    "This mechanism of P22-mediated recombination distinguishes it from phage "
-                    "lambda recombination, in which the phage recombination system (Red) and its "
+                    "These results are discussed in terms of a model in which Abc2 converts the "
+                    "RecBCD exonuclease for use in the P22 phage recombination pathway. This "
+                    "mechanism of P22-mediated recombination distinguishes it from phage lambda "
+                    "recombination, in which the phage recombination system (Red) and its "
                     "anti-RecBCD function (Gam) work independently."
                 ),
                 "Murphy contrasts phage P22 Abc2 modification of RecBCD with phage lambda anti-RecBCD Gam.",
@@ -3464,23 +3508,23 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.7554/eLife.83409",
-                "These exemplify two contrasting mechanisms for control of DNA break repair in which the RecBCD complex is either inhibited or co-opted for the benefit of the invading phage.",
+                "Here, we present biochemical and structural analysis of two phage proteins, gp5.9 and Abc2, which target the DNA break resection complex RecBCD. These exemplify two contrasting mechanisms for control of DNA break repair in which the RecBCD complex is either inhibited or co-opted for the benefit of the invading phage.",
                 "Wilkinson et al. distinguish direct inhibition (gp5.9) and co-option (Abc2) of RecBCD.",
             ),
             ev_process_to_target=(
                 "DOI:10.1073/pnas.70.8.2215",
-                "This highly purified preparation inhibited all of the known catalytic activities associated with the RecBC enzyme",
+                "For biochemical characterization, the gamma-protein has been purified more than 800-fold. This highly purified preparation inhibited all of the known catalytic activities associated with the RecBC enzyme, but exhibited no detectable DNase or ATPase activities by itself.",
                 "Sakaki et al. demonstrate full inhibition of host RecBC catalytic activities by Gam.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1006/jmbi.1999.3486",
-                "the phage recombination system (Red) and its anti-RecBCD function (Gam) work independently",
-                "Murphy explicitly names the phage anti-RecBCD function.",
+                "Bacteriophage P22 Abc2 protein binds to the RecBCD enzyme from Escherichia coli to promote phage growth and recombination.",
+                "Murphy connects RecBCD-targeting phage proteins to productive phage growth.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "diverse anti-defense proteins (ADPs) that counteract host immune systems",
-                "EVADES catalogs Gam, gp5.9, Abc1, and Abc2 as anti-RecBCD ADPs.",
+                "DOI:10.7554/eLife.83409",
+                "Following infection of bacterial cells, bacteriophage modulate double-stranded DNA break repair pathways to protect themselves from host immunity systems and prioritise their own recombinases. Here, we present biochemical and structural analysis of two phage proteins, gp5.9 and Abc2, which target the DNA break resection complex RecBCD.",
+                "Wilkinson et al. place RecBCD-targeting phage proteins among viral countermeasures against host immunity systems.",
             ),
         ),
         discussion={
@@ -3515,7 +3559,7 @@ TRAIT_SPECS.extend([
         definition_source="DOI:10.1016/j.molcel.2009.07.026",
         parent_traits=("traitmech:000742",),
         synonyms=(
-            ("anti-SOS system", "EXACT_SYNONYM", "DOI:10.1111/j.1365-2958.1992.tb01539.x"),
+            ("anti-SOS system", "RELATED_SYNONYM", "DOI:10.1111/j.1365-2958.1992.tb01539.x"),
             ("plasmid SOS inhibition system", "RELATED_SYNONYM", "DOI:10.1016/j.molcel.2009.07.026"),
         ),
         evidence=(
@@ -3526,7 +3570,7 @@ TRAIT_SPECS.extend([
                     "appearance of single-stranded DNA, is suppressed in the recipient cell by a "
                     "conjugative plasmid system centered on the product of the psiB gene."
                 ),
-                "Petrovcic et al. established that plasmid PsiB binds free RecA in solution to impede RecA filament formation and SOS activation.",
+                "Petrova et al. established that plasmid PsiB binds free RecA in solution to impede RecA filament formation and SOS activation.",
             ),
             (
                 "DOI:10.1111/j.1365-2958.1992.tb01539.x",
@@ -3594,22 +3638,22 @@ TRAIT_SPECS.extend([
             ev_locus_to_process=(
                 "DOI:10.1016/j.molcel.2009.07.026",
                 "The RecA-PsiB complex impedes formation of RecA nucleoprotein filaments on DNA.",
-                "Petrovcic et al. link PsiB binding of free RecA to blockade of RecA nucleoprotein filament assembly.",
+                "Petrova et al. link PsiB binding of free RecA to blockade of RecA nucleoprotein filament assembly.",
             ),
             ev_process_to_target=(
                 "DOI:10.1016/j.molcel.2009.07.026",
                 "The F plasmid PsiB protein inhibits all activities of the RecA protein, including DNA binding, DNA strand exchange, and LexA protein cleavage.",
-                "Shows PsiB blocks LexA cleavage and SOS induction.",
+                "Petrova et al. show PsiB blocks LexA cleavage and SOS induction.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1111/j.1365-2958.1992.tb01539.x",
-                "causing an SOS inhibitory phenotype",
+                "PsiB protein, when overproduced, may interfere with RecA protein at chromosomal single-stranded DNA sites generated by discontinuous DNA replication, thus causing an SOS inhibitory phenotype.",
                 "Bagdasarian et al. connect PsiB expression to the anti-SOS phenotype.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "diverse anti-defense proteins (ADPs) that counteract host immune systems",
-                "EVADES catalogs PsiB, PsiA, and AriS targeting the host SOS stress response.",
+                "DOI:10.1016/j.molcel.2009.07.026",
+                "The potentially deleterious SOS response, which is normally triggered by the appearance of single-stranded DNA, is suppressed in the recipient cell by a conjugative plasmid system centered on the product of the psiB gene.",
+                "Petrova et al. classify plasmid psiB SOS suppression as a mobile-genetic-element anti-defense system.",
             ),
             target_predicate="suppresses",
         ),
@@ -3659,10 +3703,11 @@ TRAIT_SPECS.extend([
             (
                 "DOI:10.1016/j.tibs.2023.05.013",
                 (
-                    "Bacteriophages encode phosphodiesterases (PDEs; 'nucleases'; Apyc1), which "
-                    "cleave cCMP/cUMP, counteracting this defense."
+                    "In bacteria, cCMP and cUMP have a key role in defense against infection "
+                    "with bacterial viruses. Bacteriophages encode phosphodiesterases (PDEs; "
+                    "'nucleases'; Apyc1), which cleave cCMP/cUMP, counteracting this defense."
                 ),
-                "Seifert and Schirmer review phage Apyc1 cCMP/cUMP phosphodiesterases countering bacterial Pycsar defense.",
+                "Seifert and Bugert review phage Apyc1 cCMP/cUMP phosphodiesterases countering bacterial Pycsar defense.",
             ),
             (
                 ADF_DOI,
@@ -3712,8 +3757,8 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1016/j.tibs.2023.05.013",
-                "Bacteriophages encode phosphodiesterases (PDEs; 'nucleases'; Apyc1), which cleave cCMP/cUMP, counteracting this defense.",
-                "Seifert and Schirmer link Apyc1 directly to cCMP/cUMP hydrolysis.",
+                "In bacteria, cCMP and cUMP have a key role in defense against infection with bacterial viruses. Bacteriophages encode phosphodiesterases (PDEs; 'nucleases'; Apyc1), which cleave cCMP/cUMP, counteracting this defense.",
+                "Seifert and Bugert link Apyc1 directly to cCMP/cUMP hydrolysis.",
             ),
             ev_process_to_target=(
                 "DOI:10.1038/s41586-022-04716-y",
@@ -3721,14 +3766,14 @@ TRAIT_SPECS.extend([
                 "Hobbs et al. show Apyc1 blocks downstream Pycsar effector activation in vivo.",
             ),
             ev_process_to_trait=(
-                "DOI:10.1038/s44298-025-00150-9",
-                "antiviral escape genes (e.g., anti-CBass nuclease and Anti-Pycsar protein)",
-                "Confirms Anti-Pycsar proteins as a recognized viral counter-defense class in megaphage genomics.",
+                "DOI:10.1038/s41586-022-04716-y",
+                "Active Acb1 and Apyc1 enzymes are conserved in phylogenetically diverse phages, demonstrating that cleavage of host cyclic nucleotide signals is a key strategy of immune evasion in phage biology.",
+                "Hobbs et al. establish Apyc1 as a conserved phage anti-Pycsar immune evasion strategy.",
             ),
             ev_isa=(
                 ADF_DOI,
-                "phage co-opted Apyc1 to overcome cNMP-utilizing defenses",
-                "AntiDefenseFinder catalogs Apyc1 among phage anti-defense systems.",
+                "Evolutionary analysis and biochemical experiments revealed that Apyc1 likely originated in bacteria to regulate cyclic nucleotide (cNMP) signaling, but phage co-opted Apyc1 to overcome cNMP-utilizing defenses.",
+                "Tesson et al. (AntiDefenseFinder) classify Apyc1 among phage anti-defense systems.",
             ),
         ),
         discussion={
@@ -3771,8 +3816,9 @@ TRAIT_SPECS.extend([
             (
                 "DOI:10.1038/s41564-022-01207-8",
                 (
-                    "we further show that some phages express anti-DSR2 proteins that bind and "
-                    "repress DSR2."
+                    "Using a phage mating methodology that promotes genetic exchange between "
+                    "pairs of DSR2-sensitive and DSR2-resistant phages, we further show that "
+                    "some phages express anti-DSR2 proteins that bind and repress DSR2."
                 ),
                 "Garb et al. discovered phage anti-DSR2 proteins (DSAD1) binding and repressing Bacillus subtilis DSR2.",
             ),
@@ -3783,7 +3829,16 @@ TRAIT_SPECS.extend([
                     "depleting intracellular NAD+, a process that is counteracted by another "
                     "phage-encoded protein, DSR Anti Defense 1 (DSAD1)."
                 ),
-                "Resolves cryo-EM competitive inhibition of DSR2 NADase activation by DSAD1.",
+                "Huang et al. resolve cryo-EM competitive inhibition of DSR2 NADase activation by DSAD1.",
+            ),
+            (
+                "DOI:10.1038/s41467-024-50410-0",
+                (
+                    "The enzymatic activity of DSR2 is triggered by the SPR phage tail tube "
+                    "protein (TTP), while suppressed by the SPbeta phage-encoded DSAD1 protein, "
+                    "enabling phages to evade the host defense."
+                ),
+                "Wang et al. structurally establish SPbeta phage DSAD1 competing with tail tube protein at the DSR2 regulatory cavity.",
             ),
             (
                 "DOI:10.1038/s41586-024-07986-w",
@@ -3833,23 +3888,23 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1038/s41467-024-48291-4",
-                "DSAD1 competes with Tube for binding to DSR2",
-                "Shows DSAD1 competes with phage tail tube protein on the DSR2 sensor domain.",
+                "DSAD1 competes with Tube for binding to DSR2 by occupying an overlapping region, thereby inhibiting DSR2 immunity.",
+                "Huang et al. show DSAD1 competes with phage tail tube protein on the DSR2 sensor domain.",
             ),
             ev_process_to_target=(
                 "DOI:10.1038/s41564-022-01207-8",
-                "some phages express anti-DSR2 proteins that bind and repress DSR2",
+                "Using a phage mating methodology that promotes genetic exchange between pairs of DSR2-sensitive and DSR2-resistant phages, we further show that some phages express anti-DSR2 proteins that bind and repress DSR2.",
                 "Garb et al. confirm direct repression of DSR2 antiphage activity.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1038/s41467-024-50410-0",
-                "suppressed by the SPbeta phage-encoded DSAD1 protein, enabling phages to evade the host defense",
-                "Links DSAD1 repression of DSR2 directly to phage immune evasion.",
+                "The enzymatic activity of DSR2 is triggered by the SPR phage tail tube protein (TTP), while suppressed by the SPbeta phage-encoded DSAD1 protein, enabling phages to evade the host defense.",
+                "Wang et al. link DSAD1 repression of DSR2 directly to phage immune evasion.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "diverse anti-defense proteins (ADPs) that counteract host immune systems",
-                "EVADES catalogs DSAD1 and NARP1/NARP2 under the DSR target family.",
+                "DOI:10.1038/s41467-024-48291-4",
+                "DSR2 recognizes phage tail tube proteins and induces abortive infection by depleting intracellular NAD+, a process that is counteracted by another phage-encoded protein, DSR Anti Defense 1 (DSAD1).",
+                "Huang et al. classify DSAD1 as a phage anti-defense system countering DSR2.",
             ),
         ),
         discussion={
@@ -3884,7 +3939,7 @@ TRAIT_SPECS.extend([
         definition_source="DOI:10.1038/s41564-024-01719-5",
         parent_traits=("traitmech:000742",),
         synonyms=(
-            ("anti-Lon anti-defense system", "EXACT_SYNONYM", "DOI:10.1038/s44318-026-00740-0"),
+            ("anti-Lon anti-defense system", "RELATED_SYNONYM", "DOI:10.1038/s44318-026-00740-0"),
         ),
         evidence=(
             (
@@ -3961,23 +4016,23 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1038/s44318-026-00740-0",
-                "Dap2 also directly binds the host Lon protease to prevent degradation of the phage-encoded HNH endonuclease",
-                "Demonstrates direct Lon binding by Dap2 to prevent phage HNH proteolysis.",
+                "Furthermore, Dap2 also directly binds the host Lon protease to prevent degradation of the phage-encoded HNH endonuclease.",
+                "Zhao et al. demonstrate direct Lon binding by Dap2 to prevent phage HNH proteolysis.",
             ),
             ev_process_to_target=(
                 "DOI:10.1038/s44318-026-00740-0",
-                "showcase a synergistic mechanism for complete neutralization of bacterial defense system against which individual components provide only partial protection",
-                "Shows combined Dap1+Dap2 completely neutralizes host Lon antiviral defense.",
+                "Together, these findings reveal a dual-function phage protein that simultaneously modulates bacterial virulence and anti-phage immunity, and showcase a synergistic mechanism for complete neutralization of bacterial defense system against which individual components provide only partial protection.",
+                "Zhao et al. show combined Dap1+Dap2 completely neutralizes host Lon antiviral defense.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1074/jbc.273.1.518",
-                "PinA binds with high affinity to Lon protease (Kd approximately 10 nM for dimer binding)",
+                "PinA binds with high affinity to Lon protease (Kd approximately 10 nM for dimer binding), and a complex with approximately 1 dimer of PinA per tetramer of Lon protease could be isolated by gel filtration.",
                 "Hilliard et al. establish high-affinity phage inhibition of host Lon protease.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "diverse anti-defense proteins (ADPs) that counteract host immune systems",
-                "EVADES catalogs the multicomponent dap1 + dap2 system under Lon-mediated antiviral defence.",
+                "DOI:10.1038/s44318-026-00740-0",
+                "Finally, Dap2 synergizes with its genomically adjacent partner Dap1, a previously identified HNH-binding protein providing partial Lon resistance, to completely protect HNH against degradation.",
+                "Zhao et al. classify synergistic Dap1/Dap2 Lon neutralization as a phage anti-defense mechanism.",
             ),
             target_predicate="prevents",
         ),
@@ -4035,11 +4090,14 @@ TRAIT_SPECS.extend([
             (
                 "DOI:10.1089/phage.2022.0020",
                 (
-                    "Expression of the phage λ ren gene rescues this host UV sensitive "
-                    "phenotype; Ren also rescues an aberrant lysis phenotype caused by RexA and "
-                    "RexB."
+                    "The combined expression of rexA and rexB causes Escherichia coli to be more "
+                    "ultraviolet (UV) sensitive. Sensitivity is further increased when RexB "
+                    "levels are reduced by a defect in the P LIT promoter, thus the degree of "
+                    "sensitivity can be modulated by the ratio of RexA/RexB. Expression of the "
+                    "phage λ ren gene rescues this host UV sensitive phenotype; Ren also rescues "
+                    "an aberrant lysis phenotype caused by RexA and RexB."
                 ),
-                "Documents phage lambda Ren counteracting RexA/RexB exclusion/aberrant lysis effects.",
+                "Thomason and Court document phage lambda Ren counteracting RexA/RexB exclusion and aberrant lysis phenotypes.",
             ),
         ),
         canonical_examples=(
@@ -4080,23 +4138,23 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1128/jvi.61.12.3790-3794.1987",
-                "rII mutants are unable to productively infect rex+ lambda lysogens",
+                "The bacteriophage T4 rII genes and the lambda rex (r exclusion) genes interact; rII mutants are unable to productively infect rex+ lambda lysogens.",
                 "Shinedling et al. demonstrate that intact T4 rII genes are required to overcome lambda rex exclusion.",
             ),
             ev_process_to_target=(
                 "DOI:10.1089/phage.2022.0020",
-                "Ren also rescues an aberrant lysis phenotype caused by RexA and RexB",
-                "Shows phage Ren counteracts RexA/RexB-induced phenotypes.",
+                "Ren also rescues an aberrant lysis phenotype caused by RexA and RexB.",
+                "Thomason and Court show phage Ren counteracts RexA/RexB-induced phenotypes.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1093/nar/gkae212",
-                "RexA and RexB function as an exclusion system that prevents bacteriophage T4rII mutants from growing on Escherichia coli λ phage lysogens",
-                "Confirms T4 rII counter-exclusion of RexAB in E. coli lambda lysogens.",
+                "RexA and RexB function as an exclusion system that prevents bacteriophage T4rII mutants from growing on Escherichia coli λ phage lysogens.",
+                "Adams et al. confirm T4 rII counter-exclusion of RexAB in E. coli lambda lysogens.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "diverse anti-defense proteins (ADPs) that counteract host immune systems",
-                "EVADES catalogs T4 rIIA and rIIB under the RexAB target family.",
+                "DOI:10.1128/jvi.61.12.3790-3794.1987",
+                "The bacteriophage T4 rII genes and the lambda rex (r exclusion) genes interact; rII mutants are unable to productively infect rex+ lambda lysogens.",
+                "Shinedling et al. establish T4 rII counter-exclusion of lambda RexAB as a classical phage anti-defense interaction.",
             ),
             target_predicate="prevents",
         ),
@@ -4142,7 +4200,7 @@ TRAIT_SPECS.extend([
                     "interaction is a useful model system for studying the ongoing evolutionary "
                     "virus/host \"arms race.\""
                 ),
-                "Kleiner et al. determined cryo-EM/NMR structures showing Gp1.2 and GTP co-inhibit E. coli dGTPase.",
+                "Klemm et al. determined cryo-EM/NMR structures showing Gp1.2 and GTP co-inhibit E. coli dGTPase.",
             ),
             (
                 "DOI:10.1073/pnas.87.7.2740",
@@ -4151,7 +4209,7 @@ TRAIT_SPECS.extend([
                     "cannot support the growth of phage T7 defective in [corrected] gene 1.2, "
                     "whose product is an inhibitor of dGTPase."
                 ),
-                "Wurgler and Richardson established genetic essentiality of T7 gene 1.2 against E. coli dGTPase.",
+                "Wurgler and Richardson established genetic essentiality of T7 gene 1.2 against E. coli dGTPase (published erratum Proc Natl Acad Sci U S A 1990;87(10):4022 / PMC343648 verified; PubMed inline '[corrected]' reflects the corrected 'gene 1.2' wording).",
             ),
             (
                 "PMID:2155228",
@@ -4159,7 +4217,7 @@ TRAIT_SPECS.extend([
                     "Bacteriophage T7 encodes a specific inhibitor of dGTPase, the gene 1.2 "
                     "protein, that forms a tight complex with the enzyme."
                 ),
-                "Huber et al. biochemically demonstrated tight complex formation between T7 gp1.2 and E. coli dGTPase.",
+                "Nakai and Richardson biochemically demonstrated tight complex formation between T7 gp1.2 and E. coli dGTPase.",
             ),
         ),
         canonical_examples=(
@@ -4201,22 +4259,22 @@ TRAIT_SPECS.extend([
             ev_locus_to_process=(
                 "PMID:2155228",
                 "Bacteriophage T7 encodes a specific inhibitor of dGTPase, the gene 1.2 protein, that forms a tight complex with the enzyme.",
-                "Huber et al. connect T7 gene 1.2 directly to tight dGTPase complex formation.",
+                "Nakai and Richardson connect T7 gene 1.2 directly to tight dGTPase complex formation.",
             ),
             ev_process_to_target=(
                 "DOI:10.1073/pnas.2123092119",
-                "the Dgt-Gp1.2 complex equilibrates with GTP to fully inactivate Dgt, limiting dGTP hydrolysis and preserving the dGTP pool for viral DNA replication",
-                "Kleiner et al. resolve complete enzymatic inactivation of Dgt by Gp1.2 + GTP.",
+                "We determined the structure of Gp1.2 by NMR spectroscopy and solved high-resolution cryo-electron microscopy structures of the Dgt-Gp1.2 complex also including either dGTP substrate or GTP coinhibitor bound in the active site. These structures reveal the mechanism by which Gp1.2 inhibits Dgt and indicate that Gp1.2 preferentially binds the GTP-bound form of Dgt.",
+                "Klemm et al. resolve enzymatic inactivation of Dgt by Gp1.2 + GTP.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1073/pnas.87.7.2740",
-                "gene 1.2, whose product is an inhibitor of dGTPase",
-                "Links Gp1.2 dGTPase inhibition directly to phage survival against host dGTPase.",
+                "An E. coli mutant, optA1, contains a 50-fold increased level of dGTPase and cannot support the growth of phage T7 defective in [corrected] gene 1.2, whose product is an inhibitor of dGTPase.",
+                "Wurgler and Richardson link Gp1.2 dGTPase inhibition directly to phage survival against host dGTPase (PMC343648 erratum verified).",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "diverse anti-defense proteins (ADPs) that counteract host immune systems",
-                "EVADES catalogs T7 gp1.2 under the dGTPase target family.",
+                "DOI:10.1073/pnas.2123092119",
+                "Escherichia coli encodes a dGTPase (2'-deoxyguanosine-5'-triphosphate [dGTP] triphosphohydrolase [dGTPase]; dgt gene, Dgt) that establishes the normal dGTP level required for accurate DNA replication but also plays a role in protecting E. coli against bacteriophage T7 infection by limiting the dGTP required for viral DNA replication. T7 counteracts Dgt using an inhibitor, the gene 1.2 product (Gp1.2).",
+                "Klemm et al. classify phage T7 Gp1.2 inhibition of host dGTPase as a phage anti-defense countermeasure.",
             ),
         ),
         discussion={
@@ -4256,12 +4314,23 @@ TRAIT_SPECS.extend([
             (
                 "DOI:10.1371/journal.pgen.1011551",
                 (
-                    "identified a single gene in Φ3T (phi3T_120, now called nip for NADase "
+                    "We made SPβ-Φ3T hybrid phages that were resistant to SpbK-mediated defense "
+                    "and identified a single gene in Φ3T (phi3T_120, now called nip for NADase "
                     "inhibitor from phage) that was both necessary and sufficient to block "
                     "SpbK-mediated anti-phage defense. We found that Nip binds to the TIR "
                     "(NADase) domain of SpbK and inhibits NADase activity."
                 ),
-                "Discovers phage phi3T Nip directly binding and inhibiting the SpbK TIR NADase domain.",
+                "Loyo and Grossman discover phage phi3T Nip directly binding and inhibiting the SpbK TIR NADase domain.",
+            ),
+            (
+                REV2026_DOI,
+                (
+                    "Loyo and Grossman (2025) associated the phi3T gene nip (for NADase "
+                    "inhibitor from phage) with escape from SpbK control. NIP bound to the "
+                    "NADase domain of SpbK, blocking its enzymatic activity although SpbK "
+                    "remained associated with YonE activator."
+                ),
+                "Brüssow (2026, PMC13728456 full text) independently reviews phage phi3T Nip blocking SpbK NADase activity while SpbK remains bound to YonE.",
             ),
             (
                 "DOI:10.1038/s41564-025-02063-y",
@@ -4272,7 +4341,7 @@ TRAIT_SPECS.extend([
                     "evidence that this is achieved by overwhelming phage strategies for "
                     "circumventing bacterial defence."
                 ),
-                "Independent 2025 Nature Microbiology study demonstrating the dosage battle between SpbK expression and phage circumvention strategies.",
+                "Aframian et al. provide contextual evidence on the dosage battle between SpbK expression and phage circumvention strategies (excluded from IAO:0000119 definition_source because the abstract does not name Nip).",
             ),
         ),
         canonical_examples=(
@@ -4313,23 +4382,23 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1371/journal.pgen.1011551",
-                "Nip binds to the TIR (NADase) domain of SpbK and inhibits NADase activity",
-                "Connects phage phi3T Nip directly to enzymatic inhibition of SpbK TIR NADase.",
+                "We found that Nip binds to the TIR (NADase) domain of SpbK and inhibits NADase activity.",
+                "Loyo and Grossman connect phage phi3T Nip directly to enzymatic inhibition of SpbK TIR NADase.",
             ),
             ev_process_to_target=(
                 "DOI:10.1371/journal.pgen.1011551",
-                "a counter-defense gene that prevents SpbK-mediated abortive infection and enables the phage to produce viable progeny",
-                "Shows inhibition of SpbK NADase prevents abortive infection and restores phage propagation.",
+                "We also found that the SPβ-like phage Φ3T has a counter-defense gene that prevents SpbK-mediated abortive infection and enables the phage to produce viable progeny, even in cells expressing spbK.",
+                "Loyo and Grossman show inhibition of SpbK NADase prevents abortive infection and restores phage propagation.",
             ),
             ev_process_to_trait=(
-                "DOI:10.1038/s41564-025-02063-y",
-                "overwhelming phage strategies for circumventing bacterial defence",
-                "Independent study linking SpbK expression level to overcoming phage anti-SpbK counter-defense.",
+                REV2026_DOI,
+                "Loyo and Grossman (2025) associated the phi3T gene nip (for NADase inhibitor from phage) with escape from SpbK control.",
+                "Brüssow (2026, PMC13728456 full text) links phi3T nip directly to phage escape from SpbK defense.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "diverse anti-defense proteins (ADPs) that counteract host immune systems",
-                "EVADES catalogs phi3T Nip under the SpbK target family.",
+                "DOI:10.1371/journal.pgen.1011551",
+                "We also found that the SPβ-like phage Φ3T has a counter-defense gene that prevents SpbK-mediated abortive infection and enables the phage to produce viable progeny, even in cells expressing spbK.",
+                "Loyo and Grossman explicitly classify phi3T nip as a phage counter-defense gene targeting SpbK.",
             ),
         ),
         discussion={
@@ -4345,7 +4414,11 @@ TRAIT_SPECS.extend([
             "posed_by": CURATOR,
             "posed_date": POSED_DATE,
         },
-        observation="EVADES SpbK target family (nip), backed by PLOS Genetics 2025 and Nat Microbiol 2025.",
+        observation="EVADES SpbK target family (nip), backed by PLOS Genetics 2025 and Microb Biotechnol 2026 review.",
+        definition_sources=(
+            "DOI:10.1371/journal.pgen.1011551",
+            REV2026_DOI,
+        ),
     ),
     TraitSpec(
         identifier="traitmech:000767",
@@ -4364,7 +4437,7 @@ TRAIT_SPECS.extend([
         definition_source="DOI:10.1093/nar/gkaf728",
         parent_traits=("traitmech:000742",),
         synonyms=(
-            ("anti-OLD system", "EXACT_SYNONYM", "DOI:10.1093/nar/gkaf728"),
+            ("anti-OLD system", "RELATED_SYNONYM", "DOI:10.1093/nar/gkaf728"),
         ),
         evidence=(
             (
@@ -4425,23 +4498,23 @@ TRAIT_SPECS.extend([
             ),
             ev_locus_to_process=(
                 "DOI:10.1093/nar/gkaf728",
-                "the first direct inhibitor of a Class 1 OLD family nuclease, the ICP1-encoded Oad1",
-                "Links ICP1 oad1 directly to inhibition of V. cholerae Class 1 OLD nuclease.",
+                "Finally, we identify the first direct inhibitor of a Class 1 OLD family nuclease, the ICP1-encoded Oad1.",
+                "Patel and Seed link ICP1 oad1 directly to inhibition of V. cholerae Class 1 OLD nuclease.",
             ),
             ev_process_to_target=(
                 "DOI:10.1093/nar/gkaf874",
                 "Phage-encoded threonyl-tRNAs with the same anticodon rescued P2-OLD-induced cell death by replacing the degraded host version.",
-                "Demonstrates phage counteraction of P2-OLD-mediated abortive cell death.",
+                "Govande et al. demonstrate phage counteraction of P2-OLD-mediated abortive cell death.",
             ),
             ev_process_to_trait=(
                 "DOI:10.1093/nar/gkaf728",
-                "highlights the dynamic arms race between V. cholerae and its predatory phage ICP1",
-                "Connects Oad1 inhibition of Vc OLD to phage counter-defense in the V. cholerae-ICP1 arms race.",
+                "Our research sheds new light on the role of Class 1 OLD family nucleases in phage defense and highlights the dynamic arms race between V. cholerae and its predatory phage ICP1.",
+                "Patel and Seed connect Oad1 inhibition of Vc OLD to phage counter-defense in the V. cholerae-ICP1 arms race.",
             ),
             ev_isa=(
-                EVADES_DOI,
-                "diverse anti-defense proteins (ADPs) that counteract host immune systems",
-                "EVADES catalogs Oad1 under the Old exonuclease target family.",
+                "DOI:10.1093/nar/gkaf728",
+                "Finally, we identify the first direct inhibitor of a Class 1 OLD family nuclease, the ICP1-encoded Oad1.",
+                "Patel and Seed establish ICP1 Oad1 as a phage anti-defense inhibitor of bacterial OLD-family nuclease immunity.",
             ),
         ),
         discussion={
@@ -4510,6 +4583,20 @@ def build_record(spec: TraitSpec) -> dict:
         llm_assisted=True,
         timestamp=TIMESTAMP,
     )
+    record_curation_event(
+        record,
+        curator=CURATOR,
+        action="REVIEW_REMEDIATION",
+        changes=(
+            "Applied PR #2110 adversarial review remediations (#2114-#2121): verified "
+            "canonical taxa and native examples, corrected author attributions, restricted "
+            "EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, "
+            "replaced generic is_a quotes/fragments/anaphora with self-contained verbatim "
+            "source sentences, documented published erratum checks, and fixed edge grammar."
+        ),
+        llm_assisted=True,
+        timestamp=REVIEW_TIMESTAMP,
+    )
     return record
 
 
@@ -4549,7 +4636,12 @@ def render_proposal_tsv(specs: list[TraitSpec] | None = None) -> str:
             text for text, stype, _ in spec.synonyms if stype == "EXACT_SYNONYM"
         )
         def_sources: list[str] = [f"TraitMech:{spec.rel_path.as_posix()}"]
-        for ref in [spec.definition_source] + [r for r, _, _ in spec.evidence]:
+        source_refs = (
+            list(spec.definition_sources)
+            if spec.definition_sources is not None
+            else [spec.definition_source] + [r for r, _, _ in spec.evidence]
+        )
+        for ref in source_refs:
             if ref not in def_sources:
                 def_sources.append(ref)
         writer.writerow([
@@ -4569,9 +4661,16 @@ def render_proposal_tsv(specs: list[TraitSpec] | None = None) -> str:
 
 
 def run(*, apply: bool, root: Path = ROOT) -> list[Path]:
-    """Validate (and when apply=True, write) all 32 EVADES TraitRecords + v612 TSV."""
+    """Validate (and when apply=True, write) all 32 EVADES TraitRecords + v612 TSV.
+
+    Fail-closed and atomic with respect to destination conflicts (#2111): every
+    TraitRecord is validated in a staging directory and every destination YAML
+    plus the proposal TSV is checked for conflicting pre-existing content before
+    a single byte is written to ``root``.
+    """
     written: list[Path] = []
     proposal_text = render_proposal_tsv(TRAIT_SPECS)
+    staged_records: list[tuple[TraitSpec, dict, Path]] = []
 
     with tempfile.TemporaryDirectory(prefix="evades_dryrun_") as tmpdir:
         tmp_root = Path(tmpdir)
@@ -4582,21 +4681,22 @@ def run(*, apply: bool, root: Path = ROOT) -> list[Path]:
             write_validated_trait(record, staged)
             staged_bytes = staged.read_bytes()
 
-            if target.exists():
-                if target.read_bytes() != staged_bytes:
-                    raise SystemExit(
-                        f"Refusing to overwrite modified existing record: {spec.rel_path}"
-                    )
-            if apply:
-                write_validated_trait(record, target)
-                written.append(target)
+            if target.exists() and target.read_bytes() != staged_bytes:
+                raise SystemExit(
+                    f"Refusing to overwrite modified existing record: {spec.rel_path}"
+                )
+            staged_records.append((spec, record, target))
 
     tsv_target = root / PROPOSAL_TSV.relative_to(ROOT)
     if tsv_target.exists() and tsv_target.read_text(encoding="utf-8") != proposal_text:
         raise SystemExit(
             f"Refusing to overwrite modified proposal TSV: {tsv_target.relative_to(root)}"
         )
+
     if apply:
+        for _spec, record, target in staged_records:
+            write_validated_trait(record, target)
+            written.append(target)
         tsv_target.parent.mkdir(parents=True, exist_ok=True)
         tsv_target.write_text(proposal_text, encoding="utf-8")
         written.append(tsv_target)

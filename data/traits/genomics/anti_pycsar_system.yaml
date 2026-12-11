@@ -25,9 +25,10 @@ evidence:
   notes: Hobbs et al. discovered Apyc1 from Bacillus phage SBSphiJ and resolved its
     cyclic-pyrimidine PDE mechanism.
 - reference: DOI:10.1016/j.tibs.2023.05.013
-  snippet: Bacteriophages encode phosphodiesterases (PDEs; 'nucleases'; Apyc1), which
-    cleave cCMP/cUMP, counteracting this defense.
-  notes: Seifert and Schirmer review phage Apyc1 cCMP/cUMP phosphodiesterases countering
+  snippet: In bacteria, cCMP and cUMP have a key role in defense against infection
+    with bacterial viruses. Bacteriophages encode phosphodiesterases (PDEs; 'nucleases';
+    Apyc1), which cleave cCMP/cUMP, counteracting this defense.
+  notes: Seifert and Bugert review phage Apyc1 cCMP/cUMP phosphodiesterases countering
     bacterial Pycsar defense.
 - reference: DOI:10.1093/nar/gkae1171
   snippet: Evolutionary analysis and biochemical experiments revealed that Apyc1 likely
@@ -82,13 +83,14 @@ causal_graphs:
     predicate: contributes to
     predicate_id: RO:0002326
     object: anti_pycsar_cnmp_signal_degradation
-    description: A anti-Pycsar (apyc1) locus encodes components executing cleavage
+    description: An anti-Pycsar (apyc1) locus encodes components executing cleavage
       of Pycsar cyclic pyrimidine signals (cCMP/cUMP).
     evidence:
     - reference: DOI:10.1016/j.tibs.2023.05.013
-      snippet: Bacteriophages encode phosphodiesterases (PDEs; 'nucleases'; Apyc1),
-        which cleave cCMP/cUMP, counteracting this defense.
-      notes: Seifert and Schirmer link Apyc1 directly to cCMP/cUMP hydrolysis.
+      snippet: In bacteria, cCMP and cUMP have a key role in defense against infection
+        with bacterial viruses. Bacteriophages encode phosphodiesterases (PDEs; 'nucleases';
+        Apyc1), which cleave cCMP/cUMP, counteracting this defense.
+      notes: Seifert and Bugert link Apyc1 directly to cCMP/cUMP hydrolysis.
   - subject: anti_pycsar_cnmp_signal_degradation
     predicate: inhibits
     predicate_id: RO:0002212
@@ -108,10 +110,12 @@ causal_graphs:
     description: Cleavage of Pycsar cyclic pyrimidine signals (cCMP/cUMP) realizes
       the anti-Pycsar system trait.
     evidence:
-    - reference: DOI:10.1038/s44298-025-00150-9
-      snippet: antiviral escape genes (e.g., anti-CBass nuclease and Anti-Pycsar protein)
-      notes: Confirms Anti-Pycsar proteins as a recognized viral counter-defense class
-        in megaphage genomics.
+    - reference: DOI:10.1038/s41586-022-04716-y
+      snippet: Active Acb1 and Apyc1 enzymes are conserved in phylogenetically diverse
+        phages, demonstrating that cleavage of host cyclic nucleotide signals is a
+        key strategy of immune evasion in phage biology.
+      notes: Hobbs et al. establish Apyc1 as a conserved phage anti-Pycsar immune
+        evasion strategy.
   - subject: anti_pycsar_system_trait
     predicate: is a
     predicate_id: rdfs:subClassOf
@@ -119,8 +123,11 @@ causal_graphs:
     description: Anti-Pycsar system is a subclass of anti-defense system.
     evidence:
     - reference: DOI:10.1093/nar/gkae1171
-      snippet: phage co-opted Apyc1 to overcome cNMP-utilizing defenses
-      notes: AntiDefenseFinder catalogs Apyc1 among phage anti-defense systems.
+      snippet: Evolutionary analysis and biochemical experiments revealed that Apyc1
+        likely originated in bacteria to regulate cyclic nucleotide (cNMP) signaling,
+        but phage co-opted Apyc1 to overcome cNMP-utilizing defenses.
+      notes: Tesson et al. (AntiDefenseFinder) classify Apyc1 among phage anti-defense
+        systems.
 discussions:
 - discussion_id: anti-pycsar-bacterial-homologs-and-evades-anomaly
   prompt: Distinguish bacterial cNMP-signaling Apyc1 homologs from phage-borne anti-Pycsar
@@ -142,4 +149,13 @@ curation_history:
     microbiology reconciliation with >=2 independent peer-reviewed literature sources,
     verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
     METPO:1068925 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
   llm_assisted: true

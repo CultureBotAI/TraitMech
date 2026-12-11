@@ -13,10 +13,10 @@ parent_traits:
 synonyms:
 - synonym_text: TA system
   synonym_type: EXACT_SYNONYM
-  source: DOI:10.1038/s41579-021-00661-1
+  source: DOI:10.1111/j.1365-2958.2012.07974.x
 - synonym_text: toxin-antitoxin module
   synonym_type: EXACT_SYNONYM
-  source: DOI:10.1016/j.molcel.2018.01.003
+  source: DOI:10.1038/nchembio.1364
 evidence:
 - reference: DOI:10.1016/j.molcel.2018.01.003
   snippet: Bacterial toxin-antitoxin (TA) modules are abundant genetic elements that
@@ -25,23 +25,27 @@ evidence:
   notes: Harms et al. define bacterial toxin-antitoxin modules and their two-part
     toxin/antitoxin architecture.
 - reference: DOI:10.1038/s41579-021-00661-1
-  snippet: This shifted the paradigm of the functions of toxin-antitoxin systems to
-    roles related to interactions between hosts and their mobile genetic elements,
-    such as viral defence or plasmid stability.
-  notes: Jurenas et al. review the prevalence and biological roles of TA systems in
-    viral defense and plasmid stability.
+  snippet: 'Toxin-antitoxin systems are widespread in bacterial genomes. They are
+    usually composed of two elements: a toxin that inhibits an essential cellular
+    process and an antitoxin that counteracts its cognate toxin.'
+  notes: Jurenas et al. review the prevalence, two-component architecture, and viral
+    defense / plasmid stability roles of TA systems.
+- reference: DOI:10.1534/genetics.110.121798
+  snippet: Ectopic expression of RnlA caused inhibition of cell growth and rapid degradation
+    of mRNAs in ΔrnlAB cells. On the other hand, RnlB neutralized these RnlA effects.
+  notes: Koga et al. establish the endogenous Escherichia coli K-12 chromosomal rnlA-rnlB
+    locus as an antiphage toxin-antitoxin system.
 - reference: DOI:10.1016/j.molcel.2013.02.002
-  snippet: Clustering of these genes revealed TA families widespread in bacterial
-    genomes, some of which deviate from the classical characteristics previously described
-    for such modules.
-  notes: Sberro et al. demonstrate widespread diverse TA families across bacterial
-    genomes and antiphage resistance.
+  snippet: Toxin-antitoxin (TA) modules, composed of a toxic protein and a counteracting
+    antitoxin, play important roles in bacterial physiology.
+  notes: Sberro et al. heterologously screened 388 microbial genomes in E. coli to
+    uncover widespread bacterial TA families and antiphage defense modules.
 canonical_examples:
 - taxon_id: NCBITaxon:562
   taxon_label: Escherichia coli
-  reference: DOI:10.1016/j.molcel.2013.02.002
-  note: Escherichia coli is a canonical model host harboring diverse chromosomal and
-    plasmid-borne TA systems and used to validate antiphage TA modules.
+  reference: DOI:10.1534/genetics.110.121798
+  note: Escherichia coli K-12 natively harbors the chromosomal rnlA-rnlB toxin-antitoxin
+    system, which antagonizes bacteriophage T4 dmd mutants.
 causal_graphs:
 - graph_id: toxin_antitoxin_system_activity
   title: Toxin-antitoxin modules regulate toxin-mediated growth inhibition
@@ -83,7 +87,8 @@ causal_graphs:
     evidence:
     - reference: DOI:10.1016/j.molcel.2018.01.003
       snippet: Antitoxins are proteins or RNAs that often control their cognate toxins
-        through direct interactions
+        through direct interactions and, in conjunction with other signaling elements,
+        through transcriptional and translational regulation of TA module expression.
       notes: Harms et al. describe protein and RNA antitoxin control of cognate toxins.
   - subject: toxin_antitoxin_regulation
     predicate: inhibits
@@ -93,8 +98,9 @@ causal_graphs:
       by curing or phage infection.
     evidence:
     - reference: DOI:10.1038/s41579-021-00661-1
-      snippet: a toxin that inhibits an essential cellular process and an antitoxin
-        that counteracts its cognate toxin
+      snippet: 'Toxin-antitoxin systems are widespread in bacterial genomes. They
+        are usually composed of two elements: a toxin that inhibits an essential cellular
+        process and an antitoxin that counteracts its cognate toxin.'
       notes: Jurenas et al. define cognate antitoxin counteraction of toxin activity.
   - subject: ta_mediated_growth_or_phage_restriction
     predicate: confers
@@ -129,4 +135,13 @@ curation_history:
     microbiology reconciliation with >=2 independent peer-reviewed literature sources,
     verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
     METPO:1068900 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
   llm_assisted: true

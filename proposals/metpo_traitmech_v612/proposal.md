@@ -33,12 +33,17 @@ complementary sets of reusable microbiology traits:
    `anti-dGTPase system`, `anti-SpbK system`, and `anti-OLD exonuclease system`).
 
 Every proposed class is backed by at least two independent peer-reviewed journal
-publications with verbatim contiguous abstract quotes verified against Europe PMC /
-PubMed. Single-study, preprint-only, paywalled-only, or unknown-MoA EVADES entries
-(such as `TerI`/`anti-TerI`, `anti-Gasdermin`, `anti-Zorya`, `anti-Hachiman`,
-`anti-Dnd`, `anti-Avs`, `anti-Druantia`, `DRT`, `Septu`, `AbiH`, `AbiU`,
-`NLR/bNACHT`, `Tmn`, `hhe`, `Sir2+HerA`, `Ugi`, and `Gnarl1-3`) are documented and
-deferred in [reports/evades_2026_reconciliation.md](../../reports/evades_2026_reconciliation.md).
+publications with verbatim contiguous source quotes verified against PubMed /
+Europe PMC. Single-study, preprint-only, paywalled-only, and uncharacterized
+unknown-MoA EVADES entries (such as `TerI`/`anti-TerI`, `anti-Gasdermin`,
+`anti-Zorya`, `anti-Hachiman`, `anti-Dnd`, `anti-Avs`, `anti-Druantia`, `DRT`,
+`Septu`, `AbiH`, `AbiU`, `NLR/bNACHT`, `Tmn`, `hhe`, `Sir2+HerA`, `Ugi`, and
+`Gnarl1-3`) are documented and deferred in
+[reports/evades_2026_reconciliation.md](../../reports/evades_2026_reconciliation.md).
+(`anti-RexAB system`, `traitmech:000764`, is admitted despite EVADES labeling
+`rIIA`/`rIIB` molecular MoA as `unknown`, because classical multi-study
+peer-reviewed genetics establishes T4 `rIIA`/`rIIB` counter-exclusion of lambda
+RexAB.)
 
 | Scope | Classes | Predicates | Enum Lifts |
 |---|---:|---:|---:|
@@ -129,3 +134,8 @@ parent `rdfs:subClassOf` axioms, and zero ELK unsatisfiable classes.
 
 - `2026-12-10`, `v612`: Initial proposal lifting 32 EVADES-reconciled microbiology
   traits (`traitmech:000736`–`traitmech:000767` -> `METPO:1068900`–`METPO:1068931`).
+- `2026-12-11`, `v612` (PR #2110 review remediation): Restricted `IAO:0000119`
+  (`definition_source`) to explicit definition-supporting sources, removed/downgraded
+  unattested `oboInOwl:hasExactSynonym` entries so only source-attested exact
+  synonyms are exported, and documented the `anti-RexAB` genetic-evidence admission
+  rationale.

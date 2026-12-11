@@ -18,7 +18,8 @@ evidence:
 - reference: DOI:10.1016/j.celrep.2023.112972
   snippet: We show that SAMase also allows T3 to evade the BREX defense. Although
     SAM depletion weakly affects BREX methylation, it completely inhibits the defensive
-    function of BREX
+    function of BREX, suggesting that SAM could be a co-factor for BREX-mediated exclusion
+    of phage DNA, similar to its anti-defense role in type I R-M.
   notes: Andriianov et al. show phage T3 SAM lyase neutralizes BREX via SAM cleavage
     and MetK inhibition.
 - reference: DOI:10.1128/jb.00206-24
@@ -85,12 +86,12 @@ causal_graphs:
     predicate: contributes to
     predicate_id: RO:0002326
     object: anti_brex_defense_disruption
-    description: A anti-BREX locus encodes components executing inactivation of host
+    description: An anti-BREX locus encodes components executing inactivation of host
       BREX antiphage immunity.
     evidence:
     - reference: DOI:10.1128/jb.00206-24
-      snippet: OrbA binding disrupts BrxC-BrxC interactions
-      notes: Shows phage OrbA directly disrupts BrxC subunit assembly.
+      snippet: Furthermore, we find that OrbA binding disrupts BrxC-BrxC interactions.
+      notes: Oshiro et al. show phage OrbA directly disrupts BrxC subunit assembly.
   - subject: anti_brex_defense_disruption
     predicate: inhibits
     predicate_id: RO:0002212
@@ -100,7 +101,8 @@ causal_graphs:
     - reference: DOI:10.1016/j.celrep.2023.112972
       snippet: The anti-BREX activity of T3 SAMase is mediated not just by enzymatic
         degradation of SAM but also by direct inhibition of MetK, the host SAM synthase.
-      notes: Shows SAM depletion and MetK inhibition abolish BREX defense activity.
+      notes: Andriianov et al. show SAM depletion and MetK inhibition abolish BREX
+        defense activity.
   - subject: anti_brex_defense_disruption
     predicate: confers
     predicate_id: METPO:2007700
@@ -109,18 +111,23 @@ causal_graphs:
       system trait.
     evidence:
     - reference: DOI:10.1038/s41467-025-57006-2
-      snippet: cryoEM structure of BrxX bound to a phage-encoded inhibitor Ocr that
-        sequesters BrxX in an inactive dimeric form
-      notes: Links BrxX sequestration directly to anti-BREX immune evasion.
+      snippet: Finally, we present a cryoEM structure of BrxX bound to a phage-encoded
+        inhibitor Ocr that sequesters BrxX in an inactive dimeric form.
+      notes: Drobiazko et al. link BrxX sequestration directly to anti-BREX immune
+        evasion.
   - subject: anti_brex_system_trait
     predicate: is a
     predicate_id: rdfs:subClassOf
     object: anti_defense_system_trait
     description: Anti-BREX system is a subclass of anti-defense system.
     evidence:
-    - reference: DOI:10.1002/pro.70888
-      snippet: diverse anti-defense proteins (ADPs) that counteract host immune systems
-      notes: EVADES catalogs Ocr, OrbA, and SAM lyase as anti-BREX ADPs.
+    - reference: DOI:10.1016/j.celrep.2023.112972
+      snippet: Although SAM depletion weakly affects BREX methylation, it completely
+        inhibits the defensive function of BREX, suggesting that SAM could be a co-factor
+        for BREX-mediated exclusion of phage DNA, similar to its anti-defense role
+        in type I R-M.
+      notes: Andriianov et al. classify anti-BREX counteraction as an anti-defense
+        mechanism parallel to anti-RM.
 discussions:
 - discussion_id: anti-brex-allele-specificity
   prompt: Document BREX allele specificity (e.g., OrbA active on VchInd5 but not VchBan9
@@ -140,4 +147,13 @@ curation_history:
     microbiology reconciliation with >=2 independent peer-reviewed literature sources,
     verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
     METPO:1068920 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
   llm_assisted: true

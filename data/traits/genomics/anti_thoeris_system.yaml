@@ -36,11 +36,12 @@ evidence:
   notes: 2026 review summarizes sponge-based (Tad1-2) and direct-binding (Tad3-8)
     anti-Thoeris families.
 canonical_examples:
-- taxon_id: NCBITaxon:2045370
-  taxon_label: Bacillus phage SBSphiJ
+- taxon_id: NCBITaxon:2930344
+  taxon_label: Bacillus phage SBSphiJ7
   reference: DOI:10.1038/s41586-022-05375-9
-  note: Bacillus phage SBSphiJ encodes Tad1, the founding anti-Thoeris gcADPR sponge
-    (confirmed alongside Bacillus phages in Yirmiya et al.).
+  note: Bacillus phage SBSphiJ7 (GenBank OM982674.1, NCBITaxon:2930344) encodes Tad1,
+    the founding anti-Thoeris gcADPR sponge, whereas closely related Bacillus phage
+    SBSphiJ (NCBITaxon:2045370) lacks Tad1 and is Thoeris-sensitive.
 causal_graphs:
 - graph_id: anti_thoeris_system_activity
   title: Anti-Thoeris loci block TIR signaling or ThsA/ThsB activation
@@ -83,12 +84,13 @@ causal_graphs:
     predicate: contributes to
     predicate_id: RO:0002326
     object: anti_thoeris_immunity_suppression
-    description: A anti-Thoeris (tad) locus encodes components executing suppression
+    description: An anti-Thoeris (tad) locus encodes components executing suppression
       of bacterial Thoeris immunity.
     evidence:
     - reference: DOI:10.1038/s41586-022-05375-9
-      snippet: Tad1 proteins are 'sponges' that bind and sequester the immune signalling
-        molecule produced by TIR-domain proteins
+      snippet: We found that Tad1 proteins are 'sponges' that bind and sequester the
+        immune signalling molecule produced by TIR-domain proteins, thus decoupling
+        phage sensing from immune effector activation and rendering Thoeris inactive.
       notes: Leavitt et al. link Tad1 to sequestration of Thoeris TIR signaling molecules.
   - subject: anti_thoeris_immunity_suppression
     predicate: inhibits
@@ -99,7 +101,8 @@ causal_graphs:
     - reference: DOI:10.1111/1751-7915.70462
       snippet: Tad3 to 7 interact directly with the ThsB sensor and Tad8 with the
         ThsA effector of the Thoeris APS.
-      notes: 2026 review documents direct inactivation of Thoeris ThsB and ThsA subunits.
+      notes: Brüssow (2026) documents direct inactivation of Thoeris ThsB and ThsA
+        subunits.
   - subject: anti_thoeris_immunity_suppression
     predicate: confers
     predicate_id: METPO:2007700
@@ -108,8 +111,10 @@ causal_graphs:
       system trait.
     evidence:
     - reference: DOI:10.1038/s41586-023-06869-w
-      snippet: discovered four distinct families of anti-defence proteins that inhibit
-        the Gabija, Thoeris and Hachiman systems
+      snippet: Here we analysed groups of closely related Bacillus phages that showed
+        differential sensitivity to bacterial defence systems, and discovered four
+        distinct families of anti-defence proteins that inhibit the Gabija, Thoeris
+        and Hachiman systems.
       notes: Yirmiya et al. establish anti-Thoeris systems as a distinct phage counter-defense
         class.
   - subject: anti_thoeris_system_trait
@@ -118,19 +123,21 @@ causal_graphs:
     object: anti_defense_system_trait
     description: Anti-Thoeris system is a subclass of anti-defense system.
     evidence:
-    - reference: DOI:10.1093/nar/gkad932
-      snippet: inhibit a variety of prokaryotic defense systems (e.g. RM, TA, CBASS,
-        Thoeris, Gabija)
-      notes: dbAPIS places anti-Thoeris among prokaryotic anti-defense systems.
+    - reference: DOI:10.1038/s41586-023-06869-w
+      snippet: Here we analysed groups of closely related Bacillus phages that showed
+        differential sensitivity to bacterial defence systems, and discovered four
+        distinct families of anti-defence proteins that inhibit the Gabija, Thoeris
+        and Hachiman systems.
+      notes: Yirmiya et al. classify Thoeris inhibitors as phage anti-defense systems.
 discussions:
 - discussion_id: anti-thoeris-type-i-ii-iii-diversity
   prompt: Track anti-Thoeris mechanisms across Thoeris types I, II, and III.
   kind: KNOWLEDGE_GAP
   status: OPEN
   rationale: EVADES includes 16 Thoeris-targeting ADPs across 8 DOIs spanning gcADPR
-    sponges, direct ThsB/ThsA binders, TadIII-1 (against Thoeris type III), and NARP1/NARP2
-    metabolic bypass. Note that Bacillus phage SBSphiJ7 is the specific Tad1 isolate
-    within species Bacillus phage SBSphiJ (NCBITaxon:2045370).
+    sponges (Tad1 from Bacillus phage SBSphiJ7, GenBank OM982674.1, NCBITaxon:2930344;
+    Tad2 from Bacillus phage SPO1, NC_011421.1), direct ThsB/ThsA binders (Tad3-Tad8),
+    TadIII-1 (against Thoeris type III), and NARP1/NARP2 metabolic bypass.
   posed_by: antigravity
   posed_date: '2026-12-10'
 curation_history:
@@ -141,4 +148,13 @@ curation_history:
     microbiology reconciliation with >=2 independent peer-reviewed literature sources,
     verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
     METPO:1068918 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
   llm_assisted: true

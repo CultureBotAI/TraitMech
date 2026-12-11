@@ -188,3 +188,18 @@ def test_a_seeder_must_be_a_seed_script(tmp_path):
     result = _run(blocks, tmp_path)
     assert result.returncode == 1
     assert "must be a scripts/seed_*.py file" in result.stdout
+
+
+def test_curated_status_passes_without_seeder_and_warns_on_upstream_licenses(tmp_path):
+    """`curated` covers sources curated into new records without a seed_*.py seeder (#2112)."""
+    blocks = [
+        dict(
+            VALID[0],
+            status="curated",
+            upstream_licenses=["https://example.org/upstream-terms"],
+        )
+    ]
+    result = _run(blocks, tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "carries upstream_licenses" in result.stdout
+    assert "1 curated" in result.stdout

@@ -11,11 +11,12 @@ corpus for issue [#2109](https://github.com/CultureBotAI/TraitMech/issues/2109).
 
 Retrieved `2026-12-10` from the EVADES web portal and Europe PMC (`PMC13836300`):
 
-| Source Asset | Size (bytes) | SHA-256 | License / Disposition |
+| Source Asset | Size (bytes) | SHA-256 / Checksum | License / Disposition |
 |---|---:|---|---|
-| `PMC13836300` full-text JATS XML (`DOI:10.1002/pro.70888`) | 70,616 | `0c2655aa9f63e4ed7dfd844fa60768a8a8c389612b95a0273fdbc42042d1091d` | CC-BY-4.0; registered locally in shared literature catalog (`doi:10.1002/pro.70888`, Drive sync pending) |
-| `https://www.ebi.ac.uk/finn-srv/evades/downloads/metadata.tsv` | 249,556 | `ec5dbc72ef88663b51f290c959f0632261d10ba0c241f4dc2447c0b4689f48d8` | No explicit bulk download license on portal; NOT committed to git; registered locally (`source:evades:metadata-tsv`, Drive sync pending) |
-| `https://www.ebi.ac.uk/finn-srv/evades/downloads/sequences.fasta` | 47,061 | `8b06bb96e9c8f6a81a3ccb97f311a20e334db3c85a720a7344a440e5b69dc26e` | No explicit bulk download license on portal; NOT committed to git; registered locally (`source:evades:sequences-fasta`, Drive sync pending) |
+| `PMC13836300` full-text JATS XML (`DOI:10.1002/pro.70888`) | 70,616 | SHA-256 `0c2655aa9f63e4ed7dfd844fa60768a8a8c389612b95a0273fdbc42042d1091d` | CC-BY-4.0; registered locally in shared literature catalog (`doi:10.1002/pro.70888`, Drive sync pending) |
+| Zenodo archive deposit v1.0.0 (`DOI:10.5281/zenodo.22096344`, cited in PMC13836300 Data Availability) | — | `metadata.tsv` MD5 `fc94ee780acf6f78c8125b9837e1a1eb` (matches portal copy); plus `hmm_profiles.tar.gz`, `foldseek_monomer_structures.tar.gz` | Zenodo record metadata declares `CC-BY-4.0`; DataCite metadata declares both `CC-BY-4.0` and `MIT`; deposit-level declarations do not clear AlphaFold 3 output terms or per-file third-party sequence/structure redistribution |
+| `https://www.ebi.ac.uk/finn-srv/evades/downloads/metadata.tsv` | 249,556 | SHA-256 `ec5dbc72ef88663b51f290c959f0632261d10ba0c241f4dc2447c0b4689f48d8` (MD5 `fc94ee780acf6f78c8125b9837e1a1eb`) | No explicit bulk download license on web portal; NOT committed to git; registered locally with `rights: unknown` (`source:evades:metadata-tsv`, Drive sync pending) |
+| `https://www.ebi.ac.uk/finn-srv/evades/downloads/sequences.fasta` | 47,061 | SHA-256 `8b06bb96e9c8f6a81a3ccb97f311a20e334db3c85a720a7344a440e5b69dc26e` | No explicit bulk download license on web portal (not packaged standalone in the Zenodo deposit); NOT committed to git; registered locally with `rights: unknown` (`source:evades:sequences-fasta`, Drive sync pending) |
 
 ### Exact Count Reconciliation
 
@@ -54,7 +55,14 @@ TraitMech's `add-trait` contract, individual proteins, ORFs, domains, and databa
 are **not** admitted as `TraitRecord` YAMLs. Instead, every EVADES defense family,
 mechanistic strategy, and multicomponent pathway was audited to admit only reusable,
 microbiology-domain traits backed by **>=2 independent peer-reviewed publications**
-with verbatim contiguous abstract quotes.
+with verbatim contiguous source quotes. Single-study, preprint-only, and
+uncharacterized unknown-MoA EVADES entries are deferred; the one admitted class
+whose EVADES rows carry `MoA category = unknown` is `anti-RexAB system`
+(`traitmech:000764`), which is backed by classical multi-study peer-reviewed
+genetic counter-exclusion evidence (`DOI:10.1128/jvi.61.12.3790-3794.1987`,
+`DOI:10.1093/genetics/134.1.25`) showing that phage T4 `rIIA`/`rIIB` overcome
+prophage lambda RexAB exclusion even though the precise biochemical mechanism
+remains unresolved.
 
 ## 3. Admitted New Traits (32 Records: `traitmech:000736`–`traitmech:000767`)
 
@@ -143,7 +151,7 @@ and `Sir2+HerA`):
 | `Lon-mediated antiviral defence` | 2 | **Added:** `traitmech:000740` | Admitted: `traitmech:000763` |
 | `PrrC` | 2 | `traitmech:000364` (existing) | Admitted: `traitmech:000747` (and `traitmech:000749` for T1/T7 tRNA-Lys) |
 | `RADAR` | 2 | `traitmech:000238` (existing) | Covered via `traitmech:000750` (`Bdi1`/`Bdi2` only) |
-| `RexAB` | 2 | `traitmech:000324` (existing) | Admitted: `traitmech:000764` |
+| `RexAB` | 2 | `traitmech:000324` (existing) | Admitted: `traitmech:000764` (EVADES marks `rIIA`/`rIIB` MoA as `unknown`, admitted via classical multi-study genetic counter-exclusion evidence) |
 | `Septu` | 2 | `traitmech:000233` (existing) | **Deferred:** preprint-only (`anhur`/`svarog`, MoA unknown) |
 | `TerI` | 2 | **Deferred:** single study (`DOI:10.1038/s41467-026-78609-3`, preprint `10.1101/2025.02.27.640495`) | **Deferred:** single study (`anti_rerI1`/`anti_rerI2`) |
 | `gp29/gp30` | 2 | `traitmech:000296`, `traitmech:000297` (existing) | Covered via `traitmech:000744` (`Atd1` (p)ppGpp depletion); `gp54` MoA unknown |

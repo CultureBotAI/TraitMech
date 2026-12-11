@@ -19,19 +19,21 @@ evidence:
   snippet: T7 counteracts Dgt using an inhibitor, the gene 1.2 product (Gp1.2). This
     interaction is a useful model system for studying the ongoing evolutionary virus/host
     "arms race."
-  notes: Kleiner et al. determined cryo-EM/NMR structures showing Gp1.2 and GTP co-inhibit
+  notes: Klemm et al. determined cryo-EM/NMR structures showing Gp1.2 and GTP co-inhibit
     E. coli dGTPase.
 - reference: DOI:10.1073/pnas.87.7.2740
   snippet: An E. coli mutant, optA1, contains a 50-fold increased level of dGTPase
     and cannot support the growth of phage T7 defective in [corrected] gene 1.2, whose
     product is an inhibitor of dGTPase.
   notes: Wurgler and Richardson established genetic essentiality of T7 gene 1.2 against
-    E. coli dGTPase.
+    E. coli dGTPase (published erratum Proc Natl Acad Sci U S A 1990;87(10):4022 /
+    PMC343648 verified; PubMed inline '[corrected]' reflects the corrected 'gene 1.2'
+    wording).
 - reference: PMID:2155228
   snippet: Bacteriophage T7 encodes a specific inhibitor of dGTPase, the gene 1.2
     protein, that forms a tight complex with the enzyme.
-  notes: Huber et al. biochemically demonstrated tight complex formation between T7
-    gp1.2 and E. coli dGTPase.
+  notes: Nakai and Richardson biochemically demonstrated tight complex formation between
+    T7 gp1.2 and E. coli dGTPase.
 canonical_examples:
 - taxon_id: NCBITaxon:10760
   taxon_label: Escherichia phage T7
@@ -81,13 +83,14 @@ causal_graphs:
     predicate: contributes to
     predicate_id: RO:0002326
     object: anti_dgtpase_enzymatic_inhibition
-    description: A anti-dGTPase locus (gene 1.2) encodes components executing direct
+    description: An anti-dGTPase locus (gene 1.2) encodes components executing direct
       inhibition of host dGTPase hydrolysis.
     evidence:
     - reference: PMID:2155228
       snippet: Bacteriophage T7 encodes a specific inhibitor of dGTPase, the gene
         1.2 protein, that forms a tight complex with the enzyme.
-      notes: Huber et al. connect T7 gene 1.2 directly to tight dGTPase complex formation.
+      notes: Nakai and Richardson connect T7 gene 1.2 directly to tight dGTPase complex
+        formation.
   - subject: anti_dgtpase_enzymatic_inhibition
     predicate: inhibits
     predicate_id: RO:0002212
@@ -96,10 +99,12 @@ causal_graphs:
       system.
     evidence:
     - reference: DOI:10.1073/pnas.2123092119
-      snippet: the Dgt-Gp1.2 complex equilibrates with GTP to fully inactivate Dgt,
-        limiting dGTP hydrolysis and preserving the dGTP pool for viral DNA replication
-      notes: Kleiner et al. resolve complete enzymatic inactivation of Dgt by Gp1.2
-        + GTP.
+      snippet: We determined the structure of Gp1.2 by NMR spectroscopy and solved
+        high-resolution cryo-electron microscopy structures of the Dgt-Gp1.2 complex
+        also including either dGTP substrate or GTP coinhibitor bound in the active
+        site. These structures reveal the mechanism by which Gp1.2 inhibits Dgt and
+        indicate that Gp1.2 preferentially binds the GTP-bound form of Dgt.
+      notes: Klemm et al. resolve enzymatic inactivation of Dgt by Gp1.2 + GTP.
   - subject: anti_dgtpase_enzymatic_inhibition
     predicate: confers
     predicate_id: METPO:2007700
@@ -108,18 +113,26 @@ causal_graphs:
       system trait.
     evidence:
     - reference: DOI:10.1073/pnas.87.7.2740
-      snippet: gene 1.2, whose product is an inhibitor of dGTPase
-      notes: Links Gp1.2 dGTPase inhibition directly to phage survival against host
-        dGTPase.
+      snippet: An E. coli mutant, optA1, contains a 50-fold increased level of dGTPase
+        and cannot support the growth of phage T7 defective in [corrected] gene 1.2,
+        whose product is an inhibitor of dGTPase.
+      notes: Wurgler and Richardson link Gp1.2 dGTPase inhibition directly to phage
+        survival against host dGTPase (PMC343648 erratum verified).
   - subject: anti_dgtpase_system_trait
     predicate: is a
     predicate_id: rdfs:subClassOf
     object: anti_defense_system_trait
     description: Anti-dGTPase system is a subclass of anti-defense system.
     evidence:
-    - reference: DOI:10.1002/pro.70888
-      snippet: diverse anti-defense proteins (ADPs) that counteract host immune systems
-      notes: EVADES catalogs T7 gp1.2 under the dGTPase target family.
+    - reference: DOI:10.1073/pnas.2123092119
+      snippet: Escherichia coli encodes a dGTPase (2'-deoxyguanosine-5'-triphosphate
+        [dGTP] triphosphohydrolase [dGTPase]; dgt gene, Dgt) that establishes the
+        normal dGTP level required for accurate DNA replication but also plays a role
+        in protecting E. coli against bacteriophage T7 infection by limiting the dGTP
+        required for viral DNA replication. T7 counteracts Dgt using an inhibitor,
+        the gene 1.2 product (Gp1.2).
+      notes: Klemm et al. classify phage T7 Gp1.2 inhibition of host dGTPase as a
+        phage anti-defense countermeasure.
 discussions:
 - discussion_id: anti-dgtpase-broader-dntppase-countermeasures
   prompt: Track whether phage inhibitors of defensive dCTP deaminases or non-T7 dGTPases
@@ -139,4 +152,13 @@ curation_history:
     microbiology reconciliation with >=2 independent peer-reviewed literature sources,
     verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
     METPO:1068929 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
   llm_assisted: true
