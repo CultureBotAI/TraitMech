@@ -10329,6 +10329,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/selenate_respiration.html#selenate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "selenate-native-donor-coupling-and-example-gap",
+  "prompt": "Resolve native cytochrome c4 necessity and eligible example metadata, membrane electron delivery and directly measured energy coupling.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "selenate respiration",
+  "source_id": "traitmech:000202",
+  "source_file": "selenate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#selenate_respiration_reduction_sketch"
+  ],
+  "rationale": "GU570563/ADD80241.1 matches D4P4Y6 exactly, but the current native entry is unreviewed PE4 without Proteomes or experimental PDB metadata, so it cannot satisfy the maintained ProteinExample route. Purified donor capability does not prove in-vivo necessity or exclusivity. Growth-inhibitor results support QCR participation indirectly; the alternative QDH identity, physical donor chain, SerD assembly and ATP/proton stoichiometry remain unresolved. Source supplements and full older Methods were unavailable.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/selenate_respiration.html#selenate-native-donor-coupling-and-example-gap"
+ },
+ {
   "discussion_id": "sulfur-oxidation-unresolved-native-pathway-coupling",
   "prompt": "Resolve native sulfur transfer, transport and energy coupling without treating genetic contribution or a proposed model as direct intermediate evidence.",
   "kind": "KNOWLEDGE_GAP",
@@ -19294,8 +19313,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 967,
- "total_knowledge_gaps": 622,
+ "total_discussions": 968,
+ "total_knowledge_gaps": 623,
  "total_source_entries": 661,
  "kinds": [
   "CONTROVERSY",
