@@ -589,15 +589,17 @@ window.searchData = [
  },
  {
   "discussion_id": "kin-discrimination-evidence-and-mechanism-limits",
-  "prompt": "Resolve strain, assay and source gaps before assigning canonical taxa or molecular mechanisms.",
+  "prompt": "Resolve construct, strain and broader-mechanism gaps beyond the bounded SunA-dependent graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "kin discrimination",
   "source_id": "traitmech:000716",
   "source_file": "kin_discrimination.yaml",
-  "attaches_to": [],
-  "rationale": "The QS45 strain-table gap and WNC032 figure-label conflict remain unresolved. The 2015 scientific abstract was read directly, but full text was not. The 2017 scientific abstract and IMPORTANCE summary were distinguished; the corrected excerpt is from the scientific abstract, not IMPORTANCE. Selected supplemental spreadsheet checks are not raw-image reanalysis or a statistical replication; supplementary EPS figures remain unread. Bounded MED, PLOS and NLM metadata checks are not exhaustive clearance of corrections or retractions; some publisher routes were inaccessible. No canonical taxa, exact external mappings, protein examples or causal graph are asserted. Allele-specific adhesion in engineered systems requires separate provenance and mechanism review, not inference of natural species-wide possession. Source URLs, hashes, access limits and native snippet outcomes are retained in the source-verification sidecar.",
+  "attaches_to": [
+   "causal_graphs#bacillus_suna_dependent_swarm_discrimination"
+  ],
+  "rationale": "The QS45 strain-table gap and WNC032 figure-label conflict remain unresolved. The 2015 full text and selected actual figures now replace the earlier abstract-only access limit, but its housekeeping-gene distances are not whole-genome relatedness and its text/Figure 4 boundary counts disagree. The representative graph combines sublancin biochemistry in strain 168 with a reported NCIB3610 sunA deletion phenotype against PS216. The mature-product contribution to swarm discrimination is an inference from the genetic result and established precursor identity; purified-peptide rescue, native product measurement at the boundary, deletion polarity and exact 2016 construct details were not independently verified. The 2016 main text and selected figures were read, while its extended Methods and strain supplement remain inaccessible through the routes tried. Oman2011 Methods S1-S15, construct panel S14A/B, activity panels S15/S19 and main figures support the biochemical branch; other supplementary spectra were not exhaustively reanalysed. A reviewed strain168 precursor reference matches the complete annotated NCIB3610 translation but does not certify experimental stocks or mature modifications. The 2017 nearby-species evidence retains its earlier partial inspection and source conflicts. Tgr allele-dependent sorting is not substituted for genome-relatedness sensing: the inspected natural-isolate study distinguishes these distances. No universal recognition locus, killing pathway, ecological fitness benefit or complete mechanistic coverage is asserted. These limits remain open for further curation.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
