@@ -9547,15 +9547,17 @@ window.searchData = [
  },
  {
   "discussion_id": "dark-hydrogen-oxidation-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for uptake [NiFe]-hydrogenase catalysis, terminal electron-acceptor coupling, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the bounded Huc branch to other hydrogenases and terminal acceptors, and resolve native electron-transfer organization and Huc-specific energetic flux.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "dark hydrogen oxidation",
   "source_id": "traitmech:000131",
   "source_file": "dark_hydrogen_oxidation.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single ecological review snippet (DOI:10.3389/fmicb.2018.02873) describing hydrothermal-vent biomass production by hydrogen-oxidizing organisms without enzyme-level or electron-transport claims.",
+  "attaches_to": [
+   "causal_graphs#huc_hydrogen_oxidation_energy_coupling"
+  ],
+  "rationale": "Primary studies now support Huc subunit identity, H2/quinone chemistry, cellular respiratory coupling and ATP synthesis in a separately scoped reconstitution. Native bcc-aa3 exclusivity/physical association, atomistic oxygen-exclusion and quinone-transport models, exact cellular ATP yield, Hhy and other physiological branches remain outside the established graph.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [

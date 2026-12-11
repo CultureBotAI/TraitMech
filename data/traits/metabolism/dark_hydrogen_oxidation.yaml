@@ -32,16 +32,40 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (dark-hydrogen-oxidation-causal-graph-source-gap)
     documenting the source-limited mechanism gap for causal_graphs.
   llm_assisted: true
+- timestamp: '2026-12-11T05:42:37Z'
+  curator: codex
+  action: CURATE_HUC_HYDROGEN_OXIDATION_MECHANISM
+  changes: Added a bounded Huc branch with separate subunits, complex, activity, H2/quinone/quinol
+    participants, native respiratory coupling and explicitly conditional mixed-species
+    ATP-reconstitution evidence. Checked unreviewed HucL/HucS reference examples through
+    the experimental-structure route, preserving native locus/taxon/entry versions
+    and stock/construct distinctions. Retained reviewed label-only decisions for narrower
+    Huc proteins and the generic quinol product. Channel simulations, long-range quinone
+    transport, native terminal-oxidase exclusivity/physical association, exact cellular
+    ATP yield and other hydrogenase/acceptor branches remain unresolved. Preserved
+    trait identity, definition, hierarchy and PROPOSED status.
+  llm_assisted: true
+- timestamp: '2026-12-11T05:47:24Z'
+  curator: codex
+  action: CORRECT_HUC_GRAPH_IDENTIFIERS
+  changes: Corrected source gene aliases to hucL and hucS and spaced resolved-residue
+    locators. Named the molecular-function node huc_hydrogenase_acceptor_activity
+    to avoid conflating it with an existing biological-process node in the corpus
+    audit. Native hybC/hybA symbols, accessions, evidence, connectivity and scientific
+    scope are unchanged; this is part of the same Huc curation recorded in repository
+    history.
+  llm_assisted: true
 discussions:
 - discussion_id: dark-hydrogen-oxidation-causal-graph-source-gap
-  prompt: Add primary literature evidence for uptake [NiFe]-hydrogenase catalysis,
-    terminal electron-acceptor coupling, and a strain-matched canonical example before
-    constructing causal_graphs.
+  prompt: Extend the bounded Huc branch to other hydrogenases and terminal acceptors,
+    and resolve native electron-transfer organization and Huc-specific energetic flux.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The current record carries a single ecological review snippet (DOI:10.3389/fmicb.2018.02873)
-    describing hydrothermal-vent biomass production by hydrogen-oxidizing organisms
-    without enzyme-level or electron-transport claims.
+  rationale: Primary studies now support Huc subunit identity, H2/quinone chemistry,
+    cellular respiratory coupling and ATP synthesis in a separately scoped reconstitution.
+    Native bcc-aa3 exclusivity/physical association, atomistic oxygen-exclusion and
+    quinone-transport models, exact cellular ATP yield, Hhy and other physiological
+    branches remain outside the established graph.
   posed_by: claude
   posed_date: '2026-10-21'
   evidence:
@@ -50,6 +74,268 @@ discussions:
     snippet: hydrogen-oxidizing organisms play a key role in deep-sea hydrothermal
       vent ecosystems as they can be considerably involved in light-independent primary
       biomass production
-    explanation: Existing record-level evidence supports the high-level metabolic
-      trait definition but does not provide multi-step enzymatic mechanism quotes
-      for a connected causal graph.
+    explanation: Preserved ecological review-level context does not certify the new
+      mechanism. The new graph carries primary edge evidence with explicit native-cell,
+      purified-enzyme and mixed-species-reconstitution boundaries.
+  attaches_to:
+  - causal_graphs#huc_hydrogen_oxidation_energy_coupling
+causal_graphs:
+- graph_id: huc_hydrogen_oxidation_energy_coupling
+  title: Huc hydrogen oxidation and respiratory energy coupling
+  description: A bounded Huc branch connecting enzyme components, H2/quinone chemistry
+    and respiratory energy use, with the ATP-reconstitution context explicit.
+  scope_status: MECHANISTIC
+  scope_notes: Purified M. smegmatis Huc chemistry and native whole-cell respiratory
+    coupling are supported by complementary studies. The downstream ATP edge refers
+    to a mixed-species liposome reconstitution with E. coli bd-I and ATP synthase,
+    not a demonstrated complete native Huc pathway or measured cellular ATP/H2 yield.
+    Atmospheric affinity does not imply autonomous growth. Molecular-dynamics channel
+    mutants, long-range quinone transport, stable terminal-oxidase association and
+    universal lineage/acceptor claims are not asserted.
+  nodes:
+  - node_id: huc_l
+    label: HucL hydrogenase subunit
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - hucL
+    - hybC
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Inspected IPR001501 is a broader hydrogenase subunit family,
+      not exact equivalence to the Huc functional protein class. Native generic anaerobic/ferredoxin
+      annotations and other family members do not determine this branch. The complex
+      and activity are grounded separately.
+    description: Taxon-agnostic HucL functional protein class, represented here by
+      the characterized M. smegmatis Huc branch. Contains the NiFe catalytic center.
+      The reference is 535 residues; the 7UTD model covers residues 4–516, not the
+      complete reference sequence.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0QUM7
+      protein_label: HucL hydrogenase subunit
+      gene_symbol: hybC
+      taxon_id: NCBITaxon:246196
+      taxon_label: Mycolicibacterium smegmatis (strain ATCC 700084 / mc(2)155)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 120
+      sequence_version: 1
+      experimental_structure: PDB:7UTD
+      role: Native locus MSMEG_2263 reference with protein-level evidence, experimental
+        EM structure 7UTD and the primary Grinter citation. The PRC1 purification
+        strain has a gylR frameshift and inactive hhyS, with an N-terminal double-Strep
+        HucS tag; this accession does not certify that exact stock or construct. Contains
+        the NiFe catalytic center. The reference is 535 residues; the 7UTD model covers
+        residues 4–516, not the complete reference sequence.
+      evidence:
+      - reference: DOI:10.1038/s41586-023-05781-7
+        snippet: HucL
+        notes: Published purification, structural subunit assignment and native UniProt
+          locus/structure/citation links support this experimental-structure example;
+          the accession is not a taxon-agnostic node grounding.
+  - node_id: huc_s
+    label: HucS hydrogenase subunit
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - hucS
+    - hybA
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Inspected IPR001821 is a broader hydrogenase subunit family,
+      not exact equivalence to the Huc functional protein class. Native generic anaerobic/ferredoxin
+      annotations and other family members do not determine this branch. The complex
+      and activity are grounded separately.
+    description: Taxon-agnostic HucS functional protein class, represented here by
+      the characterized M. smegmatis Huc branch. Contains the three structurally and
+      spectroscopically supported 3Fe-4S clusters. The reference is 323 residues;
+      the 7UTD model covers residues 2–323.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0QUM6
+      protein_label: HucS hydrogenase subunit
+      gene_symbol: hybA
+      taxon_id: NCBITaxon:246196
+      taxon_label: Mycolicibacterium smegmatis (strain ATCC 700084 / mc(2)155)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 121
+      sequence_version: 1
+      experimental_structure: PDB:7UTD
+      role: Native locus MSMEG_2262 reference with protein-level evidence, experimental
+        EM structure 7UTD and the primary Grinter citation. The PRC1 purification
+        strain has a gylR frameshift and inactive hhyS, with an N-terminal double-Strep
+        HucS tag; this accession does not certify that exact stock or construct. Contains
+        the three structurally and spectroscopically supported 3Fe-4S clusters. The
+        reference is 323 residues; the 7UTD model covers residues 2–323.
+      evidence:
+      - reference: DOI:10.1038/s41586-023-05781-7
+        snippet: HucS
+        notes: Published purification, structural subunit assignment and native UniProt
+          locus/structure/citation links support this experimental-structure example;
+          the accession is not a taxon-agnostic node grounding.
+  - node_id: huc_complex
+    label: '[Ni-Fe] hydrogenase complex'
+    node_type: GENE_OR_PROTEIN
+    grounding: GO:0044569
+    description: The broader complex class is restricted here to characterized Huc,
+      including its HucL/HucS catalytic units and HucM scaffold. HucM supports oligomer
+      architecture; residual activity after hucM deletion prevents treating it as
+      absolutely necessary for catalysis. No Huc-terminal-oxidase supercomplex is
+      asserted.
+  - node_id: huc_hydrogenase_acceptor_activity
+    label: hydrogenase (acceptor) activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0033748
+    description: H2 oxidation coupled to electron-acceptor reduction, restricted here
+      to the experimentally supported quinone-accepting Huc branch. The generic activity
+      term does not establish atmospheric affinity or oxygen insensitivity for every
+      hydrogenase.
+  - node_id: hydrogen
+    label: dihydrogen
+    node_type: CHEMICAL
+    grounding: CHEBI:18276
+    description: Molecular H2 electron donor. Purified Huc consumes subatmospheric
+      H2 under the tested conditions; this does not establish growth on atmospheric
+      H2 as the sole energy source.
+  - node_id: quinone
+    label: quinone
+    node_type: CHEMICAL
+    grounding: CHEBI:36141
+    description: The broader class represents the tested benzoquinone/naphthoquinone
+      acceptors. Huc binds native beta-dihydromenaquinone-9; direct reduction assays
+      and ATP reconstitution use specified analogues, including DUQ and DMNQ. Activity
+      is not transferred to every quinone.
+  - node_id: quinol
+    label: corresponding reduced quinone
+    node_type: CHEMICAL
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The inspected CHEBI:24646 denotes 1,4-benzenediols and is too
+      narrow for the generic reduced products of the represented benzoquinone/naphthoquinone
+      acceptors. Retain a contextual product label rather than assign an incompatible
+      exact chemical class; this is not a claim that no suitable term exists elsewhere.
+    description: The quinol corresponding to the experimentally supplied quinone acceptor.
+      Spectroscopic analogue reduction and subsequent bd-I-dependent reoxidation support
+      the redox cycle; this does not constitute direct native beta-dihydromenaquinol-9
+      flux measurement.
+  - node_id: respiratory_atp_synthesis
+    label: proton motive force-driven ATP synthesis
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0015986
+    description: The downstream step demonstrated with M. smegmatis Huc, E. coli bd-I
+      and F1Fo ATP synthase in artificial liposomes supplied with quinone analogues.
+      Uncoupler/ionophore controls support proton-motive-force coupling. Huc itself
+      is not a proton pump; the mixed-species system does not identify the complete
+      native mycobacterial route or measure its ATP/H2 yield.
+  - node_id: hydrogen_oxidation_trait
+    label: dark hydrogen oxidation
+    node_type: TRAIT
+    grounding: traitmech:000131
+    description: Organismal H2 oxidation for energy conservation independent of a
+      photochemical input. This graph represents one aerobic Huc branch, not all hydrogenases,
+      terminal acceptors or environmental lineages.
+  edges:
+  - subject: huc_l
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: huc_complex
+    description: HucL is the catalytic large-subunit component of the characterized
+      Huc complex.
+    evidence:
+    - reference: DOI:10.1038/s41586-023-05781-7
+      snippet: HucS and HucL subunit
+      notes: Main Figure2 and purification/structural text support subunit membership.
+        This is a physical component relation, not proof that an isolated subunit
+        catalyzes the complete reaction.
+  - subject: huc_s
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: huc_complex
+    description: HucS is the electron-transfer small-subunit component of the characterized
+      Huc complex.
+    evidence:
+    - reference: DOI:10.1038/s41586-023-05781-7
+      snippet: HucS and HucL subunit
+      notes: Main Figures2–3 and Extended Data5 support subunit placement and the
+        three 3Fe-4S clusters; their exact potential-tuning mechanism is not added
+        as a proven causal edge.
+  - subject: huc_complex
+    predicate: enables
+    predicate_id: RO:0002327
+    object: huc_hydrogenase_acceptor_activity
+    description: Purified Huc supplies H2-oxidizing catalytic activity with electron
+      acceptors.
+    evidence:
+    - reference: DOI:10.1038/s41586-023-05781-7
+      snippet: oxidation of atmospheric H2
+      notes: Main Figure1, no-enzyme controls, electrochemistry and kinetics support
+        activity. Assay acceptors and gas conditions differ between experiments; no
+        universal rate ranking, channel-mutation proof or HucM catalytic necessity
+        is inferred.
+  - subject: huc_hydrogenase_acceptor_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: hydrogen
+    description: Molecular H2 provides reducing equivalents for the represented activity.
+    evidence:
+    - reference: DOI:10.1038/s41586-023-05781-7
+      snippet: oxidation of atmospheric H2
+      notes: Gas chromatography and electrode assays measure H2 consumption. No light-versus-dark
+        growth experiment or autonomous atmospheric-H2 growth claim is inferred.
+  - subject: huc_hydrogenase_acceptor_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: quinone
+    description: The represented Huc reaction accepts an oxidized quinone as electron
+      acceptor.
+    evidence:
+    - reference: DOI:10.1073/pnas.2506353122
+      snippet: quinone reduction
+      notes: Published Figure1 and Supplementary FigureS1 directly follow reduction
+        of specified quinone analogues with H2 and Huc, including a no-Huc control.
+        Native quinone binding in Grinter2023 is complementary evidence, not bulk
+        native product tracing.
+  - subject: huc_hydrogenase_acceptor_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: quinol
+    description: Huc-mediated reduction forms the corresponding quinol in the tested
+      analogue assays.
+    evidence:
+    - reference: DOI:10.1073/pnas.2506353122
+      snippet: quinone reduction
+      notes: Published Figure1 and Supplementary FiguresS1–S2 show reduction and bd-I-dependent
+        reoxidation of DUQ. Anaerobic measurements suppress auto-oxidation; the result
+        does not mean all quinones are equivalent substrates.
+  - subject: huc_hydrogenase_acceptor_activity
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: respiratory_atp_synthesis
+    description: Huc-mediated quinone reduction supplies the respiratory electron
+      flow that supports downstream ATP synthesis in the demonstrated reconstitution.
+    evidence:
+    - reference: DOI:10.1073/pnas.2506353122
+      snippet: ATP formation
+      notes: Published Figures2D and3 plus Supplementary FiguresS2,S4,S5 support the
+        conditional chain through E. coli bd-I and ATP synthase, with no-Huc, uncoupler
+        and ionophore controls. Atmospheric-H2 experiments use an open vessel; native-cell
+        ATP yield remains calculated rather than directly measured Huc-specific flux.
+  - subject: huc_hydrogenase_acceptor_activity
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: hydrogen_oxidation_trait
+    description: In the represented aerobic cellular context, Huc-dependent H2 oxidation
+      contributes to respiratory energy metabolism.
+    evidence:
+    - reference: DOI:10.1074/jbc.RA119.011076
+      snippet: via the menaquinone pool
+      notes: Cordero2019 native Figures3–4 combine Huc-only/other deletion strains,
+        H2/O2 measurements and inhibitors to support respiratory coupling. Incomplete
+        azide inhibition, possible metabolic compensation and co-substrate use limit
+        claims of exclusive native bcc-aa3 transfer. The demonstrated redox chemistry
+        has no photochemical component; a matched light-versus-dark growth test was
+        not reported.
+canonical_examples:
+- taxon_id: NCBITaxon:246196
+  taxon_label: Mycolicibacterium smegmatis (strain ATCC 700084 / mc(2)155)
+  reference: DOI:10.1074/jbc.RA119.011076
+  note: 'Reference taxon for the studied mc2 155 lineage: Huc-only and comparator
+    derivatives show H2-dependent aerobic respiratory activity under carbon limitation.
+    The native reference does not certify every experimental stock. Purified PRC1
+    Huc and mixed-species ATP-reconstitution preparations are separately described
+    in graph evidence; the record does not claim H2-only autotrophic growth.'
