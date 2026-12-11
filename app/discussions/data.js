@@ -9622,6 +9622,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/dimethyl_sulfoxide_respiration.html#dimethyl-sulfoxide-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "dnra-alternative-routes-regulation-energy-source-gap",
+  "prompt": "Source-check alternative Nar/NirBD routes, lineage-specific regulators, environmental competition and complete native electron/energy coupling before extending the bounded Wolinella Nap/Nrf graph.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dissimilatory nitrate reduction to ammonium",
+  "source_id": "traitmech:000030",
+  "source_file": "dissimilatory_nitrate_reduction_to_ammonium.yaml",
+  "attaches_to": [
+   "causal_graphs#dnra_napa_nrfah_ammonification"
+  ],
+  "rationale": "The legacy graph mixed a generic Nar/FNR/NarXL narrative with Wolinella Nrf evidence and incorrectly labelled nitrate-to-ammonium conversion as oxidation. Its replacement separates families, catalytic activities and substrates/products, preserving unsupported generalizations as follow-up scope. Source-check the existing definition and donor-to-acceptor selection claims separately; this mechanism curation does not certify every pre-existing record-level claim.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dissimilatory_nitrate_reduction_to_ammonium.html#dnra-alternative-routes-regulation-energy-source-gap"
+ },
+ {
   "discussion_id": "fumarate-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level fumarate respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -9955,15 +9974,17 @@ window.searchData = [
  },
  {
   "discussion_id": "nitrite-respiration-causal-graph-source-gap",
-  "prompt": "Add a second independent evidence snippet covering electron donation or proton-motive-force coupling alongside NrfA/NirS/NirK nitrite reduction and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the representative NrfAH branch with source-backed alternative nitrite-respiration pathways and complete native donor-chain/energy-coupling steps.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "nitrite respiration",
   "source_id": "traitmech:000123",
   "source_file": "nitrite_respiration.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single evidence item (DOI:10.1074/jbc.M709090200) on Escherichia coli NrfA reduction of nitrite to ammonium; a connected multi-edge graph requires at least two independent verbatim snippets so no single quote is reused or clause-split across edges.",
+  "attaches_to": [
+   "causal_graphs#nitrite_respiration_nrfah_ammonification"
+  ],
+  "rationale": "The source-backed Wolinella NrfAH catalytic, electron-delivery and conditional respiratory branch is now represented. The broader gap remains open for NirS/NirK routes, complete native donor chains, direct energy-coupling measurements and experimentally verified stock identities. Do not generalize the purified E. coli electrochemistry in the older record evidence to the Wolinella mutant experiments.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -19088,9 +19109,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 957,
- "total_knowledge_gaps": 612,
- "total_source_entries": 659,
+ "total_discussions": 958,
+ "total_knowledge_gaps": 613,
+ "total_source_entries": 660,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
