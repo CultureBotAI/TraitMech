@@ -165253,6 +165253,41 @@
       {
         "reference": "DOI:10.3390/molecules31020333",
         "notes": "Review of fermentation pathways describes mixed-acid fermentation by enterobacteria and its characteristic acid product spectrum."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2020.00233",
+        "snippet": "intracellular ATP",
+        "notes": "MG1655-derived ackA, pta and double mutants retain anaerobic growth with altered product distributions. Intracellular ATP pools are measured, not ATP flux or a fixed yield per glucose; small residual products preclude absolute necessity."
+      },
+      {
+        "reference": "DOI:10.1038/s41467-020-15214-y",
+        "snippet": "anaerobic growth",
+        "notes": "Recombinant K-12 AdhE has substrate-dependent cofactor turnover; growth complementation and filament perturbations provide separate cellular evidence. No independent assay of every reaction product or exact MG1655 stock is claimed."
+      },
+      {
+        "reference": "DOI:10.1099/00221287-143-1-187",
+        "snippet": "fermentative lactate",
+        "notes": "Cloned ldhA, disruptions and crude-extract NADH assays support the soluble fermentative D-lactate branch. Single-gene loss does not remove the complete fermentation phenotype."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.66.5.1844-1850.2000",
+        "snippet": "cell extracts",
+        "notes": "Native ppc and heterologous R. etli pyc constructs distinguish PEP/pyruvate entry routes. Product measurements support a succinate branch; calculated fluxes and ATP yields are model outputs."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.01971-10",
+        "snippet": "lactate production",
+        "notes": "Engineered E. coli C ATCC 8739 derivatives produce residual D-lactate despite ldhA/mgsA deletions and succinate after fumarase losses. These are constraints on exclusivity, not evidence for a newly identified wild-type K-12 enzyme."
+      },
+      {
+        "reference": "DOI:10.1099/mic.0.001167",
+        "snippet": "microaerobic conditions",
+        "notes": "MG1655 and an fdhF deletion separate FHL-dependent hydrogen production under specific closed-culture conditions. Headspace oxygen is not intracellular oxygen, and the experiment does not establish oxygen-insensitive purified FHL."
+      },
+      {
+        "reference": "DOI:10.1007/s00216-020-02865-5",
+        "snippet": "bacterial suspension",
+        "notes": "Online Raman/FTIR measurements concern extracellular products and medium pH. They do not measure cytoplasmic pH; hydrogen was not measured in this 2020 setup."
       }
     ],
     "canonical_examples": [
@@ -165272,308 +165307,862 @@
     "causal_graphs": [
       {
         "graph_id": "mixed_acid_fermentation_enterobacterial",
-        "title": "Mixed-acid fermentation yields a spectrum of acids plus ethanol and gases",
-        "description": "Evidence-backed causal sketch linking glycolytic sugar catabolism to mixed acid + ethanol + CO2 + H2 production in enterobacteria.",
+        "title": "E. coli mixed-acid reaction branches with assay and strain boundaries",
+        "description": "Separate PFL, Pta, AckA, AdhE, LdhA and FHL activities connect chemically grounded inputs and products, with a bounded Ppc-associated succinate branch.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Represents the enterobacterial branch centered on E. coli. The taxon-paired protein example establishes PflB, while Pta/AckA and FHL remain combined module labels pending component-level curation.",
+        "scope_notes": "Representative composite of K12 biochemical/extract experiments, MG1655 fermentation and FHL studies, and explicitly separate engineered E. coli C residual-route evidence. Pta and AckA are split; GO:0008861 now identifies activity while InterPro IPR005949 identifies the PflB family. All product ratios, absolute gene necessity, cytoplasmic-pH claims, blanket oxygen inhibition and FHL energy coupling are excluded. Fox (1986) is abstract-only; AckA reaction direction uses established chemistry and independent native GO identity, not invented detailed assays. Succinate is represented at pathway level. Definition, hierarchy, canonical examples, graph ID and REVIEWED status are preserved.",
         "nodes": [
           {
             "node_id": "mixed_acid_fermentation_trait",
             "label": "mixed-acid fermentation",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000027",
-            "description": "Fermentation producing a mixture of acids and gases."
+            "description": "A fermentation in which sugars are converted via the glycolytic pathway to a mixture of acids (lactic, acetic, formic, succinic) plus ethanol, CO2 and H2. Characteristic of enteric bacteria such as Escherichia coli.",
+            "grounding": "traitmech:000027"
           },
           {
-            "node_id": "fermentation_process",
-            "label": "fermentation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0006113",
-            "description": "ATP-yielding catabolism with organic terminal acceptors."
-          },
-          {
-            "node_id": "mixed_acid_products",
-            "label": "mixed acid + ethanol + CO2/H2 products",
-            "node_type": "CHEMICAL",
-            "description": "Lactate, acetate, formate, succinate, ethanol, CO2, H2."
+            "node_id": "mixed_acid_branch_network",
+            "label": "representative E. coli mixed-acid branch network",
+            "node_type": "PATHWAY",
+            "description": "A composite of measured enzyme activities and culture products. It does not assert a fixed product ratio, one complete purified reconstruction, or exclusive genes across enterobacteria."
           },
           {
             "node_id": "pyruvate",
             "label": "pyruvate",
             "node_type": "CHEMICAL",
-            "description": "Central glycolytic intermediate feeding fermentation branches.",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
             "grounding": "CHEBI:15361"
           },
           {
+            "node_id": "coa",
+            "label": "coenzyme A(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:57287"
+          },
+          {
+            "node_id": "acetyl_coa",
+            "label": "acetyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:57288"
+          },
+          {
+            "node_id": "formate",
+            "label": "formate",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:15740"
+          },
+          {
+            "node_id": "phosphate",
+            "label": "hydrogenphosphate",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:43474"
+          },
+          {
+            "node_id": "acetyl_phosphate",
+            "label": "acetyl phosphate(2-)",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:22191"
+          },
+          {
+            "node_id": "adp",
+            "label": "ADP(3-)",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:456216"
+          },
+          {
+            "node_id": "atp",
+            "label": "ATP(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:30616"
+          },
+          {
+            "node_id": "acetate",
+            "label": "acetate",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:30089"
+          },
+          {
+            "node_id": "ethanol",
+            "label": "ethanol",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:16236"
+          },
+          {
+            "node_id": "nadh",
+            "label": "NADH(2-)",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:57945"
+          },
+          {
+            "node_id": "nad",
+            "label": "NAD(1-)",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:57540"
+          },
+          {
+            "node_id": "d_lactate",
+            "label": "(R)-lactate",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:16004"
+          },
+          {
+            "node_id": "co2",
+            "label": "carbon dioxide",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:16526"
+          },
+          {
+            "node_id": "hydrogen",
+            "label": "dihydrogen",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:18276"
+          },
+          {
+            "node_id": "pep",
+            "label": "phosphonatoenolpyruvate",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:58702"
+          },
+          {
+            "node_id": "succinate",
+            "label": "succinate(2-)",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:30031"
+          },
+          {
             "node_id": "pyruvate_formate_lyase",
-            "label": "pyruvate formate lyase (PflB)",
+            "label": "pyruvate formate-lyase 1 family",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme cleaving pyruvate to formate and acetyl-CoA under anaerobiosis.",
-            "grounding": "GO:0008861",
+            "description": "Formate-acetyltransferase-1 family; current InterPro explicitly excludes the more distant putative E. coli formate acetyltransferase 2.",
+            "grounding": "InterPro:IPR005949",
+            "gene_symbols": [
+              "pflB"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P09373",
                 "protein_label": "Formate acetyltransferase 1",
                 "gene_symbol": "pflB",
                 "taxon_id": "NCBITaxon:83333",
-                "taxon_label": "Escherichia coli K-12",
+                "taxon_label": "Escherichia coli (strain K12)",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 218,
+                "retrieved_on": "2026-12-11",
+                "entry_version": 219,
                 "sequence_version": 2,
-                "role": "PflB enzyme generating formate and acetyl-CoA from pyruvate during anaerobic glycolysis in E. coli.",
+                "role": "Current reviewed 760-residue K-12 PflB reference, cross-referenced to the formate-acetyltransferase-1 family. K12 biochemical evidence supports the represented activity; no exact sequence equality to the historical partially purified preparation, structural fragment or experimental stock is asserted.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1016/S0969-2126(99)80098-7",
-                    "snippet": "The dimeric pyruvate formate lyase is the final enzyme in anaerobic glycolysis in Escherichia coli.",
-                    "notes": "The primary structural study establishes the E. coli PFL role; UniProtKB P09373 verifies the reviewed PflB protein and K-12 taxon."
+                    "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                    "snippet": "Escherichia coli",
+                    "notes": "The K12 biochemical study separates active lyase from activating fractions and measures forward reaction products. Current native UniProt establishes this reviewed reference identity; the paper predates its exact sequence assignment."
                   }
                 ]
               }
             ]
           },
           {
-            "node_id": "formate",
-            "label": "formate",
-            "node_type": "CHEMICAL",
-            "description": "Acid product and substrate for the formate hydrogenlyase complex."
-          },
-          {
-            "node_id": "acetyl_coa",
-            "label": "acetyl-CoA",
-            "node_type": "CHEMICAL",
-            "description": "Branch-point intermediate from pyruvate cleavage."
-          },
-          {
-            "node_id": "pta_acka",
-            "label": "phosphotransacetylase / acetate kinase (Pta/AckA)",
+            "node_id": "phosphate_acetyltransferase",
+            "label": "phosphate acetyltransferase Pta",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme pair converting acetyl-CoA to acetate with ATP generation.",
+            "description": "K-12 enzyme assayed as recombinant full-length and truncated proteins. The acetyl-phosphate direction is measured through phosphate-dependent CoA release.",
+            "gene_symbols": [
+              "pta"
+            ],
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This node combines two distinct enzymes, phosphotransacetylase and acetate kinase; exact semantic grounding requires splitting Pta and AckA."
+            "grounding_notes": "Primary-source protein or complex label retained; no independently authenticated exact current accession or whole-complex ontology match is imposed. Activity identifiers belong on separate function nodes."
           },
           {
-            "node_id": "acetate",
-            "label": "acetate",
-            "node_type": "CHEMICAL",
-            "description": "Major mixed-acid fermentation end product."
+            "node_id": "acetate_kinase",
+            "label": "acetate kinase AckA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Source-defined enzyme. Fox (1986) provides abstract-only biochemical evidence; Schutze (2020) supplies distinct MG1655 genetic/pathway context.",
+            "gene_symbols": [
+              "ackA"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Primary-source protein or complex label retained; no independently authenticated exact current accession or whole-complex ontology match is imposed. Activity identifiers belong on separate function nodes."
+          },
+          {
+            "node_id": "adhe",
+            "label": "bifunctional acetaldehyde/alcohol dehydrogenase AdhE",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "K-12 recombinant AdhE spirosome fractions and separate deletion/complementation experiments. Filament disruption reduces but does not abolish forward activity.",
+            "gene_symbols": [
+              "adhE"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Primary-source protein or complex label retained; no independently authenticated exact current accession or whole-complex ontology match is imposed. Activity identifiers belong on separate function nodes."
+          },
+          {
+            "node_id": "ldha",
+            "label": "fermentative D-lactate dehydrogenase LdhA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Soluble fermentative enzyme assayed through cloned genes, disruptions and crude-extract NADH turnover; distinct from respiratory lactate oxidation.",
+            "gene_symbols": [
+              "ldhA"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Primary-source protein or complex label retained; no independently authenticated exact current accession or whole-complex ontology match is imposed. Activity identifiers belong on separate function nodes."
           },
           {
             "node_id": "fhl_complex",
-            "label": "formate hydrogenlyase complex (FHL)",
+            "label": "formate hydrogenlyase 1 complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane complex disproportionating formate into CO2 and H2.",
+            "description": "MG1655-associated FHL-1; purified complexes have variable component retention. The label does not assign fixed seven-subunit stoichiometry or proton-pumping coupling.",
+            "gene_symbols": [
+              "fdhF",
+              "hycB",
+              "hycE",
+              "hycF",
+              "hycG"
+            ],
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Enterobacterial formate hydrogenlyase is multisubunit and occurs in distinct FHL assemblies; the current evidence does not justify one exact complex term for this generic node."
+            "grounding_notes": "Primary-source protein or complex label retained; no independently authenticated exact current accession or whole-complex ontology match is imposed. Activity identifiers belong on separate function nodes."
           },
           {
-            "node_id": "co2",
-            "label": "carbon dioxide",
-            "node_type": "CHEMICAL",
-            "description": "Gas product of formate disproportionation.",
-            "grounding": "CHEBI:16526"
+            "node_id": "phosphoenolpyruvate_carboxylase",
+            "label": "phosphoenolpyruvate carboxylase Ppc",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Native carboxylating enzyme implicated by ppc loss, complementation and coupled extract assays. Heterologous pyruvate carboxylase and evolved Pck routes are separate preparations.",
+            "gene_symbols": [
+              "ppc"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Primary-source protein or complex label retained; no independently authenticated exact current accession or whole-complex ontology match is imposed. Activity identifiers belong on separate function nodes."
           },
           {
-            "node_id": "hydrogen",
-            "label": "molecular hydrogen",
-            "node_type": "CHEMICAL",
-            "description": "Gas product of formate disproportionation by FHL.",
-            "grounding": "CHEBI:18276"
+            "node_id": "formate_acetyltransferase_activity",
+            "label": "formate C-acetyltransferase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Forward pyruvate plus CoA conversion; activated lyase catalysis is distinguished from its activation system.",
+            "grounding": "GO:0008861"
           },
           {
-            "node_id": "acidic_conditions",
-            "label": "acidic conditions",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Low-pH environment favoring formate cleavage by FHL."
+            "node_id": "acetyl_phosphate_formation",
+            "label": "phosphate acetyltransferase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Acetyl-CoA plus phosphate to acetyl phosphate plus CoA; this direction is called reverse in Campos (2010).",
+            "grounding": "GO:0008959"
           },
           {
-            "node_id": "ambient_oxygen",
-            "label": "ambient molecular oxygen",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Oxygen, which suppresses fermentative hydrogen production."
+            "node_id": "acetate_kinase_activity",
+            "label": "acetate kinase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "ATP-forming direction of reversible acetyl-phosphate/acetate phosphotransfer. Reaction chemistry is distinguished from cellular ATP pool measurements.",
+            "grounding": "GO:0008776"
           },
           {
-            "node_id": "cytoplasm_ph",
-            "label": "cytoplasmic pH",
-            "node_type": "QUALITY",
-            "description": "Intracellular pH lowered by acid accumulation during fermentation."
+            "node_id": "acetyl_coa_to_ethanol_reduction",
+            "label": "AdhE-dependent acetyl-CoA reduction toward ethanol",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Aggregate bifunctional reaction supported by substrate-dependent cofactor turnover and cellular complementation; intermediate channeling and exact product flux are not independently established."
+          },
+          {
+            "node_id": "pyruvate_to_d_lactate_reduction",
+            "label": "NADH-dependent pyruvate reduction to D-lactate",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Extract-assayed fermentative activity; product stereochemistry is source-assigned rather than newly resolved by the NADH readout."
+          },
+          {
+            "node_id": "formate_hydrogenlyase_activity",
+            "label": "formate-dependent hydrogen and carbon dioxide formation",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "FHL reaction supported by purified-complex hydrogen assays and separate isotope/gene-deletion culture evidence."
+          },
+          {
+            "node_id": "reductive_succinate_branch",
+            "label": "PEP entry into the reductive succinate branch",
+            "node_type": "PATHWAY",
+            "description": "Pathway-level placement supported by carboxylase genetics, extract activity and fermentation product profiles. The downstream oxaloacetate, malate and fumarate steps are not individually reconstructed here."
           }
         ],
         "edges": [
           {
-            "subject": "mixed_acid_fermentation_trait",
-            "predicate": "participates in",
-            "object": "fermentation_process",
-            "description": "Mixed-acid fermentation is a class of fermentation metabolism.",
+            "subject": "pyruvate_formate_lyase",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "formate_acetyltransferase_activity",
+            "description": "Activated pyruvate formate-lyase supports the cleavage reaction.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2021.703525",
-                "notes": "Energy-conservation review lists the mixed-acid product spectrum."
+                "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                "snippet": "active enzyme",
+                "notes": "Knappe (1969) fractionation distinguishes active lyase I from activation components; partial purification is not an exact P09373 construct assay."
               }
-            ],
-            "predicate_id": "biolink:participates_in"
+            ]
           },
           {
-            "subject": "mixed_acid_fermentation_trait",
-            "predicate": "produces",
-            "object": "mixed_acid_products",
-            "description": "The pathway yields the characteristic acid + ethanol + gas spectrum.",
+            "subject": "formate_acetyltransferase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "pyruvate",
+            "description": "The forward reaction consumes pyruvate.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/molecules31020333",
-                "notes": "Classical-fermentation review describes mixed-acid fermentation by enterobacteria."
+                "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                "snippet": "pyruvate dissimilation",
+                "notes": "Pyruvate disappearance and formate production are measured; activation chemistry is not represented as direct substrate turnover."
               }
-            ],
-            "predicate_id": "METPO:2007800"
+            ]
           },
           {
-            "subject": "mixed_acid_fermentation_trait",
+            "subject": "formate_acetyltransferase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "coa",
+            "description": "CoA is required for the represented acetyl transfer.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                "snippet": "coenzyme A it",
+                "notes": "CoA dependence and coupling behavior support initial acetyl-CoA formation; the auxiliary phosphate acetyltransferase is from C. kluyveri."
+              }
+            ]
+          },
+          {
+            "subject": "formate_acetyltransferase_activity",
             "predicate": "has output",
-            "object": "pyruvate",
-            "description": "Glycolysis upstream of mixed-acid fermentation produces pyruvate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.35812/cellulosechemtechnol.2024.58.90",
-                "notes": "Pyruvate, ATP, and NADH are produced when glucose or other carbon sources reach the primary glycolytic pathway."
-              }
-            ]
-          },
-          {
-            "subject": "pyruvate_formate_lyase",
-            "predicate": "catalyzes conversion of",
-            "object": "pyruvate",
-            "description": "PflB cleaves pyruvate into formate and acetyl-CoA.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/iai.00176-23",
-                "notes": "Pyruvate formate lyase (PflB) catalyzes the conversion of pyruvate into formate and acetyl-CoA."
-              }
-            ]
-          },
-          {
-            "subject": "pyruvate_formate_lyase",
-            "predicate": "produces",
+            "predicate_id": "RO:0002234",
             "object": "formate",
-            "description": "PflB cleavage of pyruvate yields formate.",
+            "description": "Lyase turnover generates formate.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/iai.00176-23",
-                "notes": "Pyruvate formate lyase (PflB) catalyzes the conversion of pyruvate into formate and acetyl-CoA."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "pta_acka",
-            "predicate": "converts",
-            "object": "acetate",
-            "description": "Pta and AckA convert acetyl-CoA to acetate (with ATP generation).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/iai.00176-23",
-                "notes": "Acetyl-CoA is further metabolized by Pta and AckA to generate acetate."
+                "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                "snippet": "acetyl-CoA and formate",
+                "notes": "Formate-dehydrogenase/NAD quantification supports this product independently of the combined acetyl-product assay."
               }
             ]
           },
           {
-            "subject": "formate",
-            "predicate": "induces synthesis of",
-            "object": "fhl_complex",
-            "description": "Formate induces synthesis of the membrane-bound FHL complex.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.01472-24",
-                "notes": "Formate induces the synthesis of the membrane-bound FHL complex that catalyzes formate disproportionation into CO2 and H2."
-              }
-            ]
-          },
-          {
-            "subject": "fhl_complex",
-            "predicate": "produces",
-            "object": "hydrogen",
-            "description": "FHL disproportionates formate into CO2 and H2.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.01472-24",
-                "notes": "Formate is disproportionated into CO2 and H2 by the formate hydrogenlyase complex via FdhF and hydrogenase 3 (HycE)."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "fhl_complex",
-            "predicate": "produces",
-            "object": "co2",
-            "description": "FHL disproportionates formate into CO2 and H2.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.01472-24",
-                "notes": "Formate is disproportionated into CO2 and H2 by the formate hydrogenlyase complex."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "acidic_conditions",
-            "predicate": "positively regulates",
-            "object": "fhl_complex",
-            "description": "Acidic conditions favor FHL-mediated formate cleavage.",
-            "evidence": [
-              {
-                "reference": "DOI:10.35812/cellulosechemtechnol.2024.58.90",
-                "notes": "The enzyme complex formate:hydrogen lyase (FHL) cleaves formate under acidic conditions into H2 and CO2."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "ambient_oxygen",
-            "predicate": "inhibits",
-            "object": "hydrogen",
-            "description": "Oxygen prevents fermentative hydrogen generation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.35812/cellulosechemtechnol.2024.58.90",
-                "notes": "The presence of oxygen prevents the generation of hydrogen."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "mixed_acid_fermentation_trait",
-            "predicate": "lowers",
-            "object": "cytoplasm_ph",
-            "description": "Acid generation by MAF lowers cytoplasmic pH.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/iai.00176-23",
-                "notes": "MAF results in the generation of acid, which subsequently lowers the pH of the cytoplasm."
-              }
-            ]
-          },
-          {
-            "subject": "pyruvate_formate_lyase",
-            "predicate": "produces",
+            "subject": "formate_acetyltransferase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
             "object": "acetyl_coa",
-            "description": "Pyruvate formate-lyase cleaves pyruvate into acetyl-CoA and formate.",
+            "description": "The initial acetyl product is acetyl-CoA.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2021.703525",
-                "notes": "Connecting edge wiring the enrichment node into the graph."
+                "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                "snippet": "acetyl-CoA + phosphate",
+                "notes": "Reaction assignment, CoA dependence and added coupling enzyme support the initial thioester. Figure 6 measures acetyl-CoA plus acetyl phosphate together and has incomplete acetyl-product recovery."
               }
-            ],
-            "predicate_id": "METPO:2007800"
+            ]
           },
           {
-            "subject": "acetyl_coa",
-            "predicate": "is metabolized by",
-            "object": "pta_acka",
-            "description": "The Pta/AckA enzyme pair metabolizes acetyl-CoA through the acetate-producing branch of mixed-acid fermentation.",
+            "subject": "phosphate_acetyltransferase",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "acetyl_phosphate_formation",
+            "description": "Pta supports acetyl-phosphate formation.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/iai.00176-23",
-                "snippet": "Acetyl-CoA is further metabolized by Pta and AckA to generate acetate",
-                "notes": "Verified against the public PMC full text."
+                "reference": "DOI:10.1111/j.1742-4658.2010.07617.x",
+                "snippet": "acetyl phosphate-forming",
+                "notes": "Purified recombinant full-length Pta and truncations are tested; acetate-growth complementation concerns assimilation, not fermentation rescue."
+              }
+            ]
+          },
+          {
+            "subject": "acetyl_phosphate_formation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetyl_coa",
+            "description": "The represented direction receives acetyl-CoA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1742-4658.2010.07617.x",
+                "snippet": "acetyl-CoA and acetyl",
+                "notes": "Campos (2010) reverse assay follows CoA release with Ellman reagent; full-length and truncated Pta differ in activity."
+              }
+            ]
+          },
+          {
+            "subject": "acetyl_phosphate_formation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "phosphate",
+            "description": "Inorganic phosphate accepts the acetyl group from acetyl-CoA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1742-4658.2010.07617.x",
+                "snippet": "phosphate-dependent",
+                "notes": "Phosphate-dependent CoA release supports the represented direction; standard reference ionization does not claim measured assay speciation."
+              }
+            ]
+          },
+          {
+            "subject": "acetyl_phosphate_formation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetyl_phosphate",
+            "description": "The assigned Pta reaction forms acetyl phosphate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1742-4658.2010.07617.x",
+                "snippet": "acetyl phosphate production",
+                "notes": "Reaction identity combines substrate dependence and enzyme characterization; the reverse assay is a CoA-release readout, not independent acetyl-phosphate quantification."
+              }
+            ]
+          },
+          {
+            "subject": "acetyl_phosphate_formation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "coa",
+            "description": "Pta releases free CoA from the thioester.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1742-4658.2010.07617.x",
+                "snippet": "phosphate-dependent CoA release",
+                "notes": "Ellman-reagent absorbance directly follows the released thiol; this does not establish whole-cell CoA-pool flux."
+              }
+            ]
+          },
+          {
+            "subject": "acetate_kinase",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "acetate_kinase_activity",
+            "description": "The source-defined acetate kinase supports acetate phosphotransfer.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/S0021-9258(18)67045-0",
+                "snippet": "electrophoretic homogeneity",
+                "notes": "Abstract-only: Fox (1986) reports purified E. coli and Salmonella enzymes and phosphoryl transfer. Full Methods and exact stocks were unavailable; no exact accession or complete forward assay reconstruction is claimed."
+              }
+            ]
+          },
+          {
+            "subject": "acetate_kinase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetyl_phosphate",
+            "description": "The ATP-forming direction consumes acetyl phosphate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2020.00233",
+                "snippet": "acetyl phosphate",
+                "notes": "Established Pta/AckA pathway chemistry in Introduction/Figure 1 and native GO:0008776 defines the reversible reaction. This study provides genetics and products, not isolated AckA catalysis."
+              }
+            ]
+          },
+          {
+            "subject": "acetate_kinase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "adp",
+            "description": "ADP accepts phosphate in the represented direction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2020.00233",
+                "snippet": "ADP and inorganic",
+                "notes": "The standard reaction placement is distinct from ATP-pool measurements. No ATP formation rate or fixed sugar yield is inferred."
+              }
+            ]
+          },
+          {
+            "subject": "acetate_kinase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetate",
+            "description": "The represented acetate-kinase direction releases acetate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2020.00233",
+                "snippet": "produces acetate",
+                "notes": "MG1655 product profiles and ackA/pta mutants support pathway contribution. Residual acetate in ackA and ackA/poxB mutants precludes sole-enzyme necessity."
+              }
+            ]
+          },
+          {
+            "subject": "acetate_kinase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "atp",
+            "description": "The reaction conserves phosphoryl energy as ATP.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2020.00233",
+                "snippet": "acetate and ATP",
+                "notes": "Reaction chemistry is established background, supported by native enzyme-class identity. Celltiter-Glo measures cellular ATP pools; it is not a direct AckA flux assay."
+              }
+            ]
+          },
+          {
+            "subject": "adhe",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "acetyl_coa_to_ethanol_reduction",
+            "description": "AdhE supports the bifunctional ethanol-forming reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-020-15214-y",
+                "snippet": "functional in vitro",
+                "notes": "Purified recombinant K12 AdhE spirosome fraction shows substrate-dependent NADH turnover; associated smaller assemblies remain possible."
+              }
+            ]
+          },
+          {
+            "subject": "acetyl_coa_to_ethanol_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetyl_coa",
+            "description": "The forward AdhE assay receives acetyl-CoA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-020-15214-y",
+                "snippet": "acetyl-CoA and NADH",
+                "notes": "Acetyl-CoA/NADH assay composition supports the direction. Methods/Results differ in stated pH, so an exact pH is not asserted."
+              }
+            ]
+          },
+          {
+            "subject": "acetyl_coa_to_ethanol_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadh",
+            "description": "NADH supplies reducing equivalents.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-020-15214-y",
+                "snippet": "absorbance of NADH",
+                "notes": "Absorbance at 340 nm measures reduced-cofactor consumption; a complete cellular NAD balance is not measured."
+              }
+            ]
+          },
+          {
+            "subject": "acetyl_coa_to_ethanol_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "ethanol",
+            "description": "The aggregate AdhE reaction leads toward ethanol.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-020-15214-y",
+                "snippet": "Ethanol production",
+                "notes": "Substrate-dependent turnover, domain assignments and complementation support reaction identity. Ethanol and acetaldehyde were not independently quantified in this purified-protein assay."
+              }
+            ]
+          },
+          {
+            "subject": "acetyl_coa_to_ethanol_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "coa",
+            "description": "The acetyl-CoA reduction route releases CoA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-020-15214-y",
+                "snippet": "ethanol, NAD",
+                "notes": "Forward and reverse assay substrate sets support the bifunctional reaction assignment; CoA release is not independently quantified in the forward assay."
+              }
+            ]
+          },
+          {
+            "subject": "acetyl_coa_to_ethanol_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "nad",
+            "description": "The reduction oxidizes the nicotinamide cofactor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-020-15214-y",
+                "snippet": "enzymatic reactions",
+                "notes": "Cofactor turnover supports oxidation in the net reaction; no measured intracellular NAD pool or fixed energetic coupling is claimed."
+              }
+            ]
+          },
+          {
+            "subject": "ldha",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "pyruvate_to_d_lactate_reduction",
+            "description": "LdhA supports the fermentative reduction activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/00221287-143-1-187",
+                "snippet": "ldhA gene was",
+                "notes": "Cloning, disruption and extract assays support the assignment. Low residual activity and an unpurified preparation preclude universal exclusivity."
+              }
+            ]
+          },
+          {
+            "subject": "pyruvate_to_d_lactate_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "pyruvate",
+            "description": "Pyruvate is the carbon substrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/00221287-143-1-187",
+                "snippet": "converts pyruvate",
+                "notes": "Added pyruvate and NADH define the extract assay. This is distinct from membrane-associated lactate oxidation."
+              }
+            ]
+          },
+          {
+            "subject": "pyruvate_to_d_lactate_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadh",
+            "description": "NADH supplies reducing equivalents.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/00221287-143-1-187",
+                "snippet": "NADH-linked lactate",
+                "notes": "Absorbance at 340 nm follows cofactor consumption. Unit and incubation discrepancies in the article preclude exact rate claims here."
+              }
+            ]
+          },
+          {
+            "subject": "pyruvate_to_d_lactate_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "d_lactate",
+            "description": "The represented fermentative activity leads to D-lactate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/00221287-143-1-187",
+                "snippet": "D-lactate by means",
+                "notes": "The primary source assigns D-specific LDH using genetics, homology and prior biochemical context; its NADH assay does not itself determine chirality."
+              }
+            ]
+          },
+          {
+            "subject": "pyruvate_to_d_lactate_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "nad",
+            "description": "Pyruvate reduction oxidizes NADH.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/00221287-143-1-187",
+                "snippet": "consumes one NADH",
+                "notes": "Reaction assignment is supported by cofactor turnover; it does not establish complete cellular redox balance."
+              }
+            ]
+          },
+          {
+            "subject": "fhl_complex",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "formate_hydrogenlyase_activity",
+            "description": "FHL-1 supports formate-dependent gas formation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1407927111",
+                "snippet": "formate-dependent",
+                "notes": "Chromosomally tagged MG1655-derived complexes retain catalytic activity, with variable component retention. No fixed subunit stoichiometry is imposed."
+              }
+            ]
+          },
+          {
+            "subject": "formate_hydrogenlyase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "formate",
+            "description": "FHL-dependent gas production receives formate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.001167",
+                "snippet": "exogenous formate",
+                "notes": "Isotope-labelled formate and fdhF deletion distinguish source carbon and FHL dependence under the tested conditions."
+              }
+            ]
+          },
+          {
+            "subject": "formate_hydrogenlyase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "hydrogen",
+            "description": "The reaction generates molecular hydrogen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1407927111",
+                "snippet": "gas chromatography",
+                "notes": "Figure 3 purified-complex assays measure headspace hydrogen after formate addition. No membrane proton translocation or ATP synthesis is demonstrated."
+              }
+            ]
+          },
+          {
+            "subject": "formate_hydrogenlyase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "co2",
+            "description": "Formate carbon enters carbon dioxide.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.001167",
+                "snippet": "isotopic labelling experiments",
+                "notes": "Labelled-formate culture experiments and fdhF deletion support carbon dioxide production; the purified McDowall assay does not independently balance carbon dioxide."
+              }
+            ]
+          },
+          {
+            "subject": "phosphoenolpyruvate_carboxylase",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "reductive_succinate_branch",
+            "description": "Ppc supplies entry into the representative succinate branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.66.5.1844-1850.2000",
+                "snippet": "carboxylating enzymes",
+                "notes": "ppc-null and native-ppc complementation plus coupled extract assays support contribution. Heterologous R. etli pyc rescue is not a native E. coli route."
+              }
+            ]
+          },
+          {
+            "subject": "reductive_succinate_branch",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "pep",
+            "description": "PEP supplies the native Ppc entry route.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.66.5.1844-1850.2000",
+                "snippet": "phosphoenolpyruvate carboxylase",
+                "notes": "The pathway-level assignment combines carboxylase identity and physiology. It does not represent every downstream enzyme as directly purified."
+              }
+            ]
+          },
+          {
+            "subject": "reductive_succinate_branch",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "succinate",
+            "description": "The represented branch yields succinate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.66.5.1844-1850.2000",
+                "snippet": "Succinate formation",
+                "notes": "Fermentation HPLC supports the product. Residual succinate in ppc-null rich-medium cultures and model assumptions preclude absolute Ppc necessity or measured ATP yield."
+              }
+            ]
+          },
+          {
+            "subject": "formate_acetyltransferase_activity",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "mixed_acid_branch_network",
+            "description": "This reaction or branch contributes to the represented network.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                "snippet": "anaerobic metabolism",
+                "notes": "The K12 enzyme evidence supports placement at the pyruvate branch; cells used for extraction were grown with vigorous aeration."
+              }
+            ]
+          },
+          {
+            "subject": "acetyl_phosphate_formation",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "mixed_acid_branch_network",
+            "description": "This reaction or branch contributes to the represented network.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1742-4658.2010.07617.x",
+                "snippet": "acetate production",
+                "notes": "Pta reaction chemistry is separated from its reverse-direction acetate-assimilation complementation."
+              }
+            ]
+          },
+          {
+            "subject": "acetate_kinase_activity",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "mixed_acid_branch_network",
+            "description": "This reaction or branch contributes to the represented network.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2020.00233",
+                "snippet": "mixed acid fermentation",
+                "notes": "MG1655 anaerobic cultures and mutant product profiles support this pathway placement without demanding every product in every condition."
+              }
+            ]
+          },
+          {
+            "subject": "acetyl_coa_to_ethanol_reduction",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "mixed_acid_branch_network",
+            "description": "This reaction or branch contributes to the represented network.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-020-15214-y",
+                "snippet": "complementation assays",
+                "notes": "K12 deletion/complementation provides cellular context; exact substrain and independent product measurements remain bounded."
+              }
+            ]
+          },
+          {
+            "subject": "pyruvate_to_d_lactate_reduction",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "mixed_acid_branch_network",
+            "description": "This reaction or branch contributes to the represented network.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/00221287-143-1-187",
+                "snippet": "lactic acid from",
+                "notes": "Single ldhA disruption retains mixed-acid fermentation; the conditional pfl/ldhA double-mutant phenotype is not universal single-gene necessity."
+              }
+            ]
+          },
+          {
+            "subject": "formate_hydrogenlyase_activity",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "mixed_acid_branch_network",
+            "description": "This reaction or branch contributes to the represented network.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.001167",
+                "snippet": "FHL-1-dependent",
+                "notes": "Closed-culture conditions show conditional hydrogen generation even with headspace oxygen. Oxygen exposure is not a universal binary block."
+              }
+            ]
+          },
+          {
+            "subject": "reductive_succinate_branch",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "mixed_acid_branch_network",
+            "description": "This reaction or branch contributes to the represented network.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.66.5.1844-1850.2000",
+                "snippet": "fermentation products",
+                "notes": "Native ppc perturbations alter product distribution. Model-derived flux, carbon recovery and ATP assumptions are not new measured edges."
+              }
+            ]
+          },
+          {
+            "subject": "mixed_acid_branch_network",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "mixed_acid_fermentation_trait",
+            "description": "The represented branch network supports mixed-acid fermentation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2020.00233",
+                "snippet": "anaerobic growth",
+                "notes": "Culture products and genetic perturbations support the physiological link. A protein-family hit or a single metabolite does not establish the complete trait."
               }
             ]
           }
@@ -165678,6 +166267,27 @@
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.3389/fmicb.2021.703525 (already present on sibling ethanol_fermentation.yaml and lactic_acid_fermentation.yaml causal_graphs[0].edges[0].evidence[0]) to record-level evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-009 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T21:37:02Z",
+        "curator": "codex",
+        "action": "CURATE_MIXEDACID_REACTION_BRANCHES",
+        "changes": "Rebuilt the mixed-acid graph as 33 nodes and 41 edges separating PFL,Pta,AckA,AdhE,LdhA and FHL activities,chemically grounded inputs/products,and a bounded Ppc-associated succinate branch. Replaced the PflB protein-node GO activity grounding with InterPro IPR005949 and placed GO:0008861 on its separate function. Refreshed reviewed P09373 to entry 219/sequence 2 without claiming exact historical-stock equality. Added seven bounded primary record-evidence entries and one OPEN discussion. Removed mixed-product chemical aggregation,combined Pta/AckA,blanket oxygen inhibition,cytoplasmic-pH inference and universal enzyme necessity. Distinguished partial purification,extract and purified-protein assays,culture genetics,ATP pools,model-derived fluxes and abstract-only Fox1986 evidence. Preserved definition,hierarchy,canonical examples,graph ID,REVIEWED status and prior history. No paid research or independent scientific sign-off is claimed.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "mixedacid-preparation-and-residual-route-boundaries",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "posed_by": "codex",
+        "posed_date": "2026-12-11",
+        "prompt": "Resolve exact stocks, residual routes and quantitative energy coupling without imposing universal branch necessity.",
+        "rationale": "This representative E. coli graph combines explicitly separate experiments. Knappe (1969) measures formate and a coupled acetyl-product pool in partially purified K12 preparations, not an exact sequenced P09373 construct; activation and catalysis remain distinct. Fox (1986) is available only as the author abstract, so exact AckA preparation conditions are unresolved. AdhE assays follow cofactor turnover without independently measuring every product; Bunch (1997) uses extracts and contains unit/incubation inconsistencies, so exact rates are excluded. Gokarn (2000) flux and ATP outputs are model-derived. Zhang (2011) engineered E. coli C residual routes are not silently transferred to K12 or named as new enzymes. Extracellular pH and headspace oxygen do not establish cytoplasmic pH or purified-enzyme oxygen sensitivity. Exact Pta, AckA, AdhE, LdhA, FHL and Ppc accessions, full succinate substeps, whole-cell energy yields and other microbial lineages remain unresolved. Definition, hierarchy, canonical examples and REVIEWED status are preserved without renewed complete validation of their sources.",
+        "attaches_to": [
+          "causal_graphs#mixed_acid_fermentation_enterobacterial"
+        ]
       }
     ]
   },

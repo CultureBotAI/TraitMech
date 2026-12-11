@@ -10146,6 +10146,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/methyl_based_methanogenesis.html#methyl-based-methanogenesis-causal-graph-source-gap"
  },
  {
+  "discussion_id": "mixedacid-preparation-and-residual-route-boundaries",
+  "prompt": "Resolve exact stocks, residual routes and quantitative energy coupling without imposing universal branch necessity.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "mixed-acid fermentation",
+  "source_id": "traitmech:000027",
+  "source_file": "mixed_acid_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#mixed_acid_fermentation_enterobacterial"
+  ],
+  "rationale": "This representative E. coli graph combines explicitly separate experiments. Knappe (1969) measures formate and a coupled acetyl-product pool in partially purified K12 preparations, not an exact sequenced P09373 construct; activation and catalysis remain distinct. Fox (1986) is available only as the author abstract, so exact AckA preparation conditions are unresolved. AdhE assays follow cofactor turnover without independently measuring every product; Bunch (1997) uses extracts and contains unit/incubation inconsistencies, so exact rates are excluded. Gokarn (2000) flux and ATP outputs are model-derived. Zhang (2011) engineered E. coli C residual routes are not silently transferred to K12 or named as new enzymes. Extracellular pH and headspace oxygen do not establish cytoplasmic pH or purified-enzyme oxygen sensitivity. Exact Pta, AckA, AdhE, LdhA, FHL and Ppc accessions, full succinate substeps, whole-cell energy yields and other microbial lineages remain unresolved. Definition, hierarchy, canonical examples and REVIEWED status are preserved without renewed complete validation of their sources.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/mixed_acid_fermentation.html#mixedacid-preparation-and-residual-route-boundaries"
+ },
+ {
   "discussion_id": "nitrate-reduction-causal-graph-source-gap",
   "prompt": "Extend the representative NarGHI branch with primary evidence for native electron-transfer and energy-coupling steps and additional relevant pathways.",
   "kind": "KNOWLEDGE_GAP",
@@ -19522,9 +19541,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 979,
- "total_knowledge_gaps": 634,
- "total_source_entries": 669,
+ "total_discussions": 980,
+ "total_knowledge_gaps": 635,
+ "total_source_entries": 670,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
