@@ -9868,7 +9868,7 @@ window.searchData = [
   "source_id": "traitmech:000192",
   "source_file": "methyl_based_methanogenesis.yaml",
   "attaches_to": [],
-  "rationale": "The pinned METPO snapshot contains only obsolete METPO:1000866 Methylotrophic methanogenesis. The existing methylotrophic record is the broader reduced-one-carbon trophic type, and GO:0015948 methane biosynthetic process is exact only for the broader methanogenesis parent, so no exact active external class has yet been resolved for this methyl-substrate branch.",
+  "rationale": "The pinned METPO snapshot contains only obsolete METPO:1000866 Methylotrophic methanogenesis. The existing methylotrophic record is the broader reduced-one-carbon trophic type, and GO:0015948 methane biosynthetic process is exact only for the broader methanogenesis parent, so no exact active external class has yet been resolved for this methyl-substrate branch. Native GO:0019387 specifically denotes methanogenesis from methanol and is narrower than this record; it is not added as an exact xref.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -9877,7 +9877,7 @@ window.searchData = [
  },
  {
   "discussion_id": "methyl-based-methanogenesis-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for substrate-specific methyltransferases (MtaABC/MtmBC/MtbA/MttBC), methyl-CoM reductase (McrABG), and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the supported methanol methyl-transfer branch through Mcr, redox balance and energy conservation, and assess other methylated substrates and hydrogen-dependent methyl-reducing routes separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -9885,9 +9885,9 @@ window.searchData = [
   "source_id": "traitmech:000192",
   "source_file": "methyl_based_methanogenesis.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#methanosarcina_methanol_methyl_transfer"
   ],
-  "rationale": "The current record carries two pathway-classification snippets (DOI:10.1128/mmbr.00024-22, DOI:10.3389/fmicb.2017.01198) without enzymatic step quotes or a cited canonical example.",
+  "rationale": "Primary native biochemistry and C2A-derived genetics now support the MtaBC/MtaA coupled entry reaction, three locus-matched protein examples and a derivative-qualified methane-producing canonical example. Downstream chemistry and broader substrate/physiological routes remain unreviewed. Current MtaA1 reference sequence-start uncertainty is explicitly retained; the MtaA example is the separately tested MtaA2 isozyme.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [

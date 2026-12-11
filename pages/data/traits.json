@@ -161882,19 +161882,19 @@
         "prompt": "Resolve an exact external ontology xref for methyl-substrate methanogenesis before adding a TraitRecord xref.",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "The pinned METPO snapshot contains only obsolete METPO:1000866 Methylotrophic methanogenesis. The existing methylotrophic record is the broader reduced-one-carbon trophic type, and GO:0015948 methane biosynthetic process is exact only for the broader methanogenesis parent, so no exact active external class has yet been resolved for this methyl-substrate branch.",
+        "rationale": "The pinned METPO snapshot contains only obsolete METPO:1000866 Methylotrophic methanogenesis. The existing methylotrophic record is the broader reduced-one-carbon trophic type, and GO:0015948 methane biosynthetic process is exact only for the broader methanogenesis parent, so no exact active external class has yet been resolved for this methyl-substrate branch. Native GO:0019387 specifically denotes methanogenesis from methanol and is narrower than this record; it is not added as an exact xref.",
         "posed_by": "codex",
         "posed_date": "2026-09-14"
       },
       {
         "discussion_id": "methyl-based-methanogenesis-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for substrate-specific methyltransferases (MtaABC/MtmBC/MtbA/MttBC), methyl-CoM reductase (McrABG), and a strain-matched canonical example before constructing causal_graphs.",
+        "prompt": "Extend the supported methanol methyl-transfer branch through Mcr, redox balance and energy conservation, and assess other methylated substrates and hydrogen-dependent methyl-reducing routes separately.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#methanosarcina_methanol_methyl_transfer"
         ],
-        "rationale": "The current record carries two pathway-classification snippets (DOI:10.1128/mmbr.00024-22, DOI:10.3389/fmicb.2017.01198) without enzymatic step quotes or a cited canonical example.",
+        "rationale": "Primary native biochemistry and C2A-derived genetics now support the MtaBC/MtaA coupled entry reaction, three locus-matched protein examples and a derivative-qualified methane-producing canonical example. Downstream chemistry and broader substrate/physiological routes remain unreviewed. Current MtaA1 reference sequence-start uncertainty is explicitly retained; the MtaA example is the separately tested MtaA2 isozyme.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
@@ -161902,7 +161902,7 @@
             "reference": "DOI:10.1128/mmbr.00024-22",
             "supports": "PARTIAL",
             "snippet": "Methyl-based methanogenesis is one of three broad categories of archaeal anaerobic methanogenesis, including both the methyl dismutation (methylotrophic) pathway and the methyl-reducing (also known as hydrogen-dependent methylotrophic) pathway",
-            "explanation": "Existing record-level evidence supports the trait definition and diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme quotes and strain-matched UniProtKB protein accessions needed for a connected causal graph."
+            "explanation": "The inherited overview supports broad trait scope. New entry-reaction edges have primary biochemical/genetic evidence, while terminal methane chemistry and other methyl-based routes remain OPEN."
           }
         ]
       }
@@ -161921,6 +161921,294 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (methyl-based-methanogenesis-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T07:44:09Z",
+        "curator": "codex",
+        "action": "CURATE_METHANOSARCINA_METHANOL_ENTRY_BRANCH",
+        "changes": "Added nine nodes and eight primary-evidenced edges for the MtaBC/MtaA coupled methanol-to-coenzyme M reaction. Distinguished native Fusaro purification from C2A-derived genetic complementation, thiol assays and methane measurements. Added three locus-matched unreviewed reference-protein examples and a derivative-qualified canonical example; used inducible MtaA2 rather than the MtaA1 sequence with a questioned start annotation. Checked exact native chemical/family identities and retained explicit labels for broader-domain, partial-function and mismatched-complex candidates. Mcr, redox/energy coupling, other methyl substrates and hydrogen-dependent methyl reduction remain OPEN. Identity, definition, parent and PROPOSED status preserved.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "methanosarcina_methanol_methyl_transfer",
+        "title": "Methanosarcina methanol entry into methyl-based methanogenesis",
+        "description": "Native MtaBC/MtaA coupled chemistry linked to complementary C2A genetic and methane-production evidence.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Fusaro DSM804 native purification and C2A-derived engineered genetic studies are distinct experimental systems. Protein examples identify C2A genome references, not exact purified Fusaro proteins or sequence-certified experimental stocks. This branch ends at methyl-CoM: terminal Mcr chemistry, methyl oxidation/redox balance, energy conservation, methylamines/methylthiols and hydrogen-dependent methyl-reducing routes remain OPEN. No stable MtaABC heterotrimer, fixed MT1 stoichiometry, autonomous-subunit activity or specific RNA-decay mechanism is claimed.",
+        "nodes": [
+          {
+            "node_id": "methyl_mtab",
+            "label": "methanol methyltransferase MtaB",
+            "node_type": "GENE_OR_PROTEIN",
+            "gene_symbols": [
+              "mtaB1"
+            ],
+            "description": "Taxon-agnostic functional protein class. Native Fusaro biochemical evidence and independent C2A-derived genetic complementation are distinguished; the reference accession is an organism-specific example.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:F1SVL6",
+                "protein_label": "methanol methyltransferase MtaB example mtaB1",
+                "gene_symbol": "mtaB1",
+                "taxon_id": "NCBITaxon:188937",
+                "taxon_label": "Methanosarcina acetivorans (strain ATCC 35395 / DSM 2834 / JCM 12185 / C2A)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000002487",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 54,
+                "sequence_version": 1,
+                "role": "C2A MtaB1 participates in the tested methanol-specific module. Artificially expressed combinations do not establish isolated-subunit sufficiency. Native reference locus MA_0455 and genome assembly membership were checked. UniProt protein existence is 4: Predicted. This identifies a genome reference, not a certified exact sequence of every engineered stock or purified preparation.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.00947-09",
+                    "snippet": "fully functional methanol-dependent MT1/MT2 isozyme subunit",
+                    "notes": "Tables1\u20134, Figures1\u20133 and Methods: artificial-expression C/B/A combinations restore methanol growth and coupled activity in C2A-derived deletion backgrounds. Unequal protein abundance prevents intrinsic-kinetic comparisons. Native locus and entry identity are checked separately."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR021079"
+          },
+          {
+            "node_id": "methyl_mtac",
+            "label": "methanol corrinoid protein MtaC",
+            "node_type": "GENE_OR_PROTEIN",
+            "gene_symbols": [
+              "mtaC1"
+            ],
+            "description": "Taxon-agnostic functional protein class. Native Fusaro biochemical evidence and independent C2A-derived genetic complementation are distinguished; the reference accession is an organism-specific example.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:F1SVM3",
+                "protein_label": "methanol corrinoid protein MtaC example mtaC1",
+                "gene_symbol": "mtaC1",
+                "taxon_id": "NCBITaxon:188937",
+                "taxon_label": "Methanosarcina acetivorans (strain ATCC 35395 / DSM 2834 / JCM 12185 / C2A)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000002487",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 72,
+                "sequence_version": 1,
+                "role": "C2A MtaC1 supplies the corrinoid-protein component of the tested module. The native UniProt submitted name is broader than the role established by the locus-matched genetic study. Native reference locus MA_0456 and genome assembly membership were checked. UniProt protein existence is 3: Inferred from homology. This identifies a genome reference, not a certified exact sequence of every engineered stock or purified preparation.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.00947-09",
+                    "snippet": "fully functional methanol-dependent MT1/MT2 isozyme subunit",
+                    "notes": "Tables1\u20134, Figures1\u20133 and Methods: artificial-expression C/B/A combinations restore methanol growth and coupled activity in C2A-derived deletion backgrounds. Unequal protein abundance prevents intrinsic-kinetic comparisons. Native locus and entry identity are checked separately."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR012741 is a corrinoid-protein domain spanning different methyltransferase systems; it is not an exact whole-protein methanol-specific MtaC identity. Retain the source-defined protein class without claiming exhaustive ontology absence."
+          },
+          {
+            "node_id": "methyl_mtaa",
+            "label": "methanol-specific corrinoid coenzyme M methyltransferase MtaA",
+            "node_type": "GENE_OR_PROTEIN",
+            "gene_symbols": [
+              "mtaA1",
+              "mtaA2"
+            ],
+            "description": "Taxon-agnostic functional protein class. Native Fusaro biochemical evidence and independent C2A-derived genetic complementation are distinguished; the reference accession is an organism-specific example.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q8TQC9",
+                "protein_label": "methanol-specific corrinoid coenzyme M methyltransferase MtaA example mtaA2",
+                "gene_symbol": "mtaA2",
+                "taxon_id": "NCBITaxon:188937",
+                "taxon_label": "Methanosarcina acetivorans (strain ATCC 35395 / DSM 2834 / JCM 12185 / C2A)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000002487",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 110,
+                "sequence_version": 1,
+                "role": "The MA_1615 locus is named cmtM in the native entry and mtaA2 in the primary studies. Induced MtaA2 combinations support growth and activity in the all-mta deletion background. This does not show that native low-expression mtaA2 replaces mtaA1 under the2008 conditions. The342-residue Q8THX9 MtaA1 candidate is not used because that paper favors a shorter internal start. Native reference locus MA_1615 and genome assembly membership were checked. UniProt protein existence is 4: Predicted. This identifies a genome reference, not a certified exact sequence of every engineered stock or purified preparation.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.00947-09",
+                    "snippet": "fully functional methanol-dependent MT1/MT2 isozyme subunit",
+                    "notes": "Tables1\u20134, Figures1\u20133 and Methods: artificial-expression C/B/A combinations restore methanol growth and coupled activity in C2A-derived deletion backgrounds. Unequal protein abundance prevents intrinsic-kinetic comparisons. Native locus and entry identity are checked separately."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR006360 is a domain shared with other methanogenic methyltransferases and bacterial CmuA. GO1990088 is a catalytic function, not the protein identity. Neither is used as an exact whole-protein grounding."
+          },
+          {
+            "node_id": "methyl_mt1_complex",
+            "label": "methanol methyltransferase MtaBC assembly",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO0043853 specifies a heterotrimer containing MtaA, MtaB and MtaC; the represented native MtaBC assembly is different. Its subunit stoichiometry is not fixed by the selected purification study. No individual accession stands for the assembly.",
+            "description": "Native Fusaro DSM804 MT1 contains MtaB and corrinoid-bearing MtaC, identified by purification, gels and peptide sequencing. The proposed2B:1C ratio is tentative and is not encoded. MtaA is a separately supplied coupling enzyme, not asserted to be a stable constituent."
+          },
+          {
+            "node_id": "methyl_coupled_transfer",
+            "label": "MtaBC/MtaA-dependent methanol-to-coenzyme M methyl transfer",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The represented coupled reaction spans the individual activities GO0047152 and GO1990088; neither alone is an exact equivalent. The whole reaction is kept as a source-bounded functional label.",
+            "description": "Coupled methyl transfer from methanol to coenzyme M via the corrinoid-containing MT1 system and MtaA. Purified native Fusaro MtaBC plus excess recombinant MtaA supports this reaction; C2A crude-extract thiol-consumption assays provide complementary module evidence. Assay reductant, ATP stimulation and corrinoid oxidation state are conditional requirements, not separate physiological activation or energy-conservation claims."
+          },
+          {
+            "node_id": "methyl_methanol",
+            "label": "methanol",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:17790",
+            "description": "Methyl donor supplied in the characterized coupled reaction."
+          },
+          {
+            "node_id": "methyl_com",
+            "label": "coenzyme M(1-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:58319",
+            "description": "Coenzyme M thiol acceptor represented by its standard monoanion identity; exact assay protonation was not independently measured."
+          },
+          {
+            "node_id": "methyl_methyl_com",
+            "label": "methyl-CoM(1-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:58286",
+            "description": "Methylated coenzyme M output represented by its standard monoanion identity. Coupled thiol-consumption assays infer methylation; they are not direct mass-spectrometric product or net methane-flux measurements."
+          },
+          {
+            "node_id": "methyl_methanogenesis_trait",
+            "label": "methyl-based methanogenesis",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000192",
+            "description": "The broader organismal trait includes both methyl dismutation and hydrogen-dependent methyl reduction. This graph covers the methanol-entry branch established in Methanosarcina, not all substrates or complete methane formation."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "methyl_mtab",
+            "predicate": "part of",
+            "predicate_id": "BFO:0000050",
+            "object": "methyl_mt1_complex",
+            "description": "This subunit belongs to the purified native MT1 assembly.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.t01-1-00670.x",
+                "snippet": "MtaB and MtaC",
+                "notes": "Native pages672\u2013675, Figure1 and Table2 identify the two subunit types by gels, peptide sequences and gene cloning. MtaC retains the corrinoid chromophore. Apparent native mass and anomalous gel filtration do not resolve exact stoichiometry; the native protein is Fusaro, not the C2A reference example."
+              }
+            ]
+          },
+          {
+            "subject": "methyl_mtac",
+            "predicate": "part of",
+            "predicate_id": "BFO:0000050",
+            "object": "methyl_mt1_complex",
+            "description": "This subunit belongs to the purified native MT1 assembly.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.t01-1-00670.x",
+                "snippet": "MtaB and MtaC",
+                "notes": "Native pages672\u2013675, Figure1 and Table2 identify the two subunit types by gels, peptide sequences and gene cloning. MtaC retains the corrinoid chromophore. Apparent native mass and anomalous gel filtration do not resolve exact stoichiometry; the native protein is Fusaro, not the C2A reference example."
+              }
+            ]
+          },
+          {
+            "subject": "methyl_mt1_complex",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "methyl_coupled_transfer",
+            "description": "MT1 supplies the methanol/corrinoid portion of the coupled methyl-transfer activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.t01-1-00670.x",
+                "snippet": "methyl-coenzyme M formation",
+                "notes": "Pages671\u2013673: native MT1 activity is measured with excess recombinant MT2, TiIII citrate, coenzymeM and methanol. This is coupled activity, not autonomous CoM methylation by MtaBC or a complete methane-forming pathway."
+              }
+            ]
+          },
+          {
+            "subject": "methyl_mtaa",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "methyl_coupled_transfer",
+            "description": "MtaA supplies the MT2 portion when partnered with the methanol-specific MT1 system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.t01-1-00670.x",
+                "snippet": "presence of excess MT2",
+                "notes": "The coupled assay uses recombinant MtaA/MT2 with native MtaBC. Its readout is free-thiol consumption, not isolated MtaA catalysis from methanol. Opulencia2009 separately tests C2A MtaA1/A2 combinations under induction; native expression and intrinsic kinetics remain distinct."
+              }
+            ]
+          },
+          {
+            "subject": "methyl_coupled_transfer",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "methyl_methanol",
+            "description": "Methanol supplies the methyl group for the characterized coupled reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.t01-1-00670.x",
+                "snippet": "methanol and coenzyme M",
+                "notes": "Native page671 assay definition and page673 catalytic results identify the supplied substrates. The assay uses100mM methanol and artificial reducing conditions; this is not an in-vivo rate or proof of H2-dependent methyl-reducing methanogenesis."
+              }
+            ]
+          },
+          {
+            "subject": "methyl_coupled_transfer",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "methyl_com",
+            "description": "Coenzyme M supplies the thiol acceptor in the coupled assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.t01-1-00670.x",
+                "snippet": "coenzyme M methylation",
+                "notes": "Native page671 follows coenzymeM thiol consumption in the MT1/MT2 assay. This substrate requirement is distinct from the separate artificial free-cobalamin experiment."
+              }
+            ]
+          },
+          {
+            "subject": "methyl_coupled_transfer",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "methyl_methyl_com",
+            "description": "The characterized coupled methyl-transfer reaction forms methyl-coenzyme M.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.t01-1-00670.x",
+                "snippet": "methyl-coenzyme M",
+                "notes": "Native pages671\u2013673 define and assay the coupled reaction. Product assignment is based on the established coupled thiol assay; the paper reports direct spectral/HPLC follow-up for free-cobalamin methylation, not direct methyl-CoM mass spectrometry. Water/protons and internal corrinoid states are contextual, not a balanced reaction specification."
+              }
+            ]
+          },
+          {
+            "subject": "methyl_coupled_transfer",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "methyl_methanogenesis_trait",
+            "description": "This methanol-entry module contributes to methanol-based methanogenic growth in the tested C2A-derived backgrounds.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.2005.04616.x",
+                "snippet": "strains lacking all three did not",
+                "notes": "Summary and native growth/lysate results: any one mtaCB operon permits methanol growth, whereas loss of all three prevents it. The non-growing triple mutant was not tested for induced enzyme activity. Substrate-switch lags and acclimation do not establish intrinsically inferior isozyme kinetics."
+              },
+              {
+                "reference": "DOI:10.1128/JB.00947-09",
+                "snippet": "methane production",
+                "notes": "Synthetic C/B/A combinations restore methanol growth, coupled activity and resting-cell methane production under induced expression. Table2 measures methane separately from growth and thiol consumption. This joint-module contribution is not sufficiency of one subunit, universal native isozyme necessity or a complete dismutation/redox/ATP mechanism."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:188937",
+        "taxon_label": "Methanosarcina acetivorans (strain ATCC 35395 / DSM 2834 / JCM 12185 / C2A)",
+        "reference": "DOI:10.1128/JB.00117-08",
+        "note": "C2A reference lineage represented by engineered WWM1-derived controls and mutants. Methanol-grown washed resting cells produce methane measured by calibrated headspace gas chromatography and protein normalization; native mtaA1 deletion prevents methanol growth under the tested conditions, so those non-growing cells were not scored as zero methane activity. Induced mtaA2 rescue in the2009 study is a separate condition. This does not certify an unmodified stock sequence or hydrogen-dependent methyl reduction."
       }
     ]
   },
