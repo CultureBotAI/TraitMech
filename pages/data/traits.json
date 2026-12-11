@@ -159941,6 +159941,21 @@
       {
         "reference": "DOI:10.1099/mic.0.045344-0",
         "notes": "Hedrich, Schlomann & Johnson review the iron-oxidizing proteobacteria and their energy metabolism."
+      },
+      {
+        "reference": "DOI:10.1074/jbc.M802496200",
+        "snippet": "supercomplex",
+        "notes": "Castelle2008 main biochemical experiments support Fe(II)-dependent oxygen consumption, Cyc2 heme reduction and component association. Tables1\u20132 identify database references with partial peptide coverage; the experimental strain is not explicitly named. This does not establish a fixed subunit stoichiometry, the complete uphill branch or ATP yield."
+      },
+      {
+        "reference": "DOI:10.1128/mBio.01074-21",
+        "snippet": "heterologous expression",
+        "notes": "Keffer2021 main journal article and Figures1\u20139 distinguish enriched recombinant PV1 Cyc2 electron acceptance from native physiology. Expression replaces the native leader and adds tags; structure and downstream transfer are models. Published supplements and the complete engineered construct are outside the assessed scope."
+      },
+      {
+        "reference": "DOI:10.1371/journal.pone.0000667",
+        "snippet": "Fe-Oxidizing",
+        "notes": "Emerson2007 growth, morphology, phenotype and corresponding methods/Figures1\u20132 establish PV1 iron-dependent growth under marine microaerobic conditions. FeS/Fe0 gradient preparations, operational ferrous substrates and ferric oxyhydroxide stalks are not interchangeable free-ion species; no direct metallic-iron enzyme activity is inferred."
       }
     ],
     "canonical_examples": [
@@ -159951,271 +159966,349 @@
         "reference": "PMID:22815442"
       },
       {
-        "taxon_id": "NCBITaxon:243159",
-        "taxon_label": "Acidithiobacillus ferrooxidans ATCC 23270",
-        "note": "Reference acidophilic iron oxidizer in which the Cyc2-containing trans-envelope supercomplex was purified and shown to carry iron-oxidase activity.",
-        "reference": "DOI:10.1074/jbc.M802496200"
+        "taxon_id": "NCBITaxon:314345",
+        "taxon_label": "Mariprofundus ferrooxydans PV-1",
+        "note": "PV1 grows in marine-salt gradient cultures supplied with iron and CO2/bicarbonate under limited oxygen. Direct cell counts increase in the iron treatments relative to an agarose/no-FeS control. This native growth evidence does not identify Cyc2 as genetically necessary or establish its complete downstream chain.",
+        "reference": "DOI:10.1371/journal.pone.0000667"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "iron_oxidation_ferrous_to_ferric",
-        "title": "Ferrous iron oxidation for energy",
-        "description": "Evidence-backed causal sketch linking the iron-oxidation trait to oxidation of ferrous iron to ferric iron for energy conservation.",
+        "title": "Iron-dependent growth and bounded Cyc2-associated chemistry",
+        "description": "Representative native PV1 growth,separate recombinant/acidophile Cyc2 entry assays,and acidophile Fe(II)-dependent O2 reduction. Shared labels connect chemical roles without merging taxa into one complete chain.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "This is a cross-taxon iron-oxidation graph. The A. ferrooxidans Cyc2 example supports the acidophilic Cyc2 branch; cbb3, bd, and multiheme proteins represent lineage- and condition-specific alternatives and are not universal markers.",
+        "scope_notes": "Native growth,engineered protein activity and detergent-isolated complex activity are distinct evidence contexts. Cyc1 is a verified original-reference component example; original stock identity and the two Cyc2 entries remain explicitly bounded. No universal Cyc2 function,native knockout necessity,complete carrier route,uphill flux,ATP/proton stoichiometry or direct Fe0 enzyme activity is asserted. Other iron-oxidation lineages remain outside this representative graph; the inherited Leptospirillum occurrence example and broad definition were not re-reviewed here.",
         "nodes": [
           {
             "node_id": "iron_oxidation_trait",
             "label": "iron oxidation",
             "node_type": "TRAIT",
             "grounding": "traitmech:000107",
-            "description": "Capacity to oxidize Fe(II) to Fe(III) for energy."
+            "description": "Energy-conserving iron oxidation; the native growth branch here is a representative marine PV1 experiment."
           },
           {
-            "node_id": "ferrous_iron",
-            "label": "ferrous iron",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:29033",
-            "description": "Fe(2+) electron-donor substrate."
+            "node_id": "pv1_iron_dependent_growth",
+            "label": "PV1 iron-dependent microaerobic growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Native PV1 growth in marine iron-gradient cultures with CO2/bicarbonate and limited oxygen. Different iron sources support the phenotype without establishing direct Fe0 oxidation by Cyc2."
           },
           {
-            "node_id": "ferric_iron",
-            "label": "ferric iron",
+            "node_id": "assayed_ferrous_iron_pool",
+            "label": "assayed ferrous iron pool",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:29034",
-            "description": "Fe(3+) oxidized product."
+            "description": "Operational Fe(II) donor pool supplied from iron-gradient preparations or sulfate/citrate assays as specified on each edge. Not an exact free-Fe2+ chemical species,identical speciation across experiments,or a direct metallic-iron enzyme substrate."
+          },
+          {
+            "node_id": "iron_oxidation_dioxygen",
+            "label": "dioxygen",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15379",
+            "description": "O2 is required in the representative growth branch and consumed in the acidophile preparation assay; it is not directly tested as the recombinant Cyc2 electron acceptor."
+          },
+          {
+            "node_id": "pv1_ferric_oxyhydroxide_stalks",
+            "label": "PV1 ferric oxyhydroxide stalk material",
+            "node_type": "CHEMICAL",
+            "description": "Iron-rich stalk material associated with PV1 growth; microscopy,reported EDX and oxalate dissolution support poorly crystalline Fe oxyhydroxide. Not one crystallographically established phase or a measured free-Fe3+ pool."
           },
           {
             "node_id": "cyc2",
             "label": "Cyc2",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Outer-membrane cytochrome c that extracts electrons from extracellular Fe(II); the central iron oxidase across many FeOB.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Cyc2 homologs fall into functionally heterogeneous phylogenetic clusters, and no exact checked GO or InterPro term distinguishes the experimentally supported iron-oxidase class represented here.",
+            "grounding_notes": "Named Cyc2 protein with separate assayed acidophile and PV1 activities. No exact whole-protein family term was verified in the bounded GO search; ferroxidase activity GO:0004322 entails a complete O2-dependent reaction and is not assigned to heme electron acceptance. Homolog clusters are not universally functionally interchangeable.",
+            "description": "Cyc2 heme accepts Fe(II)-derived electrons in the two specified preparations. Historical O33823 and PV1 A0A0H3ZGZ2 references match their original complete CDSs,but both are unreviewed PE4 without a verified proteome/experimental-structure route; they are retained as source identities rather than misdeclared compliant protein examples. B7JAQ7 is a different strain reference."
+          },
+          {
+            "node_id": "cyc1",
+            "label": "cytochrome Cyc1",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Named diheme cytochrome component; no exact checked whole-protein family or complex identifier is assigned. The native UniProt accession is an organism-specific example only.",
+            "gene_symbols": [
+              "cyc1"
+            ],
+            "description": "Cyc1 component identified in the acidophile iron-oxidizing preparation. Association is represented without assigning unmeasured complete directional transfer kinetics.",
             "protein_examples": [
               {
-                "uniprot_id": "UniProtKB:B7JAQ7",
-                "protein_label": "Cytochrome c",
-                "gene_symbol": "cyc2",
-                "taxon_id": "NCBITaxon:243159",
-                "taxon_label": "Acidithiobacillus ferrooxidans ATCC 23270",
-                "entry_status": "UNREVIEWED",
-                "proteome_id": "UP000001362",
-                "retrieved_on": "2026-08-24",
-                "entry_version": 60,
-                "sequence_version": 1,
-                "role": "Outer-membrane Cyc2 component of the iron-oxidizing/O2-reducing supercomplex in A. ferrooxidans ATCC 23270.",
+                "uniprot_id": "UniProtKB:P74917",
+                "protein_label": "Cytochrome c-552",
+                "gene_symbol": "cyc1",
+                "taxon_id": "NCBITaxon:1232575",
+                "taxon_label": "Acidithiobacillus ferridurans",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 126,
+                "sequence_version": 2,
+                "role": "Cyc1 reference corresponding to Castelle Table1 GI3282058 and the complete AJ006456.2 cyc1 CDS. This supports the identified component of the assayed acidophile preparation, not an authenticated whole experimental stock or an independently measured complete electron-transfer route. Current native taxonomy and historical nomenclature are retained in the source manifest.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1074/jbc.M802496200",
-                    "snippet": "outer membrane-bound cytochrome c Cyc2 was purified",
-                    "notes": "The primary biochemical study reports iron-oxidase activity and electron transfer through Cyc2 in the isolated trans-envelope supercomplex; UniProtKB B7JAQ7 is the strain's cyc2 reference-proteome entry."
+                    "snippet": "3282058",
+                    "notes": "Table1 Cyc1 row gives the original database reference,25.7% coverage and five peptides. Native original/current/full-CDS comparison verifies the reference identity. Table2 uses a different Cyc1 GI,not separately resolved here. Figures1/5 and immunoprecipitation support component association; partial MS coverage is not full-stock sequencing."
                   }
                 ]
               }
             ]
           },
           {
-            "node_id": "cbb3_oxidase",
-            "label": "cbb3-type terminal oxidase",
+            "node_id": "acidophile_iron_oxidizing_preparation",
+            "label": "acidophile iron-oxidizing and oxygen-reducing preparation",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "High-oxygen-affinity terminal oxidase used by FeOB.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This label denotes a multisubunit cbb3 terminal-oxidase complex across FeOB lineages; exact subunit composition and taxon are not fixed here."
+            "grounding_notes": "Source-defined associated membrane/periplasmic protein preparation with heterogeneous bands; no exact fixed-stoichiometry complex identity was verified.",
+            "description": "Castelle2008 detergent-isolated preparation contains Cyc2,Cyc1,oxidase and other associated proteins. Different purification/electrophoresis conditions alter detected composition; two approximately300kDa bands are not a universal fixed assembly."
           },
           {
-            "node_id": "bd_oxidase",
-            "label": "cytochrome bd-type terminal oxidase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "High-oxygen-affinity terminal oxidase used by FeOB.",
+            "node_id": "feii_dependent_oxygen_consumption",
+            "label": "Fe(II)-dependent oxygen consumption",
+            "node_type": "MOLECULAR_FUNCTION",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This label denotes a multisubunit cytochrome-bd terminal oxidase across lineages; the graph does not identify a specific complex composition."
+            "grounding_notes": "Activity bounded by the directly assessed preparation and readout; no exact ontology identity is asserted beyond those observations.",
+            "description": "Overall activity of the acidophile preparation at pH5 with28mM FeSO4. Nonenzymatic background is subtracted; no exact proton,ATP or complete Fe(III) mass-balance yield is inferred."
           },
           {
-            "node_id": "microaerobic_conditions",
-            "label": "microaerobic conditions",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Low-oxygen environmental niche favored by FeOB."
-          },
-          {
-            "node_id": "low_oxygen_organic_rich",
-            "label": "low-oxygen organic-rich niche",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Low-O2, organic-rich environmental niche."
-          },
-          {
-            "node_id": "nitrite_no",
-            "label": "nitrite and nitric oxide",
-            "node_type": "CHEMICAL",
-            "description": "Reactive nitrogen species that bind hemes and abiotically oxidize Fe(II)."
-          },
-          {
-            "node_id": "enzymatic_iron_oxidation",
-            "label": "enzymatic iron oxidation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Biological Fe(II) oxidation catalyzed by cytochromes."
-          },
-          {
-            "node_id": "multiheme_cytochromes",
-            "label": "multiheme c-type cytochromes",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "FeOB-enriched multiheme cytochromes conducting electrons across long distances and wide redox-potential ranges.",
+            "node_id": "acidophile_cyc2_electron_acceptance",
+            "label": "acidophile Cyc2 electron acceptance from Fe(II)",
+            "node_type": "MOLECULAR_FUNCTION",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Multiheme c-type cytochromes comprise many non-equivalent families and heme architectures; the cited graph claim does not resolve one exact family."
+            "grounding_notes": "Activity bounded by the directly assessed preparation and readout; no exact ontology identity is asserted beyond those observations.",
+            "description": "Loss of the enriched Cyc2 oxidized-heme EPR signal after FeSO4 addition. This is a measured entry step,not an independently complete O2-reduction or energy-conservation reaction."
           },
           {
-            "node_id": "extracellular_electron_transfer",
-            "label": "extracellular electron transfer",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Electron transfer across minerals and long distances, expanding usable iron substrates."
+            "node_id": "pv1_cyc2_electron_acceptance",
+            "label": "PV1 Cyc2 electron acceptance from Fe(II)",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Activity bounded by the directly assessed preparation and readout; no exact ontology identity is asserted beyond those observations.",
+            "description": "Spectral reduction of enriched recombinant PV1 Cyc2 by Fe(II)-citrate at pH6.3. The protein is expressed in E.coli with a replaced leader and tags; this is not a native-growth or Fe(III)-mass-balance assay."
           }
         ],
         "edges": [
           {
-            "subject": "iron_oxidation_trait",
-            "predicate": "oxidizes",
-            "object": "ferrous_iron",
-            "description": "Iron oxidizers oxidize ferrous iron as an electron donor.",
+            "subject": "pv1_iron_dependent_growth",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "assayed_ferrous_iron_pool",
+            "description": "The iron-supported growth condition supplies a ferrous donor pool.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev.micro.112408.134208",
-                "notes": "Emerson et al. review iron-oxidizing bacteria that use Fe(II) for energy."
+                "reference": "DOI:10.1371/journal.pone.0000667",
+                "snippet": "ferrous iron",
+                "notes": "Emerson2007 growth characteristics,taxon description and growth/phenotypic methods; Figure1 direct counts compare FeS/Fe0 gradient preparations with agarose/no-FeS control. Marine salts,CO2/bicarbonate and low oxygen are part of the culture context. Duplicate-sample errors have no named statistic; neither direct ATP yield nor native Cyc2 necessity is measured."
               }
-            ],
-            "predicate_id": "METPO:2007803"
+            ]
+          },
+          {
+            "subject": "pv1_iron_dependent_growth",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "iron_oxidation_dioxygen",
+            "description": "Dioxygen is required for the represented microaerobic growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0000667",
+                "snippet": "oxygen dependent",
+                "notes": "Emerson2007 growth characteristics,taxon description and growth/phenotypic methods; Figure1 direct counts compare FeS/Fe0 gradient preparations with agarose/no-FeS control. Marine salts,CO2/bicarbonate and low oxygen are part of the culture context. Duplicate-sample errors have no named statistic; neither direct ATP yield nor native Cyc2 necessity is measured."
+              }
+            ]
+          },
+          {
+            "subject": "pv1_iron_dependent_growth",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "pv1_ferric_oxyhydroxide_stalks",
+            "description": "Growing PV1 produces iron-rich oxyhydroxide stalk material.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0000667",
+                "snippet": "Fe-oxyhydroxide",
+                "notes": "Emerson2007 morphology,Figure2 and electron-microscopy methods. Cells occur at stalk ends; EDX Fe is reported data-not-shown and rapid oxalate dissolution supports poorly crystalline Fe oxyhydroxide. This is not unique mineral-phase identification or a direct free-Fe3+ mass balance."
+              }
+            ]
+          },
+          {
+            "subject": "pv1_iron_dependent_growth",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "iron_oxidation_trait",
+            "description": "Iron-dependent growth supports the organismal iron-oxidation phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0000667",
+                "snippet": "direct counts",
+                "notes": "Emerson2007 growth characteristics,taxon description and growth/phenotypic methods; Figure1 direct counts compare FeS/Fe0 gradient preparations with agarose/no-FeS control. Marine salts,CO2/bicarbonate and low oxygen are part of the culture context. Duplicate-sample errors have no named statistic; neither direct ATP yield nor native Cyc2 necessity is measured."
+              }
+            ]
           },
           {
             "subject": "iron_oxidation_trait",
-            "predicate": "produces",
-            "object": "ferric_iron",
-            "description": "Ferrous-iron oxidation yields ferric iron.",
+            "predicate": "has electron donor",
+            "predicate_id": "METPO:2007701",
+            "object": "assayed_ferrous_iron_pool",
+            "description": "Fe(II) supplies electrons in this representative growth branch.",
             "evidence": [
               {
-                "reference": "DOI:10.1099/mic.0.045344-0",
-                "notes": "Hedrich et al. describe Fe(II) to Fe(III) oxidation by iron-oxidizing proteobacteria."
+                "reference": "DOI:10.1371/journal.pone.0000667",
+                "snippet": "sole energy source",
+                "notes": "Emerson2007 growth characteristics,taxon description and growth/phenotypic methods; Figure1 direct counts compare FeS/Fe0 gradient preparations with agarose/no-FeS control. Marine salts,CO2/bicarbonate and low oxygen are part of the culture context. Duplicate-sample errors have no named statistic; neither direct ATP yield nor native Cyc2 necessity is measured."
               }
-            ],
-            "predicate_id": "METPO:2007800"
+            ]
+          },
+          {
+            "subject": "iron_oxidation_trait",
+            "predicate": "has electron acceptor",
+            "predicate_id": "METPO:2007702",
+            "object": "iron_oxidation_dioxygen",
+            "description": "Oxygen is the respiratory acceptor in the represented native branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0000667",
+                "snippet": "oxygen dependent",
+                "notes": "Emerson2007 growth characteristics,taxon description and growth/phenotypic methods; Figure1 direct counts compare FeS/Fe0 gradient preparations with agarose/no-FeS control. Marine salts,CO2/bicarbonate and low oxygen are part of the culture context. Duplicate-sample errors have no named statistic; neither direct ATP yield nor native Cyc2 necessity is measured."
+              }
+            ]
           },
           {
             "subject": "cyc2",
-            "predicate": "oxidizes",
-            "object": "ferrous_iron",
-            "description": "The outer-membrane cytochrome Cyc2 extracts electrons from extracellular Fe(II).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mSystems.00720-23",
-                "notes": "\"electrons are initially extracted from extracellular Fe(II) by the outer membrane cytochrome c Cyc2\"; Cyc2 also validated in neutrophiles."
-              }
-            ],
-            "predicate_id": "METPO:2007803"
-          },
-          {
-            "subject": "cbb3_oxidase",
-            "predicate": "supports growth in",
-            "object": "microaerobic_conditions",
-            "description": "High-O2-affinity cbb3 oxidase enables FeOB growth under microaerobic conditions.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/AEM.00599-24",
-                "notes": "\"These terminal oxidases have high affinity for oxygen and therefore are widely understood to be used under microaerobic conditions\"; consistent with FeOB ecology."
-              }
-            ]
-          },
-          {
-            "subject": "bd_oxidase",
-            "predicate": "supports growth in",
-            "object": "low_oxygen_organic_rich",
-            "description": "High-O2-affinity cytochrome bd oxidase supports FeOB growth in low-oxygen, organic-rich niches.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mSystems.00038-23",
-                "notes": "\"cytochrome bd-type oxidases have a high affinity for oxygen ... can be more highly expressed ... under low-oxygen, organic-rich conditions\"."
-              }
-            ]
-          },
-          {
-            "subject": "nitrite_no",
-            "predicate": "negatively regulates",
-            "object": "enzymatic_iron_oxidation",
-            "description": "Nitrite and NO bind hemes inhibiting cytochromes and abiotically oxidize Fe(II), competing with enzymatic iron oxidation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mSystems.00038-23",
-                "notes": "\"they bind to hemes, inhibiting the activity of cytochromes, and also directly oxidize Fe(II), thus competing with enzymatic iron oxidation\"."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "multiheme_cytochromes",
             "predicate": "enables",
-            "object": "extracellular_electron_transfer",
-            "description": "FeOB multiheme cytochromes conduct electrons across long distances and broad redox potentials, enabling extracellular electron transfer.",
+            "predicate_id": "RO:0002327",
+            "object": "pv1_cyc2_electron_acceptance",
+            "description": "The enriched recombinant PV1 Cyc2 preparation accepts Fe(II)-derived electrons.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mSystems.00038-23",
-                "notes": "\"MHCs efficiently conduct electrons across longer distances and function across a wide range of redox potentials ... which can expand the range of usable iron substrates\"."
+                "reference": "DOI:10.1128/mBio.01074-21",
+                "snippet": "can accept electrons from Fe(II)",
+                "notes": "Keffer2021 Methods and Figures2\u20136: E.coli C41 heterologous Cyc2 with OmpA leader/tags and pEC86* heme maturation. Membrane/porin controls and MS support identity; enrichment is not full purification. Fe(II)-citrate induces reduced-heme spectral peaks. No native downstream carrier,complete engineered sequence,genetic necessity,Fe(III) mass balance or ATP yield is established."
               }
-            ],
-            "predicate_id": "RO:0002327"
+            ]
           },
           {
-            "subject": "cbb3_oxidase",
+            "subject": "pv1_cyc2_electron_acceptance",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "assayed_ferrous_iron_pool",
+            "description": "Fe(II)-citrate supplies the electrons in the recombinant assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mBio.01074-21",
+                "snippet": "ferrous citrate",
+                "notes": "Keffer2021 Methods and Figures2\u20136: E.coli C41 heterologous Cyc2 with OmpA leader/tags and pEC86* heme maturation. Membrane/porin controls and MS support identity; enrichment is not full purification. Fe(II)-citrate induces reduced-heme spectral peaks. No native downstream carrier,complete engineered sequence,genetic necessity,Fe(III) mass balance or ATP yield is established."
+              }
+            ]
+          },
+          {
+            "subject": "acidophile_iron_oxidizing_preparation",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "feii_dependent_oxygen_consumption",
+            "description": "The isolated acidophile preparation supports Fe(II)-dependent oxygen consumption.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M802496200",
+                "snippet": "iron oxidase",
+                "notes": "Castelle2008 Iron Oxidase Activity methods and Table3:28mM FeSO4,pH5,Clark oxygen electrode and nonenzymatic correction. The preparation gives212nmol O2/min/mg,zero without Fe(II),and26 with KCN; purified aa3 oxidase alone gives zero with Fe(II). Reported additional Fe(III) EPR is data-not-shown. The result supports overall terminal chemistry,not complete native growth energetics or universal component stoichiometry."
+              }
+            ]
+          },
+          {
+            "subject": "feii_dependent_oxygen_consumption",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "assayed_ferrous_iron_pool",
+            "description": "Fe(II) is supplied as the donor for the overall preparation assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M802496200",
+                "snippet": "Fe(II) oxidase",
+                "notes": "Castelle2008 Iron Oxidase Activity methods and Table3:28mM FeSO4,pH5,Clark oxygen electrode and nonenzymatic correction. The preparation gives212nmol O2/min/mg,zero without Fe(II),and26 with KCN; purified aa3 oxidase alone gives zero with Fe(II). Reported additional Fe(III) EPR is data-not-shown. The result supports overall terminal chemistry,not complete native growth energetics or universal component stoichiometry."
+              }
+            ]
+          },
+          {
+            "subject": "feii_dependent_oxygen_consumption",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "iron_oxidation_dioxygen",
+            "description": "Oxygen is consumed during the overall preparation assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M802496200",
+                "snippet": "Oxygen consumption",
+                "notes": "Castelle2008 Iron Oxidase Activity methods and Table3:28mM FeSO4,pH5,Clark oxygen electrode and nonenzymatic correction. The preparation gives212nmol O2/min/mg,zero without Fe(II),and26 with KCN; purified aa3 oxidase alone gives zero with Fe(II). Reported additional Fe(III) EPR is data-not-shown. The result supports overall terminal chemistry,not complete native growth energetics or universal component stoichiometry."
+              }
+            ]
+          },
+          {
+            "subject": "feii_dependent_oxygen_consumption",
             "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
             "object": "iron_oxidation_trait",
-            "description": "High-affinity terminal oxidation supports iron-oxidizer respiration in microaerobic niches.",
+            "description": "The measured coupled terminal chemistry supplies one mechanistic component of iron oxidation.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.00599-24",
-                "snippet": "These terminal oxidases have high affinity for oxygen and therefore are widely understood to be used under microaerobic conditions",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.1074/jbc.M802496200",
+                "snippet": "transfers electrons",
+                "notes": "Castelle2008 Iron Oxidase Activity methods and Table3:28mM FeSO4,pH5,Clark oxygen electrode and nonenzymatic correction. The preparation gives212nmol O2/min/mg,zero without Fe(II),and26 with KCN; purified aa3 oxidase alone gives zero with Fe(II). Reported additional Fe(III) EPR is data-not-shown. The result supports overall terminal chemistry,not complete native growth energetics or universal component stoichiometry."
               }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
           },
           {
-            "subject": "low_oxygen_organic_rich",
-            "predicate": "example of",
-            "object": "microaerobic_conditions",
-            "description": "A low-oxygen, organic-rich setting is a specific microaerobic condition.",
+            "subject": "cyc2",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "acidophile_iron_oxidizing_preparation",
+            "description": "Cyc2 is an identified component of the acidophile preparation.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mSystems.00038-23",
-                "snippet": "bd-type oxidases have a high affinity for oxygen, and recent studies show they can be more highly expressed than cbb3-type oxidases under low-oxygen, organic-rich conditions",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.1074/jbc.M802496200",
+                "snippet": "immunoprecipitation",
+                "notes": "Castelle2008 immunoprecipitation,Tables1\u20132 and Figures4\u20136. Historical GI3282057 maps to CAA07031.1/O33823 from ATCC33020,current NCBI A.ferridurans; it is not B7JAQ7 from ATCC23270. Coverage is partial and the actual stock remains unresolved. Component association does not measure every proposed transfer."
               }
-            ],
-            "predicate_id": "rdfs:subClassOf"
+            ]
           },
           {
-            "subject": "enzymatic_iron_oxidation",
-            "predicate": "contributes to",
-            "object": "iron_oxidation_trait",
-            "description": "Enzymatic Fe(II) oxidation realizes the biological iron-oxidation capacity.",
+            "subject": "cyc1",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "acidophile_iron_oxidizing_preparation",
+            "description": "Cyc1 is an identified component of the acidophile preparation.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mSystems.00038-23",
-                "snippet": "they bind to hemes, inhibiting the activity of cytochromes, and also directly oxidize Fe(II), thus competing with enzymatic iron oxidation",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.1074/jbc.M802496200",
+                "snippet": "Cyc1 3282058 cyc1",
+                "notes": "Castelle2008 Table1,Figures1/5 and immunoprecipitation identify Cyc1 with25.7% coverage/five peptides. The verified original/current reference links are recorded in its example. Heterogeneous bands and condition-dependent association do not establish fixed stoichiometry."
               }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
           },
           {
-            "subject": "extracellular_electron_transfer",
-            "predicate": "contributes to",
-            "object": "iron_oxidation_trait",
-            "description": "Extracellular electron uptake extends iron oxidation across mineral substrates.",
+            "subject": "cyc2",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "acidophile_cyc2_electron_acceptance",
+            "description": "The enriched acidophile Cyc2 preparation accepts electrons from Fe(II).",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mSystems.00038-23",
-                "snippet": "multiheme cytochromes (MHCs) in Gallionellaceae FeOB, which may facilitate extracellular electron uptake and the oxidation of different iron substrates",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.1074/jbc.M802496200",
+                "snippet": "Cyc2 is reducible by Fe(II)",
+                "notes": "Castelle2008 Cyc2 purification and Figure6: the oxidized low-spin heme g3.31 signal disappears after2mM FeSO4 addition. N-terminal/MS identification is reported,with no complete original N-terminal string or raw peptide set printed in the assessed main text. Electron acceptance is distinct from a measured complete respiratory chain or growth yield."
               }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
+          },
+          {
+            "subject": "acidophile_cyc2_electron_acceptance",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "assayed_ferrous_iron_pool",
+            "description": "FeSO4 supplies the reductant for the acidophile Cyc2 EPR experiment.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M802496200",
+                "snippet": "addition of FeSO 4",
+                "notes": "Castelle2008 Cyc2 purification and Figure6: the oxidized low-spin heme g3.31 signal disappears after2mM FeSO4 addition. N-terminal/MS identification is reported,with no complete original N-terminal string or raw peptide set printed in the assessed main text. Electron acceptance is distinct from a measured complete respiratory chain or growth yield."
+              }
+            ]
           }
         ]
       }
@@ -160276,6 +160369,34 @@
         "action": "CONNECT_CAUSAL_GRAPH_COMPONENTS",
         "changes": "Resolved issue #183 graph fragmentation (5 components to 1) with 4 public-source connector(s). No paid research service was called.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T17:07:54Z",
+        "curator": "codex",
+        "action": "CURATE_PRIMARY_IRON_OXIDATION_MECHANISM",
+        "changes": "Rebuilt the iron-oxidation graph with eleven nodes/sixteen evidence-backed edges separating native PV1 iron-dependent growth,engineered PV1 Cyc2 electron acceptance,enriched acidophile Cyc2 reduction,and Fe(II)-dependent oxygen consumption by an isolated acidophile preparation. Added operational ferrous/stalk-material pools and exact dioxygen identity without conflating free ions,sulfate/citrate/mineral preparations or direct metallic-iron enzyme activity. Removed the unsupported ATCC23270/B7JAQ7 assay assignment after original-reference sequence checks; retained the historical/current Cyc2 taxonomy and protein-evidence boundaries. Added a reviewed Cyc1 component example tied to original GI3282058 and complete AJ006456 CDS evidence,without claiming complete experimental-stock identity or directional kinetics. Replaced the incorrectly strain-assigned canonical example with directly assessed PV1 growth. Removed inherited generic cbb3/bd niche,multiheme-route and combined nitrite/NO assertions from the demonstrated graph; appended source evidence and an OPEN native-chain/stock/lineage/energetics gap. Preserved definition,hierarchy,identifier,graph ID,REVIEWED status and the unassessed legacy Leptospirillum occurrence example.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T17:15:16Z",
+        "curator": "codex",
+        "action": "CORRECT_IRON_OXIDATION_SOURCE_QUOTE_CASE",
+        "changes": "Corrected the capitalization of one Castelle2008 oxygen-consumption excerpt to match the native source exactly. All twenty excerpt occurrences now pass case-sensitive contiguous-text checks after Unicode and whitespace normalization. Scientific claims,graph structure,identifiers,status and protein mapping are unchanged;the earlier case-insensitive canary is retained.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "iron-oxidation-native-chain-stock-and-lineage-gaps",
+        "prompt": "Resolve native Cyc2 carriers, acidophile stock identity, energetic coupling and independently supported lineage alternatives.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "posed_by": "codex",
+        "posed_date": "2026-12-11",
+        "attaches_to": [
+          "causal_graphs#iron_oxidation_ferrous_to_ferric"
+        ],
+        "rationale": "The graph represents PV1 physiology and two bounded Cyc2 biochemical contexts. Castelle2008 provides partial reference-sequence identifications and heterogeneous complexes, not a complete experimental-stock genome, universal stoichiometry or measured uphill/ATP coupling. Its historical Cyc2 reference differs from inherited B7JAQ7. Keffer2021 uses an engineered enriched preparation and leaves native downstream transfer unresolved. Li2023, Hoover2023 and Tothero2024 support comparative/predicted or field-expression context; their generic cbb3/bd niche, combined nitrite/NO and multiheme-route assertions have been removed from the demonstrated graph pending direct source-specific testing. Photoferrotrophic, nitrate-linked, other Cyc2 clusters and other iron-oxidation mechanisms remain outside these representative branches."
       }
     ]
   },

@@ -9915,6 +9915,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/iodate_respiration.html#iodate-native-electron-chain-and-intermediate-gap"
  },
  {
+  "discussion_id": "iron-oxidation-native-chain-stock-and-lineage-gaps",
+  "prompt": "Resolve native Cyc2 carriers, acidophile stock identity, energetic coupling and independently supported lineage alternatives.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "iron oxidation",
+  "source_id": "traitmech:000107",
+  "source_file": "iron_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#iron_oxidation_ferrous_to_ferric"
+  ],
+  "rationale": "The graph represents PV1 physiology and two bounded Cyc2 biochemical contexts. Castelle2008 provides partial reference-sequence identifications and heterogeneous complexes, not a complete experimental-stock genome, universal stoichiometry or measured uphill/ATP coupling. Its historical Cyc2 reference differs from inherited B7JAQ7. Keffer2021 uses an engineered enriched preparation and leaves native downstream transfer unresolved. Li2023, Hoover2023 and Tothero2024 support comparative/predicted or field-expression context; their generic cbb3/bd niche, combined nitrite/NO and multiheme-route assertions have been removed from the demonstrated graph pending direct source-specific testing. Photoferrotrophic, nitrate-linked, other Cyc2 clusters and other iron-oxidation mechanisms remain outside these representative branches.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/iron_oxidation.html#iron-oxidation-native-chain-stock-and-lineage-gaps"
+ },
+ {
   "discussion_id": "lipolysis-xref-gap",
   "prompt": "Resolve an exact external ontology xref for organism-level microbial lipolysis before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19408,9 +19427,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 973,
- "total_knowledge_gaps": 628,
- "total_source_entries": 664,
+ "total_discussions": 974,
+ "total_knowledge_gaps": 629,
+ "total_source_entries": 665,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
