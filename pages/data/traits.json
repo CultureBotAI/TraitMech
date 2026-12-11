@@ -149002,15 +149002,22 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (dark-oxidation-of-sulfur-compounds-causal-graph-source-gap) documenting the source-limited mechanism gap for causal_graphs.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T08:14:52Z",
+        "curator": "codex",
+        "action": "CURATE_PARACOCCUS_SOX_THIOSULFATE_BRANCH",
+        "changes": "Added ten nodes and nine primary-evidenced edges for Sox component contributions to coupled thiosulfate-dependent cytochrome c reduction, with a qualified native SoxA protein example and Paracoccus GB17 chemolithotrophic growth example. Distinguished the artificial horse-heart acceptor assay from whole-cell physiology and multi-gene complementation. Residual activity without SoxCD/SoxXA, one peptide discrepancy and the component-titration nature of the reported Km remain explicit. Native thiosulfate and SoxA family identities were checked; free iron ions and broader function/complex candidates were rejected as exact groundings. Sulfur-carrier chemistry, sulfate mass balance, native acceptor/ATP coupling, other pathways and direct illumination controls remain OPEN. Identity, definition, parent and PROPOSED status preserved.",
+        "llm_assisted": true
       }
     ],
     "discussions": [
       {
         "discussion_id": "dark-oxidation-of-sulfur-compounds-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for sulfur-oxidizing enzyme complexes (e.g. Sox, Sqr, or Dsr pathways) and a strain-matched canonical example before constructing causal_graphs.",
+        "prompt": "Extend the Sox thiosulfate branch to directly supported sulfur-carrier chemistry, product balance, native electron transport and energy conservation; assess other dark sulfur-oxidation pathways separately.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The current record carries a single physiological rate snippet (DOI:10.1111/1462-2920.14543) coupling dark sulfide oxidation to oxygen consumption without enzyme or intermediate assertions.",
+        "rationale": "Two primary native studies support component reconstitution, electron-transfer inputs/output and a Paracoccus growth example. They do not directly establish sulfate mass balance, carrier intermediates, native acceptor identity or ATP yield. Direct light-versus-dark controls, Sqr/Dsr routes and the inherited phototroph observation remain outside this branch.",
         "posed_by": "claude",
         "posed_date": "2026-10-21",
         "evidence": [
@@ -149018,9 +149025,260 @@
             "reference": "DOI:10.1111/1462-2920.14543",
             "supports": "PARTIAL",
             "snippet": "dark sulfide oxidation was coupled to high oxygen consumption rates",
-            "explanation": "Existing record-level evidence supports the high-level metabolic trait definition but does not provide multi-step enzymatic mechanism quotes for a connected causal graph."
+            "explanation": "The inherited physiological observation concerns dark sulfide oxidation in phototrophs; the new Sox branch has independent primary evidence in chemolithotrophic Paracoccus. Broader pathway and physiological coverage remains OPEN."
+          }
+        ],
+        "attaches_to": [
+          "causal_graphs#paracoccus_sox_thiosulfate_cytochrome"
+        ]
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "paracoccus_sox_thiosulfate_cytochrome",
+        "title": "Paracoccus Sox thiosulfate-dependent electron transfer",
+        "description": "Native component reconstitution connected to separate chemolithotrophic growth evidence.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Paracoccus pantotrophus GB17/LMD82.5 native proteins and GB17-derived complementation are distinguished. Horse-heart cytochrome c is an artificial assay acceptor. Component contributions do not imply autonomous sufficiency, universal necessity or a stable four-component supercomplex. Sulfate mass balance, covalent carrier intermediates, native membrane acceptors, ATP conservation, other sulfur pathways and direct illumination controls remain OPEN. Protein identity is a qualified native reference, with one peptide discrepancy retained.",
+        "nodes": [
+          {
+            "node_id": "dark_sulfur_soxa",
+            "label": "SoxA cytochrome subunit",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR025710",
+            "gene_symbols": [
+              "soxA"
+            ],
+            "description": "Taxon-agnostic SoxA protein family. This subunit belongs to the characterized SoxXA assembly; detailed sulfur-carrier chemistry is outside the selected primary evidence.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:O33434",
+                "protein_label": "Paracoccus pantotrophus SoxA reference protein",
+                "gene_symbol": "soxA",
+                "taxon_id": "NCBITaxon:82367",
+                "taxon_label": "Paracoccus pantotrophus",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 100,
+                "sequence_version": 2,
+                "role": "Native entry cites the selected primary study and explicitly links GB17 with LMD82.5 and DSM2944 strain aliases. Three reported peptide fragments match the 290-residue reference sequence; Table2 F42 has a P/F discrepancy, while the native sequence figure agrees with the reference F. This is a qualified reference example, not certification of every residue of the assayed stock. The entry has no proteome cross-reference. Its component-titration Km is not a thiosulfate-substrate affinity and is not propagated.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.182.17.4677-4687.2000",
+                    "snippet": "internal amino acid sequences",
+                    "notes": "Native SoxXA purification, Table2 and Figures2,4\u20136 assign SoxA by partial sequencing and subunit analysis. The N terminus and two internal fragments match the retained native UniProt sequence; the F42 discrepancy is retained explicitly. Later structure/kinetic annotations in UniProt were not independently assessed."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "dark_sulfur_soxxa",
+            "label": "SoxXA cytochrome assembly",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Native SoxX/SoxA assembly purified from Paracoccus GB17. The four assay components are not asserted to form one stable supercomplex.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO0070069 is a broad cytochrome complex and does not specify SoxXA. A source-defined assembly label is retained; the SoxA family identifier would cover only one subunit."
+          },
+          {
+            "node_id": "dark_sulfur_soxyz",
+            "label": "SoxYZ protein assembly",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Purified SoxY/SoxZ component of the reconstituted reaction. Covalent sulfur intermediates, exact carrier chemistry and transport mechanisms are not established by the selected papers.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The inspected broad cytochrome-complex candidate does not identify SoxYZ. Retain the primary-defined assembly without an exact ontology equivalence or an assertion of exhaustive ontology absence."
+          },
+          {
+            "node_id": "dark_sulfur_soxb",
+            "label": "SoxB protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Purified SoxB component; the 2000 preparation was about 95 percent pure. Its contribution is measured in the coupled system, not as an isolated complete thiosulfate oxidase.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO0016669 is a broad catalytic function, not this whole-protein identity; GO0070069 is a complex class. Retain the primary-defined protein label without treating either candidate as exact."
+          },
+          {
+            "node_id": "dark_sulfur_soxcd",
+            "label": "SoxCD protein assembly",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "SoxC/SoxD component that increases thiosulfate electron yield and rate in the combined assay. Residual oxidation without SoxCD is explicit.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The inspected broad cytochrome-complex class is not an exact SoxCD identity. Retain the experimentally named assembly rather than grounding the whole complex to a subunit or function."
+          },
+          {
+            "node_id": "dark_sulfur_coupled_activity",
+            "label": "Sox-dependent thiosulfate-to-cytochrome c electron transfer",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Reconstituted SoxXA/SoxYZ/SoxB/SoxCD system reduces horse-heart cytochrome c with thiosulfate. This is an assay-defined combined activity, not isolated-component sufficiency, a balanced sulfate-producing reaction or a native membrane respiratory chain.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO0016669 covers sulfur-donor/cytochrome-acceptor oxidoreductase activity broadly. It does not specify the represented thiosulfate-dependent Sox system; retain the narrower source-defined label."
+          },
+          {
+            "node_id": "dark_sulfur_thiosulfate",
+            "label": "thiosulfate(2-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:16094",
+            "description": "Standard thiosulfate dianion identity, O3S2 charge -2. The assay supplies sodium thiosulfate; exact experimental protonation was not independently measured."
+          },
+          {
+            "node_id": "dark_sulfur_ferricytc",
+            "label": "oxidized assay cytochrome c",
+            "node_type": "CHEMICAL",
+            "description": "Ferricytochrome c supplied as the whole horse-heart electron-acceptor protein in the purified-component assay. This is not identification of the native bacterial acceptor.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "CHEBI29034 is a free iron(3+) ion, not the complete oxidized cytochrome c molecule. Retain a redox-state label for the actual assay reagent."
+          },
+          {
+            "node_id": "dark_sulfur_ferrocytc",
+            "label": "reduced assay cytochrome c",
+            "node_type": "CHEMICAL",
+            "description": "Ferrocytochrome c monitored spectrophotometrically at 550 nm after reduction in the coupled assay. This redox-state readout does not measure ATP synthesis or sulfate mass balance.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "CHEBI29033 is free iron(2+), not the complete reduced cytochrome c molecule. Retain a redox-state label for the measured assay product."
+          },
+          {
+            "node_id": "dark_sulfur_trait",
+            "label": "dark oxidation of sulfur compounds",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000132",
+            "description": "Organismal oxidation of reduced inorganic sulfur for chemical-energy-supported growth. The represented branch is thiosulfate oxidation in aerobic chemolithotrophic Paracoccus; phototroph dark respiration and other sulfur pathways are outside scope."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "dark_sulfur_soxa",
+            "predicate": "part of",
+            "predicate_id": "BFO:0000050",
+            "object": "dark_sulfur_soxxa",
+            "description": "SoxA is a subunit of the purified SoxXA assembly.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.182.17.4677-4687.2000",
+                "snippet": "identified this polypeptide as SoxA",
+                "notes": "SoxXA Results, Table2 and Figures4\u20136: denaturing separation and partial peptide sequencing assign the larger subunit to SoxA. This is a subunit-to-assembly relation, not a claim that all four assay components are a stable complex."
+              }
+            ]
+          },
+          {
+            "subject": "dark_sulfur_soxxa",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "dark_sulfur_coupled_activity",
+            "description": "SoxXA contributes to the reconstituted thiosulfate-dependent activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.182.17.4677-4687.2000",
+                "snippet": "Without SoxXA a rate of 4.4%",
+                "notes": "Table3 and catalytic Results: omission leaves about 4.4 percent of the complete-system thiosulfate rate. The edge represents a component contribution, not zero residual activity, independent sufficiency or a universal in-vivo requirement."
+              }
+            ]
+          },
+          {
+            "subject": "dark_sulfur_soxyz",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "dark_sulfur_coupled_activity",
+            "description": "SoxYZ supplies a required component under the tested reconstitution conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.182.17.4677-4687.2000",
+                "snippet": "designated SoxYZ",
+                "notes": "SoxYZ Results and Table3: purification identifies the two-subunit component and its omission removes measured thiosulfate activity. This does not independently establish a specific covalent carrier intermediate or obligatory transport mechanism."
+              }
+            ]
+          },
+          {
+            "subject": "dark_sulfur_soxb",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "dark_sulfur_coupled_activity",
+            "description": "SoxB contributes to the combined thiosulfate-oxidizing reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.182.17.4677-4687.2000",
+                "snippet": "maximum thiosulfate-oxidizing activity",
+                "notes": "Purification Results and Table3: adding the SoxB preparation is necessary for measured thiosulfate activity in the tested mixture; its omission yields zero under those conditions. The preparation contains a minor contaminant, and the readout does not show autonomous SoxB oxidation or directly resolve its hydrolytic intermediate."
+              }
+            ]
+          },
+          {
+            "subject": "dark_sulfur_soxcd",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "dark_sulfur_coupled_activity",
+            "description": "SoxCD increases electron yield and rate in the combined reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.183.15.4499-4508.2001",
+                "snippet": "Omission of SoxCD",
+                "notes": "Native Tables2\u20133 and electron-yield Results: about eight electron equivalents per thiosulfate with SoxCD versus about two without it. Residual activity prevents an absolute-necessity claim for all thiosulfate-dependent reduction. This is not direct sulfate-product mass balance."
+              }
+            ]
+          },
+          {
+            "subject": "dark_sulfur_coupled_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "dark_sulfur_thiosulfate",
+            "description": "Thiosulfate is the supplied sulfur electron donor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.182.17.4677-4687.2000",
+                "snippet": "thiosulfate as electron donor",
+                "notes": "Enzyme-assay Methods and catalytic Results use sodium thiosulfate with purified component mixtures. The standard dianion grounding was verified separately; neither protonation measurement nor a complete sulfur-product balance is inferred."
+              }
+            ]
+          },
+          {
+            "subject": "dark_sulfur_coupled_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "dark_sulfur_ferricytc",
+            "description": "The coupled assay uses oxidized horse-heart cytochrome c as electron acceptor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.183.15.4499-4508.2001",
+                "snippet": "horse heart cytochrome _c_",
+                "notes": "Enzyme-assay Methods: the purified-component reduction assay contains 35 nmol cytochrome c and is monitored at 550 nm. Whole-cell oxygen-electrode measurements are a distinct experiment. Horse-heart cytochrome c is an assay reagent, not an identified physiological Paracoccus acceptor."
+              }
+            ]
+          },
+          {
+            "subject": "dark_sulfur_coupled_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "dark_sulfur_ferrocytc",
+            "description": "The measured electron-transfer output is reduced assay cytochrome c.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.183.15.4499-4508.2001",
+                "snippet": "reduction of 1 \u03bcmol",
+                "notes": "Enzyme-assay Methods define activity by cytochrome c reduction at 550 nm and 30 C; Table3 reports reduced-cytochrome electron equivalents. The output is the reduced whole protein, not released free iron(2+), directly measured sulfate or ATP."
+              }
+            ]
+          },
+          {
+            "subject": "dark_sulfur_coupled_activity",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "dark_sulfur_trait",
+            "description": "The characterized Sox system contributes to chemolithotrophic thiosulfate oxidation in the tested Paracoccus lineage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.183.15.4499-4508.2001",
+                "snippet": "lithotrophic growth with thiosulfate",
+                "notes": "Methods describe aerobic mineral-medium growth of GB17 at 30 C, and the complementation Results show restored lithotrophic growth in TP19(pVKB9). This is a multi-gene complementation construct, not proof that any one component is sufficient. Chemical-energy-supported growth motivates the dark-oxidation trait assignment; the study did not report a controlled light-versus-dark comparison or ATP yield."
+              }
+            ]
           }
         ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:82367",
+        "taxon_label": "Paracoccus pantotrophus",
+        "reference": "DOI:10.1128/JB.183.15.4499-4508.2001",
+        "note": "GB17, also identified as LMD82.5 in the companion native study, was grown aerobically at 30 C in pH8 mineral medium with 20 mM thiosulfate; inocula were mixotrophic with added succinate. Whole-cell thiosulfate-dependent oxygen uptake and multi-gene complementation of the GB17-derived TP19 mutant support sulfur-dependent chemolithotrophy. Purified-protein horse-heart cytochrome c reduction is a separate assay. This example does not certify ATP yield, a controlled illumination contrast, an exact experimental-stock genome or single-component sufficiency."
       }
     ]
   },

@@ -9568,15 +9568,17 @@ window.searchData = [
  },
  {
   "discussion_id": "dark-oxidation-of-sulfur-compounds-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for sulfur-oxidizing enzyme complexes (e.g. Sox, Sqr, or Dsr pathways) and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the Sox thiosulfate branch to directly supported sulfur-carrier chemistry, product balance, native electron transport and energy conservation; assess other dark sulfur-oxidation pathways separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "dark oxidation of sulfur compounds",
   "source_id": "traitmech:000132",
   "source_file": "dark_oxidation_of_sulfur_compounds.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single physiological rate snippet (DOI:10.1111/1462-2920.14543) coupling dark sulfide oxidation to oxygen consumption without enzyme or intermediate assertions.",
+  "attaches_to": [
+   "causal_graphs#paracoccus_sox_thiosulfate_cytochrome"
+  ],
+  "rationale": "Two primary native studies support component reconstitution, electron-transfer inputs/output and a Paracoccus growth example. They do not directly establish sulfate mass balance, carrier intermediates, native acceptor identity or ATP yield. Direct light-versus-dark controls, Sqr/Dsr routes and the inherited phototroph observation remain outside this branch.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
