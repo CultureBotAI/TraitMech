@@ -1,0 +1,173 @@
+identifier: traitmech:000744
+label: host-defense signaling-molecule depletion or sequestration anti-defense
+definition: An anti-defense system in which a phage or mobile genetic element encodes
+  enzymes that hydrolyze or deplete—or sponge proteins that bind and sequester—bacterial
+  immune second messengers or essential defense cofactors (such as cyclic oligonucleotides,
+  gcADPR, or S-adenosylmethionine) to block activation of downstream antiviral effectors.
+definition_source: DOI:10.1038/s41586-022-04716-y
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: immune-signal sponge or nuclease anti-defense
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1111/1751-7915.70462
+evidence:
+- reference: DOI:10.1038/s41586-022-04716-y
+  snippet: Active Acb1 and Apyc1 enzymes are conserved in phylogenetically diverse
+    phages, demonstrating that cleavage of host cyclic nucleotide signals is a key
+    strategy of immune evasion in phage biology.
+  notes: Hobbs et al. establish enzymatic degradation of host cyclic nucleotide immune
+    signals across diverse phages.
+- reference: DOI:10.1038/s41586-022-05375-9
+  snippet: We found that Tad1 proteins are 'sponges' that bind and sequester the immune
+    signalling molecule produced by TIR-domain proteins, thus decoupling phage sensing
+    from immune effector activation and rendering Thoeris inactive.
+  notes: Leavitt et al. establish non-catalytic sponge sequestration of bacterial
+    immune second messengers.
+- reference: DOI:10.1016/j.celrep.2023.112972
+  snippet: The anti-BREX activity of T3 SAMase is mediated not just by enzymatic degradation
+    of SAM but also by direct inhibition of MetK, the host SAM synthase.
+  notes: Andriianov et al. demonstrate cofactor depletion (SAM cleavage and MetK inhibition)
+    neutralizing BREX and Type I RM.
+- reference: DOI:10.1111/1751-7915.70462
+  snippet: Phage sponge proteins were also described inactivating the CBASS and Pycsar
+    APS. Still other phages use phosphodiesterases that cleave cyclic nucleotide signals
+    to inactivate APS.
+  notes: 2026 review summarizing phage signal-sequestering sponges and signal-degrading
+    phosphodiesterases.
+canonical_examples:
+- taxon_id: NCBITaxon:2681598
+  taxon_label: Escherichia phage T4
+  reference: DOI:10.1038/s41586-022-04716-y
+  note: Escherichia phage T4 encodes Acb1, which enzymatically hydrolyzes cyclic oligonucleotide
+    signals of CBASS.
+- taxon_id: NCBITaxon:2045370
+  taxon_label: Bacillus phage SBSphiJ
+  reference: DOI:10.1038/s41586-022-04716-y
+  note: Bacillus phage SBSphiJ encodes the cyclic-pyrimidine phosphodiesterase Apyc1
+    countering Pycsar.
+causal_graphs:
+- graph_id: host_defense_signaling_depletion_or_sequestration_anti_defense_activity
+  title: Viral cleavage or sequestration of host immune signals blocks effector activation
+  description: System-level sketch linking phage signal-depleting or sponge loci to
+    depletion or sequestration of host immune second messengers and cofactors.
+  scope_status: NONMECHANISTIC
+  scope_notes: Captures EVADES MoA category 'degrades or sequesters molecules utilised
+    by host defence systems' across cyclic nucleotides (CBASS, Pycsar, Type III CRISPR),
+    gcADPR (Thoeris), (p)ppGpp alarmones, and SAM (BREX/RM).
+  nodes:
+  - node_id: host_defense_signaling_depletion_or_sequestration_anti_defense_locus
+    label: signal-depleting or sponge anti-defense locus
+    node_type: GENETIC_ELEMENT
+    description: Phage or MGE locus encoding a signal-cleaving enzyme or high-affinity
+      immune-signal sponge protein.
+  - node_id: host_immune_signal_depletion_or_sequestration
+    label: depletion or sequestration of host immune signaling molecules or cofactors
+    node_type: BIOLOGICAL_PROCESS
+    description: Enzymatic degradation or non-catalytic sequestration of bacterial
+      immune messengers or defense cofactors.
+  - node_id: host_defense_signaling_depletion_or_sequestration_anti_defense_trait
+    label: host-defense signaling-molecule depletion or sequestration anti-defense
+    node_type: TRAIT
+    description: Possession of a genome-encoded host-defense signaling-molecule depletion
+      or sequestration anti-defense.
+    grounding: traitmech:000744
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: phage_defense_system_trait
+    label: phage defense system
+    node_type: TRAIT
+    description: Possession of one or more genome-encoded immune systems that inhibit
+      bacteriophage infection.
+    grounding: traitmech:000209
+  edges:
+  - subject: host_defense_signaling_depletion_or_sequestration_anti_defense_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: host_immune_signal_depletion_or_sequestration
+    description: A signal-depleting or sponge anti-defense locus encodes components
+      executing depletion or sequestration of host immune signaling molecules or cofactors.
+    evidence:
+    - reference: DOI:10.1038/s41586-022-04716-y
+      snippet: Here we show that phages encode anti-CBASS (Acb) and anti-Pycsar (Apyc)
+        proteins that counteract defence by specifically degrading cyclic nucleotide
+        signals that activate host immunity.
+      notes: Hobbs et al. link Acb/Apyc genes to degradation of host cyclic nucleotide
+        signals.
+  - subject: host_immune_signal_depletion_or_sequestration
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: phage_defense_system_trait
+    description: Depletion or sequestration of host immune signaling molecules or
+      cofactors counteracts phage defense system.
+    evidence:
+    - reference: DOI:10.1038/s41586-022-05375-9
+      snippet: We found that Tad1 proteins are 'sponges' that bind and sequester the
+        immune signalling molecule produced by TIR-domain proteins, thus decoupling
+        phage sensing from immune effector activation and rendering Thoeris inactive.
+      notes: Leavitt et al. show signal sequestration decouples phage sensing from
+        bacterial defense effector activation.
+  - subject: host_immune_signal_depletion_or_sequestration
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: host_defense_signaling_depletion_or_sequestration_anti_defense_trait
+    description: Depletion or sequestration of host immune signaling molecules or
+      cofactors realizes the host-defense signaling-molecule depletion or sequestration
+      anti-defense trait.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.70462
+      snippet: Phage sponge proteins were also described inactivating the CBASS and
+        Pycsar APS.
+      notes: 2026 review confirms sponge sequestration as a conserved phage anti-defense
+        strategy.
+  - subject: host_defense_signaling_depletion_or_sequestration_anti_defense_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Host-defense signaling-molecule depletion or sequestration anti-defense
+      is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1038/s41586-022-04716-y
+      snippet: Active Acb1 and Apyc1 enzymes are conserved in phylogenetically diverse
+        phages, demonstrating that cleavage of host cyclic nucleotide signals is a
+        key strategy of immune evasion in phage biology.
+      notes: Hobbs et al. establish depletion/sequestration of host immune signaling
+        molecules as a core phage anti-defense strategy.
+discussions:
+- discussion_id: signal-depletion-vs-sponge-subtypes
+  prompt: Evaluate splitting enzymatic signal degradation from non-catalytic sponge
+    sequestration.
+  kind: CURATION_TODO
+  status: OPEN
+  rationale: EVADES groups enzymatic degradation (e.g., Acb1, Apyc1, AcrIII-1, Atd1,
+    SAMase) and stoichiometric sponge sequestration (e.g., Acb2, Tad1, Tad2) into
+    one MoA category (n=17 ADPs). Splitting into enzymatic vs sponge subclasses can
+    be considered once protein-level examples are expanded.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted host-defense signaling-molecule depletion or sequestration anti-defense
+    (traitmech:000744) from EVADES (#2109, DOI:10.1002/pro.70888) microbiology reconciliation
+    with >=2 independent peer-reviewed literature sources, verbatim abstract snippets,
+    and a NONMECHANISTIC system-level causal graph; reserved METPO:1068908 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
+  llm_assisted: true

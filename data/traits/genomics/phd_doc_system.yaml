@@ -1,0 +1,139 @@
+identifier: traitmech:000737
+label: Phd-Doc system
+definition: A toxin-antitoxin system in which an organism or mobile genetic element
+  possesses a phd-doc type II operon encoding the Fic-family kinase toxin Doc, which
+  inhibits translation elongation factor EF-Tu by phosphorylation, and its cognate
+  antitoxin Phd, mediating plasmid addiction or antiphage immunity.
+definition_source: DOI:10.1006/jmbi.1993.1521
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000736
+synonyms:
+- synonym_text: phd-doc addiction module
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1006/jmbi.1993.1521
+- synonym_text: doc-phd toxin-antitoxin module
+  synonym_type: EXACT_SYNONYM
+  source: DOI:10.1038/nchembio.1364
+evidence:
+- reference: DOI:10.1006/jmbi.1993.1521
+  snippet: The plasmid withdrawal response depends on a gene named doc (death on curing),
+    encoding a 126 amino acid protein.
+  notes: Lehnherr et al. discovered the phage P1 plasmid-prophage phd-doc addiction
+    operon.
+- reference: DOI:10.1038/nchembio.1364
+  snippet: Doc is a new type of kinase that inhibits bacterial translation by phosphorylating
+    the conserved threonine (Thr382) of the translation elongation factor EF-Tu, rendering
+    EF-Tu unable to bind aminoacylated tRNAs.
+  notes: Castro-Roa et al. established Doc's Fic-domain kinase mechanism on EF-Tu
+    Thr382.
+- reference: DOI:10.1038/nchembio.2078
+  snippet: We provide evidence that the IDR of Phd provides an entropic barrier precluding
+    full operon repression in the absence of Doc. Binding of Doc results in a cooperativity
+    switch and consequent strong operon repression, enabling context-specific modulation
+    of the regulatory process.
+  notes: Garcia-Pino et al. characterized conditional cooperativity in Phd-Doc transcriptional
+    regulation.
+canonical_examples:
+- taxon_id: NCBITaxon:2886926
+  taxon_label: Escherichia phage P1
+  reference: DOI:10.1006/jmbi.1993.1521
+  note: The canonical phd-doc operon was discovered on the temperate bacteriophage
+    P1 plasmid prophage maintained in Escherichia coli.
+causal_graphs:
+- graph_id: phd_doc_system_activity
+  title: Phd-Doc operons couple Phd neutralization with Doc phosphorylation of EF-Tu
+  description: System-level sketch linking a phd-doc operon to Phd antitoxin neutralization,
+    Doc kinase-mediated translation inhibition, and the Phd-Doc system trait.
+  scope_status: NONMECHANISTIC
+  scope_notes: Captures Phd-Doc at the system level across bacterial plasmid prophages
+    (e.g., P1) and archaeal homologs (e.g., Saccharolobus islandicus) without assigning
+    one taxon-specific UniProt example.
+  nodes:
+  - node_id: phd_doc_operon
+    label: phd-doc operon
+    node_type: GENETIC_ELEMENT
+    description: Type II toxin-antitoxin operon encoding the Phd antitoxin and Fic-family
+      kinase toxin Doc.
+  - node_id: doc_ef_tu_translation_inhibition
+    label: Doc-mediated EF-Tu phosphorylation and translation inhibition
+    node_type: BIOLOGICAL_PROCESS
+    description: Phosphorylation of EF-Tu by Doc toxin, blocking aminoacyl-tRNA binding
+      and arresting translation.
+  - node_id: phd_doc_system_trait
+    label: Phd-Doc system
+    node_type: TRAIT
+    description: Possession of a genome-encoded Phd-Doc type II toxin-antitoxin system.
+    grounding: traitmech:000737
+  - node_id: toxin_antitoxin_system_trait
+    label: toxin-antitoxin system
+    node_type: TRAIT
+    description: Possession of a genome-encoded prokaryotic toxin-antitoxin system.
+    grounding: traitmech:000736
+  edges:
+  - subject: phd_doc_operon
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: doc_ef_tu_translation_inhibition
+    description: The phd-doc operon encodes the Doc kinase toxin that phosphorylates
+      EF-Tu when released from Phd.
+    evidence:
+    - reference: DOI:10.1038/nchembio.1364
+      snippet: Doc is a new type of kinase that inhibits bacterial translation by
+        phosphorylating the conserved threonine (Thr382) of the translation elongation
+        factor EF-Tu, rendering EF-Tu unable to bind aminoacylated tRNAs.
+      notes: Castro-Roa et al. link Doc from the doc-phd module to bacterial translation
+        inhibition.
+  - subject: doc_ef_tu_translation_inhibition
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: phd_doc_system_trait
+    description: Regulated Doc-mediated translation arrest realizes the Phd-Doc toxin-antitoxin
+      system trait.
+    evidence:
+    - reference: DOI:10.1006/jmbi.1993.1521
+      snippet: In cells that retain P1 the killing is prevented by the product of
+        a gene named phd (prevent host death), encoding a 73 amino acid protein.
+      notes: Lehnherr et al. show Phd prevents Doc-mediated host killing in P1 lysogens.
+  - subject: phd_doc_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: toxin_antitoxin_system_trait
+    description: Phd-Doc system possession is a type II toxin-antitoxin system trait.
+    evidence:
+    - reference: DOI:10.1038/nchembio.1364
+      snippet: Doc from the doc-phd toxin-antitoxin module is a member of the Fic
+        family and inhibits bacterial translation by an unknown mechanism.
+      notes: Castro-Roa et al. explicitly classify doc-phd as a toxin-antitoxin module.
+discussions:
+- discussion_id: phd-doc-archaeal-antiviral-scope
+  prompt: Track viral counter-defenses targeting bacterial and archaeal Phd-Doc homologs.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Phd-Doc was originally characterized as a plasmid-prophage addiction
+    module in phage P1 and is countered by lambda RexB (DOI:10.1073/pnas.95.26.15481)
+    and by archaeal virus SMV1 gp44 (ADG.17) in Saccharolobus islandicus (DOI:10.1038/s41467-024-48074-x).
+    Taxon-specific UniProt protein examples remain to be curated in a follow-up mechanistic
+    pass.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted Phd-Doc system (traitmech:000737) from EVADES (#2109, DOI:10.1002/pro.70888)
+    microbiology reconciliation with >=2 independent peer-reviewed literature sources,
+    verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
+    METPO:1068901 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
+  llm_assisted: true

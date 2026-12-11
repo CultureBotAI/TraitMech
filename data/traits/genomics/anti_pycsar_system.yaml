@@ -1,0 +1,161 @@
+identifier: traitmech:000761
+label: anti-Pycsar system
+definition: An anti-defense system in which a bacteriophage encodes cyclic-pyrimidine
+  phosphodiesterases (such as Apyc1) or signal-sequestering sponges that degrade or
+  sequester cCMP and cUMP second messengers to neutralize bacterial Pycsar antiphage
+  immunity.
+definition_source: DOI:10.1038/s41586-022-04716-y
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: anti-Pycsar
+  synonym_type: EXACT_SYNONYM
+  source: DOI:10.1038/s41586-022-04716-y
+- synonym_text: Apyc system
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1016/j.tibs.2023.05.013
+evidence:
+- reference: DOI:10.1038/s41586-022-04716-y
+  snippet: Structures of Apyc1 reveal a metal-dependent cyclic NMP phosphodiesterase
+    that uses relaxed specificity to target Pycsar cyclic pyrimidine mononucleotide
+    signals.
+  notes: Hobbs et al. discovered Apyc1 from Bacillus phage SBSphiJ and resolved its
+    cyclic-pyrimidine PDE mechanism.
+- reference: DOI:10.1016/j.tibs.2023.05.013
+  snippet: In bacteria, cCMP and cUMP have a key role in defense against infection
+    with bacterial viruses. Bacteriophages encode phosphodiesterases (PDEs; 'nucleases';
+    Apyc1), which cleave cCMP/cUMP, counteracting this defense.
+  notes: Seifert and Bugert review phage Apyc1 cCMP/cUMP phosphodiesterases countering
+    bacterial Pycsar defense.
+- reference: DOI:10.1093/nar/gkae1171
+  snippet: Evolutionary analysis and biochemical experiments revealed that Apyc1 likely
+    originated in bacteria to regulate cyclic nucleotide (cNMP) signaling, but phage
+    co-opted Apyc1 to overcome cNMP-utilizing defenses.
+  notes: Tesson et al. demonstrate bacterial origin and phage co-option of Apyc1.
+canonical_examples:
+- taxon_id: NCBITaxon:2045370
+  taxon_label: Bacillus phage SBSphiJ
+  reference: DOI:10.1038/s41586-022-04716-y
+  note: Bacillus phage SBSphiJ encodes the founding anti-Pycsar cyclic NMP phosphodiesterase
+    Apyc1.
+causal_graphs:
+- graph_id: anti_pycsar_system_activity
+  title: Anti-Pycsar phosphodiesterases cleave cCMP/cUMP signals to block Pycsar
+  description: System-level sketch linking anti-Pycsar loci (apyc1) to cyclic pyrimidine
+    mononucleotide cleavage and inhibition of Pycsar immunity.
+  scope_status: NONMECHANISTIC
+  scope_notes: Models EVADES Pycsar target family (apyc1); also encompasses sponge-based
+    Pycsar neutralization noted in 2026 review literature.
+  nodes:
+  - node_id: anti_pycsar_system_locus
+    label: anti-Pycsar (apyc1) locus
+    node_type: GENETIC_ELEMENT
+    description: Phage gene encoding a cyclic pyrimidine mononucleotide phosphodiesterase
+      or sponge countering Pycsar.
+  - node_id: anti_pycsar_cnmp_signal_degradation
+    label: cleavage of Pycsar cyclic pyrimidine signals (cCMP/cUMP)
+    node_type: BIOLOGICAL_PROCESS
+    description: Metal-dependent phosphodiesterase hydrolysis of cCMP and cUMP second
+      messengers to prevent Pycsar effector activation.
+  - node_id: anti_pycsar_system_trait
+    label: anti-Pycsar system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-Pycsar system.
+    grounding: traitmech:000761
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: pycsar_system_trait
+    label: Pycsar system
+    node_type: TRAIT
+    description: Possession of a genome-encoded Pycsar pyrimidine-cyclase antiphage
+      defense system.
+    grounding: traitmech:000236
+  edges:
+  - subject: anti_pycsar_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anti_pycsar_cnmp_signal_degradation
+    description: An anti-Pycsar (apyc1) locus encodes components executing cleavage
+      of Pycsar cyclic pyrimidine signals (cCMP/cUMP).
+    evidence:
+    - reference: DOI:10.1016/j.tibs.2023.05.013
+      snippet: In bacteria, cCMP and cUMP have a key role in defense against infection
+        with bacterial viruses. Bacteriophages encode phosphodiesterases (PDEs; 'nucleases';
+        Apyc1), which cleave cCMP/cUMP, counteracting this defense.
+      notes: Seifert and Bugert link Apyc1 directly to cCMP/cUMP hydrolysis.
+  - subject: anti_pycsar_cnmp_signal_degradation
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: pycsar_system_trait
+    description: Cleavage of Pycsar cyclic pyrimidine signals (cCMP/cUMP) counteracts
+      Pycsar system.
+    evidence:
+    - reference: DOI:10.1038/s41586-022-04716-y
+      snippet: We show that Acb1 and Apyc1 block downstream effector activation and
+        protect from CBASS and Pycsar defence in vivo.
+      notes: Hobbs et al. show Apyc1 blocks downstream Pycsar effector activation
+        in vivo.
+  - subject: anti_pycsar_cnmp_signal_degradation
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_pycsar_system_trait
+    description: Cleavage of Pycsar cyclic pyrimidine signals (cCMP/cUMP) realizes
+      the anti-Pycsar system trait.
+    evidence:
+    - reference: DOI:10.1038/s41586-022-04716-y
+      snippet: Active Acb1 and Apyc1 enzymes are conserved in phylogenetically diverse
+        phages, demonstrating that cleavage of host cyclic nucleotide signals is a
+        key strategy of immune evasion in phage biology.
+      notes: Hobbs et al. establish Apyc1 as a conserved phage anti-Pycsar immune
+        evasion strategy.
+  - subject: anti_pycsar_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-Pycsar system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1093/nar/gkae1171
+      snippet: Evolutionary analysis and biochemical experiments revealed that Apyc1
+        likely originated in bacteria to regulate cyclic nucleotide (cNMP) signaling,
+        but phage co-opted Apyc1 to overcome cNMP-utilizing defenses.
+      notes: Tesson et al. (AntiDefenseFinder) classify Apyc1 among phage anti-defense
+        systems.
+discussions:
+- discussion_id: anti-pycsar-bacterial-homologs-and-evades-anomaly
+  prompt: Distinguish bacterial cNMP-signaling Apyc1 homologs from phage-borne anti-Pycsar
+    loci and note EVADES metadata error.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Tesson et al. (DOI:10.1093/nar/gkae1171) showed that >80% of Apyc1 homologs
+    reside in non-mobile bacterial genomic regions regulating bacterial cNMP signaling,
+    while phages co-opted Apyc1 for anti-Pycsar defense. Also note that EVADES metadata.tsv
+    erroneously sets Defence subtype of apyc1 to 'E. coli KTE188 type III CBASS' while
+    setting Defences='Pycsar'.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-Pycsar system (traitmech:000761) from EVADES (#2109, DOI:10.1002/pro.70888)
+    microbiology reconciliation with >=2 independent peer-reviewed literature sources,
+    verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
+    METPO:1068925 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
+  llm_assisted: true

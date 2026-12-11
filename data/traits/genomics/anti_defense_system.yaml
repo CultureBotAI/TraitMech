@@ -1,0 +1,182 @@
+identifier: traitmech:000742
+label: anti-defense system
+definition: A genomics trait describing possession by a bacteriophage, archaeal virus,
+  or prokaryotic mobile genetic element (such as a prophage, plasmid, or integrative
+  conjugative element) of one or more genome-encoded systems that inhibit, evade,
+  bypass, or neutralize prokaryotic antiviral defense systems.
+definition_source: DOI:10.1002/pro.70888
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- METPO:1000188
+synonyms:
+- synonym_text: anti-defence system
+  synonym_type: EXACT_SYNONYM
+  source: DOI:10.26508/lsa.202603724
+- synonym_text: counter-defense system
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1016/j.chom.2025.06.010
+- synonym_text: anti-prokaryotic immune system
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1093/nar/gkad932
+evidence:
+- reference: DOI:10.1002/pro.70888
+  snippet: The ongoing arms race between bacteriophages and their bacterial hosts
+    has driven the evolution of diverse anti-defense proteins (ADPs) that counteract
+    host immune systems.
+  notes: Murtazalieva et al. (EVADES) systematically catalog 266 non-redundant ADPs
+    across 247 anti-defense systems targeting 45 bacterial defense families.
+- reference: DOI:10.1093/nar/gkae1171
+  snippet: The co-evolution of prokaryotes, phages and mobile genetic elements (MGEs)
+    has driven the diversification of defense and anti-defense systems alike.
+  notes: Tesson et al. (AntiDefenseFinder) establish anti-defense systems across prokaryotes,
+    phages, and MGEs, with 89% localizing in MGEs.
+- reference: DOI:10.1093/nar/gkad932
+  snippet: Anti-prokaryotic immune system (APIS) proteins, typically encoded by phages,
+    prophages, and plasmids, inhibit prokaryotic immune systems (e.g. restriction
+    modification, toxin-antitoxin, CRISPR-Cas).
+  notes: Yan et al. (dbAPIS) document phage, prophage, and plasmid carriage of anti-prokaryotic
+    immune systems.
+- reference: DOI:10.26508/lsa.202603724
+  snippet: Bacteriophages and bacteria are engaged in a perpetual molecular arms race,
+    in which phage anti-defence proteins (ADPs) enable phages to evade bacterial immune
+    systems.
+  notes: Companion EVADES mechanistic study surveying ADP modes of action and host
+    defense evasion.
+canonical_examples:
+- taxon_id: NCBITaxon:2681598
+  taxon_label: Escherichia phage T4
+  reference: DOI:10.1093/nar/gkae1171
+  note: Tesson et al. note that anti-defense genes co-localize in anti-defense islands
+    in Escherichia coli phage T4.
+- taxon_id: NCBITaxon:2681611
+  taxon_label: Escherichia phage Lambda
+  reference: DOI:10.1093/nar/gkae1171
+  note: Tesson et al. note anti-defense island co-localization in Escherichia coli
+    phage Lambda.
+causal_graphs:
+- graph_id: anti_defense_system_hierarchy
+  title: Anti-defense systems counteract prokaryotic antiviral defense systems
+  description: Umbrella ontology sketch linking prokaryotic phage defense selection
+    pressure to anti-defense system possession, defense inhibition, and major child
+    classes.
+  scope_status: NONMECHANISTIC
+  scope_notes: Umbrella genomics trait grouping phage, archaeal-virus, and prokaryotic-MGE
+    anti-defense systems across diverse mechanisms (direct binding, signal depletion/sequestration,
+    DNA modification, PTM, metabolite/tRNA restoration); no single molecular mechanism
+    is shared by all members.
+  nodes:
+  - node_id: phage_defense_system_trait
+    label: phage defense system
+    node_type: TRAIT
+    description: Possession of one or more genome-encoded immune systems that inhibit
+      bacteriophage infection.
+    grounding: traitmech:000209
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that counteract prokaryotic antiviral defenses.
+    grounding: traitmech:000742
+  - node_id: anti_crispr_system_trait
+    label: anti-CRISPR system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-CRISPR system inhibiting CRISPR-Cas
+      immunity.
+    grounding: traitmech:000751
+  - node_id: anti_restriction_modification_system_trait
+    label: anti-restriction-modification system
+    node_type: TRAIT
+    description: Possession of a genome-encoded system countering host restriction-modification
+      defenses.
+    grounding: traitmech:000752
+  edges:
+  - subject: phage_defense_system_trait
+    predicate: selects for
+    predicate_id: METPO:2007401
+    object: anti_defense_system_trait
+    description: Prokaryotic antiviral defense systems drive evolutionary selection
+      for viral and MGE anti-defense systems.
+    evidence:
+    - reference: DOI:10.1093/nar/gkae1171
+      snippet: The co-evolution of prokaryotes, phages and mobile genetic elements
+        (MGEs) has driven the diversification of defense and anti-defense systems
+        alike.
+      notes: Tesson et al. establish co-evolutionary selection linking defense and
+        anti-defense diversification.
+  - subject: anti_defense_system_trait
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: phage_defense_system_trait
+    description: Anti-defense systems inhibit, evade, or bypass prokaryotic antiviral
+      defense systems.
+    evidence:
+    - reference: DOI:10.1002/pro.70888
+      snippet: The ongoing arms race between bacteriophages and their bacterial hosts
+        has driven the evolution of diverse anti-defense proteins (ADPs) that counteract
+        host immune systems.
+      notes: EVADES defines anti-defense systems by their counteraction of bacterial
+        host immune systems.
+  - subject: anti_crispr_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-CRISPR system possession is a canonical anti-defense system
+      class.
+    evidence:
+    - reference: DOI:10.1093/nar/gkad932
+      snippet: Anti-prokaryotic immune system (APIS) proteins, typically encoded by
+        phages, prophages, and plasmids, inhibit prokaryotic immune systems (e.g.
+        restriction modification, toxin-antitoxin, CRISPR-Cas).
+      notes: dbAPIS enumerates CRISPR-Cas inhibitors among anti-prokaryotic immune
+        systems.
+  - subject: anti_restriction_modification_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-restriction-modification system possession is a canonical anti-defense
+      system class.
+    evidence:
+    - reference: DOI:10.1093/nar/gkad932
+      snippet: Anti-prokaryotic immune system (APIS) proteins, typically encoded by
+        phages, prophages, and plasmids, inhibit prokaryotic immune systems (e.g.
+        restriction modification, toxin-antitoxin, CRISPR-Cas).
+      notes: dbAPIS explicitly enumerates restriction-modification inhibitors among
+        anti-prokaryotic immune systems.
+discussions:
+- discussion_id: anti-defense-system-axis-and-deferrals
+  prompt: Maintain non-disjoint strategy vs target-family axes and review deferred
+    EVADES entries.
+  kind: CURATION_TODO
+  status: OPEN
+  rationale: 'Children of anti-defense system span two complementary, non-disjoint
+    axes: mechanistic strategy classes (traitmech:000743-000750) and target-family
+    classes (traitmech:000751-000767); one phage locus can simultaneously instantiate
+    both (for example, T4 Pnk+Rnl1 is an anti-PrrC tRNA repair system; JSS1_004 is
+    both a post-translational inactivation and broad-spectrum anti-defense system).
+    Single-study, preprint-only, paywalled-only, and uncharacterized unknown-MoA EVADES
+    entries (anti-Gasdermin, anti-Zorya, anti-Hachiman, anti-Dnd, anti-Avs, anti-Druantia,
+    TerI/anti-TerI, DRT, Septu, AbiH, AbiU, NLR/bNACHT, Tmn, hhe, Sir2+HerA, Ugi,
+    and Gnarl1-3) are deliberately deferred in reports/evades_2026_reconciliation.md
+    pending >=2 independent peer-reviewed sources.'
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-defense system (traitmech:000742) from EVADES (#2109, DOI:10.1002/pro.70888)
+    microbiology reconciliation with >=2 independent peer-reviewed literature sources,
+    verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
+    METPO:1068906 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
+  llm_assisted: true

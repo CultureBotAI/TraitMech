@@ -1,0 +1,158 @@
+identifier: traitmech:000758
+label: anti-Retron system
+definition: An anti-defense system in which a bacteriophage or prophage encodes factors—such
+  as direct retron-effector blockers (e.g., prophage RcaT blockers), msDNA/ncRNA-degrading
+  nucleases (Rad), defense-inactivating kinases (T7K), or replenishing phage tRNAs—that
+  neutralize bacterial retron antiphage defense systems.
+definition_source: DOI:10.1038/s41586-022-05091-4
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: anti-retron
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1038/s41467-024-53789-y
+evidence:
+- reference: DOI:10.1038/s41586-022-05091-4
+  snippet: By contrast, prophage proteins circumvent retrons by directly blocking
+    RcaT.
+  notes: Bobonis et al. demonstrated prophage-encoded blockers (including RacC) directly
+    inhibiting Retron-Sen2 RcaT.
+- reference: DOI:10.1038/s41467-024-53789-y
+  snippet: The genomes of T5 phages that evade retron-Eco7 include a tRNA-rich region,
+    including a highly expressed tRNATyr gene, which confers protection against retron-Eco7.
+  notes: Demonstrates phage T5 tRNA-Tyr replenishment evading Retron-Eco7 effector
+    tRNA degradation.
+- reference: DOI:10.1038/s41586-026-10934-5
+  snippet: We provide mechanistic insights into how T7K weakens DNA-containing Retron-Eco9
+    through specific phosphorylation events, with single phosphomimetic mutations
+    in key sites of the toxin abolishing defence.
+  notes: Establishes direct phosphorylation inactivation of Retron-Eco9 by phage T7
+    kinase (T7K).
+canonical_examples:
+- taxon_id: NCBITaxon:2695836
+  taxon_label: Escherichia phage T5
+  reference: DOI:10.1038/s41467-024-53789-y
+  note: Escherichia phage T5 evades Retron-Eco7 via a highly expressed phage tRNA-Tyr
+    gene.
+- taxon_id: NCBITaxon:10760
+  taxon_label: Escherichia phage T7
+  reference: DOI:10.1038/s41586-026-10934-5
+  note: Escherichia phage T7 disarms DNA-containing Retron-Eco9 through T7K-mediated
+    phosphorylation.
+causal_graphs:
+- graph_id: anti_retron_system_activity
+  title: Anti-Retron loci disable retron effectors, msDNA, or depleted host tRNAs
+  description: System-level sketch linking anti-Retron loci to inhibition or bypass
+    of bacterial retron defense systems.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers EVADES Retron-targeting ADPs (RacC, Rad, T7K, U56) plus phage
+    tRNA replenishment against Retron-Eco7; mechanisms vary by retron effector class.
+  nodes:
+  - node_id: anti_retron_system_locus
+    label: anti-Retron locus
+    node_type: GENETIC_ELEMENT
+    description: Phage or prophage gene or tRNA locus counteracting bacterial retron
+      defense systems.
+  - node_id: anti_retron_defense_evasion
+    label: neutralization or bypass of bacterial retron defense
+    node_type: BIOLOGICAL_PROCESS
+    description: Direct inhibition or phosphorylation of retron toxins, degradation
+      of retron msDNA/ncRNA, or replenishment of cleaved tRNAs.
+  - node_id: anti_retron_system_trait
+    label: anti-Retron system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-Retron system.
+    grounding: traitmech:000758
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: retron_system_trait
+    label: Retron system
+    node_type: TRAIT
+    description: Possession of a genome-encoded bacterial retron antiphage defense
+      system.
+    grounding: traitmech:000235
+  edges:
+  - subject: anti_retron_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anti_retron_defense_evasion
+    description: An anti-Retron locus encodes components executing neutralization
+      or bypass of bacterial retron defense.
+    evidence:
+    - reference: DOI:10.1038/s41586-026-10934-5
+      snippet: We provide mechanistic insights into how T7K weakens DNA-containing
+        Retron-Eco9 through specific phosphorylation events, with single phosphomimetic
+        mutations in key sites of the toxin abolishing defence.
+      notes: Bartolec et al. demonstrate T7K phosphorylation disabling Retron-Eco9.
+  - subject: anti_retron_defense_evasion
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: retron_system_trait
+    description: Neutralization or bypass of bacterial retron defense counteracts
+      Retron system.
+    evidence:
+    - reference: DOI:10.1038/s41586-022-05091-4
+      snippet: By contrast, prophage proteins circumvent retrons by directly blocking
+        RcaT.
+      notes: Bobonis et al. show prophage anti-retron proteins block the RcaT toxin
+        effector.
+  - subject: anti_retron_defense_evasion
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_retron_system_trait
+    description: Neutralization or bypass of bacterial retron defense realizes the
+      anti-Retron system trait.
+    evidence:
+    - reference: DOI:10.1038/s41467-024-53789-y
+      snippet: Here, we show that some phages can evade retrons and other defense
+        systems by producing specific tRNAs.
+      notes: Azam et al. confirm phage evasion of bacterial retron immunity.
+  - subject: anti_retron_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-Retron system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1038/s41467-024-53789-y
+      snippet: Here, we show that some phages can evade retrons and other defense
+        systems by producing specific tRNAs.
+      notes: Azam et al. classify retron evasion alongside other phage anti-defense
+        systems.
+discussions:
+- discussion_id: anti-retron-effector-diversity
+  prompt: Resolve uncharacterized anti-retron mechanisms (U56, Enki) as structural
+    evidence emerges.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Bacterial retrons deploy diverse effectors (RcaT, NADases, tRNases, OLD
+    nucleases), so phage anti-retron systems act by equally diverse mechanisms (direct
+    effector blockade, phosphorylation, msDNA degradation, or tRNA replenishment).
+    EVADES entries u56 and enki lack confirmed molecular MoAs.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-Retron system (traitmech:000758) from EVADES (#2109, DOI:10.1002/pro.70888)
+    microbiology reconciliation with >=2 independent peer-reviewed literature sources,
+    verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
+    METPO:1068922 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
+  llm_assisted: true

@@ -1,0 +1,160 @@
+identifier: traitmech:000766
+label: anti-SpbK system
+definition: An anti-defense system in which a temperate bacteriophage encodes a direct
+  inhibitor (such as phage phi3T Nip) that binds the Toll/interleukin-1 receptor (TIR)
+  NADase domain of the bacterial ICEBs1-encoded SpbK antiphage defense protein to
+  prevent NAD+ depletion and abortive infection.
+definition_source: DOI:10.1371/journal.pgen.1011551
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: SpbK NADase inhibitor system
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1371/journal.pgen.1011551
+evidence:
+- reference: DOI:10.1371/journal.pgen.1011551
+  snippet: We made SPβ-Φ3T hybrid phages that were resistant to SpbK-mediated defense
+    and identified a single gene in Φ3T (phi3T_120, now called nip for NADase inhibitor
+    from phage) that was both necessary and sufficient to block SpbK-mediated anti-phage
+    defense. We found that Nip binds to the TIR (NADase) domain of SpbK and inhibits
+    NADase activity.
+  notes: Loyo and Grossman discover phage phi3T Nip directly binding and inhibiting
+    the SpbK TIR NADase domain.
+- reference: DOI:10.1111/1751-7915.70462
+  snippet: Loyo and Grossman (2025) associated the phi3T gene nip (for NADase inhibitor
+    from phage) with escape from SpbK control. NIP bound to the NADase domain of SpbK,
+    blocking its enzymatic activity although SpbK remained associated with YonE activator.
+  notes: Brüssow (2026, PMC13728456 full text) independently reviews phage phi3T Nip
+    blocking SpbK NADase activity while SpbK remains bound to YonE.
+- reference: DOI:10.1038/s41564-025-02063-y
+  snippet: We first focus on the SpbK system of Bacillus subtilis and then generalize
+    to other systems across a range of bacteria. We show that increasing expression
+    of defence systems enhances their protection range, and provide evidence that
+    this is achieved by overwhelming phage strategies for circumventing bacterial
+    defence.
+  notes: Aframian et al. provide contextual evidence on the dosage battle between
+    SpbK expression and phage circumvention strategies (excluded from IAO:0000119
+    definition_source because the abstract does not name Nip).
+canonical_examples:
+- taxon_id: NCBITaxon:10736
+  taxon_label: Bacillus phage phi3T
+  reference: DOI:10.1371/journal.pgen.1011551
+  note: Bacillus phage phi3T encodes Nip (phi3T_120), which directly binds and inhibits
+    the TIR NADase domain of Bacillus subtilis ICEBs1 SpbK.
+causal_graphs:
+- graph_id: anti_spbk_system_activity
+  title: Phage anti-SpbK inhibitors block the SpbK TIR NADase domain
+  description: System-level sketch linking phage anti-SpbK loci (nip) to direct inhibition
+    of SpbK TIR NADase activity and prevention of SpbK-mediated abortive infection.
+  scope_status: NONMECHANISTIC
+  scope_notes: Covers EVADES SpbK target family (nip from Bacillus phage phi3T) counteracting
+    ICEBs1-encoded SpbK NADase defense.
+  nodes:
+  - node_id: anti_spbk_system_locus
+    label: anti-SpbK locus (nip)
+    node_type: GENETIC_ELEMENT
+    description: Phage gene encoding an inhibitor of the SpbK TIR-domain NADase (such
+      as phi3T nip).
+  - node_id: anti_spbk_tir_nadase_inhibition
+    label: inhibition of SpbK TIR-domain NADase activity
+    node_type: BIOLOGICAL_PROCESS
+    description: Direct binding to the SpbK TIR domain to block NAD+ hydrolysis and
+      abortive cell death.
+  - node_id: anti_spbk_system_trait
+    label: anti-SpbK system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-SpbK system.
+    grounding: traitmech:000766
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: spbk_system_trait
+    label: SpbK system
+    node_type: TRAIT
+    description: Possession of a genome-encoded ICEBs1 SpbK TIR-NADase abortive-infection
+      defense system.
+    grounding: traitmech:000325
+  edges:
+  - subject: anti_spbk_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anti_spbk_tir_nadase_inhibition
+    description: An anti-SpbK locus (nip) encodes components executing inhibition
+      of SpbK TIR-domain NADase activity.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1011551
+      snippet: We found that Nip binds to the TIR (NADase) domain of SpbK and inhibits
+        NADase activity.
+      notes: Loyo and Grossman connect phage phi3T Nip directly to enzymatic inhibition
+        of SpbK TIR NADase.
+  - subject: anti_spbk_tir_nadase_inhibition
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: spbk_system_trait
+    description: Inhibition of SpbK TIR-domain NADase activity counteracts SpbK system.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1011551
+      snippet: We also found that the SPβ-like phage Φ3T has a counter-defense gene
+        that prevents SpbK-mediated abortive infection and enables the phage to produce
+        viable progeny, even in cells expressing spbK.
+      notes: Loyo and Grossman show inhibition of SpbK NADase prevents abortive infection
+        and restores phage propagation.
+  - subject: anti_spbk_tir_nadase_inhibition
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_spbk_system_trait
+    description: Inhibition of SpbK TIR-domain NADase activity realizes the anti-SpbK
+      system trait.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.70462
+      snippet: Loyo and Grossman (2025) associated the phi3T gene nip (for NADase
+        inhibitor from phage) with escape from SpbK control.
+      notes: Brüssow (2026, PMC13728456 full text) links phi3T nip directly to phage
+        escape from SpbK defense.
+  - subject: anti_spbk_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-SpbK system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1011551
+      snippet: We also found that the SPβ-like phage Φ3T has a counter-defense gene
+        that prevents SpbK-mediated abortive infection and enables the phage to produce
+        viable progeny, even in cells expressing spbK.
+      notes: Loyo and Grossman explicitly classify phi3T nip as a phage counter-defense
+        gene targeting SpbK.
+discussions:
+- discussion_id: anti-spbk-breadth-across-tir-nadases
+  prompt: Determine whether Nip homologs inhibit TIR-NADase defenses beyond SpbK.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Nip directly inhibits the Bacillus subtilis ICEBs1 SpbK TIR-domain NADase
+    (DOI:10.1371/journal.pgen.1011551); its specificity across other bacterial TIR-domain
+    NADase defenses remains to be mapped.
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-SpbK system (traitmech:000766) from EVADES (#2109, DOI:10.1002/pro.70888)
+    microbiology reconciliation with >=2 independent peer-reviewed literature sources,
+    verbatim abstract snippets, and a NONMECHANISTIC system-level causal graph; reserved
+    METPO:1068930 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
+  llm_assisted: true

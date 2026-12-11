@@ -15,7 +15,8 @@
 #
 # `status` vocabulary:
 #   candidate   — characterised, not yet ingested
-#   seeded      — records in data/traits/ came from it
+#   seeded      — records in data/traits/ were bulk-seeded from it via scripts/seed_*.py
+#   curated     — new records in data/traits/ were curated from it (not bulk-seeded)
 #   enrichment  — used to enrich existing records, not to create them
 #   deferred    — deliberately not pursued for now, reason in `note`
 #   rejected    — evaluated and declined, reason in `note`
@@ -194,3 +195,51 @@
     (all_annotations_enriched.tsv, microtraits_enriched_v2.tsv) carry METPO, GO,
     InterPro and Rhea columns and are worth revisiting once those two are
     settled.
+
+# --- EVADES: Encyclopedia of bacterial virus anti-defense systems (#2109) ----
+-
+  url: https://www.ebi.ac.uk/finn-srv/evades/
+  name: EVADES (Encyclopedia of bacterial virus anti-defense systems)
+  source: evades
+  license: >-
+    CC-BY-4.0 (article DOI:10.1002/pro.70888); Zenodo deposit
+    DOI:10.5281/zenodo.22096344 declares CC-BY-4.0 on Zenodo and CC-BY-4.0 + MIT
+    in DataCite; portal download copies and AlphaFold 3 models unclear (see
+    upstream_licenses)
+  upstream_licenses:
+    - https://creativecommons.org/licenses/by/4.0/  # Protein Science 2027 article (PMC13836300)
+    - https://doi.org/10.5281/zenodo.22096344  # Zenodo v1.0.0 archive (Zenodo: CC-BY-4.0; DataCite: CC-BY-4.0 + MIT)
+    - https://www.ebi.ac.uk/finn-srv/evades/  # web portal carries no explicit bulk download license; local portal copies have rights: unknown
+    - https://github.com/google-deepmind/alphafold3/blob/main/OUTPUT_TERMS_OF_USE.md  # AlphaFold 3 structure models
+  status: curated
+  release: retrieved 2026-12-10 (Protein Science 36(1):e70888, DOI:10.1002/pro.70888, PMID:43136244; Zenodo DOI:10.5281/zenodo.22096344)
+  trait_categories: [GENOMICS, PHYSIOLOGY]
+  note: >-
+    RECONCILED 2026-12-10 for TraitMech issue #2109. License provenance spans
+    three distinct layers that must not be conflated (#2113): (1) the open-access
+    article (DOI:10.1002/pro.70888, PMC13836300) is CC-BY-4.0; (2) the archived
+    dataset cited in the Data Availability Statement (DOI:10.5281/zenodo.22096344)
+    declares CC-BY-4.0 in Zenodo record metadata and both CC-BY-4.0 and MIT in
+    DataCite metadata (its metadata.tsv matches the portal copy's MD5
+    fc94ee780acf6f78c8125b9837e1a1eb, alongside hmm_profiles.tar.gz and
+    foldseek_monomer_structures.tar.gz), but deposit-level metadata does not clear
+    AlphaFold 3 output terms or per-file third-party sequence/structure
+    redistribution; and (3) the live web portal downloads
+    (downloads/metadata.tsv, 249,556 bytes, SHA-256
+    ec5dbc72ef88663b51f290c959f0632261d10ba0c241f4dc2447c0b4689f48d8;
+    downloads/sequences.fasta, 47,061 bytes, SHA-256
+    8b06bb96e9c8f6a81a3ccb97f311a20e334db3c85a720a7344a440e5b69dc26e) carry no
+    explicit portal download license and remain rights: unknown in the local
+    shared literature catalog (doi:10.1002/pro.70888, source:evades:metadata-tsv,
+    source:evades:sequences-fasta). Bulk downloads are therefore NOT committed to
+    this repository.
+
+    MEASURED 2026-12-10: 268 TSV rows / 268 matching FASTA sequences
+    (reported as 266 non-redundant entries across 247 anti-defense systems
+    including 11 multicomponent systems) spanning 45 raw defense tokens (43
+    distinct families after collapsing SIR2-HerA / SIR2+HerA / Sir2+HerA).
+    Individual protein/ORF rows are NOT ingested as TraitRecords; instead,
+    reconciliation via scripts/add_evades_traits.py curated 32 new peer-reviewed
+    microbiology traits (6 missing prokaryotic defense/genomics traits and 26
+    viral/MGE anti-defense system traits; traitmech:000736-traitmech:000767),
+    with full disposition in reports/evades_2026_reconciliation.md.
