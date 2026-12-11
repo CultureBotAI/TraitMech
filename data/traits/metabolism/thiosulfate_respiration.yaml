@@ -30,21 +30,321 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (thiosulfate-respiration-causal-graph-source-gap)
     documenting the source-limited mechanism gap for causal_graphs.
   llm_assisted: true
+- timestamp: '2026-12-11T09:41:21Z'
+  curator: codex
+  action: CURATE_PRIMARY_SULFUR_RESPIRATION_BRANCHES
+  changes: Added 9 nodes and 9 primary-evidenced edges for native MR-1 sulfur-substrate
+    physiology, a strain-matched canonical example and a qualified SO_4062 reference.
+    Exact primary RT-PCR primer matches and complete CDS translation distinguish the
+    historical sulfur-reductase PsrA from an unrelated modern gene-symbol namesake.
+    Added a distinct Salmonella PhsABC donor-linked reduction branch with principal
+    menaquinol support, perturbation-supported PMF dependence and measured sulfide
+    output, preserving recombinant versus native contexts and residual activity. Purified
+    MR-1 enzyme chemistry, direct elemental-sulfur catalysis, extracellular cycling,
+    sulfur-product balance, energy yield and other routes remain OPEN. Family versus
+    complex identities, source-access limits, protected records, inherited definition
+    and PROPOSED status are preserved.
+  llm_assisted: true
+- timestamp: '2026-12-11T09:48:45Z'
+  curator: codex
+  action: CLARIFY_SULFUR_SOURCE_ACCESS_SCOPE
+  changes: Clarified that Burns native figure downloads failed while supplements were
+    not assessed. An unassessed supplement is not asserted to be unavailable. Mechanism
+    edges, evidence, examples, identity and status are unchanged.
+  llm_assisted: true
 discussions:
 - discussion_id: thiosulfate-respiration-causal-graph-source-gap
-  prompt: Add primary literature evidence for thiosulfate reductase (PhsABC), sulfite/sulfide
-    products, and a strain-matched canonical example before constructing causal_graphs.
+  prompt: Extend the experimentally supported branch to native electron transport,
+    energy conservation, soluble sulfur intermediates and directly measured product
+    balance; assess other taxa and sulfur substrates separately.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The current record carries a single 45-character snippet ('sulfur- and
-    thiosulfate reducing type strain' in DOI:10.3389/fmicb.2023.1108245) without enzymatic
-    or product-level quotes needed for a multi-edge causal graph.
+  rationale: Primary native deletion and chromosomal rescue now support a strain-matched
+    mechanism branch. Direct PsrA catalysis, sulfur intermediate cycling and energy/product
+    stoichiometry remain unresolved by the selected experiments. Supplemental specificity
+    results and native figure pixels were not independently assessed.
   posed_by: claude
   posed_date: '2026-10-21'
   evidence:
   - reference: DOI:10.3389/fmicb.2023.1108245
     supports: PARTIAL
     snippet: sulfur- and thiosulfate reducing type strain
-    explanation: Existing record-level evidence supports the high-level metabolic
-      trait definition but does not provide multi-step enzymatic mechanism quotes
-      for a connected causal graph.
+    explanation: Inherited phenotype evidence remains distinct from the new genotype-based
+      MR-1 branch and does not itself supply the detailed enzyme mechanism.
+  attaches_to:
+  - causal_graphs#mr1_and_salmonella_thiosulfate_respiration
+causal_graphs:
+- graph_id: mr1_and_salmonella_thiosulfate_respiration
+  title: Experimentally bounded sulfur respiration mechanisms
+  description: Native genetic physiology and a distinct donor-linked terminal reduction
+    system.
+  scope_status: MECHANISTIC
+  scope_notes: Native Shewanella MR-1 genetics, substrate-dependent growth and chemical/plate
+    readouts. PsrA nomenclature is resolved to modern SO_4062/phsA. Proposed extracellular
+    sulfur cycling, specific soluble intermediates, direct S0 catalysis, sulfide mass
+    balance and ATP yield are not asserted. Main article text and captions were inspected;
+    native figure downloads failed, and supplements were not assessed. A separate
+    Salmonella PhsABC branch uses native Asr-deficient EB303 and heterologous E. coli.
+    Quinone and PMF dependencies apply to those assays, not automatically to MR-1.
+    The shared thiosulfate node does not imply enzyme coexistence or a universal pathway.
+  nodes:
+  - node_id: resp_sulfur_large_subunit
+    label: PhsA-type sulfur-reductase large subunit
+    node_type: GENE_OR_PROTEIN
+    grounding: NCBIfam:NF012032
+    gene_symbols:
+    - psrA
+    - phsA
+    description: Taxon-agnostic PhsA-type subunit family. The native MR-1 study uses
+      the historical name PsrA. The family identity does not specify an exclusive
+      substrate, prove direct elemental-sulfur catalysis, or establish the function
+      of every homolog.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q8EA47
+      protein_label: MR-1 sulfur reductase large-subunit reference
+      gene_symbol: phsA
+      taxon_id: NCBITaxon:211586
+      taxon_label: Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686
+        / LMG 19005 / NCIMB 14063 / MR-1)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 146
+      sequence_version: 1
+      proteome_id: UP000008186
+      role: The study calls the sulfur-reductase locus psrA; the current reference
+        calls SO_4062 phsA. Primary Table2 primers match this locus and adjacent SO_4061/SO_4060
+        in native AE014299, whose AAN57036.1 translation matches Q8EA47. Q8EE94/SO_2493
+        is an unrelated TetR-type PsrA namesake and is excluded. This is an unreviewed,
+        homology-level reference with a verified proteome, not a purified-protein
+        result or certification of the complete experimental stock.
+      evidence:
+      - reference: DOI:10.1128/AEM.00888-09
+        snippet: wild-type psrA
+        notes: Knock-in complementation Methods and Table2 identify the restored native
+          locus; exact primer-to-reference checks resolve its modern phsA annotation.
+          The source measures whole-cell phenotypes and downstream transcripts, not
+          isolated PsrA enzyme chemistry.
+  - node_id: resp_trait
+    label: thiosulfate respiration
+    node_type: TRAIT
+    grounding: traitmech:000126
+    description: The represented experimental branch exemplifies this trait without
+      asserting coverage of every sulfur substrate or microbial lineage.
+  - node_id: resp_mr1_thiosulfate_growth
+    label: MR-1 thiosulfate reduction coupled to anaerobic growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Native MR-1, in-frame deletion PSRA1 and chromosomal knock-in PSRA+
+      tested with lactate or formate. Time courses combine cyanolysis of thiosulfate
+      with direct cell counts. This physiological process is distinct from isolated
+      enzyme activity and from the donor-dependent tetrathionate experiments.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node is the source-defined whole-cell process with genotype
+      and assay scope, not an exact synonym for a generic sulfur-reduction activity
+      term.
+  - node_id: resp_thiosulfate
+    label: thiosulfate(2-)
+    node_type: CHEMICAL
+    grounding: CHEBI:16094
+    description: Standard thiosulfate dianion identity supplied to whole-cell assays.
+      Exact experimental protonation was not independently measured.
+  - node_id: resp_phsabc
+    label: PhsABC thiosulfate reductase complex
+    node_type: GENE_OR_PROTEIN
+    description: The three-subunit Salmonella enzyme system examined in native EB303
+      and in recombinant E. coli carrying pAH2. The attached PhsA accession represents
+      one reference subunit, not a whole-complex sequence.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: NCBIfamNF012032 identifies the large subunit and cannot ground
+      the complete PhsABC assembly. Broad molybdopterin families/domains and generic
+      oxidoreductase functions are not exact complex identities.
+    gene_symbols:
+    - phsA
+    - phsB
+    - phsC
+    operon: phsABC
+    protein_examples:
+    - uniprot_id: UniProtKB:P37600
+      protein_label: LT2 PhsA reference subunit
+      gene_symbol: phsA
+      taxon_id: NCBITaxon:99287
+      taxon_label: Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 150
+      sequence_version: 2
+      proteome_id: UP000001014
+      role: Reviewed LT2 PhsA subunit, STM2065, with primary references to the studied
+        phsABC system. It is an illustrative component of the complex; it does not
+        certify the EB303 derivative or the complete pAH2 insert sequence.
+      evidence:
+      - reference: DOI:10.1128/JB.06014-11
+        snippet: PhsA subunit
+        notes: Introduction, Table1 and experimental Methods identify the Salmonella
+          three-subunit enzyme and pAH2 system. Predicted cofactor geometry and unpublished
+          Tat localization are not treated as measured structural evidence.
+  - node_id: resp_phsabc_activity
+    label: physiological-donor-linked thiosulfate reduction
+    node_type: MOLECULAR_FUNCTION
+    description: Measured whole-cell and membrane-associated thiosulfate reduction
+      by the Salmonella PhsABC system. This is an assay-defined electron-transfer
+      activity, not proof of a net ATP yield.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The represented combined donor-to-acceptor assay is narrower
+      than a generic sulfur reductase activity; no exact equivalence is asserted from
+      the protein reference GO annotations.
+  - node_id: resp_menaquinol_pool
+    label: reduced menaquinone pool
+    node_type: CAPACITY
+    description: Principal quinol electron donor capacity supported by quinone-biosynthesis
+      mutant experiments in recombinant E. coli. Low DMK-only residual activity remains
+      explicit.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A redox-active quinone pool is not one isolated molecule or a
+      measured fixed quinone redox ratio; retain the source-defined capacity.
+  - node_id: resp_pmf
+    label: proton motive force
+    node_type: STATE
+    description: Membrane electrochemical state whose dissipation strongly suppresses
+      physiological forward thiosulfate reduction. Artificial-donor catalysis and
+      reverse activity are less constrained.
+    grounding_notes: Uses the existing repository proposal in proposals/metpo_traitmech_v3
+      for an electrochemical proton gradient. This does not certify upstream acceptance
+      or prove ATP synthesis. The paper supports the state contribution through perturbation
+      controls without directly measuring an exact PMF magnitude.
+    grounding: METPO:1007500
+  - node_id: resp_sulfide_product
+    label: assayed dissolved sulfide pool
+    node_type: CHEMICAL
+    description: Sulfide quantified by the methylene-blue assay in the Asr-deficient
+      Salmonella EB303 background, separating initial thiosulfate-derived sulfide
+      from further sulfite reduction.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The assay reports total sulfide rather than an independently
+      measured single H2S/HS- protonation state; retain the measured pool label.
+  edges:
+  - subject: resp_sulfur_large_subunit
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: resp_mr1_thiosulfate_growth
+    description: The native sulfur-reductase subunit contributes to the tested whole-cell
+      phenotype.
+    evidence:
+    - reference: DOI:10.1128/AEM.00888-09
+      snippet: deleted in frame
+      notes: 'Results and Figures2–4 captions: PSRA1 loses the tested sulfur/thiosulfate
+        phenotype, while chromosomal reinsertion restores it. Downstream psrB/C transcripts
+        remain detectable with rpoA and no-RT controls. This supports a locus contribution;
+        it does not show autonomous protein sufficiency, direct attack on insoluble
+        sulfur or absence of all polar effects at the protein level.'
+  - subject: resp_mr1_thiosulfate_growth
+    predicate: has input
+    predicate_id: RO:0002233
+    object: resp_thiosulfate
+    description: The supplied sulfur compound supports the specified anaerobic assay.
+    evidence:
+    - reference: DOI:10.1128/AEM.00888-09
+      snippet: S_{2}O_{3}^{2−} concentration
+      notes: 'Methods and Figure3 caption: 10 mM thiosulfate in defined salts medium,
+        with lactate or formate, and cyanolysis tracks substrate depletion. Tetrathionate-derived
+        thiosulfate is a separate experiment and is not consumed by lactate-grown
+        cells in that setting.'
+  - subject: resp_mr1_thiosulfate_growth
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: resp_trait
+    description: The measured native process exemplifies the respiratory trait in
+      the tested strain.
+    evidence:
+    - reference: DOI:10.1128/AEM.00888-09
+      snippet: Cell growth as a function of time
+      notes: Figure3 growth/substrate time courses and Methods support native anaerobic
+        growth with thiosulfate. Cell counts are averages of ten microscopy counts
+        from two independent incubations, not ten biological replicates; heat-killed
+        and no-acceptor controls are specified. Raw data and native figure pixels
+        were not available for independent verification.
+  - subject: resp_phsabc
+    predicate: enables
+    predicate_id: RO:0002327
+    object: resp_phsabc_activity
+    description: The introduced PhsABC system supports the measured donor-linked reduction.
+    evidence:
+    - reference: DOI:10.1128/JB.06014-11
+      snippet: plasmid bearing
+      notes: 'Experimental-system description and Tables2–5: E. coli expressing Salmonella
+        phsABC is a heterologous system, not a natural E. coli respiratory phenotype.
+        Native EB303 provides a distinct Salmonella context. The combined system is
+        assayed, not purified PhsA alone.'
+  - subject: resp_menaquinol_pool
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: resp_phsabc_activity
+    description: Menaquinol supplies the principal electron-transfer capacity under
+      the tested conditions.
+    evidence:
+    - reference: DOI:10.1128/JB.06014-11
+      snippet: quinone biosynthesis mutants
+      notes: Table2 separates UQ/MK/DMK backgrounds in recombinant E. coli. UQ-only
+        cells have negligible physiological activity, whereas DMK-only cells retain
+        low activity and artificial-donor catalysis remains intact. Trace MK versus
+        genuine weak DMK use is unresolved; absolute donor exclusivity is not asserted.
+  - subject: resp_pmf
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: resp_phsabc_activity
+    description: An intact PMF supports physiological forward electron transfer.
+    evidence:
+    - reference: DOI:10.1128/JB.06014-11
+      snippet: proton motive force
+      notes: 'Figure3 and Table3: multiple protonophores and ionophores strongly inhibit
+        forward sulfide production, with upstream donor oxidation, nitrate reduction
+        and artificial-donor thiosulfate reduction controls. Residual activity remains.
+        Internal reverse-loop geometry, exact proton stoichiometry and net ATP benefit
+        are proposed, not directly demonstrated.'
+  - subject: resp_phsabc_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: resp_thiosulfate
+    description: Thiosulfate is the supplied terminal acceptor in this activity assay.
+    evidence:
+    - reference: DOI:10.1128/JB.06014-11
+      snippet: thiosulfate consumption
+      notes: Respiratory-chain Methods and Figure4 use thiosulfate and monitor its
+        concentration by HPLC. Donor and acceptor conditions vary across the genetic
+        and inhibitor experiments; no cross-experiment closed sulfur balance is inferred.
+  - subject: resp_phsabc_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: resp_sulfide_product
+    description: The measured reduction output is sulfide.
+    evidence:
+    - reference: DOI:10.1128/JB.06014-11
+      snippet: methylene blue method
+      notes: 'Methods and Figures3–4: sulfide is measured in EB303, an LT2a cysI68
+        asr-1::Tn5 derivative lacking dissimilatory sulfite reductase. This distinguishes
+        initial thiosulfate-derived sulfide from further sulfite reduction. Direct
+        forward sulfite product balance and net ATP yield are not measured here.'
+  - subject: resp_phsabc_activity
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: resp_trait
+    description: The measured terminal reduction is a mechanism contributing to thiosulfate
+      respiration.
+    evidence:
+    - reference: DOI:10.1128/JB.06014-11
+      snippet: thiosulfate respiration
+      notes: Native Salmonella and recombinant experiments establish the terminal
+        electron-transfer arm. This edge does not claim a measured growth yield, ATP
+        stoichiometry, universal enteric pathway or transfer of the Salmonella PMF
+        mechanism to MR-1.
+canonical_examples:
+- taxon_id: NCBITaxon:211586
+  taxon_label: Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686
+    / LMG 19005 / NCIMB 14063 / MR-1)
+  reference: DOI:10.1128/AEM.00888-09
+  note: Wild-type MR-1 and chromosomal psrA knock-in PSRA+ show the relevant anaerobic
+    sulfur-substrate phenotype at 30 C with lactate or formate; in-frame PSRA1 is
+    impaired. Thiosulfate time courses measure depletion and cell counts, whereas
+    elemental-sulfur plates show growth and clearing. These assays do not establish
+    an exact stock sequence, purified-enzyme substrate identity, ATP yield or complete
+    sulfur balance. Tetrathionate-derived thiosulfate consumption depends on electron
+    donor in the separate experiment.

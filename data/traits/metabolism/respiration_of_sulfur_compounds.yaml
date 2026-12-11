@@ -30,22 +30,227 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (respiration-of-sulfur-compounds-causal-graph-source-gap)
     documenting the source-limited mechanism gap for causal_graphs.
   llm_assisted: true
+- timestamp: '2026-12-11T09:41:21Z'
+  curator: codex
+  action: CURATE_PRIMARY_SULFUR_RESPIRATION_BRANCHES
+  changes: Added 6 nodes and 6 primary-evidenced edges for native MR-1 sulfur-substrate
+    physiology, a strain-matched canonical example and a qualified SO_4062 reference.
+    Exact primary RT-PCR primer matches and complete CDS translation distinguish the
+    historical sulfur-reductase PsrA from an unrelated modern gene-symbol namesake.
+    Purified MR-1 enzyme chemistry, direct elemental-sulfur catalysis, extracellular
+    cycling, sulfur-product balance, energy yield and other routes remain OPEN. Family
+    versus complex identities, source-access limits, protected records, inherited
+    definition and PROPOSED status are preserved.
+  llm_assisted: true
+- timestamp: '2026-12-11T09:48:44Z'
+  curator: codex
+  action: CLARIFY_SULFUR_SOURCE_ACCESS_SCOPE
+  changes: Clarified that Burns native figure downloads failed while supplements were
+    not assessed. An unassessed supplement is not asserted to be unavailable. Mechanism
+    edges, evidence, examples, identity and status are unchanged.
+  llm_assisted: true
 discussions:
 - discussion_id: respiration-of-sulfur-compounds-causal-graph-source-gap
-  prompt: Add primary literature evidence for dissimilatory sulfur/sulfate/thiosulfate
-    reductases (e.g. DsrAB, PsrABC, PhsABC) and a strain-matched canonical example
-    before constructing causal_graphs.
+  prompt: Extend the experimentally supported branch to native electron transport,
+    energy conservation, soluble sulfur intermediates and directly measured product
+    balance; assess other taxa and sulfur substrates separately.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The current record carries a single 42-character snippet ('sulfate, sulfur,
-    or thiosulfate respiration' in DOI:10.3389/fmicb.2023.1108245) enumerating the
-    respiratory subclasses without enzymatic mechanism quotes.
+  rationale: Primary native deletion and chromosomal rescue now support a strain-matched
+    mechanism branch. Direct PsrA catalysis, sulfur intermediate cycling and energy/product
+    stoichiometry remain unresolved by the selected experiments. Supplemental specificity
+    results and native figure pixels were not independently assessed.
   posed_by: claude
   posed_date: '2026-10-21'
   evidence:
   - reference: DOI:10.3389/fmicb.2023.1108245
     supports: PARTIAL
     snippet: sulfate, sulfur, or thiosulfate respiration
-    explanation: Existing record-level evidence supports the high-level metabolic
-      trait definition but does not provide multi-step enzymatic mechanism quotes
-      for a connected causal graph.
+    explanation: Inherited phenotype evidence remains distinct from the new genotype-based
+      MR-1 branch and does not itself supply the detailed enzyme mechanism.
+  attaches_to:
+  - causal_graphs#mr1_psra_sulfur_compound_respiration
+causal_graphs:
+- graph_id: mr1_psra_sulfur_compound_respiration
+  title: Experimentally bounded sulfur respiration mechanisms
+  description: Genetic whole-cell evidence with explicitly scoped sulfur-substrate
+    inputs.
+  scope_status: MECHANISTIC
+  scope_notes: Native Shewanella MR-1 genetics, substrate-dependent growth and chemical/plate
+    readouts. PsrA nomenclature is resolved to modern SO_4062/phsA. Proposed extracellular
+    sulfur cycling, specific soluble intermediates, direct S0 catalysis, sulfide mass
+    balance and ATP yield are not asserted. Main article text and captions were inspected;
+    native figure downloads failed, and supplements were not assessed. Sulfate/Dsr
+    pathways, Wolinella polysulfide enzymes and other microbial routes remain outside
+    this branch.
+  nodes:
+  - node_id: resp_sulfur_large_subunit
+    label: PhsA-type sulfur-reductase large subunit
+    node_type: GENE_OR_PROTEIN
+    grounding: NCBIfam:NF012032
+    gene_symbols:
+    - psrA
+    - phsA
+    description: Taxon-agnostic PhsA-type subunit family. The native MR-1 study uses
+      the historical name PsrA. The family identity does not specify an exclusive
+      substrate, prove direct elemental-sulfur catalysis, or establish the function
+      of every homolog.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q8EA47
+      protein_label: MR-1 sulfur reductase large-subunit reference
+      gene_symbol: phsA
+      taxon_id: NCBITaxon:211586
+      taxon_label: Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686
+        / LMG 19005 / NCIMB 14063 / MR-1)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 146
+      sequence_version: 1
+      proteome_id: UP000008186
+      role: The study calls the sulfur-reductase locus psrA; the current reference
+        calls SO_4062 phsA. Primary Table2 primers match this locus and adjacent SO_4061/SO_4060
+        in native AE014299, whose AAN57036.1 translation matches Q8EA47. Q8EE94/SO_2493
+        is an unrelated TetR-type PsrA namesake and is excluded. This is an unreviewed,
+        homology-level reference with a verified proteome, not a purified-protein
+        result or certification of the complete experimental stock.
+      evidence:
+      - reference: DOI:10.1128/AEM.00888-09
+        snippet: wild-type psrA
+        notes: Knock-in complementation Methods and Table2 identify the restored native
+          locus; exact primer-to-reference checks resolve its modern phsA annotation.
+          The source measures whole-cell phenotypes and downstream transcripts, not
+          isolated PsrA enzyme chemistry.
+  - node_id: resp_trait
+    label: respiration of sulfur compounds
+    node_type: TRAIT
+    grounding: traitmech:000124
+    description: The represented experimental branch exemplifies this trait without
+      asserting coverage of every sulfur substrate or microbial lineage.
+  - node_id: resp_mr1_sulfur_growth
+    label: MR-1 elemental-sulfur-dependent anaerobic growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Native MR-1, in-frame deletion PSRA1 and chromosomal knock-in PSRA+
+      tested with lactate or formate. Solid-medium growth and clearing after 48 hours
+      support the sulfur-dependent phenotype; no direct sulfide product balance or
+      soluble intermediate is measured.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node is the source-defined whole-cell process with genotype
+      and assay scope, not an exact synonym for a generic sulfur-reduction activity
+      term.
+  - node_id: resp_elemental_sulfur
+    label: elemental sulfur assay substrate
+    node_type: CHEMICAL
+    description: Insoluble elemental sulfur supplied to the MR-1 solid growth assay.
+      Clearing is a qualitative phenotype and does not identify the soluble substrate
+      at the enzyme active site.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: CHEBI26833 denotes a sulfur atom and CHEBI29385 specifically
+      cyclooctasulfur. The study does not certify the substrate allotrope, so neither
+      is asserted as an exact identity for this bulk reagent.
+  - node_id: resp_mr1_thiosulfate_growth
+    label: MR-1 thiosulfate reduction coupled to anaerobic growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Native MR-1, in-frame deletion PSRA1 and chromosomal knock-in PSRA+
+      tested with lactate or formate. Time courses combine cyanolysis of thiosulfate
+      with direct cell counts. This physiological process is distinct from isolated
+      enzyme activity and from the donor-dependent tetrathionate experiments.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The node is the source-defined whole-cell process with genotype
+      and assay scope, not an exact synonym for a generic sulfur-reduction activity
+      term.
+  - node_id: resp_thiosulfate
+    label: thiosulfate(2-)
+    node_type: CHEMICAL
+    grounding: CHEBI:16094
+    description: Standard thiosulfate dianion identity supplied to whole-cell assays.
+      Exact experimental protonation was not independently measured.
+  edges:
+  - subject: resp_sulfur_large_subunit
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: resp_mr1_sulfur_growth
+    description: The native sulfur-reductase subunit contributes to the tested whole-cell
+      phenotype.
+    evidence:
+    - reference: DOI:10.1128/AEM.00888-09
+      snippet: deleted in frame
+      notes: 'Results and Figures2–4 captions: PSRA1 loses the tested sulfur/thiosulfate
+        phenotype, while chromosomal reinsertion restores it. Downstream psrB/C transcripts
+        remain detectable with rpoA and no-RT controls. This supports a locus contribution;
+        it does not show autonomous protein sufficiency, direct attack on insoluble
+        sulfur or absence of all polar effects at the protein level.'
+  - subject: resp_mr1_sulfur_growth
+    predicate: has input
+    predicate_id: RO:0002233
+    object: resp_elemental_sulfur
+    description: The supplied sulfur compound supports the specified anaerobic assay.
+    evidence:
+    - reference: DOI:10.1128/AEM.00888-09
+      snippet: solid growth medium
+      notes: Figure4 caption uses 40 mM elemental sulfur on plates at 30 C, with lactate
+        or formate under 90% N2/10% CO2; Methods separately describe 20 mM sulfur
+        in liquid incubations. Clearing does not identify a molecular intermediate.
+  - subject: resp_mr1_sulfur_growth
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: resp_trait
+    description: The measured native process exemplifies the respiratory trait in
+      the tested strain.
+    evidence:
+    - reference: DOI:10.1128/AEM.00888-09
+      snippet: Neither cell mass
+      notes: 'Results and Figure4 caption: wild type and knock-in grow and clear sulfur-containing
+        medium, whereas PSRA1 lacks cell mass and clearing. This is qualitative plate
+        evidence, not a purified reaction, a direct ATP assay or a closed sulfur balance.'
+  - subject: resp_sulfur_large_subunit
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: resp_mr1_thiosulfate_growth
+    description: The native sulfur-reductase subunit contributes to the tested whole-cell
+      phenotype.
+    evidence:
+    - reference: DOI:10.1128/AEM.00888-09
+      snippet: deleted in frame
+      notes: 'Results and Figures2–4 captions: PSRA1 loses the tested sulfur/thiosulfate
+        phenotype, while chromosomal reinsertion restores it. Downstream psrB/C transcripts
+        remain detectable with rpoA and no-RT controls. This supports a locus contribution;
+        it does not show autonomous protein sufficiency, direct attack on insoluble
+        sulfur or absence of all polar effects at the protein level.'
+  - subject: resp_mr1_thiosulfate_growth
+    predicate: has input
+    predicate_id: RO:0002233
+    object: resp_thiosulfate
+    description: The supplied sulfur compound supports the specified anaerobic assay.
+    evidence:
+    - reference: DOI:10.1128/AEM.00888-09
+      snippet: S_{2}O_{3}^{2−} concentration
+      notes: 'Methods and Figure3 caption: 10 mM thiosulfate in defined salts medium,
+        with lactate or formate, and cyanolysis tracks substrate depletion. Tetrathionate-derived
+        thiosulfate is a separate experiment and is not consumed by lactate-grown
+        cells in that setting.'
+  - subject: resp_mr1_thiosulfate_growth
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: resp_trait
+    description: The measured native process exemplifies the respiratory trait in
+      the tested strain.
+    evidence:
+    - reference: DOI:10.1128/AEM.00888-09
+      snippet: Cell growth as a function of time
+      notes: Figure3 growth/substrate time courses and Methods support native anaerobic
+        growth with thiosulfate. Cell counts are averages of ten microscopy counts
+        from two independent incubations, not ten biological replicates; heat-killed
+        and no-acceptor controls are specified. Raw data and native figure pixels
+        were not available for independent verification.
+canonical_examples:
+- taxon_id: NCBITaxon:211586
+  taxon_label: Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686
+    / LMG 19005 / NCIMB 14063 / MR-1)
+  reference: DOI:10.1128/AEM.00888-09
+  note: Wild-type MR-1 and chromosomal psrA knock-in PSRA+ show the relevant anaerobic
+    sulfur-substrate phenotype at 30 C with lactate or formate; in-frame PSRA1 is
+    impaired. Thiosulfate time courses measure depletion and cell counts, whereas
+    elemental-sulfur plates show growth and clearing. These assays do not establish
+    an exact stock sequence, purified-enzyme substrate identity, ATP yield or complete
+    sulfur balance. Tetrathionate-derived thiosulfate consumption depends on electron
+    donor in the separate experiment.

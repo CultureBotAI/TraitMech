@@ -10174,15 +10174,17 @@ window.searchData = [
  },
  {
   "discussion_id": "respiration-of-sulfur-compounds-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for dissimilatory sulfur/sulfate/thiosulfate reductases (e.g. DsrAB, PsrABC, PhsABC) and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the experimentally supported branch to native electron transport, energy conservation, soluble sulfur intermediates and directly measured product balance; assess other taxa and sulfur substrates separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "respiration of sulfur compounds",
   "source_id": "traitmech:000124",
   "source_file": "respiration_of_sulfur_compounds.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 42-character snippet ('sulfate, sulfur, or thiosulfate respiration' in DOI:10.3389/fmicb.2023.1108245) enumerating the respiratory subclasses without enzymatic mechanism quotes.",
+  "attaches_to": [
+   "causal_graphs#mr1_psra_sulfur_compound_respiration"
+  ],
+  "rationale": "Primary native deletion and chromosomal rescue now support a strain-matched mechanism branch. Direct PsrA catalysis, sulfur intermediate cycling and energy/product stoichiometry remain unresolved by the selected experiments. Supplemental specificity results and native figure pixels were not independently assessed.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10290,15 +10292,17 @@ window.searchData = [
  },
  {
   "discussion_id": "sulfur-respiration-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for polysulfide/elemental-sulfur reductase (PsrABC or SreABC), sulfide production, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the experimentally supported branch to native electron transport, energy conservation, soluble sulfur intermediates and directly measured product balance; assess other taxa and sulfur substrates separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "sulfur respiration",
   "source_id": "traitmech:000125",
   "source_file": "sulfur_respiration.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 48-character snippet ('using sulfur as an alternative electron acceptor' in DOI:10.3389/fmicb.2023.1108245) without a second independent mechanistic quote to support a connected multi-edge graph.",
+  "attaches_to": [
+   "causal_graphs#mr1_psra_elemental_sulfur_growth"
+  ],
+  "rationale": "Primary native deletion and chromosomal rescue now support a strain-matched mechanism branch. Direct PsrA catalysis, sulfur intermediate cycling and energy/product stoichiometry remain unresolved by the selected experiments. Supplemental specificity results and native figure pixels were not independently assessed.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -10347,15 +10351,17 @@ window.searchData = [
  },
  {
   "discussion_id": "thiosulfate-respiration-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for thiosulfate reductase (PhsABC), sulfite/sulfide products, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the experimentally supported branch to native electron transport, energy conservation, soluble sulfur intermediates and directly measured product balance; assess other taxa and sulfur substrates separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "thiosulfate respiration",
   "source_id": "traitmech:000126",
   "source_file": "thiosulfate_respiration.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 45-character snippet ('sulfur- and thiosulfate reducing type strain' in DOI:10.3389/fmicb.2023.1108245) without enzymatic or product-level quotes needed for a multi-edge causal graph.",
+  "attaches_to": [
+   "causal_graphs#mr1_and_salmonella_thiosulfate_respiration"
+  ],
+  "rationale": "Primary native deletion and chromosomal rescue now support a strain-matched mechanism branch. Direct PsrA catalysis, sulfur intermediate cycling and energy/product stoichiometry remain unresolved by the selected experiments. Supplemental specificity results and native figure pixels were not independently assessed.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
