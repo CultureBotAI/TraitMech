@@ -9099,6 +9099,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/anaerobic_ammonium_oxidation.html#anaerobic-ammonium-oxidation-causal-graph-source-gap"
  },
  {
+  "discussion_id": "aom-native-catalysis-oxygen-source-and-lineage-boundaries",
+  "prompt": "Resolve native ANME catalysis, nitrite-derived oxygen formation and lineage-specific electron transfer.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "anaerobic oxidation of methane",
+  "source_id": "traitmech:000033",
+  "source_file": "anaerobic_oxidation_of_methane.yaml",
+  "attaches_to": [
+   "causal_graphs#aom_anme_sulfate_consortium"
+  ],
+  "rationale": "The graph separates archaeal reverse-methanogenesis and bacterial intra-aerobic routes. Scheller2010 measures purified methanogen MCR isotope exchange; Muller2025 structures do not demonstrate reactivated ANME turnover. The active McrA reference is an annotation-level example, not any experimental stock. Haroon2013 supplementary community mass balances do not isolate every organismal flux; main full Methods and separate Excel tables remain unassessed. Ettwig2010 leaves the NO-dismutating enzyme unidentified and does not reconstitute the complete methane-to-methanol pathway. Its negative nitrate/N2O tests apply to Ooij under the tested conditions, not all Methylomirabilis. Native electron transfer, measured energy coupling, alternative acceptors and other lineages require separate evidence. The comparative-genomic DIET sufficiency claim is removed; conserved proteins and co-aggregation alone do not establish it. Inherited definition-context references and the canonical example are retained without a new full assessment.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/anaerobic_oxidation_of_methane.html#aom-native-catalysis-oxygen-source-and-lineage-boundaries"
+ },
+ {
   "discussion_id": "aromatic-compound-degradation-causal-graph-source-gap",
   "prompt": "Add multi-step ring-cleavage pathway evidence (e.g. catechol or protocatechuate dioxygenase enzymes, substrates, and products) and a strain-matched canonical example before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
@@ -19484,9 +19503,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 977,
- "total_knowledge_gaps": 632,
- "total_source_entries": 668,
+ "total_discussions": 978,
+ "total_knowledge_gaps": 633,
+ "total_source_entries": 669,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
