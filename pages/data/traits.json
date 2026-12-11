@@ -156538,8 +156538,8 @@
       {
         "taxon_id": "NCBITaxon:817",
         "taxon_label": "Bacteroides fragilis",
-        "note": "Gut anaerobe with fumarate-linked anaerobic respiration characterized in membrane and mutant assays.",
-        "reference": "DOI:10.1128/mBio.03238-19"
+        "note": "Native B. fragilis ADB77 (TM4000-derived) frdC/frdB deletions lose detectable extract FRD/SDH activity, slow haem-supported growth and reduce dry-mass yield; whole-operon restoration rescues growth and succinate partially rescues it. Butler2023 additionally tests whole-frd deletion/restoration in TM4000 membranes. NCTC9343 protein references establish sequence identity, not a phenotype experimentally demonstrated in that reference strain.",
+        "reference": "DOI:10.1099/mic.0.26247-0"
       }
     ],
     "discussions": [
@@ -156556,7 +156556,7 @@
         "discussion_id": "fumarate-respiration-protein-example-gap",
         "prompt": "Add strain-matched UniProtKB protein_examples for Bacteroides fragilis fumarate reductase subunits (FrdCAB) so fumarate_respiration_frd_pathway_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
         "kind": "CURATION_TODO",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
           "causal_graphs#fumarate_respiration_frd_pathway_sketch"
         ],
@@ -156571,7 +156571,21 @@
             "explanation": "Existing record-level evidence supports the connected NONMECHANISTIC pathway/function graph but does not provide strain-matched UniProtKB protein accessions for protein_examples."
           }
         ],
-        "notes": "Cycle 2 Stage 3 UniProt audit: species-level Bacteroides fragilis (NCBITaxon:817) TrEMBL fumarate reductase entries UniProtKB:Q7X479 (frdA), UniProtKB:Q7X478 (frdB), and UniProtKB:Q7X480 (frdC) lack a UniProt proteome_id (triggering UNREVIEWED_NO_PROTEOME in audit_uniprot_grounding.py), whereas reference-proteome entries in B. fragilis NCTC 9343 (NCBITaxon:272559; UP000006731: Q5L7E5, Q5L7E6, Q5L7E7) carry only BF4126/BF4125/BF4124 orderedLocusNames without frdA/frdB/frdC gene symbols. Keeping graph NONMECHANISTIC and discussion OPEN until Swiss-Prot curation or strain-aligned canonical_examples resolves the proteome/gene-symbol gap."
+        "notes": "Cycle 2 Stage 3 UniProt audit: species-level Bacteroides fragilis (NCBITaxon:817) TrEMBL fumarate reductase entries UniProtKB:Q7X479 (frdA), UniProtKB:Q7X478 (frdB), and UniProtKB:Q7X480 (frdC) lack a UniProt proteome_id (triggering UNREVIEWED_NO_PROTEOME in audit_uniprot_grounding.py), whereas reference-proteome entries in B. fragilis NCTC 9343 (NCBITaxon:272559; UP000006731: Q5L7E5, Q5L7E6, Q5L7E7) carry only BF4126/BF4125/BF4124 orderedLocusNames without frdA/frdB/frdC gene symbols. Keeping graph NONMECHANISTIC and discussion OPEN until Swiss-Prot curation or strain-aligned canonical_examples resolves the proteome/gene-symbol gap.",
+        "resolved_date": "2026-12-11",
+        "resolution_note": "Complete translations of the TM4000 AY174185.1 frdA/frdB/frdC CDSs equal both the paper-linked Q7X479/Q7X478/Q7X480 sequences and reference-proteome Q5L7E6/Q5L7E5/Q5L7E7, respectively. Current reference loci are BF9343_4225/BF9343_4226/BF9343_4224, with no native gene symbols. The three references retain unreviewed status, UP000006731 and PE3/PE3/PE4. Gene assignments are recorded through explicit sequence provenance without inventing native gene-symbol metadata. The earlier audit note is preserved as historical context; NCTC9343 is not relabeled as the experimental strain."
+      },
+      {
+        "discussion_id": "fumarate-native-energy-and-flux-gap",
+        "prompt": "Resolve physiological quinol transfer and direct product, ion and ATP balances for the native FrdCAB pathway.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "Native deletion/rescue and extract or membrane donor-oxidation assays establish a bounded mechanism and conditional growth contribution. They do not directly measure native quinol flux, full complex architecture or ATP/proton coupling. Succinate rescue does not distinguish its biosynthetic and energetic contributions. The exact whole-module ontology identity remains unresolved because the checked GO complex definition specifies four subunits.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-11",
+        "attaches_to": [
+          "causal_graphs#fumarate_respiration_frd_pathway_sketch"
+        ]
       }
     ],
     "curation_history": [
@@ -156595,57 +156609,209 @@
         "action": "RECORD_CURATION_DISCUSSION",
         "changes": "Recorded Cycle 2 Stage 3 UniProtKB audit note on fumarate-respiration-protein-example-gap documenting the UNREVIEWED_NO_PROTEOME / locus-tag blocker for Bacteroides fragilis FrdCAB (Q7X479/Q7X478/Q7X480 vs NCTC 9343 Q5L7E5/Q5L7E6/Q5L7E7).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T11:45:53Z",
+        "curator": "codex",
+        "action": "CURATE_PRIMARY_FUMARATE_MECHANISM",
+        "changes": "Expanded the four-node/three-edge NONMECHANISTIC fumarate sketch to seven nodes/eight edges with a FrdCAB module, three sequence-verified component references, acceptor use, native genetic contributions to conditional growth and partial succinate rescue. Complete TM4000 study CDS translations match the named UniProt entries and NCTC9343 reference-proteome sequences; the latter retain unreviewed status, PE3/PE3/PE4 and no invented gene symbols. Resolved the protein identity discussion while retaining historical audit notes and the distinction between experimental and reference strains. Checked native chemical/activity identities and rejected a four-subunit GO complex as an exact mapping to FrdCAB. Direct quinol flux, product/ATP balance and ion coupling remain open. Inherited identity, record-level evidence and PROPOSED status are preserved.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T11:57:01Z",
+        "curator": "codex",
+        "action": "CLARIFY_FUMARATE_SUCCINATE_RESCUE",
+        "changes": "Separated partial succinate-rescued growth of Frd-deficient mutants into its own endpoint with no confers edge to fumarate respiration. The graph now has eight nodes and eight edges. The Frd-dependent respiratory-growth endpoint remains distinct, preventing metabolite rescue from implying restoration of the deleted respiratory mechanism. Existing component identities, excerpts and inherited record fields are unchanged.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "fumarate_respiration_frd_pathway_sketch",
-        "title": "NADH dehydrogenase to fumarate reductase anaerobic respiratory chain",
-        "description": "Evidence-backed metabolic pathway sketch linking NADH dehydrogenase activity, fumarate reductase (FRD) catalysis, and succinate production to fumarate respiration.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "Pathway-and-activity sketch backed by DOI:10.1128/mBio.03238-19 and DOI:10.1128/JB.00389-22; strain-matched UniProtKB protein examples for Bacteroides fragilis fumarate reductase subunits (FrdCAB) remain to be curated.",
+        "title": "FrdCAB genetics and conditional fumarate respiration in Bacteroides",
+        "description": "Native gene deletions, operon rescue and enzyme assays connect a verified FrdCAB module to fumarate use and conditional anaerobic growth. Upstream NADH supply and partial succinate rescue of Frd-deficient cells are represented separately; the latter does not confer the respiratory trait.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Baughn2003 ADB77/TM4000 genetics and extract assays support Frd-dependent activity and haem-supported growth. Ito2020 native NQR/NDH2 assays and Butler2023 frd deletion/restoration in membranes support upstream context and respiratory flexibility. NCTC9343 component references are sequence-identical to the deposited study proteins but are not experimental-strain phenotype examples. No direct physiological quinol flux, product/ATP balance, ion coupling, purified whole-complex structure or host mechanism is certified. Baughn full publisher text was accessible through a retained CBORG extraction; its figures were assessed by captions only. Succinate-rescued growth of Frd-deficient mutants is a separate endpoint, not restoration of fumarate respiration.",
         "nodes": [
           {
             "node_id": "fumarate_respiration_trait",
             "label": "fumarate respiration",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000196",
-            "description": "Anaerobic respiration using fumarate as a terminal electron acceptor."
+            "description": "Organismal fumarate respiration, represented here by bounded Bacteroides fragilis native genetics and membrane assays.",
+            "grounding": "traitmech:000196"
           },
           {
             "node_id": "fumarate_respiration_frd_activity",
             "label": "succinate dehydrogenase activity",
             "node_type": "MOLECULAR_FUNCTION",
-            "grounding": "GO:0000104",
-            "description": "Fumarate reductase (FRD) catalytic activity transferring electrons from reduced quinone to fumarate under anaerobic and nanaerobic conditions."
+            "description": "The reversible fumarate/succinate oxidoreductase capability measured in B. fragilis extracts. The graph follows the fumarate-reducing direction; Baughn2003 also measures reverse succinate-dependent activity. Fumarate-dependent NADH oxidation in extracts or membranes measures the chain and does not establish direct NADH binding to the terminal enzyme.",
+            "grounding": "GO:0000104"
           },
           {
             "node_id": "fumarate_respiration_succinate",
             "label": "succinate",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:30031",
-            "description": "Succinate produced by fumarate reductase reduction of fumarate."
+            "description": "The succinate(2-) chemical identity represents the assigned fumarate-reduction product and the supplied growth supplement. The selected donor-oxidation assays do not directly quantify a product mass balance.",
+            "grounding": "CHEBI:30031"
           },
           {
             "node_id": "fumarate_respiration_nadh_dehydrogenase_activity",
             "label": "NADH dehydrogenase activity",
             "node_type": "MOLECULAR_FUNCTION",
-            "grounding": "GO:0003954",
-            "description": "NADH dehydrogenase activity initiating electron transfer in the NADH-to-fumarate anaerobic respiratory chain."
+            "description": "NQR and NDH2 contribute NADH oxidation and menadione reduction in native membranes. NUO lacks the canonical NADH-binding subunits and does not supply the corresponding measured activity under these conditions. This node does not assert sodium or proton pumping.",
+            "grounding": "GO:0003954"
+          },
+          {
+            "node_id": "fumarate_respiration_fumarate",
+            "label": "fumarate",
+            "node_type": "CHEMICAL",
+            "description": "Fumarate(2-), the substrate supplied in terminal-chain assays. Chemical grounding does not specify all solution protonation states or a balanced physiological reaction.",
+            "grounding": "CHEBI:29806"
+          },
+          {
+            "node_id": "fumarate_respiration_frdcab",
+            "label": "FrdCAB fumarate reductase module",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Taxon-agnostic three-subunit terminal oxidoreductase module. Separate frdC/frdB deletions and whole-operon rescue link native gene function to enzyme activity and conditional growth. Reference examples have sequences identical to the deposited TM4000 study proteins; their reference strain is NCTC9343, not the experimental strain.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Candidate GO0045283 explicitly defines a four-subunit A/B/C/D complex and is not an exact verified match to this three-subunit FrdCAB module. Component protein-family identifiers would not ground the whole module.",
+            "gene_symbols": [
+              "frdC",
+              "frdA",
+              "frdB"
+            ],
+            "operon": "frdCAB",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q5L7E6",
+                "protein_label": "Fumarate reductase flavoprotein subunit",
+                "taxon_id": "NCBITaxon:272559",
+                "taxon_label": "Bacteroides fragilis (strain ATCC 25285 / DSM 2151 / CCUG 4856 / JCM 11019 / LMG 10263 / NCTC 9343 / Onslow / VPI 2553 / EN-2)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000006731",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 112,
+                "sequence_version": 1,
+                "role": "frdA catalytic flavoprotein component reference, BF9343_4225, 647 residues. Complete sequence equals the AY174185.1 study CDS translation and Q7X479. Native protein existence remains 3: Inferred from homology; no gene_symbol is asserted because this reference entry lacks one. This component reference is not the whole complex or a certified historical experimental stock.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1099/mic.0.26247-0",
+                    "snippet": "frdA",
+                    "notes": "Native AY174185.1 names TM4000 and cites PMID12777495. The corresponding named UniProt entry directly cites the paper and deposit; its full sequence equals this NCTC9343 reference. The reference itself indexes a genome publication, not this mechanistic study. Baughn Figure1/body and the sequence deposit assign the subunit roles; the abstract swaps the A/B cofactor assignments."
+                  }
+                ]
+              },
+              {
+                "uniprot_id": "UniProtKB:Q5L7E5",
+                "protein_label": "Fumarate reductase iron-sulfur protein",
+                "taxon_id": "NCBITaxon:272559",
+                "taxon_label": "Bacteroides fragilis (strain ATCC 25285 / DSM 2151 / CCUG 4856 / JCM 11019 / LMG 10263 / NCTC 9343 / Onslow / VPI 2553 / EN-2)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000006731",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 123,
+                "sequence_version": 1,
+                "role": "frdB iron-sulfur electron-transfer component reference, BF9343_4226, 251 residues. Complete sequence equals the AY174185.1 study CDS translation and Q7X478. Native protein existence remains 3: Inferred from homology; no gene_symbol is asserted because this reference entry lacks one. This component reference is not the whole complex or a certified historical experimental stock.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1099/mic.0.26247-0",
+                    "snippet": "frdB",
+                    "notes": "Native AY174185.1 names TM4000 and cites PMID12777495. The corresponding named UniProt entry directly cites the paper and deposit; its full sequence equals this NCTC9343 reference. The reference itself indexes a genome publication, not this mechanistic study. Baughn Figure1/body and the sequence deposit assign the subunit roles; the abstract swaps the A/B cofactor assignments."
+                  }
+                ]
+              },
+              {
+                "uniprot_id": "UniProtKB:Q5L7E7",
+                "protein_label": "Fumarate reductase transmembrane cytochrome b subunit",
+                "taxon_id": "NCBITaxon:272559",
+                "taxon_label": "Bacteroides fragilis (strain ATCC 25285 / DSM 2151 / CCUG 4856 / JCM 11019 / LMG 10263 / NCTC 9343 / Onslow / VPI 2553 / EN-2)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000006731",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 89,
+                "sequence_version": 1,
+                "role": "frdC cytochrome b membrane component reference, BF9343_4224, 230 residues. Complete sequence equals the AY174185.1 study CDS translation and Q7X480. Native protein existence remains 4: Predicted; no gene_symbol is asserted because this reference entry lacks one. This component reference is not the whole complex or a certified historical experimental stock.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1099/mic.0.26247-0",
+                    "snippet": "frdC",
+                    "notes": "Native AY174185.1 names TM4000 and cites PMID12777495. The corresponding named UniProt entry directly cites the paper and deposit; its full sequence equals this NCTC9343 reference. The reference itself indexes a genome publication, not this mechanistic study. Baughn Figure1/body and the sequence deposit assign the subunit roles; the abstract swaps the A/B cofactor assignments."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "fumarate_respiration_haem_supported_growth",
+            "label": "Frd-dependent haem-supported anaerobic growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Growth rate and dry mass per consumed glucose in the native ADB77/TM4000 background depend on Frd under the tested haem-supplied conditions. Loss of Frd impairs growth without abolishing all growth. The separate succinate-rescued mutant endpoint is not a demonstration of restored fumarate respiration.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a strain- and condition-scoped growth response measured alongside enzyme assays, not a generic electron transport chain or a directly measured ATP synthesis process."
+          },
+          {
+            "node_id": "fumarate_respiration_succinate_rescued_growth",
+            "label": "succinate-rescued growth of Frd-deficient cells",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Supplied succinate partially restores growth in native frdC/frdB deletion mutants. This response does not restore the deleted reductase or demonstrate fumarate respiration, and does not distinguish biosynthetic from energetic effects.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is the measured conditional metabolite rescue in Frd-deficient cells; it has no confers edge to the respiratory trait."
           }
         ],
         "edges": [
+          {
+            "subject": "fumarate_respiration_trait",
+            "predicate": "has electron acceptor",
+            "predicate_id": "METPO:2007702",
+            "object": "fumarate_respiration_fumarate",
+            "description": "Fumarate is the terminal acceptor in the represented respiratory route.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mBio.03238-19",
+                "snippet": "fumarate can serve as a terminal electron acceptor",
+                "notes": "The paper places its native NADH-dehydrogenase measurements in the established fumarate respiratory chain. Figure6 is a mechanistic model, not a direct measurement of all electron-transfer or ion-coupling steps."
+              }
+            ]
+          },
+          {
+            "subject": "fumarate_respiration_frdcab",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "fumarate_respiration_frd_activity",
+            "description": "The FrdCAB module enables reversible fumarate/succinate oxidoreductase activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.26247-0",
+                "snippet": "essential for FRD and SDH activity",
+                "notes": "Table3 compares separate in-frame frdC and frdB deletions with ADB77: both assay signals fall below detection while malate-dehydrogenase controls remain. FRD tracks fumarate-dependent NADH oxidation; SDH uses methylene blue. Technical triplicates represent one repeated FRD experiment; SDH uses one extract. This is not a purified-subunit or native quinol-flux assay."
+              }
+            ]
+          },
+          {
+            "subject": "fumarate_respiration_frd_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "fumarate_respiration_fumarate",
+            "description": "Fumarate is supplied as the acceptor for the reduction direction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00389-22",
+                "snippet": "NADH to fumarate",
+                "notes": "Figure3A and Methods assay fumarate-dependent NADH oxidation in native membranes. Whole-frd deletion reduces the signal, and single-copy restoration rescues it above wild type. Residual deletion signal is not proof of an alternative fumarate reductase; no direct product or ATP balance is measured."
+              }
+            ]
+          },
           {
             "subject": "fumarate_respiration_frd_activity",
             "predicate": "has output",
             "predicate_id": "RO:0002234",
             "object": "fumarate_respiration_succinate",
-            "description": "Fumarate reductase transfers electrons from reduced quinone to fumarate and produces succinate.",
+            "description": "The fumarate-reducing direction is assigned to succinate formation.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/mBio.03238-19",
-                "snippet": "under anaerobic conditions, fumarate can serve as a terminal electron acceptor, with fumarate reductase (FRD) transferring electrons from the reduced quinone, producing succinate",
-                "notes": "Ito et al. state that under anaerobic conditions fumarate serves as a terminal electron acceptor with fumarate reductase (FRD) transferring electrons from reduced quinone and producing succinate."
+                "snippet": "producing succinate",
+                "notes": "The primary article identifies the product in its pathway account. The represented output is a biochemical reaction assignment supported by reversible activity and succinate rescue in Baughn2003, not a newly measured product balance in Ito2020 or Butler2023."
               }
             ]
           },
@@ -156654,26 +156820,54 @@
             "predicate": "causally upstream of",
             "predicate_id": "RO:0002411",
             "object": "fumarate_respiration_frd_activity",
-            "description": "NADH dehydrogenases supply electrons in the NADH-to-fumarate anaerobic respiratory chain.",
+            "description": "Native NADH dehydrogenases supply the upstream respiratory route to fumarate.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/JB.00389-22",
-                "snippet": "The respiratory chain responsible for anaerobic respiration (NADH to fumarate) involves two NADH dehydrogenases",
-                "notes": "Butler et al. show that the anaerobic respiratory chain from NADH to fumarate involves two NADH dehydrogenases."
+                "snippet": "two NADH dehydrogenases",
+                "notes": "Butler2023 combines membrane donor-oxidation assays with frd deletion/restoration; Ito2020 Figures2\u20133 establish NQR and NDH2 activity by deletion and complementation with a soluble quinone analog. Native menaquinone pool composition and the pathway model do not directly quantify partner-to-partner electron flux, physical binding or ion pumping."
               }
             ]
           },
           {
-            "subject": "fumarate_respiration_frd_activity",
+            "subject": "fumarate_respiration_frdcab",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "fumarate_respiration_haem_supported_growth",
+            "description": "Frd function contributes to optimal haem-supported anaerobic growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.26247-0",
+                "snippet": "fully complemented",
+                "notes": "Baughn2003 growth curves and Tables3\u20134 connect separate native deletions to slower growth and lower glucose-normalized dry mass; the whole frdCAB plasmid restores growth. Growth yield is an energetic proxy, not an ATP assay. Butler2023 low-oxygen growth shows that Frd deficiency is condition-dependent rather than an absolute viability requirement."
+              }
+            ]
+          },
+          {
+            "subject": "fumarate_respiration_succinate",
+            "predicate": "positively regulates",
+            "predicate_id": "RO:0002213",
+            "object": "fumarate_respiration_succinate_rescued_growth",
+            "description": "Supplied succinate partially restores mutant growth without establishing restoration of fumarate respiration.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.26247-0",
+                "snippet": "supplemented with succinate",
+                "notes": "Baughn2003 Results and Figure2d caption describe partial growth rescue. This does not restore the deleted enzyme or distinguish biosynthetic from energetic contributions. The publisher figure image was not accessible; the text and caption were assessed. The rescue endpoint is separate from the Frd-dependent respiratory-growth endpoint and has no edge conferring the trait."
+              }
+            ]
+          },
+          {
+            "subject": "fumarate_respiration_haem_supported_growth",
             "predicate": "confers",
             "predicate_id": "METPO:2007700",
             "object": "fumarate_respiration_trait",
-            "description": "Synthesis and catalytic activity of fumarate reductase under anaerobic and nanaerobic conditions confers fumarate respiration.",
+            "description": "Native genetics, enzyme activity and conditional growth jointly exemplify the respiratory trait.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/JB.00389-22",
-                "snippet": "Analysis of fumarate reductase showed that it is synthesized and active under anaerobic and nanaerobic conditions",
-                "notes": "Butler et al. show that fumarate reductase is synthesized and active under anaerobic and nanaerobic respiratory conditions."
+                "reference": "DOI:10.1099/mic.0.26247-0",
+                "snippet": "energy metabolism",
+                "notes": "Growth restoration together with Frd-dependent assays supports this bounded physiological interpretation. Haem-dependent growth alone is not sufficient to diagnose fumarate respiration, and the module is not asserted to be sufficient by itself. Proton stoichiometry and direct ATP synthesis remain unresolved."
               }
             ]
           }

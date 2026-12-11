@@ -9684,7 +9684,7 @@ window.searchData = [
   "discussion_id": "fumarate-respiration-protein-example-gap",
   "prompt": "Add strain-matched UniProtKB protein_examples for Bacteroides fragilis fumarate reductase subunits (FrdCAB) so fumarate_respiration_frd_pathway_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
   "kind": "CURATION_TODO",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Other discussion",
   "source_name": "fumarate respiration",
   "source_id": "traitmech:000196",
@@ -9700,6 +9700,25 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/fumarate_respiration.html#fumarate-respiration-protein-example-gap"
+ },
+ {
+  "discussion_id": "fumarate-native-energy-and-flux-gap",
+  "prompt": "Resolve physiological quinol transfer and direct product, ion and ATP balances for the native FrdCAB pathway.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "fumarate respiration",
+  "source_id": "traitmech:000196",
+  "source_file": "fumarate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#fumarate_respiration_frd_pathway_sketch"
+  ],
+  "rationale": "Native deletion/rescue and extract or membrane donor-oxidation assays establish a bounded mechanism and conditional growth contribution. They do not directly measure native quinol flux, full complex architecture or ATP/proton coupling. Succinate rescue does not distinguish its biosynthetic and energetic contributions. The exact whole-module ontology identity remains unresolved because the checked GO complex definition specifies four subunits.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/fumarate_respiration.html#fumarate-native-energy-and-flux-gap"
  },
  {
   "discussion_id": "hydrocarbon-degradation-causal-graph-source-gap",
@@ -19237,8 +19256,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 964,
- "total_knowledge_gaps": 619,
+ "total_discussions": 965,
+ "total_knowledge_gaps": 620,
  "total_source_entries": 661,
  "kinds": [
   "CONTROVERSY",
