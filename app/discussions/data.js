@@ -9839,6 +9839,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/iodate_respiration.html#iodate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "iodate-native-electron-chain-and-intermediate-gap",
+  "prompt": "Resolve native electron delivery, purified-enzyme products and the individual roles of IdrB, IdrP1 and IdrP2.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "iodate respiration",
+  "source_id": "traitmech:000203",
+  "source_file": "iodate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#iodate_respiration_reduction_sketch"
+  ],
+  "rationale": "IR-12 idrA deletion and complementation support its contribution to respiratory growth; SCT gel activity and protein detection do not establish every component as necessary or a purified stoichiometric complex. Hypoiodous acid, peroxide-handling assignments, Cld-like oxygen production, the upstream cytochrome route, cotransport and direct ATP/proton stoichiometry remain proposed or unresolved. Chemical iodate reduction or gene presence alone does not establish respiration in other taxa.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/iodate_respiration.html#iodate-native-electron-chain-and-intermediate-gap"
+ },
+ {
   "discussion_id": "lipolysis-xref-gap",
   "prompt": "Resolve an exact external ontology xref for organism-level microbial lipolysis before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19313,8 +19332,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 968,
- "total_knowledge_gaps": 623,
+ "total_discussions": 969,
+ "total_knowledge_gaps": 624,
  "total_source_entries": 661,
  "kinds": [
   "CONTROVERSY",
