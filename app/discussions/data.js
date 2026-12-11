@@ -9701,15 +9701,17 @@ window.searchData = [
  },
  {
   "discussion_id": "hydrogenotrophic-methanogenesis-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the H2/CO2 methanogenesis pathway steps (e.g. Fmd/Fwd, Mch, Mtd, Mer, Mtr, Mcr, and energy-converting hydrogenases) and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the supported Mvh-Hdr/Fmd branch through downstream methyl-carrier reactions, Mtr/Mcr and energy conservation; resolve the native electron-transfer route and isoform-specific roles.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "hydrogenotrophic methanogenesis",
   "source_id": "traitmech:000127",
   "source_file": "hydrogenotrophic_methanogenesis.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 26-character phrase ('from CO2 and H2 to methane' in DOI:10.1146/annurev-micro-011720-122807); building a multi-edge graph from one short phrase would violate the snippet-diversity and anti-clause-splitting rules.",
+  "attaches_to": [
+   "causal_graphs#mvh_hdr_formylmethanofuran_branch"
+  ],
+  "rationale": "Two primary studies now support hydrogen-dependent electron coupling and native assembly-associated CO2 reduction to formylmethanofuran, with strain-matched reference proteins. Native ferredoxin or MvhB-specific necessity, exact assembly/energy stoichiometry and the complete downstream methane-producing sequence remain unestablished within this graph.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [

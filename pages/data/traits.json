@@ -157857,15 +157857,22 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (hydrogenotrophic-methanogenesis-causal-graph-source-gap) documenting the source-limited mechanism gap for causal_graphs.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T07:14:33Z",
+        "curator": "codex",
+        "action": "CURATE_MVH_HDR_FORMYLMETHANOFURAN_BRANCH",
+        "changes": "Added a bounded native Methanothermobacter Mvh-Hdr coupling and Fmd/Fwd-associated CO2 reduction branch with 12 nodes and 14 primary-evidenced edges. Distinguished clostridial-ferredoxin purified-complex assays from isotope incorporation without added free ferredoxin; avoided net product accumulation, full methane flux, MvhB necessity and fixed ATP/assembly stoichiometry claims. Added two reviewed native reference-protein examples and DSM2133 canonical example. Checked native ontology candidates and retained explicit labels where chemistry, family breadth or cofactor identity prevented exact equivalence. Downstream carrier reactions, Mtr/Mcr and energy conservation remain OPEN. Preserved identity, definition, parent and PROPOSED status.",
+        "llm_assisted": true
       }
     ],
     "discussions": [
       {
         "discussion_id": "hydrogenotrophic-methanogenesis-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for the H2/CO2 methanogenesis pathway steps (e.g. Fmd/Fwd, Mch, Mtd, Mer, Mtr, Mcr, and energy-converting hydrogenases) and a strain-matched canonical example before constructing causal_graphs.",
+        "prompt": "Extend the supported Mvh-Hdr/Fmd branch through downstream methyl-carrier reactions, Mtr/Mcr and energy conservation; resolve the native electron-transfer route and isoform-specific roles.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The current record carries a single 26-character phrase ('from CO2 and H2 to methane' in DOI:10.1146/annurev-micro-011720-122807); building a multi-edge graph from one short phrase would violate the snippet-diversity and anti-clause-splitting rules.",
+        "rationale": "Two primary studies now support hydrogen-dependent electron coupling and native assembly-associated CO2 reduction to formylmethanofuran, with strain-matched reference proteins. Native ferredoxin or MvhB-specific necessity, exact assembly/energy stoichiometry and the complete downstream methane-producing sequence remain unestablished within this graph.",
         "posed_by": "claude",
         "posed_date": "2026-10-21",
         "evidence": [
@@ -157873,9 +157880,371 @@
             "reference": "DOI:10.1146/annurev-micro-011720-122807",
             "supports": "PARTIAL",
             "snippet": "from CO2 and H2 to methane",
-            "explanation": "Existing record-level evidence supports the high-level metabolic trait definition but does not provide multi-step enzymatic mechanism quotes for a connected causal graph."
+            "explanation": "Preserved overview evidence establishes trait context. The added branch has separate primary evidence with explicit assay and taxon boundaries; the remaining downstream mechanism stays OPEN."
+          }
+        ],
+        "attaches_to": [
+          "causal_graphs#mvh_hdr_formylmethanofuran_branch"
+        ]
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "mvh_hdr_formylmethanofuran_branch",
+        "title": "Mvh-Hdr coupling and CO2 reduction to formylmethanofuran",
+        "description": "A source-bounded native methanogen branch connecting hydrogen-dependent electron coupling to the first CO2-reduction step.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "M. marburgensis DSM2133 native preparations support the represented branch. Purified Mvh-Hdr assays use extrinsic clostridial ferredoxin; a later Mvh-Hdr-Fmd/Fwd fraction forms labeled formylmethanofuran without added free ferredoxin. Exact internal relay, assembly stoichiometry, downstream methyl-carrier reactions, Mtr/Mcr and energy conservation remain OPEN. Isotope incorporation is not net product accumulation or complete methane flux.",
+        "nodes": [
+          {
+            "node_id": "h2co2_mvha",
+            "label": "F420-non-reducing hydrogenase subunit MvhA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Taxon-agnostic MvhA subunit class represented by native M. marburgensis enzyme preparations. Subunit membership does not establish isolated-protein catalysis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR001501 is a broader nickel-dependent hydrogenase large-subunit family, including proteins with other acceptors. It is not asserted as exact equivalence to this MvhA functional class.",
+            "gene_symbols": [
+              "mvhA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P60227",
+                "protein_label": "F420-non-reducing hydrogenase subunit A",
+                "gene_symbol": "mvhA",
+                "taxon_id": "NCBITaxon:79929",
+                "taxon_label": "Methanothermobacter marburgensis (strain ATCC BAA-927 / DSM 2133 / JCM 14651 / NBRC 100331 / OCM 82 / Marburg)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000345",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 76,
+                "sequence_version": 2,
+                "role": "Native DSM2133/Marburg reference subunit, independently matched by gene/locus and reference-proteome identity. Both entries have protein-level existence and cite earlier native complex work; the reference sequence does not certify every experimental preparation. Subunit identification does not establish isolated sufficiency.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/febs.17115",
+                    "snippet": "MvhA",
+                    "notes": "Native Figures3/4/6 and Table1 identify this subunit in the assembly fractions by proteomics and SDS/PAGE. The UniProt reference identity was checked separately; no atomistic relay or fixed stoichiometry is inferred."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "h2co2_hdra",
+            "label": "heterodisulfide reductase subunit HdrA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Taxon-agnostic HdrA subunit class in the represented Mvh-associated system. Its proposed flavin bifurcation site is not directly localized by the selected assays.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR039650 is a group of HdrA-like reductases, including systems with other electron donors and partners. Keep the specific source-defined protein label without equating every family member to this role.",
+            "gene_symbols": [
+              "hdrA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q50756",
+                "protein_label": "H(2):CoB-CoM heterodisulfide,ferredoxin reductase subunit A",
+                "gene_symbol": "hdrA",
+                "taxon_id": "NCBITaxon:79929",
+                "taxon_label": "Methanothermobacter marburgensis (strain ATCC BAA-927 / DSM 2133 / JCM 14651 / NBRC 100331 / OCM 82 / Marburg)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000345",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 139,
+                "sequence_version": 3,
+                "role": "Native DSM2133/Marburg reference subunit, independently matched by gene/locus and reference-proteome identity. Both entries have protein-level existence and cite earlier native complex work; the reference sequence does not certify every experimental preparation. Subunit identification does not establish isolated sufficiency.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/febs.17115",
+                    "snippet": "HdrA",
+                    "notes": "Native Figures3/4/6 and Table1 identify this subunit in the assembly fractions by proteomics and SDS/PAGE. The UniProt reference identity was checked separately; no atomistic relay or fixed stoichiometry is inferred."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "h2co2_mvh_hdr_complex",
+            "label": "MvhADG-HdrABC complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Native soluble hydrogenase/heterodisulfide-reductase assembly from M. marburgensis. Kaster2011 identifies six subunits and reports MvhB in some preparations; this does not establish a fixed MvhB stoichiometry.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Native GO0044678 mentions six-subunit systems but specifies methanophenazine chemistry in its definition, which does not match the represented H2-dependent coupled reaction. Retain a source-defined complex label rather than assert exact equivalence to that inconsistent candidate."
+          },
+          {
+            "node_id": "h2co2_coupled_hydrogen_activity",
+            "label": "H2-coupled heterodisulfide and ferredoxin reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Coupled reduction of heterodisulfide and ferredoxin using hydrogen. The purified-complex assay used clostridial two-cluster ferredoxin; it does not identify the native archaeal diffusible partner. Approximate coupling stoichiometry is not fixed as a measured physiological yield.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO0051912 specifies methanophenazine/dihydromethanophenazine chemistry, not this hydrogen-coupled bifurcating reaction. Do not transfer the superficially matching reductase annotation as an exact function."
+          },
+          {
+            "node_id": "h2co2_mvh_hdr_fmd_assembly",
+            "label": "Mvh-Hdr-Fmd/Fwd enzyme assembly",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Native approximately 1MDa fraction containing Mvh, Hdr and Fmd/Fwd proteins. Both molybdenum- and tungsten-isoenzyme components were detected. Apparent dimer size and MvhB-mediated electron routing are interpretations, not resolved atomic stoichiometry or demonstrated MvhB necessity.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The source defines a combined multienzyme assembly; no individual protein accession, reductase-only complex or single enzyme activity identifies this whole assembly."
+          },
+          {
+            "node_id": "h2co2_coupled_formylmfr_activity",
+            "label": "H2-dependent coupled CO2 reduction to formylmethanofuran",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Formation of labeled formylmethanofuran from labeled CO2 in the native assembly fraction with hydrogen, methanofuran and heterodisulfide, without added free ferredoxin. Product synthesis occurs alongside greater product degradation; the measured pool does not show net accumulation.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Native GO0018493 represents the Fmd partial reaction with a generic electron acceptor/donor convention. It does not describe the represented coupled whole-assembly activity with H2 supply and heterodisulfide dependence, so exact equivalence is not asserted."
+          },
+          {
+            "node_id": "h2co2_hydrogen",
+            "label": "dihydrogen",
+            "node_type": "CHEMICAL",
+            "description": "Hydrogen supplies reducing equivalents in the tested anoxic enzyme assays.",
+            "grounding": "CHEBI:18276"
+          },
+          {
+            "node_id": "h2co2_carbon_dioxide",
+            "label": "carbon dioxide",
+            "node_type": "CHEMICAL",
+            "description": "Labeled CO2 supplies the incorporated carbon in the assembly assay; this is not a measured complete CO2-to-methane flux.",
+            "grounding": "CHEBI:16526"
+          },
+          {
+            "node_id": "h2co2_heterodisulfide",
+            "label": "CoM-S-S-CoB(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Heterodisulfide substrate represented by its native ChEBI tetraanion identity; exact assay protonation was not measured. Kaster2011 used a 2:1:1 heterodisulfide/homodimer mixture with homodimer and free-thiol controls.",
+            "grounding": "CHEBI:58411"
+          },
+          {
+            "node_id": "h2co2_methanofuran",
+            "label": "methanofuran cofactor preparation",
+            "node_type": "CHEMICAL",
+            "description": "Methanofuran isolated from M. marburgensis for the tested reaction, with approximately10% pre-existing formylmethanofuran contamination reported.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "CHEBI58151 denotes a particular methanofuran tetraanion structure. The selected assay does not independently certify that exact structural/protonation identity for its extracted preparation; retain a bounded cofactor label."
+          },
+          {
+            "node_id": "h2co2_formylmethanofuran",
+            "label": "formylmethanofuran product",
+            "node_type": "CHEMICAL",
+            "description": "The isotope-labeled formylmethanofuran product detected by LC-MS. Label incorporation is distinguished from total product-pool change and from downstream methane formation.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "CHEBI57727 denotes a specific pentacarboxylate structure. Exact equivalence of the experimental extracted cofactor/product to this structure and ionic form is not established by the inspected material; no exhaustive ontology absence is claimed."
+          },
+          {
+            "node_id": "h2co2_trait",
+            "label": "hydrogenotrophic methanogenesis",
+            "node_type": "TRAIT",
+            "description": "The complete organismal H2/CO2-to-methane trait. This graph represents supported upstream electron coupling and formylmethanofuran chemistry; these modules alone are not sufficient for complete methanogenesis.",
+            "grounding": "traitmech:000127"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "h2co2_mvha",
+            "predicate": "part of",
+            "predicate_id": "BFO:0000050",
+            "object": "h2co2_mvh_hdr_complex",
+            "description": "The represented subunit belongs to the native MvhADG-HdrABC assembly.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1016761108",
+                "snippet": "presence of 6 subunits",
+                "notes": "Results describe six subunits identified by apparent size and MALDI-TOF. Supplementary FigureS4 was not inspected; native Nomura2024 main Figure4/Table1 provide complementary subunit profiles. MvhB appears in some Kaster preparations and is not declared universally absent."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_hdra",
+            "predicate": "part of",
+            "predicate_id": "BFO:0000050",
+            "object": "h2co2_mvh_hdr_complex",
+            "description": "The represented subunit belongs to the native MvhADG-HdrABC assembly.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1016761108",
+                "snippet": "6 subunits of the MvhADG/HdrABC complex",
+                "notes": "Results describe six subunits identified by apparent size and MALDI-TOF. Supplementary FigureS4 was not inspected; native Nomura2024 main Figure4/Table1 provide complementary subunit profiles. MvhB appears in some Kaster preparations and is not declared universally absent."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_mvh_hdr_complex",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "h2co2_coupled_hydrogen_activity",
+            "description": "The purified assembly supports coupled hydrogen-dependent reduction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1016761108",
+                "snippet": "purified MvhADG/HdrABC complex",
+                "notes": "Native Figures2\u20134 and Methods support ferredoxin/heterodisulfide coupling with purified material. Viologen contamination can bypass apparent dependence; clean assay materials and specified FAD/high-phosphate conditions matter."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_coupled_hydrogen_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "h2co2_hydrogen",
+            "description": "Hydrogen is the electron donor in the coupled reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1016761108",
+                "snippet": "MTZ) with H 2",
+                "notes": "Main Figures1\u20133 and Methods use hydrogen gas. This is not an oxygen-tolerant pathway or evidence that the isolated hydrogenase alone reduces both acceptors."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_coupled_hydrogen_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "h2co2_heterodisulfide",
+            "description": "Heterodisulfide supports coupled ferredoxin reduction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1016761108",
+                "snippet": "CoM-S-S-CoB-dependent reduction",
+                "notes": "Native Figure1 and purified-complex Figures2/3 support dependence. The heterodisulfide mixture, homodimer controls and artificial clostridial ferredoxin are explicit boundaries. Low-concentration thiol quantification limits exact stoichiometry."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_coupled_hydrogen_activity",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "h2co2_trait",
+            "description": "Coupled electron transfer contributes reducing power to the hydrogenotrophic pathway.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1016761108",
+                "snippet": "electron bifurcation coupling mechanism",
+                "notes": "Biochemical coupling and the cultivated native methanogen support this upstream contribution. The source pathway model and calculated ATP/CH4 yield do not establish full enzyme sufficiency, a native ferredoxin identity, a knockout requirement or a measured ATP stoichiometry."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_mvh_hdr_complex",
+            "predicate": "part of",
+            "predicate_id": "BFO:0000050",
+            "object": "h2co2_mvh_hdr_fmd_assembly",
+            "description": "The hydrogenase/reductase modules associate with Fmd/Fwd in the isolated larger assembly.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/febs.17115",
+                "snippet": "FwdA sub- units coeluted",
+                "notes": "Native Figures3\u20136/Table1 and proteomic coelution support association. Size exclusion estimates approximately1MDa and partial dissociation on reload; no atomic architecture, fixed dimer stoichiometry or MvhB-specific necessity is claimed."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_mvh_hdr_fmd_assembly",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "h2co2_coupled_formylmfr_activity",
+            "description": "The isolated assembly fraction supports coupled CO2-to-formylmethanofuran chemistry.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/febs.17115",
+                "snippet": "formation of formyl-MFR",
+                "notes": "Native Figure7 and LC-MS Methods show isotope incorporation without added free ferredoxin. Pre-existing product is degraded simultaneously, and the 1/0.5MDa fractions were assayed at different protein concentrations; no intrinsic-rate ranking or net product accumulation is claimed."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_coupled_formylmfr_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "h2co2_hydrogen",
+            "description": "Hydrogen supplies electrons to the coupled assembly assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/febs.17115",
+                "snippet": "with 100% H2",
+                "notes": "Methods describe evacuation/refilling with H2 followed by labeled CO2 injection. The Figure7 experiment is a native mixed-isoenzyme fraction, not isolated Fmd receiving H2 directly."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_coupled_formylmfr_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "h2co2_carbon_dioxide",
+            "description": "CO2 supplies carbon incorporated into formylmethanofuran.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/febs.17115",
+                "snippet": "reduction of [13C]-CO2",
+                "notes": "Figure7B/D follows the isotope distribution over time. Incorporation of one labeled carbon does not mean every carbon in the cofactor is labeled or establish net methane formation."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_coupled_formylmfr_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "h2co2_methanofuran",
+            "description": "Methanofuran is the supplied carbon-carrier substrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/febs.17115",
+                "snippet": "MFR and [13C]-CO2",
+                "notes": "The Methods identify MFR and labeled CO2 as substrates, with 20 micromolar isolated MFR. Results report approximately 10% pre-existing formyl-MFR; the full assay and its controls bound this input claim."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_coupled_formylmfr_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "h2co2_heterodisulfide",
+            "description": "Heterodisulfide is supplied for the coupled assembly reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/febs.17115",
+                "snippet": "1 mM heterodisulfide",
+                "notes": "Methods specify1mM heterodisulfide; the no-heterodisulfide control in Figure7A/C has faster product loss. Isotope time courses are shown for complete reactions, so an unshown isotope-control series is not claimed."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_coupled_formylmfr_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "h2co2_formylmethanofuran",
+            "description": "The coupled reaction forms isotope-labeled formylmethanofuran.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/febs.17115",
+                "snippet": "[13C]-formyl-MFR",
+                "notes": "Figure7B/D and the mass-spectrometry protocol support formation through isotope incorporation even though the total product pool decreases. Three independent measurements are not explicitly three independent cultures/purifications."
+              }
+            ]
+          },
+          {
+            "subject": "h2co2_coupled_formylmfr_activity",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "h2co2_trait",
+            "description": "The demonstrated CO2-reduction module contributes the first carbon-reduction step of the native pathway.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/febs.17115",
+                "snippet": "CO2 reduction",
+                "notes": "The isolated assembly activity and native DSM2133 cultivation support a bounded upstream contribution. Mch/Mtd/Mer/Mtr/Mcr, terminal methane flux, membrane coupling, Fmd/Fwd isoform-specific necessity and complete energy yield remain outside this graph."
+              }
+            ]
           }
         ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:79929",
+        "taxon_label": "Methanothermobacter marburgensis (strain ATCC BAA-927 / DSM 2133 / JCM 14651 / NBRC 100331 / OCM 82 / Marburg)",
+        "reference": "DOI:10.1073/pnas.1016761108",
+        "note": "DSM2133/Marburg is cultured anaerobically on H2/CO2 at65C in the primary study; Nomura2024 uses the same named strain for the native assembly. This canonical example does not certify all source cultures as sequence-identical, reproduce uninspected supplemental growth-yield methods, or assign an experimentally measured ATP/CH4 yield."
       }
     ]
   },
