@@ -9816,6 +9816,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/dissimilatory_sulfate_reduction.html#sulfate-native-donors-energetics-and-lineage-boundaries"
  },
  {
+  "discussion_id": "ethanol-isoform-and-flux-boundaries",
+  "prompt": "Resolve exact native ADH isoforms and their cellular flux contributions across microbial ethanologens, with independently measured carbon and redox balances.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ethanol fermentation",
+  "source_id": "traitmech:000028",
+  "source_file": "ethanol_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#ethanol_fermentation_pyruvate_to_ethanol"
+  ],
+  "rationale": "The Pdc assay uses added yeast ADH, while separate native-ADH experiments report different activities in the two reaction directions. Historical ZM4/ZM6 preparations are not exact current accession or construct sequences. Quantitative isoform contributions are estimated from extract and purified activities. Formal proton and NAD bookkeeping is not direct measurement of intracellular pools or membrane transport. Cofactor binding does not imply net cofactor consumption; the graph does not assign ATP production to either enzyme. Other microbial ethanologens, complete glycolytic energy coupling and physical Pdc/ADH channeling remain outside the assessed mechanism.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/ethanol_fermentation.html#ethanol-isoform-and-flux-boundaries"
+ },
+ {
   "discussion_id": "fh2-carrier-and-physiological-boundaries",
   "prompt": "Resolve internal HydABC electron transfer, exact experimental ferredoxin identity, distinct coculture hydrogen versus formate flux, and pressure/pH effects across additional fermenters.",
   "kind": "KNOWLEDGE_GAP",
@@ -19560,9 +19579,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 981,
- "total_knowledge_gaps": 636,
- "total_source_entries": 671,
+ "total_discussions": 982,
+ "total_knowledge_gaps": 637,
+ "total_source_entries": 672,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

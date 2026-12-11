@@ -27,6 +27,24 @@ evidence:
     substrate leading to different products
   notes: Review of fermentative energy conservation supports ethanol as an NADH-reoxidizing
     fermentation end product.
+- reference: DOI:10.1186/s12934-024-02419-9
+  snippet: pyruvate decarboxylase
+  notes: ZM4 promoter replacement changes Pdc expression/activity and culture ethanol-production
+    rates. The crude-extract Pdc assay uses added yeast ADH and NADH as a coupling
+    system; it does not directly assay native Zymomonas ADH, measure CO2 or demonstrate
+    NADH consumption by Pdc.
+- reference: DOI:10.1111/j.1432-1033.1986.tb09366.x
+  snippet: alcohol dehydrogenases
+  notes: Two native Zymomonas ADH preparations are purified and assayed in both reaction
+    directions. Extract oxidation activity and estimated physiological contributions
+    are distinct from direct isoform-resolved ethanol flux.
+- reference: DOI:10.1186/s13104-021-05625-5
+  snippet: fermenter outlet gas
+  notes: Zm6 and a partial pdc insertion mutant were compared in three aerobic batch
+    cultures per strain. Outlet gas and liquid-product measurements complement the
+    enzyme assays. The recovered ethanol/acetaldehyde-to-CO2 balance is culture-level
+    evidence; respiratory-capacity estimates and proposed physical Pdc/ADH channeling
+    are separate interpretations.
 canonical_examples:
 - taxon_id: NCBITaxon:542
   taxon_label: Zymomonas mobilis
@@ -34,181 +52,279 @@ canonical_examples:
   reference: PMID:27629544
 - taxon_id: NCBITaxon:264203
   taxon_label: Zymomonas mobilis subsp. mobilis ZM4
-  note: Strain-level exemplar used to establish the role of its pyruvate decarboxylase
-    in directing pyruvate into ethanol production.
+  note: ZM4/ATCC 31821 is the source background of the pdc promoter-replacement strain
+    sGB027. Coupled Pdc assays and culture products support its pathway role; residual
+    Pdc and ethanol remain without inducer, so this is not a complete pdc deletion
+    or an invariant flux requirement.
   reference: DOI:10.1186/s12934-024-02419-9
 causal_graphs:
 - graph_id: ethanol_fermentation_pyruvate_to_ethanol
-  title: Ethanol (alcoholic) fermentation converts pyruvate to ethanol + CO2
-  description: Evidence-backed causal sketch linking pyruvate decarboxylation and
-    NADH-driven ethanol production to NAD+ regeneration.
+  title: Pyruvate decarboxylation and NAD-dependent ethanol formation
+  description: Separate protein and activity nodes connect pyruvate, acetaldehyde,
+    ethanol, carbon dioxide and NAD redox carriers in the bacterial ethanol-producing
+    branch.
   scope_status: MECHANISTIC
-  scope_notes: Retains the two directly catalyzed steps from pyruvate to ethanol and
-    their redox consequence; the protein exemplar is restricted to the PDC step demonstrated
-    in Z. mobilis ZM4.
+  scope_notes: Composite of ZM4 promoter-perturbation/culture evidence, its yeast-ADH-coupled
+    Pdc assay, separate purified Zymomonas ADH experiments, and Zm6 culture gas/product
+    measurements. These are distinct experimental systems. The two GO activities are
+    broader reversible or substrate-class identities; edges select the tested branch.
+    Formal proton and carrier forms do not represent independently measured pools.
+    No ATP-producing enzyme step, exact isoform flux split, universal oxygen rule,
+    complete pdc deletion or physical Pdc/ADH channel is asserted. Definition, hierarchy,
+    graph ID, REVIEWED status and prior history remain unchanged.
   nodes:
   - node_id: ethanol_fermentation_trait
     label: ethanol fermentation
     node_type: TRAIT
+    description: A fermentation in which pyruvate is decarboxylated to acetaldehyde
+      (releasing CO2) and then reduced by NADH to ethanol, regenerating NAD+ for glycolysis.
+      Characteristic of yeasts and the bacterium Zymomonas mobilis.
     grounding: traitmech:000028
-    description: Alcoholic fermentation producing ethanol and CO2.
-  - node_id: fermentation_process
-    label: fermentation
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0006113
-    description: ATP-yielding catabolism with organic terminal acceptors.
-  - node_id: ethanol
-    label: ethanol
-    node_type: CHEMICAL
-    description: Reduced end product regenerating NAD+ from NADH.
-    grounding: CHEBI:16236
   - node_id: pyruvate
     label: pyruvate
     node_type: CHEMICAL
-    description: Glycolytic end product decarboxylated in ethanol fermentation.
+    description: Reference chemical form used for the assigned reaction. Exact assay
+      speciation, concentration and intracellular pool size are not inferred.
     grounding: CHEBI:15361
+  - node_id: acetaldehyde
+    label: acetaldehyde
+    node_type: CHEMICAL
+    description: Reference chemical form used for the assigned reaction. Exact assay
+      speciation, concentration and intracellular pool size are not inferred.
+    grounding: CHEBI:15343
+  - node_id: carbon_dioxide
+    label: carbon dioxide
+    node_type: CHEMICAL
+    description: Reference chemical form used for the assigned reaction. Exact assay
+      speciation, concentration and intracellular pool size are not inferred.
+    grounding: CHEBI:16526
+  - node_id: ethanol
+    label: ethanol
+    node_type: CHEMICAL
+    description: Reference chemical form used for the assigned reaction. Exact assay
+      speciation, concentration and intracellular pool size are not inferred.
+    grounding: CHEBI:16236
+  - node_id: nadh
+    label: NADH(2-)
+    node_type: CHEMICAL
+    description: Reference chemical form used for the assigned reaction. Exact assay
+      speciation, concentration and intracellular pool size are not inferred.
+    grounding: CHEBI:57945
+  - node_id: nad_plus
+    label: NAD(1-)
+    node_type: CHEMICAL
+    description: Reference chemical form used for the assigned reaction. Exact assay
+      speciation, concentration and intracellular pool size are not inferred.
+    grounding: CHEBI:57540
+  - node_id: proton
+    label: hydron
+    node_type: CHEMICAL
+    description: Reference chemical form used for the assigned reaction. Exact assay
+      speciation, concentration and intracellular pool size are not inferred.
+    grounding: CHEBI:15378
   - node_id: pyruvate_decarboxylase
     label: pyruvate decarboxylase
     node_type: GENE_OR_PROTEIN
-    description: Enzyme (EC 4.1.1.1) decarboxylating pyruvate to acetaldehyde and
-      CO2.
-    grounding: GO:0004737
+    description: Protein catalyzing the pyruvate-to-acetaldehyde decarboxylation branch.
+      Its thiamine-dependent protein-family annotations are broader than a unique
+      experimentally resolved whole-protein identity.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The former GO identifier denotes catalytic activity and is moved
+      to a separate molecular-function node. Broad TPP-enzyme and PDC/IPDC-like domains
+      are not imposed as exact protein identity.
+    gene_symbols:
+    - pdc
     protein_examples:
     - uniprot_id: UniProtKB:P06672
       protein_label: Pyruvate decarboxylase
       gene_symbol: pdc
       taxon_id: NCBITaxon:264203
-      taxon_label: Zymomonas mobilis subsp. mobilis ZM4
+      taxon_label: Zymomonas mobilis subsp. mobilis (strain ATCC 31821 / ZM4 / CP4)
       entry_status: REVIEWED
       proteome_id: UP000001173
-      retrieved_on: '2026-10-22'
-      entry_version: 174
+      retrieved_on: '2026-12-11'
+      entry_version: 175
       sequence_version: 1
-      role: Catalyzes the gateway decarboxylation of pyruvate to acetaldehyde in the
-        ethanol-production pathway; this accession is a protein instance, not the
-        taxon-agnostic grounding for the node.
+      role: Current ZM4 Pdc reference, linked by locus ZMO1360 and the native AAV89984.1
+        cross-reference to the source study. The 568-residue reference is distinct
+        from proof of exact historical-stock or engineered-construct sequence equality.
       evidence:
       - reference: DOI:10.1186/s12934-024-02419-9
-        snippet: The key enzyme in the ethanol production pathway is the pyruvate
-          decarboxylase
-        notes: The study used Z. mobilis ZM4 and experimentally controlled the native
-          pdc gateway; UniProtKB P06672 verifies the protein identity and strain taxonomy.
-  - node_id: acetaldehyde
-    label: acetaldehyde
-    node_type: CHEMICAL
-    description: Intermediate produced from pyruvate and reduced to ethanol.
-    grounding: CHEBI:15343
-  - node_id: carbon_dioxide
-    label: carbon dioxide
-    node_type: CHEMICAL
-    description: CO2 released during pyruvate decarboxylation.
-    grounding: CHEBI:16526
+        snippet: pyruvate decarboxylase
+        notes: The study names ZMO1360 and AAV89984.1 and alters the native pdc promoter
+          in ZM4. Current UniProt verifies the reference protein, strain, proteome
+          and entry versions; the coupled assay supports the Pdc role.
   - node_id: alcohol_dehydrogenase
     label: alcohol dehydrogenase
     node_type: GENE_OR_PROTEIN
-    description: Enzyme (EC 1.1.1.1) reducing acetaldehyde to ethanol using NADH.
+    description: Native NAD-dependent ADH enzymes represented by the separately purified
+      Zymomonas ZADH-1 and ZADH-2 preparations. This class does not collapse their
+      metal association, sequence or quantitative cellular contribution.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The former GO identifier denotes activity. Two distinct native
+      isoforms are experimentally supported, but exact modern accessions and one common
+      protein-family identity have not been established for the historical preparations.
+  - node_id: pyruvate_decarboxylase_activity
+    label: pyruvate decarboxylase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Current activity definition covers general 2-oxo-acid decarboxylation.
+      The selected pyruvate branch is supported by Zymomonas experiments and native
+      Pdc chemistry; the activity itself does not consume NADH.
+    grounding: GO:0004737
+  - node_id: alcohol_dehydrogenase_activity
+    label: alcohol dehydrogenase (NAD+) activity
+    node_type: MOLECULAR_FUNCTION
+    description: Reversible NAD-dependent alcohol/aldehyde redox activity. Edges show
+      acetaldehyde reduction to ethanol; other substrates and the opposite cellular
+      direction are not asserted as part of this branch.
     grounding: GO:0004022
-  - node_id: nadh
-    label: NADH
-    node_type: CHEMICAL
-    description: Reduced cofactor reoxidized during ethanol formation.
-  - node_id: nad_plus
-    label: NAD+
-    node_type: CHEMICAL
-    description: Oxidized cofactor regenerated to sustain glycolysis.
-    grounding: CHEBI:15846
   edges:
-  - subject: ethanol_fermentation_trait
-    predicate: participates in
-    object: fermentation_process
-    description: Alcoholic fermentation is a class of fermentation metabolism.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2021.703525
-      snippet: fermentation is defined as an anaerobic bacterial redox process of
-        an organic substrate leading to different products
-      notes: Energy-conservation review supports ethanol as an NADH-reoxidizing fermentation
-        end product.
-    predicate_id: biolink:participates_in
-  - subject: ethanol_fermentation_trait
-    predicate: produces
-    object: ethanol
-    description: Ethanol is the characteristic end product of the pathway.
-    evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: sugars such as glucose, fructose, and sucrose are converted into ethyl
-        alcohol (ethanol) and carbon dioxide
-      notes: Classical-fermentation review describes pyruvate decarboxylation and
-        reduction to ethanol.
-    predicate_id: METPO:2007800
-  - subject: pyruvate
-    predicate: is substrate for
-    object: pyruvate_decarboxylase
-    description: Pyruvate is decarboxylated by pyruvate decarboxylase to acetaldehyde
-      + CO2.
-    evidence:
-    - reference: DOI:10.5376/be.2024.14.0025
-      snippet: The decarboxylation of pyruvate to acetaldehyde is catalyzed by the
-        enzyme pyruvate decarboxylase (PDC)
-      notes: Pyruvate is decarboxylated to acetaldehyde by pyruvate decarboxylase
-        (PDC), releasing CO2.
   - subject: pyruvate_decarboxylase
-    predicate: produces
+    predicate: enables
+    predicate_id: RO:0002327
+    object: pyruvate_decarboxylase_activity
+    description: Pdc enables pyruvate decarboxylation.
+    evidence:
+    - reference: DOI:10.1186/s12934-024-02419-9
+      snippet: native promoter
+      notes: Native-promoter replacement in the ZM4 background changes pdc transcript
+        and coupled enzyme activity. This is not a full knockout; no universal gene
+        essentiality follows.
+  - subject: pyruvate_decarboxylase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: pyruvate
+    description: The represented decarboxylation receives pyruvate.
+    evidence:
+    - reference: DOI:10.1186/s12934-024-02419-9
+      snippet: 25 mM pyruvate
+      notes: The extract assay supplies 25 mM pyruvate and detects the downstream
+        NADH change through added yeast ADH. The pyruvate substrate is distinct from
+        the coupling enzyme and its redox cofactors.
+  - subject: pyruvate_decarboxylase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: proton
+    description: A hydron balances the reference pyruvate-to-acetaldehyde reaction.
+    evidence:
+    - reference: DOI:10.1186/s12934-024-02419-9
+      snippet: pyruvate decarboxylase
+      notes: Proton participation is assigned from current Pdc reference chemistry
+        and the selected charged pyruvate form. It is not an independently measured
+        culture proton flux, membrane transport event or Pdc NADH requirement.
+  - subject: pyruvate_decarboxylase_activity
+    predicate: has output
+    predicate_id: RO:0002234
     object: acetaldehyde
-    description: Pyruvate decarboxylase yields acetaldehyde from pyruvate.
+    description: Pyruvate decarboxylation supplies acetaldehyde.
     evidence:
-    - reference: DOI:10.5376/be.2024.14.0025
-      snippet: converts pyruvate into acetaldehyde
-      notes: Pyruvate is decarboxylated to acetaldehyde by pyruvate decarboxylase
-        (PDC).
-    predicate_id: METPO:2007800
-  - subject: pyruvate_decarboxylase
-    predicate: produces
+    - reference: DOI:10.1186/s12934-024-02419-9
+      snippet: pyruvate decarboxylase
+      notes: The assay detects acetaldehyde formation indirectly through added yeast
+        ADH. Culture ethanol measurements support the downstream pathway; the assay
+        does not independently resolve native ADH isoforms.
+  - subject: pyruvate_decarboxylase_activity
+    predicate: has output
+    predicate_id: RO:0002234
     object: carbon_dioxide
-    description: Decarboxylation of pyruvate releases CO2.
+    description: Decarboxylation releases carbon dioxide in the assigned reaction.
     evidence:
-    - reference: DOI:10.5376/be.2024.14.0025
-      snippet: This reaction releases one molecule of CO2
-      notes: Pyruvate is decarboxylated to acetaldehyde by pyruvate decarboxylase
-        (PDC), releasing CO2.
-    predicate_id: METPO:2007800
-  - subject: acetaldehyde
-    predicate: is substrate for
-    object: alcohol_dehydrogenase
-    description: Acetaldehyde is reduced to ethanol by alcohol dehydrogenase.
+    - reference: DOI:10.1186/s13104-021-05625-5
+      snippet: fermenter outlet gas
+      notes: Outlet mass spectrometry and liquid-product assays in Zm6 and its partial
+        pdc mutant support recovered ethanol/acetaldehyde-to-CO2 balance. This complements
+        the separate ZM4 coupled Pdc assay and native reaction identity; it is not
+        an isolated-Pdc gas assay or a complete glucose-carbon balance.
+  - subject: pyruvate_decarboxylase_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ethanol_fermentation_trait
+    description: Pdc provides the acetaldehyde-producing branch of ethanol fermentation.
     evidence:
-    - reference: DOI:10.5376/be.2024.14.0025
-      snippet: reduction of acetaldehyde to ethanol, a reaction catalyzed by alcohol
-        dehydrogenase (ADH)
-      notes: Acetaldehyde is reduced to ethanol by alcohol dehydrogenase (ADH).
+    - reference: DOI:10.1186/s12934-024-02419-9
+      snippet: ethanol production
+      notes: The ZM4-derived promoter series links Pdc availability to culture growth
+        and ethanol-production rate. Ethanol yield remains similar across some conditions
+        despite reduced rates; these quantities must not be conflated.
   - subject: alcohol_dehydrogenase
-    predicate: produces
-    object: ethanol
-    description: Alcohol dehydrogenase produces ethanol from acetaldehyde.
+    predicate: enables
+    predicate_id: RO:0002327
+    object: alcohol_dehydrogenase_activity
+    description: Native ADH preparations enable the NAD-dependent redox activity.
     evidence:
-    - reference: DOI:10.5376/be.2024.14.0025
-      snippet: The final step in ethanol fermentation involves the reduction of acetaldehyde
-        to ethanol
-      notes: Acetaldehyde is reduced to ethanol by alcohol dehydrogenase (ADH).
-    predicate_id: METPO:2007800
-  - subject: alcohol_dehydrogenase
-    predicate: consumes
+    - reference: DOI:10.1111/j.1432-1033.1986.tb09366.x
+      snippet: ZADH-1 and ZADH-2
+      notes: Differential purification separates ZADH-1 and ZADH-2, and both are assayed
+        for acetaldehyde reduction. The study lists ZM4 and ZM6, without assigning
+        every preparation to an exact modern reference sequence.
+  - subject: alcohol_dehydrogenase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: acetaldehyde
+    description: The ethanol-producing reaction receives acetaldehyde.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1986.tb09366.x
+      snippet: 5 mM acetaldehyde
+      notes: Methods supply acetaldehyde and NADH in Mes buffer, and Table 2 compares
+        reduction at pH 6.5. This is distinct from the routine ethanol-oxidation assay
+        at pH 8.5.
+  - subject: alcohol_dehydrogenase_activity
+    predicate: has input
+    predicate_id: RO:0002233
     object: nadh
-    description: The ADH reduction step oxidizes NADH.
+    description: NADH supplies reducing equivalents for acetaldehyde reduction.
     evidence:
-    - reference: DOI:10.5376/be.2024.14.0025
-      snippet: regenerates NAD+ from NADH
-      notes: ADH reaction reoxidizes NADH, regenerating NAD+ to sustain glycolysis.
-    predicate_id: biolink:consumes
-  - subject: alcohol_dehydrogenase
-    predicate: produces
+    - reference: DOI:10.1111/j.1432-1033.1986.tb09366.x
+      snippet: 0.15 mM NADH
+      notes: The reductive assay uses added NADH; the oxidative assay instead uses
+        NAD. Neither establishes a universal intracellular NADH/NAD ratio or total
+        redox-pool size.
+  - subject: alcohol_dehydrogenase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: proton
+    description: A hydron is consumed in the formal ethanol-producing reaction.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1986.tb09366.x
+      snippet: acetaldehyde reduction
+      notes: This is reference reaction bookkeeping for the chosen carrier charge
+        forms and measured reductive direction, not an independent proton-pool or
+        membrane-pumping experiment.
+  - subject: alcohol_dehydrogenase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: ethanol
+    description: Acetaldehyde reduction yields ethanol.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1986.tb09366.x
+      snippet: acetaldehyde reduction
+      notes: Separate purified enzymes catalyze the forward direction. Their greater
+        or smaller ethanol-oxidizing activities do not by themselves quantify their
+        shares of intracellular ethanol production.
+  - subject: alcohol_dehydrogenase_activity
+    predicate: has output
+    predicate_id: RO:0002234
     object: nad_plus
-    description: NAD+ is regenerated from NADH during ethanol formation, sustaining
-      glycolysis.
+    description: NADH oxidation regenerates the oxidized nicotinamide carrier.
     evidence:
-    - reference: DOI:10.5376/be.2024.14.0025
-      snippet: This step also regenerates NAD+ from NADH
-      notes: Regenerating NAD+ from NADH to sustain glycolysis.
-    predicate_id: METPO:2007800
+    - reference: DOI:10.1111/j.1432-1033.1986.tb09366.x
+      snippet: NAD accumulation
+      notes: The paired reaction directions and native reference chemistry support
+        NAD regeneration. This is not ATP formation by ADH or measurement of a complete
+        intracellular carrier balance.
+  - subject: alcohol_dehydrogenase_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ethanol_fermentation_trait
+    description: The NAD-dependent reduction supplies the terminal ethanol-forming
+      step.
+    evidence:
+    - reference: DOI:10.1186/s13104-021-05625-5
+      snippet: fermenter outlet gas
+      notes: Measured ethanol formation in Zm6 cultures complements purified-ADH chemistry.
+        Extract ADH is assayed oxidatively; forward capacities are estimated using
+        Neale1986 kinetics and assumed intracellular pH. Neither exact isoform flux
+        nor physical Pdc/ADH channeling is demonstrated.
 curation_history:
 - timestamp: '2026-05-30T00:00:00Z'
   curator: claude
@@ -318,3 +434,39 @@ curation_history:
     to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-007
     in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-11T22:50:59Z'
+  curator: codex
+  action: CURATE_ETHANOL_REACTION_BOUNDARIES
+  changes: Rebuilt the ethanol-fermentation graph as 12 nodes and 13 edges separating
+    Pdc protein/activity from NAD-dependent alcohol dehydrogenase protein/activity.
+    Retained GO:0004737 and GO:0004022 only on molecular functions, with reviewed
+    label-only proteins and a refreshed P06672 ZM4 reference at entry 175/sequence
+    1. Added explicit pyruvate, acetaldehyde, CO2, ethanol, NADH, NAD and hydron reaction
+    roles. Kept the yeast-ADH-coupled Pdc assay distinct from purified native Zymomonas
+    ADH assays and Zm6 culture gas/product measurements. Qualified the ZM4 canonical
+    note for promoter replacement and residual activity; added three primary record-evidence
+    entries and one OPEN discussion. Formal carrier/proton bookkeeping does not establish
+    measured pools, ATP formation, complete pdc knockout, exact isoform flux or physical
+    channeling. Preserved definition, hierarchy, graph ID, canonical taxon identifiers/references,
+    REVIEWED status and prior history. No paid research or independent scientific
+    sign-off is claimed.
+  llm_assisted: true
+discussions:
+- discussion_id: ethanol-isoform-and-flux-boundaries
+  status: OPEN
+  kind: KNOWLEDGE_GAP
+  posed_by: codex
+  posed_date: '2026-12-11'
+  prompt: Resolve exact native ADH isoforms and their cellular flux contributions
+    across microbial ethanologens, with independently measured carbon and redox balances.
+  rationale: The Pdc assay uses added yeast ADH, while separate native-ADH experiments
+    report different activities in the two reaction directions. Historical ZM4/ZM6
+    preparations are not exact current accession or construct sequences. Quantitative
+    isoform contributions are estimated from extract and purified activities. Formal
+    proton and NAD bookkeeping is not direct measurement of intracellular pools or
+    membrane transport. Cofactor binding does not imply net cofactor consumption;
+    the graph does not assign ATP production to either enzyme. Other microbial ethanologens,
+    complete glycolytic energy coupling and physical Pdc/ADH channeling remain outside
+    the assessed mechanism.
+  attaches_to:
+  - causal_graphs#ethanol_fermentation_pyruvate_to_ethanol
