@@ -9407,6 +9407,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/chlorate_respiration.html#chlorate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "chlorate-native-donor-and-coupling-gap",
+  "prompt": "Resolve c-Id1 complete gene identity, native necessity and membrane electron supply, plus direct energetic and regulatory coupling.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "chlorate respiration",
+  "source_id": "traitmech:000198",
+  "source_file": "chlorate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#chlorate_respiration_pathway_sketch"
+  ],
+  "rationale": "The selected terminal-enzyme experiments support chemistry and an in-vitro donor capability. They do not establish native deletion/complementation dependence, donor exclusivity, complete ATP/ion balance, direct regulatory interactions or ClrD assembly. No neighboring cytochrome accession is assigned by proximity.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/chlorate_respiration.html#chlorate-native-donor-and-coupling-gap"
+ },
+ {
   "discussion_id": "citrate-fermentation-xref-gap",
   "prompt": "Resolve an exact external ontology class for citrate fermentation before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19275,8 +19294,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 966,
- "total_knowledge_gaps": 621,
+ "total_discussions": 967,
+ "total_knowledge_gaps": 622,
  "total_source_entries": 661,
  "kinds": [
   "CONTROVERSY",
