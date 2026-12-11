@@ -9854,15 +9854,17 @@ window.searchData = [
  },
  {
   "discussion_id": "nitrate-reduction-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence distinguishing assimilatory (Nas), respiratory (Nar), and dissimilatory/periplasmic (Nap) nitrate reductase reactions and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the representative NarGHI branch with primary evidence for native electron-transfer and energy-coupling steps and additional relevant pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "nitrate reduction",
   "source_id": "traitmech:000134",
   "source_file": "nitrate_reduction.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single overview snippet (DOI:10.1128/JB.181.21.6573-6584.1999) noting that nitrate reduction serves three purposes, without verbatim quotes for the individual reductase branches.",
+  "attaches_to": [
+   "causal_graphs#nitrate_reduction_narghi_reduction"
+  ],
+  "rationale": "A source-backed NarGHI catalytic and conditional growth branch is now represented. The broader mechanism gap remains open for the upstream donor chain, direct energy-coupling measurements and other pathways. The 2014 supplementary growth/construct details remain uninspected; the graph uses a separately inspected 2002 growth comparison. Assimilatory nitrate reduction and other respiratory nitrate reductases remain outside this representative branch.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -9873,15 +9875,17 @@ window.searchData = [
  },
  {
   "discussion_id": "nitrate-respiration-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for respiratory nitrate reductase (NarGHI/NapAB), electron-transport phosphorylation, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the representative NarGHI branch with primary evidence for native electron-transfer and energy-coupling steps and additional relevant pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "nitrate respiration",
   "source_id": "traitmech:000122",
   "source_file": "nitrate_respiration.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single snippet (DOI:10.1126/science.1254070) contrasting denitrification and ammonification endpoints without enzyme-level nitrate-to-nitrite respiratory mechanism quotes.",
+  "attaches_to": [
+   "causal_graphs#nitrate_respiration_narghi_reduction"
+  ],
+  "rationale": "A source-backed NarGHI catalytic and conditional growth branch is now represented. The broader mechanism gap remains open for the upstream donor chain, direct energy-coupling measurements and other pathways. The 2014 supplementary growth/construct details remain uninspected; the graph uses a separately inspected 2002 growth comparison. Nap and NarZ branches, the upstream donor chain and downstream energy coupling remain outside this representative branch.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -9970,15 +9974,17 @@ window.searchData = [
  },
  {
   "discussion_id": "nitrogen-respiration-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for nitrogen-oxide respiratory reductases, electron-transport chains, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the representative NarGHI branch with primary evidence for native electron-transfer and energy-coupling steps and additional relevant pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "nitrogen respiration",
   "source_id": "traitmech:000121",
   "source_file": "nitrogen_respiration.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 38-character snippet ('N oxides as terminal electron acceptors' in DOI:10.1128/mmbr.61.4.533-616.1997), which supports the upper-level class definition but not a multi-edge mechanism graph.",
+  "attaches_to": [
+   "causal_graphs#nitrogen_respiration_narghi_reduction"
+  ],
+  "rationale": "A source-backed NarGHI catalytic and conditional growth branch is now represented. The broader mechanism gap remains open for the upstream donor chain, direct energy-coupling measurements and other pathways. The 2014 supplementary growth/construct details remain uninspected; the graph uses a separately inspected 2002 growth comparison. Other oxidized nitrogen acceptors, denitrification and ammonification steps remain outside this nitrate-specific representative branch.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
