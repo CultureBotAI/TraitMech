@@ -10048,6 +10048,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/iron_oxidation.html#iron-oxidation-native-chain-stock-and-lineage-gaps"
  },
  {
+  "discussion_id": "lactate-stereochemistry-and-energy-boundaries",
+  "prompt": "Resolve the additional D-lactate and heterolactic branches, direct upstream energy coupling and isoform-resolved cellular flux across lactate fermenters.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "lactic acid fermentation",
+  "source_id": "traitmech:000026",
+  "source_file": "lactic_acid_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#lactic_acid_fermentation_lactate"
+  ],
+  "rationale": "The selected L-LDH reaction does not directly make ATP. MG1363 tagged-enzyme kinetics, culture products and IL1403 sequence/phenotype abstracts are distinct evidence tiers. Exact full experimental sequence, physiological control, culture stereoisomer fractions, oxygen wording and quantitative intracellular pools remain limited. Low-pH inhibition of other organisms requires separate organism and assay evidence; no such broad edge is retained.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/lactic_acid_fermentation.html#lactate-stereochemistry-and-energy-boundaries"
+ },
+ {
   "discussion_id": "lipolysis-xref-gap",
   "prompt": "Resolve an exact external ontology xref for organism-level microbial lipolysis before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19579,9 +19598,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 982,
- "total_knowledge_gaps": 637,
- "total_source_entries": 672,
+ "total_discussions": 983,
+ "total_knowledge_gaps": 638,
+ "total_source_entries": 673,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
