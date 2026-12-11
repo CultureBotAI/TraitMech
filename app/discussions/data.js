@@ -10234,6 +10234,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/organohalide_respiration.html#organohalide-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "organohalide-native-carriers-pcea-and-energy-gap",
+  "prompt": "Resolve the native electron-delivery chain, direct DET0318 catalytic identity and energetic coupling of individual reductive steps.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "organohalide respiration",
+  "source_id": "traitmech:000204",
+  "source_file": "organohalide_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#organohalide_respiration_pce_sketch"
+  ],
+  "rationale": "The represented terminal reactions were assayed with artificial donors using preparations from a strain195-containing enrichment. Fung2007 supports DET0318/PceA proteomic and cellular activity association, not isolated-locus sufficiency or knockout necessity. The assessed sources do not establish the physiological hydrogenase/carrier route, TceB anchoring, exact TceA iron-sulfur stoichiometry, direct proton/ATP yield, or growth on every biochemical substrate. Slow VC turnover in strain195 is distinct from demonstrated VC-respiring organisms; other taxa and organohalide mechanisms remain outside this representative branch.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/organohalide_respiration.html#organohalide-native-carriers-pcea-and-energy-gap"
+ },
+ {
   "discussion_id": "perchlorate-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level perchlorate respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19389,8 +19408,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 972,
- "total_knowledge_gaps": 627,
+ "total_discussions": 973,
+ "total_knowledge_gaps": 628,
  "total_source_entries": 664,
  "kinds": [
   "CONTROVERSY",
