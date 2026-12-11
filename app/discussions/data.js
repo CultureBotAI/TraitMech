@@ -9816,6 +9816,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/dissimilatory_sulfate_reduction.html#sulfate-native-donors-energetics-and-lineage-boundaries"
  },
  {
+  "discussion_id": "fh2-carrier-and-physiological-boundaries",
+  "prompt": "Resolve internal HydABC electron transfer, exact experimental ferredoxin identity, distinct coculture hydrogen versus formate flux, and pressure/pH effects across additional fermenters.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "fermentative hydrogen production",
+  "source_id": "traitmech:000109",
+  "source_file": "fermentative_hydrogen_production.yaml",
+  "attaches_to": [
+   "causal_graphs#fermentative_h2_production"
+  ],
+  "rationale": "The HydABC assay includes POR, added flavin and native ferredoxin; direct POR donation and residual dithionite complicate absolute carrier necessity. The assigned reaction is distinct from complete simultaneous carrier-pool measurements. The FHL studies use different preparations and do not prove ion pumping or ATP coupling. NK3A20 added-H2 treatment also changes total pressure and gas composition; coculture methane reports combined hydrogen/formate equivalents. Predicted Ech/Rnf activities and ATP yields are not direct measurements. Figure pixels, supplements and raw data remain outside the stated source assessments. No universal pH optimum, hydrogen threshold, protein-marker sufficiency or four-H2 culture yield is asserted.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/fermentative_hydrogen_production.html#fh2-carrier-and-physiological-boundaries"
+ },
+ {
   "discussion_id": "fumarate-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level fumarate respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19541,9 +19560,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 980,
- "total_knowledge_gaps": 635,
- "total_source_entries": 670,
+ "total_discussions": 981,
+ "total_knowledge_gaps": 636,
+ "total_source_entries": 671,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
