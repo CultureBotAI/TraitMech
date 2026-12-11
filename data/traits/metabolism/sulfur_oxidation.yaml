@@ -24,216 +24,532 @@ evidence:
 canonical_examples:
 - taxon_id: NCBITaxon:36861
   taxon_label: Thiobacillus denitrificans
-  note: Obligately chemolithoautotrophic sulfur-compound oxidizer with a sequenced
-    genome anchoring sulfur-oxidation pathways. Beggiatoa is a historic morphological
-    exemplar.
+  note: Species-level label for the ATCC25259 strain evidence below. The Beller study
+    measured thiosulfate-to-sulfate conversion under aerobic and nitrate-respiring
+    conditions; it does not establish identical pathways in every strain or assign
+    individual SQR catalysis from transcript induction.
   reference: DOI:10.1128/JB.00568-06
 - taxon_id: NCBITaxon:292415
   taxon_label: Thiobacillus denitrificans ATCC 25259
-  note: Reference strain used for whole-genome transcriptional analysis of sulfur
-    oxidation under aerobic and denitrifying conditions.
+  note: ATCC25259 was grown with thiosulfate under aerobic or nitrate-respiring conditions;
+    thiosulfate/sulfate were measured by ion chromatography. The media/incubation
+    conditions differ between treatments, and expression differences alone do not
+    prove enzyme catalysis or exclusive pathway flux.
   reference: DOI:10.1128/JB.00568-06
+- taxon_id: NCBITaxon:82367
+  taxon_label: Paracoccus pantotrophus
+  reference: DOI:10.1128/JB.183.15.4499-4508.2001
+  note: GB17/LMD82.5 provides a primary chemolithotrophic thiosulfate-growth example.
+    Rother2001 used aerobic mineral medium at30C, with mixotrophic inocula; multigene
+    complementation restored lithotrophic growth. Artificial horse-heart cytochrome
+    c assays are distinct from cellular growth; native ATP yield and exact experimental-stock
+    genome are not independently certified.
 causal_graphs:
 - graph_id: sulfur_oxidation_sox
-  title: Lithotrophic sulfur oxidation to sulfate
-  description: Evidence-backed causal sketch linking sulfur-oxidizing enzyme systems
-    to oxidation of reduced sulfur compounds to sulfate.
+  title: Experimentally bounded sulfur-oxidation modules
+  description: Cross-taxon Sox, SQR, PDO, TsdA and Tth evidence, with cellular contributions
+    separated from isolated reactions.
   scope_status: MECHANISTIC
-  scope_notes: This is a cross-taxon composite of Sox, SQR/PDO, and S4-intermediate
-    sulfur-oxidation routes. The T. denitrificans SQR example supports its denitrifying
-    branch; PDO, TsdA, and TetH branches are not asserted as universal or co-required.
+  scope_notes: Paracoccus chemolithotrophic growth, Thiobacillus sulfate formation,
+    engineered E.coli SQR assays, isolated bacterial PDO, native JMP134 mutant physiology,
+    Allochromatium TsdA and recombinant Acidithiobacillus Tth are separate contexts
+    joined by shared chemical entities. They are not one universal linear pathway
+    or co-required enzyme set. The JMP134 conversion process records genetic contributions
+    and measured products without asserting unmeasured intracellular GSSH/sulfite,
+    transporter identity, exclusive flux or ATP yield. TsdA stops at tetrathionate;
+    Tth substrate loss does not establish all products. The broad parent definition/status
+    remain inherited; detailed respiratory/energy coupling and other microbial routes
+    remain OPEN.
   nodes:
   - node_id: sulfur_oxidation_trait
     label: sulfur oxidation
     node_type: TRAIT
+    description: Organismal sulfur oxidation. Chemolithotrophic Paracoccus and Thiobacillus
+      examples support the parent trait; the other branches resolve selected reactions
+      or cellular conversion without proving energy conservation in every donor.
     grounding: traitmech:000106
-    description: Capacity to oxidize reduced inorganic sulfur to sulfate.
   - node_id: sox_system
-    label: Sox enzyme system
+    label: Sox enzyme module
     node_type: GENE_OR_PROTEIN
-    description: Sulfur-oxidizing multienzyme system.
+    description: SoxXA/SoxYZ/SoxB/SoxCD components in the Paracoccus reconstitution
+      and the genetically tested Sox system in JMP134. These are distinct experimental
+      contexts, not one universal stable supercomplex.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The Sox system comprises multiple non-equivalent protein components;
-      no single GO or InterPro term denotes the complete generic system represented
-      here.
-  - node_id: hydrogen_sulfide
-    label: hydrogen sulfide
+    grounding_notes: No inspected term denotes this entire multicomponent module;
+      GO0070069 is a broader complex class and the SoxA family denotes only a subunit.
+  - node_id: sulfur_oxidation_soxa
+    label: SoxA cytochrome subunit
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR025710
+    gene_symbols:
+    - soxA
+    description: SoxA family subunit of the characterized Paracoccus SoxXA assembly,
+      included here as one component of the broader Sox enzyme module. The whole module
+      is not identified by this family or by the example accession.
+    protein_examples:
+    - uniprot_id: UniProtKB:O33434
+      protein_label: Paracoccus pantotrophus SoxA reference protein
+      gene_symbol: soxA
+      taxon_id: NCBITaxon:82367
+      taxon_label: Paracoccus pantotrophus
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 100
+      sequence_version: 2
+      role: Native entry cites the selected primary study and explicitly links GB17
+        with LMD82.5 and DSM2944 strain aliases. Three reported peptide fragments
+        match the 290-residue reference sequence; Table2 F42 has a P/F discrepancy,
+        while the native sequence figure agrees with the reference F. This is a qualified
+        reference example, not certification of every residue of the assayed stock.
+        The entry has no proteome cross-reference. Its component-titration Km is not
+        a thiosulfate-substrate affinity and is not propagated.
+      evidence:
+      - reference: DOI:10.1128/JB.182.17.4677-4687.2000
+        snippet: internal amino acid sequences
+        notes: Native SoxXA purification, Table2 and Figures2,4–6 assign SoxA by partial
+          sequencing and subunit analysis. The N terminus and two internal fragments
+          match the retained native UniProt sequence; the F42 discrepancy is retained
+          explicitly. Later structure/kinetic annotations in UniProt were not independently
+          assessed.
+  - node_id: sulfur_oxidation_sulfide_pool
+    label: aqueous sulfide assay pool
     node_type: CHEMICAL
-    grounding: CHEBI:16136
-    description: Reduced inorganic sulfur substrate.
+    description: NaHS-supplied H2S/HS- pool in buffered whole-cell or membrane-fraction
+      assays. A single protonation state is not assigned to the mixed experimental
+      pool.
   - node_id: sulfate
     label: sulfate
     node_type: CHEMICAL
+    description: Sulfate dianion reference identity; measured extracellular product
+      in the selected whole-cell experiments.
     grounding: CHEBI:16189
-    description: Oxidized sulfur end product.
   - node_id: sqr_enzyme
-    label: sulfide:quinone oxidoreductase (SQR)
+    label: sulfide:quinone oxidoreductase protein
     node_type: GENE_OR_PROTEIN
-    description: Membrane flavoprotein oxidizing sulfide to sulfane sulfur/polysulfide.
+    description: SQR family represented by the JMP134 donor in engineered E. coli
+      and native JMP134 mutants. Archived Q46V88/Reut_B3588 is not an active UniProt
+      example. Tbd1407 expression alone is not accepted as a catalytic SQR example.
+    grounding: InterPro:IPR015904
+  - node_id: sulfur_oxidation_sqr_activity
+    label: sulfide:quinone oxidoreductase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Sulfide oxidation initiated by the introduced SQR in the tested membrane/cellular
+      context. Quinone identity, stoichiometry and ATP conservation are not independently
+      resolved by the selected product experiments.
     grounding: GO:0070224
-    protein_examples:
-    - uniprot_id: UniProtKB:Q3SJ10
-      protein_label: Sulfide:quinone oxidoreductase
-      gene_symbol: Tbd_1407
-      taxon_id: NCBITaxon:292415
-      taxon_label: Thiobacillus denitrificans ATCC 25259
-      entry_status: UNREVIEWED
-      proteome_id: UP000008291
-      retrieved_on: '2026-08-24'
-      entry_version: 92
-      sequence_version: 1
-      role: SQR encoded by Tbd_1407 and strongly induced during denitrifying sulfur
-        metabolism in T. denitrificans ATCC 25259.
-      evidence:
-      - reference: DOI:10.1128/JB.00568-06
-        snippet: two copies of sulfide:quinone oxidoreductase
-        notes: Whole-genome transcriptional analysis found Tbd_1407 strongly upregulated
-          under denitrifying conditions and associated it with sulfur-compound oxidation;
-          UniProtKB Q3SJ10 is the exact reference-proteome locus.
   - node_id: sulfane_sulfur
-    label: sulfane sulfur
+    label: sulfane-sulfur product pool
     node_type: CHEMICAL
-    description: Sulfane sulfur / S0 / polysulfide intermediate.
+    description: Measured pool including polysulfidic sulfur and S8; not a single
+      molecular species or exclusively elemental sulfur. Direct enzyme turnover and
+      downstream spontaneous chemistry are not conflated.
   - node_id: pdo_enzyme
-    label: persulfide dioxygenase (PDO)
+    label: bacterial glutathione-persulfide dioxygenase protein
     node_type: GENE_OR_PROTEIN
-    description: Oxidizes glutathione persulfide to sulfite using O2.
+    description: Bacterial PDO represented biochemically by recombinant CnSdoA/Reut_B3589
+      and by the pdo1/pdo2 mutant comparisons in JMP134. Other PDO families and thiol
+      contexts are not assumed equivalent.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The graph does not resolve a taxon-specific PDO family, fusion
-      architecture, or glutathione dependence needed for an exact semantic grounding.
+    grounding_notes: The inspected sources establish the protein role but not an exact
+      family identifier covering this selected generic scope; broad metallo-beta-lactamase
+      domains and human ETHE1 are not exact bacterial PDO identities.
+  - node_id: sulfur_oxidation_pdo_activity
+    label: glutathione-persulfide oxidation by bacterial PDO
+    node_type: MOLECULAR_FUNCTION
+    description: Oxygen-dependent GSSH conversion to sulfite and reduced glutathione
+      in the purified CnSdoA assay. This does not assert direct oxidation of free
+      sulfide or S8 by PDO.
   - node_id: glutathione_persulfide
     label: glutathione persulfide (GSSH)
     node_type: CHEMICAL
-    description: Persulfide substrate of persulfide dioxygenase.
+    description: GSSH preparation supplied to the isolated-enzyme assay; no single
+      protonation state or direct measurement of the intracellular pool in JMP134
+      is asserted.
   - node_id: sulfite
     label: sulfite
     node_type: CHEMICAL
-    grounding: CHEBI:16526
-    description: Sulfite intermediate in sulfur oxidation.
+    description: Sulfite dianion reference identity, measured by ion chromatography
+      in the isolated PDO assay. Undetected extracellular sulfite in JMP134 does not
+      establish its intracellular concentration.
+    grounding: CHEBI:17359
   - node_id: thiosulfate
-    label: thiosulfate
+    label: thiosulfate(2-)
     node_type: CHEMICAL
-    grounding: CHEBI:30087
-    description: Thiosulfate intermediate substrate of the Sox system.
+    description: Thiosulfate dianion used by Sox/TsdA assays and detected transiently
+      during JMP134 sulfide oxidation.
+    grounding: CHEBI:16094
   - node_id: tsda_enzyme
-    label: thiosulfate dehydrogenase (TsdA)
+    label: TsdA thiosulfate dehydrogenase protein
     node_type: GENE_OR_PROTEIN
-    description: Oxidizes thiosulfate to tetrathionate.
+    description: Dihaem protein studied in Allochromatium vinosum Rif50 derivatives
+      and as a recombinant Strep-tagged protein in E. coli. Its function is represented
+      separately.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO0050338 is an activity, not the whole protein. IPR051459 covers
+      a broad cytochrome c-type dehydrogenase family and is not an exact TsdA identity;
+      its unchecked generated prose is not evidence. Retain the experimentally defined
+      protein label.
+    gene_symbols:
+    - tsdA
+    protein_examples:
+    - uniprot_id: UniProtKB:D3RVD4
+      protein_label: Allochromatium vinosum TsdA reference protein
+      gene_symbol: Alvin_0091
+      taxon_id: NCBITaxon:572477
+      taxon_label: Allochromatium vinosum (strain ATCC 17899 / DSM 180 / NBRC 103801
+        / NCIMB 10441 / D)
+      entry_status: REVIEWED
+      proteome_id: UP000001441
+      retrieved_on: '2026-12-11'
+      entry_version: 69
+      sequence_version: 1
+      role: Reviewed reference Alvin_0091/ADC61061.1, 270-residue precursor with signal
+        residues1–27 and C123. Native Rif50-derived deletion/complementation and heterologous
+        purified-enzyme experiments are distinct. The reference sequence and study
+        locus agree; exact stock/construct sequence is not independently certified.
+      evidence:
+      - reference: DOI:10.1111/j.1462-2920.2012.02820.x
+        snippet: TsdA
+        notes: 'Denkmann main Results/Methods and Figures2–6: native tsdA loss removes
+          tetrathionate production while thiosulfate consumption and sulfate production
+          persist. Recombinant wild type oxidizes thiosulfate; C123G has negligible
+          activity despite comparable haem loading. This is not evidence that TsdA
+          is required for all sulfur oxidation.'
+  - node_id: sulfur_oxidation_tsda_activity
+    label: thiosulfate dehydrogenase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Tetrathionate-forming activity of the selected TsdA preparations.
+      Ferricyanide was the standard artificial acceptor; heterologous TsdB accepts
+      electrons in vitro, without identifying the native A. vinosum acceptor.
     grounding: GO:0050338
   - node_id: tetrathionate
-    label: tetrathionate
+    label: tetrathionate(2-)
     node_type: CHEMICAL
-    grounding: CHEBI:30926
-    description: Tetrathionate intermediate in the S4 intermediate pathway.
+    description: Tetrathionate dianion; measured TsdA product and supplied Tth substrate
+      in separate organisms/assays.
+    grounding: CHEBI:15226
   - node_id: teth_enzyme
-    label: tetrathionate hydrolase (TetH)
+    label: Tth tetrathionate hydrolase protein
     node_type: GENE_OR_PROTEIN
-    description: Hydrolyzes/disproportionates tetrathionate to S0, thiosulfate and
-      sulfate.
+    description: Acidic-pH tetrathionate hydrolase represented by recombinant Acidithiobacillus
+      ferrooxidans Tth. Product identity and complete disproportionation balance are
+      not established by the selected experiment.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: TetH proteins are taxon- and acidophile-specific members of broader
-      hydrolase families; no exact verified GO or InterPro term was assigned to this
-      generic pathway label.
+    grounding_notes: The inspected native cross-references name broad PQQ/quinoprotein
+      repeats or structural superfamilies, not an exact whole-Tth class. Keep the
+      primary-defined protein label and separate activity.
+    gene_symbols:
+    - tth
+    - tetH
+    protein_examples:
+    - uniprot_id: UniProtKB:B7J3C9
+      protein_label: Acidithiobacillus ferrooxidans Tth reference protein
+      gene_symbol: AFE_0029
+      taxon_id: NCBITaxon:243159
+      taxon_label: Acidithiobacillus ferrooxidans (strain ATCC 23270 / DSM 14882 /
+        CIP 104768 / NCIMB 8455)
+      entry_status: REVIEWED
+      proteome_id: UP000001362
+      retrieved_on: '2026-12-11'
+      entry_version: 83
+      sequence_version: 1
+      role: Reviewed AFE_0029 reference, 499 residues with D325; native PDB6L8A/7CQY
+        links match the Kanao structural study. Experiment used recombinant protein
+        refolded from E. coli inclusion bodies, not purified native stock or a native
+        knockout. Exact experimental-stock sequence is not independently certified.
+      evidence:
+      - reference: DOI:10.1002/pro.3984
+        snippet: D325N
+        notes: Kanao Results/Figure3 and Methods compare refolded wild type with D325N,
+          measuring tetrathionate disappearance by cyanolysis at pH3. Similar GPC/overall
+          structures limit gross-folding explanations; detailed proton transfer and
+          products remain proposed.
+  - node_id: sulfur_oxidation_tth_activity
+    label: tetrathionate hydrolysis by Tth
+    node_type: MOLECULAR_FUNCTION
+    description: Assay-defined tetrathionate-consuming activity at pH3. Detailed sulfur
+      products, acid-base steps and an in-vivo S4 pathway are outside the directly
+      measured result.
+  - node_id: sulfur_oxidation_jmp134_conversion
+    label: whole-cell sulfide conversion with sulfate formation
+    node_type: BIOLOGICAL_PROCESS
+    description: Substrate-induced resting JMP134 cells at30C,100mMHEPES pH7.4,OD6002.
+      Sulfide loss, transient sulfane sulfur/thiosulfate and sulfate production were
+      measured with heat-inactivated/buffer controls. Recovery is incomplete and abiotic
+      loss substantial; this does not certify energy conservation, a closed mass balance
+      or a unique pathway.
+  - node_id: sulfur_oxidation_pdo_oxygen
+    label: dioxygen in the PDO assay
+    node_type: CHEMICAL
+    description: Oxygen consumption measured directly by an RDO meter during purified
+      CnSdoA turnover; not a whole-cell respiratory-chain assignment.
+  - node_id: sulfur_oxidation_pdo_gsh
+    label: reduced glutathione in the PDO assay
+    node_type: CHEMICAL
+    description: GSH product measured by the Ellman method during purified CnSdoA
+      turnover; its exact protonation state is not assigned.
   edges:
+  - subject: sulfur_oxidation_soxa
+    predicate: part of
+    predicate_id: BFO:0000050
+    object: sox_system
+    description: SoxA is one subunit within the characterized Sox enzyme module.
+    evidence:
+    - reference: DOI:10.1128/JB.182.17.4677-4687.2000
+      snippet: identified this polypeptide as SoxA
+      notes: Native purification/partial sequencing identifies the SoxA subunit of
+        SoxXA; the module comprises several separable components, not one proven stable
+        supercomplex.
   - subject: sox_system
     predicate: confers
-    object: sulfur_oxidation_trait
-    description: The Sox system enables lithotrophic sulfur oxidation.
-    evidence:
-    - reference: DOI:10.1128/AEM.67.7.2873-2882.2001
-      notes: Friedrich et al. describe the Sox system as a common sulfur-oxidation
-        mechanism.
     predicate_id: METPO:2007700
-  - subject: sulfur_oxidation_trait
-    predicate: oxidizes
-    object: hydrogen_sulfide
-    description: Sulfur oxidizers oxidize reduced sulfur compounds such as sulfide.
+    object: sulfur_oxidation_trait
+    description: The tested Paracoccus Sox module contributes to chemolithotrophic
+      thiosulfate oxidation.
     evidence:
-    - reference: DOI:10.1111/j.1574-6976.2009.00187.x
-      notes: Ghosh & Dam review lithotrophic oxidation of reduced inorganic sulfur.
-    predicate_id: METPO:2007803
+    - reference: DOI:10.1128/JB.183.15.4499-4508.2001
+      snippet: lithotrophic growth with thiosulfate
+      notes: GB17-derived TP19 carrying multigene pVKB9 recovers lithotrophic growth;
+        this is not single-component sufficiency, a universal Sox requirement or a
+        quantified ATP yield.
   - subject: sulfur_oxidation_trait
     predicate: produces
+    predicate_id: METPO:2007800
     object: sulfate
-    description: Complete sulfur oxidation produces sulfate.
+    description: Complete sulfur oxidation yields sulfate in the selected Thiobacillus
+      whole-cell context.
     evidence:
-    - reference: DOI:10.1111/j.1574-6976.2009.00187.x
-      notes: Supports sulfate as the oxidized end product.
-    predicate_id: METPO:2007800
-  - subject: sqr_enzyme
-    predicate: oxidizes
-    object: hydrogen_sulfide
-    description: SQR oxidizes sulfide to sulfane sulfur (S0/polysulfide).
-    evidence:
-    - reference: DOI:10.3390/ijms252010962
-      notes: SQR oxidizing sulfide to sulfane sulfur (S0/polysulfide).
-    predicate_id: METPO:2007803
-  - subject: sqr_enzyme
-    predicate: produces
-    object: sulfane_sulfur
-    description: SQR produces sulfane sulfur/polysulfide from sulfide.
-    evidence:
-    - reference: DOI:10.3390/ijms252010962
-      notes: SQR oxidizing sulfide to sulfane sulfur (S0/polysulfide).
-    predicate_id: METPO:2007800
-  - subject: pdo_enzyme
-    predicate: oxidizes
-    object: glutathione_persulfide
-    description: PDO oxidizes glutathione persulfide (GSSH).
-    evidence:
-    - reference: DOI:10.3390/ijms252010962
-      notes: PDO oxidizes glutathione persulfide (GSSH); O2-dependent.
-    predicate_id: METPO:2007803
-  - subject: pdo_enzyme
-    predicate: produces
-    object: sulfite
-    description: Persulfide dioxygenase produces sulfite (GSSH + O2 + H2O -> GSH +
-      SO3(2-)).
-    evidence:
-    - reference: DOI:10.3390/ijms252010962
-      notes: GSSH + O2 + H2O -> GSH + SO3(2-) + 2H+; oxygen-dependent.
-    predicate_id: METPO:2007800
-  - subject: sulfite
-    predicate: reacts to form
-    object: thiosulfate
-    description: Sulfite reacts with sulfane sulfur to form thiosulfate (non-enzymatic).
-    evidence:
-    - reference: DOI:10.3390/ijms252010962
-      notes: The generated sulfite can react with sulfane sulfur to form thiosulfate.
+    - reference: DOI:10.1128/JB.00568-06
+      snippet: thiosulfate oxidation to sulfate
+      notes: 'Methods/sulfur-oxidation Results: ATCC25259 cultures oxidized thiosulfate
+        to sulfate, measured by ion chromatography, with oxygen or nitrate conditions.
+        Expression patterns do not identify exclusive catalytic flux.'
   - subject: sox_system
     predicate: oxidizes
-    object: thiosulfate
-    description: Thiosulfate is oxidized to sulfate via the Sox system.
-    evidence:
-    - reference: DOI:10.3390/ijms252010962
-      notes: Thiosulfate is then oxidized to sulfate via the Sox-system.
     predicate_id: METPO:2007803
-  - subject: tsda_enzyme
-    predicate: oxidizes
     object: thiosulfate
-    description: TsdA oxidizes thiosulfate to tetrathionate (S2O32- to S4O62-).
+    description: Sox components support thiosulfate oxidation in the tested systems.
     evidence:
-    - reference: DOI:10.3389/fmicb.2024.1426584
-      notes: tsdA (S2O32- to S4O62-).
-    predicate_id: METPO:2007803
+    - reference: DOI:10.1128/AEM.01835-20
+      snippet: partially restored
+      notes: 'JMP134 Table1: soxYZ deletion retains a small thiosulfate-oxidation
+        rate and complementation partially restores it. In-frame deletion does not
+        exclude downstream effects. This is a conditional module contribution, not
+        absolute necessity across taxa.'
+  - subject: sqr_enzyme
+    predicate: enables
+    predicate_id: RO:0002327
+    object: sulfur_oxidation_sqr_activity
+    description: Introduced SQR supports sulfide-oxidizing activity in engineered
+      E. coli.
+    evidence:
+    - reference: DOI:10.1128/aem.01941-21
+      snippet: SQR oxidized
+      notes: Empty-vector comparison and membrane-fraction assays support activity;
+        the membrane preparation is not purified enzyme. The native Corynebacterium
+        comparison lacks an individual SQR deletion.
+  - subject: sulfur_oxidation_sqr_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: sulfur_oxidation_sulfide_pool
+    description: Buffered sulfide supplies the tested SQR-dependent oxidation.
+    evidence:
+    - reference: DOI:10.1128/aem.01941-21
+      snippet: 1 mM sulfide
+      notes: Membrane-assay Methods use added sulfide in Tris pH8 with/without GSH;
+        acid-base speciation and native quinone stoichiometry were not directly measured.
+  - subject: sulfur_oxidation_sqr_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: sulfane_sulfur
+    description: SQR-dependent oxidation generates a sulfane-sulfur product pool.
+    evidence:
+    - reference: DOI:10.1128/aem.01941-21
+      snippet: sulfane sulfur
+      notes: Figure1 and membrane Figure6 chemical analyses distinguish total sulfane
+        sulfur from S8 and soluble intermediates. The edge summarizes net measured
+        output, not exclusive direct S8 catalysis or a fixed polysulfide chain.
+  - subject: pdo_enzyme
+    predicate: enables
+    predicate_id: RO:0002327
+    object: sulfur_oxidation_pdo_activity
+    description: Purified recombinant bacterial PDO catalyzes GSSH oxidation.
+    evidence:
+    - reference: DOI:10.1128/AEM.03281-13
+      snippet: GSSH oxidation
+      notes: 'Detection-of-activity Results: isolated CnSdoA and selected other SDOs
+        use GSSH; free sulfide, elemental sulfur, thiosulfate and GSH alone were not
+        substrates. Historical C.necator JMP134 naming is retained in source provenance.'
+  - subject: sulfur_oxidation_pdo_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: glutathione_persulfide
+    description: GSSH is the supplied substrate of the purified PDO reaction.
+    evidence:
+    - reference: DOI:10.1128/AEM.03281-13
+      snippet: GSSH was decreased
+      notes: 'Reaction-balance Results and Methods: GSSH consumption was measured
+        colorimetrically in the3ml CnSdoA reaction; GSSH was prepared from GSH and
+        elemental sulfur. Intracellular GSSH in JMP134 is not directly shown.'
+  - subject: sulfur_oxidation_pdo_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: sulfur_oxidation_pdo_oxygen
+    description: The isolated PDO reaction consumes dioxygen.
+    evidence:
+    - reference: DOI:10.1128/AEM.03281-13
+      snippet: oxygen was consumed
+      notes: An RDO meter measured oxygen loss; the reported reaction balance is approximately
+        one oxygen per GSSH. This is not identification of a membrane terminal oxidase.
+  - subject: sulfur_oxidation_pdo_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: sulfite
+    description: The isolated CnSdoA reaction produces measured sulfite.
+    evidence:
+    - reference: DOI:10.1128/AEM.03281-13
+      snippet: sulfite were produced
+      notes: Main reaction-balance Results report sulfite formation matching GSSH/O2
+        consumption; Methods use ion chromatography. SupplementalFigureS1 was not
+        acquired as a valid PDF, so the main reported balance is used without raw-data
+        or supplemental visual certification.
+  - subject: sulfur_oxidation_pdo_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: sulfur_oxidation_pdo_gsh
+    description: Reduced glutathione is recovered as a product in the isolated reaction.
+    evidence:
+    - reference: DOI:10.1128/AEM.03281-13
+      snippet: GSH and sulfite
+      notes: The main reaction-balance Results report GSH production; Methods specify
+        Ellman detection. Do not generalize this GSH-dependent reaction to every bacterial
+        sulfur carrier.
+  - subject: sqr_enzyme
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: sulfur_oxidation_jmp134_conversion
+    description: SQR contributes to the measured native JMP134 sulfide conversion.
+    evidence:
+    - reference: DOI:10.1128/AEM.01835-20
+      snippet: sulfide oxidation
+      notes: 'Tables1–2/Figure2: sqr deletion slows corrected sulfide oxidation and
+        reduces sulfate formation. Residual/alternative oxidation remains; triple-mutant
+        complementation contains sqr plus pdo2 and is not single-gene rescue.'
+  - subject: pdo_enzyme
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: sulfur_oxidation_jmp134_conversion
+    description: PDO proteins contribute to the measured JMP134 conversion.
+    evidence:
+    - reference: DOI:10.1128/AEM.01835-20
+      snippet: sulfane sulfur
+      notes: pdo1/pdo2 deletions alter sulfane-sulfur accumulation and sulfate/thiosulfate
+        output; pdo2 complementation partly restores rates. These experiments support
+        cellular contribution but do not directly observe intracellular GSSH or sulfite
+        flux.
+  - subject: sox_system
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: sulfur_oxidation_jmp134_conversion
+    description: The Sox system contributes to thiosulfate turnover and sulfate formation
+      in JMP134.
+    evidence:
+    - reference: DOI:10.1128/AEM.01835-20
+      snippet: thiosulfate oxidation
+      notes: soxYZ deletion retains rapid sulfide disappearance but accumulates thiosulfate
+        and yields less sulfate; complementation restores much of the conversion.
+        Do not infer efficient direct Sox oxidation of sulfide or exclusive completion
+        of sulfur oxidation.
+  - subject: sulfur_oxidation_jmp134_conversion
+    predicate: has input
+    predicate_id: RO:0002233
+    object: sulfur_oxidation_sulfide_pool
+    description: Sulfide is added to the resting-cell conversion assay.
+    evidence:
+    - reference: DOI:10.1128/AEM.01835-20
+      snippet: 500 μM sulfide
+      notes: Whole-cell Methods and Figure2 use500microMNaHS after substrate induction.
+        Buffer and heat-inactivated controls show abiotic sulfide loss; disappearance
+        alone is not treated as biological oxidation.
+  - subject: sulfur_oxidation_jmp134_conversion
+    predicate: has output
+    predicate_id: RO:0002234
+    object: thiosulfate
+    description: Thiosulfate is a transient measured output of whole-cell sulfide
+      conversion.
+    evidence:
+    - reference: DOI:10.1128/AEM.01835-20
+      snippet: 120 μM thiosulfate
+      notes: Figure2 and Table2 measure thiosulfate by ion chromatography; later consumption
+        depends strongly on Sox. The intermediate is measured, but its exact intracellular
+        formation reaction and transporter remain proposed.
+  - subject: sulfur_oxidation_jmp134_conversion
+    predicate: has output
+    predicate_id: RO:0002234
+    object: sulfate
+    description: The tested cells form sulfate from added sulfide.
+    evidence:
+    - reference: DOI:10.1128/AEM.01835-20
+      snippet: sulfate production
+      notes: Figure2/Table2 and ion-chromatography Methods support sulfate formation
+        above controls. The wild type recovers76percent of supplied sulfur at7h; this
+        is not a complete sulfur balance or proof of growth/ATP conservation.
   - subject: tsda_enzyme
-    predicate: produces
+    predicate: enables
+    predicate_id: RO:0002327
+    object: sulfur_oxidation_tsda_activity
+    description: TsdA supports the tested tetrathionate-forming activity.
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2012.02820.x
+      snippet: TsdAC123G was
+      notes: Purified recombinant wild type is active; C123G loses measured activity
+        with similar haem loading/gel filtration. Native deletion/complementation
+        separately links Alvin_0091 to tetrathionate formation; no universal sulfur-oxidation
+        necessity is claimed.
+  - subject: sulfur_oxidation_tsda_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: thiosulfate
+    description: Thiosulfate is the TsdA reaction substrate.
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2012.02820.x
+      snippet: thiosulfate as
+      notes: Enzyme Methods and activity Results use thiosulfate with ferricyanide
+        as the standard artificial acceptor; TsdB experiments do not identify the
+        physiological A.vinosum electron acceptor.
+  - subject: sulfur_oxidation_tsda_activity
+    predicate: has output
+    predicate_id: RO:0002234
     object: tetrathionate
-    description: TsdA produces tetrathionate from thiosulfate.
+    description: TsdA-associated oxidation produces tetrathionate.
     evidence:
-    - reference: DOI:10.3389/fmicb.2024.1426584
-      notes: tsdA (S2O32- to S4O62-).
-    predicate_id: METPO:2007800
+    - reference: DOI:10.1111/j.1462-2920.2012.02820.x
+      snippet: tetrathionate
+      notes: Native Figure2 deletion/complementation and biochemical characterization
+        support tetrathionate formation. Thiosulfate consumption and sulfate formation
+        persist without tsdA; this branch is not complete oxidation to sulfate.
   - subject: teth_enzyme
-    predicate: oxidizes
-    object: tetrathionate
-    description: TetH disproportionates/hydrolyzes tetrathionate to S0, thiosulfate
-      and sulfate.
+    predicate: enables
+    predicate_id: RO:0002327
+    object: sulfur_oxidation_tth_activity
+    description: The refolded Tth preparation has tetrathionate-consuming activity.
     evidence:
-    - reference: DOI:10.3389/fmicb.2024.1426584
-      notes: Tetrathionate generated by tsdA can be disproportionated by tetH to yield
-        S0, thiosulfate and sulfate.
-    predicate_id: METPO:2007803
+    - reference: DOI:10.1002/pro.3984
+      snippet: the D325N variant
+      notes: Figure3 compares active wild type with inactive D325N atpH3; similar
+        GPC/fold limits gross-folding explanations. This is not a native gene-deletion
+        result or direct observation of the proposed proton-transfer mechanism.
+  - subject: sulfur_oxidation_tth_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: tetrathionate
+    description: Tetrathionate is consumed in the selected Tth assay.
+    evidence:
+    - reference: DOI:10.1002/pro.3984
+      snippet: tetrathionate
+      notes: Methods/Figure3:1.5mM tetrathionate,200mM sulfate,100mM beta-alanine
+        nitrate pH3; cyanolysis measures substrate loss. The study does not directly
+        balance thiosulfate/S8/sulfate products, so those output edges are withheld.
 curation_history:
 - timestamp: '2026-08-25T00:00:00-07:00'
   curator: codex
@@ -311,3 +627,52 @@ curation_history:
     of F-C5S4-DEF-SRC-006 in group G-C5S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS,
     issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-11T09:04:10Z'
+  curator: codex
+  action: CURATE_PRIMARY_SULFUR_OXIDATION_MODULES
+  changes: Replaced the cross-taxon sketch with21nodes/23primary-evidenced edges separating
+    Sox/SQR/PDO/TsdA/Tth proteins, activities and measured JMP134 cellular contributions.
+    Corrected thiosulfate, sulfite and tetrathionate identities; moved GO activity
+    terms off proteins and checked SQR/SoxA families. Retracted expression-only Q3SJ10
+    as catalytic SQR proof and retained deleted exact donor identity in provenance.
+    Added qualified SoxA/TsdA/Tth examples, clarified Thiobacillus strain scope and
+    added Paracoccus growth evidence. Removed unsupported direct sulfite-to-thiosulfate
+    and broad TetH product claims. Native intermediates/transport/energy, residual
+    routes, incomplete sulfur recovery, partial complementation and inherited definition/review
+    evidence remain OPEN or explicitly outside focused scope. Preserved label, definition,
+    parent, synonyms, top-level evidence and existing REVIEWED status without new
+    human sign-off.
+  llm_assisted: true
+discussions:
+- discussion_id: sulfur-oxidation-unresolved-native-pathway-coupling
+  prompt: Resolve native sulfur transfer, transport and energy coupling without treating
+    genetic contribution or a proposed model as direct intermediate evidence.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: JMP134 mutant phenotypes support roles for SQR, PDO and Sox, but supernatant
+    sulfite was undetected at a10microM limit and intracellular GSSH/flux was not
+    measured. Partial complementation, possible polar effects, residual pathways,
+    abiotic sulfide loss and incomplete sulfur recovery remain. The nonenzymatic sulfite-to-thiosulfate
+    edge and Tth product balance are withheld; physiological electron acceptors/ATP
+    yield, FCSD molecular transfer and other bacterial/archaeal routes need distinct
+    primary evidence.
+  posed_by: codex
+  posed_date: '2026-12-11'
+  attaches_to:
+  - causal_graphs#sulfur_oxidation_sox
+- discussion_id: sulfur-oxidation-protein-identity-and-inherited-scope
+  prompt: Resolve exact active bacterial SQR/PDO example identities and assess the
+    inherited broad definition independently.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Q3SJ10/Tbd1407 is an unreviewed predicted protein with conflicting NADH-quinone
+    annotations; transcription does not prove catalytic SQR identity, so the former
+    example is retracted. The exact JMP134 SQR accession Q46V88 is archived/deleted
+    and is not silently replaced. Broad protein families/complex candidates were rejected
+    where not exact. The inherited Ghosh definition and Friedrich review-level evidence
+    are preserved outside this focused primary mechanism review; REVIEWED status is
+    retained without new human sign-off.
+  posed_by: codex
+  posed_date: '2026-12-11'
+  attaches_to:
+  - causal_graphs#sulfur_oxidation_sox

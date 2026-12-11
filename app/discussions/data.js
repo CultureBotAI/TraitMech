@@ -10251,6 +10251,44 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/selenate_respiration.html#selenate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "sulfur-oxidation-unresolved-native-pathway-coupling",
+  "prompt": "Resolve native sulfur transfer, transport and energy coupling without treating genetic contribution or a proposed model as direct intermediate evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "sulfur oxidation",
+  "source_id": "traitmech:000106",
+  "source_file": "sulfur_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#sulfur_oxidation_sox"
+  ],
+  "rationale": "JMP134 mutant phenotypes support roles for SQR, PDO and Sox, but supernatant sulfite was undetected at a10microM limit and intracellular GSSH/flux was not measured. Partial complementation, possible polar effects, residual pathways, abiotic sulfide loss and incomplete sulfur recovery remain. The nonenzymatic sulfite-to-thiosulfate edge and Tth product balance are withheld; physiological electron acceptors/ATP yield, FCSD molecular transfer and other bacterial/archaeal routes need distinct primary evidence.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/sulfur_oxidation.html#sulfur-oxidation-unresolved-native-pathway-coupling"
+ },
+ {
+  "discussion_id": "sulfur-oxidation-protein-identity-and-inherited-scope",
+  "prompt": "Resolve exact active bacterial SQR/PDO example identities and assess the inherited broad definition independently.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "sulfur oxidation",
+  "source_id": "traitmech:000106",
+  "source_file": "sulfur_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#sulfur_oxidation_sox"
+  ],
+  "rationale": "Q3SJ10/Tbd1407 is an unreviewed predicted protein with conflicting NADH-quinone annotations; transcription does not prove catalytic SQR identity, so the former example is retracted. The exact JMP134 SQR accession Q46V88 is archived/deleted and is not silently replaced. Broad protein families/complex candidates were rejected where not exact. The inherited Ghosh definition and Friedrich review-level evidence are preserved outside this focused primary mechanism review; REVIEWED status is retained without new human sign-off.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/sulfur_oxidation.html#sulfur-oxidation-protein-identity-and-inherited-scope"
+ },
+ {
   "discussion_id": "sulfur-respiration-causal-graph-source-gap",
   "prompt": "Add primary literature evidence for polysulfide/elemental-sulfur reductase (PsrABC or SreABC), sulfide production, and a strain-matched canonical example before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
@@ -19136,9 +19174,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 959,
- "total_knowledge_gaps": 614,
- "total_source_entries": 660,
+ "total_discussions": 961,
+ "total_knowledge_gaps": 616,
+ "total_source_entries": 661,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
