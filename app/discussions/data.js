@@ -9607,6 +9607,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/dark_oxidation_of_sulfur_compounds.html#dark-oxidation-of-sulfur-compounds-causal-graph-source-gap"
  },
  {
+  "discussion_id": "denitrification-lineages-regulation-and-stock-boundaries",
+  "prompt": "Extend native donor, energy-coupling and regulatory mechanisms across denitrification lineages with explicit strain and assay boundaries.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "denitrification",
+  "source_id": "traitmech:000104",
+  "source_file": "denitrification.yaml",
+  "attaches_to": [
+   "causal_graphs#denitrification_stepwise_nitrate_to_n2"
+  ],
+  "rationale": "The representative graph now separates nitrate, nitrite, NO, N2O and N2, using whole-cell, purified cd1 and membrane-vesicle evidence. The isotope-independent trapping experiments support diffusible NO in one system; they do not exclude channeling in every lineage. qNor, fungal pathways, NirK and alternative nitrate reductases remain outside scope. Oxygen legacy and differently loaded media do not establish universal repression; pathway gene inventories do not alone establish community flux. Full Haltia text, raw data, original-stock sequences and a purified terminal-NosZ kinetic assessment remain unresolved. A whole-chain vesicle ATP result does not assign proton pumping to Nor.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/denitrification.html#denitrification-lineages-regulation-and-stock-boundaries"
+ },
+ {
   "discussion_id": "dimethyl-sulfoxide-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level dimethyl sulfoxide respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19446,9 +19465,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 975,
- "total_knowledge_gaps": 630,
- "total_source_entries": 666,
+ "total_discussions": 976,
+ "total_knowledge_gaps": 631,
+ "total_source_entries": 667,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
