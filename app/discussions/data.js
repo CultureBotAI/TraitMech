@@ -211,18 +211,23 @@ window.searchData = [
  },
  {
   "discussion_id": "collective-predation-examples-and-mechanism",
-  "prompt": "Resolve natural examples and mechanism breadth without inferring feeding from sequence.",
+  "prompt": "Resolve nutrient-transfer and mechanism breadth beyond the representative Myxococcus graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "collective bacterial predation",
   "source_id": "traitmech:000701",
   "source_file": "collective_bacterial_predation.yaml",
-  "attaches_to": [],
-  "rationale": "The directly inspected collective-imaging evidence concerns DZ2 laboratory material, engineered reporters and motility perturbations. Canonical examples remain unset pending natural material provenance and independently checked taxon identity. A- and S-motility contribute to the studied M. xanthus assay, but their combination is not imposed on every possible bearer of this trophic phenotype. A causal graph and protein examples are deferred until taxon-scoped machinery and mechanism boundaries are grounded. Motility genes, secretion systems, hydrolases or other sequence features alone do not establish coordinated prey consumption. Direct nutrient assimilation and individual fitness benefits require evidence beyond the reported fluorescence-loss readout. These limits are not evidence that collective predation is absent.",
+  "attaches_to": [
+   "causal_graphs#myxococcus_collective_predation"
+  ],
+  "rationale": "The representative graph now combines directly observed collective movement with taxon-scoped killing/lysis perturbations and separate prey-supported growth evidence. A qualified species-level canonical example uses laboratory material openly; the former blanket deferral pending natural material was too restrictive for this qualitative reference-taxon field. Native DK1622 protein identities remain distinct from DZ2 and GJV2 experimental lineages. A/S motility contributions do not make them universal requirements, and solitary killing does not negate coordinated group feeding. Herrou2025 identifies KilP rather than KilK as the major pilin and revises the earlier interdependent-assembly interpretation; T3SS* requirements depend on Tip context and prey. Direct nutrient flux into individual group members, nutrient uptake machinery, secreted effectors and evolutionary fitness benefits remain unresolved. Natural-isolate assay breadth is supported by Morgan2010 but swarm distance alone is not assimilatory proof. No sequence-only inference, fixed scout cell type, universal cooperation or nonmechanistic relabeling is used.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-025-58967-0",
+   "DOI:10.1007/s00248-012-0135-6"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/collective_bacterial_predation.html#collective-predation-examples-and-mechanism"
  },
