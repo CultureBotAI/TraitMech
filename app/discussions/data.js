@@ -9195,13 +9195,13 @@ window.searchData = [
   "discussion_id": "arsenite-oxidation-causal-graph-source-gap",
   "prompt": "Add primary literature evidence for periplasmic arsenite oxidase (AioAB or ArxAB), electron transfer to c-type cytochrome/azurin, and a strain-matched canonical example before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "arsenite oxidation",
   "source_id": "traitmech:000189",
   "source_file": "arsenite_oxidation.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#arsenite_oxidation_aio_cytochrome"
   ],
   "rationale": "The current record carries general detoxification/energy and strain-isolation snippets (DOI:10.3389/fmicb.2020.569282, DOI:10.1128/AEM.66.1.92-97.2000, DOI:10.1186/s12866-024-03676-9) without enzyme-level catalytic quotes or a cited canonical example.",
   "num_experiments": 0,
@@ -9211,6 +9211,25 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/arsenite_oxidation.html#arsenite-oxidation-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "arsenite-oxidation-aio-scope-limits",
+  "prompt": "Extend the aerobic AioAB mechanism only after checking primary evidence for alternative acceptors, downstream energy coupling or anaerobic Arx oxidation.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "arsenite oxidation",
+  "source_id": "traitmech:000189",
+  "source_file": "arsenite_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#arsenite_oxidation_aio_cytochrome"
+  ],
+  "rationale": "The represented branch is supported by purified-component kinetics, experimental structure and NT-26 phenotype text. The older publisher extracts are bounded; complete original downloads and actual older figures were unavailable. The 2004 aroA single-crossover mutant used a rifampin-resistant background; complementation and polarity controls were not established in the inspected text. The 2004 reported AroA length/N-terminal sequence differ from the current reference and the 2023 construct table; the graph uses the explicitly accession-matched 2023 material. Other electron acceptors, terminal oxidases, ATP yields, Arx pathways and organism-wide detoxification benefit require separate source review.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/arsenite_oxidation.html#arsenite-oxidation-aio-scope-limits"
  },
  {
   "discussion_id": "butanediol-fermentation-xref-gap",
@@ -19044,8 +19063,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 955,
- "total_knowledge_gaps": 610,
+ "total_discussions": 956,
+ "total_knowledge_gaps": 611,
  "total_source_entries": 659,
  "kinds": [
   "CONTROVERSY",
