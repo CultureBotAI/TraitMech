@@ -9973,6 +9973,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/lipolysis.html#lipolysis-causal-graph-source-gap"
  },
  {
+  "discussion_id": "manganese-oxidation-intermediates-stock-and-physiology",
+  "prompt": "Resolve protein-bound manganese intermediates,native physiological benefit and experimental stock/construct identities across distinct oxidation routes.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "manganese oxidation",
+  "source_id": "traitmech:000032",
+  "source_file": "manganese_oxidation.yaml",
+  "attaches_to": [
+   "causal_graphs#manganese_oxidation_multicopper_oxidase"
+  ],
+  "rationale": "The representative assays establish recombinant PL-12 Mnx and SG-1 exosporium MnII/MnIII oxidation,and fungal MnP chemistry. PP/malonate pools are not direct structural observations of protein-bound binuclear intermediates. The2024 H340A structure rationalizes proposed transit/disproportionation/condensation without locating Mn substrate. Earlier shuttle/alternative-site models and detailed chemical steps remain hypotheses,not disproved biology. Native growth,ATP coupling,other lineages,complete original-stock/construct sequences,supplements/raw datasets and the thesis peroxide-concentration discrepancy remain outside the resolved scope.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/manganese_oxidation.html#manganese-oxidation-intermediates-stock-and-physiology"
+ },
+ {
   "discussion_id": "methanol-oxidation-causal-graph-source-gap",
   "prompt": "Extend evidence to alternative MxaFI/NAD-dependent routes, downstream formaldehyde oxidation and native electron transfer; resolve remaining construct and lineage boundaries.",
   "kind": "KNOWLEDGE_GAP",
@@ -19427,9 +19446,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 974,
- "total_knowledge_gaps": 629,
- "total_source_entries": 665,
+ "total_discussions": 975,
+ "total_knowledge_gaps": 630,
+ "total_source_entries": 666,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
