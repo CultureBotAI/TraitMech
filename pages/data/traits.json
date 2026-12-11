@@ -166512,7 +166512,7 @@
       {
         "reference": "DOI:10.1128/jb.187.15.5090-5096.2005",
         "snippet": "Deletion of the pcrA gene in Dechloromonas aromatica abolished growth in both perchlorate and chlorate but not growth in nitrate, indicating that the pcrABCD genes play a functional role in perchlorate reduction separate from nitrate reduction.",
-        "notes": "Bender et al. demonstrate that the pcrABCD perchlorate reductase genes are required for anaerobic growth on perchlorate in Dechloromonas aromatica RCB."
+        "notes": "Bender et al. report that antibiotic-cassette replacement at pcrA abolishes perchlorate/chlorate-supported growth while nitrate growth persists. Possible polarity and absent complementation limit autonomous gene attribution; this experiment does not independently test necessity of every pcrABCD gene."
       }
     ],
     "discussions": [
@@ -166545,7 +166545,19 @@
           }
         ],
         "resolved_date": "2026-10-23",
-        "resolution_note": "Added canonical_examples entry Dechloromonas aromatica RCB (NCBITaxon:159087) and promoted perchlorate_respiration_reduction_sketch to MECHANISTIC by adding InterPro:IPR017840-grounded GENE_OR_PROTEIN node perchlorate_respiration_pcr_reductase with reviewed UniProtKB:Q47CW6 (PcrA) backed by DOI:10.1128/jb.187.15.5090-5096.2005."
+        "resolution_note": "Added canonical_examples entry Dechloromonas aromatica RCB (NCBITaxon:159087) and promoted perchlorate_respiration_reduction_sketch to MECHANISTIC by adding InterPro:IPR017840-grounded GENE_OR_PROTEIN node perchlorate_respiration_pcr_reductase with reviewed UniProtKB:Q47CW6 (PcrA) backed by DOI:10.1128/jb.187.15.5090-5096.2005. Follow-up on 2026-12-11: the active graph now distinguishes PcrAB from accessory PcrC/D and retracts IPR017840 as a whole-module identity. Q47CW6 metadata were refreshed and native PS PcrA/B examples added through their directly cited experimental structure. Cld reaction and native genetic evidence are assessed separately; the earlier resolution did not establish every Cld identity or energy-coupling step."
+      },
+      {
+        "discussion_id": "perchlorate-physiological-electron-and-coupling-gap",
+        "prompt": "Resolve native electron delivery, internal oxygen utilization, direct energy coupling and regulatory signals with primary experiments.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The selected native genetics and terminal chemistry support the core mechanism. They do not establish physiological electron partners, a complete ATP/ion balance, direct PcrPSR signaling or PcrD assembly steps. The checked perchlorate-activity GO term is obsolete; exact whole-module and Cld protein identities require separate curation.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-11",
+        "attaches_to": [
+          "causal_graphs#perchlorate_respiration_reduction_sketch"
+        ]
       }
     ],
     "curation_history": [
@@ -166569,98 +166581,196 @@
         "action": "CURATE_PROTEIN_TAXON_EXAMPLE",
         "changes": "Added Dechloromonas aromatica RCB (NCBITaxon:159087; DOI:10.1128/jb.187.15.5090-5096.2005) canonical example; promoted perchlorate_respiration_reduction_sketch to MECHANISTIC with InterPro:IPR017840-grounded GENE_OR_PROTEIN node perchlorate_respiration_pcr_reductase and reviewed UniProtKB:Q47CW6 (PcrA); resolved perchlorate-respiration-protein-example-gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T13:14:36Z",
+        "curator": "codex",
+        "action": "CURATE_PRIMARY_PERCHLORATE_MECHANISM",
+        "changes": "Expanded the four-node/three-edge perchlorate sketch to 10 nodes/11 edges separating PcrAB activity, Cld net chemistry and conditional native bacterial growth. Added source-supported protein component examples, preserving native entry status, taxonomy, sequence versions and experimental-structure provenance. Rejected a broad InterPro subunit family as a whole-complex identity and an obsolete GO activity term. Distinguished PS clean deletions/complementation from RCB cassette disruption and recombinant Cld chemistry; nitrate-phase double-mutant rescue is not restored perchlorate respiration. Appended historical resolution clarification and an OPEN gap for physiological electron delivery, energy coupling and regulation. Qualified the inherited Bender evidence note to avoid asserting independent necessity of all pcrABCD genes. Inherited definition, hierarchy, other overview evidence and PROPOSED status are preserved.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "perchlorate_respiration_reduction_sketch",
-        "title": "Anaerobic respiratory perchlorate reduction to chloride",
-        "description": "Evidence-backed metabolic pathway sketch linking anaerobic respiratory perchlorate reduction and chloride formation to perchlorate respiration.",
+        "title": "PcrAB reduction, Cld chemistry and native perchlorate-supported growth",
+        "description": "Separate terminal-enzyme activities and native genetic growth contributions define a bounded microbiological mechanism.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Mechanistic graph backed by DOI:10.1186/s12864-015-2011-5, DOI:10.1128/AEM.05758-11, and DOI:10.1128/jb.187.15.5090-5096.2005; exemplified on perchlorate_respiration_pcr_reductase with Dechloromonas aromatica RCB (NCBITaxon:159087) perchlorate reductase subunit alpha PcrA (UniProtKB:Q47CW6).",
+        "scope_notes": "Native PS in-frame genetics and purified PcrAB studies are distinguished from RCB cassette-disruption evidence and RCB-derived recombinant Cld chemistry. Three verified Pcr component examples and one reviewed RCB Cld precursor reference retain actual status, taxonomy and construct boundaries. Static proposed catalytic cycles, universal PcrC requirements, PcrD assembly steps, regulatory signaling and ATP/ion coupling are not asserted. Growth rescue on nitrate is not connected to restored perchlorate respiration.",
         "nodes": [
           {
             "node_id": "perchlorate_respiration_trait",
             "label": "perchlorate respiration",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000197",
-            "description": "Anaerobic respiration using perchlorate as a terminal electron acceptor."
+            "description": "Organismal perchlorate respiration represented by conditional native bacterial growth and separately assessed terminal-enzyme chemistry.",
+            "grounding": "traitmech:000197"
           },
           {
-            "node_id": "perchlorate_respiration_perchlorate_reduction",
-            "label": "anaerobic respiration",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0019645",
-            "description": "Anaerobic respiratory reduction of perchlorate by perchlorate reductase (PcrABCD) and chlorite dismutase (Cld)."
-          },
-          {
-            "node_id": "perchlorate_respiration_chloride",
-            "label": "chloride",
+            "node_id": "perchlorate_respiration_perchlorate",
+            "label": "perchlorate",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:17996",
-            "description": "Chloride anion produced as the terminal product of respiratory perchlorate reduction and chlorite dismutation."
+            "description": "Perchlorate anion supplied as the terminal electron acceptor.",
+            "grounding": "CHEBI:49706"
           },
           {
             "node_id": "perchlorate_respiration_pcr_reductase",
-            "label": "perchlorate reductase PcrABCD",
+            "label": "PcrAB perchlorate reductase module",
             "node_type": "GENE_OR_PROTEIN",
-            "grounding": "InterPro:IPR017840",
+            "description": "The catalytic PcrA and electron-transfer PcrB heterodimer. PcrC is an associated cytochrome and PcrD a predicted assembly factor; neither is asserted to be a structural subunit of purified PcrAB.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR017840 describes a broad molybdopterin-containing subunit family, not this whole module. No exact whole-module ontology identity was established in the checked candidates.",
             "gene_symbols": [
               "pcrA",
-              "pcrB",
-              "pcrC",
-              "pcrD"
+              "pcrB"
             ],
-            "description": "Periplasmic perchlorate reductase enzyme complex (PcrABCD) required for respiratory perchlorate reduction.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:Q47CW6",
                 "protein_label": "Perchlorate reductase subunit alpha",
                 "gene_symbol": "pcrA",
                 "taxon_id": "NCBITaxon:159087",
-                "taxon_label": "Dechloromonas aromatica RCB",
+                "taxon_label": "Dechloromonas aromatica (strain RCB)",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-23",
-                "entry_version": 106,
+                "retrieved_on": "2026-12-11",
+                "entry_version": 107,
                 "sequence_version": 1,
-                "role": "PcrA is the catalytic molybdopterin-containing alpha subunit of perchlorate reductase required for anaerobic growth on perchlorate in Dechloromonas aromatica RCB; this accession represents the PcrA subunit of the PcrABCD complex.",
+                "role": "RCB catalytic component PcrA/Daro_2584, 927 residues; a component reference, not the complete complex. Its native entry directly cites Bender2005 and lacks a proteome cross-reference.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1128/jb.187.15.5090-5096.2005",
-                    "snippet": "Deletion of the pcrA gene in Dechloromonas aromatica abolished growth in both perchlorate and chlorate but not growth in nitrate, indicating that the pcrABCD genes play a functional role in perchlorate reduction separate from nitrate reduction.",
-                    "notes": "Bender et al. show that deleting pcrA in Dechloromonas aromatica RCB abolishes anaerobic growth on perchlorate."
+                    "reference": "DOI:10.1128/JB.187.15.5090-5096.2005",
+                    "snippet": "pcrA gene",
+                    "notes": "Figure5: antibiotic-cassette replacement removes perchlorate/chlorate growth while nitrate growth remains. Duplicate incubations, absent complementation and possible polarity limit autonomous subunit interpretation."
+                  }
+                ]
+              },
+              {
+                "uniprot_id": "UniProtKB:G8QM55",
+                "protein_label": "DMSO reductase family type II enzyme, molybdopterin subunit",
+                "taxon_id": "NCBITaxon:640081",
+                "taxon_label": "Azospira oryzae (strain ATCC BAA-33 / DSM 13638 / PS)",
+                "entry_status": "UNREVIEWED",
+                "experimental_structure": "PDB:4YDD",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 78,
+                "sequence_version": 1,
+                "role": "pcrA component, Dsui_0149, 927 residues. Native PS PcrAB purification and structure support this reference; 4YDD maps A/C/E=29-927. The native entry has PE1 and directly links 4YDD to PMID26940877. No proteome or native gene_symbol is invented. The paper names A. suillum PS; current UniProt names A. oryzae PS.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1074/jbc.M116.714618",
+                    "snippet": "PcrA",
+                    "notes": "Methods and Figure2 establish native PS purification and the two-component structure; full native sequence checksums, loci and direct PDB/citation links were verified. The PcrA structural chain omits the N-terminal signal segment. E. coli was used for plasmid construction, not as the source of the purified PS enzyme."
+                  }
+                ]
+              },
+              {
+                "uniprot_id": "UniProtKB:G8QM54",
+                "protein_label": "DMSO reductase family type II enzyme, iron-sulfur subunit",
+                "taxon_id": "NCBITaxon:640081",
+                "taxon_label": "Azospira oryzae (strain ATCC BAA-33 / DSM 13638 / PS)",
+                "entry_status": "UNREVIEWED",
+                "experimental_structure": "PDB:4YDD",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 64,
+                "sequence_version": 1,
+                "role": "pcrB component, Dsui_0148, 333 residues. Native PS PcrAB purification and structure support this reference; 4YDD maps B/D/F=1-333. The native entry has PE1 and directly links 4YDD to PMID26940877. No proteome or native gene_symbol is invented. The paper names A. suillum PS; current UniProt names A. oryzae PS.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1074/jbc.M116.714618",
+                    "snippet": "PcrB",
+                    "notes": "Methods and Figure2 establish native PS purification and the two-component structure; full native sequence checksums, loci and direct PDB/citation links were verified. The PcrA structural chain omits the N-terminal signal segment. E. coli was used for plasmid construction, not as the source of the purified PS enzyme."
                   }
                 ]
               }
             ]
+          },
+          {
+            "node_id": "perchlorate_respiration_pcr_activity",
+            "label": "perchlorate and chlorate reductase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Sequential reduction of perchlorate through chlorate to chlorite. Purified native PS enzyme assays use NADH and PMS as artificial electron supply; native physiological donor identity and coupling are not encoded.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The checked GO0034937 is obsolete without a replacement and described only the first two-electron step. It is not used for the broader experimentally supported two-step activity."
+          },
+          {
+            "node_id": "perchlorate_respiration_chlorite",
+            "label": "chlorite",
+            "node_type": "CHEMICAL",
+            "description": "Chlorite anion, the assigned product of PcrAB reduction and substrate of chlorite dismutase.",
+            "grounding": "CHEBI:17441"
+          },
+          {
+            "node_id": "perchlorate_respiration_cld",
+            "label": "Heme-dependent chlorite dismutase protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Experimentally characterized Cld catalyzes chlorite decomposition. Purified RCB-derived recombinant-enzyme chemistry and native PS cld genetics are distinct evidence contexts; this node does not assign the same function to every Cld-like sequence.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO0050587 grounds the separate molecular function, not the protein entity. No exact protein-family identifier is asserted from the checked identity candidates.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q47CX0",
+                "protein_label": "Chlorite dismutase",
+                "taxon_id": "NCBITaxon:159087",
+                "taxon_label": "Dechloromonas aromatica (strain RCB)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 93,
+                "sequence_version": 1,
+                "role": "RCB Cld/Daro_2580 precursor reference, 282 residues. The native entry directly cites the assessed Streit2008 expression and Lee2008 product studies. Its full-sequence checksum is verified; no absent native geneName or proteome is invented. The signal-truncated E. coli preparation is distinguished from this precursor; complete construct sequence equivalence is not certified.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1021/bi800163x",
+                    "snippet": "heterologously expressed",
+                    "notes": "The primary expression study establishes RCB-derived Cld expressed in E. coli TunerDE3 after signal-peptide removal. Native Q47CX0 metadata directly links PMID18422344 and PMID18840691, distinguishing identity support from full construct verification."
+                  }
+                ]
+              }
+            ],
+            "gene_symbols": [
+              "cld"
+            ]
+          },
+          {
+            "node_id": "perchlorate_respiration_cld_activity",
+            "label": "chlorite O2-lyase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The graph follows chlorite decomposition to chloride and dioxygen. The GO definition displays chloride + O2 = chlorite; the graph makes the observed decomposition direction and product measurements explicit.",
+            "grounding": "GO:0050587"
+          },
+          {
+            "node_id": "perchlorate_respiration_chloride",
+            "label": "chloride",
+            "node_type": "CHEMICAL",
+            "description": "Chloride anion detected after chlorite turnover.",
+            "grounding": "CHEBI:17996"
+          },
+          {
+            "node_id": "perchlorate_respiration_oxygen",
+            "label": "dioxygen",
+            "node_type": "CHEMICAL",
+            "description": "Molecular oxygen formed from chlorite. Its subsequent cellular reduction or coupling to ATP synthesis is outside the measured branch.",
+            "grounding": "CHEBI:15379"
+          },
+          {
+            "node_id": "perchlorate_respiration_growth",
+            "label": "Pcr- and Cld-dependent perchlorate-supported growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Conditional anaerobic growth in native perchlorate-reducing bacteria. PS in-frame deletions and individual complementation are distinguished from the RCB antibiotic-cassette disruption.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The endpoint is measured growth under stated electron-acceptor conditions. GO0019645 includes transmembrane gradient generation and is not an exact identity for this endpoint."
           }
         ],
         "edges": [
           {
-            "subject": "perchlorate_respiration_perchlorate_reduction",
-            "predicate": "confers",
-            "predicate_id": "METPO:2007700",
-            "object": "perchlorate_respiration_trait",
-            "description": "Perchlorate reductase and chlorite dismutase encoded by pcrABCD and cld confer perchlorate respiration.",
+            "subject": "perchlorate_respiration_trait",
+            "predicate": "has electron acceptor",
+            "predicate_id": "METPO:2007702",
+            "object": "perchlorate_respiration_perchlorate",
+            "description": "Perchlorate supplies the terminal electron acceptor in this respiratory route.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.05758-11",
-                "snippet": "perchlorate reductase and chlorite dismutase, which are encoded by the pcrABCD and cld genes",
-                "notes": "Melnyk et al. identify perchlorate reductase and chlorite dismutase, encoded by the pcrABCD and cld genes, as the core enzymes of perchlorate respiration."
-              }
-            ]
-          },
-          {
-            "subject": "perchlorate_respiration_perchlorate_reduction",
-            "predicate": "has output",
-            "predicate_id": "RO:0002234",
-            "object": "perchlorate_respiration_chloride",
-            "description": "Periplasmic reduction of perchlorate to chlorite followed by chlorite dismutation yields chloride and molecular oxygen.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s12864-015-2011-5",
-                "snippet": "reduction to chlorite (ClO2-) in the bacterial periplasm by perchlorate reductase, and the dismutation of chlorite to chloride and molecular oxygen",
-                "notes": "Melnyk et al. describe periplasmic reduction of perchlorate to chlorite by perchlorate reductase followed by dismutation of chlorite to chloride and molecular oxygen."
+                "reference": "DOI:10.1074/jbc.M116.714618",
+                "snippet": "terminal electron acceptor",
+                "notes": "Native PS growth and extracellular-ion measurements in Figure7 support the physiological setting; the caption reverses panels A/B, while image A measures perchlorate and B chlorate."
               }
             ]
           },
@@ -166668,13 +166778,144 @@
             "subject": "perchlorate_respiration_pcr_reductase",
             "predicate": "enables",
             "predicate_id": "RO:0002327",
-            "object": "perchlorate_respiration_perchlorate_reduction",
-            "description": "The pcrABCD-encoded perchlorate reductase complex enables anaerobic respiratory perchlorate reduction.",
+            "object": "perchlorate_respiration_pcr_activity",
+            "description": "Purified PcrAB enables perchlorate and chlorate reduction.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/jb.187.15.5090-5096.2005",
-                "snippet": "Deletion of the pcrA gene in Dechloromonas aromatica abolished growth in both perchlorate and chlorate but not growth in nitrate, indicating that the pcrABCD genes play a functional role in perchlorate reduction separate from nitrate reduction.",
-                "notes": "Bender et al. demonstrate that pcrABCD is required for perchlorate reduction in Dechloromonas aromatica RCB."
+                "reference": "DOI:10.1074/jbc.M116.714618",
+                "snippet": "PcrAB was purified anaerobically",
+                "notes": "Methods, Figure1 and Table1 use substrate-dependent NADH/PMS oxidation. Triplicate assays are not asserted to be three independent purifications. Other oxyanions also turn over; absolute substrate specificity is not claimed."
+              }
+            ]
+          },
+          {
+            "subject": "perchlorate_respiration_pcr_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "perchlorate_respiration_perchlorate",
+            "description": "Perchlorate is a substrate of the measured terminal reductase activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M116.714618",
+                "snippet": "substrate-dependent oxidation of NADH",
+                "notes": "Figure1 and Table1 quantify an artificial-donor assay, distinct from direct native donor transfer or ATP measurements."
+              }
+            ]
+          },
+          {
+            "subject": "perchlorate_respiration_pcr_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "perchlorate_respiration_chlorite",
+            "description": "The sequential reduction is assigned to chlorite formation through chlorate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M116.714618",
+                "snippet": "to form chlorite",
+                "notes": "The article states the two-step reaction; Figure7 measures extracellular perchlorate/chlorate, while the purified assay follows donor oxidation. This edge does not claim a new direct chlorite mass balance or prove the proposed nine-step Figure9 cycle."
+              }
+            ]
+          },
+          {
+            "subject": "perchlorate_respiration_cld",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "perchlorate_respiration_cld_activity",
+            "description": "Heme-dependent Cld enables chlorite decomposition.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0804279105",
+                "snippet": "Cld is a heme enzyme",
+                "notes": "Native main Results distinguish product-identification experiments from the proposed compound-I rebound mechanism. Detailed preparation is described in the supporting methods and preceding expression study."
+              },
+              {
+                "reference": "DOI:10.1021/bi800163x",
+                "snippet": "without its N-terminal signal peptide",
+                "notes": "The preceding primary expression study identifies RCB-derived Cld engineered for E. coli TunerDE3 expression in pET41a/pBSCld. Recombinant enzyme chemistry is distinct from native PS growth genetics; no full construct sequence identity is certified here."
+              }
+            ]
+          },
+          {
+            "subject": "perchlorate_respiration_cld_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "perchlorate_respiration_chlorite",
+            "description": "Chlorite is the substrate consumed by Cld.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0804279105",
+                "snippet": "unreacted chlorite",
+                "notes": "Ion chromatography reports residual substrate because enzyme inactivation precedes complete turnover. Starting chlorate impurity is distinguished from a new product."
+              }
+            ]
+          },
+          {
+            "subject": "perchlorate_respiration_cld_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "perchlorate_respiration_chloride",
+            "description": "Cld turnover produces chloride.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0804279105",
+                "snippet": "chloride (49%)",
+                "notes": "Main Results report 49% chloride and 51% residual chlorite; volumetric oxygen yield is 41%. These measurements establish products without claiming a numerically perfect or complete mass balance."
+              }
+            ]
+          },
+          {
+            "subject": "perchlorate_respiration_cld_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "perchlorate_respiration_oxygen",
+            "description": "Cld turnover produces dioxygen whose oxygen atoms derive from chlorite.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0804279105",
+                "snippet": "both oxygen atoms",
+                "notes": "Figure1 and main Results compare labeled water and labeled chlorite with no-enzyme controls. These experiments do not measure subsequent respiratory oxygen consumption or energy coupling."
+              }
+            ]
+          },
+          {
+            "subject": "perchlorate_respiration_pcr_reductase",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "perchlorate_respiration_growth",
+            "description": "Native PcrAB function contributes to perchlorate-supported growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mBio.00769-13",
+                "snippet": "in-frame deletions",
+                "notes": "Table2 and deletion/complementation Results distinguish clean pcrA/pcrB mutations from transposon polarity. Nitrate growth remains; individually complemented mixed-acceptor cultures show variable lag and rates."
+              }
+            ]
+          },
+          {
+            "subject": "perchlorate_respiration_cld",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "perchlorate_respiration_growth",
+            "description": "Native Cld function contributes to perchlorate-supported growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mBio.00769-13",
+                "snippet": "all eight complemented strains",
+                "notes": "The cld deletion and individual complementation support conditional growth dependence. The cld/pcrA double deletion rescues the nitrate phase without restoring perchlorate respiration; toxicity is proposed rather than directly measured."
+              }
+            ]
+          },
+          {
+            "subject": "perchlorate_respiration_growth",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "perchlorate_respiration_trait",
+            "description": "Conditional growth together with native genetics and terminal chemistry exemplifies perchlorate respiration.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mBio.00769-13",
+                "snippet": "able to grow on perchlorate",
+                "notes": "This is a bounded organismal interpretation, not sufficiency of either protein alone. Four wells per condition are not relabeled as four independent biological cultures; direct ion and ATP coupling remain open."
               }
             ]
           }
@@ -166685,8 +166926,14 @@
       {
         "taxon_id": "NCBITaxon:159087",
         "taxon_label": "Dechloromonas aromatica RCB",
-        "note": "Bender et al. characterized the pcrABCD perchlorate reductase genes in Dechloromonas aromatica RCB and showed that pcrA deletion abolishes anaerobic growth on perchlorate and chlorate.",
-        "reference": "DOI:10.1128/jb.187.15.5090-5096.2005"
+        "note": "RCB pcrA replacement by an antibiotic cassette abolishes perchlorate/chlorate-supported growth while nitrate growth persists. Possible polar effects and absent complementation qualify single-gene attribution. Native Q47CW6 provides the component reference.",
+        "reference": "DOI:10.1128/JB.187.15.5090-5096.2005"
+      },
+      {
+        "taxon_id": "NCBITaxon:640081",
+        "taxon_label": "Azospira oryzae (strain ATCC BAA-33 / DSM 13638 / PS)",
+        "reference": "DOI:10.1128/mBio.00769-13",
+        "note": "The primary study names Azospira suillum PS (ATCC BAA-33/DSM13638). Clean in-frame pcrA/pcrB/cld deletions and individual complementation link these genes to conditional perchlorate-supported growth. Current native UniProt taxonomy names the same PS strain A. oryzae. Purified PcrAB/structure and allelic replacements are assessed in Youngblut2016."
       }
     ]
   },

@@ -10177,6 +10177,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/perchlorate_respiration.html#perchlorate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "perchlorate-physiological-electron-and-coupling-gap",
+  "prompt": "Resolve native electron delivery, internal oxygen utilization, direct energy coupling and regulatory signals with primary experiments.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "perchlorate respiration",
+  "source_id": "traitmech:000197",
+  "source_file": "perchlorate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#perchlorate_respiration_reduction_sketch"
+  ],
+  "rationale": "The selected native genetics and terminal chemistry support the core mechanism. They do not establish physiological electron partners, a complete ATP/ion balance, direct PcrPSR signaling or PcrD assembly steps. The checked perchlorate-activity GO term is obsolete; exact whole-module and Cld protein identities require separate curation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/perchlorate_respiration.html#perchlorate-physiological-electron-and-coupling-gap"
+ },
+ {
   "discussion_id": "photoferrotrophy-xref-gap",
   "prompt": "Resolve an exact external ontology class for photoferrotrophy before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19256,8 +19275,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 965,
- "total_knowledge_gaps": 620,
+ "total_discussions": 966,
+ "total_knowledge_gaps": 621,
  "total_source_entries": 661,
  "kinds": [
   "CONTROVERSY",
