@@ -36,9 +36,12 @@ evidence:
 canonical_examples:
 - taxon_id: NCBITaxon:99287
   taxon_label: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
-  note: Price-Carter et al. showed that the electron acceptor tetrathionate supports
-    anaerobic growth of Salmonella enterica serovar Typhimurium LT2 on ethanolamine
-    or 1,2-propanediol.
+  note: LT2-derived wild type shows tetrathionate-supported anaerobic growth with
+    several carbon sources; selected ttr and fnr mutants are impaired. Viable counts
+    and microscopy qualify late OD measurements because sulfur precipitation, cell
+    chains and declining viability affect the readout. The chemical assays and LT2a
+    genetic rescue in Hensel are distinct experiments. The Figure 4 B12 concentration
+    conflicts with Methods/Table 2, so no exact caption dose is certified.
   reference: DOI:10.1128/JB.183.8.2463-2475.2001
 discussions:
 - discussion_id: tetrathionate-respiration-xref-gap
@@ -79,7 +82,22 @@ discussions:
     by adding InterPro:IPR037946-grounded GENE_OR_PROTEIN node tetrathionate_respiration_ttr_complex
     with reviewed Salmonella enterica serovar Typhimurium LT2 (NCBITaxon:99287; UP000001014)
     protein_examples UniProtKB:Q9Z4S6 (TtrA) and UniProtKB:Q7CQM9 (TtrB) backed by
-    DOI:10.1046/j.1365-2958.1999.01345.x.
+    DOI:10.1046/j.1365-2958.1999.01345.x. The 2026-12-11 primary-source reassessment
+    retains qualified component examples, updates native metadata and retracts IPR037946
+    as an exact whole-complex grounding; that identifier denotes a subunit domain.
+- discussion_id: tetrathionate-respiration-energetic-regulatory-limits
+  prompt: Resolve physiological electron donation, direct regulatory chemistry and
+    energy coupling with primary measurements.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The inspected sources support native genetic contributions, substrate/product
+    chemistry and expression/growth phenotypes. Direct phosphotransfer, ligand binding,
+    localization, proton coupling and ATP yield are not demonstrated; regulatory bypass,
+    TtrS start-site differences and growth-readout confounding remain explicit.
+  posed_by: codex
+  posed_date: '2026-12-11'
+  attaches_to:
+  - causal_graphs#tetrathionate_respiration_ttr_pathway_sketch
 curation_history:
 - timestamp: '2026-09-15T02:26:41Z'
   curator: codex
@@ -105,133 +123,358 @@ curation_history:
     protein_examples UniProtKB:Q9Z4S6 (TtrA) and UniProtKB:Q7CQM9 (TtrB) backed by
     DOI:10.1046/j.1365-2958.1999.01345.x; resolved tetrathionate-respiration-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-11T10:15:36Z'
+  curator: codex
+  action: CURATE_PRIMARY_TETRATHIONATE_MECHANISM
+  changes: Rebuilt the existing tetrathionate graph from five nodes/four edges to
+    eleven nodes/eleven primary-supported edges connecting TtrABC terminal chemistry,
+    native Salmonella growth and conditional TtrS/TtrR/Fnr expression control. Corrected
+    tetrathionate/thiosulfate identifiers and retracted unrelated activity and subunit-domain
+    mappings. Five qualified LT2 protein references retain historical TtrS start-site
+    cautions. Canonical assay limits, late growth-readout confounding, regulatory
+    bypass and unresolved direct signaling/energy coupling remain explicit; inherited
+    identity and PROPOSED status are preserved.
+  llm_assisted: true
 causal_graphs:
 - graph_id: tetrathionate_respiration_ttr_pathway_sketch
-  title: Tetrathionate reductase catalysis and anaerobic reduction to thiosulfate
-  description: Evidence-backed metabolic pathway sketch linking tetrathionate terminal
-    electron acceptance, TtrABC tetrathionate reductase activity, and thiosulfate
-    production to tetrathionate respiration.
+  title: TtrABC reduction and native regulation of tetrathionate respiration
+  description: Primary-supported terminal chemistry, native genetic physiology and
+    expression control in Salmonella, with separate molecular and organismal readouts.
   scope_status: MECHANISTIC
-  scope_notes: Mechanistic graph backed by DOI:10.1046/j.1365-2958.1999.01345.x and
-    DOI:10.1128/JB.183.8.2463-2475.2001; exemplified on tetrathionate_respiration_ttr_complex
-    with Salmonella enterica subsp. enterica serovar Typhimurium str. LT2 (NCBITaxon:99287;
-    UP000001014) tetrathionate reductase subunits TtrA (UniProtKB:Q9Z4S6) and TtrB
-    (UniProtKB:Q7CQM9).
+  scope_notes: Hensel 1999 and Price-Carter 2001 native genetic, chemical, transcript/reporter
+    and growth evidence. LT2a/LT2 and recombinant E. coli assays are distinguished.
+    Quinol identity, cofactor geometry, localization, phosphorelay chemistry, proton
+    coupling and ATP yield remain unresolved by these sources. Late turbidity is affected
+    by sulfur precipitates and cell chains. Native regulation is bypassable in engineered
+    contexts. Current reference sequences are not certified experimental stocks; TtrS
+    has an explicit historical start-site discrepancy. Other organisms, host effects,
+    supplements and raw-data replication are outside this graph.
   nodes:
   - node_id: tetrathionate_respiration_trait
     label: tetrathionate respiration
     node_type: TRAIT
+    description: The organismal respiratory trait represented by the bounded Salmonella
+      experiments.
     grounding: traitmech:000200
-    description: Anaerobic respiration using tetrathionate as a terminal electron
-      acceptor.
   - node_id: tetrathionate_respiration_tetrathionate
-    label: tetrathionate
+    label: tetrathionate(2-)
     node_type: CHEMICAL
-    grounding: CHEBI:29892
-    description: Tetrathionate oxyanion serving as the terminal respiratory electron
-      acceptor.
+    description: Standard tetrathionate dianion identity for the supplied and chemically
+      measured electron acceptor.
+    grounding: CHEBI:15226
   - node_id: tetrathionate_respiration_ttr_activity
     label: tetrathionate reductase activity
     node_type: MOLECULAR_FUNCTION
-    grounding: GO:0018523
-    description: Respiratory tetrathionate reductase catalytic activity encoded by
-      ttrA, ttrB, and ttrC.
+    description: Tetrathionate-to-thiosulfate reduction supported by whole-cell genetics,
+      product chemistry and artificial-donor assays. It is not a purified-enzyme kinetic
+      characterization.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The previous GO0018523 identifier denotes quinoline 2-oxidoreductase
+      activity. Generic oxidoreductase and cofactor-binding annotations are broader;
+      no exact activity identifier is verified for this node.
   - node_id: tetrathionate_respiration_thiosulfate
-    label: thiosulfate
+    label: thiosulfate(2-)
     node_type: CHEMICAL
-    grounding: CHEBI:26977
-    description: Thiosulfate produced by respiratory reduction of tetrathionate.
+    description: Standard inorganic thiosulfate dianion identity for the measured
+      reduction product.
+    grounding: CHEBI:16094
   - node_id: tetrathionate_respiration_ttr_complex
     label: tetrathionate reductase TtrABC
     node_type: GENE_OR_PROTEIN
-    grounding: InterPro:IPR037946
+    description: Taxon-agnostic three-subunit enzyme system, with qualified LT2 component
+      references and native LT2a genetic support.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR037946 describes a TtrA MopB domain, not the complete TtrABC
+      complex. Subunit families and molecular-function terms are not exact identities
+      for this assembly.
     gene_symbols:
     - ttrA
     - ttrB
     - ttrC
     operon: ttrBCA
-    description: Membrane-bound heterotrimeric tetrathionate reductase complex encoded
-      by ttrA, ttrB, and ttrC.
     protein_examples:
     - uniprot_id: UniProtKB:Q9Z4S6
       protein_label: Tetrathionate reductase subunit A
       gene_symbol: ttrA
       taxon_id: NCBITaxon:99287
-      taxon_label: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+      taxon_label: Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)
       entry_status: REVIEWED
-      proteome_id: UP000001014
-      retrieved_on: '2026-10-23'
-      entry_version: 125
+      retrieved_on: '2026-12-11'
+      entry_version: 126
       sequence_version: 1
-      role: TtrA is the catalytic molybdopterin-containing subunit A of the heterotrimeric
-        TtrABC tetrathionate reductase complex in Salmonella enterica serovar Typhimurium
-        LT2; this accession represents the TtrA subunit rather than the full heterotrimer.
+      proteome_id: UP000001014
+      role: Reviewed LT2 TtrA component, STM1383; primary sequence references AJ224978/CAB37416.1
+        and AF282268/AAG31759.1. This is one component rather than the full complex.
+        Cofactor coordination and localization in the 1999 study are sequence-based
+        proposals.
       evidence:
       - reference: DOI:10.1046/j.1365-2958.1999.01345.x
-        snippet: ttrA, ttrB and ttrC are the tetrathionate reductase structural genes
-        notes: Hensel et al. identify ttrA, ttrB, and ttrC as the structural genes
-          encoding tetrathionate reductase in Salmonella enterica serovar Typhimurium.
+        snippet: TtrA
+        notes: The primary genetic study and native sequence cross-references establish
+          this locus. The accession is a qualified reference, not certification of
+          every experimental stock or direct measurement of every annotated molecular
+          property.
     - uniprot_id: UniProtKB:Q7CQM9
       protein_label: Tetrathionate reductase subunit B
       gene_symbol: ttrB
       taxon_id: NCBITaxon:99287
-      taxon_label: Salmonella enterica subsp. enterica serovar Typhimurium str. LT2
+      taxon_label: Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)
       entry_status: REVIEWED
-      proteome_id: UP000001014
-      retrieved_on: '2026-10-23'
-      entry_version: 121
+      retrieved_on: '2026-12-11'
+      entry_version: 122
       sequence_version: 1
-      role: TtrB is the iron-sulfur electron-transfer subunit B of the heterotrimeric
-        TtrABC tetrathionate reductase complex in Salmonella enterica serovar Typhimurium
-        LT2; this accession represents the TtrB subunit rather than the full heterotrimer.
+      proteome_id: UP000001014
+      role: Reviewed LT2 TtrB component, STM1385; primary sequence references AJ224978/CAB37414.1
+        and AF282268/AAG31757.1. This does not directly establish the predicted cluster
+        stoichiometry or electron-transfer geometry.
       evidence:
       - reference: DOI:10.1046/j.1365-2958.1999.01345.x
-        snippet: ttrA, ttrB and ttrC are the tetrathionate reductase structural genes
-        notes: Hensel et al. identify ttrA, ttrB, and ttrC as the structural genes
-          encoding tetrathionate reductase in Salmonella enterica serovar Typhimurium.
+        snippet: TtrB
+        notes: The primary genetic study and native sequence cross-references establish
+          this locus. The accession is a qualified reference, not certification of
+          every experimental stock or direct measurement of every annotated molecular
+          property.
+    - uniprot_id: UniProtKB:Q9Z4S7
+      protein_label: Tetrathionate reductase subunit C
+      gene_symbol: ttrC
+      taxon_id: NCBITaxon:99287
+      taxon_label: Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 96
+      sequence_version: 1
+      proteome_id: UP000001014
+      role: Reviewed LT2 TtrC component, STM1384; primary sequence references AJ224978/CAB37415.1
+        and AF282268/AAG31758.1. The original gel assignment was uncertain; native
+        database review status does not turn the predicted membrane topology or quinol
+        site into direct measurements.
+      evidence:
+      - reference: DOI:10.1046/j.1365-2958.1999.01345.x
+        snippet: TtrC
+        notes: The primary genetic study and native sequence cross-references establish
+          this locus. The accession is a qualified reference, not certification of
+          every experimental stock or direct measurement of every annotated molecular
+          property.
+  - node_id: tetrathionate_respiration_native_growth
+    label: Salmonella tetrathionate-supported anaerobic growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Native LT2/LT2a growth with a supplied carbon source and tetrathionate,
+      distinguished from fermentable-medium chemistry and from recombinant E. coli.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This node denotes the strain- and assay-scoped organismal process,
+      not an unqualified enzyme reaction or a measured ATP yield.
+  - node_id: tetrathionate_respiration_ttrbca_expression
+    label: native ttrBCA operon expression
+    node_type: BIOLOGICAL_PROCESS
+    description: Expression measured by primer extension or ttr-lac reporters in the
+      primary Salmonella contexts. Artificial promoters and regulatory alleles can
+      bypass native control.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The measured operon-specific expression process is narrower than
+      generic transcription or a protein-family identifier.
+  - node_id: tetrathionate_respiration_ttrs
+    label: TtrS regulatory protein
+    node_type: GENE_OR_PROTEIN
+    description: Taxon-agnostic TtrS family; genetics supports its role in native
+      induction without directly measuring tetrathionate binding or phosphotransfer.
+    grounding: InterPro:IPR053527
+    gene_symbols:
+    - ttrS
+    protein_examples:
+    - uniprot_id: UniProtKB:Q8ZPP6
+      protein_label: Tetrathionate sensor histidine kinase TtrS
+      gene_symbol: ttrS
+      taxon_id: NCBITaxon:99287
+      taxon_label: Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 132
+      sequence_version: 1
+      proteome_id: UP000001014
+      role: Qualified modern LT2 TtrS reference, STM1386, 592 residues. Both historical
+        AJ224978/CAB37413.1 and AF282268/AAG31756.1 cross-references carry alternative-initiation/truncated-N-terminus
+        cautions; the 1999 paper reports 559 residues. Reference identity is not exact
+        sequence equality to those historical constructs.
+      evidence:
+      - reference: DOI:10.1046/j.1365-2958.1999.01345.x
+        snippet: TtrS
+        notes: The primary genetic study and native sequence cross-references establish
+          this locus. The accession is a qualified reference, not certification of
+          every experimental stock or direct measurement of every annotated molecular
+          property.
+  - node_id: tetrathionate_respiration_ttrr
+    label: TtrR response regulator
+    node_type: GENE_OR_PROTEIN
+    description: Taxon-agnostic TtrR family; deletion and expression phenotypes support
+      a positive regulatory role.
+    grounding: InterPro:IPR053534
+    gene_symbols:
+    - ttrR
+    protein_examples:
+    - uniprot_id: UniProtKB:Q7CQM8
+      protein_label: Tetrathionate response regulatory protein TtrR
+      gene_symbol: ttrR
+      taxon_id: NCBITaxon:99287
+      taxon_label: Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 138
+      sequence_version: 1
+      proteome_id: UP000001014
+      role: Reviewed LT2 TtrR reference, STM1387, 206 residues, with direct AJ224978/CAB37412.1
+        and AF282268/AAG31755.1 cross-references. No measured phosphorylation state
+        or complete stock sequence is implied.
+      evidence:
+      - reference: DOI:10.1046/j.1365-2958.1999.01345.x
+        snippet: TtrR
+        notes: The primary genetic study and native sequence cross-references establish
+          this locus. The accession is a qualified reference, not certification of
+          every experimental stock or direct measurement of every annotated molecular
+          property.
+  - node_id: tetrathionate_respiration_fnr
+    label: Fnr anaerobic transcriptional regulator
+    node_type: GENE_OR_PROTEIN
+    description: Fnr, historically OxrA, contributes to native anaerobic ttr induction.
+      Direct promoter binding and a specific experimental-stock accession are not
+      established here.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Broad CRP/Fnr domains are not exact whole-protein identities.
+      The inspected LT2 P0A2T8 reference is PE3 with an alternative-initiation caution
+      and lacks these primary study citations; no new exact stock accession is asserted.
+    gene_symbols:
+    - fnr
+    - oxrA
+  - node_id: tetrathionate_respiration_anaerobic_condition
+    label: anaerobic assay condition
+    node_type: EXPERIMENTAL_FACTOR
+    description: Low-oxygen incubation in the primary expression and growth assays;
+      no universal oxygen threshold is inferred.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The experimentally imposed condition is not a specific environmental
+      habitat or a measured fixed oxygen concentration.
   edges:
-  - subject: tetrathionate_respiration_trait
-    predicate: has electron acceptor
-    predicate_id: METPO:2007702
-    object: tetrathionate_respiration_tetrathionate
-    description: Tetrathionate serves as the terminal respiratory electron acceptor.
-    evidence:
-    - reference: DOI:10.1046/j.1365-2958.1999.01345.x
-      snippet: A range of bacteria are able to use tetrathionate as a terminal respiratory
-        electron acceptor
-      notes: Hensel et al. state that bacteria use tetrathionate as a terminal respiratory
-        electron acceptor.
-  - subject: tetrathionate_respiration_ttr_activity
-    predicate: confers
-    predicate_id: METPO:2007700
-    object: tetrathionate_respiration_trait
-    description: Tetrathionate reductase encoded by ttrA, ttrB, and ttrC confers tetrathionate
-      respiration.
-    evidence:
-    - reference: DOI:10.1046/j.1365-2958.1999.01345.x
-      snippet: ttrA, ttrB and ttrC are the tetrathionate reductase structural genes
-      notes: Hensel et al. identify ttrA, ttrB, and ttrC as the tetrathionate reductase
-        structural genes.
-  - subject: tetrathionate_respiration_ttr_activity
-    predicate: has output
-    predicate_id: RO:0002234
-    object: tetrathionate_respiration_thiosulfate
-    description: Respiratory reduction of tetrathionate produces thiosulfate.
-    evidence:
-    - reference: DOI:10.1128/JB.183.8.2463-2475.2001
-      snippet: Salmonella reduces tetrathionate to thiosulfate
-      notes: Price-Carter et al. report that Salmonella reduces tetrathionate to thiosulfate.
   - subject: tetrathionate_respiration_ttr_complex
     predicate: enables
     predicate_id: RO:0002327
     object: tetrathionate_respiration_ttr_activity
-    description: The heterotrimeric TtrABC tetrathionate reductase complex enables
-      respiratory tetrathionate reductase activity.
+    description: TtrABC supplies the native tetrathionate-reducing system.
     evidence:
     - reference: DOI:10.1046/j.1365-2958.1999.01345.x
-      snippet: Sequence analysis suggests that TtrA contains a molybdopterin guanine
-        dinucleotide cofactor and a [4Fe-4S] cluster, that TtrB binds four [4Fe-4S]
-        clusters, and that TtrC is an integral membrane protein containing a quinol
-        oxidation site.
-      notes: Hensel et al. characterize the TtrA, TtrB, and TtrC subunits of the Salmonella
-        enterica serovar Typhimurium tetrathionate reductase complex.
+      snippet: functional tetrathionate reductase
+      notes: 'Table 2: structural-gene mutants lose physiological conversion and plasmid
+        rescue restores it. Residual methyl-viologen activity persists in mutants;
+        the complex is not purified and subunit-autonomous sufficiency is not established.'
+  - subject: tetrathionate_respiration_ttr_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: tetrathionate_respiration_tetrathionate
+    description: The measured terminal reduction consumes tetrathionate.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.1999.01345.x
+      snippet: stoichiometric conversion
+      notes: 'Table 2 and analytical Methods: cyanolysis detects substrate loss and
+        thiosulfate formation in anaerobic LB. Samples were assayed in duplicate from
+        three independent cultures; averages are reported without dispersion.'
+  - subject: tetrathionate_respiration_ttr_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: tetrathionate_respiration_thiosulfate
+    description: The measured terminal reduction produces thiosulfate.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.1999.01345.x
+      snippet: thiosulphate concentrations
+      notes: Table 2 reports 5.9 mM tetrathionate consumed and 11.6 mM thiosulfate
+        produced by LT2a, with absent conversion in the selected mutants. Rescue values
+        vary; no perfect closed balance or subsequent sulfide production is inferred.
+  - subject: tetrathionate_respiration_ttr_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: tetrathionate_respiration_native_growth
+    description: The terminal reduction system supports growth with tetrathionate.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.1999.01345.x
+      snippet: sole carbon source
+      notes: Native glycerol minimal-medium growth is lost in the selected ttr mutants.
+        Heterologous E. coli requires the complete native-regulatory locus in that
+        comparison; it is a distinct engineered system, not a natural canonical example.
+  - subject: tetrathionate_respiration_native_growth
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: tetrathionate_respiration_trait
+    description: The measured native growth process exemplifies the respiratory trait.
+    evidence:
+    - reference: DOI:10.1128/JB.183.8.2463-2475.2001
+      snippet: viable cell counts
+      notes: 'Figure 4 and Table 2 include no-acceptor/no-carbon and genotype controls.
+        CFU and microscopy qualify OD: late sulfur precipitates and cell chains alter
+        the readout, and viability declines late. ATP yield and proton-gradient generation
+        are not measured.'
+  - subject: tetrathionate_respiration_ttrs
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: tetrathionate_respiration_ttrbca_expression
+    description: TtrS contributes to induction under the tested native control.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.1999.01345.x
+      snippet: no transcript
+      notes: Figure 5 primer extension and genetic comparisons support the regulatory
+        contribution. The later study shows promoter-containing replacements that
+        bypass TtrS; direct ligand binding, kinase activity and universal absolute
+        necessity are not inferred.
+  - subject: tetrathionate_respiration_ttrr
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: tetrathionate_respiration_ttrbca_expression
+    description: TtrR promotes native operon expression.
+    evidence:
+    - reference: DOI:10.1128/JB.183.8.2463-2475.2001
+      snippet: positive effector
+      notes: 'Table 5: the ttrR deletion prevents induction. Constitutive regulatory
+        contexts and artificial promoters distinguish gene-expression control from
+        direct proof of a TtrS-to-TtrR phosphorelay.'
+  - subject: tetrathionate_respiration_fnr
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: tetrathionate_respiration_ttrbca_expression
+    description: Fnr supports native anaerobic induction.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.1999.01345.x
+      snippet: Fnr is required
+      notes: The fnr mutant lacks physiological conversion; adding formate does not
+        rescue it. The 2001 reporter study retains low residual expression and artificial
+        promoters bypass native regulation. A predicted promoter motif is not a direct
+        binding assay.
+  - subject: tetrathionate_respiration_anaerobic_condition
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: tetrathionate_respiration_ttrbca_expression
+    description: Anaerobic conditions favor native tetrathionate induction.
+    evidence:
+    - reference: DOI:10.1128/JB.183.8.2463-2475.2001
+      snippet: anaerobic induction
+      notes: Tables 3–4 contrast aerobic and anaerobic reporter activity. This is
+        condition-dependent expression with residual aerobic activity, not an absolute
+        oxygen switch or a universal environmental threshold.
+  - subject: tetrathionate_respiration_tetrathionate
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: tetrathionate_respiration_ttrbca_expression
+    description: Tetrathionate induces the native reporter system.
+    evidence:
+    - reference: DOI:10.1128/JB.183.8.2463-2475.2001
+      snippet: most effective inducer
+      notes: Table 4 compares tetrathionate with thiosulfate and sulfite in reduction-deficient
+        reporter strains. This supports the inducing input without demonstrating direct
+        binding to TtrS.
+  - subject: tetrathionate_respiration_ttrbca_expression
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: tetrathionate_respiration_native_growth
+    description: Expression of the structural operon supports respiratory physiology.
+    evidence:
+    - reference: DOI:10.1128/JB.183.8.2463-2475.2001
+      snippet: only expression
+      notes: Table 5 and promoter-bypass results connect structural-gene expression
+        to acid production and anaerobic growth, with different outcomes at different
+        promoter strengths. No protein-abundance dose response or exact energetic
+        yield is asserted.

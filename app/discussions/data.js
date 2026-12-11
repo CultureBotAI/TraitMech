@@ -10350,6 +10350,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/tetrathionate_respiration.html#tetrathionate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "tetrathionate-respiration-energetic-regulatory-limits",
+  "prompt": "Resolve physiological electron donation, direct regulatory chemistry and energy coupling with primary measurements.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "tetrathionate respiration",
+  "source_id": "traitmech:000200",
+  "source_file": "tetrathionate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#tetrathionate_respiration_ttr_pathway_sketch"
+  ],
+  "rationale": "The inspected sources support native genetic contributions, substrate/product chemistry and expression/growth phenotypes. Direct phosphotransfer, ligand binding, localization, proton coupling and ATP yield are not demonstrated; regulatory bypass, TtrS start-site differences and growth-readout confounding remain explicit.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/tetrathionate_respiration.html#tetrathionate-respiration-energetic-regulatory-limits"
+ },
+ {
   "discussion_id": "thiosulfate-respiration-causal-graph-source-gap",
   "prompt": "Extend the experimentally supported branch to native electron transport, energy conservation, soluble sulfur intermediates and directly measured product balance; assess other taxa and sulfur substrates separately.",
   "kind": "KNOWLEDGE_GAP",
@@ -19180,8 +19199,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 961,
- "total_knowledge_gaps": 616,
+ "total_discussions": 962,
+ "total_knowledge_gaps": 617,
  "total_source_entries": 661,
  "kinds": [
   "CONTROVERSY",
