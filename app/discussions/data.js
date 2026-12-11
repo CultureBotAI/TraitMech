@@ -9329,6 +9329,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/butanediol_fermentation.html#butanediol-fermentation-protein-example-gap"
  },
  {
+  "discussion_id": "butanediol-stereochemistry-and-preparation-boundaries",
+  "prompt": "Resolve strain-specific stereochemistry, residual routes and exact upstream protein examples.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "2,3-butanediol fermentation",
+  "source_id": "traitmech:000181",
+  "source_file": "butanediol_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#butanediol_fermentation_acetoin_sketch"
+  ],
+  "rationale": "The representative mechanism combines explicitly separate preparations; it is not a universal single-strain reconstruction. Wardwell2001 GC coelutes the three butanediol stereoisomers and its residual-acetoin text/table values differ. Chen2014 Results assigns R-acetoin to diacetyl reduction, while Figure6A, Abstract and Discussion assign S-acetoin; that diacetyl branch remains outside the graph. Its Figures2H/4H acetoin-axis labels conflict with marker captions, so exact isomer titres are not adopted. Residual mutant products and the unrescued B.subtilis insertion preclude universal sole-enzyme necessity. The CG21 UniProt example does not authenticate the CGMCC1.6366 proteins. Exact upstream accessions, native energy coupling, acid protection and other lineages remain unassessed. The original generic product grounding CHEBI:16982 is replaced because that identifier denotes the R,R isomer; CHEBI:62064 represents the generic product.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/butanediol_fermentation.html#butanediol-stereochemistry-and-preparation-boundaries"
+ },
+ {
   "discussion_id": "butyric-acid-fermentation-xref-gap",
   "prompt": "Resolve an exact external ontology class for butyric acid fermentation before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19503,8 +19522,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 978,
- "total_knowledge_gaps": 633,
+ "total_discussions": 979,
+ "total_knowledge_gaps": 634,
  "total_source_entries": 669,
  "kinds": [
   "CONTROVERSY",
