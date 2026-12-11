@@ -9816,15 +9816,17 @@ window.searchData = [
  },
  {
   "discussion_id": "methanol-oxidation-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for PQQ- or NAD-dependent methanol dehydrogenase (MxaFI/XoxF/Mdh), formaldehyde oxidation, and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend evidence to alternative MxaFI/NAD-dependent routes, downstream formaldehyde oxidation and native electron transfer; resolve remaining construct and lineage boundaries.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "methanol oxidation",
   "source_id": "traitmech:000133",
   "source_file": "methanol_oxidation.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single 37-character phrase ('methanol utilization in methylotrophy' in DOI:10.3389/fbioe.2021.787791) without verbatim catalytic or electron-transfer quotes in the evidence block.",
+  "attaches_to": [
+   "causal_graphs#am1_xoxf_xoxg_methanol_oxidation"
+  ],
+  "rationale": "A source-backed AM1 XoxF/XoxG branch is now represented. The original request for all alternative dehydrogenases and downstream formaldehyde oxidation remains broader than this graph. XoxJ activation and native XoxG-to-cH transfer are proposed, not established here; inaccessible supplements and stock differences are retained as limitations.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -9832,6 +9834,25 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/metabolism/methanol_oxidation.html#methanol-oxidation-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "methanol-oxidation-ontology-scope",
+  "prompt": "Identify an exact ontology equivalent for the formaldehyde-producing methanol-oxidation capability.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "methanol oxidation",
+  "source_id": "traitmech:000133",
+  "source_file": "methanol_oxidation.yaml",
+  "attaches_to": [],
+  "rationale": "Removed GO:0015946 from exact-equivalence xrefs: its current native definition describes conversion to methyl-Coenzyme M, unlike this record and represented branch. The activity is separately grounded to GO:0052933; the trait identifier, definition and PROPOSED status remain unchanged.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "GO:0015946"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/methanol_oxidation.html#methanol-oxidation-ontology-scope"
  },
  {
   "discussion_id": "methyl-based-methanogenesis-xref-gap",
@@ -19109,8 +19130,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 958,
- "total_knowledge_gaps": 613,
+ "total_discussions": 959,
+ "total_knowledge_gaps": 614,
  "total_source_entries": 660,
  "kinds": [
   "CONTROVERSY",

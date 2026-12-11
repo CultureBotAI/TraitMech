@@ -12,8 +12,6 @@ synonyms:
 - synonym_text: methanol_oxidation
   synonym_type: RELATED_SYNONYM
   source: DOI:10.1126/science.aaf4507
-xrefs:
-- GO:0015946
 evidence:
 - reference: DOI:10.3389/fbioe.2021.787791
   snippet: methanol utilization in methylotrophy
@@ -32,22 +30,268 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (methanol-oxidation-causal-graph-source-gap)
     documenting the source-limited mechanism gap for causal_graphs.
   llm_assisted: true
+- timestamp: '2026-12-11T05:03:37Z'
+  curator: codex
+  action: CURATE_AM1_XOXF_METHANOL_MECHANISM
+  changes: Added a bounded AM1 XoxF/XoxG methanol-to-formaldehyde branch with separate
+    catalytic activity, substrate, product and La/PQQ cofactors. Checked native protein
+    examples and retained the P71510 experimental-structure route, C5B121 alternative-start
+    caution, species versus strain identity, source-access limits and physiological
+    product-inference boundary. Protein classes retain explicit reviewed label-only
+    decisions. Removed GO:0015946 from equivalent xrefs because its native definition
+    describes methyl-Coenzyme M formation. Alternative routes, downstream chemistry,
+    native respiration, XoxJ activation and exact ontology equivalence remain OPEN.
+    Preserved trait identity, definition, hierarchy and mapping status.
+  llm_assisted: true
 discussions:
 - discussion_id: methanol-oxidation-causal-graph-source-gap
-  prompt: Add primary literature evidence for PQQ- or NAD-dependent methanol dehydrogenase
-    (MxaFI/XoxF/Mdh), formaldehyde oxidation, and a strain-matched canonical example
-    before constructing causal_graphs.
+  prompt: Extend evidence to alternative MxaFI/NAD-dependent routes, downstream formaldehyde
+    oxidation and native electron transfer; resolve remaining construct and lineage
+    boundaries.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The current record carries a single 37-character phrase ('methanol utilization
-    in methylotrophy' in DOI:10.3389/fbioe.2021.787791) without verbatim catalytic
-    or electron-transfer quotes in the evidence block.
+  rationale: A source-backed AM1 XoxF/XoxG branch is now represented. The original
+    request for all alternative dehydrogenases and downstream formaldehyde oxidation
+    remains broader than this graph. XoxJ activation and native XoxG-to-cH transfer
+    are proposed, not established here; inaccessible supplements and stock differences
+    are retained as limitations.
   posed_by: claude
   posed_date: '2026-10-21'
   evidence:
   - reference: DOI:10.3389/fbioe.2021.787791
     supports: PARTIAL
     snippet: methanol utilization in methylotrophy
-    explanation: Existing record-level evidence supports the high-level metabolic
-      trait definition but does not provide multi-step enzymatic mechanism quotes
-      for a connected causal graph.
+    explanation: Preserved review-level context does not certify the new graph. New
+      primary edge evidence supports the bounded AM1 branch; other routes and downstream
+      steps remain open.
+  attaches_to:
+  - causal_graphs#am1_xoxf_xoxg_methanol_oxidation
+- discussion_id: methanol-oxidation-ontology-scope
+  prompt: Identify an exact ontology equivalent for the formaldehyde-producing methanol-oxidation
+    capability.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: 'Removed GO:0015946 from exact-equivalence xrefs: its current native
+    definition describes conversion to methyl-Coenzyme M, unlike this record and represented
+    branch. The activity is separately grounded to GO:0052933; the trait identifier,
+    definition and PROPOSED status remain unchanged.'
+  posed_by: codex
+  posed_date: '2026-12-11'
+  evidence:
+  - reference: GO:0015946
+    supports: PARTIAL
+    snippet: methyl-Coenzyme M
+    explanation: Native OLS response was inspected and retained. Its label alone does
+      not establish equivalence; this citation documents the rejected mapping, not
+      support for the new biochemical pathway.
+causal_graphs:
+- graph_id: am1_xoxf_xoxg_methanol_oxidation
+  title: AM1 methanol oxidation through XoxF and XoxG
+  description: A representative methanol-to-formaldehyde branch with separate protein,
+    activity, substrate, product, electron acceptor and cofactor identities.
+  scope_status: MECHANISTIC
+  scope_notes: Bounded to the characterized Methylorubrum extorquens AM1 XoxF branch.
+    La/PQQ-associated catalysis, physiological formaldehyde production and XoxG-dependent
+    electron transfer are supported by complementary experiments. Artificial acceptors,
+    residual mutant growth, strain-stock differences and unavailable Good2020/Featherston
+    supplements limit interpretation. Native downstream respiration, formaldehyde
+    oxidation, assimilation, XoxJ activation, cofactor assembly order and all-lineage
+    universality are not represented.
+  nodes:
+  - node_id: xoxf
+    label: XoxF-type lanthanide-dependent methanol dehydrogenase
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - xoxF1
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The inspected UniProt-linked IPR017512 family includes distinct
+      methanol/ethanol dehydrogenases, including calcium-dependent enzymes. Its domains
+      and superfamily are also broader than XoxF. No exact XoxF-family identity is
+      assigned from those candidates; the activity is grounded separately.
+    description: Taxon-agnostic XoxF protein class represented here only by the characterized
+      AM1 XoxF1 branch. This does not transfer its product, metal dependence or physiology
+      to every XoxF lineage.
+    protein_examples:
+    - uniprot_id: UniProtKB:C5B120
+      protein_label: XoxF1 lanthanide-dependent methanol dehydrogenase
+      gene_symbol: xoxF1
+      taxon_id: NCBITaxon:272630
+      taxon_label: Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805
+        / NCIMB 9133 / AM1)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 102
+      sequence_version: 1
+      role: Reference matches the source XoxF1 locus and linked structures. The experimental
+        AM1 stocks are rifamycin-resistant derivatives, not certified copies of this
+        reference genome or every recombinant construct.
+      evidence:
+      - reference: DOI:10.1038/s41598-019-41043-1
+        snippet: XoxF1 (MexAM1_1740)
+        notes: Published locus assignment plus the native reference identify the characterized
+          enzyme; purified assays use artificial acceptors.
+  - node_id: xoxg
+    label: XoxG electron-transfer cytochrome
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - xoxG
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The inspected IPR022411 describes a methanol-metabolism-related,
+      four-cysteine cytochrome family. That sequence-family description does not establish
+      exact equivalence to the narrower XoxG functional class. Retain this explicit
+      label decision rather than assign the generic node to the example accession
+      or infer XoxG activity for every family member.
+    description: The oxidized XoxG acceptor participates in the represented assay
+      reaction. This is not a claim that the protein is consumed, that a stable XoxF-XoxG
+      complex was resolved, or that its full native downstream chain is known.
+    protein_examples:
+    - uniprot_id: UniProtKB:P71510
+      protein_label: XoxG electron-transfer cytochrome
+      gene_symbol: xoxG
+      taxon_id: NCBITaxon:408
+      taxon_label: Methylorubrum extorquens
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-11'
+      entry_version: 88
+      sequence_version: 1
+      role: AM1-derived protein expressed in E. coli with cytochrome maturation machinery.
+        Native P71510 directly links protein-level evidence, X-ray PDB6ONQ and this
+        DOI. Its residue27 matches the reported mature N-terminus. Retain native species
+        taxon408; do not substitute the shorter genome annotation C5B121 or assert
+        that all precursor residues were resolved.
+      evidence:
+      - reference: DOI:10.1002/cbic.201900184
+        snippet: Gln27
+        notes: Main text reports signal cleavage; native structure/citation links
+          establish the checked unreviewed-example route. Supplementary construct
+          sequences and mass spectra were not independently inspected.
+      experimental_structure: PDB:6ONQ
+  - node_id: methanol_dehydrogenase_activity
+    label: alcohol dehydrogenase (cytochrome c(L)) activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0052933
+    description: The broader activity term is restricted here to methanol oxidation
+      by the characterized XoxF branch with XoxG accepting electrons; it does not
+      equate every alcohol substrate or enzyme.
+  - node_id: methanol_trait
+    label: methanol oxidation
+    node_type: TRAIT
+    grounding: traitmech:000133
+    description: Organismal methanol-oxidation capability; this representative catalytic
+      step does not by itself constitute complete methylotrophic growth.
+  - node_id: methanol
+    label: methanol
+    node_type: CHEMICAL
+    grounding: CHEBI:17790
+    description: Methanol substrate in the represented AM1 route.
+  - node_id: formaldehyde
+    label: formaldehyde
+    node_type: CHEMICAL
+    grounding: CHEBI:16842
+    description: Formaldehyde output supported by AM1 physiological evidence; downstream
+      oxidation and assimilation are outside this graph.
+  - node_id: lanthanum
+    label: lanthanum(3+)
+    node_type: CHEMICAL
+    grounding: CHEBI:49701
+    description: La(III) in the characterized cofactor-containing enzyme; no universal
+      lanthanide ranking or absolute exclusion of other metals is asserted.
+  - node_id: pqq
+    label: pyrroloquinoline quinone(3-)
+    node_type: CHEMICAL
+    grounding: CHEBI:58442
+    description: PQQ cofactor represented by its native UniProt-linked trianion identity.
+      This chemical reference is not a direct measurement of every bound protonation
+      state.
+  edges:
+  - subject: xoxf
+    predicate: enables
+    predicate_id: RO:0002327
+    object: methanol_dehydrogenase_activity
+    description: The represented AM1 XoxF1 supplies methanol-oxidizing activity.
+    evidence:
+    - reference: DOI:10.1074/jbc.RA120.013227
+      snippet: methanol dehydrogenase
+      notes: Purified/enriched WT enzyme activity, the D320A comparison and strain
+        complementation support the catalytic assignment. Preparations contain additional
+        bands and use PMS/DCPIP; this does not identify the complete native respiratory
+        chain.
+  - subject: methanol_dehydrogenase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: methanol
+    description: Methanol supplies the oxidized substrate.
+    evidence:
+    - reference: DOI:10.1038/s41598-019-41043-1
+      snippet: methanol oxidation
+      notes: Purified XoxF1 substrate assays include no-enzyme and heat-inactivated
+        controls. Assay kinetics are not equated to native flux or a complete growth
+        phenotype.
+  - subject: methanol_dehydrogenase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: formaldehyde
+    description: The represented AM1 physiological branch yields formaldehyde.
+    evidence:
+    - reference: DOI:10.1038/s41598-019-41043-1
+      snippet: produces formaldehyde
+      notes: Fae dependence, cellular formaldehyde measurements and enzyme assays
+        provide convergent physiological support. This is not an isolated-enzyme product-tracing
+        experiment; purified XoxF1 can also oxidize formaldehyde in vitro. No all-XoxF
+        product rule is asserted.
+  - subject: methanol_dehydrogenase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: xoxg
+    description: Oxidized XoxG participates as electron acceptor in the measured reaction.
+    evidence:
+    - reference: DOI:10.1002/cbic.201900184
+      snippet: XoxG as electron acceptor
+      notes: The assay contains XoxF, methanol, XoxG and equine cytochrome c as the
+        final readout. Little reduction precedes XoxG addition. Native downstream
+        cH transfer and XoxG gene necessity are not established by this assay.
+  - subject: xoxf
+    predicate: interacts with
+    predicate_id: biolink:interacts_with
+    object: lanthanum
+    description: The characterized XoxF1 coordinates La(III) in its active site.
+    evidence:
+    - reference: DOI:10.1074/jbc.RA120.013227
+      snippet: Asp320 (bidentate)
+      notes: The crystal structures and metal measurements support physical association;
+        D320A loses La-supported activity. This is not a claim about the assembly
+        order, all-metal specificity or absolute absence of residual activity.
+  - subject: xoxf
+    predicate: interacts with
+    predicate_id: biolink:interacts_with
+    object: pqq
+    description: PQQ associates with the characterized catalytic protein and metal.
+    evidence:
+    - reference: DOI:10.1074/jbc.RA120.013227
+      snippet: three additional coordination atoms
+      notes: The PQQ/La-containing XoxF1 structure supports the cofactor association.
+        A separate PQQ-free crystal remains dimeric; obligatory PQQ-dependent dimer
+        assembly and XoxJ insertion are not asserted.
+  - subject: methanol_dehydrogenase_activity
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: methanol_trait
+    description: This catalytic branch contributes to cellular methanol oxidation
+      under the tested conditions.
+    evidence:
+    - reference: DOI:10.1074/jbc.RA120.013227
+      snippet: functional XoxF1
+      notes: The WT construct augments growth of the double-xoxF mutant in La-supplemented
+        methanol medium, while D320A does not. Residual growth and alternative enzymes
+        remain. This edge does not assert single-enzyme sufficiency for growth, universal
+        XoxF1 necessity, or catalysis inferred from the separate MxaFI regulatory
+        effect without added La.
+canonical_examples:
+- taxon_id: NCBITaxon:272630
+  taxon_label: Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805 /
+    NCIMB 9133 / AM1)
+  reference: DOI:10.1074/jbc.RA120.013227
+  note: AM1 rifamycin-resistant derivative tested in methanol growth experiments with
+    and without added La. The mutant/complementation results support the represented
+    branch; the taxon reference does not certify exact stock-genome identity. Featherston
+    used a separately purchased ATCC14718/NCIB9133 culture.
