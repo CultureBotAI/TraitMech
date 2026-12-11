@@ -28,6 +28,7 @@ import re
 import shutil
 import sys
 from collections import defaultdict
+from collections.abc import Collection
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urlsplit
@@ -448,6 +449,13 @@ def research_answer(text: str) -> list[str]:
     return lines
 
 
+def text_map_coverage(points: list[dict], current_ids: Collection[str]) -> str:
+    """Report distinct current trait identifiers represented in a saved projection."""
+    catalogue = set(current_ids)
+    covered = catalogue.intersection(point.get("id") for point in points)
+    return f"{len(covered):,} of {len(catalogue):,}"
+
+
 def render_pages(args: argparse.Namespace) -> int:
     # Output root is a parameter, not the module constant, so the staleness gate
     # can render into a temp dir and diff (#230). Checking must never dirty the
@@ -668,7 +676,7 @@ def render_pages(args: argparse.Namespace) -> int:
         )
         write_html(pages_dir / "graph.html", graph_html)
 
-    # Render full-corpus text embedding map (BGE-large + PaCMAP) if data exists.
+    # Render the retained text projection against the current catalogue.
     if CORPUS_MAP_JSON.exists():
         corpus_map_dst = pages_dir / "data" / "corpus_map.json"
         corpus_map_dst.parent.mkdir(parents=True, exist_ok=True)
@@ -677,10 +685,10 @@ def render_pages(args: argparse.Namespace) -> int:
         corpus_raw = _json.loads(CORPUS_MAP_JSON.read_text())
         corpus_pts = corpus_raw if isinstance(corpus_raw, list) else corpus_raw.get("points", [])
         map_html = env.get_template("map.html").render(
-            title="Full-corpus text embedding map",
+            title="Text embedding map",
             root="",
             data_url="data/corpus_map.json",
-            n_points=len(corpus_pts),
+            text_coverage=text_map_coverage(corpus_pts, by_curie.keys()),
             metpo_version=metpo_version,
             generated_at=corpus_stamp,
             total_traits=len(traits),

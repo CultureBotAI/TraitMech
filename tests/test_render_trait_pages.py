@@ -127,6 +127,22 @@ def test_graph_and_umap_use_one_category_filter_and_graph_draws_links():
     assert "GRAPH_EDGES" in graph
 
 
+def test_text_map_counts_distinct_current_records_in_full_and_partial_projections():
+    from render_trait_pages import template_environment, text_map_coverage
+
+    template = template_environment().get_template("map.html")
+    catalogue = {"trait:a", "trait:b"}
+    for ids, expected in [
+        (["trait:a", "trait:b"], "2 of 2"),
+        (["trait:a", "trait:a", "trait:retired"], "1 of 2"),
+        ([], "0 of 2"),
+    ]:
+        coverage = text_map_coverage([{"id": ident} for ident in ids], catalogue)
+        page = template.render(title="Text embedding map", text_coverage=coverage)
+        assert f"<strong>{expected}</strong> current TraitMech records" in page
+        assert "Full-corpus" not in page
+
+
 def test_every_landing_stat_is_a_link_to_a_matching_view():
     landing = (REPO_ROOT / "src/traitmech/templates/index.html").read_text()
 
