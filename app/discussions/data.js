@@ -9759,6 +9759,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/dissimilatory_nitrate_reduction_to_ammonium.html#dnra-alternative-routes-regulation-energy-source-gap"
  },
  {
+  "discussion_id": "sulfate-native-donors-energetics-and-lineage-boundaries",
+  "prompt": "Extend sulfate transport, native electron delivery and measured energy coupling across sulfate-reducing lineages.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dissimilatory sulfate reduction",
+  "source_id": "traitmech:000105",
+  "source_file": "dissimilatory_sulfate_reduction.yaml",
+  "attaches_to": [
+   "causal_graphs#sulfate_reduction_to_sulfide"
+  ],
+  "rationale": "The representative activation\u2013Apr\u2013Dsr pathway combines distinct bacterial and archaeal preparations. Artificial methyl-viologen and menadiol donors do not establish complete physiological electron routing. Ramos2012 demonstrates binding and conditional qmoA growth phenotypes but failed to detect native quinol/APS transfer; its confurcation mechanism remains a proposal. Barbosa2024 does not measure proton translocation or ATP yield, and DsrJOP function remains unresolved. Full Santos2015, Fritz2002 and Duarte2016 papers and unassessed supplements remain outside the evidence claim. Alternative DsrMK architectures, reverse sulfur oxidation and original-stock equivalence require their own evidence. The two inherited definition-context reviews and canonical genome citation are retained without a new full review.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dissimilatory_sulfate_reduction.html#sulfate-native-donors-energetics-and-lineage-boundaries"
+ },
+ {
   "discussion_id": "fumarate-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level fumarate respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19465,9 +19484,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 976,
- "total_knowledge_gaps": 631,
- "total_source_entries": 667,
+ "total_discussions": 977,
+ "total_knowledge_gaps": 632,
+ "total_source_entries": 668,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
