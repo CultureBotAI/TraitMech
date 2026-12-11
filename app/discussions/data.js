@@ -9175,6 +9175,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/arsenate_respiration.html#arsenate-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "arsenate-respiration-arr-scope-limits",
+  "prompt": "Extend the ANA-3 ArrAB branch only after checking primary evidence for physiological electron-transfer partners and energy coupling.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "arsenate respiration",
+  "source_id": "traitmech:000195",
+  "source_file": "arsenate_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#arsenate_respiration_arr_pathway_sketch"
+  ],
+  "rationale": "The applied graph distinguishes assembled ArrAB activity, aqueous arsenic pools and an experimentally rescued respiratory phenotype. Actual 2008 Figure 6 has low positive individual-subunit signals despite stronger no-activity wording in the main text. The 2018 study revises earlier kinetic conditions and phosphate effects; its detailed SI Methods and actual figures were not inspected. Specific native electron-transfer contacts, ATP yield, transport mechanism, every organismal variant and environmental-rate extrapolations remain outside the graph. The 2003 phenotype abstract/Discussion contain generation-time and cell-density wording discrepancies; no disputed quantitative value is encoded.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/arsenate_respiration.html#arsenate-respiration-arr-scope-limits"
+ },
+ {
   "discussion_id": "arsenite-oxidation-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level arsenite oxidation before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19063,8 +19082,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 956,
- "total_knowledge_gaps": 611,
+ "total_discussions": 957,
+ "total_knowledge_gaps": 612,
  "total_source_entries": 659,
  "kinds": [
   "CONTROVERSY",

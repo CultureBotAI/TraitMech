@@ -17,31 +17,36 @@ synonyms:
   source: DOI:10.1073/pnas.1834303100
 evidence:
 - reference: DOI:10.1073/pnas.1834303100
-  snippet: can be used by microorganisms as a terminal electron acceptor in anaerobic
-    respiration
-  notes: Saltikov and Newman define the organism-level scope as microbial anaerobic
-    respiration using arsenate, As(V), as a terminal electron acceptor.
+  snippet: terminal electron acceptor
+  notes: The genetic study distinguishes anaerobic respiratory As(V) reduction from
+    cytosolic detoxification and tests ANA-3 arrA/arrB deletions with cognate complementation.
 - reference: DOI:10.1128/AEM.69.5.2800-2809.2003
-  snippet: This gram-negative strain stoichiometrically couples the oxidation of lactate
-    to acetate with the reduction of As(V) to arsenite
-  notes: Saltikov et al. isolated and characterized ANA-3 as a facultatively anaerobic
-    As(V)-respiring Shewanella strain.
+  snippet: oxidation of lactate to acetate
+  notes: The original ANA-3 isolate couples whole-cell lactate oxidation to arsenate
+    reduction and anaerobic growth. HPLC measures arsenic forms, lactate and acetate;
+    this is not direct lactate oxidation by purified ArrAB.
 - reference: DOI:10.1128/JB.01110-07
-  snippet: the Shewanella sp. strain ANA-3 arsenate respiratory reductase (ARR), the
-    key enzyme involved in this metabolism
-  notes: Malasarn et al. biochemically characterize ARR as the arsenate respiratory
-    reductase for ANA-3 arsenate respiration.
+  snippet: arsenate respiratory reductase (ARR)
+  notes: The original enzyme study characterizes native localization and recombinant
+    ArrAB activity. Later 2018 work revises kinetic-assay conditions, so the older
+    kinetic constants, substrate exclusivity and phosphate non-inhibition are not
+    adopted.
 - reference: DOI:10.1128/JB.01110-07
-  snippet: ARR is a heterodimer of approximately 131 kDa, composed of one ArrA subunit
-    (approximately 95 kDa) and one ArrB subunit (approximately 27 kDa).
-  notes: Malasarn et al. show that Shewanella sp. strain ANA-3 arsenate respiratory
-    reductase (ARR) is a heterodimer composed of one ArrA subunit and one ArrB subunit.
+  snippet: ARR is a heterodimer
+  notes: Purification, size exclusion and mass spectrometry support an ArrA/ArrB heterodimer.
+    These short excerpts replace the longer record quotations while preserving the
+    source assertions; approximation symbols are not silently paraphrased inside quotes.
 canonical_examples:
 - taxon_id: NCBITaxon:94122
-  taxon_label: Shewanella sp. ANA-3
-  note: Facultatively anaerobic Shewanella isolate characterized for arsenate-respiration
-    studies.
+  taxon_label: Shewanella sp. (strain ANA-3)
   reference: DOI:10.1128/AEM.69.5.2800-2809.2003
+  note: Unmodified ANA-3 isolated from an arsenic-treated wooden pier at Eel Pond,
+    Woods Hole. Anaerobic minimal-medium experiments at 30 C used 20 mM lactate and
+    10 mM arsenate, with DAPI cell counts and HPLC arsenic/lactate/acetate measurements;
+    Figure 2 represents triplicate cultures. Donor- and acceptor-omission controls
+    are described but not shown. The arr deletion strains, polar arsB/arsC mutant
+    and recombinant E. coli hosts are distinct experimental materials, not this canonical
+    example.
 discussions:
 - discussion_id: arsenate-respiration-xref-gap
   prompt: Resolve an exact external ontology class for organism-level arsenate respiration
@@ -73,8 +78,7 @@ discussions:
   evidence:
   - reference: DOI:10.1073/pnas.1834303100
     supports: PARTIAL
-    snippet: can be used by microorganisms as a terminal electron acceptor in anaerobic
-      respiration
+    snippet: terminal electron acceptor
     explanation: Existing record-level evidence supports the connected NONMECHANISTIC
       pathway/function graph but does not provide strain-matched UniProtKB protein
       accessions for protein_examples.
@@ -82,7 +86,29 @@ discussions:
   resolution_note: Promoted arsenate_respiration_arr_pathway_sketch to MECHANISTIC
     by adding InterPro:IPR053686-grounded GENE_OR_PROTEIN node arsenate_respiration_arr_complex
     with reviewed Shewanella sp. ANA-3 (NCBITaxon:94122) protein_examples UniProtKB:Q7WTU0
-    (ArrA) and UniProtKB:Q7WTT9 (ArrB) backed by DOI:10.1128/JB.01110-07.
+    (ArrA) and UniProtKB:Q7WTT9 (ArrB) backed by DOI:10.1128/JB.01110-07. Follow-up
+    curation on 2026-12-11 separates the two subunit-family identities and replaces
+    the erroneous GO:0030631 pyrrolysine-incorporation identifier with native GO:0030611
+    arsenate reductase activity. The former whole-complex family grounding is historical,
+    not retained in the current graph.
+- discussion_id: arsenate-respiration-arr-scope-limits
+  prompt: Extend the ANA-3 ArrAB branch only after checking primary evidence for physiological
+    electron-transfer partners and energy coupling.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#arsenate_respiration_arr_pathway_sketch
+  rationale: The applied graph distinguishes assembled ArrAB activity, aqueous arsenic
+    pools and an experimentally rescued respiratory phenotype. Actual 2008 Figure
+    6 has low positive individual-subunit signals despite stronger no-activity wording
+    in the main text. The 2018 study revises earlier kinetic conditions and phosphate
+    effects; its detailed SI Methods and actual figures were not inspected. Specific
+    native electron-transfer contacts, ATP yield, transport mechanism, every organismal
+    variant and environmental-rate extrapolations remain outside the graph. The 2003
+    phenotype abstract/Discussion contain generation-time and cell-density wording
+    discrepancies; no disputed quantitative value is encoded.
+  posed_by: codex
+  posed_date: '2026-12-11'
 curation_history:
 - timestamp: '2026-09-14T23:52:00Z'
   curator: codex
@@ -115,136 +141,207 @@ curation_history:
     (ArrA) and UniProtKB:Q7WTT9 (ArrB) backed by DOI:10.1128/JB.01110-07; resolved
     arsenate-respiration-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-11T02:24:03Z'
+  curator: codex
+  action: REPAIR_ANA3_ARRAB_CAUSAL_GRAPH
+  changes: Separated ArrA and ArrB with exact subunit-family identities and current
+    reviewed ANA-3 protein examples; replaced erroneous GO:0030631 pyrrolysine incorporation
+    with verified GO:0030611 arsenate reductase activity. Replaced mismatched specific
+    chemical groundings with measured oxidation-state pools, added As(V) input, and
+    tied the six-node/six-edge graph to deletion/complementation and whole-cell speciation/growth.
+    Checked original 2003 genetic and phenotype papers, original 2008 enzyme paper
+    and six selected figures, plus bounded 2018 tool text as context. Preserved low
+    positive individual-subunit signals in Figure 6, older kinetic and phenotype wording
+    conflicts, artificial assay donors and uninspected 2018 SI/figures. Shortened
+    source excerpts, qualified canonical material and added scope limits. Preserved
+    definition, synonyms, hierarchy, PROPOSED status and the ontology gap.
+  llm_assisted: true
 causal_graphs:
 - graph_id: arsenate_respiration_arr_pathway_sketch
-  title: Respiratory arsenate reduction to arsenite and terminal electron acceptor
-    pathway
-  description: Evidence-backed metabolic pathway sketch linking dissimilatory arsenate
-    respiratory reductase (ARR) activity, arsenite production, and arsenate terminal
-    electron acceptance to arsenate respiration.
+  title: ArrAB-dependent respiratory arsenate reduction
+  description: Separate ArrA and ArrB components support arsenate reductase activity,
+    with measured As(V) input, As(III) output and an ANA-3 respiratory-growth bridge.
   scope_status: MECHANISTIC
-  scope_notes: Mechanistic graph backed by DOI:10.1073/pnas.1834303100, DOI:10.1128/AEM.69.5.2800-2809.2003,
-    and DOI:10.1128/JB.01110-07; exemplified on arsenate_respiration_arr_complex with
-    Shewanella sp. ANA-3 (NCBITaxon:94122) respiratory arsenate reductase subunits
-    ArrA (UniProtKB:Q7WTU0) and ArrB (UniProtKB:Q7WTT9).
+  scope_notes: A representative ANA-3 mechanism supported by deletion/complementation,
+    purified-component assays and whole-cell speciation/growth. Both proteins are
+    components of the assembled enzyme; enables does not assert independent-subunit
+    sufficiency. The molecular function is a generic catalytic identity, while the
+    graph reaction direction and respiratory context come from primary experiments.
+    Native electron-transfer partners, proton translocation, ATP yield, Tat transport,
+    every Arr-family organism and ArsC detoxification are outside this graph. The
+    2018 structural text is supporting context with uninspected figures/SI Methods;
+    predicted intermediates and its environmental-rate extrapolations are not edges.
   nodes:
   - node_id: arsenate_respiration_trait
     label: arsenate respiration
     node_type: TRAIT
     grounding: traitmech:000195
-    description: Anaerobic respiration using arsenate As(V) as a terminal electron
-      acceptor.
+    description: Anaerobic respiratory growth using arsenate as terminal electron
+      acceptor, represented by the ANA-3 isolate.
   - node_id: arsenate_respiration_arsenate
-    label: arsenate
+    label: dissolved As(V) assay pool
     node_type: CHEMICAL
-    grounding: CHEBI:18231
-    description: Arsenate As(V) oxyanion serving as the terminal respiratory electron
-      acceptor.
+    description: Arsenate in the aqueous enzyme and culture assays, with pH-dependent
+      protonation. Neutral arsenic acid CHEBI:18231 is not an exact identity for this
+      pool.
   - node_id: arsenate_respiration_reductase_activity
-    label: arsenate reductase (donor) activity
+    label: arsenate reductase activity
     node_type: MOLECULAR_FUNCTION
-    grounding: GO:0030631
-    description: Arsenate respiratory reductase (ARR) activity catalyzing respiratory
-      As(V) reduction.
+    grounding: GO:0030611
+    description: Catalytic arsenate/arsenite redox activity, here used in the As(V)-reducing
+      direction by assembled respiratory ArrAB. The native GO equation is written
+      in the reverse convention and does not independently establish physiological
+      direction, electron donor or energy conservation.
   - node_id: arsenate_respiration_arsenite
-    label: arsenite
+    label: dissolved As(III) assay pool
     node_type: CHEMICAL
-    grounding: CHEBI:29866
-    description: Arsenite produced by respiratory reduction of arsenate As(V).
-  - node_id: arsenate_respiration_arr_complex
-    label: arsenate respiratory reductase ArrAB
+    description: Arsenite formed in the represented reduction assays. The measured
+      oxidation-state pool is not equated to fully deprotonated AsO3(3-) CHEBI:29866.
+  - node_id: arsenate_respiration_arra
+    label: arsenate respiratory reductase molybdopterin-containing subunit ArrA
     node_type: GENE_OR_PROTEIN
     grounding: InterPro:IPR053686
     gene_symbols:
     - arrA
-    - arrB
-    operon: arrAB
-    description: Heterodimeric respiratory arsenate reductase complex (ArrAB) catalyzing
-      dissimilatory As(V) reduction in Shewanella sp. ANA-3.
+    description: Taxon-agnostic arsenate respiratory reductase molybdopterin-containing
+      subunit ArrA family, represented by the exact ANA-3 protein example. The identifier
+      denotes this subunit family, not the whole ArrAB complex.
     protein_examples:
     - uniprot_id: UniProtKB:Q7WTU0
       protein_label: Arsenate respiratory reductase molybdopterin-containing subunit
         ArrA
       gene_symbol: arrA
       taxon_id: NCBITaxon:94122
-      taxon_label: Shewanella sp. ANA-3
+      taxon_label: Shewanella sp. (strain ANA-3)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-23'
-      entry_version: 148
+      retrieved_on: '2026-12-11'
+      entry_version: 149
       sequence_version: 1
-      role: ArrA is the catalytic molybdopterin-containing subunit of the heterodimeric
-        ArrAB respiratory arsenate reductase complex in Shewanella sp. ANA-3; this
-        accession represents the ArrA subunit rather than the full heterodimer.
+      role: The 2008 recombinant ArrA lacks the first 41 native residues and carries
+        a fusion tag with construct-dependent cleavage handling. The study reports
+        construct sequencing and partial mass-spectrometric identification (32% ArrA,
+        16% ArrB coverage), not a complete deposited experimental-stock sequence match.
+        This reviewed accession is an ANA-3 source-protein reference; recombinant
+        E. coli C43 is the expression host, and neither accession denotes the whole
+        heterodimer.
       evidence:
       - reference: DOI:10.1128/JB.01110-07
-        snippet: ARR is a heterodimer of approximately 131 kDa, composed of one ArrA
-          subunit (approximately 95 kDa) and one ArrB subunit (approximately 27 kDa).
-        notes: Malasarn et al. purify and characterize the Shewanella sp. strain ANA-3
-          heterodimeric arsenate respiratory reductase composed of ArrA and ArrB.
+        snippet: ArrA
+        notes: The original Methods, Results and Figure 4 identify the ANA-3 subunits
+          and distinguish the expression constructs. Native UniProt links PMID17951391
+          to experimental characterization; entry/sequence versions and strain identity
+          were checked directly. This does not claim full stock sequencing or isolated
+          catalytic sufficiency.
+  - node_id: arsenate_respiration_arrb
+    label: arsenate respiratory reductase iron-sulfur subunit ArrB
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR053684
+    gene_symbols:
+    - arrB
+    description: Taxon-agnostic arsenate respiratory reductase iron-sulfur subunit
+      ArrB family, represented by the exact ANA-3 protein example. The identifier
+      denotes this subunit family, not the whole ArrAB complex.
+    protein_examples:
     - uniprot_id: UniProtKB:Q7WTT9
       protein_label: Arsenate respiratory reductase iron-sulfur subunit ArrB
       gene_symbol: arrB
       taxon_id: NCBITaxon:94122
-      taxon_label: Shewanella sp. ANA-3
+      taxon_label: Shewanella sp. (strain ANA-3)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-23'
-      entry_version: 141
+      retrieved_on: '2026-12-11'
+      entry_version: 142
       sequence_version: 1
-      role: ArrB is the iron-sulfur electron-transfer subunit of the heterodimeric
-        ArrAB respiratory arsenate reductase complex in Shewanella sp. ANA-3; this
-        accession represents the ArrB subunit rather than the full heterodimer.
+      role: The 2008 recombinant ArrB uses the full-length coding region, expressed
+        with ArrA or separately for component comparisons. The study reports construct
+        sequencing and partial mass-spectrometric identification (32% ArrA, 16% ArrB
+        coverage), not a complete deposited experimental-stock sequence match. This
+        reviewed accession is an ANA-3 source-protein reference; recombinant E. coli
+        C43 is the expression host, and neither accession denotes the whole heterodimer.
       evidence:
       - reference: DOI:10.1128/JB.01110-07
-        snippet: ARR is a heterodimer of approximately 131 kDa, composed of one ArrA
-          subunit (approximately 95 kDa) and one ArrB subunit (approximately 27 kDa).
-        notes: Malasarn et al. purify and characterize the Shewanella sp. strain ANA-3
-          heterodimeric arsenate respiratory reductase composed of ArrA and ArrB.
+        snippet: ArrB
+        notes: The original Methods, Results and Figure 4 identify the ANA-3 subunits
+          and distinguish the expression constructs. Native UniProt links PMID17951391
+          to experimental characterization; entry/sequence versions and strain identity
+          were checked directly. This does not claim full stock sequencing or isolated
+          catalytic sufficiency.
   edges:
-  - subject: arsenate_respiration_trait
-    predicate: has electron acceptor
-    predicate_id: METPO:2007702
-    object: arsenate_respiration_arsenate
-    description: Arsenate As(V) serves as a terminal electron acceptor in microbial
-      anaerobic respiration.
+  - subject: arsenate_respiration_arra
+    predicate: enables
+    predicate_id: RO:0002327
+    object: arsenate_respiration_reductase_activity
+    description: ArrA contributes to arsenate reductase activity as a component of
+      assembled ArrAB.
     evidence:
-    - reference: DOI:10.1073/pnas.1834303100
-      snippet: can be used by microorganisms as a terminal electron acceptor in anaerobic
-        respiration
-      notes: Saltikov and Newman state that arsenate can be used by microorganisms
-        as a terminal electron acceptor in anaerobic respiration.
+    - reference: DOI:10.1128/JB.01110-07
+      snippet: ArrA and ArrB
+      notes: Coexpressed recombinant ArrAB has strong arsenate-dependent methyl-viologen
+        oxidation activity. Native purification and partial mass spectrometry identify
+        both subunits. The main text describes no individual-subunit activity, but
+        actual Figure 6 has small positive ArrA/ArrB bars; no absolute-zero claim
+        or detection threshold is inferred. Genetic deletions and complementation
+        independently support the component requirement in ANA-3.
+  - subject: arsenate_respiration_arrb
+    predicate: enables
+    predicate_id: RO:0002327
+    object: arsenate_respiration_reductase_activity
+    description: ArrB contributes to arsenate reductase activity as a component of
+      assembled ArrAB.
+    evidence:
+    - reference: DOI:10.1128/JB.01110-07
+      snippet: ArrA and ArrB
+      notes: The coexpression, separate-expression and post-expression mixing comparison
+        supports the functional assembled enzyme. It does not make ArrB an independently
+        sufficient arsenate catalyst or establish a specific maturation pathway. Figure
+        6 shows low positive separate-subunit signals; triplicate assay samples do
+        not establish independent biological preparations.
+  - subject: arsenate_respiration_reductase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: arsenate_respiration_arsenate
+    description: The represented reduction direction consumes aqueous As(V).
+    evidence:
+    - reference: DOI:10.1128/AEM.69.5.2800-2809.2003
+      snippet: sole terminal electron acceptor
+      notes: HPLC in anaerobic ANA-3 cultures follows As(V) loss together with As(III)
+        gain. Recombinant ArrAB assays use arsenate and monitor an artificial electron-donor
+        dye; the graph distinguishes this absorbance readout from direct arsenic speciation.
   - subject: arsenate_respiration_reductase_activity
     predicate: has output
     predicate_id: RO:0002234
     object: arsenate_respiration_arsenite
-    description: Respiratory arsenate reduction couples electron donor oxidation with
-      reduction of As(V) to arsenite.
+    description: The represented reduction direction produces aqueous As(III).
     evidence:
     - reference: DOI:10.1128/AEM.69.5.2800-2809.2003
-      snippet: This gram-negative strain stoichiometrically couples the oxidation
-        of lactate to acetate with the reduction of As(V) to arsenite
-      notes: Saltikov et al. show that Shewanella sp. strain ANA-3 couples lactate
-        oxidation with the reduction of As(V) to arsenite.
+      snippet: reduced to 10 mM As(III)
+      notes: The whole-cell Results and actual Figure 2 demonstrate product accumulation
+        while arsenate disappears. The exact fragment is source evidence, not an assertion
+        that all assays begin at or yield this concentration. Purified-enzyme dye
+        turnover alone is not relabelled as a direct product measurement.
   - subject: arsenate_respiration_reductase_activity
     predicate: confers
     predicate_id: METPO:2007700
     object: arsenate_respiration_trait
-    description: Arsenate respiratory reductase (ARR) is the key enzyme conferring
-      arsenate respiration.
+    description: Respiratory ArrAB activity supplies the arsenate-reduction component
+      required for ANA-3 growth on As(V).
     evidence:
-    - reference: DOI:10.1128/JB.01110-07
-      snippet: the Shewanella sp. strain ANA-3 arsenate respiratory reductase (ARR),
-        the key enzyme involved in this metabolism
-      notes: Malasarn et al. characterize arsenate respiratory reductase (ARR) as
-        the key enzyme involved in Shewanella sp. strain ANA-3 arsenate respiration.
-  - subject: arsenate_respiration_arr_complex
-    predicate: enables
-    predicate_id: RO:0002327
-    object: arsenate_respiration_reductase_activity
-    description: The heterodimeric ArrAB respiratory arsenate reductase complex enables
-      dissimilatory arsenate reductase activity in Shewanella sp. ANA-3.
+    - reference: DOI:10.1073/pnas.1834303100
+      snippet: regained their ability to grow
+      notes: Nonpolar in-frame arrA/arrB deletions lose respiratory growth, while
+        cognate wild-type genes restore growth with vector-only controls. Actual Figure
+        2 shows different rescue kinetics, so rescue is not claimed identical to wild
+        type. Other acceptor phenotypes are retained. This is a strain- and condition-specific
+        bridge, not sufficiency of ArrAB without the rest of the respiratory machinery.
+  - subject: arsenate_respiration_trait
+    predicate: has electron acceptor
+    predicate_id: METPO:2007702
+    object: arsenate_respiration_arsenate
+    description: Arsenate is the terminal electron acceptor for the represented anaerobic
+      respiratory phenotype.
     evidence:
-    - reference: DOI:10.1128/JB.01110-07
-      snippet: ARR is a heterodimer of approximately 131 kDa, composed of one ArrA
-        subunit (approximately 95 kDa) and one ArrB subunit (approximately 27 kDa).
-      notes: Malasarn et al. show that Shewanella sp. strain ANA-3 arsenate respiratory
-        reductase (ARR) is a heterodimer of ArrA and ArrB.
+    - reference: DOI:10.1073/pnas.1834303100
+      snippet: terminal electron acceptor
+      notes: The genetic and physiological experiments use arsenate with lactate under
+        anaerobic conditions. The 2003 phenotype study measures whole-cell lactate
+        oxidation and acetate formation; ArrAB is not asserted to oxidize lactate
+        directly or to define an ATP yield.
