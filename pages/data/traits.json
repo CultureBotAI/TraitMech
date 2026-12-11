@@ -174163,7 +174163,7 @@
       {
         "reference": "DOI:10.3389/fmicb.2024.1467153",
         "snippet": "switching from aerobic intracellular energy metabolism to trimethylamine N-oxide respiration",
-        "notes": "Qiu and Tang use the unabbreviated respiration label while linking high-pressure survival in Shewanella eurypsychrophilus YLB-09 to TMAO respiration."
+        "notes": "Qiu and Tang interpret pressure-associated tor transcription and intracellular TMAO depletion in YLB-09 as respiratory adaptation. The oxygen-supplied pressure/temperature comparison does not directly measure TMA product, TMAO-dependent growth or tor-gene necessity; it is contextual evidence and is not used for the E. coli causal edges."
       },
       {
         "reference": "DOI:10.1111/1462-2920.12726",
@@ -174175,7 +174175,7 @@
       {
         "taxon_id": "NCBITaxon:83333",
         "taxon_label": "Escherichia coli K-12",
-        "note": "Denby et al. characterized E. coli K-12 MG1655 adaptation from anaerobic fermentative growth to a TMAO-respiratory/fermentative steady state after TMAO addition.",
+        "note": "Denby2015 measured MG1655 adaptation after TMAO addition to an anaerobic glucose-limited chemostat: TMA accumulated and biomass increased in a mixed respiratory/fermentative steady state. TorA Western blots, artificial-donor activity and torCAD transcripts accompanied the transition; direct ATP/proton measurements and tor-gene necessity were not tested.",
         "reference": "DOI:10.1111/1462-2920.12726"
       }
     ],
@@ -174209,7 +174209,19 @@
           }
         ],
         "resolved_date": "2026-10-23",
-        "resolution_note": "Promoted tmao_respiration_tor_pathway_sketch to MECHANISTIC by adding InterPro:IPR041954-grounded GENE_OR_PROTEIN node tmao_respiration_tor_system with reviewed Escherichia coli K-12 (NCBITaxon:83333; UP000000625) protein_examples UniProtKB:P33225 (TorA) and UniProtKB:P33226 (TorC) backed by DOI:10.1111/1462-2920.12726."
+        "resolution_note": "Promoted tmao_respiration_tor_pathway_sketch to MECHANISTIC by adding InterPro:IPR041954-grounded GENE_OR_PROTEIN node tmao_respiration_tor_system with reviewed Escherichia coli K-12 (NCBITaxon:83333; UP000000625) protein_examples UniProtKB:P33225 (TorA) and UniProtKB:P33226 (TorC) backed by DOI:10.1111/1462-2920.12726. The 2026-12-11 native-source reassessment replaces the domain-level IPR041954 whole-system mapping with GO1904852, corrects the activity to GO0050626, and updates the two reviewed K-12 references using primary biochemical evidence. Engineered soluble constructs and the native culture phenotype are explicitly distinguished."
+      },
+      {
+        "discussion_id": "tmao-native-coupling-and-pressure-causality-gap",
+        "prompt": "Establish native TorCA genetic necessity, membrane electron transfer and energy coupling, and test the proposed pressure-adaptation role directly.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The selected culture perturbation and purified engineered-system experiments support complementary physiological and biochemical claims. Their linkage does not prove module-only growth sufficiency, native energetic stoichiometry or the predicted TorC domain motion. YLB-09 pressure-associated omics require TMA product, growth and genetic intervention evidence before a causal survival mechanism is assigned.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-11",
+        "attaches_to": [
+          "causal_graphs#tmao_respiration_tor_pathway_sketch"
+        ]
       }
     ],
     "curation_history": [
@@ -174233,15 +174245,22 @@
         "action": "CURATE_PROTEIN_TAXON_EXAMPLE",
         "changes": "Promoted tmao_respiration_tor_pathway_sketch to MECHANISTIC; added InterPro:IPR041954-grounded GENE_OR_PROTEIN node tmao_respiration_tor_system with reviewed Escherichia coli K-12 (NCBITaxon:83333; UP000000625) protein_examples UniProtKB:P33225 (TorA) and UniProtKB:P33226 (TorC) backed by DOI:10.1111/1462-2920.12726; resolved trimethylamine-n-oxide-respiration-protein-example-gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-11T11:17:33Z",
+        "curator": "codex",
+        "action": "CURATE_PRIMARY_TMAO_MECHANISM",
+        "changes": "Replaced the five-node/four-edge TMAO sketch with seven nodes/seven edges separating TorCA terminal biochemistry from measured anaerobic mixed-metabolism growth and torCAD transcription. Corrected cellulase GO0008810 to cytochrome-c-linked reductase activity GO0050626 and the shared C-terminal domain IPR041954 to complex GO1904852. Updated two reviewed K-12 protein references using direct primary citations and selected peptide matches, with engineered-construct limitations. Qualified the pressure-associated overview evidence after checking the condition-dependent supplementary results. Native genetic necessity, membrane electron transfer, energetic coupling and a direct pressure-adaptation mechanism remain unresolved. Inherited identity and PROPOSED status are preserved.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "tmao_respiration_tor_pathway_sketch",
-        "title": "torCAD-encoded TMAO reductase anaerobic respiratory pathway",
-        "description": "Evidence-backed metabolic pathway sketch linking TMAO terminal electron acceptance, torCAD-encoded TMAO reductase catalysis, and trimethylamine formation to TMAO respiration.",
+        "title": "TorCA biochemical reduction and TMAO-dependent bacterial physiology",
+        "description": "Direct terminal-reductase biochemistry is connected through its substrate to measured anaerobic growth and transcription responses, while engineered and native culture contexts remain explicit.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Mechanistic graph backed by DOI:10.1111/1462-2920.12726 and DOI:10.3389/fmicb.2024.1467153; exemplified on tmao_respiration_tor_system with Escherichia coli K-12 (NCBITaxon:83333; UP000000625) TMAO reductase subunits TorA (UniProtKB:P33225) and TorC (UniProtKB:P33226).",
+        "scope_notes": "Panwar2024 engineered soluble TorC/TorAD2 biochemistry supports cytochrome-linked TMA production; Denby2015 MG1655 culture perturbation supports acceptor use, product accumulation, mixed respiratory/fermentative growth and torCAD induction. No direct native tor-gene necessity/rescue, membrane electron-transfer rate, proton/ATP stoichiometry or full TorCA structure is certified. TorA crystallography and crosslink-constrained complex models are distinct; domain motion remains a proposed model. Qiu2024 YLB-09 pressure-associated intracellular metabolites and transcripts do not establish the E. coli protein-to-trait causal link. K-12 protein references are not complete reconstructed experimental constructs.",
         "nodes": [
           {
             "node_id": "tmao_respiration_trait",
@@ -174255,51 +174274,51 @@
             "label": "trimethylamine N-oxide",
             "node_type": "CHEMICAL",
             "grounding": "CHEBI:15724",
-            "description": "Trimethylamine N-oxide (TMAO) serving as the terminal electron acceptor in anaerobic respiratory growth."
+            "description": "TMAO supplied as the electron acceptor in anaerobic culture and purified-enzyme assays. The neutral standard chemical identity is not a claim about a complete charge-balanced reaction."
           },
           {
             "node_id": "tmao_respiration_reductase_activity",
             "label": "trimethylamine-N-oxide reductase (cytochrome c) activity",
             "node_type": "MOLECULAR_FUNCTION",
-            "grounding": "GO:0008810",
-            "description": "Respiratory TMAO reductase activity encoded by the torCAD operon reducing TMAO to trimethylamine."
+            "grounding": "GO:0050626",
+            "description": "Cytochrome-c-linked TMAO reduction to TMA, directly supported by engineered soluble TorC and TorA assays. Menadiol is a soluble quinone analog; intact-cell viologen activity is a different assay. The GO reaction is conventionally written in the opposite direction; the graph follows experimentally measured reduction without asserting proton stoichiometry."
           },
           {
             "node_id": "tmao_respiration_trimethylamine",
             "label": "trimethylamine",
             "node_type": "CHEMICAL",
             "grounding": "CHEBI:18139",
-            "description": "Trimethylamine (TMA) produced by respiratory reduction of TMAO."
+            "description": "TMA measured by extracellular NMR in the culture experiment and by derivatization/GC-MS in the biochemical assay. The standard neutral chemical entity does not specify solution protonation."
           },
           {
             "node_id": "tmao_respiration_tor_system",
             "label": "TMAO reductase TorCA",
             "node_type": "GENE_OR_PROTEIN",
-            "grounding": "InterPro:IPR041954",
+            "grounding": "GO:1904852",
             "gene_symbols": [
               "torC",
               "torA"
             ],
             "operon": "torCAD",
-            "description": "Periplasmic TMAO reductase (TorA) and membrane-anchored pentaheme c-type cytochrome (TorC) encoded by the torCAD operon.",
+            "description": "Taxon-agnostic TorCA terminal reductase system. The two references identify its distinct catalytic TorA and electron-transfer TorC components. Direct biochemical evidence uses engineered soluble TorC and TorA stabilized with TorD; it does not resolve the full membrane-bound architecture or certify the entire construct sequences.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P33225",
                 "protein_label": "Trimethylamine-N-oxide reductase 1",
                 "gene_symbol": "torA",
                 "taxon_id": "NCBITaxon:83333",
-                "taxon_label": "Escherichia coli K-12",
+                "taxon_label": "Escherichia coli (strain K12)",
                 "entry_status": "REVIEWED",
                 "proteome_id": "UP000000625",
-                "retrieved_on": "2026-10-23",
-                "entry_version": 195,
+                "retrieved_on": "2026-12-11",
+                "entry_version": 196,
                 "sequence_version": 2,
-                "role": "TorA is the periplasmic terminal molybdoenzyme subunit encoded by the torCAD operon that reduces TMAO to TMA in Escherichia coli K-12; this accession represents the TorA catalytic subunit.",
+                "role": "K-12 reference TorA, b0997, 848 residues, supplies the catalytic component. Panwar2024 assays TorA with TorD and engineered soluble TorC and measures TMA production. Native UniProt directly indexes that paper and the TorA crystal structure. This reference is not the whole TorCA complex or a complete verified experimental construct.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1111/1462-2920.12726",
-                    "snippet": "TMAO is reduced to TMA by the enzyme TMAO reductase, encoded by the torCAD operon",
-                    "notes": "Denby et al. characterize the Escherichia coli K-12 torCAD-encoded TMAO reductase that reduces TMAO to TMA."
+                    "reference": "DOI:10.3390/ijms252413331",
+                    "snippet": "TorA activity",
+                    "notes": "Native reviewed K-12 UniProt metadata directly cites PMID39769096 and matches the named protein and selected study crosslink peptides. The paper searches a K-12 proteome supplemented with modified construct sequences. Whole historical stocks, exact construct boundaries and all residue-numbering conventions are not certified."
                   }
                 ]
               },
@@ -174308,22 +174327,38 @@
                 "protein_label": "Cytochrome c-type protein TorC",
                 "gene_symbol": "torC",
                 "taxon_id": "NCBITaxon:83333",
-                "taxon_label": "Escherichia coli K-12",
+                "taxon_label": "Escherichia coli (strain K12)",
                 "entry_status": "REVIEWED",
                 "proteome_id": "UP000000625",
-                "retrieved_on": "2026-10-23",
-                "entry_version": 196,
+                "retrieved_on": "2026-12-11",
+                "entry_version": 197,
                 "sequence_version": 3,
-                "role": "TorC is the membrane-anchored pentaheme c-type cytochrome electron-transfer subunit encoded by the torCAD operon in Escherichia coli K-12; this accession represents the TorC cytochrome subunit.",
+                "role": "K-12 reference TorC, b0996, 390 residues, identifies the pentaheme electron-transfer component. Panwar2024 uses a truncated, PelB-targeted, His-tagged soluble derivative with partial heme occupancy. This is not evidence for autonomous TorC TMAO catalysis or an experimentally resolved membrane-complex structure.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1111/1462-2920.12726",
-                    "snippet": "TMAO is reduced to TMA by the enzyme TMAO reductase, encoded by the torCAD operon",
-                    "notes": "Denby et al. characterize the Escherichia coli K-12 torCAD operon encoding the TorCA TMAO reductase system."
+                    "reference": "DOI:10.3390/ijms252413331",
+                    "snippet": "soluble TorC",
+                    "notes": "Native reviewed K-12 UniProt metadata directly cites PMID39769096 and matches the named protein and selected study crosslink peptides. The paper searches a K-12 proteome supplemented with modified construct sequences. Whole historical stocks, exact construct boundaries and all residue-numbering conventions are not certified."
                   }
                 ]
               }
             ]
+          },
+          {
+            "node_id": "tmao_respiration_mixed_growth",
+            "label": "TMAO-supported mixed respiratory and fermentative growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is the measured MG1655 chemostat response in a mixed metabolic condition, not a generic electron-transport-chain term or direct ATP synthesis measurement.",
+            "description": "After TMAO addition to anaerobic glucose-limited MG1655 cultures, extracellular TMA appears and steady-state biomass increases. Fermentation continues; energetic yields in the paper are calculations, not direct ATP or proton-flux measurements."
+          },
+          {
+            "node_id": "tmao_respiration_torcad_expression",
+            "label": "TMAO-induced torCAD transcription",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This context-specific transcriptional response is directly measured; a particular sensor phosphorylation sequence is not established by the selected culture experiment.",
+            "description": "The torCAD transcript rises after TMAO addition in MG1655. TorA Western blots and intact-cell artificial-donor activity are accompanying readouts; inferred transcription-factor activity is not a direct regulator intervention."
           }
         ],
         "edges": [
@@ -174332,40 +174367,12 @@
             "predicate": "has electron acceptor",
             "predicate_id": "METPO:2007702",
             "object": "tmao_respiration_tmao",
-            "description": "Trimethylamine N-oxide (TMAO) serves as the terminal electron acceptor in anaerobic respiratory growth.",
+            "description": "TMAO is the terminal acceptor in the represented anaerobic respiratory context.",
             "evidence": [
               {
                 "reference": "DOI:10.1111/1462-2920.12726",
-                "snippet": "anaerobic respiratory growth with trimethylamine-N-oxide (TMAO) as the terminal electron acceptor",
-                "notes": "Denby et al. describe anaerobic respiratory growth with trimethylamine-N-oxide (TMAO) as the terminal electron acceptor."
-              }
-            ]
-          },
-          {
-            "subject": "tmao_respiration_reductase_activity",
-            "predicate": "has output",
-            "predicate_id": "RO:0002234",
-            "object": "tmao_respiration_trimethylamine",
-            "description": "TMAO reductase encoded by the torCAD operon reduces TMAO to trimethylamine (TMA).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1111/1462-2920.12726",
-                "snippet": "TMAO is reduced to TMA by the enzyme TMAO reductase, encoded by the torCAD operon",
-                "notes": "Denby et al. state that TMAO is reduced to TMA by the enzyme TMAO reductase, encoded by the torCAD operon."
-              }
-            ]
-          },
-          {
-            "subject": "tmao_respiration_reductase_activity",
-            "predicate": "confers",
-            "predicate_id": "METPO:2007700",
-            "object": "tmao_respiration_trait",
-            "description": "Respiratory TMAO reduction confers the trimethylamine N-oxide respiration energy-metabolism mode.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2024.1467153",
-                "snippet": "switching from aerobic intracellular energy metabolism to trimethylamine N-oxide respiration",
-                "notes": "Qiu and Tang describe switching from aerobic intracellular energy metabolism to trimethylamine N-oxide respiration."
+                "snippet": "TMAO as the electron acceptor",
+                "notes": "Denby2015 Results and Methods: MG1655 glucose-limited continuous culture, 37 degrees C, pH6.9 and nitrogen/carbon-dioxide sparging. TMAO addition to culture and feed produces a mixed respiratory/fermentative state, not a purely respiratory culture."
               }
             ]
           },
@@ -174374,12 +174381,82 @@
             "predicate": "enables",
             "predicate_id": "RO:0002327",
             "object": "tmao_respiration_reductase_activity",
-            "description": "The torCAD-encoded TorCA TMAO reductase system enables respiratory TMAO reductase activity.",
+            "description": "The TorCA terminal system enables cytochrome-linked TMAO reduction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/ijms252413331",
+                "snippet": "reduction of TMAO by TorA occurs via soluble TorC",
+                "notes": "Panwar2024 Results2.4, Table2 and Methods4.3: purified TorA with TorD and engineered soluble TorC converts TMAO to TMA using menadiol. This functional system is distinct from a native membrane preparation; concentration/kinetic reporting differences and incomplete TorC heme occupancy prevent precise native-rate extrapolation."
+              }
+            ]
+          },
+          {
+            "subject": "tmao_respiration_reductase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "tmao_respiration_tmao",
+            "description": "The terminal reductase reaction consumes TMAO.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/ijms252413331",
+                "snippet": "reduction of TMAO",
+                "notes": "The anaerobic biochemical assay supplies TMAO and quantifies the derivatized TMA product. Menadiol is a soluble menaquinone analog. Reduced TorC is reoxidized with TorA plus TMAO, whereas TMAO alone does not change its spectrum; the supplemental trace is assessed separately from the main-text report."
+              }
+            ]
+          },
+          {
+            "subject": "tmao_respiration_reductase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "tmao_respiration_trimethylamine",
+            "description": "TMA is the measured product of the biochemical reduction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/ijms252413331",
+                "snippet": "produced TMA",
+                "notes": "GC-MS detects the derivatized TMA fragment with an internal standard and a calibration series. Viologen comparison assays instead monitor donor oxidation. The graph asserts the measured product identity and direction, not a closed physiological mass, proton or ATP balance."
+              }
+            ]
+          },
+          {
+            "subject": "tmao_respiration_tmao",
+            "predicate": "positively regulates",
+            "predicate_id": "RO:0002213",
+            "object": "tmao_respiration_mixed_growth",
+            "description": "TMAO addition increases biomass in the tested anaerobic mixed-metabolism culture.",
             "evidence": [
               {
                 "reference": "DOI:10.1111/1462-2920.12726",
-                "snippet": "the induction of torCAD, but not genes encoding alternative TMAO reductases",
-                "notes": "Denby et al. show that anaerobic respiratory growth on TMAO specifically induces the torCAD operon encoding the TorCA TMAO reductase system."
+                "snippet": "an increase in biomass",
+                "notes": "Denby2015 Table1: extracellular NMR tracks TMAO loss and TMA formation, while steady-state dry biomass rises in three biological replicates. The culture remains fermentative as well as respiratory. No torA/torC deletion or direct energetic measurement is included in this experiment."
+              }
+            ]
+          },
+          {
+            "subject": "tmao_respiration_mixed_growth",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "tmao_respiration_trait",
+            "description": "The controlled culture response exemplifies the organismal respiration trait.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1462-2920.12726",
+                "snippet": "TMAO\u2010respiratory/fermentative steady state",
+                "notes": "Biomass, acceptor depletion and product formation jointly support the physiological interpretation. This does not prove that the assayed protein module alone is sufficient for growth, or establish the paper\u2019s calculated ATP yield as a measured quantity."
+              }
+            ]
+          },
+          {
+            "subject": "tmao_respiration_tmao",
+            "predicate": "positively regulates",
+            "predicate_id": "RO:0002213",
+            "object": "tmao_respiration_torcad_expression",
+            "description": "TMAO supplementation induces torCAD transcription under the tested anaerobic conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1462-2920.12726",
+                "snippet": "the torCAD (TMAO reductase) operon was induced",
+                "notes": "Denby2015 Table2 and Figure3: transcript abundance rises rapidly, with accompanying TorA protein and intact-cell viologen activity changes. A causal TorTSR phosphorylation sequence, quinone-pool redox change and inferred regulator network are not independently established by these measurements."
               }
             ]
           }

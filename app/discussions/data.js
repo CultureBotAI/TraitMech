@@ -10447,6 +10447,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/trimethylamine_n_oxide_respiration.html#trimethylamine-n-oxide-respiration-protein-example-gap"
  },
  {
+  "discussion_id": "tmao-native-coupling-and-pressure-causality-gap",
+  "prompt": "Establish native TorCA genetic necessity, membrane electron transfer and energy coupling, and test the proposed pressure-adaptation role directly.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "trimethylamine N-oxide respiration",
+  "source_id": "traitmech:000199",
+  "source_file": "trimethylamine_n_oxide_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#tmao_respiration_tor_pathway_sketch"
+  ],
+  "rationale": "The selected culture perturbation and purified engineered-system experiments support complementary physiological and biochemical claims. Their linkage does not prove module-only growth sufficiency, native energetic stoichiometry or the predicted TorC domain motion. YLB-09 pressure-associated omics require TMA product, growth and genetic intervention evidence before a causal survival mechanism is assigned.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/trimethylamine_n_oxide_respiration.html#tmao-native-coupling-and-pressure-causality-gap"
+ },
+ {
   "discussion_id": "akinete-exact-xref-gap",
   "prompt": "Resolve exact external ontology xrefs for the cyanobacterial akinete morphology trait.",
   "kind": "CURATION_TODO",
@@ -19218,8 +19237,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 963,
- "total_knowledge_gaps": 618,
+ "total_discussions": 964,
+ "total_knowledge_gaps": 619,
  "total_source_entries": 661,
  "kinds": [
   "CONTROVERSY",
