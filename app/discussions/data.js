@@ -18809,12 +18809,31 @@ window.searchData = [
   "source_id": "traitmech:000587",
   "source_file": "photokinesis.yaml",
   "attaches_to": [],
-  "rationale": "Qualified experimental observations are retained without canonical taxa pending independent CE2205 lineage verification or a fully inspected algal strain source. Collection provenance alone does not establish unperturbed natural ancestry. Mechanism discussion in the sources does not establish one universal receptor, and the algal abstract only suggests rhodopsin participation. A mechanistic graph is deferred pending source-backed causal edges and eligible taxon-paired protein examples. Do not borrow the generic motile graph or use NONMECHANISTIC to bypass this gap.",
+  "rationale": "A conditional recombinant proteorhodopsin mechanism and a distinct native AJ10 light-speed exemplar are now represented. The reviewed EBAC31A08 reference supports pump function, not donor-organism locomotion or exact identity to the Walter construct. CE2205 natural-isolation history and algal strain details remain unresolved. AJ10 CyaA lacks an authenticated exact protein reference in the inspected sources; the empty AJ10 UniProt query is a query-specific gap, not global absence. No generic motile graph or nonmechanistic bypass is used.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/photokinesis.html#photokinesis-strain-and-mechanism-grounding"
+ },
+ {
+  "discussion_id": "photokinesis-alternative-mechanisms-and-assay-limits",
+  "prompt": "Resolve native protein identities and alternative energy/signaling routes without mixing experimental systems.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photokinesis",
+  "source_id": "traitmech:000587",
+  "source_file": "photokinesis.yaml",
+  "attaches_to": [
+   "causal_graphs#photokinesis_proteorhodopsin_motor_support"
+  ],
+  "rationale": "AJ10 genetics and cAMP complementation support a signaling route, but the exact CyaA sequence, SI procedures, flavin identity and downstream antiporter remain unresolved here. A recovery half-time differs between the Xu prose and Figure 4 caption, so no value is selected. The algal abstract only suggests rhodopsin participation. The Streif archaeal abstract supports ATP dependence while leaving direct ATP drive versus an ATP-generated nonproton gradient open; the earlier Staudinger dissertation is not the completed experiment. The Walter supplement/raw trajectories are uninspected, and the single illustrated swimming track is not population replication.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photokinesis.html#photokinesis-alternative-mechanisms-and-assay-limits"
  },
  {
   "discussion_id": "photolithoautotrophic-donor-carbon-and-regulation-limits",
@@ -20348,8 +20367,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1022,
- "total_knowledge_gaps": 677,
+ "total_discussions": 1023,
+ "total_knowledge_gaps": 678,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
