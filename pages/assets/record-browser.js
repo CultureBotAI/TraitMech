@@ -11,13 +11,35 @@
   var empty = document.getElementById('record-empty');
   var panel = document.getElementById('content-filters');
   var profile = document.getElementById('content-profile');
-  var content = panel && profile && window.MechContentFacets &&
-    window.MechContentFacets.create(JSON.parse(profile.textContent));
-  var controls = content ? Array.from(panel.querySelectorAll('[data-content-filter]')) : [];
-  var labels = content ? JSON.parse(panel.dataset.stateLabels) : {};
-  if (panel && !content) {
-    panel.hidden = true;
-    document.getElementById('content-unavailable').hidden = false;
+  var declaredKeys = ((form.dataset && form.dataset.contentKeys) || '').split(' ').filter(Boolean);
+  var states = ['present', 'missing', 'unassessed', 'inapplicable'];
+  var content = null, controls = [], labels = {};
+  if (panel && profile && window.MechContentFacets) {
+    try {
+      var settings = JSON.parse(profile.textContent);
+      var candidate = window.MechContentFacets.create(settings);
+      var nativeControls = Array.from(panel.querySelectorAll('[data-content-filter]'));
+      if (settings.features.length !== declaredKeys.length ||
+          nativeControls.length !== declaredKeys.length ||
+          !declaredKeys.every(function (key, i) {
+            return settings.features[i].key === key && nativeControls[i].dataset.contentFilter === key &&
+              nativeControls[i].name === 'content-' + key;
+          })) throw new Error('Incomplete record-content controls');
+      var nativeLabels = JSON.parse(panel.dataset.stateLabels);
+      if (!states.every(function (state) { return typeof nativeLabels[state] === 'string'; })) {
+        throw new Error('Incomplete record-content state labels');
+      }
+      candidate.counts(Array.from(document.querySelectorAll('#record-table tbody tr'),
+        function (row) { return row.dataset.contentVector; }));
+      content = candidate;
+      controls = nativeControls;
+      labels = nativeLabels;
+    } catch (_) { /* Native search remains usable when the optional bundle is unavailable. */ }
+  }
+  if (declaredKeys.length && !content) {
+    if (panel) panel.hidden = true;
+    var notice = document.getElementById('content-unavailable');
+    if (notice) notice.hidden = false;
   }
   var tbody = document.querySelector ? document.querySelector('#record-table tbody') : null;
   var records = Array.from(document.querySelectorAll('#record-table tbody tr')).map(function (row, idx) {
@@ -64,6 +86,15 @@
   function apply() {
     sortRecords();
     var term = query.value.trim().toLowerCase();
+    if (!content && declaredKeys.length) {
+      var params = new URLSearchParams(window.location.search);
+      if (declaredKeys.some(function (key) { return states.includes(params.get('content-' + key)); })) {
+        records.forEach(function (record) { record.row.hidden = true; });
+        count.textContent = 'Results unavailable for the selected record content. Clear filters to browse.';
+        empty.hidden = true;
+        return;
+      }
+    }
     var matchesContent = content && content.matching(Object.fromEntries(
       controls.map(function (control) { return [control.dataset.contentFilter, control.value]; })
     ));
@@ -116,11 +147,9 @@
   window.addEventListener('pageshow', restore);
   // Native reset restores controls after the event has been dispatched.
   function clearUnavailableContent() {
-    if (!panel || content) return;
+    if (content || !declaredKeys.length) return;
     var url = new URL(window.location.href);
-    panel.querySelectorAll('[data-content-filter]').forEach(function (control) {
-      url.searchParams.delete(control.name);
-    });
+    declaredKeys.forEach(function (key) { url.searchParams.delete('content-' + key); });
     history.replaceState(null, '', url);
   }
   form.addEventListener('reset', function () {
