@@ -62,3 +62,5 @@ claimed. No paid research, delegation or protected-record edits were performed.
 Guarded curation, both histories, maintained regeneration, source-commit QC and
 the native structured self-review supply the change and validation trail. The
 source manifest records exact checked objects, excerpt locators and access limits.
+
+Full repository QC subsequently caught an unsupported bare discussion anchor. A separate guarded correction and append-only history remove that anchor while retaining the three graph anchors and all scientific content. Affected outputs are regenerated and exact-source QC is rerun before final review.

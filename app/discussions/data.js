@@ -10249,7 +10249,6 @@ window.searchData = [
   "source_id": "METPO:1000060",
   "source_file": "metabolism.yaml",
   "attaches_to": [
-   "definition",
    "causal_graphs#metabolism_substrate_to_growth",
    "causal_graphs#metabolism_direct_phosphoryl_transfer",
    "causal_graphs#metabolism_cyanophycin_polymer_biosynthesis"
