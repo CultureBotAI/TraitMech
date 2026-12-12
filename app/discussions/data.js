@@ -9835,6 +9835,26 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/ethanol_fermentation.html#ethanol-isoform-and-flux-boundaries"
  },
  {
+  "discussion_id": "fermentation-lineage-and-energy-route-boundaries",
+  "prompt": "Resolve additional fermentation lineages, complete organism-specific redox/energy balances and the prior clostridial ferredoxin and ion-gradient branches.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Fermentation",
+  "source_id": "METPO:1002005",
+  "source_file": "fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#fermentation_redox_energy",
+   "causal_graphs#fermentation_lactococcal_nad_regeneration"
+  ],
+  "rationale": "The two graphs cover specific E. coli energy and MG1363 redox mechanisms. They do not establish one universal pathway, complete ATP yield or exclusive enzyme necessity. Older generic PFOR/FNOR, bifurcation and ion-gradient edges are replaced by explicitly supported reactions; their removal is not evidence of biological absence. The retained ATCC824 canonical PFOR example and its earlier sequence claim require separate current source and accession review before a new clostridial graph is added. Definition, hierarchy, canonical examples and older record-level overview evidence are preserved as existing context rather than newly verified claims.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/fermentation.html#fermentation-lineage-and-energy-route-boundaries"
+ },
+ {
   "discussion_id": "fh2-carrier-and-physiological-boundaries",
   "prompt": "Resolve internal HydABC electron transfer, exact experimental ferredoxin identity, distinct coculture hydrogen versus formate flux, and pressure/pH effects across additional fermenters.",
   "kind": "KNOWLEDGE_GAP",
@@ -19598,9 +19618,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 983,
- "total_knowledge_gaps": 638,
- "total_source_entries": 673,
+ "total_discussions": 984,
+ "total_knowledge_gaps": 639,
+ "total_source_entries": 674,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
