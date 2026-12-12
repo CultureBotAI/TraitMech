@@ -9002,6 +9002,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/acetoclastic_methanogenesis.html#acetoclastic-methanogenesis-causal-graph-source-gap"
  },
  {
+  "discussion_id": "acetogenesis-primary-chemistry-and-physiology-boundaries",
+  "prompt": "Extend the summarized bacterial branches with organism-matched primary evidence for cofactor coupling, carrier-state identities and energetic variants.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Acetogenesis",
+  "source_id": "METPO:1000845",
+  "source_file": "acetogenesis.yaml",
+  "attaches_to": [
+   "causal_graphs#acetogenesis_wood_ljungdahl"
+  ],
+  "rationale": "The selected primary evidence separates forward ACS product formation from recombinant exchange assays. The review supports the pathway context but its tentative energy-coupling and gene assignments are not converted into established mechanism. Whole carrier structures, exact historical sequences, uninspected figure pixels and complete product/energy balances remain unresolved. The preserved definition has broader scope than this representative bacterial graph. The A. woodii Rnf physiology is a separate strain-specific evidence layer, not a universal acetogen architecture.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/acetogenesis.html#acetogenesis-primary-chemistry-and-physiology-boundaries"
+ },
+ {
   "discussion_id": "acetone-butanol-ethanol-fermentation-xref-gap",
   "prompt": "Resolve an exact external ontology class for acetone-butanol-ethanol fermentation before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -10024,6 +10043,25 @@ window.searchData = [
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/metabolism/fumarate_respiration.html#fumarate-native-energy-and-flux-gap"
+ },
+ {
+  "discussion_id": "homoacetogenesis-primary-chemistry-and-physiology-boundaries",
+  "prompt": "Extend the summarized bacterial branches with organism-matched primary evidence for cofactor coupling, carrier-state identities and energetic variants.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Homoacetogenesis",
+  "source_id": "METPO:1000846",
+  "source_file": "homoacetogenesis.yaml",
+  "attaches_to": [
+   "causal_graphs#homoacetogenesis_wood_ljungdahl_acetate"
+  ],
+  "rationale": "The selected primary evidence separates forward ACS product formation from recombinant exchange assays. The review supports the pathway context but its tentative energy-coupling and gene assignments are not converted into established mechanism. Whole carrier structures, exact historical sequences, uninspected figure pixels and complete product/energy balances remain unresolved. The preserved definition has broader scope than this representative bacterial graph. The A. woodii Rnf physiology is a separate strain-specific evidence layer, not a universal acetogen architecture. The 2019 author abstract alone does not establish universal acetate exclusivity. The exemplar citation now points to the directly inspected 2018 conditional experiment rather than the historically restored 2012 reference; that does not invalidate the older publication.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/homoacetogenesis.html#homoacetogenesis-primary-chemistry-and-physiology-boundaries"
  },
  {
   "discussion_id": "hydrocarbon-degradation-causal-graph-source-gap",
@@ -11057,6 +11095,25 @@ window.searchData = [
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/metabolism/trimethylamine_n_oxide_respiration.html#tmao-native-coupling-and-pressure-causality-gap"
+ },
+ {
+  "discussion_id": "wood-ljungdahl-pathway-primary-chemistry-and-physiology-boundaries",
+  "prompt": "Extend the summarized bacterial branches with organism-matched primary evidence for cofactor coupling, carrier-state identities and energetic variants.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Wood-Ljungdahl pathway",
+  "source_id": "traitmech:000022",
+  "source_file": "wood_ljungdahl_pathway.yaml",
+  "attaches_to": [
+   "causal_graphs#wood_ljungdahl_reductive_acetyl_coa"
+  ],
+  "rationale": "The selected primary evidence separates forward ACS product formation from recombinant exchange assays. The review supports the pathway context but its tentative energy-coupling and gene assignments are not converted into established mechanism. Whole carrier structures, exact historical sequences, uninspected figure pixels and complete product/energy balances remain unresolved. The preserved definition has broader scope than this representative bacterial graph. The exemplar now uses the inspected review instead of treating the previously linked genome paper as newly authenticated.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/wood_ljungdahl_pathway.html#wood-ljungdahl-pathway-primary-chemistry-and-physiology-boundaries"
  },
  {
   "discussion_id": "akinete-exact-xref-gap",
@@ -19830,9 +19887,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 995,
- "total_knowledge_gaps": 650,
- "total_source_entries": 682,
+ "total_discussions": 998,
+ "total_knowledge_gaps": 653,
+ "total_source_entries": 685,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
