@@ -9426,6 +9426,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/butyric_acid_fermentation.html#butyric-acid-fermentation-protein-example-gap"
  },
  {
+  "discussion_id": "butyrate-route-and-energy-boundaries",
+  "prompt": "Resolve upstream butyryl-CoA synthesis, alternative terminal routes and direct energy coupling in additional butyrate-producing strains.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "butyric acid fermentation",
+  "source_id": "traitmech:000179",
+  "source_file": "butyric_acid_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#butyric_acid_fermentation_pathway_sketch"
+  ],
+  "rationale": "The supported Roseburia terminal transfer reaction and culture phenotype do not establish complete flux, ATP yield, pathway exclusivity or a Clostridium tyrobutyricum mechanism. Earlier resolved discussions describe historical work but do not close these broader scientific questions. Direct mutant/flux evidence and separately matched enzyme examples are needed for further branches.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/butyric_acid_fermentation.html#butyrate-route-and-energy-boundaries"
+ },
+ {
   "discussion_id": "chlorate-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level chlorate respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19637,8 +19656,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 985,
- "total_knowledge_gaps": 640,
+ "total_discussions": 986,
+ "total_knowledge_gaps": 641,
  "total_source_entries": 675,
  "kinds": [
   "CONTROVERSY",

@@ -145946,8 +145946,13 @@
       },
       {
         "reference": "DOI:10.1099/mic.0.28412-0",
-        "snippet": "A novel CoA-transferase gene is described from the colonic bacterium Roseburia sp. A2-183, with similarity to acetyl-CoA hydrolase as well as 4-hydroxybutyrate CoA-transferase sequences. The gene product, overexpressed in an Escherichia coli lysate, showed activity with butyryl-CoA and to a lesser degree propionyl-CoA in the presence of acetate.",
-        "notes": "Charrier et al. identify and biochemically characterize the Roseburia sp. (Roseburia hominis) A2-183 butyryl-CoA:acetate CoA-transferase (UniProtKB:G2SYC0) catalyzing the terminal step of butyrate synthesis."
+        "snippet": "CoA-transferase activity",
+        "notes": "Charrier2006 compares partially purified Roseburia A2-183 enzyme with a C-terminal His-tagged product made in an E. coli cell-free expression system. A citrate-synthase-coupled acetyl-CoA readout supports the terminal butyryl-CoA/acetate transfer reaction. Current G2SYC0 is the matched sequence reference; butyrate production, ATP yield and complete culture flux were not directly measured by this enzyme assay."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.68.10.5186-5190.2002",
+        "snippet": "fermentation patterns",
+        "notes": "Duncan2002 measures culture substrate/product patterns and, separately, extract activities in Roseburia A2-183 and other fecal isolates. Glucose-fed cultures consume acetate and produce butyrate. Media, collection times and replicate definitions differ between culture and enzyme experiments; theoretical CO2 is used in the reported carbon recovery."
       }
     ],
     "canonical_examples": [
@@ -145960,7 +145965,7 @@
       {
         "taxon_id": "NCBITaxon:585394",
         "taxon_label": "Roseburia hominis (strain DSM 16839 / JCM 17582 / NCIMB 14029 / A2-183)",
-        "note": "Charrier et al. cloned and biochemically characterized the butyryl-CoA:acetate CoA-transferase (RHOM_13820; UniProtKB:G2SYC0) catalyzing the terminal step of butyrate formation from butyryl-CoA and acetate in the human colonic anaerobe Roseburia sp. (Roseburia hominis) A2-183.",
+        "note": "Roseburia A2-183/NCIMB14029 supplies the partially purified native enzyme and cloned AY796317 gene used by Charrier2006. Current G2SYC0/RHOM_13820 is a matched strain and gene reference, distinct from the recombinant C-terminal His-tagged preparation. Separate Duncan2002 culture measurements support acetate-consuming butyrate fermentation; no complete energy-conservation pathway is inferred from the enzyme assay.",
         "reference": "DOI:10.1099/mic.0.28412-0"
       }
     ],
@@ -146017,6 +146022,18 @@
         ],
         "resolved_date": "2026-11-04",
         "resolution_note": "Added canonical_examples entry Roseburia hominis A2-183 (NCBITaxon:585394; DOI:10.1099/mic.0.28412-0) and promoted butyric_acid_fermentation_pathway_sketch to MECHANISTIC by adding InterPro:IPR023990-grounded GENE_OR_PROTEIN node butyryl_coa_acetate_coa_transferase with reviewed Swiss-Prot protein_examples UniProtKB:G2SYC0 (RHOM_13820; UP000008178) backed by DOI:10.1099/mic.0.28412-0 (whereas species-level Clostridium tyrobutyricum NCBITaxon:1519 lacks a UniProtKB cat1/ptb/buk entry)."
+      },
+      {
+        "discussion_id": "butyrate-route-and-energy-boundaries",
+        "status": "OPEN",
+        "kind": "KNOWLEDGE_GAP",
+        "posed_by": "codex",
+        "posed_date": "2026-12-11",
+        "prompt": "Resolve upstream butyryl-CoA synthesis, alternative terminal routes and direct energy coupling in additional butyrate-producing strains.",
+        "rationale": "The supported Roseburia terminal transfer reaction and culture phenotype do not establish complete flux, ATP yield, pathway exclusivity or a Clostridium tyrobutyricum mechanism. Earlier resolved discussions describe historical work but do not close these broader scientific questions. Direct mutant/flux evidence and separately matched enzyme examples are needed for further branches.",
+        "attaches_to": [
+          "causal_graphs#butyric_acid_fermentation_pathway_sketch"
+        ]
       }
     ],
     "curation_history": [
@@ -146047,47 +146064,71 @@
         "action": "CURATE_PROTEIN_TAXON_EXAMPLE",
         "changes": "Added Roseburia hominis A2-183 (NCBITaxon:585394; DOI:10.1099/mic.0.28412-0) canonical example; promoted butyric_acid_fermentation_pathway_sketch to MECHANISTIC; added InterPro:IPR023990-grounded GENE_OR_PROTEIN node butyryl_coa_acetate_coa_transferase with reviewed protein_examples UniProtKB:G2SYC0 (RHOM_13820) backed by DOI:10.1099/mic.0.28412-0; resolved butyric-acid-fermentation-protein-example-gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T01:03:48Z",
+        "curator": "codex",
+        "action": "CURATE_BUTYRIC_REACTION_BOUNDARIES",
+        "changes": "Rebuilt the butyric-acid fermentation graph as nine nodes and ten edges separating the Roseburia CoA-transferase family, broad acetate CoA-transferase activity and balanced butyryl-CoA/acetate to butyrate/acetyl-CoA chemistry. Added a distinct glucose-fed, acetate-consuming culture branch from Duncan2002; no direct ATP production or free CoA release is assigned to the transfer. Refreshed the G2SYC0 reference with native gene/strain/sequence metadata while distinguishing partial native purification, peptide coverage and the tagged recombinant preparation. Replaced the long Charrier record excerpt, added Duncan evidence, qualified the Roseburia canonical note and added an OPEN discussion for upstream energy coupling and alternative routes. Preserved definition, hierarchy, PROPOSED mapping status, prior graph ID, other canonical context and historical resolved discussions. Family members can also participate in butyrate oxidation; primary assays define the selected forward route. The coupled enzyme assay detects acetyl-CoA, while separate cultures quantify butyrate; theoretical carbon recovery and enzyme non-detection are not complete flux or genetic-absence evidence. Ten original sources are locally verified with pending publication receipts. No paid research or independent scientific sign-off is claimed.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "butyric_acid_fermentation_pathway_sketch",
-        "title": "Clostridial butyrate biosynthesis via butyryl-CoA:acetate CoA-transferase and fermentative butyric acid production",
-        "description": "Evidence-backed metabolic mechanism sketch linking terminal butyryl-CoA:acetate CoA-transferase activity and clostridial butyrate biosynthesis to the butyric acid fermentation phenotype.",
+        "title": "Roseburia terminal CoA transfer and butyrate-producing cultures",
+        "description": "A source-bounded butyryl-CoA/acetate reaction with both products and a separate glucose-fed, acetate-consuming culture branch.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Mechanistic graph backed by DOI:10.1111/j.1574-6968.2009.01514.x, DOI:10.1111/1751-7915.12304, and DOI:10.1099/mic.0.28412-0; exemplified on butyryl_coa_acetate_coa_transferase with Roseburia hominis A2-183 (NCBITaxon:585394; UP000008178) butyryl-CoA:acetate CoA-transferase (UniProtKB:G2SYC0).",
+        "scope_notes": "The selected route combines Roseburia A2-183/NCIMB14029 enzyme characterization with separate culture and extract measurements. Native partially purified protein, recombinant C-terminal His-tagged preparation and current G2SYC0 sequence reference are distinct evidence objects. Coupled acetyl-CoA detection supports the assigned transfer reaction; direct culture butyrate measurements come from Duncan2002. The graph does not infer ATP synthesis by this transfer step, free CoA release, complete upstream butyryl-CoA synthesis, an obligatory kinase absence, host-health effects or a Clostridium tyrobutyricum-specific energy mechanism. Older overview/Clostridium evidence and historical resolved discussions are preserved as prior context, not newly validated whole pathways.",
         "nodes": [
           {
             "node_id": "butyric_acid_fermentation_trait",
             "label": "butyric acid fermentation",
             "node_type": "TRAIT",
             "grounding": "traitmech:000179",
-            "description": "Fermentation phenotype in which anaerobic bacteria convert organic substrates to butyric acid/butyrate as a major reduced end product."
+            "description": "Fermentation with butyrate as a major reduced product. The selected mechanism is a Roseburia A2-183 terminal CoA-transfer route and its separate culture context."
           },
           {
-            "node_id": "butyric_acid_fermentation_butyrate_biosynthesis",
-            "label": "butyrate biosynthetic process",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0046358",
-            "description": "Central clostridial butyrate biosynthetic process coupled to energy generation via substrate-level phosphorylation and proton gradients."
+            "node_id": "butyryl_coa",
+            "label": "butyryl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:57371",
+            "description": "Reference substrate or product for the selected terminal reaction or culture branch. Chemical identity does not imply a measured intracellular pool, membrane flux or complete carbon allocation."
           },
           {
-            "node_id": "butyric_acid_fermentation_coa_transferase",
-            "label": "acetate CoA-transferase activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "grounding": "GO:0008775",
-            "description": "Butyryl-CoA:acetate CoA-transferase catalytic activity performing the terminal step in clostridial butyrate synthesis."
+            "node_id": "acetate",
+            "label": "acetate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:30089",
+            "description": "Reference substrate or product for the selected terminal reaction or culture branch. Chemical identity does not imply a measured intracellular pool, membrane flux or complete carbon allocation."
+          },
+          {
+            "node_id": "acetyl_coa",
+            "label": "acetyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:57288",
+            "description": "Reference substrate or product for the selected terminal reaction or culture branch. Chemical identity does not imply a measured intracellular pool, membrane flux or complete carbon allocation."
+          },
+          {
+            "node_id": "butyrate",
+            "label": "butyrate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:17968",
+            "description": "Reference substrate or product for the selected terminal reaction or culture branch. Chemical identity does not imply a measured intracellular pool, membrane flux or complete carbon allocation."
+          },
+          {
+            "node_id": "glucose",
+            "label": "glucose",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:17234",
+            "description": "Reference substrate or product for the selected terminal reaction or culture branch. Chemical identity does not imply a measured intracellular pool, membrane flux or complete carbon allocation."
           },
           {
             "node_id": "butyryl_coa_acetate_coa_transferase",
             "label": "butyryl-CoA:acetate CoA-transferase",
             "node_type": "GENE_OR_PROTEIN",
             "grounding": "InterPro:IPR023990",
-            "gene_symbols": [
-              "but",
-              "cat1"
-            ],
-            "description": "Butyryl-CoA:acetate CoA-transferase (EC 2.8.3.8 / 2.8.3.-; InterPro:IPR023990) that transfers the CoA moiety from butyryl-CoA to exogenous acetate, releasing butyrate and generating acetyl-CoA during the terminal step of anaerobic butyric acid fermentation.",
+            "description": "Taxon-agnostic butyryl-CoA:acetate CoA-transferase family, exemplified by the checked Roseburia A2-183 reference. Family identity is distinct from generic acetate CoA-transferase activity and from other CoA-transferase families.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:G2SYC0",
@@ -146097,61 +146138,172 @@
                 "taxon_label": "Roseburia hominis (strain DSM 16839 / JCM 17582 / NCIMB 14029 / A2-183)",
                 "entry_status": "REVIEWED",
                 "proteome_id": "UP000008178",
-                "retrieved_on": "2026-11-04",
+                "retrieved_on": "2026-12-11",
                 "entry_version": 62,
                 "sequence_version": 1,
-                "role": "Catalyzes the terminal CoA-transfer step of butyric acid fermentation in Roseburia hominis A2-183, converting butyryl-CoA and acetate into butyrate and acetyl-CoA.",
+                "role": "Reviewed A2-183 RHOM_13820 reference linked to the primary AY796317/AAX19660.1 sequence and 446-residue enzyme. Partial native peptide evidence and a tagged recombinant preparation support the reference mapping and activity; complete historical construct equality and exclusive in vivo flux are not claimed.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1099/mic.0.28412-0",
-                    "snippet": "A novel CoA-transferase gene is described from the colonic bacterium Roseburia sp. A2-183, with similarity to acetyl-CoA hydrolase as well as 4-hydroxybutyrate CoA-transferase sequences. The gene product, overexpressed in an Escherichia coli lysate, showed activity with butyryl-CoA and to a lesser degree propionyl-CoA in the presence of acetate.",
-                    "notes": "Charrier et al. cloned and assayed the Roseburia sp. (Roseburia hominis) A2-183 butyryl-CoA:acetate CoA-transferase (RHOM_13820; UniProtKB:G2SYC0)."
+                    "snippet": "primary sequence",
+                    "notes": "The study identifies AY796317 in Roseburia A2-183/NCIMB14029. Native G2SYC0 links this gene, study, taxon585394 and UP000008178. The original paper distinguishes partially purified endogenous protein, partial peptide coverage and the separately expressed tagged construct."
                   }
                 ]
               }
             ]
+          },
+          {
+            "node_id": "butyric_acid_fermentation_coa_transferase",
+            "label": "acetate CoA-transferase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0008775",
+            "description": "Acetate CoA-transferase activity narrowed here by the primary assay to butyryl-CoA plus acetate yielding butyrate plus acetyl-CoA. This broader activity identity alone does not identify the donor substrate."
+          },
+          {
+            "node_id": "glucose_acetate_to_butyrate",
+            "label": "glucose and acetate utilization with butyrate production",
+            "node_type": "PATHWAY",
+            "description": "Anaerobic Roseburia A2-183 culture branch measured separately from purified-enzyme and cell-extract assays. It records net culture behavior without claiming an exclusive route, complete isotope-resolved carbon flux or ATP yield."
           }
         ],
         "edges": [
-          {
-            "subject": "butyric_acid_fermentation_coa_transferase",
-            "predicate": "causally upstream of",
-            "predicate_id": "RO:0002411",
-            "object": "butyric_acid_fermentation_butyrate_biosynthesis",
-            "description": "Butyryl-CoA:acetate CoA-transferase performs the terminal step in central clostridial butyrate synthesis coupled to energy generation via substrate-level phosphorylation and proton gradients.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1111/j.1574-6968.2009.01514.x",
-                "snippet": "Five different arrangements have been identified for the genes of the central pathway involved in butyrate synthesis, while in most cases butyryl-CoA : acetate CoA-transferase, rather than butyrate kinase, appears to perform the final step in butyrate synthesis. Mechanisms have been proposed recently in non-gut Clostridium spp. whereby butyrate synthesis can result in energy generation via both substrate-level phosphorylation and proton gradients.",
-                "notes": "Louis and Flint report that across five central butyrate-synthesis gene arrangements, butyryl-CoA:acetate CoA-transferase typically catalyzes the final step in butyrate synthesis coupled to energy generation via substrate-level phosphorylation and proton gradients."
-              }
-            ]
-          },
-          {
-            "subject": "butyric_acid_fermentation_butyrate_biosynthesis",
-            "predicate": "confers",
-            "predicate_id": "METPO:2007700",
-            "object": "butyric_acid_fermentation_trait",
-            "description": "Fermentative butyrate biosynthesis in Clostridium tyrobutyricum yields butyric acid with high selectivity and confers the butyric acid fermentation phenotype.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1111/1751-7915.12304",
-                "snippet": "the adapted C. tyrobutyricum strain was characterized by a high yield and selectivity to butyric acid",
-                "notes": "Baroi et al. report that the adapted Clostridium tyrobutyricum strain fermented substrates with high yield and selectivity to butyric acid."
-              }
-            ]
-          },
           {
             "subject": "butyryl_coa_acetate_coa_transferase",
             "predicate": "enables",
             "predicate_id": "RO:0002327",
             "object": "butyric_acid_fermentation_coa_transferase",
-            "description": "Butyryl-CoA:acetate CoA-transferase enables acetate CoA-transferase catalytic activity in the terminal step of fermentative butyrate synthesis.",
+            "description": "The selected protein enables the terminal CoA-transfer activity.",
             "evidence": [
               {
                 "reference": "DOI:10.1099/mic.0.28412-0",
-                "snippet": "A novel CoA-transferase gene is described from the colonic bacterium Roseburia sp. A2-183, with similarity to acetyl-CoA hydrolase as well as 4-hydroxybutyrate CoA-transferase sequences. The gene product, overexpressed in an Escherichia coli lysate, showed activity with butyryl-CoA and to a lesser degree propionyl-CoA in the presence of acetate.",
-                "notes": "Charrier et al. demonstrated butyryl-CoA:acetate CoA-transferase catalytic activity for the cloned Roseburia sp. A2-183 enzyme."
+                "snippet": "recombinant purified enzyme",
+                "notes": "Charrier2006 compares a C-terminal His-tagged recombinant product with partially purified native protein, using a coupled acetyl-CoA assay. The activity is not a purified Clostridium tyrobutyricum experiment."
+              }
+            ]
+          },
+          {
+            "subject": "butyric_acid_fermentation_coa_transferase",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "butyryl_coa",
+            "description": "Butyryl-CoA supplies the transferable CoA moiety.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.28412-0",
+                "snippet": "with butyryl-CoA",
+                "notes": "Substrate-dependent assays establish activity with butyryl-CoA. Propionyl-CoA is also accepted in vitro; strict specificity or an exclusive physiological pathway is not inferred."
+              }
+            ]
+          },
+          {
+            "subject": "butyric_acid_fermentation_coa_transferase",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetate",
+            "description": "Acetate accepts the CoA moiety.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.28412-0",
+                "snippet": "presence of acetate",
+                "notes": "The selected forward assay combines butyryl-CoA and acetate at controlled pH and temperature. High-acetate inhibition and apparent kinetic constants are assay-dependent, not universal culture requirements."
+              }
+            ]
+          },
+          {
+            "subject": "butyric_acid_fermentation_coa_transferase",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetyl_coa",
+            "description": "The transfer reaction forms acetyl-CoA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.28412-0",
+                "snippet": "detection of acetyl-CoA",
+                "notes": "The citrate-synthase-coupled assay follows acetyl-CoA at 410 nm. Added coupling enzymes belong to the assay and are not assigned as native members of the butyrate route."
+              }
+            ]
+          },
+          {
+            "subject": "butyric_acid_fermentation_coa_transferase",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "butyrate",
+            "description": "The selected CoA-transfer reaction yields butyrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.28412-0",
+                "snippet": "butyrate formation",
+                "notes": "This output follows the experimentally assigned transfer chemistry and independently checked reference reaction. The enzyme assay directly monitors acetyl-CoA, while separate Duncan2002 cultures measure butyrate; no direct butyrate assay is claimed for Charrier2006."
+              }
+            ]
+          },
+          {
+            "subject": "butyric_acid_fermentation_coa_transferase",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "butyric_acid_fermentation_trait",
+            "description": "The terminal transfer activity supports butyrate-producing fermentation in the represented strain.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.28412-0",
+                "snippet": "strong candidate",
+                "notes": "Biochemical assignment, matched strain/reference mapping and separate culture evidence support this role. No knockout proves exclusivity, and negative degenerate PCR does not establish absence of alternative enzymes. This step transfers CoA rather than directly synthesizing ATP."
+              }
+            ]
+          },
+          {
+            "subject": "glucose_acetate_to_butyrate",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "glucose",
+            "description": "The represented cultures use glucose as a fermentation substrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.68.10.5186-5190.2002",
+                "snippet": "growth on glucose",
+                "notes": "Tables2 and3 use glucose-fed cultures with distinct medium compositions. Table3 lists 10 mM glucose consumed; this does not resolve every upstream glycolytic reaction or product-specific carbon atom."
+              }
+            ]
+          },
+          {
+            "subject": "glucose_acetate_to_butyrate",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetate",
+            "description": "The represented cultures show net acetate consumption.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.68.10.5186-5190.2002",
+                "snippet": "net utilization of acetate",
+                "notes": "For A2-183, Table2 reports net acetate utilization during 24-hour growth in YCFAG medium. This is net culture exchange, not proof that every acetate molecule passes through the measured terminal enzyme."
+              }
+            ]
+          },
+          {
+            "subject": "glucose_acetate_to_butyrate",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "butyrate",
+            "description": "Butyrate accumulates as a major measured product.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.68.10.5186-5190.2002",
+                "snippet": "All the strains produced butyrate",
+                "notes": "Table2 reports A2-183 butyrate with formate and lactate coproducts. Table3 uses a separate medium and theoretical CO2 for calculated carbon recovery; no complete measured carbon or energy balance is asserted."
+              }
+            ]
+          },
+          {
+            "subject": "glucose_acetate_to_butyrate",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "butyric_acid_fermentation_trait",
+            "description": "The observed culture behavior expresses butyrate-producing fermentation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.68.10.5186-5190.2002",
+                "snippet": "fermentation products",
+                "notes": "Culture measurements complement separately measured cell-extract CoA-transferase activity and Charrier2006 enzyme characterization. Undetectable butyrate kinase activity under these conditions is not a genome-wide absence claim or a universal property of butyrate producers."
               }
             ]
           }
