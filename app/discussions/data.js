@@ -10594,6 +10594,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/nitrite_respiration.html#nitrite-respiration-causal-graph-source-gap"
  },
  {
+  "discussion_id": "nitrogen-fixation-carriers-and-context-boundaries",
+  "prompt": "Extend physiological reductant supply, maturation and alternative-nitrogenase mechanisms with organism-matched primary evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "nitrogen fixation",
+  "source_id": "traitmech:000103",
+  "source_file": "nitrogen_fixation.yaml",
+  "attaches_to": [
+   "causal_graphs#nitrogen_fixation_nitrogenase"
+  ],
+  "rationale": "The present graph covers the Mo-nitrogenase reaction, a purified-protein electron-delivery sequence, and two bounded A.vinelandii protection mechanisms. Dithionite assays do not identify physiological carriers or their regeneration. The GO/Rhea reference ferredoxin pair is not transferred to this organism. Atomic conformational gating, full cellular energy/ion budgets, alternative nitrogenase cycles and regulatory/maturation pathways remain outside scope. Cytochrome bd protection is inferred from genetics, respiration and growth without direct intracellular oxygen measurement. FeSII extract activity and starvation protein stability are separate outcomes; ordinary growth does not require FeSII in the selected study. Two older papers were inspected as complete native abstracts, without detailed Methods or strain-accession resolution. The unchanged diazotrophy synonym source was not newly reviewed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/nitrogen_fixation.html#nitrogen-fixation-carriers-and-context-boundaries"
+ },
+ {
   "discussion_id": "nitrogen-respiration-causal-graph-source-gap",
   "prompt": "Extend the representative NarGHI branch with primary evidence for native electron-transfer and energy-coupling steps and additional relevant pathways.",
   "kind": "KNOWLEDGE_GAP",
@@ -20001,9 +20020,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1004,
- "total_knowledge_gaps": 659,
- "total_source_entries": 691,
+ "total_discussions": 1005,
+ "total_knowledge_gaps": 660,
+ "total_source_entries": 692,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
