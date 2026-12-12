@@ -10240,6 +10240,28 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/manganese_oxidation.html#manganese-oxidation-intermediates-stock-and-physiology"
  },
  {
+  "discussion_id": "metabolism-definition-and-representative-branch-boundaries",
+  "prompt": "Extend organism-matched metabolic mechanisms, resolve the historical overview citation and connect flux to physiological outcomes with direct evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "metabolism",
+  "source_id": "METPO:1000060",
+  "source_file": "metabolism.yaml",
+  "attaches_to": [
+   "definition",
+   "causal_graphs#metabolism_substrate_to_growth",
+   "causal_graphs#metabolism_direct_phosphoryl_transfer",
+   "causal_graphs#metabolism_cyanophycin_polymer_biosynthesis"
+  ],
+  "rationale": "The prior Science DOI resolves to a gut-villification paper and is retracted as metabolic evidence; the separate Annual Review DOI remains unresolved, not proven nonexistent. Three representative graphs keep respiratory, kinase and polymer-synthesis experiments separate. The former generic substrate-uptake, reducing-power, carbon-allocation and growth composite is outside this bounded replacement; omission does not establish biological absence. Exact constructs, intact-cell flux, complete energy balances, native primer generation and alternative anabolic pathways need additional primary evidence. Upstream METPO and source-specific unread components remain outside the change.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/metabolism.html#metabolism-definition-and-representative-branch-boundaries"
+ },
+ {
   "discussion_id": "methanol-oxidation-causal-graph-source-gap",
   "prompt": "Extend evidence to alternative MxaFI/NAD-dependent routes, downstream formaldehyde oxidation and native electron transfer; resolve remaining construct and lineage boundaries.",
   "kind": "KNOWLEDGE_GAP",
@@ -19790,9 +19812,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 993,
- "total_knowledge_gaps": 648,
- "total_source_entries": 680,
+ "total_discussions": 994,
+ "total_knowledge_gaps": 649,
+ "total_source_entries": 681,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

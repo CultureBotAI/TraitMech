@@ -164994,8 +164994,8 @@
   {
     "identifier": "METPO:1000060",
     "label": "metabolism",
-    "definition": "A biological process that maintains life in an organism.",
-    "definition_source": "DOI:10.1126/science.1238842",
+    "definition": "A cellular process in which biochemical reactions and pathways transform chemical substances, encompassing catabolism and biosynthesis.",
+    "definition_source": "GO:0008152",
     "trait_category": "METABOLISM",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -165008,319 +165008,910 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1126/science.1238842",
-        "snippet": "energy and microbial life",
-        "notes": "Microbial-energetics review supports metabolism as the energy and material-flow process maintaining microbial life."
+        "reference": "GO:0008152",
+        "snippet": "transforms chemical substances",
+        "notes": "The native active GO biological-process definition supports the chemical-transformation scope, including catabolism and biosynthesis. This is definition authority, not experimental evidence for every microbial pathway."
       },
       {
-        "reference": "DOI:10.1146/annurev.biochem.71.110601.135503",
+        "reference": "DOI:10.1038/s41598-019-38564-0",
+        "snippet": "energized by the proton motive force",
+        "notes": "Meyrat measures respiratory ATP formation with calibrated luciferase in engineered DK8:pBWU13 inverted membranes supplied with DTT/Q1, ADP and phosphate. Cyanide and CCCP controls support membrane energy coupling. ATP-alpha-S perturbation assays, ATP hydrolysis and in vivo rate extrapolations are separate observations; no fixed proton/ATP yield is measured."
+      },
+      {
+        "reference": "DOI:10.1021/acssynbio.4c00487",
+        "snippet": "coupled ATP synthesis",
+        "notes": "Deutschmann measures ATP production in reconstituted E. coli bo3/ATP-synthase vesicles. DTT/Q1, NADH/NDH-2 and succinate/FRD are separate electron-entry experiments. NDH-2 is not complex I; the in vitro FRD direction does not establish a universal physiological succinate-dehydrogenase role. Lipid surface charge is distinct from transmembrane potential."
+      },
+      {
+        "reference": "DOI:10.1128/jb.177.8.2002-2007.1995",
         "snippet": "ATP synthesis",
-        "notes": "ATP-energetics review supports energy conservation as the central output of catabolic metabolism."
+        "notes": "Bock (1995) examines a pyruvate-utilizing Methanosarcina barkeri Fusaro derivative. Desalted extracts form ATP from acetyl phosphate and ADP in a coupled assay; whole-cell ATP and products are separate measurements. The native author abstract and publisher-rendered main text are distinct retained sources; native PDF bytes and figure pixels remain unavailable. This is not a purified, sequence-assigned E. coli AckA experiment."
+      },
+      {
+        "reference": "DOI:10.4014/jmb.2210.10037",
+        "snippet": "catabolic carbamate kinase",
+        "notes": "Kim (2022) measures ATP production with purified N-terminally His-tagged E. coli YbcF, ADP and carbamoyl phosphate. Direct carbamate coproduct chemistry is distinguished from later spontaneous hydrolysis. The 60-minute endpoint assays, crude-lysate background and lack of a clear allantoin-degradation deletion phenotype limit kinetic and physiological claims."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2020.00233",
+        "snippet": "ATP concentrations",
+        "notes": "Schutze (2020) measures ATP pools in MG1655-derived ackA and ackA-pta mutants alongside growth and extracellular products. These are genetic culture observations, not purified AckA turnover, ATP flux or a fixed energy yield. Supplementary rescue data and figure pixels remain unassessed."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.67.5.2176-2182.2001",
+        "snippet": "cyanophycin synthesis",
+        "notes": "Purified PCC6308 CphA provides a separate ATP-consuming biosynthesis example. Native main text and tables distinguish substrate incorporation, ADP detection, primer dependence and remaining construct/physiology limits."
       }
     ],
     "canonical_examples": [
       {
+        "taxon_id": "NCBITaxon:562",
+        "taxon_label": "Escherichia coli",
+        "note": "DK8:pBWU13 inverted membranes in Meyrat provide a bounded respiratory ATP-synthesis example; Deutschmann uses separately prepared E. coli proteins in synthetic vesicles. The species example does not equate experimental stocks, plasmids, protein sequences or lipid environments.",
+        "reference": "DOI:10.1038/s41598-019-38564-0"
+      },
+      {
         "taxon_id": "NCBITaxon:83333",
-        "taxon_label": "Escherichia coli K-12",
-        "note": "Strain-level model paired to the reviewed AtpD beta component of the respiratory F-type ATP synthase branch represented in this broad metabolism graph.",
-        "reference": "DOI:10.7554/eLife.21598"
+        "taxon_label": "Escherichia coli (strain K12)",
+        "note": "Kim (2022) expresses and assays tagged YbcF in MG1655. This is a bounded biochemical SLP example; the allantoin-culture deletion experiment does not establish required whole-cell ATP production or growth. Current K12 protein references are separate from the historical tagged construct.",
+        "reference": "DOI:10.4014/jmb.2210.10037"
+      },
+      {
+        "taxon_id": "NCBITaxon:113355",
+        "taxon_label": "Geminocystis herdmanii (strain PCC 6308)",
+        "reference": "DOI:10.1128/AEM.67.5.2176-2182.2001",
+        "note": "Current PCC6308 donor-taxon reference for CphA expressed in E. coli TOP10 and assayed after purification. This is a bounded enzyme-origin example, not a demonstrated native-cell granule phenotype or exact historical-stock sequence identity."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "metabolism_substrate_to_growth",
-        "title": "Metabolism substrate-to-growth flow",
-        "description": "DOI-backed graph linking substrate uptake, catabolism producing ATP and reducing power, biosynthesis, and growth as the core organization of cellular metabolism.",
+        "title": "Respiratory ATP formation as one metabolic example",
+        "description": "A bounded engineered bacterial membrane example separates oxygen reduction, membrane energy coupling and ATP-forming chemistry.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "This upper-level graph is a composite organization of metabolism, not a universal linear pathway. The E. coli AtpD example supports only the respiratory ATP-synthase branch; substrate uptake, biosynthesis, and nonrespiratory energy conservation involve many other proteins.",
+        "scope_notes": "One energy-conserving example of the broader chemical-transforming metabolism concept, separate from the kinase transfers and polymer biosynthesis in the other graphs. Meyrat engineered inverted membranes and Deutschmann reconstituted vesicles are distinct preparations. Short-chain Q1/DTT is an artificial electron-entry system, not a complete natural pathway. Protein references are components, distinct from tagged historical constructs. The formal ATP reaction balances atoms and charge without fixing vectorial proton stoichiometry or exact assay speciation. Water and quinone coproducts are assigned chemically; ATP is detected directly. Oxygen is specific to this representative branch. Other respiratory pathways, native donors, regulation and cellular flux remain outside the represented mechanism; their omission does not establish absence.",
         "nodes": [
           {
             "node_id": "metabolism_trait",
             "label": "metabolism",
             "node_type": "TRAIT",
             "grounding": "METPO:1000060",
-            "description": "Integrated biological process of substrate, energy, and material flow maintaining cellular life."
-          },
-          {
-            "node_id": "substrate_uptake",
-            "label": "substrate uptake",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Transport of carbon, nitrogen, and other substrates into the cell."
-          },
-          {
-            "node_id": "catabolism",
-            "label": "catabolism",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Breakdown of substrates yielding ATP and reducing equivalents.",
-            "grounding": "GO:0009056"
-          },
-          {
-            "node_id": "atp_and_reducing_power",
-            "label": "ATP and reducing power",
-            "node_type": "CHEMICAL",
-            "description": "Energy currency (ATP) and electron carriers (NAD(P)H, FADH2) produced by catabolism."
-          },
-          {
-            "node_id": "biosynthesis",
-            "label": "biosynthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Anabolic synthesis of cellular building blocks and macromolecules.",
-            "grounding": "GO:0009058"
-          },
-          {
-            "node_id": "cellular_growth",
-            "label": "cellular growth",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Net accumulation of biomass enabling division and survival.",
-            "grounding": "GO:0016049"
-          },
-          {
-            "node_id": "respiratory_electron_transport",
-            "label": "respiratory electron transport chain",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Membrane electron transfer through respiratory chains that translocates protons.",
-            "grounding": "GO:0022904"
+            "description": "Broad cellular chemical-transforming process. This graph is a representative experimental example, not an exhaustive or obligatory pathway and not a direct measurement of growth."
           },
           {
             "node_id": "proton_motive_force",
             "label": "proton motive force",
             "node_type": "STATE",
-            "description": "Electrochemical proton gradient across the membrane storing potential energy.",
-            "grounding": "METPO:1007500"
+            "grounding": "METPO:1007500",
+            "description": "Electrochemical proton gradient across the coupling membrane. The retained METPO identifier is the repository proposal placeholder. Inverted membranes and liposomes have source-specific orientation; lipid surface charge is not a measurement of this state."
+          },
+          {
+            "node_id": "bo3_oxidase_complex",
+            "label": "cytochrome o ubiquinol oxidase complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "GO:0009319",
+            "description": "Taxon-agnostic cytochrome-o ubiquinol oxidase complex, represented by E. coli bo3. Distinct from cytochrome-c oxidase and bd-I. A complete complex identity does not establish the sequence or tag of every experimental subunit."
           },
           {
             "node_id": "atp_synthase",
-            "label": "ATP synthase",
+            "label": "proton-transporting ATP synthase complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane-bound enzyme complex that phosphorylates ADP to ATP using the proton motive force.",
             "grounding": "GO:0045259",
+            "description": "Taxon-agnostic F1Fo ATP-synthase complex. A beta-subunit reference supplies component context; the assembled membrane enzyme and an adequate proton motive force are required for the represented ATP-forming direction.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P0ABB4",
                 "protein_label": "ATP synthase subunit beta",
                 "gene_symbol": "atpD",
                 "taxon_id": "NCBITaxon:83333",
-                "taxon_label": "Escherichia coli K-12",
+                "taxon_label": "Escherichia coli (strain K12)",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 156,
+                "retrieved_on": "2026-12-12",
+                "entry_version": 157,
                 "sequence_version": 2,
-                "role": "Beta component of the F1 catalytic head of the E. coli F1Fo ATP synthase; this accession is not presented as the complete rotary complex.",
+                "proteome_id": "UP000000625",
+                "role": "Current K12 beta-subunit reference and component of the F1Fo complex, not the whole enzyme. Sobti uses cysteine-free pFV2 in DK8 with an N-terminal beta His tag; Meyrat and Deutschmann use pBWU13 preparations. No complete tagged-construct alignment or identity between experimental batches is asserted.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.7554/eLife.21598",
-                    "snippet": "the potential energy of the proton motive force into rotation of the central stalk that drives conformational changes in the F1 catalytic sites",
-                    "notes": "The primary cryo-EM study resolves the E. coli F1Fo complex and its beta-containing catalytic head. UniProtKB P0ABB4 verifies the reviewed AtpD beta component and K-12 taxon."
+                    "reference": "DOI:10.7554/elife.21598",
+                    "snippet": "N-terminal His-tag",
+                    "notes": "Native structural Methods and Results establish the engineered beta-bearing complex. The current reference identity and ComplexPortal-linked membership are checked independently. Sobti measures hydrolysis-driven pumping, not direct ATP synthesis; the synthesis direction comes from the separate Meyrat and Deutschmann experiments."
                   }
                 ]
               }
             ]
           },
           {
-            "node_id": "atp_production",
-            "label": "ATP production",
+            "node_id": "bo3_ubiquinol_oxidase_activity",
+            "label": "cytochrome bo3 ubiquinol oxidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0009486",
+            "description": "Quinol oxidation and oxygen reduction coupled to proton translocation. The selected baseline supplies short-chain Q1 with DTT; long-chain Q8/Q10 entry experiments remain separate. Water and oxidized quinone are chemically assigned products, not independently quantified products in the ATP assay."
+          },
+          {
+            "node_id": "proton_motive_force_driven_atp_synthesis",
+            "label": "proton motive force-driven ATP synthesis",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "ATP biosynthetic process generating the cellular energy currency."
+            "grounding": "GO:0015986",
+            "description": "ATP formation from ADP and phosphate driven by the proton motive force. The formal reference chemistry consumes one hydron and forms one water; this chemical bookkeeping is separate from the vectorial proton/ATP coupling ratio, which is not asserted."
           },
           {
-            "node_id": "respiration_energy_cost",
-            "label": "respiration energy demand",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Carbon diverted to respiration for energy generation, maintenance, and enzyme production."
+            "node_id": "adp",
+            "label": "ADP(3-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:456216",
+            "description": "Defined reference chemical. This identity does not establish exact assay protonation, magnesium binding, isotope composition, intracellular concentration or a separately measured flux."
           },
           {
-            "node_id": "carbon_use_efficiency",
-            "label": "carbon use efficiency",
-            "node_type": "QUALITY",
-            "description": "Fraction of assimilated carbon converted to biomass rather than respired or exuded."
+            "node_id": "phosphate",
+            "label": "hydrogenphosphate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:43474",
+            "description": "Defined reference chemical. This identity does not establish exact assay protonation, magnesium binding, isotope composition, intracellular concentration or a separately measured flux."
           },
           {
-            "node_id": "substrate_complexity",
-            "label": "substrate complexity",
-            "node_type": "QUALITY",
-            "description": "Degree to which substrates require enzymatic degradation before uptake."
+            "node_id": "atp",
+            "label": "ATP(4-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:30616",
+            "description": "Defined reference chemical. This identity does not establish exact assay protonation, magnesium binding, isotope composition, intracellular concentration or a separately measured flux."
           },
           {
-            "node_id": "metabolic_energy_cost",
-            "label": "energetic cost of metabolism",
-            "node_type": "QUALITY",
-            "description": "Energy expenditure required to acquire and process substrates."
+            "node_id": "hydron",
+            "label": "hydron",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15378",
+            "description": "Defined reference chemical. This identity does not establish exact assay protonation, magnesium binding, isotope composition, intracellular concentration or a separately measured flux."
+          },
+          {
+            "node_id": "water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15377",
+            "description": "Defined reference chemical. This identity does not establish exact assay protonation, magnesium binding, isotope composition, intracellular concentration or a separately measured flux."
+          },
+          {
+            "node_id": "molecular_oxygen",
+            "label": "dioxygen",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15379",
+            "description": "Defined reference chemical. This identity does not establish exact assay protonation, magnesium binding, isotope composition, intracellular concentration or a separately measured flux."
+          },
+          {
+            "node_id": "q1_ubiquinol",
+            "label": "reduced ubiquinone Q1 assay pool",
+            "node_type": "CHEMICAL",
+            "description": "Short-chain Q1 after reduction by supplied DTT, serving as the electron-donating quinol for the selected bo3 assay. It is not equated with the native Q8/Q10 pool or cytochrome c."
+          },
+          {
+            "node_id": "q1_ubiquinone",
+            "label": "oxidized ubiquinone Q1 assay pool",
+            "node_type": "CHEMICAL",
+            "description": "Oxidized mediator assigned to bo3-catalyzed Q1 reoxidation and replenished by the external DTT reduction system. Mediator turnover is distinct from direct ATP detection."
           }
         ],
         "edges": [
           {
-            "subject": "substrate_uptake",
-            "predicate": "feeds",
-            "object": "catabolism",
-            "description": "Imported substrates feed the catabolic reactions of the cell.",
+            "subject": "bo3_oxidase_complex",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "bo3_ubiquinol_oxidase_activity",
+            "description": "The bo3 complex carries out the represented quinol-oxidase activity.",
             "evidence": [
               {
-                "reference": "DOI:10.1126/science.1238842",
-                "snippet": "energy and microbial life",
-                "notes": "Supports substrate uptake as the input to catabolic energy flow."
+                "reference": "DOI:10.1021/acssynbio.4c00487",
+                "snippet": "bo 3 oxidase",
+                "notes": "Reconstituted oxidase and ATP synthase support ATP formation with source-specific reagents. This does not assign catalysis to a single unverified subunit."
               }
             ]
           },
           {
-            "subject": "catabolism",
+            "subject": "bo3_ubiquinol_oxidase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "q1_ubiquinol",
+            "description": "Reduced Q1 supplies electrons to the oxidase in the selected artificial entry system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/acssynbio.4c00487",
+                "snippet": "reduced ubiquinol",
+                "notes": "The DTT/short-chain quinone system is explicitly distinguished from the separate NADH/NDH-2 and succinate/FRD preparations. No physiological DTT pathway is inferred."
+              }
+            ]
+          },
+          {
+            "subject": "bo3_ubiquinol_oxidase_activity",
             "predicate": "has output",
-            "object": "atp_and_reducing_power",
-            "description": "Catabolic reactions generate ATP and reducing equivalents.",
+            "predicate_id": "RO:0002234",
+            "object": "q1_ubiquinone",
+            "description": "Oxidation returns the mediator to its quinone form.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev.biochem.71.110601.135503",
-                "snippet": "ATP synthesis",
-                "notes": "Supports ATP and reducing power as canonical outputs of catabolism."
+                "reference": "GO:0009486",
+                "snippet": "2 ubiquinone",
+                "notes": "The native molecular-function equation identifies the assigned redox product. The selected paper establishes the short-chain mediator context; Q1 oxidation is not represented as an independently quantified ATP-assay output."
               }
-            ],
-            "predicate_id": "RO:0002234"
+            ]
           },
           {
-            "subject": "atp_and_reducing_power",
+            "subject": "bo3_ubiquinol_oxidase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "molecular_oxygen",
+            "description": "Oxygen is the terminal electron acceptor for bo3 activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/acssynbio.4c00487",
+                "snippet": "oxygen electron transfer",
+                "notes": "The respiratory electron-transfer context identifies oxygen as the acceptor; the native activity equation independently specifies oxygen consumption. ATP luminescence also involves an oxygen-dependent detector and is not itself a direct oxidase oxygen-consumption assay."
+              },
+              {
+                "reference": "GO:0009486",
+                "snippet": "ubiquinol + O2",
+                "notes": "Native activity identity specifies the acceptor, separately from the artificial donor system and the assay detector."
+              }
+            ]
+          },
+          {
+            "subject": "bo3_ubiquinol_oxidase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "water",
+            "description": "Terminal oxygen reduction yields assigned water product.",
+            "evidence": [
+              {
+                "reference": "GO:0009486",
+                "snippet": "2 H2O + 4 H+",
+                "notes": "The native reaction assigns water as the oxygen-reduction product. Water formation and proton-pumping stoichiometry were not separately quantified by the selected ATP luminescence assays."
+              }
+            ]
+          },
+          {
+            "subject": "bo3_ubiquinol_oxidase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "proton_motive_force",
+            "description": "Coupled redox chemistry establishes a usable membrane proton motive force.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41598-019-38564-0",
+                "snippet": "generating a pmf",
+                "notes": "Meyrat Figure 3 and Methods describe bo3-driven energization of inverted membranes. Cyanide stops ATP formation and CCCP strongly lowers it; the controls support energy coupling without measuring every intermediate or a fixed proton yield."
+              }
+            ]
+          },
+          {
+            "subject": "proton_motive_force",
+            "predicate": "powers",
+            "predicate_id": "METPO:2007900",
+            "object": "atp_synthase",
+            "description": "The electrochemical gradient supplies energy to the rotary ATP-synthase complex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41598-019-38564-0",
+                "snippet": "energizes the rotary",
+                "notes": "Energetic coupling is represented by the repository powers predicate, not regulation of protein abundance or an activity-to-protein enables assertion. The gradient must have the appropriate direction relative to the membrane enzyme."
+              }
+            ]
+          },
+          {
+            "subject": "atp_synthase",
             "predicate": "enables",
-            "object": "biosynthesis",
-            "description": "ATP and reducing power fuel biosynthetic reactions.",
+            "predicate_id": "RO:0002327",
+            "object": "proton_motive_force_driven_atp_synthesis",
+            "description": "The assembled enzyme supports proton-motive-force-driven ATP formation.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev.biochem.71.110601.135503",
+                "reference": "DOI:10.1021/acssynbio.4c00487",
+                "snippet": "to produce ATP",
+                "notes": "Calibrated luminescence detects ATP formation in reconstituted vesicles with ADP and phosphate. This synthesis evidence is separate from Sobti reverse hydrolysis-driven proton pumping."
+              }
+            ]
+          },
+          {
+            "subject": "proton_motive_force_driven_atp_synthesis",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "adp",
+            "description": "ADP supplies the nucleotide substrate for phosphorylation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41598-019-38564-0",
+                "snippet": "ADP (typically",
+                "notes": "The native synthesis assay supplies ADP, typically 50-100 micromolar. Substrate titration supports this input; supplied concentrations are not intracellular measurements."
+              }
+            ]
+          },
+          {
+            "subject": "proton_motive_force_driven_atp_synthesis",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "phosphate",
+            "description": "Inorganic phosphate supplies the added phosphoryl group.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41598-019-38564-0",
+                "snippet": "total phosphate",
+                "notes": "The assay supplies phosphate and varies its concentration separately from ADP. Hydrogenphosphate is the selected reference form, not a claim that only one free phosphate or Mg-bound species is present."
+              }
+            ]
+          },
+          {
+            "subject": "proton_motive_force_driven_atp_synthesis",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "hydron",
+            "description": "Formal ATP-forming chemistry consumes a chemical proton equivalent.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41598-019-38564-0",
+                "snippet": "proton from solution",
+                "notes": "The Introduction explains chemical proton uptake during ATP formation, and the phenol-red Methods state the reversible reference equation. This is reaction bookkeeping rather than a direct proton-flux measurement in the ATP assay."
+              }
+            ]
+          },
+          {
+            "subject": "proton_motive_force_driven_atp_synthesis",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "atp",
+            "description": "The selected forward reaction forms ATP.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41598-019-38564-0",
                 "snippet": "ATP synthesis",
-                "notes": "Supports ATP-driven biosynthesis as the central coupling of energy to anabolism."
+                "notes": "The baseline assay observes increasing calibrated ATP luminescence after energization. ATP-alpha-S is a distinct analogue used in separate perturbation experiments; product-pool measurements do not establish whole-cell synthesis flux."
               }
-            ],
-            "predicate_id": "RO:0002327"
+            ]
           },
           {
-            "subject": "biosynthesis",
-            "predicate": "enables",
-            "object": "cellular_growth",
-            "description": "Biosynthesis supports accumulation of biomass and growth.",
+            "subject": "proton_motive_force_driven_atp_synthesis",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "water",
+            "description": "Formal phosphorylation yields a water molecule.",
             "evidence": [
               {
-                "reference": "DOI:10.1126/science.1238842",
-                "snippet": "energy and microbial life",
-                "notes": "Supports biosynthesis-driven growth as the goal of cellular metabolism."
+                "reference": "DOI:10.1038/s41598-019-38564-0",
+                "snippet": "water molecule",
+                "notes": "Water is the assigned coproduct of the balanced reference reaction. The luminescence experiment measures ATP rather than independently quantifying this water product."
               }
-            ],
-            "predicate_id": "RO:0002327"
+            ]
           },
           {
-            "subject": "cellular_growth",
-            "predicate": "realizes",
+            "subject": "proton_motive_force_driven_atp_synthesis",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
             "object": "metabolism_trait",
-            "description": "The coordinated substrate-uptake / catabolism / biosynthesis / growth flow realizes the metabolism phenotype.",
+            "description": "The represented chemical transformation supplies one bounded example of metabolism.",
             "evidence": [
               {
-                "reference": "DOI:10.1126/science.1238842",
-                "snippet": "energy and microbial life",
-                "notes": "Supports metabolism as the integrated process maintaining microbial life."
+                "reference": "DOI:10.1038/s41598-019-38564-0",
+                "snippet": "oxidative phosphorylation",
+                "notes": "The complete claim is conditional on the coupled redox branch, membrane gradient, assembled enzyme and substrates. It does not assert a fixed ATP yield, a complete natural respiratory chain or universal proton pumping by every electron-transfer component. Its inclusion under metabolism follows the checked chemical-transformation definition; a universal pathway, common preparation or observed growth is not inferred."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "graph_id": "metabolism_direct_phosphoryl_transfer",
+        "title": "Direct phosphoryl transfer as separate metabolic examples",
+        "description": "Two balanced direct phosphoryl transfers with separate protein identities and assay boundaries.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The two kinase transfers illustrate metabolic chemical transformations; neither is connected experimentally to the membrane or polymer-synthesis preparations in the other graphs. Bock archaeal extracts, Schutze MG1655 genetic culture measurements and Kim purified tagged YbcF are separate evidence objects. Current E. coli references do not establish exact historical construct identity. ATP pools, coupled biochemical detection and whole-culture products are distinct observables. Canonical charged forms balance the direct reactions without asserting assay speciation. Oxygen absence is not made a requirement of direct phosphoryl transfer. Pinned PathwayMech links remain organism-specific component context; the arginine route is not assigned to the allantoin-associated YbcF example. Native main text, native author abstract and publisher-rendered text have separate access limits.",
+        "nodes": [
+          {
+            "node_id": "metabolism_trait",
+            "label": "metabolism",
+            "node_type": "TRAIT",
+            "grounding": "METPO:1000060",
+            "description": "Broad cellular chemical-transforming process. This graph is a representative experimental example, not an exhaustive or obligatory pathway and not a direct measurement of growth."
+          },
+          {
+            "node_id": "acetate_kinase",
+            "label": "acetate kinase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Taxon-agnostic acetate kinase protein, separate from its molecular function. The archaeal extract assay and E. coli genetic example are distinct experiments.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR004372 includes acetate and propionate kinases and is broader than this functional protein identity. GO:0008776 belongs on the separate activity node.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P0A6A3",
+                "protein_label": "Acetate kinase",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-12",
+                "entry_version": 145,
+                "sequence_version": 1,
+                "role": "Current K12 AckA reference compatible with the MG1655 genetic study. It is not the archaeal enzyme assayed by Bock, and a complete historical construct alignment is not asserted. ATP-pool differences support physiological contribution without proving a direct ATP-formation rate.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.3389/fmicb.2020.00233",
+                    "snippet": "the ackA mutant",
+                    "notes": "MG1655-derived gene deletions and separately reported complementation support this gene-level example. Native P0A6A3 establishes current reference identity; the primary study does not purify or sequence-align the enzyme."
+                  }
+                ],
+                "gene_symbol": "ackA",
+                "proteome_id": "UP000000625"
               }
             ]
           },
           {
-            "subject": "respiratory_electron_transport",
-            "predicate": "generates",
-            "object": "proton_motive_force",
-            "description": "Electron transfer through respiratory chains translocates protons to create the gradient.",
-            "evidence": [
+            "node_id": "carbamate_kinase_family",
+            "label": "carbamate kinase family",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Taxon-agnostic carbamate-kinase family, represented here by ATP-forming allantoin-associated YbcF. Native InterPro identity and current YbcF membership are checked separately from primary activity evidence. Family membership does not imply an arginine deiminase pathway or a universal reaction direction.",
+            "grounding": "InterPro:IPR003964",
+            "protein_examples": [
               {
-                "reference": "DOI:10.1016/j.heliyon.2023.e22459",
-                "notes": "Proton movement driven by respiratory electron transfer creates the gradient that powers ATP synthesis."
-              }
-            ],
-            "predicate_id": "biolink:produces"
-          },
-          {
-            "subject": "atp_synthase",
-            "predicate": "uses",
-            "object": "proton_motive_force",
-            "description": "ATP synthase consumes the electrochemical proton motive force to drive phosphorylation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.heliyon.2023.e22459",
-                "notes": "ATP synthase converts ADP + Pi to ATP using an electrochemical proton motive force generated by respiratory chains."
+                "uniprot_id": "UniProtKB:P37306",
+                "protein_label": "Carbamate kinase",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-12",
+                "entry_version": 163,
+                "sequence_version": 2,
+                "role": "Current K12 YbcF/AllK reference for the allantoin-associated catabolic kinase examined by Kim. The experiment used an N-terminal six-His-tagged pCA24N::ybcF construct expressed in MG1655. No complete tagged-construct alignment or equivalence to the S. pyogenes SF370 ArcC sequence is asserted.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.4014/jmb.2210.10037",
+                    "snippet": "purified YbcF",
+                    "notes": "The primary study measures purified tagged YbcF ATP-forming activity. Current entry identity and the source-to-reference relationship are separately checked; the allantoin context is distinct from the arginine deiminase pathway."
+                  }
+                ],
+                "gene_symbol": "allK",
+                "proteome_id": "UP000000625"
               }
             ]
           },
           {
-            "subject": "atp_synthase",
-            "predicate": "produces",
-            "object": "atp_production",
-            "description": "ATP synthase phosphorylates ADP to ATP, generating cellular energy currency.",
-            "evidence": [
+            "node_id": "acetate_kinase_activity",
+            "label": "acetate kinase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0008776",
+            "description": "Acetyl phosphate and ADP form acetate and ATP in the represented direction. The canonical ontology definition is written in the reverse direction; primary assay evidence establishes ATP formation.",
+            "related_records": [
               {
-                "reference": "DOI:10.1016/j.heliyon.2023.e22459",
-                "notes": "Membrane-bound ATP synthase converts potential energy to ATP by phosphorylating ADP."
+                "corpus": "PathwayMech",
+                "identifier": "MetaCyc:PWY0-1312",
+                "relation": "PATHWAY_CONTEXT",
+                "basis": "PathwayMech context: acetate and ATP formation from acetyl-CoA I in Thermotoga maritima (NCBITaxon:2336). The linked pathway includes the represented acetate-kinase step plus upstream phosphate acetyltransferase. This activity is only one component of that route; no organism, complete-pathway or experimental-stock equivalence is asserted.",
+                "source_version": "aa305727458c44ab05614901334540e2c87a9f3a"
               }
-            ],
-            "predicate_id": "METPO:2007800"
+            ]
           },
           {
-            "subject": "respiration_energy_cost",
-            "predicate": "decreases",
-            "object": "carbon_use_efficiency",
-            "description": "Diverting more carbon to respiration lowers the fraction converted to biomass.",
-            "evidence": [
+            "node_id": "carbamate_kinase_activity",
+            "label": "carbamate kinase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0008804",
+            "description": "Carbamoyl phosphate and ADP form carbamate and ATP. Subsequent spontaneous carbamate conversion is excluded from this direct transfer, while the checked ontology definition includes it in the net reaction written in the reverse direction.",
+            "related_records": [
               {
-                "reference": "DOI:10.1038/s41467-024-52160-5",
-                "notes": "CUE declines when more carbon is diverted to respiration to generate energy for uptake, maintenance, and enzyme production."
+                "corpus": "PathwayMech",
+                "identifier": "MetaCyc:ARGDEGRAD-PWY",
+                "relation": "PATHWAY_CONTEXT",
+                "basis": "PathwayMech context: L-arginine degradation V in Halobacterium salinarum (NCBITaxon:2242). The route includes the same ATP-forming carbamate-kinase chemistry. The represented YbcF example is allantoin-associated, not evidence for an arginine deiminase pathway in E. coli or equivalence to the full archaeal route.",
+                "source_version": "aa305727458c44ab05614901334540e2c87a9f3a"
               }
-            ],
-            "predicate_id": "RO:0002212"
+            ]
           },
           {
-            "subject": "substrate_complexity",
-            "predicate": "increases",
-            "object": "metabolic_energy_cost",
-            "description": "Substrates needing enzymatic degradation raise the energetic cost of metabolism.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-52160-5",
-                "notes": "Energy required depends on whether compounds are directly taken up or need enzymatic degradation."
-              }
-            ],
-            "predicate_id": "RO:0002213"
+            "node_id": "adp",
+            "label": "ADP(3-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:456216",
+            "description": "Defined reference chemical for balanced direct transfer. This identity does not establish exact assay protonation, metal binding, intracellular concentration or flux."
           },
           {
-            "subject": "respiratory_electron_transport",
+            "node_id": "atp",
+            "label": "ATP(4-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:30616",
+            "description": "Defined reference chemical for balanced direct transfer. This identity does not establish exact assay protonation, metal binding, intracellular concentration or flux."
+          },
+          {
+            "node_id": "acetyl_phosphate",
+            "label": "acetyl phosphate(2-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:22191",
+            "description": "Defined reference chemical for balanced direct transfer. This identity does not establish exact assay protonation, metal binding, intracellular concentration or flux."
+          },
+          {
+            "node_id": "acetate",
+            "label": "acetate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:30089",
+            "description": "Defined reference chemical for balanced direct transfer. This identity does not establish exact assay protonation, metal binding, intracellular concentration or flux."
+          },
+          {
+            "node_id": "carbamoyl_phosphate",
+            "label": "carbamoyl phosphate(2-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:58228",
+            "description": "Defined reference chemical for balanced direct transfer. This identity does not establish exact assay protonation, metal binding, intracellular concentration or flux."
+          },
+          {
+            "node_id": "carbamate",
+            "label": "carbamate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:13941",
+            "description": "Defined reference chemical for balanced direct transfer. This identity does not establish exact assay protonation, metal binding, intracellular concentration or flux."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "acetate_kinase",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "acetate_kinase_activity",
+            "description": "Acetate kinase supports the ATP-forming transfer.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.177.8.2002-2007.1995",
+                "snippet": "acetate kinase",
+                "notes": "Bock assays desalted extracts of a pyruvate-utilizing M. barkeri Fusaro derivative. This supports the assigned enzyme activity without purified-protein specificity or identity to the current E. coli example."
+              }
+            ]
+          },
+          {
+            "subject": "acetate_kinase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetyl_phosphate",
+            "description": "Acetyl phosphate supplies the phosphoryl group.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.177.8.2002-2007.1995",
+                "snippet": "ATP from acetylphosphate",
+                "notes": "Publisher-rendered Methods p. 2003 describe ATP formation from acetyl phosphate, detected using coupled hexokinase/glucose-6-phosphate dehydrogenase. The native PDF is unavailable; the exact web extraction is retained."
+              }
+            ]
+          },
+          {
+            "subject": "acetate_kinase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "adp",
+            "description": "ADP is the phosphoryl acceptor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.177.8.2002-2007.1995",
+                "snippet": "acetylphosphate and ADP.",
+                "notes": "The separate forward extract assay supplies acetyl phosphate and ADP. Added coupling enzymes and cofactors are detection reagents, not all direct substrates of acetate kinase."
+              }
+            ]
+          },
+          {
+            "subject": "acetate_kinase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "atp",
+            "description": "The selected forward reaction forms ATP.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.177.8.2002-2007.1995",
+                "snippet": "ATP formation",
+                "notes": "The extract assay detects ATP through coupled enzymes; whole-cell ATP is measured separately by luciferase. These are not a purified sequence-specific turnover rate or a fixed whole-cell ATP yield."
+              }
+            ]
+          },
+          {
+            "subject": "acetate_kinase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetate",
+            "description": "The assigned forward transfer yields acetate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.177.8.2002-2007.1995",
+                "snippet": "pyruvate to acetate",
+                "notes": "The primary assigned reaction and independently checked activity definition identify acetate as coproduct. The coupled ATP assay is not represented as a separate direct enzyme-product measurement; culture acetate is a distinct observation."
+              }
+            ]
+          },
+          {
+            "subject": "acetate_kinase_activity",
             "predicate": "contributes to",
-            "object": "catabolism",
-            "description": "Respiratory electron transport is an energy-conserving component of catabolism.",
+            "predicate_id": "RO:0002326",
+            "object": "metabolism_trait",
+            "description": "The represented chemical transformation supplies one bounded example of metabolism.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.heliyon.2023.e22459",
-                "snippet": "The transfer of electrons through the respiratory chain is tied to proton movement",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.1128/jb.177.8.2002-2007.1995",
+                "snippet": "substrate level phosphorylation",
+                "notes": "The represented local reaction does not establish universal oxygen dependence, complete cellular energy balance or sustained growth on pyruvate. The paper reports limits on serial growth and inhibitor-dependent products. Its inclusion under metabolism follows the checked chemical-transformation definition; a universal pathway, common preparation or observed growth is not inferred."
               }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
           },
           {
-            "subject": "carbon_use_efficiency",
-            "predicate": "contributes to",
-            "object": "cellular_growth",
-            "description": "Carbon-use efficiency measures allocation of assimilated carbon to new biomass.",
+            "subject": "carbamate_kinase_family",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "carbamate_kinase_activity",
+            "description": "Catabolic carbamate kinase catalyzes the ATP-forming transfer.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-52160-5",
-                "snippet": "represents the fraction of C uptake allocated to the production of new microbial biomass",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.4014/jmb.2210.10037",
+                "snippet": "purified YbcF",
+                "notes": "Ni-NTA-purified N-terminal His-tagged YbcF is assayed with substrates and ATP luciferase detection. Crude lysates have substantial background; their WT/deletion comparison is not the sole activity evidence."
               }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
           },
           {
-            "subject": "substrate_uptake",
-            "predicate": "contributes to",
-            "object": "metabolic_energy_cost",
-            "description": "The accessibility of substrates determines the energetic cost of uptake and processing.",
+            "subject": "carbamate_kinase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "carbamoyl_phosphate",
+            "description": "Carbamoyl phosphate supplies the phosphoryl group.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-52160-5",
-                "snippet": "Polymeric substrates like lignin and cellulose need depolymerization before cellular uptake, whereas smaller substrates readily diffuse across membranes",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.4014/jmb.2210.10037",
+                "snippet": "CP and ADP. Thus",
+                "notes": "The purified-enzyme assay varies this substrate with ADP fixed at 2 mM. The 60-minute endpoint and inferred kinetic parameters are not newly verified initial rates or physiological concentrations."
               }
+            ]
+          },
+          {
+            "subject": "carbamate_kinase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "adp",
+            "description": "ADP accepts the phosphoryl group.",
+            "evidence": [
+              {
+                "reference": "DOI:10.4014/jmb.2210.10037",
+                "snippet": "CP and ADP. Thus",
+                "notes": "The reciprocal substrate series varies ADP while carbamoyl phosphate is held fixed. The supplied sodium and lithium salts do not establish a unique metal-bound assay species."
+              }
+            ]
+          },
+          {
+            "subject": "carbamate_kinase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "atp",
+            "description": "The selected kinase reaction forms ATP.",
+            "evidence": [
+              {
+                "reference": "DOI:10.4014/jmb.2210.10037",
+                "snippet": "ATP produced",
+                "notes": "ATP is measured with firefly luciferase after incubation. No in vivo synthesis flux, ATP-per-allantoin yield or unique contribution among cellular ATP-forming routes is inferred."
+              }
+            ]
+          },
+          {
+            "subject": "carbamate_kinase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "carbamate",
+            "description": "Direct phosphoryl transfer leaves carbamate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.4014/jmb.2210.10037",
+                "snippet": "leaving carbamate",
+                "notes": "Carbamate is the chemically assigned coproduct, not separately quantified in this assay. Its spontaneous conversion to ammonium and bicarbonate is a later reaction and is not drawn as direct kinase output."
+              }
+            ]
+          },
+          {
+            "subject": "carbamate_kinase_activity",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "metabolism_trait",
+            "description": "The represented chemical transformation supplies one bounded example of metabolism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.4014/jmb.2210.10037",
+                "snippet": "to produce ATP",
+                "notes": "Purified-protein chemistry supports the local contribution. The anaerobic allantoin cultures also contain glycerol and DMSO; the deletion did not establish that YbcF is required for allantoin degradation or growth. Its inclusion under metabolism follows the checked chemical-transformation definition; a universal pathway, common preparation or observed growth is not inferred."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "graph_id": "metabolism_cyanophycin_polymer_biosynthesis",
+        "title": "ATP-consuming microbial polymer biosynthesis",
+        "description": "Purified CphA incorporates amino acids into cyanophycin while producing ADP, with primer and detection boundaries retained.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "PCC6308 cphA expressed in TOP10:pSK::cphAco supplies a purified donor-enzyme example. Table 3 amino-acid incorporation was measured in separate runs; the 1.3 plus/minus 0.1 ADP per amino acid is an assay-specific reported value. ATP and ADP reference identities do not complete the polymer mass/charge balance or determine magnesium binding. Primer-free residual activity is nonzero, and a universal first-seed mechanism is unresolved. The biochemical detector enzymes are separate reagents. Whole-family IPR011810 and current donor P56947 do not identify an exact historical construct. A single macromolecular-class node has separate primer-input and elongated-product-output edges; exact molecular populations and chain states are not equated. Polymer synthesis does not prove granule morphology, cellular nitrogen storage, organism growth or thermophily. Main text, table text and captions were read; figure pixels and raw data were not newly inspected.",
+        "nodes": [
+          {
+            "node_id": "metabolism_trait",
+            "label": "metabolism",
+            "node_type": "TRAIT",
+            "grounding": "METPO:1000060",
+            "description": "Chemical-transforming metabolism, represented here by a purified microbial polymer-biosynthesis reaction."
+          },
+          {
+            "node_id": "cyanophycin_synthetase_cpha",
+            "label": "cyanophycin synthetase CphA",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR011810",
+            "gene_symbols": [
+              "cphA"
             ],
-            "predicate_id": "RO:0002326"
+            "description": "The full cyanophycin-synthetase family, represented by purified PCC6308 CphA. Family identity does not establish primer independence, a particular oligomer or an inclusion phenotype.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P56947",
+                "protein_label": "Cyanophycin synthetase",
+                "gene_symbol": "cphA",
+                "taxon_id": "NCBITaxon:113355",
+                "taxon_label": "Geminocystis herdmanii (strain PCC 6308)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 91,
+                "sequence_version": 2,
+                "role": "Current PCC6308 donor-enzyme reference, distinct from the E. coli TOP10 expression host and the historical pSK::cphAco construct. This example supports purified polymer elongation, not a native host phenotype or an exact historical sequence alignment.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/AEM.67.5.2176-2182.2001",
+                    "snippet": "purified enzyme",
+                    "notes": "The complete native paper, substrate controls and ADP assay were inspected. Native UniProt establishes the current donor reference; no complete historical construct alignment is available."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "cyanophycin_synthesis",
+            "label": "cyanophycin synthesis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "ATP-consuming nonribosomal incorporation of L-aspartic acid and L-arginine into polymer under the represented primer and magnesium conditions. This input/output summary is not a complete balanced polymer equation."
+          },
+          {
+            "node_id": "l_aspartic_acid",
+            "label": "L-aspartic acid",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:17053",
+            "description": "Reference chemical identity for the represented assay input or product; no unique assay protonation, magnesium binding or full-reaction stoichiometry is assigned."
+          },
+          {
+            "node_id": "l_arginine",
+            "label": "L-arginine",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:16467",
+            "description": "Reference chemical identity for the represented assay input or product; no unique assay protonation, magnesium binding or full-reaction stoichiometry is assigned."
+          },
+          {
+            "node_id": "atp",
+            "label": "ATP(4-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:30616",
+            "description": "Reference chemical identity for the represented assay input or product; no unique assay protonation, magnesium binding or full-reaction stoichiometry is assigned."
+          },
+          {
+            "node_id": "adp",
+            "label": "ADP(3-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:456216",
+            "description": "Reference chemical identity for the represented assay input or product; no unique assay protonation, magnesium binding or full-reaction stoichiometry is assigned."
+          },
+          {
+            "node_id": "cyanophycin_macromolecule",
+            "label": "cyanophycin macromolecule",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:65318",
+            "description": "Cyanophycin macromolecular class used as supplied primer and recovered after amino-acid incorporation. Input and output edges state distinct experimental roles; they do not assert an unchanged chain length, identical molecular population, a defined first-seed mechanism or an intracellular granule."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "cyanophycin_synthetase_cpha",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "cyanophycin_synthesis",
+            "description": "Purified PCC6308 CphA catalyzes polymer elongation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.5.2176-2182.2001",
+                "snippet": "cyanophycin synthetase",
+                "notes": "Radiometric incorporation after purification from TOP10 supports this enzyme reaction. The apparent molecular mass does not fix its oligomeric state."
+              }
+            ]
+          },
+          {
+            "subject": "cyanophycin_synthesis",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "l_aspartic_acid",
+            "description": "L-aspartic acid supplies incorporated polymer residues.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.5.2176-2182.2001",
+                "snippet": "aspartic acid",
+                "notes": "The radiometric substrate and omission comparisons support incorporation. Residual activity on omitting the other substrate is low, not universally zero; analogues and other enzyme lineages remain separate."
+              }
+            ]
+          },
+          {
+            "subject": "cyanophycin_synthesis",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "l_arginine",
+            "description": "L-arginine supplies incorporated polymer residues.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.5.2176-2182.2001",
+                "snippet": "of arginine into",
+                "notes": "The paper measures radiolabeled arginine incorporation into insoluble cyanophycin. The selected reference stereochemistry is independently checked; isotope labels are assay tracers."
+              }
+            ]
+          },
+          {
+            "subject": "cyanophycin_synthesis",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "atp",
+            "description": "ATP is supplied and consumed during the represented biosynthesis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.5.2176-2182.2001",
+                "snippet": "ATP was converted",
+                "notes": "Table 3 relates ADP formation to amino-acid incorporation under complete and omission conditions. It does not establish a universal integer ATP-per-dipeptide ratio or a complete mass/charge-balanced reaction."
+              }
+            ]
+          },
+          {
+            "subject": "cyanophycin_synthesis",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "cyanophycin_macromolecule",
+            "description": "Supplied cyanophycin supports the represented elongation reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.5.2176-2182.2001",
+                "snippet": "primer cyanophycin",
+                "notes": "The supplied polymer is a primer substrate in this bounded branch. The small primer-free signal, heterogeneous synthetic primers and hypotheses for initial seed generation are not rewritten as absolute universal dependence. The shared chemical-class node does not identify exact primer/product chain lengths or equate molecular populations."
+              }
+            ]
+          },
+          {
+            "subject": "cyanophycin_synthesis",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "adp",
+            "description": "ADP forms during the polymer-synthesis assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.5.2176-2182.2001",
+                "snippet": "Formation of ADP",
+                "notes": "ADP is measured by an added pyruvate-kinase/lactate-dehydrogenase detection system. Those nonmicrobial detector enzymes, PEP and NADH are not native components of CphA synthesis. AMP was not detected; separate incorporation runs and four determinations do not establish four independent enzyme preparations."
+              }
+            ]
+          },
+          {
+            "subject": "cyanophycin_synthesis",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "cyanophycin_macromolecule",
+            "description": "The enzyme incorporates amino acids into cyanophycin.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.5.2176-2182.2001",
+                "snippet": "into cyanophycin",
+                "notes": "Radiolabeled residues recovered in insoluble polymer support this output. This is an elongation/product-class claim, not a granule count, native-cell localization measurement or complete polymer composition analysis."
+              }
+            ]
+          },
+          {
+            "subject": "cyanophycin_synthesis",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "metabolism_trait",
+            "description": "ATP-consuming polymer biosynthesis exemplifies a metabolic chemical transformation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.67.5.2176-2182.2001",
+                "snippet": "in vitro synthesis",
+                "notes": "The chemical-transformation definition includes this biosynthetic example independently of respiratory ATP formation and kinase transfers. No serial connection between preparations or universal growth benefit is inferred."
+              }
+            ]
           }
         ]
       }
@@ -165472,6 +166063,30 @@
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:P0ABB4 (155 -> 156 on atp_synthase).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T06:15:40Z",
+        "curator": "codex",
+        "action": "CURATE_METABOLISM_CHEMICAL_TRANSFORMATIONS",
+        "changes": "Replaced the metabolism substrate-to-growth composite with three separately scoped microbial examples: bo3/F1Fo respiratory ATP formation, acetate-/carbamate-kinase direct transfers and ATP-consuming PCC6308 CphA polymer biosynthesis, totaling thirty-three nodes and thirty-four evidence-backed edges. Corrected the definition to cellular chemical transformations encompassing catabolism and biosynthesis, using the native GO:0008152 definition. Retracted the old Science DOI after its native author abstract established that it concerns gut villification; the separate Annual Review DOI remains unresolved after a bounded exact search and is not retained as mechanism evidence. Kept engineered membranes, archaeal extracts, tagged bacterial kinases, gene-deletion ATP pools and purified donor CphA as distinct experiments. Distinguished ATP formation from consumption, measured ADP from incomplete polymer stoichiometry, reference chemical forms from assay speciation, and polymer abundance from granules, storage or growth. Checked current P0ABB4, P0A6A3, P37306 and P56947 examples without asserting exact historical construct equality. Retained kinase PathwayMech links only as organism-specific component context. Replaced the Sobti-only canonical claim with bounded membrane, kinase and clearly labelled donor-enzyme origin examples. Preserved identifier, hierarchy, xrefs, REVIEWED status, creator, original first graph ID and earlier history. Kept generic uptake, reducing power, carbon allocation, intact-cell flux, native primer generation and additional metabolic routes outside the bounded replacement in an OPEN discussion; omission does not establish biological absence. Forty selected source objects, a separately retained exact-DOI query and forty-six excerpt occurrences were checked. Original library provenance and pending publication are retained. No paid research, delegation, upstream METPO change or independent sign-off is claimed.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "metabolism-definition-and-representative-branch-boundaries",
+        "status": "OPEN",
+        "kind": "KNOWLEDGE_GAP",
+        "posed_by": "codex",
+        "posed_date": "2026-12-12",
+        "prompt": "Extend organism-matched metabolic mechanisms, resolve the historical overview citation and connect flux to physiological outcomes with direct evidence.",
+        "rationale": "The prior Science DOI resolves to a gut-villification paper and is retracted as metabolic evidence; the separate Annual Review DOI remains unresolved, not proven nonexistent. Three representative graphs keep respiratory, kinase and polymer-synthesis experiments separate. The former generic substrate-uptake, reducing-power, carbon-allocation and growth composite is outside this bounded replacement; omission does not establish biological absence. Exact constructs, intact-cell flux, complete energy balances, native primer generation and alternative anabolic pathways need additional primary evidence. Upstream METPO and source-specific unread components remain outside the change.",
+        "attaches_to": [
+          "definition",
+          "causal_graphs#metabolism_substrate_to_growth",
+          "causal_graphs#metabolism_direct_phosphoryl_transfer",
+          "causal_graphs#metabolism_cyanophycin_polymer_biosynthesis"
+        ]
       }
     ]
   },
