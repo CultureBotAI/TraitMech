@@ -1,0 +1,11 @@
+# Reductive TCA reaction variants and experimental scope
+
+The graph distinguishes core acetyl-CoA synthesis from further pyruvate assimilation. It separates enzyme entities from catalytic activities and represents both AclAB-dependent cleavage and sequential citryl-CoA synthetase/lyase reactions. The definition now includes adapted aerobic implementations, with oxygen behavior kept organism-specific.
+
+[Kim and Tabita (2006)](https://doi.org/10.1128/JB.00523-06) provides paired-component reconstitution. [Aoshima and colleagues](https://doi.org/10.1111/j.1365-2958.2004.04009.x) characterized citryl-CoA formation; the [companion cleavage study](https://doi.org/10.1111/j.1365-2958.2004.04010.x) characterized the distinct lyase. [Hügler and colleagues (2007)](https://doi.org/10.1111/j.1462-2920.2006.01118.x) supplies comparative extract and sequence evidence, with PCR and growth-substrate limits retained.
+
+[Ikeda and colleagues (2010)](https://doi.org/10.1111/j.1742-4658.2009.07506.x) directly assayed reductive pyruvate synthesis through an artificial coupled system. [Yamamoto and colleagues (2010)](https://doi.org/10.1007/s00792-009-0289-4) reports OGOR carboxylation in its primary abstract; full Methods were unavailable. [Prioretti and colleagues (2023)](https://doi.org/10.3390/life13030627) measured oxidative Aquifex reactions: OGOR coupling was detected, whereas PFOR-coupled activity was not. Ferredoxin binding, electron transfer and whole-cell flux remain separate claims.
+
+[Berg (2011)](https://doi.org/10.1128/AEM.02473-10) provides secondary pathway context for the grouped regeneration and citrate-forming sequences. Native GO and UniProt differ in the proton shown in their ACL equations. The selected ChEBI ions balance without that proton; this does not establish actual intracellular speciation. Other graph reactions show selected participants, not complete carrier or proton balances.
+
+The companion manifest records 25 locally verified originals, 48 exact excerpt checks, source-specific limits and repository history. Publication through the configured Drive library remains pending. Current Q8KDG1/Q8KDG2 entries identify reference-proteome components, not authenticated historical stocks. The open discussion retains source discrepancies and missing primary measurements.

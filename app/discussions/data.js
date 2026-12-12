@@ -10803,6 +10803,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/propionic_acid_fermentation.html#propionate-cycle-energy-and-stock-boundaries"
  },
  {
+  "discussion_id": "rtca-reaction-variants-and-assay-scope",
+  "prompt": "Resolve organism-matched flux, ferredoxin partners and reaction variants using full primary experiments.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "reductive tricarboxylic acid cycle",
+  "source_id": "traitmech:000021",
+  "source_file": "reductive_tca_cycle.yaml",
+  "attaches_to": [
+   "causal_graphs#rtca_reverse_tricarboxylic_acid_co2_fixation"
+  ],
+  "rationale": "The For/Kor carboxylation paper is available here only as a primary abstract; exact kinetics, controls and figures remain unverified. Prioretti2023 measured oxidative Aquifex reactions: OGOR transferred electrons through Fd6/Fd7, but PFOR-coupled MTZ activity was not detected. Fd7 pull-down of both enzymes does not establish separate Fd6 binding; narrative/table rate assignments disagree. Air inhibition of extract enzymes and stability of a ferredoxin are different measurements. Kim2006 does not authenticate a TLS stock, and current component accessions do not identify the whole enzyme. CCS product mass values disagree; CCL assay-volume prose and POR detector wording are not adopted as protocols. GO0003878 includes a proton absent from the UniProt/Rhea-linked reference equation; the chosen ACL ion forms balance without it. Other projected reactions omit complete carrier/proton accounting. Figure pixels, raw data and current primary validation of the aggregate isocitrate-forming alternatives remain open.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/reductive_tca_cycle.html#rtca-reaction-variants-and-assay-scope"
+ },
+ {
   "discussion_id": "respiration-branch-stock-and-ion-coupling-boundaries",
   "prompt": "Extend organism-matched respiratory branches and resolve exact stocks, ion coupling and cellular energy yields.",
   "kind": "KNOWLEDGE_GAP",
@@ -19925,9 +19944,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1000,
- "total_knowledge_gaps": 655,
- "total_source_entries": 687,
+ "total_discussions": 1001,
+ "total_knowledge_gaps": 656,
+ "total_source_entries": 688,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
