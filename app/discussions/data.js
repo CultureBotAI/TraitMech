@@ -18812,6 +18812,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/phototaxis.html#phototaxis-tax1-native-coupling-and-motor-handoff"
  },
  {
+  "discussion_id": "phototrophic-primary-energy-context",
+  "prompt": "Extend matched native mechanisms while preserving the primary-light-energy trophic criterion.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phototrophic",
+  "source_id": "METPO:1000660",
+  "source_file": "phototrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#phototrophic_light_energy_capture"
+  ],
+  "rationale": "The graph represents purple-bacterial mechanisms and native growth controls. Oxygenic and retinal-based cases require separately matched physiology; a recombinant ATP increase or pigment alone does not establish primary energy use. Detailed carotenoid transfer, carbon/redox budgets, condition-dependent energy fractions and assembly order remain separate evidence requirements.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/phototrophic.html#phototrophic-primary-energy-context"
+ },
+ {
   "discussion_id": "phototropism-growth-and-direction-boundaries",
   "prompt": "Preserve growth, locomotion and response-direction distinctions.",
   "kind": "CURATION_TODO",
@@ -20193,9 +20212,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1014,
- "total_knowledge_gaps": 669,
- "total_source_entries": 697,
+ "total_discussions": 1015,
+ "total_knowledge_gaps": 670,
+ "total_source_entries": 698,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
