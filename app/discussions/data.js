@@ -18798,6 +18798,26 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/photokinesis.html#photokinesis-strain-and-mechanism-grounding"
  },
  {
+  "discussion_id": "photoorganoheterotrophic-context-specific-redox-and-diel-mechanisms",
+  "prompt": "Resolve organism-matched energy/redox budgets and diel signaling without generalizing the representative systems.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photoorganoheterotrophic",
+  "source_id": "METPO:1000659",
+  "source_file": "photoorganoheterotrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#photoorganoheterotrophic_light_energy_and_physiology",
+   "causal_graphs#photoorganoheterotrophic_organic_carbon_redox"
+  ],
+  "rationale": "OCh114 proton/ATP assays, NAP1 yield, ULC335 pigment-mutant physiology and CGA009 isotope/genetic experiments are different biological contexts. ULC335 sensor-to-transcription causation, repair versus repopulation, carbon recycling and native ATP/PMF flux remain unresolved; insertion pleiotropy and uninspected supplements limit specificity. CGA009 cofactor assignments and biomass composition are model assumptions; alternate-electron-sink kinetics and individual Rubisco-form contributions remain unresolved. Native Methods/caption and H2-unit discrepancies are retained as limitations. The former broad TypeI/Fe-S branch and universal photosynthesis-operon annotation are removed because the selected evidence does not establish those implementations; this does not exclude other supported lineages. The definition explicitly adds organic electron donors to the local METPO wording, with the upstream omission preserved in the research provenance. Previously cited encyclopedia chapters and unassessed canonical examples are replaced by directly assessed sources.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photoorganoheterotrophic.html#photoorganoheterotrophic-context-specific-redox-and-diel-mechanisms"
+ },
+ {
   "discussion_id": "phototaxis-direction-and-mapping-boundaries",
   "prompt": "Preserve directional scope and resolve phenotype-level mappings.",
   "kind": "CURATION_TODO",
@@ -20251,9 +20271,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1017,
- "total_knowledge_gaps": 672,
- "total_source_entries": 699,
+ "total_discussions": 1018,
+ "total_knowledge_gaps": 673,
+ "total_source_entries": 700,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

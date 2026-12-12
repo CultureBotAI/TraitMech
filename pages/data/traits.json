@@ -264818,8 +264818,8 @@
   {
     "identifier": "METPO:1000659",
     "label": "photoorganoheterotrophic",
-    "definition": "A trophic type in which an organism obtains energy from light and carbon from organic compounds.",
-    "definition_source": "DOI:10.1016/B978-012373944-5.00083-3",
+    "definition": "A trophic type in which an organism obtains energy from light and uses organic compounds as electron donors and carbon sources.",
+    "definition_source": "DOI:10.1021/acsomega.3c02205",
     "trait_category": "PHYSIOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -264835,353 +264835,740 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1016/B978-0-12-809633-8.20672-9",
-        "snippet": "light-induced redox chemistry",
-        "notes": "Phototrophy chapter supports light-driven reaction-center electron transfer."
-      },
-      {
         "reference": "DOI:10.1021/acsomega.3c02205",
         "snippet": "photoorganoheterotrophic",
-        "notes": "Review table classifies photoorganoheterotrophy by light with organic electron and carbon sources."
+        "notes": "Native Table1 supports separate light-energy, organic-electron and organic-carbon roles. This explicitly refines the local METPO/MICRO-derived definition, which omitted the electron-donor criterion; identifier, hierarchy and reviewed mapping disposition are retained. The broader source C1/C2 classification is not adopted."
       },
       {
-        "reference": "DOI:10.1016/B978-012373944-5.00083-3",
-        "snippet": "use of light",
-        "notes": "Bryant & Frigaard (2006) overview chapter supports light as the energy source in photoheterotrophy categories."
+        "reference": "DOI:10.1038/s43705-023-00334-5",
+        "snippet": "growth phase",
+        "notes": "Native main text supports conditional phototrophy-associated stationary survival and diel physiology in ULC335, not a universal growth advantage or a fully resolved signaling mechanism."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:258594",
         "taxon_label": "Rhodopseudomonas palustris CGA009",
-        "note": "photoorganoheterotroph",
-        "reference": "DOI:10.1038/nbt923"
+        "note": "Anaerobic light-grown acetate/ammonium cultures and derivatives support organic-carbon use, CO2 reassimilation and conditional redox balancing. Fluxes depend on model assumptions; nitrogenase-permissive nifA* mutations alter electron disposal.",
+        "reference": "DOI:10.1073/pnas.1006175107"
       },
       {
-        "taxon_id": "NCBITaxon:1085",
-        "taxon_label": "Rhodospirillum rubrum",
-        "note": "purple non-sulfur photoorganoheterotroph",
-        "reference": "DOI:10.1104/pp.42.4.491"
+        "taxon_id": "NCBITaxon:237727",
+        "taxon_label": "Erythrobacter sp. NAP1",
+        "note": "Aerobic carbon-limited Erythrobacter sp. NAP1 shows substrate- and irradiance-dependent biomass-carbon yield and a separate glucose-grown oxygen-consumption response. These do not directly measure ATP flux or establish faster chemostat growth.",
+        "reference": "DOI:10.1128/AEM.01747-12"
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "photoorganoheterotrophic_light_organic_electrons",
-        "title": "Photoorganoheterotrophic light and organic substrate use",
-        "description": "DOI-backed graph for light-driven energy conservation with organic compounds serving as electron and carbon sources.",
+        "graph_id": "photoorganoheterotrophic_light_energy_and_physiology",
+        "title": "Representative light-energy conversion and conditional physiology",
+        "description": "OCh114 membrane/ATP measurements, NAP1 carbon yield and ULC335 diel responses are separate experimental contexts.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The core graph is a cross-lineage photoorganoheterotrophic mechanism. Its Type I reaction-center and photosynthesis-gene-cluster branches are lineage-specific, while the R. rubrum PufL example anchors the Type II reaction-center branch.",
+        "scope_notes": "Representative aerobic bacterial realization of photoorganoheterotrophy, not its complete taxonomic range or an oxygen requirement. OCh114 supplies energy-transduction assays and the reference M-chain; NAP1 supplies carbon-limited yield data; ULC335 supplies pigment-mutant, light-regime, transcript and survival comparisons. These organisms are not one matched cellular budget. PMF-to-ATP coupling is an interpretation of separate assays. ULC335 insertion phenotypes support apparatus-level contributions, not a clean reaction-center-core knockout, a particular signaling chain or measured ATP/PMF flux. Diel responses follow external light and are not a demonstrated circadian clock. Survival depends on illumination and growth phase; it is not a universal growth advantage.",
         "nodes": [
           {
             "node_id": "photoorganoheterotrophic_trait",
             "label": "photoorganoheterotrophic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000659",
-            "description": "Trophic type using light energy and organic substrates for electrons and carbon."
+            "description": "Trophic type using light energy and organic compounds as electron donors and carbon sources. Organic-carbon oxidation/redox allocation is represented separately.",
+            "grounding": "METPO:1000659"
           },
           {
-            "node_id": "light",
-            "label": "light",
+            "node_id": "aap_incident_light",
+            "label": "incident light energy",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Energy source for photoorganoheterotrophic metabolism.",
-            "grounding": "PATO:0001717"
+            "description": "Illumination of the stated preparations or cultures. No universal wavelength, intensity threshold or monotonic growth benefit is asserted; this is not an emission-intensity quality."
           },
           {
-            "node_id": "organic_compound",
-            "label": "organic compound",
-            "node_type": "CHEMICAL",
-            "description": "Reduced organic molecule supplying electrons and carbon.",
-            "grounding": "CHEBI:50860"
-          },
-          {
-            "node_id": "photosynthetic_reaction_center",
-            "label": "photosynthetic reaction center",
+            "node_id": "aap_reaction_center",
+            "label": "bacteriochlorophyll-containing reaction center",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Chlorophyll or bacteriochlorophyll protein complex for photochemistry.",
+            "description": "Bacteriochlorophyll-containing photosynthetic apparatus represented by OCh114 energy assays and ULC335 pigment-mutant physiology in separate contexts. The reviewed OCh114 PufM is one component reference, not the complete complex or a ULC335/NAP1 sequence.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This generic multisubunit complex spans Type I and Type II reaction centers, so no single protein-family grounding exactly represents it.",
-            "gene_symbols": [
-              "pufL",
-              "pufM",
-              "puhA"
-            ],
-            "operon": "photosynthesis gene cluster (bch/crt/puf/puh)",
+            "grounding_notes": "Complex-level identity is retained as a reviewed label. PufM is a component, not an exact grounding of the complete reaction-center complex.",
             "protein_examples": [
               {
-                "uniprot_id": "UniProtKB:P10717",
-                "protein_label": "Reaction center protein L chain",
-                "gene_symbol": "pufL",
-                "taxon_id": "NCBITaxon:1085",
-                "taxon_label": "Rhodospirillum rubrum",
+                "uniprot_id": "UniProtKB:P26279",
+                "protein_label": "Reaction center protein M chain",
+                "gene_symbol": "pufM",
+                "taxon_id": "NCBITaxon:375451",
+                "taxon_label": "Roseobacter denitrificans (strain ATCC 33942 / OCh 114)",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 120,
-                "sequence_version": 2,
-                "role": "L-chain component of the R. rubrum Type II photochemical reaction center; this accession is not presented as the complete reaction-center complex.",
+                "retrieved_on": "2026-12-12",
+                "entry_version": 155,
+                "sequence_version": 1,
+                "role": "Reviewed 330-aa OCh114 PufM component reference. The historical Erythrobacter name maps to this strain reference, but the 1991 abstract reports 331 residues and UniProt flags alternative initiation in older translations. The current sequence is not asserted to authenticate the historical experimental stock.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1128/jb.182.5.1200-1207.2000",
-                    "snippet": "The proteins of the photochemical components are encoded by the puf operon (LHalpha, LHbeta, RC-L, and RC-M) and by puhA (RC-H)",
-                    "notes": "The primary R. rubrum assembly study identifies RC-L as a puf-encoded reaction-center component and reports phototrophic incompetence of puf mutants; UniProtKB P10717 is the reviewed species-level PufL entry."
+                    "reference": "DOI:10.1111/j.1365-2958.1991.tb00792.x",
+                    "snippet": "reaction-centre (RC) polypeptides",
+                    "notes": "The complete primary abstract identifies pufL/pufM products and a multigene-fragment rescue. It is not a PufM-only intervention. Native UniProt verifies the component, taxon and current sequence version independently."
                   }
                 ]
               }
             ]
           },
           {
-            "node_id": "photosynthetic_electron_transport",
-            "label": "photosynthetic electron transport",
-            "node_type": "PATHWAY",
-            "description": "Light-induced pathway forming reductants and ion gradients.",
-            "grounding": "GO:0009767"
+            "node_id": "aap_membrane_photoenergization",
+            "label": "light-driven membrane energization",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "OCh114 membrane photochemical energy transduction, supported by light-induced proton movements and the separately measured ATP endpoint. A complete electron-carrier cycle and redox stoichiometry are not reconstructed."
           },
           {
             "node_id": "proton_motive_force",
             "label": "proton motive force",
             "node_type": "STATE",
-            "description": "Ion gradient generated by electron transport.",
+            "description": "The proton electrochemical potential inferred in OCh114 chromatophores from proton uptake and ionophore responses. Potential components and proton-to-ATP stoichiometry were not separately quantified. METPO:1007500 is a repository proposal placeholder.",
             "grounding": "METPO:1007500"
+          },
+          {
+            "node_id": "aap_atp_synthesis",
+            "label": "light-coupled ATP biosynthesis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "ATP formation in illuminated OCh114 intact cells and chromatophores under the stated aerobic assay conditions. Dark oxidative phosphorylation is a separate measurement.",
+            "grounding": "GO:0006754"
           },
           {
             "node_id": "atp",
             "label": "ATP",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:30616",
-            "description": "Energy carrier produced from proton motive force."
+            "description": "Measured energy-conservation product; the reference identity does not specify intracellular protonation, magnesium binding or a complete ATP balance.",
+            "grounding": "CHEBI:15422"
+          },
+          {
+            "node_id": "aap_organic_substrates",
+            "label": "organic molecules used as carbon substrates",
+            "node_type": "CHEMICAL",
+            "description": "External organic molecular substrates supplying carbon, with glutamate, pyruvate and glucose distinguished in NAP1 experiments. This node denotes molecules rather than a measured amount of carbon.",
+            "grounding": "CHEBI:50860"
+          },
+          {
+            "node_id": "aap_carbon_assimilation",
+            "label": "organic-carbon incorporation into biomass",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Net carbon incorporation represented by carbon-normalized NAP1 biomass yield under substrate-limited cultivation. This is not an identified enzyme pathway or a direct same-cell ATP/carbon-flux measurement."
           },
           {
             "node_id": "biomass",
-            "label": "biomass",
+            "label": "microbial biomass",
             "node_type": "CHEMICAL",
-            "description": "Cellular material built from organic carbon.",
+            "description": "Cell material produced from supplied substrates; carbon content was measured separately from chemostat growth rate fixed by dilution. METPO:1007501 is a repository proposal placeholder.",
             "grounding": "METPO:1007501"
           },
           {
-            "node_id": "rc_charge_separation",
-            "label": "reaction center charge separation",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Light-driven charge separation at the reaction-center special pair."
-          },
-          {
-            "node_id": "type_i_reaction_center",
-            "label": "Type I reaction center",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Fe-S type photosynthetic reaction-center complex.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This is a multisubunit Fe-S reaction-center class with lineage-specific core and peripheral components; no single protein-family term denotes the whole complex."
-          },
-          {
-            "node_id": "fe_s_electron_transfer",
-            "label": "electron transfer to Fe-S acceptors",
+            "node_id": "aap_oxygen_consuming_respiration",
+            "label": "oxygen-consuming respiration",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Electron transfer from the reaction center to terminal [4Fe-4S] acceptors."
+            "description": "Glucose-grown NAP1 oxygen-consumption endpoint in the illumination experiment. Residual respiration remains; this is not a named respiratory complex or a directly measured ATP-production rate."
           },
           {
-            "node_id": "diurnal_cycle",
-            "label": "diurnal dark-light cycle",
+            "node_id": "porg_diel_illumination",
+            "label": "diel light-dark illumination",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Alternating light and dark periods experienced by phototrophs."
+            "description": "ULC335 cultures under alternating or constant illumination; the cycle is an experimental input, not an endogenous clock. Methods and figure captions contain inconsistent duration/unit wording, so no corrected universal threshold is asserted."
           },
           {
-            "node_id": "rhythmic_transcription",
-            "label": "rhythmic transcription",
+            "node_id": "porg_rhythmic_transcription",
+            "label": "diel transcriptional response",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cyclic, time-of-day-dependent gene transcription."
+            "description": "ULC335 transcript profiles around four light transitions, compared between wild type and a bacteriochlorophyll-null insertion mutant. Relative expression is not enzyme flux or proof of a specific sensor pathway."
           },
           {
-            "node_id": "stationary_phase_survival",
-            "label": "survival in stationary phase",
+            "node_id": "porg_stationary_survival",
+            "label": "stationary-phase survival",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Maintenance of viability during nutrient-limited stationary phase."
+            "description": "ULC335 CFU retention and competition in the tested batch cultures, dependent on genotype, growth phase and illumination. The source Methods use48 h and144 h; conflicting caption descriptions are not silently harmonized."
           }
         ],
         "edges": [
           {
             "subject": "photoorganoheterotrophic_trait",
             "predicate": "has energy source",
-            "object": "light",
-            "description": "Photoorganoheterotrophy uses light as the energy source.",
+            "predicate_id": "METPO:2007807",
+            "object": "aap_incident_light",
+            "description": "AAP physiology uses light as an auxiliary energy input.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/B978-012373944-5.00083-3",
-                "snippet": "use of light",
-                "notes": "Supports light as the energy source in photoheterotrophy categories."
+                "reference": "DOI:10.1186/s40168-024-01786-0",
+                "snippet": "light energy harvested",
+                "notes": "Native background terminology supports this trait-to-energy-source role. Community seasonal associations do not establish an enzyme-specific mechanism."
               }
-            ],
-            "predicate_id": "METPO:2007807"
-          },
-          {
-            "subject": "photoorganoheterotrophic_trait",
-            "predicate": "has electron donor",
-            "object": "organic_compound",
-            "description": "Organic molecules serve as the electron donors for the organotrophic component.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1021/acsomega.3c02205",
-                "snippet": "organic molecules ... electron source",
-                "notes": "Supports organic molecules as the electron source in photoorganoheterotrophic growth."
-              }
-            ],
-            "predicate_id": "METPO:2007701"
+            ]
           },
           {
             "subject": "photoorganoheterotrophic_trait",
             "predicate": "has carbon source",
-            "object": "organic_compound",
-            "description": "The heterotrophic component uses organic molecules as carbon sources.",
+            "predicate_id": "METPO:2007806",
+            "object": "aap_organic_substrates",
+            "description": "AAP growth depends on external organic substrates.",
             "evidence": [
               {
-                "reference": "DOI:10.1021/acsomega.3c02205",
-                "snippet": "organic molecules ... carbon source",
-                "notes": "Supports organic molecules as the carbon source in photoorganoheterotrophic growth."
-              }
-            ],
-            "predicate_id": "METPO:2007806"
-          },
-          {
-            "subject": "light",
-            "predicate": "captured by",
-            "object": "photosynthetic_reaction_center",
-            "description": "Photosynthetic reaction centers convert light into charge separation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/B978-0-12-809633-8.20672-9",
-                "snippet": "chlorophyll ... reaction center proteins",
-                "notes": "Supports reaction centers as the light-driven photochemical machinery."
+                "reference": "DOI:10.1186/s40168-024-01786-0",
+                "snippet": "external sources of organic carbon",
+                "notes": "Native Introduction supports the carbon-source role. Minor anaplerotic bicarbonate incorporation in NAP1 does not establish autotrophic growth."
               }
             ]
           },
           {
-            "subject": "photosynthetic_reaction_center",
-            "predicate": "initiates",
-            "object": "photosynthetic_electron_transport",
-            "description": "Reaction-center photochemistry initiates electron transport.",
+            "subject": "aap_reaction_center",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "aap_membrane_photoenergization",
+            "description": "The reaction-center apparatus contributes the represented light-energy transduction.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/B978-0-12-809633-8.20672-9",
-                "snippet": "light-induced redox chemistry",
-                "notes": "Supports light-induced redox chemistry leading to electron transfer."
+                "reference": "DOI:10.1111/j.1365-2958.1991.tb00792.x",
+                "snippet": "reconstituted a photoinactive mutant",
+                "notes": "The abstract reports rescue by a 2.728-kbp fragment carrying multiple puf structural genes. Combined with OCh114 primary energy measurements, this supports apparatus-level function, not PufM-specific causality or a fully resolved electron-transfer chain."
               }
             ]
           },
           {
-            "subject": "photosynthetic_electron_transport",
-            "predicate": "generates",
+            "subject": "aap_incident_light",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "aap_membrane_photoenergization",
+            "description": "Illumination energizes the OCh114 photosynthetic membrane.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.168.3.1142-1146.1986",
+                "snippet": "translocation of H+",
+                "notes": "Native page1144 distinguishes chromatophore proton uptake from reported intact-cell proton efflux. PMS, valinomycin, CCCP and KCN responses are preparation-specific; no universal proton stoichiometry is assigned."
+              }
+            ]
+          },
+          {
+            "subject": "aap_membrane_photoenergization",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
             "object": "proton_motive_force",
-            "description": "Electron transport generates an ion gradient.",
+            "description": "The light response supports the authors proton-electrochemical-potential interpretation.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/B978-0-12-809633-8.20672-9",
-                "snippet": "produce stable reductants ... proton motive force",
-                "notes": "Supports proton motive force formation by phototrophic electron transfer."
+                "reference": "DOI:10.1128/jb.168.3.1142-1146.1986",
+                "snippet": "energy transduction",
+                "notes": "Page1144 infers an electrochemical potential from proton uptake and ionophore responses. The separate voltage and pH contributions were not directly resolved; this is a mechanistic interpretation, not a complete reconstructed chain."
               }
-            ],
-            "predicate_id": "biolink:produces"
+            ]
           },
           {
             "subject": "proton_motive_force",
-            "predicate": "drives production of",
-            "object": "atp",
-            "description": "Proton motive force supports ATP synthesis.",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "aap_atp_synthesis",
+            "description": "Membrane energization supplies the represented chemiosmotic driving force.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/B978-0-12-809633-8.20672-9",
-                "snippet": "can be used to produce ATP",
-                "notes": "Supports ATP synthesis from phototrophic proton motive force."
+                "reference": "DOI:10.1128/jb.168.3.1142-1146.1986",
+                "snippet": "ATP synthesis",
+                "notes": "This coupling interpretation connects the separately measured proton response and light-dependent ATP formation in OCh114. CCCP was tested on proton translocation here, not as a direct paired ATP-coupling intervention. The ATPase-hydrolysis assay does not identify a particular ATP synthase complex."
               }
-            ],
-            "predicate_id": "biolink:produces"
+            ]
           },
           {
-            "subject": "organic_compound",
-            "predicate": "assimilated into",
-            "object": "biomass",
-            "description": "Organic compounds provide carbon for biomass formation.",
+            "subject": "aap_incident_light",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "aap_atp_synthesis",
+            "description": "Light increases ATP in the tested aerobic OCh114 preparations.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.168.3.1142-1146.1986",
+                "snippet": "under illumination",
+                "notes": "Figures1-2 and page1144 directly support light-dependent ATP accumulation in distinct chromatophore/intact-cell assays. The oxygen comparison is assay-specific; oxygen is not assigned as the photochemical electron donor."
+              }
+            ]
+          },
+          {
+            "subject": "aap_atp_synthesis",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "atp",
+            "description": "Light-coupled biosynthesis yields ATP.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.168.3.1142-1146.1986",
+                "snippet": "ATP was synthesized",
+                "notes": "The native pH and luciferin-luciferase endpoints support the product. Antimycin inhibition belongs to the pH assay. Dark NADH/succinate ATP formation and adenylate interconversion are separate measurements."
+              }
+            ]
+          },
+          {
+            "subject": "aap_atp_synthesis",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "photoorganoheterotrophic_trait",
+            "description": "The measured ATP response supplies a representative auxiliary light-energy mechanism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s40793-024-00573-6",
+                "snippet": "generate ATP by photophosphorylation",
+                "notes": "Background terminology connects the OCh114 endpoint to the AAP functional trait. It does not establish a universal light-energy fraction or replace the organic-carbon growth requirement."
+              }
+            ]
+          },
+          {
+            "subject": "aap_carbon_assimilation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "aap_organic_substrates",
+            "description": "External substrates provide carbon for the NAP1 biomass response.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/AEM.01747-12",
-                "snippet": "supplied organic carbon",
-                "notes": "Supports assimilation of organic carbon by photoheterotrophic bacteria."
+                "snippet": "organic carbon substrates",
+                "notes": "The native full text distinguishes defined carbon sources and culture geometry. Glutamate/pyruvate light-dark comparisons use chemostats; dark glucose uses flasks. Gene-based carboxylase proposals are not added as measured causal steps."
               }
             ]
           },
           {
-            "subject": "light",
-            "predicate": "drives",
-            "object": "rc_charge_separation",
-            "description": "Light absorption funnels excitation to the special pair, initiating charge separation.",
+            "subject": "aap_carbon_assimilation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "biomass",
+            "description": "Net incorporation of supplied carbon yields cell material.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/biom14030311",
-                "notes": "Light absorption by LH pigments funnels excitation to the special pair, initiating charge separation (general anoxygenic phototrophy mechanism)."
+                "reference": "DOI:10.1128/AEM.01747-12",
+                "snippet": "biomass in terms of carbon",
+                "notes": "The endpoint is biomass carbon normalized to substrate carbon. Dilution fixes chemostat growth rate; analytical samples are not asserted to be independent culture replicates."
               }
             ]
           },
           {
-            "subject": "type_i_reaction_center",
-            "predicate": "enables",
-            "object": "fe_s_electron_transfer",
-            "description": "Type I reaction centers transfer electrons to terminal Fe-S acceptors.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/biom14030311",
-                "notes": "Electrons are transferred directly from A0 to FX, with terminal acceptors FA and FB [4Fe-4S] clusters."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "diurnal_cycle",
-            "predicate": "drives",
-            "object": "rhythmic_transcription",
-            "description": "Dark-light alternance drives a pervasive pattern of rhythmic transcription.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s43705-023-00334-5",
-                "notes": "Cyclic variations with a pervasive pattern of rhythmic transcription; likely broader to facultative phototrophs."
-              }
-            ]
-          },
-          {
-            "subject": "photosynthetic_reaction_center",
-            "predicate": "promotes",
-            "object": "stationary_phase_survival",
-            "description": "Functional reaction centers promote survival in stationary phase.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s43705-023-00334-5",
-                "notes": "Survival in stationary phase relies on functional reaction centers."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "fe_s_electron_transfer",
+            "subject": "aap_incident_light",
             "predicate": "contributes to",
-            "object": "photosynthetic_electron_transport",
-            "description": "Electron transfer through Type I reaction-center Fe-S acceptors contributes to photosynthetic electron transport.",
+            "predicate_id": "RO:0002326",
+            "object": "aap_carbon_assimilation",
+            "description": "Moderate illumination improves net carbon incorporation under the stated NAP1 conditions.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2021.735666",
-                "snippet": "The electron transfer pathway(s) in Type I RCs utilize iron-sulfur ([4Fe-4S]) clusters",
-                "notes": "Verified against the open Frontiers article full text."
+                "reference": "DOI:10.1128/AEM.01747-12",
+                "snippet": "accumulate the supplied organic carbon",
+                "notes": "Carbon sparing is the authors interpretation of biomass yield and separate respiration/fluorescence readouts. High irradiance inhibits glutamate-grown yield, whereas pyruvate differs. No same-cell ATP/carbon balance, universal benefit or direct enzyme flux is asserted."
               }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
           },
           {
-            "subject": "diurnal_cycle",
-            "predicate": "modulates",
-            "object": "stationary_phase_survival",
-            "description": "The dark-light regime modulates stationary-phase survival in the facultative phototroph model.",
+            "subject": "aap_incident_light",
+            "predicate": "inhibits",
+            "predicate_id": "RO:0002212",
+            "object": "aap_oxygen_consuming_respiration",
+            "description": "Increasing illumination reduces oxygen consumption in the reported glucose-grown NAP1 assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01747-12",
+                "snippet": "respiration decreased",
+                "notes": "The oxygen electrode directly measures this conditional response. FRR-derived electron flow and its assumed 36 BChl-a molecules per reaction center are distinct estimates, not direct ATP flux or universal one-for-one stoichiometry."
+              }
+            ]
+          },
+          {
+            "subject": "photoorganoheterotrophic_trait",
+            "predicate": "has electron donor",
+            "predicate_id": "METPO:2007701",
+            "object": "aap_organic_substrates",
+            "description": "Organic compounds supply the organotrophic electron source.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/acsomega.3c02205",
+                "snippet": "Electron source",
+                "notes": "Table1 distinguishes the electron-source column from energy and carbon supply. Only the selected light/organic-electron/organic-carbon row is adopted; its broader one-carbon-versus-two-carbon classification is not a universal trophic rule."
+              }
+            ]
+          },
+          {
+            "subject": "porg_diel_illumination",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "porg_rhythmic_transcription",
+            "description": "Light transitions shape the observed transcript profiles.",
             "evidence": [
               {
                 "reference": "DOI:10.1038/s43705-023-00334-5",
-                "snippet": "bacterial survival in stationary phase relies on functional reaction centers and varies depending on the light regime",
-                "notes": "Verified against the open primary article full text."
+                "snippet": "transcriptional program",
+                "notes": "Four-timepoint profiles and optical-density responses track illumination. The rhythms do not persist under constant conditions; they do not establish an endogenous circadian oscillator."
               }
-            ],
-            "predicate_id": "RO:0002211"
+            ]
+          },
+          {
+            "subject": "aap_reaction_center",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "porg_rhythmic_transcription",
+            "description": "Functional pigment-containing phototrophy contributes to the broad diel response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s43705-023-00334-5",
+                "snippet": "rhythmic transcription",
+                "notes": "The bchH insertion comparison links pigment loss to altered temporal expression. This is an apparatus-level perturbation with possible pleiotropy, not a direct reaction-center-to-transcription signaling mechanism or measured electron flux."
+              }
+            ]
+          },
+          {
+            "subject": "aap_reaction_center",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "porg_stationary_survival",
+            "description": "Phototrophic capacity contributes to survival when light is available in stationary phase.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s43705-023-00334-5",
+                "snippet": "survival advantage",
+                "notes": "Native Fig5/Methods compare wild type, pigment-null and pigment-overproducer strains. Pigment production has a dark cost; no significant exponential-growth advantage is reported. Direct ATP measurements and clean reaction-center complementation were not inspected."
+              }
+            ]
+          },
+          {
+            "subject": "porg_diel_illumination",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "porg_stationary_survival",
+            "description": "Illumination regime changes the survival and competition outcome.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s43705-023-00334-5",
+                "snippet": "illumination regime",
+                "notes": "CFU endpoints distinguish constant dark, constant light and dark-light cycles with biological triplicates. These are conditional survival effects, not proof that rhythmic transcription itself causes survival or that repair rather than repopulation explains recovery."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "graph_id": "photoorganoheterotrophic_organic_carbon_redox",
+        "title": "Organic-carbon metabolism and conditional redox balancing",
+        "description": "Acetate-grown R. palustris CGA009 derivatives use CO2 reassimilation and, when permitted, nitrogenase-associated hydrogen evolution to recycle reducing equivalents.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "One anaerobic light-grown acetate/ammonium system, not a universal requirement for the broad trophic type. Isotope-constrained fluxes and redox bookkeeping are distinguished from direct enzyme/cofactor/ATP measurements. Double cbbLS/cbbM deletion, cbbLSX complementation and a stable nifA* bypass establish conditional growth effects; they do not isolate one Rubisco paralog or prove a unique regulatory pathway. H2 flux wording has a printed inconsistency and no corrected quantitative value is used. CO2 reassimilation is compatible with organic-carbon growth and is not autonomous autotrophy. Reference sequences do not authenticate every experimental derivative.",
+        "nodes": [
+          {
+            "node_id": "photoorganoheterotrophic_trait",
+            "label": "photoorganoheterotrophic",
+            "node_type": "TRAIT",
+            "description": "Light energy with organic electron and carbon supply, illustrated here by anaerobic acetate-grown CGA009 derivatives.",
+            "grounding": "METPO:1000659"
+          },
+          {
+            "node_id": "porg_organic_substrates",
+            "label": "organic molecules used as electron and carbon substrates",
+            "node_type": "CHEMICAL",
+            "description": "Acetate is the tested substrate in the represented R. palustris experiments. The generic chemical class does not identify a particular ionization state or assert all organic substrates behave identically.",
+            "grounding": "CHEBI:50860"
+          },
+          {
+            "node_id": "porg_organic_carbon_metabolism",
+            "label": "organic-carbon oxidation and incorporation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Acetate metabolism partitions carbon between cell material and CO2 and generates reducing equivalents. The inferred network combines measured isotope patterns, uptake, gas exchange and biomass constraints; it is not a direct assay of every enzyme."
+          },
+          {
+            "node_id": "porg_reduced_cofactors",
+            "label": "reducing-equivalent supply",
+            "node_type": "CAPACITY",
+            "description": "Electron-donating capacity supplied by reduced cofactors generated during acetate metabolism and consumed by biosynthesis or electron-disposal routes. Cofactor assignments rely partly on model assumptions; no common measured chemical pool or universal NADH/NADPH specificity is asserted. METPO:1007503 is a proposal placeholder for reducing power.",
+            "grounding": "METPO:1007503"
+          },
+          {
+            "node_id": "carbon_dioxide",
+            "label": "carbon dioxide",
+            "node_type": "CHEMICAL",
+            "description": "CO2 generated from acetate and partly reassimilated under the tested conditions without added CO2 or bicarbonate. This does not establish growth with inorganic carbon as the sole carbon source.",
+            "grounding": "CHEBI:16526"
+          },
+          {
+            "node_id": "porg_rubisco",
+            "label": "ribulose-bisphosphate carboxylase/oxygenase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Alternative form I and form II Rubisco enzymes in CGA009. CbbL is a large-chain component of the form I complex; CbbM is the form II reference. The double-deletion phenotype does not assign total flux or sole necessity to either example.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A functional enzyme class covering distinct subunit organizations. IPR033966 also includes noncarboxylating RuBisCO-like proteins and is too broad to assert exact functional identity. Carboxylase activity is represented separately by its GO molecular-function term.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q6N9J0",
+                "protein_label": "Ribulose bisphosphate carboxylase large chain",
+                "gene_symbol": "cbbL",
+                "taxon_id": "NCBITaxon:258594",
+                "taxon_label": "Rhodopseudomonas palustris (strain ATCC BAA-98 / CGA009)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-12",
+                "entry_version": 121,
+                "sequence_version": 1,
+                "role": "Reviewed485-aa form I large-chain reference RPA1559; small chains and assembly are required for the complete form I enzyme. Native sequence identity and annotation are not authentication of the exact experimental stock or independent proof of physiological flux.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.1006175107",
+                    "snippet": "Rubisco enzymes",
+                    "notes": "The primary study deletes cbbLS and cbbM together and compares wild-type and nifA* backgrounds. The native UniProt query separately verifies the form-specific component identity and version; the primary perturbation is not a single-protein necessity test."
+                  }
+                ]
+              },
+              {
+                "uniprot_id": "UniProtKB:Q6N0W9",
+                "protein_label": "Ribulose bisphosphate carboxylase",
+                "gene_symbol": "cbbM",
+                "taxon_id": "NCBITaxon:258594",
+                "taxon_label": "Rhodopseudomonas palustris (strain ATCC BAA-98 / CGA009)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-12",
+                "entry_version": 127,
+                "sequence_version": 1,
+                "role": "Reviewed461-aa form II reference RPA4641; native annotations describe a homodimer. Native sequence identity and annotation are not authentication of the exact experimental stock or independent proof of physiological flux.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.1006175107",
+                    "snippet": "Rubisco enzymes",
+                    "notes": "The primary study deletes cbbLS and cbbM together and compares wild-type and nifA* backgrounds. The native UniProt query separately verifies the form-specific component identity and version; the primary perturbation is not a single-protein necessity test."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "porg_rubisco_carboxylation",
+            "label": "ribulose-bisphosphate carboxylase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "CO2 addition to ribulose bisphosphate in the carboxylating direction. The database equation is written in reverse display order; that order does not reverse the biological claim. This activity is distinct from oxygenation.",
+            "grounding": "GO:0016984"
+          },
+          {
+            "node_id": "porg_calvin_cycle",
+            "label": "Calvin-Benson-Bassham cycle",
+            "node_type": "PATHWAY",
+            "description": "CO2-fixing cycle that consumes reducing equivalents during reassimilation in CGA009. Microbial chemistry and scope follow the primary experiment; the GO description has plant-centered wording and problematic intermediate names.",
+            "grounding": "GO:0019253"
+          },
+          {
+            "node_id": "porg_redox_balance",
+            "label": "balanced cofactor availability",
+            "node_type": "STATE",
+            "description": "Availability of oxidized cofactors compatible with continued organic-carbon metabolism under the specified anaerobic light conditions. This state is inferred from flux/redox accounting and genotype-dependent growth, not a directly measured intracellular redox ratio; cofactor regeneration is the process that maintains it."
+          },
+          {
+            "node_id": "biomass",
+            "label": "microbial biomass",
+            "node_type": "CHEMICAL",
+            "description": "Cell material produced from organic carbon, including a reassimilated acetate-derived CO2 contribution. Biomass composition assumptions used the separately characterized42OL strain. METPO:1007501 is a proposal placeholder.",
+            "grounding": "METPO:1007501"
+          },
+          {
+            "node_id": "porg_hydrogen_electron_disposal",
+            "label": "nitrogenase-associated hydrogen evolution",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Alternative electron disposal permitted by the CGA676 nifA* Q-linker deletion in ammonium medium. No NifA/nitrogenase accession, detailed electron-transfer chain or universal constitutive expression is assigned; wild-type nitrogenase is repressed in these conditions."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "photoorganoheterotrophic_trait",
+            "predicate": "has carbon source",
+            "predicate_id": "METPO:2007806",
+            "object": "porg_organic_substrates",
+            "description": "Organic molecules provide the main carbon input.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/acsomega.3c02205",
+                "snippet": "Carbon source",
+                "notes": "Selected Table1 row distinguishes carbon from electron and energy roles. Partial CO2 reassimilation in the primary experiment does not make acetate growth autonomous autotrophy."
+              }
+            ]
+          },
+          {
+            "subject": "photoorganoheterotrophic_trait",
+            "predicate": "has electron donor",
+            "predicate_id": "METPO:2007701",
+            "object": "porg_organic_substrates",
+            "description": "Organic compounds supply reducing equivalents.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/acsomega.3c02205",
+                "snippet": "organic molecules",
+                "notes": "Selected trophic terminology is illustrated by acetate oxidation in the primary CGA009 experiment; no universal substrate list or C1 exclusion is adopted."
+              }
+            ]
+          },
+          {
+            "subject": "porg_organic_carbon_metabolism",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "porg_organic_substrates",
+            "description": "Acetate enters cellular carbon metabolism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "acetate oxidation",
+                "notes": "Anaerobic light cultures used20 mM sodium acetate with ammonium. The flux model is constrained by isotope, uptake, gas and biomass measurements; details of uninspected supplementary model files are not reconstructed."
+              }
+            ]
+          },
+          {
+            "subject": "porg_organic_carbon_metabolism",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "porg_reduced_cofactors",
+            "description": "Organic-carbon metabolism generates reducing equivalents.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "reduced cofactors",
+                "notes": "Redox accounting sums inferred redox-reaction fluxes. Cofactor specificity and biomass composition include stated assumptions; these are not directly measured cofactor pools."
+              }
+            ]
+          },
+          {
+            "subject": "porg_organic_carbon_metabolism",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "carbon_dioxide",
+            "description": "Part of acetate carbon is oxidized to CO2.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "CO2-producing reactions",
+                "notes": "The isotope-constrained flux map and measured gas/carbon balance support generation and net efflux. Gross generation is distinct from CO2 remaining after reassimilation; no universal fraction is asserted."
+              }
+            ]
+          },
+          {
+            "subject": "porg_organic_carbon_metabolism",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "biomass",
+            "description": "Acetate carbon supplies cellular material.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "biosynthesis",
+                "notes": "The network routes carbon to biomass through assimilatory metabolism, including reassimilation of substrate-derived CO2. This process-level edge does not identify a single assimilation enzyme or a complete directly measured molecular budget."
+              }
+            ]
+          },
+          {
+            "subject": "porg_rubisco",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "porg_rubisco_carboxylation",
+            "description": "Functional Rubisco catalyzes the carboxylation step.",
+            "evidence": [
+              {
+                "reference": "UniProtKB:Q6N0W9",
+                "snippet": "RuBisCO catalyzes",
+                "notes": "The versioned reviewed entry provides rule-based enzyme annotation; it is database context, not a new catalytic assay. The primary deletion/flux evidence independently supports the pathway role, with form I and II contributions unresolved individually."
+              }
+            ]
+          },
+          {
+            "subject": "porg_rubisco_carboxylation",
+            "predicate": "part of",
+            "predicate_id": "BFO:0000050",
+            "object": "porg_calvin_cycle",
+            "description": "Rubisco carboxylation is the cycle carbon-fixation step.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "Calvin-Benson-Bassham",
+                "notes": "The primary study identifies Rubisco as the CO2-fixing cycle enzyme. The represented carboxylase activity does not denote the whole complex or all reductive steps."
+              }
+            ]
+          },
+          {
+            "subject": "porg_calvin_cycle",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "carbon_dioxide",
+            "description": "The cycle reassimilates substrate-derived CO2.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "reentered metabolism",
+                "notes": "No CO2 or bicarbonate was added to the acetate cultures; inferred fixation recycles organic-substrate carbon. This is not evidence for sole-inorganic-carbon growth."
+              }
+            ]
+          },
+          {
+            "subject": "porg_calvin_cycle",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "porg_reduced_cofactors",
+            "description": "The reductive cycle consumes reducing equivalents.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "oxidizing NADH",
+                "notes": "Cycle-associated reduction contributes to cofactor oxidation in the model. NADH specificity for GAPDH is assumed from an external cited study, not independently measured here; no universal NADH-only or NADPH-only assignment is made."
+              }
+            ]
+          },
+          {
+            "subject": "porg_calvin_cycle",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "porg_redox_balance",
+            "description": "CO2 fixation contributes to recycling reduced cofactors.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "cofactor recycling",
+                "notes": "The isotope-derived flux accounting supports this role. The double Rubisco deletion cannot grow in the non-H2-producing background, whereas the nifA* background permits growth; the cycle is therefore conditionally important rather than universally indispensable."
+              }
+            ]
+          },
+          {
+            "subject": "porg_hydrogen_electron_disposal",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "porg_redox_balance",
+            "description": "Permitted hydrogen evolution provides an alternative electron sink.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "electron disposal",
+                "notes": "The stable48-bp nifA* deletion permits nitrogenase-associated H2 production in ammonium medium, lowers inferred Calvin-cycle flux and permits double-Rubisco deletion growth at a slower rate. The proposed nitrogenase-rate bottleneck is not a direct causal test; inconsistent printed H2 mol-percent wording is not corrected or quantified."
+              }
+            ]
+          },
+          {
+            "subject": "porg_redox_balance",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "porg_organic_carbon_metabolism",
+            "description": "Cofactor recycling sustains metabolism in the tested setting.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "metabolic flow",
+                "notes": "This is a mechanistic interpretation of flux/redox accounting and genotype-dependent growth. cbbLSX plasmid complementation and the nifA* bypass support a conditional requirement; they do not isolate CbbL-only necessity or exclude every other electron sink."
+              }
+            ]
+          },
+          {
+            "subject": "porg_organic_carbon_metabolism",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "photoorganoheterotrophic_trait",
+            "description": "Organic-carbon metabolism supports the represented light-grown phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "photoheterotrophically",
+                "notes": "Primary growth experiments concern anaerobic acetate/ammonium CGA009 derivatives. Light-energy conservation is described as cyclic photophosphorylation in the source background but ATP/PMF were not newly measured in this experiment."
+              }
+            ]
+          },
+          {
+            "subject": "porg_hydrogen_electron_disposal",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "porg_reduced_cofactors",
+            "description": "The alternative route disposes of reducing equivalents as hydrogen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1006175107",
+                "snippet": "electrons needed",
+                "notes": "Redox accounting and measured H2 production support the pathway-level electron sink. The exact donor/carrier chemistry is not reconstructed. CGA009 uptake-hydrogenase defects and the separate repaired strain/Ni context limit generalization."
+              }
+            ]
           }
         ]
       }
@@ -265326,6 +265713,35 @@
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Appended record-level evidence entry for definition_source DOI:10.1016/B978-012373944-5.00083-3 using the verified verbatim snippet already present on causal_graphs[0].edges[0].evidence[0] (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-001 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T20:04:01Z",
+        "curator": "codex",
+        "action": "CURATE_PHOTOORGANO_LIGHT_AND_ORGANIC_REDOX",
+        "changes": "Rebuilt photoorganoheterotrophic with two bounded graphs,25 nodes and33 edges. Explicitly refined the local METPO definition to include organic electron donors alongside light energy and organic carbon; retained identifier, synonym, parent and REVIEWED mapping disposition. Kept separate OCh114 proton/ATP assays, NAP1 carbon yield and ULC335 pigment-mutant diel/survival physiology. Added CGA009 acetate oxidation/incorporation, substrate-derived CO2 reassimilation and conditional cofactor recycling, including the nitrogenase-permissive nifA* alternative. The cbbLS/cbbM double-deletion, complementation and bypass support conditional growth effects, not one-protein necessity or universal Calvin-cycle dependence. Refreshed OCh114 PufM and added reviewed CGA009 CbbL/CbbM examples with current versions, without authenticating experimental stocks. Removed the universal photosynthesis-operon annotation and unsubstantiated TypeI/Fe-S branch from this representative graph; other realizations remain outside scope. Preserved source-specific limitations on inferred flux, cofactor specificity, insertion pleiotropy, uninspected supplements and inconsistent printed values. Removed incident-light emission grounding locally; retained semantic ATP, organic-molecule, CO2, carboxylase and cycle identities with explicit proposal placeholders. Twenty-five originals and immutable library records verified with publication pending. No complete carbon/redox/ATP budget, universal light-growth advantage, paid research, independent sign-off, delegation, PR or merge.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T20:16:13Z",
+        "curator": "codex",
+        "action": "REFINE_PHOTOORGANO_CAPACITY_STATE_SEMANTICS",
+        "changes": "Final scientific review distinguished the aggregate electron-donating supply from a maintained redox state. Typed porg_reduced_cofactors as CAPACITY and clarified its label/description to match the schema and METPO:1007503 proposal. Kept porg_redox_balance as STATE while describing balanced cofactor availability rather than the regeneration process. All edges, citations, exact excerpts, protein examples, taxon scope, definition and experimental limitations are unchanged. The first curation event, repository history and successful preparation run are retained; this correction receives its own event/history and fresh maintained products before source commit.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "photoorganoheterotrophic-context-specific-redox-and-diel-mechanisms",
+        "prompt": "Resolve organism-matched energy/redox budgets and diel signaling without generalizing the representative systems.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#photoorganoheterotrophic_light_energy_and_physiology",
+          "causal_graphs#photoorganoheterotrophic_organic_carbon_redox"
+        ],
+        "rationale": "OCh114 proton/ATP assays, NAP1 yield, ULC335 pigment-mutant physiology and CGA009 isotope/genetic experiments are different biological contexts. ULC335 sensor-to-transcription causation, repair versus repopulation, carbon recycling and native ATP/PMF flux remain unresolved; insertion pleiotropy and uninspected supplements limit specificity. CGA009 cofactor assignments and biomass composition are model assumptions; alternate-electron-sink kinetics and individual Rubisco-form contributions remain unresolved. Native Methods/caption and H2-unit discrepancies are retained as limitations. The former broad TypeI/Fe-S branch and universal photosynthesis-operon annotation are removed because the selected evidence does not establish those implementations; this does not exclude other supported lineages. The definition explicitly adds organic electron donors to the local METPO wording, with the upstream omission preserved in the research provenance. Previously cited encyclopedia chapters and unassessed canonical examples are replaced by directly assessed sources.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-12"
       }
     ]
   },
