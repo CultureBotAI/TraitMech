@@ -9194,6 +9194,46 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/anaerobic_respiration.html#anaerobic-respiration-acceptor-and-energy-boundaries"
  },
  {
+  "discussion_id": "anoxygenic-source-localization-and-fd-identities",
+  "prompt": "Resolve the source conflicts in Type II hole localization and Type I ferredoxin fraction identities.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "anoxygenic photosynthesis",
+  "source_id": "traitmech:000035",
+  "source_file": "anoxygenic_photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#anoxygenic_type_ii_charge_separation",
+   "causal_graphs#anoxygenic_type_i_ferredoxin"
+  ],
+  "rationale": "Pawlowicz 2008 names PL in its abstract/discussion but PM in Conclusions. The Seo 2001 author-manuscript Summary reverses FdA/B gene labels relative to Results and official repository metadata; FdC/D share an N-terminal sequence but their relationship is unresolved. These exact identities are excluded from the graph pending independent resolution.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/anoxygenic_photosynthesis.html#anoxygenic-source-localization-and-fd-identities"
+ },
+ {
+  "discussion_id": "anoxygenic-native-energy-and-donor-modules",
+  "prompt": "Extend the representative reaction-center branches with directly supported native donor oxidation and energy-conservation modules.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "anoxygenic photosynthesis",
+  "source_id": "traitmech:000035",
+  "source_file": "anoxygenic_photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#anoxygenic_type_ii_charge_separation",
+   "causal_graphs#anoxygenic_type_i_ferredoxin"
+  ],
+  "rationale": "The selected primary experiments resolve early Type II charge separation, mutant/suppressor physiology and Type I coupled ferredoxin transfer. They do not establish complete native cyclic flow, proton/ATP yields, native Type I FNR identity, donor-specific oxidation routes, sulfur product speciation or carbon/energy budgets across all anoxygenic lineages.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/anoxygenic_photosynthesis.html#anoxygenic-native-energy-and-donor-modules"
+ },
+ {
   "discussion_id": "aromatic-compound-degradation-causal-graph-source-gap",
   "prompt": "Add multi-step ring-cleavage pathway evidence (e.g. catechol or protocatechuate dioxygenase enzymes, substrates, and products) and a strain-matched canonical example before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
@@ -20058,9 +20098,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1007,
- "total_knowledge_gaps": 662,
- "total_source_entries": 693,
+ "total_discussions": 1009,
+ "total_knowledge_gaps": 664,
+ "total_source_entries": 694,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

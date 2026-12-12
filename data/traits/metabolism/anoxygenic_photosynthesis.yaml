@@ -18,9 +18,14 @@ evidence:
 - reference: DOI:10.1016/j.tim.2006.09.001
   notes: Bryant & Frigaard describe anoxygenic photosynthesis across five prokaryotic
     phyla using bacteriochlorophyll and a single photosystem without O2 evolution.
-- reference: DOI:10.3389/fmicb.2024.1417714
-  notes: Review of anoxygenic photosynthesis in green sulfur bacteria supports sulfide
-    as electron donor and the absence of oxygen production.
+- reference: DOI:10.1529/biophysj.108.130880
+  snippet: light-driven charge separation
+  notes: The complete primary spectroscopy paper supports the bounded Type II mechanism;
+    its global/target model and excitation context are explicit.
+- reference: DOI:10.1016/S0005-2728(00)00245-0
+  snippet: efficiently accept electrons from purified C. tepidum RC
+  notes: The official author manuscript supports Type I ferredoxin transfer through
+    a coupled spinach-FNR/NADP assay, not native whole-cell flux.
 canonical_examples:
 - taxon_id: NCBITaxon:1063
   taxon_label: Cereibacter sphaeroides
@@ -28,47 +33,51 @@ canonical_examples:
     sphaeroides). Chlorobaculum tepidum is the green-sulfur (Type I) model.
   reference: DOI:10.1023/A:1006350405674
 causal_graphs:
-- graph_id: anoxygenic_photosynthesis_sulfide_donor
-  title: Anoxygenic photosynthesis uses non-water electron donors
-  description: Evidence-backed causal sketch linking a single bacteriochlorophyll
-    photosystem and non-water electron donors (sulfide, H2, Fe(II), organics) to photosynthetic
-    electron flow without O2 evolution.
+- graph_id: anoxygenic_type_ii_charge_separation
+  title: Type II charge separation and photosynthetic recovery
+  description: An isolated-reaction-center model resolves early pigment-to-quinone
+    electron transfer, while separate M260 perturbation and suppressor experiments
+    link the QA branch to photosynthetic competence.
   scope_status: MECHANISTIC
-  scope_notes: The graph combines a sulfide-donor branch documented in sulfur phototrophs
-    with the type II reaction-center branch illustrated by Cereibacter sphaeroides;
-    it does not imply that every anoxygenic phototroph uses sulfide or a type II center.
+  scope_notes: Representative purple-bacterial branch. Spectroscopy/target models
+    and whole-cell mutant selection are separate experiments. No universal excitation
+    route, exact microscopic rates, direct structural cause for protein motions, resolved
+    PL/PM hole localization, QA-independent suppressor pathway or complete cyclic
+    ATP/carbon budget is claimed.
   nodes:
   - node_id: anoxygenic_photosynthesis_trait
     label: anoxygenic photosynthesis
     node_type: TRAIT
+    description: Bacteriochlorophyll-based photosynthesis without water oxidation
+      to oxygen; each graph represents one experimentally bounded reaction-center
+      branch.
     grounding: traitmech:000035
-    description: Bacteriochlorophyll-based photosynthesis using non-water electron
-      donors.
-  - node_id: sulfide
-    label: sulfide
-    node_type: CHEMICAL
-    grounding: CHEBI:15138
-    description: Reduced sulfur electron donor (representative anoxygenic donor).
-  - node_id: photosynthetic_etc
-    label: photosynthetic electron transport
-    node_type: PATHWAY
-    grounding: GO:0009767
-    description: Single-photosystem electron transport powering anoxygenic photosynthesis.
-  - node_id: bacteriochlorophyll
-    label: bacteriochlorophyll
-    node_type: CHEMICAL
-    description: Light-harvesting pigment of anoxygenic phototrophs.
-    grounding: CHEBI:38201
-  - node_id: light_energy
-    label: light energy
+  - node_id: anoxy_type_ii_light
+    label: reaction-center illumination
     node_type: ENVIRONMENTAL_FACTOR
-    description: Light input driving photochemistry in anoxygenic photosynthesis.
+    description: The P*-initiated route is represented in the context of preferential
+      primary-donor excitation, especially 860 nm. The source also measures 600/805
+      nm excitation and acknowledges alternative accessory-pigment routes.
+  - node_id: anoxy_type_ii_rc
+    label: purple-bacterial type II reaction center
+    node_type: GENE_OR_PROTEIN
+    description: L/M/H pigment-protein reaction-center complex. Isolated R. sphaeroides
+      R26 spectroscopy and separate AM260W/suppressor growth studies are distinct
+      contexts. PufM is a component, not the whole complex.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Source-defined protein or complex. The inspected native metadata
+      and maintained mappings do not provide an exact whole-entity term; a subunit
+      family or molecular-function term is not substituted for complex identity. Instance
+      accessions belong only in protein_examples.
   - node_id: type_ii_reaction_center_m
     label: type II photosynthetic reaction center M subunit
     node_type: GENE_OR_PROTEIN
+    description: PufM scaffold component. The AM260W mutation perturbs QA occupancy
+      and photosynthesis; this is not deletion of pufM or proof of universal PufM
+      sufficiency.
     grounding: InterPro:IPR005781
-    description: PufM component of the heterodimeric type II reaction center in purple
-      phototrophic bacteria.
+    gene_symbols:
+    - pufM
     protein_examples:
     - uniprot_id: UniProtKB:P0C0Y9
       protein_label: Reaction center protein M chain
@@ -76,96 +85,369 @@ causal_graphs:
       taxon_id: NCBITaxon:1063
       taxon_label: Cereibacter sphaeroides
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 109
+      retrieved_on: '2026-12-12'
+      entry_version: 110
       sequence_version: 2
-      role: M-chain component of the type II photosynthetic reaction center; this
-        accession is not presented as the complete reaction-center complex.
+      role: Species-level wild-type M-chain reference, not the complete reaction center
+        or a sequence-verified AM260W/suppressor construct. The 308-aa reference has
+        a chain annotation at 2-308; reference Ala261 is consistent with mature-chain
+        M260 numbering. The study uses the historical name Rhodobacter sphaeroides.
       evidence:
       - reference: DOI:10.1016/j.bbabio.2003.08.008
-        snippet: Strains of Rb. sphaeroides containing the AM260W reaction centre
-          are incapable of growth under anaerobic conditions in the light.
-        notes: A primary pufM mutagenesis study links the M chain to photosynthetic
-          growth in R. sphaeroides; UniProtKB P0C0Y9 verifies the reviewed Cereibacter
-          sphaeroides protein and InterPro IPR005781 verifies the M-subunit family.
-  - node_id: elemental_sulfur
-    label: elemental sulfur (S0)
-    node_type: CHEMICAL
-    description: Oxidized sulfur product from sulfide oxidation during anoxygenic
-      photosynthesis.
+        snippet: alanine to tryptophan mutation
+        notes: Complete native abstract identifies the M260 perturbation and photosynthetic
+          impairment, followed by suppressor recovery with QA restoration. Native
+          UniProt establishes reference identity and versions; no exact historical
+          stock or construct sequence was independently authenticated.
+  - node_id: anoxy_type_ii_initial_separation
+    label: primary-donor to accessory-BChl charge separation
+    node_type: BIOLOGICAL_PROCESS
+    description: The represented P*-initiated kinetic model transfers an electron
+      from the excited primary donor to accessory bacteriochlorophyll BL, forming
+      P+BL-. Model-supported spectral assignment in isolated reaction centers; not
+      a universal route at every excitation wavelength.
+  - node_id: anoxy_type_ii_bphe_transfer
+    label: bacteriopheophytin radical-pair formation
+    node_type: BIOLOGICAL_PROCESS
+    description: Electron transfer from reduced accessory BChl to HL forms P+HL-.
+      Radical-pair relaxation is supported, but the paper inconsistently names PL
+      versus PM for hole localization; neither localization is asserted here.
+  - node_id: anoxy_type_ii_qa_transfer
+    label: electron transfer to reaction-center QA
+    node_type: BIOLOGICAL_PROCESS
+    description: Onward electron transfer to the QA ubiquinone when it is present.
+      Global/target-analysis lifetimes are not all independently measured microscopic
+      rate constants. QB turnover, proton uptake and ATP synthesis are outside this
+      branch.
+  - node_id: anoxy_am260w
+    label: AM260W reaction-center perturbation
+    node_type: EXPERIMENTAL_FACTOR
+    description: M-polypeptide alanine-to-tryptophan substitution associated with
+      loss of QA and photosynthetic impairment. Chemical QA removal is a separate
+      preparation with different recombination behavior.
+  - node_id: anoxy_m260_suppressors
+    label: M260 glycine/cysteine suppressor variants
+    node_type: EXPERIMENTAL_FACTOR
+    description: Variants selected under photosynthetic growth conditions restore
+      QA and photosynthetic competence. They do not demonstrate growth while QA remains
+      absent; this is not plasmid complementation.
+  - node_id: anoxy_purple_photosynthetic_growth
+    label: purple-bacterial photosynthetic growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Photosynthetic growth phenotype in the Wakeham 2003 mutant/suppressor
+      study. The available complete abstract does not specify medium, light intensity,
+      duration or native ATP/carbon flux.
   edges:
-  - subject: sulfide
-    predicate: feeds electrons into
-    object: photosynthetic_etc
-    description: Sulfide and other non-water donors feed electrons into the single
-      photosystem.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2024.1417714
-      notes: Review of green sulfur bacteria supports sulfide as electron donor and
-        the absence of oxygen production.
-    predicate_id: METPO:2007402
-  - subject: photosynthetic_etc
-    predicate: confers
-    object: anoxygenic_photosynthesis_trait
-    description: Bacteriochlorophyll-based electron flow realizes anoxygenic photosynthesis.
-    evidence:
-    - reference: DOI:10.1016/j.tim.2006.09.001
-      notes: Bryant & Frigaard describe anoxygenic photosynthesis across five prokaryotic
-        phyla using bacteriochlorophyll and a single photosystem.
-    predicate_id: METPO:2007700
-  - subject: bacteriochlorophyll
-    predicate: absorbs
-    object: light_energy
-    description: Bacteriochlorophyll harvests light energy to drive single-photosystem
-      photochemistry.
-    evidence:
-    - reference: DOI:10.1016/j.tim.2006.09.001
-      notes: 'Bryant & Frigaard: anoxygenic photosynthesis uses bacteriochlorophyll
-        and a single photosystem to capture light energy.'
-  - subject: light_energy
-    predicate: powers
-    object: photosynthetic_etc
-    description: Absorbed light energy drives photosynthetic electron transport through
-      the single photosystem.
-    evidence:
-    - reference: DOI:10.1016/j.tim.2006.09.001
-      notes: Light energy captured by bacteriochlorophyll powers single-photosystem
-        electron flow in anoxygenic phototrophs.
-  - subject: type_ii_reaction_center_m
-    predicate: confers
-    object: anoxygenic_photosynthesis_trait
-    description: The PufM-containing type II reaction center is required for photosynthetic
-      growth in the purple bacterium Cereibacter sphaeroides.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2003.08.008
-      snippet: Strains of Rb. sphaeroides containing the AM260W reaction centre are
-        incapable of growth under anaerobic conditions in the light.
-      notes: The M-polypeptide perturbation directly impaired photosynthetic growth;
-        the claim is restricted to the type II reaction-center branch represented
-        by C. sphaeroides.
-    predicate_id: METPO:2007700
   - subject: type_ii_reaction_center_m
     predicate: part of
-    object: photosynthetic_etc
-    description: PufM is a component of the reaction center that drives cyclic electron
-      transfer in purple bacterial photosynthesis.
+    predicate_id: biolink:part_of
+    object: anoxy_type_ii_rc
+    description: PufM is an M-chain component of the type II complex.
+    evidence:
+    - reference: DOI:10.1529/biophysj.108.130880
+      snippet: form the basic core structure
+      notes: PDF p. 1268 Introduction explicitly places L, M and H in the core. The
+        native IPR005781 identity is M-subunit-specific; no subunit accession denotes
+        the entire complex.
+  - subject: anoxy_type_ii_rc
+    predicate: enables
+    predicate_id: RO:0002327
+    object: anoxy_type_ii_initial_separation
+    description: The isolated reaction center supports primary charge separation.
+    evidence:
+    - reference: DOI:10.1529/biophysj.108.130880
+      snippet: light-driven charge separation
+      notes: 'Complete paper, especially Figures 6-9 target analysis: a literature-informed
+        model supports the initial P+BL- state, whose low-population spectrum has
+        appreciable uncertainty. No independent refitting was performed.'
+  - subject: anoxy_type_ii_light
+    predicate: enables
+    predicate_id: RO:0002327
+    object: anoxy_type_ii_initial_separation
+    description: Primary-donor excitation initiates the represented route.
+    evidence:
+    - reference: DOI:10.1529/biophysj.108.130880
+      snippet: direct excitation of the dimer
+      notes: Abstract and Methods distinguish preferential 860-nm donor excitation
+        from nonselective and accessory-pigment excitation. Alternative direct accessory-BChl
+        charge separation is acknowledged and omitted from this simplified route.
+  - subject: anoxy_type_ii_initial_separation
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: anoxy_type_ii_bphe_transfer
+    description: Accessory-BChl reduction precedes transfer to bacteriopheophytin
+      in this model.
+    evidence:
+    - reference: DOI:10.1529/biophysj.108.130880
+      snippet: electron transfer to the bacteriopheophytin
+      notes: Abstract and main target analysis/Figure 6 support the P* to P+BL- to
+        P+HL- sequence, with a separate relaxed radical-pair state. Fitted time constants
+        are not asserted as independently measured cellular rates.
+  - subject: anoxy_type_ii_bphe_transfer
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: anoxy_type_ii_qa_transfer
+    description: The QA-present branch proceeds from bacteriopheophytin to ubiquinone.
+    evidence:
+    - reference: DOI:10.1529/biophysj.108.130880
+      snippet: subsequent electron transfer to the ubiquinone QA
+      notes: PDF p. 1268 context and the QA-intact versus QA-deficient main Results/target
+        model support this step. QA-deficient preparations end in other relaxation/recombination
+        states; no QB/quinol or ATP step is inferred.
+  - subject: anoxy_am260w
+    predicate: decreases
+    predicate_id: RO:0002212
+    object: anoxy_type_ii_qa_transfer
+    description: The AM260W perturbation removes the normal QA acceptor branch.
     evidence:
     - reference: DOI:10.1016/j.bbabio.2003.08.008
-      snippet: light energy is used to power a cycle of electron transfer reactions
-      notes: The primary study describes the R. sphaeroides reaction center within
-        cyclic photosynthetic electron transfer and experimentally perturbs its M
-        polypeptide.
-    predicate_id: biolink:part_of
-  - subject: sulfide
-    predicate: oxidized to
-    object: elemental_sulfur
-    description: Sulfide donated to the photosystem is oxidized to elemental sulfur
-      (S0) during anoxygenic photosynthesis.
+      snippet: loss of the Q(A) ubiquinone
+      notes: Complete primary abstract identifies absence of QA in AM260W. The 2008
+        isolated-RC experiments independently distinguish the QA-deficient terminal
+        behavior. This does not make all charge separation disappear.
+  - subject: anoxy_m260_suppressors
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: anoxy_type_ii_qa_transfer
+    description: Suppressors restore the QA-containing branch.
     evidence:
-    - reference: DOI:10.3389/fmicb.2024.1417714
-      notes: 'Kushkevych et al.: H2S serves as electron donor and is oxidized to S0
-        in green/purple sulfur bacteria anoxygenic photosynthesis.'
-    predicate_id: METPO:2007405
+    - reference: DOI:10.1016/j.bbabio.2003.08.008
+      snippet: reversed in the suppressor mutants
+      notes: 'Complete abstract: spectroscopic analysis establishes QA restoration
+        with M260Gly/Cys suppressors. The Cys variant has altered reduction kinetics,
+        so restored occupancy is not identical wild-type kinetics.'
+  - subject: anoxy_am260w
+    predicate: decreases
+    predicate_id: RO:0002212
+    object: anoxy_purple_photosynthetic_growth
+    description: AM260W impairs the measured photosynthetic phenotype.
+    evidence:
+    - reference: DOI:10.1016/j.bbabio.2003.08.008
+      snippet: A photosynthetically impaired strain
+      notes: Complete abstract supports impairment. The stronger legacy claim of incapacity
+        under every anaerobic light condition is not retained from unread full text;
+        neither is a pufM gene deletion asserted.
+  - subject: anoxy_m260_suppressors
+    predicate: promotes
+    predicate_id: RO:0002213
+    object: anoxy_purple_photosynthetic_growth
+    description: Selected M260 suppressors regain photosynthetic competence.
+    evidence:
+    - reference: DOI:10.1016/j.bbabio.2003.08.008
+      snippet: photosynthetically competent strains
+      notes: Complete abstract couples recovered competence to the suppressor variants.
+        Recovery accompanies QA restoration; it is not evidence for a complete QA-independent
+        photosynthetic pathway or isolation of QA as the only altered property.
+  - subject: anoxy_purple_photosynthetic_growth
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anoxygenic_photosynthesis_trait
+    description: Photosynthetic growth realizes this purple-bacterial branch.
+    evidence:
+    - reference: DOI:10.1016/j.bbabio.2003.08.008
+      snippet: photosynthetic growth conditions
+      notes: The primary study concerns anoxygenic R. sphaeroides reaction centers
+        and photosynthetic growth. This connects its physiological phenotype to the
+        trait without claiming that isolated early charge separation alone sustains
+        growth.
+- graph_id: anoxygenic_type_i_ferredoxin
+  title: Type I ferredoxin transfer in coupled assays
+  description: A purified green-sulfur bacterial reaction-center preparation supports
+    native ferredoxin electron transfer, detected through NADP reduction coupled by
+    spinach FNR.
+  scope_status: MECHANISTIC
+  scope_notes: Representative C. tepidum reaction-center mechanism with explicit in-vitro
+    measurement context. The spinach enzyme is an assay reagent; the graph does not
+    assign it to the bacterium. The PscA example identifies one structural component.
+    Exact FdA/B gene identity, the FdC/D relationship, native FNR participation, donor-oxidation
+    modules, internal cofactor kinetics and whole-cell energy/carbon budgets remain
+    unresolved here.
+  nodes:
+  - node_id: anoxygenic_photosynthesis_trait
+    label: anoxygenic photosynthesis
+    node_type: TRAIT
+    description: Bacteriochlorophyll-based photosynthesis without water oxidation
+      to oxygen; each graph represents one experimentally bounded reaction-center
+      branch.
+    grounding: traitmech:000035
+  - node_id: anoxy_type_i_light
+    label: illumination of the reconstituted type I system
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Yellow-light illumination for one minute at 23 C in the Seo 2001
+      anaerobic assay; native environmental light yields are not inferred.
+  - node_id: anoxy_type_i_rc
+    label: green-sulfur bacterial type I reaction center
+    node_type: GENE_OR_PROTEIN
+    description: The functional preparation contains PscA-D and FMO. Its isolated
+      activity and the separate 2023 FMO-RC structural assembly are not assumed to
+      have identical preparation state, peripheral stoichiometry or construct boundaries.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Source-defined protein or complex. The inspected native metadata
+      and maintained mappings do not provide an exact whole-entity term; a subunit
+      family or molecular-function term is not substituted for complex identity. Instance
+      accessions belong only in protein_examples.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q8KAY0
+      protein_label: Photosystem P840 reaction center, large subunit
+      gene_symbol: pscA
+      taxon_id: NCBITaxon:194439
+      taxon_label: Chlorobaculum tepidum (strain ATCC 49652 / DSM 12025 / NBRC 103806
+        / TLS)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001007
+      retrieved_on: '2026-12-12'
+      entry_version: 101
+      sequence_version: 1
+      role: 731-aa TLS PscA/CT2020 component reference, not an accession for the entire
+        reaction center. Native UniProt links EM structure 7Z6Q and the Xie 2023 primary
+        citation. The complete abstract supports PscA component architecture; the
+        2001 coupled assay supports preparation-level electron transfer. Neither establishes
+        PscA-specific loss-of-function or exact identity of the two historical preparations.
+      evidence:
+      - reference: DOI:10.1073/pnas.2216734120
+        snippet: the two large PscA subunits
+        notes: Complete native primary abstract identifies the PscA core components.
+          UniProt directly links this DOI/PMID to experimental 7Z6Q, chains A/a 1-731,
+          and supplies the native proteome. Raw maps, figure pixels and full Methods
+          of the structural study were not inspected.
+  - node_id: anoxy_native_ferredoxins
+    label: green-sulfur bacterial ferredoxin fractions
+    node_type: GENE_OR_PROTEIN
+    description: Operational native C. tepidum FdA-D fractions with 2[4Fe-4S]-type
+      spectra. Four chromatographic fractions are not four proven genes; exact FdA/B
+      gene assignments conflict between the manuscript Summary and Results, and the
+      FdC/D relationship remains unresolved.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The selected source establishes operational native ferredoxin
+      fractions but does not resolve unique full-sequence/protein identities. Broad
+      iron-sulfur carrier families or a convenient accession would overstate this
+      evidence; gene-level assignments remain explicit gaps.
+  - node_id: anoxy_type_i_fd_photoreduction
+    label: type I reaction-center ferredoxin photoreduction
+    node_type: BIOLOGICAL_PROCESS
+    description: Light-driven electron transfer from purified C. tepidum reaction-center
+      preparations to native ferredoxins, supported by a coupled assay. Individual
+      internal cofactor transfer rates and subunit-specific dependencies are not measured
+      here.
+  - node_id: anoxy_spinach_fnr
+    label: spinach ferredoxin-NADP reductase assay reagent
+    node_type: GENE_OR_PROTEIN
+    description: Heterologous spinach FNR in the reconstituted assay; this reagent
+      does not identify the native C. tepidum NAD(P)H-producing enzyme.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The paper identifies a purified spinach FNR reagent without an
+      authenticated accession or exact isoform. Keep the named reagent explicit; do
+      not substitute a bacterial enzyme or ground a protein entity to only an activity
+      term.
+  - node_id: anoxy_coupled_nadp_reduction
+    label: ferredoxin-coupled NADP reduction
+    node_type: BIOLOGICAL_PROCESS
+    description: Anaerobic in-vitro reaction monitored by NADP(H) absorbance at 340
+      nm with purified RC, native ferredoxin, spinach FNR, ascorbate and DCPIP. This
+      endpoint supports a coupled transfer chain, not native-cell NADPH flux.
+  - node_id: anoxy_assay_nadp
+    label: assay NADP oxidized pool
+    node_type: CHEMICAL
+    description: NADP+ substrate supplied in the reconstituted assay; no single protonation
+      state or complete stoichiometric equation is assigned.
+  - node_id: anoxy_assay_nadph
+    label: assay NADP reduced pool
+    node_type: CHEMICAL
+    description: Reduced NADP(H) pool detected through the 340-nm assay. This is not
+      a measured intracellular pool or growth yield.
+  edges:
+  - subject: anoxy_type_i_light
+    predicate: enables
+    predicate_id: RO:0002327
+    object: anoxy_type_i_fd_photoreduction
+    description: Illumination drives the measured coupled electron-transfer activity.
+    evidence:
+    - reference: DOI:10.1016/S0005-2728(00)00245-0
+      snippet: The mixture was illuminated for 1 min
+      notes: 'Author manuscript p. 10 Results and p. 17 Figure 4 caption: 23 C yellow-light
+        assay with an anaerobic cuvette. The measured endpoint is NADP+ reduction
+        through heterologous FNR.'
+  - subject: anoxy_type_i_rc
+    predicate: enables
+    predicate_id: RO:0002327
+    object: anoxy_type_i_fd_photoreduction
+    description: The purified type I preparation supports electron transfer to ferredoxins.
+    evidence:
+    - reference: DOI:10.1016/S0005-2728(00)00245-0
+      snippet: efficiently accept electrons from purified C. tepidum RC
+      notes: Author manuscript p. 5 and complete Methods/Results, Figure 4/Table 2.
+        Preparation-level functional support; no individual PscA/PscB/PscD deletion
+        or complete internal-cofactor mechanism is inferred.
+  - subject: anoxy_type_i_fd_photoreduction
+    predicate: has input
+    predicate_id: RO:0002233
+    object: anoxy_native_ferredoxins
+    description: Native ferredoxin fractions serve as electron carriers in the photoreduction
+      system.
+    evidence:
+    - reference: DOI:10.1016/S0005-2728(00)00245-0
+      snippet: all of FdA-D being highly active
+      notes: 'Author manuscript p. 10 Results: all four operational fractions support
+        the coupled endpoint. Native fraction identities and the Summary/Results gene-label
+        conflict remain distinct from the carrier-function observation.'
+  - subject: anoxy_type_i_fd_photoreduction
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: anoxy_coupled_nadp_reduction
+    description: Ferredoxin photoreduction supplies the coupled FNR/NADP readout.
+    evidence:
+    - reference: DOI:10.1016/S0005-2728(00)00245-0
+      snippet: in a heterologous system containing purified C. tepidum
+      notes: Author manuscript p. 10 explicitly identifies the RC-plus-spinach-FNR
+        system. This is functional coupled-assay support for electron transfer, not
+        time-resolved observation of every intermediate or proof of the native NADPH
+        pathway.
+  - subject: anoxy_spinach_fnr
+    predicate: enables
+    predicate_id: RO:0002327
+    object: anoxy_coupled_nadp_reduction
+    description: The assay uses spinach FNR to couple reduced ferredoxin to NADP reduction.
+    evidence:
+    - reference: DOI:10.1016/S0005-2728(00)00245-0
+      snippet: Spinach Fd and Fd-NADP+ reductase
+      notes: Author manuscript pp. 7-8 Methods specify the spinach enzyme and reaction
+        mixture. This reagent is experimental context and must not be assigned to
+        the microbial source organism.
+  - subject: anoxy_coupled_nadp_reduction
+    predicate: has input
+    predicate_id: RO:0002233
+    object: anoxy_assay_nadp
+    description: The reconstitution consumes the supplied oxidized NADP pool.
+    evidence:
+    - reference: DOI:10.1016/S0005-2728(00)00245-0
+      snippet: light-induced NADP+ photoreduction measurement
+      notes: Author manuscript pp. 7-8 Methods identify 0.1 mM NADP+ in the anaerobic
+        reaction. Exact chemical speciation, full atom/charge balance and coupling
+        stoichiometry were not measured as graph outputs.
+  - subject: anoxy_coupled_nadp_reduction
+    predicate: has output
+    predicate_id: RO:0002234
+    object: anoxy_assay_nadph
+    description: The assay detects formation of reduced NADP.
+    evidence:
+    - reference: DOI:10.1016/S0005-2728(00)00245-0
+      snippet: measured by absorbance changes at 340 nm
+      notes: Author manuscript p. 8 Methods; Figure 4 and Table 2 quantify the NADP+
+        photoreduction endpoint. No native intracellular NADPH pool, ATP synthesis,
+        carbon fixation or growth measurement follows from this readout.
+  - subject: anoxy_type_i_fd_photoreduction
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anoxygenic_photosynthesis_trait
+    description: Reaction-center-to-ferredoxin transfer is a mechanistic component
+      of the green-sulfur branch.
+    evidence:
+    - reference: DOI:10.1016/S0005-2728(00)00245-0
+      snippet: Illuminated PS-C can directly reduce ferredoxin
+      notes: Author manuscript p. 4 Introduction supplies physiological context, and
+        the main functional assay supports this branch in a purified system. This
+        contribution is not a claim that the assayed components alone confer whole-cell
+        phototrophic growth.
 curation_history:
 - timestamp: '2026-05-30T00:00:00Z'
   curator: claude
@@ -220,3 +502,52 @@ curation_history:
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P0C0Y9 (108 -> 109 on type_ii_reaction_center_m).'
   llm_assisted: true
+- timestamp: '2026-12-12T15:50:07Z'
+  curator: codex
+  action: CURATE_ANOXYGENIC_REACTION_CENTER_BRANCHES
+  changes: Replaced the composite sulfide/type-II sketch with two representative reaction-center
+    graphs containing 19 nodes and 18 edges. The type-II branch separates model-supported
+    primary charge separation, accessory-BChl/bacteriopheophytin/QA transfer, AM260W
+    impairment and suppressor recovery. The type-I branch separates bacterial RC/ferredoxin
+    transfer from the heterologous spinach-FNR/NADP assay. Refreshed reviewed P0C0Y9
+    to entry 110/sequence 2 and added unreviewed Q8KAY0 entry 101/sequence 1, proteome
+    UP000001007, as a PscA component example. Replaced graph ID anoxygenic_photosynthesis_sulfide_donor
+    with anoxygenic_type_ii_charge_separation and anoxygenic_type_i_ferredoxin. Removed
+    the generic sulfide-to-sulfur shortcut and retained unresolved PL/PM localization,
+    Fd fraction/gene identity and native energy/donor-module gaps. Preserved identifier,
+    definition, definition citation, synonym, canonical examples, hierarchy and reviewed
+    status; those legacy cited sources were not fully reauthenticated in this graph-focused
+    pass. Seven selected source objects and local library records were verified with
+    Drive publication pending. No paid research, independent sign-off or status promotion.
+  llm_assisted: true
+discussions:
+- discussion_id: anoxygenic-source-localization-and-fd-identities
+  prompt: Resolve the source conflicts in Type II hole localization and Type I ferredoxin
+    fraction identities.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#anoxygenic_type_ii_charge_separation
+  - causal_graphs#anoxygenic_type_i_ferredoxin
+  rationale: Pawlowicz 2008 names PL in its abstract/discussion but PM in Conclusions.
+    The Seo 2001 author-manuscript Summary reverses FdA/B gene labels relative to
+    Results and official repository metadata; FdC/D share an N-terminal sequence but
+    their relationship is unresolved. These exact identities are excluded from the
+    graph pending independent resolution.
+  posed_by: codex
+  posed_date: '2026-12-12'
+- discussion_id: anoxygenic-native-energy-and-donor-modules
+  prompt: Extend the representative reaction-center branches with directly supported
+    native donor oxidation and energy-conservation modules.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#anoxygenic_type_ii_charge_separation
+  - causal_graphs#anoxygenic_type_i_ferredoxin
+  rationale: The selected primary experiments resolve early Type II charge separation,
+    mutant/suppressor physiology and Type I coupled ferredoxin transfer. They do not
+    establish complete native cyclic flow, proton/ATP yields, native Type I FNR identity,
+    donor-specific oxidation routes, sulfur product speciation or carbon/energy budgets
+    across all anoxygenic lineages.
+  posed_by: codex
+  posed_date: '2026-12-12'
