@@ -18817,6 +18817,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/photokinesis.html#photokinesis-strain-and-mechanism-grounding"
  },
  {
+  "discussion_id": "photolithoautotrophic-donor-carbon-and-regulation-limits",
+  "prompt": "Resolve native donor-to-carbon flux and endogenous carbon-status regulation across photolithoautotrophic implementations.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photolithoautotrophic",
+  "source_id": "METPO:1000665",
+  "source_file": "photolithoautotrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#photolithoautotrophic_water_donor_carbon_fixation"
+  ],
+  "rationale": "The representative oxygenic graph separates energy supply, Rubisco chemistry and the complete cycle. PCC7942 sucrose perturbations measure prepared-extract capacity and abundance without identifying the endogenous sensor, intrinsic turnover change or matched native flux. Reporter foci do not prove carboxysome size. The current Q31NB3 proteome differs from the historical study database, and experimental stocks were not sequence-authenticated. Native source-file failures and the provider extraction limits are retained. Alpha-CA allostery and a generic transporter family are not imported into this beta-carboxysomal context. Anoxygenic routes, other fixation cycles and complete matched carbon/ATP budgets remain outside the representative graph. Removal of the prior Chlorobaculum canonical example does not establish incapability.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photolithoautotrophic.html#photolithoautotrophic-donor-carbon-and-regulation-limits"
+ },
+ {
   "discussion_id": "photolithotrophic-donor-and-energy-limits",
   "prompt": "Resolve native sulfur-electron routing and organism-matched donor, light-energy and carbon-assimilation budgets.",
   "kind": "KNOWLEDGE_GAP",
@@ -20310,9 +20329,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1020,
- "total_knowledge_gaps": 675,
- "total_source_entries": 702,
+ "total_discussions": 1021,
+ "total_knowledge_gaps": 676,
+ "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
