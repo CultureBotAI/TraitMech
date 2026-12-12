@@ -9061,6 +9061,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/acetone_butanol_ethanol_fermentation.html#acetone-butanol-ethanol-fermentation-protein-example-gap"
  },
  {
+  "discussion_id": "abe-enzyme-flux-and-culture-access-boundaries",
+  "prompt": "Resolve strain-matched CoA-transferase and alcohol-production chemistry, regulation and complete ABE flux beyond the bounded Adc reaction.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "acetone-butanol-ethanol fermentation",
+  "source_id": "traitmech:000180",
+  "source_file": "acetone_butanol_ethanol_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#acetone_butanol_ethanol_fermentation_pathway_sketch"
+  ],
+  "rationale": "The inspected Adc experiments establish local decarboxylation and partial sequence correspondence. The culture branch uses authoritative abstract quotations with separately read web context; full-text and figure downloads remain limited. Complete pathway flux, genetic necessity and regulation require additional directly assessed primary evidence.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/acetone_butanol_ethanol_fermentation.html#abe-enzyme-flux-and-culture-access-boundaries"
+ },
+ {
   "discussion_id": "anaerobic-ammonium-oxidation-xref-gap",
   "prompt": "Resolve an exact external ontology class for anaerobic ammonium oxidation before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19675,8 +19694,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 987,
- "total_knowledge_gaps": 642,
+ "total_discussions": 988,
+ "total_knowledge_gaps": 643,
  "total_source_entries": 675,
  "kinds": [
   "CONTROVERSY",
