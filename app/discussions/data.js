@@ -18974,12 +18974,31 @@ window.searchData = [
   "source_id": "traitmech:000598",
   "source_file": "phototropism.yaml",
   "attaches_to": [],
-  "rationale": "Retain genetic and heterologous evidence at its measured scope. Neither a yeast interaction assay nor copurification in E. coli proves the native light-dependent interaction or the full route from photoreception to asymmetric growth. Inspect the unavailable Sanz supplement and newer primary work, and resolve eligible taxon-paired protein accessions before adding a mechanistic graph. Do not transfer plant phototropin signaling to fungi or use NONMECHANISTIC to bypass protein-grounding requirements.",
+  "rationale": "Native MadA/MadB/MadC genetic contributions and separately scoped heterologous interactions are now represented with five eligible NRRL1555 references. Original main PDFs, the MadC supplement and primary sequence depositions were inspected. Sanz 2009 supplementary content remains inaccessible. Native light-dependent assembly, direct promoter occupancy, Ras activity and the route to asymmetric growth remain unresolved; yeast association, complementation and mycelial transcription do not prove that route.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/phototropism.html#phototropism-native-mechanism-grounding"
+ },
+ {
+  "discussion_id": "phototropism-reference-mapping-and-assay-limits",
+  "prompt": "Resolve native growth-control intermediates and retain accession and assay boundaries.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phototropism",
+  "source_id": "traitmech:000598",
+  "source_file": "phototropism.yaml",
+  "attaches_to": [
+   "causal_graphs#phototropism_fungal_mad_proteins"
+  ],
+  "rationale": "The 2006 footnote reverses DQ229145/wcoA and DQ229146/madA relative to native deposited CDS features. Complete deposited MadA, MadB and MadC translations match the selected NRRL1555 references; current L51 entries and historical constructs remain distinct. MadC/Ras associations and yeast complementation do not establish native GTP hydrolysis or growth polarity. The 2017 downregulated-gene count differs between prose and Figure 4. Sanz SI, raw RNA-seq and three supplementary spreadsheets remain uninspected. Retain these gaps without importing plant or other-fungus pathways.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/phototropism.html#phototropism-reference-mapping-and-assay-limits"
  },
  {
   "discussion_id": "pinocytosis-scope-and-hierarchy",
@@ -20329,8 +20348,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1021,
- "total_knowledge_gaps": 676,
+ "total_discussions": 1022,
+ "total_knowledge_gaps": 677,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
