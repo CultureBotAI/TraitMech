@@ -38,12 +38,15 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from research_trait import is_pipeline_report
 from trait_causal_graph import causal_graphs_for_template
+from traitmech.claw_facets.facets import verify
+from traitmech.content_facets import record_vector, template_context
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TRAITS_DIR = REPO_ROOT / "data" / "traits"
 RESEARCH_DIR = REPO_ROOT / "research" / "traits"
 EMBED_DIR = REPO_ROOT / "data" / "embeddings"
 TEMPLATES_DIR = REPO_ROOT / "src" / "traitmech" / "templates"
+FACET_ASSETS = TEMPLATES_DIR.parent / "claw_facets"
 PAGES_DIR = REPO_ROOT / "pages"
 RAW_OWL = REPO_ROOT / "data" / "raw" / "metpo.owl"
 UMAP_JSON = EMBED_DIR / "trait_umap.json"
@@ -175,6 +178,7 @@ def template_environment() -> Environment:
         autoescape=select_autoescape(["html"]),
     )
     env.filters["reference_url"] = reference_url
+    env.globals.update(template_context())
     env.filters["curie_url"] = curie_url
     return env
 
@@ -487,6 +491,9 @@ def render_pages(args: argparse.Namespace) -> int:
     (pages_dir / "assets").mkdir(exist_ok=True)
     shutil.copyfile(TEMPLATES_DIR / "style.css", pages_dir / "assets" / "style.css")
     shutil.copyfile(TEMPLATES_DIR / "record-browser.js", pages_dir / "assets" / "record-browser.js")
+    verify(FACET_ASSETS)
+    for asset in ("record-facets.css", "record-facets.js"):
+        shutil.copyfile(FACET_ASSETS / asset, pages_dir / "assets" / asset)
 
     # Build category, slug, parent indexes.
     by_curie: dict[str, dict] = {curie: doc for path, doc in traits if (curie := doc.get("identifier"))}
@@ -602,6 +609,7 @@ def render_pages(args: argparse.Namespace) -> int:
         written += 1
 
         category_lists[doc.get("trait_category", "OTHER")].append({
+            "content_vector": record_vector(doc),
             "curie": curie,
             "label": doc.get("label", ""),
             "page": page,
