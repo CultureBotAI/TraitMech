@@ -181339,8 +181339,8 @@
   {
     "identifier": "traitmech:000023",
     "label": "3-hydroxypropionate bicycle",
-    "definition": "An autotrophic carbon-fixation pathway in which two molecules of bicarbonate are fixed via 3-hydroxypropionate and converted to glyoxylate and pyruvate. It is characteristic of the filamentous anoxygenic phototroph Chloroflexus aurantiacus.",
-    "definition_source": "DOI:10.1128/AEM.02473-10",
+    "definition": "An autotrophic carbon-fixation pathway in which a first 3-hydroxypropionate loop fixes two bicarbonate molecules to glyoxylate while regenerating acetyl-CoA. A second loop assimilates glyoxylate using the shared acetyl-CoA-to-propionyl-CoA arm, giving a net pyruvate from three bicarbonates. The complete bicycle is experimentally characterized in Chloroflexus aurantiacus.",
+    "definition_source": "DOI:10.1073/pnas.0908356106",
     "trait_category": "METABOLISM",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -181356,115 +181356,232 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1128/AEM.02473-10",
-        "snippet": "The 3-hydroxypropionate (Fuchs-Holo) bi-cycle. Enzymes: 1, acetyl-CoA carboxylase",
-        "notes": "Berg review describes the 3-hydroxypropionate bicycle and its association with Chloroflexus."
+        "reference": "DOI:10.1073/pnas.0908356106",
+        "snippet": "intertwined bicycle",
+        "notes": "The primary study distinguishes first-loop glyoxylate from complete-bicycle pyruvate and reconstitutes the five-reaction glyoxylate-assimilation route."
       },
       {
-        "reference": "DOI:10.1146/annurev-marine-120709-142712",
-        "notes": "H\u00fcgler & Sievert include the 3-hydroxypropionate pathway among autotrophic carbon-fixation strategies."
+        "reference": "DOI:10.1128/AEM.02473-10",
+        "snippet": "carbon rearrangement",
+        "notes": "Secondary context supports the grouped methylmalonyl and succinyl-to-malyl portions, with primary enzyme details outside this review."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1108",
         "taxon_label": "Chloroflexus aurantiacus",
-        "note": "Where the 3-hydroxypropionate bicycle of autotrophic CO2 fixation was discovered (filamentous anoxygenic phototroph).",
+        "note": "The completed pathway and recombinant glyoxylate route were studied using C. aurantiacus OK-70-fl / DSM636 cells; J10-fl supplied primer-design reference sequence. The species example does not authenticate exact historical stocks or imply identical physiology in every strain.",
         "reference": "DOI:10.1073/pnas.0908356106"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "three_hp_bicycle_chloroflexus",
-        "title": "3-hydroxypropionate bicycle fixes bicarbonate in Chloroflexus",
-        "description": "Evidence-backed causal sketch linking bicarbonate fixation via 3-hydroxypropionate to glyoxylate and pyruvate in Chloroflexus aurantiacus.",
+        "title": "3HP bicycle: first-loop glyoxylate and second-loop pyruvate synthesis",
+        "description": "Separate enzyme entities, catalytic activities and chemical participants resolve the shared arm and glyoxylate-assimilation route in Chloroflexus aurantiacus.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph represents the experimentally completed C. aurantiacus 3HP bicycle. The reviewed mcl/MMC-lyase example supports the terminal trifunctional cleavage node; the other diagnostic multifunctional enzymes remain separately scoped.",
+        "scope_notes": "The first loop fixes two bicarbonates to glyoxylate; the complete bicycle fixes three to pyruvate. The shared acetyl-CoA-to-propionyl-CoA arm is used twice per net pyruvate, without duplicating nodes. MCR and PCS are bounded activity aggregates; methylmalonyl rearrangement and succinyl-to-malyl conversion remain grouped secondary pathway steps. Seven selected reference equations, including the net glyoxylate route, balance atoms and charge; first-loop cofactors, protonation and total cellular energy are not completely modeled. The PCS source is abstract-only. Primary reconstitution, current UniProt annotation and organismal carbon flux are distinct evidence levels. Anaerobic phototrophic OK-70-fl/DSM636 growth conditions do not impose a universal oxygen requirement. The 2009 supplement and raw data were unavailable; its main narrative and figures 1 and 4 were inspected.",
         "nodes": [
           {
             "node_id": "three_hp_bicycle_trait",
             "label": "3-hydroxypropionate bicycle",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000023",
-            "description": "Autotrophic carbon-fixation bicycle via 3-hydroxypropionate."
+            "description": "Capacity for the complete 3HP carbon-fixation bicycle.",
+            "grounding": "traitmech:000023"
+          },
+          {
+            "node_id": "three_hp_bicycle_pathway",
+            "label": "complete 3-hydroxypropionate bicycle",
+            "node_type": "PATHWAY",
+            "description": "Three bicarbonates yield one pyruvate while acetyl-CoA is regenerated. The acetyl-CoA-to-propionyl-CoA arm is used in both loops; this graph does not encode traversal multiplicity. GO:0043427 describes the first loop only and is not assigned to the complete bicycle."
+          },
+          {
+            "node_id": "three_hp_first_loop",
+            "label": "3-hydroxypropionate glyoxylate-producing loop",
+            "node_type": "PATHWAY",
+            "description": "The first loop fixes two bicarbonates to glyoxylate and regenerates acetyl-CoA. The older GO definition uses carbon-dioxide language and covers this glyoxylate boundary, not the complete pyruvate-producing bicycle.",
+            "grounding": "GO:0043427"
+          },
+          {
+            "node_id": "three_hp_glyoxylate_route",
+            "label": "glyoxylate and propionyl-CoA assimilation route",
+            "node_type": "PATHWAY",
+            "description": "Five reactions convert glyoxylate plus propionyl-CoA to acetyl-CoA plus pyruvate. Four recombinant proteins reconstituted this route in vitro; MMC lyase acts twice. It closes the second loop together with the shared acetyl-CoA-to-propionyl-CoA arm."
           },
           {
             "node_id": "bicarbonate",
             "label": "hydrogencarbonate",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:17544",
-            "description": "Inorganic carbon substrate fixed by the bicycle."
+            "description": "Inorganic-carbon substrate; two equivalents enter the first loop and three the complete bicycle.",
+            "grounding": "CHEBI:17544"
           },
           {
-            "node_id": "carbon_fixation_process",
-            "label": "carbon fixation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0015977",
-            "description": "Conversion of inorganic carbon into organic compounds."
-          },
-          {
-            "node_id": "acetyl_coa_carboxylase",
-            "label": "acetyl-CoA carboxylase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "EC 6.4.1.2; carboxylates acetyl-CoA to malonyl-CoA using bicarbonate and ATP.",
-            "grounding": "GO:0003989"
+            "node_id": "acetyl_coa",
+            "label": "acetyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Acetyl-CoA reference tetraanion; regenerated acceptor and shared-arm substrate.",
+            "grounding": "CHEBI:57288"
           },
           {
             "node_id": "malonyl_coa",
-            "label": "malonyl-CoA",
+            "label": "malonyl-CoA(5-)",
             "node_type": "CHEMICAL",
-            "description": "Product of acetyl-CoA carboxylation; substrate for malonyl-CoA reductase."
-          },
-          {
-            "node_id": "propionyl_coa_carboxylase",
-            "label": "propionyl-CoA carboxylase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "EC 6.4.1.3; carboxylates propionyl-CoA to (2S)-methylmalonyl-CoA using bicarbonate and ATP.",
-            "grounding": "GO:0004658"
-          },
-          {
-            "node_id": "methylmalonyl_coa",
-            "label": "(2S)-methylmalonyl-CoA",
-            "node_type": "CHEMICAL",
-            "description": "Product of propionyl-CoA carboxylation in the second carboxylation step."
-          },
-          {
-            "node_id": "malonyl_coa_reductase",
-            "label": "malonyl-CoA reductase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "EC 1.2.1.75; diagnostic enzyme reducing malonyl-CoA to 3-hydroxypropionate.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The Chloroflexus enzyme is a bifunctional fusion, while current GO and InterPro matches are broader oxidoreductase domains rather than an exact malonyl-CoA-reductase family term."
+            "description": "Malonyl-CoA reference pentaanion.",
+            "grounding": "CHEBI:57384"
           },
           {
             "node_id": "three_hydroxypropionate",
             "label": "3-hydroxypropionate",
             "node_type": "CHEMICAL",
-            "description": "Signature intermediate of the bicycle, produced by malonyl-CoA reductase.",
+            "description": "3-Hydroxypropionate reference monoanion.",
             "grounding": "CHEBI:16510"
+          },
+          {
+            "node_id": "propionyl_coa",
+            "label": "propionyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Propionyl-CoA reference tetraanion; distinct from the formerly assigned neutral parent CHEBI:15539.",
+            "grounding": "CHEBI:57392"
+          },
+          {
+            "node_id": "methylmalonyl_coa",
+            "label": "(S)-methylmalonyl-CoA(5-)",
+            "node_type": "CHEMICAL",
+            "description": "(S)-Methylmalonyl-CoA reference pentaanion, preceding epimerization and rearrangement.",
+            "grounding": "CHEBI:57327"
+          },
+          {
+            "node_id": "succinyl_coa",
+            "label": "succinyl-CoA(5-)",
+            "node_type": "CHEMICAL",
+            "description": "Succinyl-CoA reference pentaanion, entering the grouped malate-regeneration sequence.",
+            "grounding": "CHEBI:57292"
+          },
+          {
+            "node_id": "malyl_coa",
+            "label": "(3S)-3-carboxy-3-hydroxypropanoyl-CoA(5-)",
+            "node_type": "CHEMICAL",
+            "description": "(S)-Malyl-CoA reference pentaanion, cleaved by MMC lyase.",
+            "grounding": "CHEBI:57317"
+          },
+          {
+            "node_id": "glyoxylate",
+            "label": "glyoxylate",
+            "node_type": "CHEMICAL",
+            "description": "Glyoxylate reference monoanion; first-loop output and second-route substrate.",
+            "grounding": "CHEBI:36655"
+          },
+          {
+            "node_id": "beta_methylmalyl_coa",
+            "label": "L-erythro-3-methylmalyl-CoA(5-)",
+            "node_type": "CHEMICAL",
+            "description": "(2R,3S)-beta-Methylmalyl-CoA reference pentaanion, produced by condensation.",
+            "grounding": "CHEBI:75634"
+          },
+          {
+            "node_id": "mesaconyl_c1_coa",
+            "label": "mesaconyl-CoA(5-)",
+            "node_type": "CHEMICAL",
+            "description": "Mesaconyl-C1-CoA / 2-methylfumaryl-CoA reference pentaanion.",
+            "grounding": "CHEBI:75635"
+          },
+          {
+            "node_id": "mesaconyl_c4_coa",
+            "label": "3-methylfumaryl-CoA(5-)",
+            "node_type": "CHEMICAL",
+            "description": "Mesaconyl-C4-CoA / 3-methylfumaryl-CoA reference pentaanion; same formula as C1 but different connectivity.",
+            "grounding": "CHEBI:75636"
+          },
+          {
+            "node_id": "citramalyl_coa",
+            "label": "(3S)-citramalyl-CoA(5-)",
+            "node_type": "CHEMICAL",
+            "description": "(S)-Citramalyl-CoA reference pentaanion.",
+            "grounding": "CHEBI:58668"
+          },
+          {
+            "node_id": "pyruvate",
+            "label": "pyruvate",
+            "node_type": "CHEMICAL",
+            "description": "Pyruvate reference monoanion; net complete-bicycle carbon output.",
+            "grounding": "CHEBI:15361"
+          },
+          {
+            "node_id": "water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "description": "Water is released by C1-forming dehydration and consumed by C4 hydration.",
+            "grounding": "CHEBI:15377"
+          },
+          {
+            "node_id": "atp",
+            "label": "ATP(4-)",
+            "node_type": "CHEMICAL",
+            "description": "ATP reference tetraanion. Selected activity inputs do not encode the complete ADP/AMP/pyrophosphate budget.",
+            "grounding": "CHEBI:30616"
+          },
+          {
+            "node_id": "nadph",
+            "label": "NADPH",
+            "node_type": "CHEMICAL",
+            "description": "Reduced NADP reference parent, not an ion-matched complete redox equation. MCR consumes two NADPH and PCS one in their reported net reactions.",
+            "grounding": "CHEBI:16474"
+          },
+          {
+            "node_id": "coa",
+            "label": "coenzyme A(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Free CoA reference tetraanion, released by MCR and used by PCS.",
+            "grounding": "CHEBI:57287"
+          },
+          {
+            "node_id": "acetyl_coa_carboxylase",
+            "label": "acetyl-CoA-carboxylating enzyme role",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Biotin-dependent acetyl-CoA carboxylase role. This and the propionyl-CoA role do not establish two distinct polypeptides or one universal bifunctional enzyme.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional enzyme or enzyme-role entity; a catalytic GO term belongs on its separate molecular-function node. No exact family or complex identifier is selected, and an organism-specific accession is not used as its identity."
+          },
+          {
+            "node_id": "propionyl_coa_carboxylase",
+            "label": "propionyl-CoA-carboxylating enzyme role",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Biotin-dependent propionyl-CoA carboxylase role; physical architecture is not resolved here.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional enzyme or enzyme-role entity; a catalytic GO term belongs on its separate molecular-function node. No exact family or complex identifier is selected, and an organism-specific accession is not used as its identity."
+          },
+          {
+            "node_id": "malonyl_coa_reductase",
+            "label": "malonyl-CoA reductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Purified Chloroflexus bifunctional MCR supports two sequential reductions. Semicarbazide trapping and a transient labeled peak support a semialdehyde intermediate without authentic-standard identification of that peak.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional enzyme or enzyme-role entity; a catalytic GO term belongs on its separate molecular-function node. No exact family or complex identifier is selected, and an organism-specific accession is not used as its identity.",
+            "gene_symbols": [
+              "mcr"
+            ]
           },
           {
             "node_id": "propionyl_coa_synthase",
             "label": "propionyl-CoA synthase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Multifunctional enzyme converting 3-hydroxypropionate to propionyl-CoA.",
+            "description": "The primary abstract supports a fusion performing activation, dehydration and reduction. Its full Methods and precise experimental strain were unavailable.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Propionyl-CoA synthase is a multifunctional enzyme containing several catalytic modules; no single verified GO or InterPro term denotes the complete fusion represented here."
-          },
-          {
-            "node_id": "propionyl_coa",
-            "label": "propionyl-CoA",
-            "node_type": "CHEMICAL",
-            "description": "Product of propionyl-CoA synthase; substrate for the second carboxylation.",
-            "grounding": "CHEBI:15539"
+            "grounding_notes": "Functional enzyme or enzyme-role entity; a catalytic GO term belongs on its separate molecular-function node. No exact family or complex identifier is selected, and an organism-specific accession is not used as its identity.",
+            "gene_symbols": [
+              "pcs"
+            ]
           },
           {
             "node_id": "mmc_lyase",
             "label": "malyl-CoA/beta-methylmalyl-CoA/citramalyl-CoA lyase (MMC lyase)",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Multifunctional malyl-CoA/citramalyl-CoA lyase cleaving citramalyl-CoA to pyruvate and acetyl-CoA.",
+            "description": "One multifunctional protein supports malyl cleavage, beta-methylmalyl formation and citramalyl cleavage. Individual activities are separate nodes.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The node denotes three activities of one multifunctional enzyme; available GO terms cover individual reactions and the InterPro family also contains narrower citrate-lyase-beta/Mcl proteins.",
+            "grounding_notes": "Functional enzyme or enzyme-role entity; a catalytic GO term belongs on its separate molecular-function node. No exact family or complex identifier is selected, and an organism-specific accession is not used as its identity.",
+            "gene_symbols": [
+              "mcl"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:S5N020",
@@ -181473,200 +181590,1112 @@
                 "taxon_id": "NCBITaxon:1108",
                 "taxon_label": "Chloroflexus aurantiacus",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-08-24",
-                "entry_version": 45,
+                "retrieved_on": "2026-12-12",
+                "entry_version": 46,
                 "sequence_version": 1,
-                "role": "Trifunctional MMC lyase catalyzing malyl-CoA cleavage, beta-methylmalyl-CoA formation, and citramalyl-CoA cleavage in the C. aurantiacus bicycle.",
+                "role": "Reviewed mcl example with three separately represented activities. The source citations identify OK-70-fl / DSM636; no exact historical stock or new sequence alignment is authenticated.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1073/pnas.0908356106",
-                    "snippet": "(S)-Citramalyl-CoA is cleaved into acetyl-CoA and pyruvate by a tri-functional lyase",
-                    "notes": "The primary pathway-completion study identifies mcl as the trifunctional MMC lyase. UniProtKB S5N020 is the reviewed mcl entry from C. aurantiacus."
+                    "reference": "https://rest.uniprot.org/uniprotkb/S5N020.json",
+                    "snippet": "Malyl-CoA/beta-methylmalyl-CoA/citramalyl-CoA lyase",
+                    "notes": "Native reviewed entry 46, sequence 1, taxon 1108 and experimental function annotations checked against the 2009 primary reconstitution study."
                   }
                 ]
               }
             ]
           },
           {
-            "node_id": "pyruvate",
-            "label": "pyruvate",
-            "node_type": "CHEMICAL",
-            "description": "Net organic carbon output of the bicycle.",
-            "grounding": "CHEBI:15361"
+            "node_id": "mesaconyl_c1_hydratase",
+            "label": "mesaconyl-C1-CoA hydratase (Mch)",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Catalyzes beta-methylmalyl-CoA dehydration in the assimilatory direction; distinct from the C4 hydratase.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional enzyme or enzyme-role entity; a catalytic GO term belongs on its separate molecular-function node. No exact family or complex identifier is selected, and an organism-specific accession is not used as its identity.",
+            "gene_symbols": [
+              "mch"
+            ]
           },
           {
-            "node_id": "acetyl_coa",
-            "label": "acetyl-CoA",
-            "node_type": "CHEMICAL",
-            "description": "Co-product released during the cycle and regenerated as starting carboxylation substrate."
+            "node_id": "mesaconyl_coa_isomerase",
+            "label": "mesaconyl-CoA C1-C4 CoA transferase (Mct)",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Intramolecular CoA relocation between mesaconate carboxyl groups; no free-mesaconate exchange was detected in the primary study. Catalytic-intermediate proposals are not asserted as established structures.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional enzyme or enzyme-role entity; a catalytic GO term belongs on its separate molecular-function node. No exact family or complex identifier is selected, and an organism-specific accession is not used as its identity.",
+            "gene_symbols": [
+              "mct"
+            ]
+          },
+          {
+            "node_id": "mesaconyl_c4_hydratase",
+            "label": "mesaconyl-C4-CoA hydratase (Meh)",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Hydrates the C4 isomer to (S)-citramalyl-CoA, supported by native purification and recombinant assays.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional enzyme or enzyme-role entity; a catalytic GO term belongs on its separate molecular-function node. No exact family or complex identifier is selected, and an organism-specific accession is not used as its identity.",
+            "gene_symbols": [
+              "meh"
+            ]
+          },
+          {
+            "node_id": "acc_activity",
+            "label": "acetyl-CoA carboxylase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Acetyl-CoA, bicarbonate and ATP are selected inputs; malonyl-CoA is the carbon product. ADP and phosphate are omitted from this projection.",
+            "grounding": "GO:0003989"
+          },
+          {
+            "node_id": "pcc_activity",
+            "label": "propionyl-CoA carboxylase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Propionyl-CoA, bicarbonate and ATP yield (S)-methylmalonyl-CoA; ADP and phosphate are omitted.",
+            "grounding": "GO:0004658"
+          },
+          {
+            "node_id": "mcr_activity",
+            "label": "two-step malonyl-CoA reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Aggregate MCR activity: malonyl-CoA to 3-hydroxypropionate with two NADPH and CoA release. Oxidized cofactor and proton accounting are omitted."
+          },
+          {
+            "node_id": "pcs_activity",
+            "label": "three-step propionyl-CoA synthesis",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Aggregate activation, dehydration and NADPH-dependent reduction of 3-hydroxypropionate. ATP is converted to AMP and pyrophosphate; those products and redox/proton accounting are omitted."
+          },
+          {
+            "node_id": "malyl_cleavage",
+            "label": "malyl-CoA lyase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "(S)-Malyl-CoA cleavage to acetyl-CoA and glyoxylate, balanced for the selected reference ions.",
+            "grounding": "GO:0050083"
+          },
+          {
+            "node_id": "beta_methylmalyl_formation",
+            "label": "L-erythro-3-methylmalyl-CoA lyase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Reverse of the GO cleavage definition: glyoxylate and propionyl-CoA condense to (2R,3S)-beta-methylmalyl-CoA.",
+            "grounding": "GO:0043959"
+          },
+          {
+            "node_id": "mesaconyl_c1_formation",
+            "label": "mesaconyl-CoA hydratase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Reverse hydration direction: beta-methylmalyl-CoA yields mesaconyl-C1-CoA and water. GO:0043881 belongs to this C1/Mch reaction, not C4/Meh.",
+            "grounding": "GO:0043881"
+          },
+          {
+            "node_id": "mesaconyl_c1_c4_isomerization",
+            "label": "mesaconyl-CoA C1-to-C4 isomerization",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "EC5.4.1.3; intramolecular CoA relocation produces a connectivity isomer without changing elemental formula."
+          },
+          {
+            "node_id": "citramalyl_formation",
+            "label": "mesaconyl-C4-CoA hydration",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "EC4.2.1.153 in the hydration direction: mesaconyl-C4-CoA plus water yields (S)-citramalyl-CoA."
+          },
+          {
+            "node_id": "citramalyl_cleavage",
+            "label": "(S)-citramalyl-CoA lyase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "(S)-Citramalyl-CoA cleavage releases pyruvate and acetyl-CoA.",
+            "grounding": "GO:0047777"
+          },
+          {
+            "node_id": "methylmalonyl_rearrangement",
+            "label": "methylmalonyl-CoA epimerization and rearrangement",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Grouped epimerase and B12-dependent mutase steps connect the S methylmalonyl product to succinyl-CoA. Individual intermediate and enzyme structures are outside this graph."
+          },
+          {
+            "node_id": "succinyl_to_malyl",
+            "label": "succinyl-CoA conversion with malate regeneration",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Grouped succinyl-CoA:(S)-malate CoA transfer, succinate oxidation and fumarate hydration produce (S)-malyl-CoA while recycling malate. This is a net carbon/CoA projection, not a single enzyme or a balanced redox equation."
           }
         ],
         "edges": [
           {
-            "subject": "bicarbonate",
-            "predicate": "fixed by",
+            "subject": "three_hp_bicycle_pathway",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
             "object": "three_hp_bicycle_trait",
-            "description": "Two molecules of bicarbonate are fixed per cycle turn.",
+            "description": "The completed pathway provides the carbon-fixation capacity.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.02473-10",
-                "notes": "Berg describes the 3-hydroxypropionate bicycle in Chloroflexus."
-              }
-            ],
-            "predicate_id": "METPO:2007404"
-          },
-          {
-            "subject": "three_hp_bicycle_trait",
-            "predicate": "contributes to",
-            "object": "carbon_fixation_process",
-            "description": "The bicycle is one of the recognized autotrophic CO2-fixation pathways.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-marine-120709-142712",
-                "notes": "H\u00fcgler & Sievert include the 3-hydroxypropionate pathway among autotrophic carbon-fixation strategies."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "acetyl_coa_carboxylase",
-            "predicate": "causally upstream of",
-            "object": "malonyl_coa",
-            "description": "Acetyl-CoA carboxylase converts acetyl-CoA and bicarbonate to malonyl-CoA at the expense of ATP.",
-            "evidence": [
-              {
-                "reference": "DOI:10.17192/z2022.0467",
-                "notes": "acetyl-CoA carboxylase (EC 6.4.1.2) converts acetyl-CoA and bicarbonate to malonyl-CoA."
+                "reference": "DOI:10.1073/pnas.0908356106",
+                "snippet": "autotrophic carbon fixation cycle",
+                "notes": "Primary pathway-completion study; enzyme reconstitution is distinct from direct whole-cell flux quantification."
               }
             ]
           },
           {
-            "subject": "propionyl_coa_carboxylase",
-            "predicate": "causally upstream of",
-            "object": "methylmalonyl_coa",
-            "description": "Propionyl-CoA carboxylase converts propionyl-CoA and bicarbonate to (2S)-methylmalonyl-CoA at the expense of ATP.",
+            "subject": "three_hp_bicycle_pathway",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "bicarbonate",
+            "description": "Three bicarbonate equivalents supply one net pyruvate.",
             "evidence": [
               {
-                "reference": "DOI:10.17192/z2022.0467",
-                "notes": "propionyl-CoA carboxylase (EC 6.4.1.3) converts propionyl-CoA and bicarbonate to (2S)-methylmalonyl-CoA."
+                "reference": "DOI:10.1073/pnas.0908356106",
+                "snippet": "3 molecules of bicarbonate",
+                "notes": "Complete bicycle boundary; the shared arm is used twice."
               }
             ]
           },
           {
-            "subject": "malonyl_coa_reductase",
-            "predicate": "causally upstream of",
-            "object": "three_hydroxypropionate",
-            "description": "Malonyl-CoA reductase reduces malonyl-CoA to 3-hydroxypropionate; central diagnostic enzyme.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-marine-120709-142712",
-                "notes": "malonyl-CoA reductase reducing malonyl-CoA to 3-hydroxypropionate."
-              }
-            ]
-          },
-          {
-            "subject": "propionyl_coa_synthase",
-            "predicate": "causally upstream of",
-            "object": "propionyl_coa",
-            "description": "Propionyl-CoA synthase converts 3-hydroxypropionate to propionyl-CoA.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-marine-120709-142712",
-                "notes": "propionyl-CoA synthase converting 3-hydroxypropionate to propionyl-CoA."
-              }
-            ]
-          },
-          {
-            "subject": "mmc_lyase",
-            "predicate": "causally upstream of",
-            "object": "pyruvate",
-            "description": "MMC lyase cleaves citramalyl-CoA to pyruvate and acetyl-CoA.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-marine-120709-142712",
-                "notes": "cleavage of citramalyl-CoA to pyruvate and acetyl-CoA."
-              }
-            ]
-          },
-          {
-            "subject": "mmc_lyase",
-            "predicate": "causally upstream of",
-            "object": "acetyl_coa",
-            "description": "MMC lyase cleavage also yields acetyl-CoA alongside pyruvate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-marine-120709-142712",
-                "notes": "cleavage of citramalyl-CoA to pyruvate and acetyl-CoA."
-              }
-            ]
-          },
-          {
-            "subject": "three_hp_bicycle_trait",
+            "subject": "three_hp_bicycle_pathway",
             "predicate": "has output",
+            "predicate_id": "RO:0002234",
             "object": "pyruvate",
-            "description": "Overall the bicycle produces one pyruvate from three bicarbonates.",
+            "description": "One net pyruvate is formed by the complete bicycle.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-marine-120709-142712",
-                "notes": "producing one pyruvate from three bicarbonates."
+                "reference": "DOI:10.1073/pnas.0908356106",
+                "snippet": "1 molecule of pyruvate",
+                "notes": "Do not assign this boundary to the two-bicarbonate first loop."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_first_loop",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_bicycle_pathway",
+            "description": "The glyoxylate-producing loop is one component of the bicycle.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.02473-10",
+                "snippet": "first glyoxylate synthesis cycle",
+                "notes": "Secondary synthesis agrees with the inspected primary pathway diagram."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_first_loop",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "bicarbonate",
+            "description": "The first loop fixes two bicarbonate equivalents.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0908356106",
+                "snippet": "2 bicarbonate molecules",
+                "notes": "Physiological substrate language follows the primary paper; GO uses generic carbon-dioxide language."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_first_loop",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "glyoxylate",
+            "description": "Glyoxylate is the first-loop carbon output.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043427",
+                "snippet": "form glyoxylate",
+                "notes": "The native GO definition covers this first-loop boundary only."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_glyoxylate_route",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_bicycle_pathway",
+            "description": "The reconstituted route completes glyoxylate assimilation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0908356106",
+                "snippet": "5 enzymatically catalyzed reactions",
+                "notes": "Four recombinant proteins were sufficient in vitro; the shared arm supplies propionyl-CoA."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_glyoxylate_route",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "glyoxylate",
+            "description": "Substrate of the redox-neutral five-reaction route.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0908356106",
+                "snippet": "glyoxylate + propionyl-CoA",
+                "notes": "The net reference-ion equation balances atoms and charge; assay LDH and NADH are detection components."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_glyoxylate_route",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "propionyl_coa",
+            "description": "Substrate of the redox-neutral five-reaction route.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0908356106",
+                "snippet": "propionyl-CoA",
+                "notes": "The net reference-ion equation balances atoms and charge; assay LDH and NADH are detection components."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_glyoxylate_route",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetyl_coa",
+            "description": "Product of the five-reaction route.",
+            "evidence": [
+              {
+                "reference": "https://rest.uniprot.org/uniprotkb/S5N020.json",
+                "snippet": "regenerate acetyl-CoA",
+                "notes": "Reviewed functional annotation corroborates the primary reconstitution; it does not establish an independent whole-cell flux result."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_glyoxylate_route",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "pyruvate",
+            "description": "Product of the five-reaction route.",
+            "evidence": [
+              {
+                "reference": "https://rest.uniprot.org/uniprotkb/S5N020.json",
+                "snippet": "produce pyruvate",
+                "notes": "Reviewed functional annotation corroborates the primary reconstitution; it does not establish an independent whole-cell flux result."
               }
             ]
           },
           {
             "subject": "acetyl_coa_carboxylase",
-            "predicate": "contributes to",
-            "object": "three_hp_bicycle_trait",
-            "description": "Acetyl-CoA carboxylase is an enzyme of the 3HP bicycle.",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "acc_activity",
+            "description": "The enzyme entity supplies the separately represented activity.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/AEM.02473-10",
-                "snippet": "The 3-hydroxypropionate (Fuchs-Holo) bi-cycle. Enzymes: 1, acetyl-CoA carboxylase",
-                "notes": "Verified against the public PMC figure caption."
+                "snippet": "acetyl-CoA carboxylase",
+                "notes": "Reaction identity and direction were checked against the selected primary studies and native registries; protein architecture is asserted only where experimentally supported."
               }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "malonyl_coa_reductase",
-            "predicate": "contributes to",
-            "object": "three_hp_bicycle_trait",
-            "description": "Malonyl-CoA reductase is an enzyme of the 3HP bicycle.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/AEM.02473-10",
-                "snippet": "Enzymes: 1, acetyl-CoA carboxylase; 2, malonyl-CoA reductase",
-                "notes": "Verified against the public PMC figure caption."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "propionyl_coa_synthase",
-            "predicate": "contributes to",
-            "object": "three_hp_bicycle_trait",
-            "description": "Propionyl-CoA synthase is an enzyme of the 3HP bicycle.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/AEM.02473-10",
-                "snippet": "Enzymes: 1, acetyl-CoA carboxylase; 2, malonyl-CoA reductase; 3, propionyl-CoA synthase",
-                "notes": "Verified against the public PMC figure caption."
-              }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
           },
           {
             "subject": "propionyl_coa_carboxylase",
-            "predicate": "contributes to",
-            "object": "three_hp_bicycle_trait",
-            "description": "Propionyl-CoA carboxylase is an enzyme of the 3HP bicycle.",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "pcc_activity",
+            "description": "The enzyme entity supplies the separately represented activity.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/AEM.02473-10",
-                "snippet": "malonyl-CoA reductase; 3, propionyl-CoA synthase; 4, propionyl-CoA carboxylase",
-                "notes": "Verified against the public PMC figure caption."
+                "snippet": "propionyl-CoA carboxylase",
+                "notes": "Reaction identity and direction were checked against the selected primary studies and native registries; protein architecture is asserted only where experimentally supported."
               }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
+          },
+          {
+            "subject": "malonyl_coa_reductase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "mcr_activity",
+            "description": "The enzyme entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.184.9.2404-2410.2002",
+                "snippet": "bifunctional enzyme",
+                "notes": "Reaction identity and direction were checked against the selected primary studies and native registries; protein architecture is asserted only where experimentally supported."
+              }
+            ]
+          },
+          {
+            "subject": "propionyl_coa_synthase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "pcs_activity",
+            "description": "The enzyme entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M110802200",
+                "snippet": "single enzyme catalyzes",
+                "notes": "Reaction identity and direction were checked against the selected primary studies and native registries; protein architecture is asserted only where experimentally supported."
+              }
+            ]
+          },
+          {
+            "subject": "mmc_lyase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "malyl_cleavage",
+            "description": "The enzyme entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "https://rest.uniprot.org/uniprotkb/S5N020.json",
+                "snippet": "cleavage of (S)-malyl-CoA",
+                "notes": "Reaction identity and direction were checked against the selected primary studies and native registries; protein architecture is asserted only where experimentally supported."
+              }
+            ]
+          },
+          {
+            "subject": "mmc_lyase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "beta_methylmalyl_formation",
+            "description": "The enzyme entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "https://rest.uniprot.org/uniprotkb/S5N020.json",
+                "snippet": "condensation of glyoxylate",
+                "notes": "Reaction identity and direction were checked against the selected primary studies and native registries; protein architecture is asserted only where experimentally supported."
+              }
+            ]
+          },
+          {
+            "subject": "mmc_lyase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "citramalyl_cleavage",
+            "description": "The enzyme entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "https://rest.uniprot.org/uniprotkb/S5N020.json",
+                "snippet": "cleavage of (S)-citramalyl-CoA",
+                "notes": "Reaction identity and direction were checked against the selected primary studies and native registries; protein architecture is asserted only where experimentally supported."
+              }
+            ]
+          },
+          {
+            "subject": "mesaconyl_c1_hydratase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "mesaconyl_c1_formation",
+            "description": "The enzyme entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/4.2.1.148",
+                "snippet": "2-methylfumaryl-CoA hydratase",
+                "notes": "Reaction identity and direction were checked against the selected primary studies and native registries; protein architecture is asserted only where experimentally supported."
+              }
+            ]
+          },
+          {
+            "subject": "mesaconyl_coa_isomerase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "mesaconyl_c1_c4_isomerization",
+            "description": "The enzyme entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/5.4.1.3",
+                "snippet": "CoA transferase",
+                "notes": "Reaction identity and direction were checked against the selected primary studies and native registries; protein architecture is asserted only where experimentally supported."
+              }
+            ]
+          },
+          {
+            "subject": "mesaconyl_c4_hydratase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "citramalyl_formation",
+            "description": "The enzyme entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/4.2.1.153",
+                "snippet": "3-methylfumaryl-CoA hydratase",
+                "notes": "Reaction identity and direction were checked against the selected primary studies and native registries; protein architecture is asserted only where experimentally supported."
+              }
+            ]
+          },
+          {
+            "subject": "acc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetyl_coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003989",
+                "snippet": "acetyl-CoA + HCO3-",
+                "notes": "Selected carboxylation participants; omitted ADP/phosphate preclude a complete equation."
+              }
+            ]
+          },
+          {
+            "subject": "acc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "bicarbonate",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003989",
+                "snippet": "HCO3- = ADP + phosphate",
+                "notes": "Selected carboxylation participants; omitted ADP/phosphate preclude a complete equation."
+              }
+            ]
+          },
+          {
+            "subject": "acc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "atp",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003989",
+                "snippet": "ATP + acetyl-CoA",
+                "notes": "Selected carboxylation participants; omitted ADP/phosphate preclude a complete equation."
+              }
+            ]
+          },
+          {
+            "subject": "acc_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "malonyl_coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003989",
+                "snippet": "phosphate + malonyl-CoA",
+                "notes": "Selected carboxylation participants; omitted ADP/phosphate preclude a complete equation."
+              }
+            ]
+          },
+          {
+            "subject": "mcr_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "malonyl_coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.184.9.2404-2410.2002",
+                "snippet": "malonyl-CoA-dependent oxidation",
+                "notes": "Primary purified-enzyme net reaction; NADH did not substitute. The transient intermediate was not authenticated against a pure standard."
+              }
+            ]
+          },
+          {
+            "subject": "mcr_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadph",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.184.9.2404-2410.2002",
+                "snippet": "with two NADPH",
+                "notes": "Primary purified-enzyme net reaction; NADH did not substitute. The transient intermediate was not authenticated against a pure standard."
+              }
+            ]
+          },
+          {
+            "subject": "mcr_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "three_hydroxypropionate",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.184.9.2404-2410.2002",
+                "snippet": "to 3-hydroxypropionate",
+                "notes": "Primary purified-enzyme net reaction; NADH did not substitute. The transient intermediate was not authenticated against a pure standard."
+              }
+            ]
+          },
+          {
+            "subject": "mcr_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.184.9.2404-2410.2002",
+                "snippet": "3-hydroxypropionate and CoASH",
+                "notes": "Primary purified-enzyme net reaction; NADH did not substitute. The transient intermediate was not authenticated against a pure standard."
+              }
+            ]
+          },
+          {
+            "subject": "pcs_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "three_hydroxypropionate",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M110802200",
+                "snippet": "3-hydroxypropionate",
+                "notes": "Primary abstract only. The three-step fusion uses ATP to AMP/pyrophosphate; detailed Methods were unavailable."
+              }
+            ]
+          },
+          {
+            "subject": "pcs_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M110802200",
+                "snippet": "MgATP + CoA + NADPH",
+                "notes": "Primary abstract only. The three-step fusion uses ATP to AMP/pyrophosphate; detailed Methods were unavailable."
+              }
+            ]
+          },
+          {
+            "subject": "pcs_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "atp",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M110802200",
+                "snippet": "3-hydroxypropionate + MgATP",
+                "notes": "Primary abstract only. The three-step fusion uses ATP to AMP/pyrophosphate; detailed Methods were unavailable."
+              }
+            ]
+          },
+          {
+            "subject": "pcs_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadph",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M110802200",
+                "snippet": "CoA + NADPH + H(+)",
+                "notes": "Primary abstract only. The three-step fusion uses ATP to AMP/pyrophosphate; detailed Methods were unavailable."
+              }
+            ]
+          },
+          {
+            "subject": "pcs_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "propionyl_coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M110802200",
+                "snippet": "propionyl-CoA + MgAMP",
+                "notes": "Primary abstract only. The three-step fusion uses ATP to AMP/pyrophosphate; detailed Methods were unavailable."
+              }
+            ]
+          },
+          {
+            "subject": "pcc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "propionyl_coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004658",
+                "snippet": "propanoyl-CoA + HCO3-",
+                "notes": "Selected reference participants; enzyme-role identity does not establish a distinct polypeptide."
+              }
+            ]
+          },
+          {
+            "subject": "pcc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "bicarbonate",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004658",
+                "snippet": "HCO3- = ADP + phosphate",
+                "notes": "Selected reference participants; enzyme-role identity does not establish a distinct polypeptide."
+              }
+            ]
+          },
+          {
+            "subject": "pcc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "atp",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004658",
+                "snippet": "ATP + propanoyl-CoA",
+                "notes": "Selected reference participants; enzyme-role identity does not establish a distinct polypeptide."
+              }
+            ]
+          },
+          {
+            "subject": "pcc_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "methylmalonyl_coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004658",
+                "snippet": "(S)-methylmalonyl-CoA",
+                "notes": "Selected reference participants; enzyme-role identity does not establish a distinct polypeptide."
+              }
+            ]
+          },
+          {
+            "subject": "methylmalonyl_rearrangement",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "methylmalonyl_coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.02473-10",
+                "snippet": "methylmalonyl-CoA epimerase",
+                "notes": "Grouped secondary pathway account, corroborated by the primary 2009 diagram; not a newly reviewed primary mutase experiment."
+              }
+            ]
+          },
+          {
+            "subject": "methylmalonyl_rearrangement",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "succinyl_coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.02473-10",
+                "snippet": "methylmalonyl-CoA mutase",
+                "notes": "Grouped secondary pathway account, corroborated by the primary 2009 diagram; not a newly reviewed primary mutase experiment."
+              }
+            ]
+          },
+          {
+            "subject": "succinyl_to_malyl",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "succinyl_coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.02473-10",
+                "snippet": "Succinyl-CoA is converted",
+                "notes": "Grouped carbon/CoA conversion with malate recycling; quinone, redox and water accounting are not fully represented."
+              }
+            ]
+          },
+          {
+            "subject": "succinyl_to_malyl",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "malyl_coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.02473-10",
+                "snippet": "to (S)-malyl-CoA",
+                "notes": "Grouped carbon/CoA conversion with malate recycling; quinone, redox and water accounting are not fully represented."
+              }
+            ]
+          },
+          {
+            "subject": "malyl_cleavage",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "malyl_coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0050083",
+                "snippet": "(3S)-3-carboxy-3-hydroxypropanoyl-CoA",
+                "notes": "Native reaction identity plus the MMC experimental context; selected ChEBI reference ions balance atoms and charge."
+              }
+            ]
+          },
+          {
+            "subject": "malyl_cleavage",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetyl_coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0050083",
+                "snippet": "acetyl-CoA + glyoxylate",
+                "notes": "Native reaction identity plus the MMC experimental context; selected ChEBI reference ions balance atoms and charge."
+              }
+            ]
+          },
+          {
+            "subject": "malyl_cleavage",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "glyoxylate",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0050083",
+                "snippet": "acetyl-CoA + glyoxylate",
+                "notes": "Native reaction identity plus the MMC experimental context; selected ChEBI reference ions balance atoms and charge."
+              }
+            ]
+          },
+          {
+            "subject": "beta_methylmalyl_formation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "propionyl_coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043959",
+                "snippet": "glyoxylate + propanoyl-CoA",
+                "notes": "Reverse the native lyase equation to match the experimentally reconstituted condensation direction."
+              }
+            ]
+          },
+          {
+            "subject": "beta_methylmalyl_formation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "glyoxylate",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043959",
+                "snippet": "glyoxylate + propanoyl-CoA",
+                "notes": "Reverse the native lyase equation to match the experimentally reconstituted condensation direction."
+              }
+            ]
+          },
+          {
+            "subject": "beta_methylmalyl_formation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "beta_methylmalyl_coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043959",
+                "snippet": "(2R,3S)-beta-methylmalyl-CoA",
+                "notes": "Reverse the native lyase equation to match the experimentally reconstituted condensation direction."
+              }
+            ]
+          },
+          {
+            "subject": "mesaconyl_c1_formation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "beta_methylmalyl_coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/4.2.1.148",
+                "snippet": "(2R,3S)-beta-methylmalyl-CoA",
+                "notes": "Dehydration direction; the selected reference-ion equation is atom and charge balanced."
+              }
+            ]
+          },
+          {
+            "subject": "mesaconyl_c1_formation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "mesaconyl_c1_coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/4.2.1.148",
+                "snippet": "2-methylfumaryl-CoA + H2O",
+                "notes": "Dehydration direction; the selected reference-ion equation is atom and charge balanced."
+              }
+            ]
+          },
+          {
+            "subject": "mesaconyl_c1_formation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "water",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/4.2.1.148",
+                "snippet": "2-methylfumaryl-CoA + H2O",
+                "notes": "Dehydration direction; the selected reference-ion equation is atom and charge balanced."
+              }
+            ]
+          },
+          {
+            "subject": "mesaconyl_c1_c4_isomerization",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "mesaconyl_c1_coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/5.4.1.3",
+                "snippet": "2-methylfumaryl-CoA = 3-methylfumaryl-CoA",
+                "notes": "Distinct native ChEBI connectivity supports C1 versus C4 identity; identical mass alone cannot distinguish the isomers."
+              }
+            ]
+          },
+          {
+            "subject": "mesaconyl_c1_c4_isomerization",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "mesaconyl_c4_coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/5.4.1.3",
+                "snippet": "2-methylfumaryl-CoA = 3-methylfumaryl-CoA",
+                "notes": "Distinct native ChEBI connectivity supports C1 versus C4 identity; identical mass alone cannot distinguish the isomers."
+              }
+            ]
+          },
+          {
+            "subject": "citramalyl_formation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "mesaconyl_c4_coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/4.2.1.153",
+                "snippet": "3-methylfumaryl-CoA + H2O",
+                "notes": "Reverse the registry dehydration equation to represent the measured hydration direction."
+              }
+            ]
+          },
+          {
+            "subject": "citramalyl_formation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "water",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/4.2.1.153",
+                "snippet": "3-methylfumaryl-CoA + H2O",
+                "notes": "Reverse the registry dehydration equation to represent the measured hydration direction."
+              }
+            ]
+          },
+          {
+            "subject": "citramalyl_formation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "citramalyl_coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/4.2.1.153",
+                "snippet": "(3S)-citramalyl-CoA",
+                "notes": "Reverse the registry dehydration equation to represent the measured hydration direction."
+              }
+            ]
+          },
+          {
+            "subject": "citramalyl_cleavage",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "citramalyl_coa",
+            "description": "Selected input to the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0047777",
+                "snippet": "(3S)-citramalyl-CoA",
+                "notes": "Balanced cleavage reference equation. LDH/NADH detection does not add lactate or a reductant requirement to this native reaction."
+              }
+            ]
+          },
+          {
+            "subject": "citramalyl_cleavage",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetyl_coa",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0047777",
+                "snippet": "acetyl-CoA + pyruvate",
+                "notes": "Balanced cleavage reference equation. LDH/NADH detection does not add lactate or a reductant requirement to this native reaction."
+              }
+            ]
+          },
+          {
+            "subject": "citramalyl_cleavage",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "pyruvate",
+            "description": "Selected output of the represented reaction or grouped sequence.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0047777",
+                "snippet": "acetyl-CoA + pyruvate",
+                "notes": "Balanced cleavage reference equation. LDH/NADH detection does not add lactate or a reductant requirement to this native reaction."
+              }
+            ]
+          },
+          {
+            "subject": "acc_activity",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_first_loop",
+            "description": "The activity belongs to the indicated pathway segment.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043427",
+                "snippet": "Acetyl coenzyme A",
+                "notes": "Segment membership follows the inspected complete-pathway diagram and primary reconstitution; shared-arm activities also supply propionyl-CoA to the second loop."
+              }
+            ]
+          },
+          {
+            "subject": "pcc_activity",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_first_loop",
+            "description": "The activity belongs to the indicated pathway segment.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.02473-10",
+                "snippet": "Subsequent carboxylation",
+                "notes": "Segment membership follows the inspected complete-pathway diagram and primary reconstitution; shared-arm activities also supply propionyl-CoA to the second loop."
+              }
+            ]
+          },
+          {
+            "subject": "mcr_activity",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_first_loop",
+            "description": "The activity belongs to the indicated pathway segment.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.184.9.2404-2410.2002",
+                "snippet": "second step of the cycle",
+                "notes": "Segment membership follows the inspected complete-pathway diagram and primary reconstitution; shared-arm activities also supply propionyl-CoA to the second loop."
+              }
+            ]
+          },
+          {
+            "subject": "pcs_activity",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_first_loop",
+            "description": "The activity belongs to the indicated pathway segment.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M110802200",
+                "snippet": "proposed pathway",
+                "notes": "Segment membership follows the inspected complete-pathway diagram and primary reconstitution; shared-arm activities also supply propionyl-CoA to the second loop."
+              }
+            ]
+          },
+          {
+            "subject": "methylmalonyl_rearrangement",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_first_loop",
+            "description": "The activity belongs to the indicated pathway segment.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.02473-10",
+                "snippet": "first glyoxylate",
+                "notes": "Segment membership follows the inspected complete-pathway diagram and primary reconstitution; shared-arm activities also supply propionyl-CoA to the second loop."
+              }
+            ]
+          },
+          {
+            "subject": "malyl_cleavage",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_first_loop",
+            "description": "The activity belongs to the indicated pathway segment.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043427",
+                "snippet": "cleaved to acetyl-CoA",
+                "notes": "Segment membership follows the inspected complete-pathway diagram and primary reconstitution; shared-arm activities also supply propionyl-CoA to the second loop."
+              }
+            ]
+          },
+          {
+            "subject": "beta_methylmalyl_formation",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_glyoxylate_route",
+            "description": "The activity belongs to the indicated pathway segment.",
+            "evidence": [
+              {
+                "reference": "https://rest.uniprot.org/uniprotkb/S5N020.json",
+                "snippet": "glyoxylate assimilation cycle",
+                "notes": "Segment membership follows the inspected complete-pathway diagram and primary reconstitution; shared-arm activities also supply propionyl-CoA to the second loop."
+              }
+            ]
+          },
+          {
+            "subject": "citramalyl_cleavage",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_glyoxylate_route",
+            "description": "The activity belongs to the indicated pathway segment.",
+            "evidence": [
+              {
+                "reference": "https://rest.uniprot.org/uniprotkb/S5N020.json",
+                "snippet": "glyoxylate assimilation cycle",
+                "notes": "Segment membership follows the inspected complete-pathway diagram and primary reconstitution; shared-arm activities also supply propionyl-CoA to the second loop."
+              }
+            ]
+          },
+          {
+            "subject": "mesaconyl_c1_formation",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_glyoxylate_route",
+            "description": "The activity belongs to the indicated pathway segment.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/4.2.1.148",
+                "snippet": "carbon assimilation",
+                "notes": "Segment membership follows the inspected complete-pathway diagram and primary reconstitution; shared-arm activities also supply propionyl-CoA to the second loop."
+              }
+            ]
+          },
+          {
+            "subject": "mesaconyl_c1_c4_isomerization",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_glyoxylate_route",
+            "description": "The activity belongs to the indicated pathway segment.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/5.4.1.3",
+                "snippet": "3-hydroxypropanoate cycle",
+                "notes": "Segment membership follows the inspected complete-pathway diagram and primary reconstitution; shared-arm activities also supply propionyl-CoA to the second loop."
+              }
+            ]
+          },
+          {
+            "subject": "citramalyl_formation",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "three_hp_glyoxylate_route",
+            "description": "The activity belongs to the indicated pathway segment.",
+            "evidence": [
+              {
+                "reference": "https://enzyme.expasy.org/EC/4.2.1.153",
+                "snippet": "carbon assimilation",
+                "notes": "Segment membership follows the inspected complete-pathway diagram and primary reconstitution; shared-arm activities also supply propionyl-CoA to the second loop."
+              }
+            ]
           }
         ]
       }
@@ -181748,6 +182777,27 @@
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1128/AEM.02473-10 (already present on causal_graphs[0].edges[9].evidence[0]) to record-level evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-006 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T10:47:23Z",
+        "curator": "codex",
+        "action": "CURATE_THREEHP_LOOP_BOUNDARIES_AND_REACTIONS",
+        "changes": "Corrected the first-loop two-bicarbonate/glyoxylate boundary versus the complete three-bicarbonate/pyruvate bicycle and selected the primary pathway-completion definition source. Replaced the compact sketch with 42 nodes and 70 evidence-backed edges separating enzyme entities, activities, reference chemicals and pathway segments. Added the glyoxylate-assimilation sequence, distinct mesaconyl-C1/C4 isomers, all three MMC activities and acetyl-CoA regeneration. Removed activity GO identifiers from protein-role nodes and refreshed reviewed S5N020 entry 46 sequence 1. MCR/PCS remain bounded multifunctional activities; rearrangement and malate regeneration remain grouped secondary-supported steps. Seven actual graph reference equations balance atoms and charge; other cofactor projections and whole-cell energy are not claimed complete. Preserved primary abstract, supplement, intermediate-identification, stock, regulation and flux limits. Verified 37 source originals and immutable local library objects; Drive publication remains pending. Preserved concept identifier, hierarchy, synonyms, mapping status, graph ID and prior curation history.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "threehp-loop-boundaries-and-evidence-scope",
+        "status": "OPEN",
+        "kind": "KNOWLEDGE_GAP",
+        "posed_by": "codex",
+        "posed_date": "2026-12-12",
+        "prompt": "Resolve remaining organism-matched flux, detailed enzyme architecture and primary assay gaps.",
+        "rationale": "PCS was available only as a primary abstract; its full Methods and exact stock remain unverified. The 2009 supplement was inaccessible, so detailed NMR assignments, supplementary controls and some purification data were not inspected. MCR peakX was not matched to an authentic semialdehyde standard; metal stimulation does not identify a unique physiological cofactor. ACC/PCC roles do not establish a common or distinct polypeptide architecture. Grouped epimerase/mutase and malate-regeneration steps need targeted primary review for finer granularity. Mct intermediate proposals, adjacent-gene cotranscription and partial gene presence do not establish a solved catalytic mechanism, common regulator or complete autotrophy. Selected reference-ion balances are not measured intracellular speciation, and graph projections omit complete cofactors and whole-cell energy costs.",
+        "attaches_to": [
+          "causal_graphs#three_hp_bicycle_chloroflexus"
+        ]
       }
     ]
   },

@@ -1,0 +1,11 @@
+# 3-hydroxypropionate bicycle: loop boundaries and catalytic reactions
+
+The graph separates the first loop, which makes glyoxylate from two bicarbonates, from the complete bicycle, which makes pyruvate from three. It represents the shared acetyl-CoA-to-propionyl-CoA arm and the five-reaction glyoxylate-assimilation route, with enzyme proteins separated from catalytic activities.
+
+[Zarzycki and colleagues (2009)](https://doi.org/10.1073/pnas.0908356106) supplies the pathway-completion and recombinant reconstitution evidence. The graph distinguishes mesaconyl-C1-CoA from its C4 isomer and separates all three MMC-lyase activities. Main-text and figure inspection supports the reaction sequence; the inaccessible supplement limits review of detailed NMR assignments and supplementary controls. Coupled LDH/NADH detection is kept separate from native pathway chemistry.
+
+[Hügler and colleagues (2002)](https://doi.org/10.1128/JB.184.9.2404-2410.2002) supports bifunctional MCR and its NADPH-dependent net reaction. Its transient intermediate was not matched to an authentic standard. [Alber and Fuchs (2002)](https://doi.org/10.1074/jbc.M110802200) supports multifunctional PCS through the inspected primary abstract; full Methods were unavailable. [Berg (2011)](https://doi.org/10.1128/AEM.02473-10) supplies secondary context for grouped rearrangement and malate-regeneration steps.
+
+Native GO definitions place catalytic terms on activity nodes and restrict GO0043427 to the glyoxylate-producing first loop. Current [UniProt S5N020](https://www.uniprot.org/uniprotkb/S5N020/entry) supplies a reviewed MMC example, with entry 46 and sequence 1 checked. Native ChEBI structures distinguish the two mesaconyl connectivities, and SIB ENZYME records independently define the C1 hydratase, isomerase and C4 hydratase reactions.
+
+Seven actual graph reference equations balance atoms and charge, including the net glyoxylate route. These checks do not establish intracellular speciation, complete first-loop cofactor accounting or whole-cell energy cost. The companion manifest retains 37 verified source originals and 73 exact excerpt occurrences, with no more than 25 quoted words from any source. Library publication through Drive remains pending. The open discussion records the remaining primary-assay, architecture, regulatory and flux limits.

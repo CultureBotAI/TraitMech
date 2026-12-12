@@ -11097,6 +11097,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/thiosulfate_respiration.html#thiosulfate-respiration-causal-graph-source-gap"
  },
  {
+  "discussion_id": "threehp-loop-boundaries-and-evidence-scope",
+  "prompt": "Resolve remaining organism-matched flux, detailed enzyme architecture and primary assay gaps.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "3-hydroxypropionate bicycle",
+  "source_id": "traitmech:000023",
+  "source_file": "three_hydroxypropionate_bicycle.yaml",
+  "attaches_to": [
+   "causal_graphs#three_hp_bicycle_chloroflexus"
+  ],
+  "rationale": "PCS was available only as a primary abstract; its full Methods and exact stock remain unverified. The 2009 supplement was inaccessible, so detailed NMR assignments, supplementary controls and some purification data were not inspected. MCR peakX was not matched to an authentic semialdehyde standard; metal stimulation does not identify a unique physiological cofactor. ACC/PCC roles do not establish a common or distinct polypeptide architecture. Grouped epimerase/mutase and malate-regeneration steps need targeted primary review for finer granularity. Mct intermediate proposals, adjacent-gene cotranscription and partial gene presence do not establish a solved catalytic mechanism, common regulator or complete autotrophy. Selected reference-ion balances are not measured intracellular speciation, and graph projections omit complete cofactors and whole-cell energy costs.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/three_hydroxypropionate_bicycle.html#threehp-loop-boundaries-and-evidence-scope"
+ },
+ {
   "discussion_id": "trimethylamine-n-oxide-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level trimethylamine N-oxide respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19944,9 +19963,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1001,
- "total_knowledge_gaps": 656,
- "total_source_entries": 688,
+ "total_discussions": 1002,
+ "total_knowledge_gaps": 657,
+ "total_source_entries": 689,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
