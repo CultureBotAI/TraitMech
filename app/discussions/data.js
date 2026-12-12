@@ -10841,6 +10841,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/propionic_acid_fermentation.html#propionate-cycle-energy-and-stock-boundaries"
  },
  {
+  "discussion_id": "proteorhodopsin-context-and-coupling-boundaries",
+  "prompt": "Extend native-host energy budgets, photocycle steps and growth mechanisms with organism-matched primary evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "proteorhodopsin phototrophy",
+  "source_id": "traitmech:000036",
+  "source_file": "proteorhodopsin_phototrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#proteorhodopsin_light_driven_proton_pump"
+  ],
+  "rationale": "The graph distinguishes direct pump assays, ATP-pool/inhibitor evidence and motor-based PMF readouts in different recombinant systems. It does not assign a universal transport direction across pH, photon/ATP or H+/ATP ratio, native-host ATP flux, reducing-equivalent limitation or growth benefit. The two formal chemical balances omit transported protons and Mg coordination. Blh and MED134 evidence is limited to complete native abstracts; detailed Methods, figures, inhibitor conditions and physiological coupling require further inspection. MED134 growth also depends on sodium-linked metabolism and is not attributed to PR alone. The unchanged rhodopsin-based-phototrophy synonym source was not newly reviewed. The broader retinal term and electronic channel annotation were rejected as exact graph groundings; detailed retinal-isomerization and residue-relay mechanisms remain outside scope.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/proteorhodopsin_phototrophy.html#proteorhodopsin-context-and-coupling-boundaries"
+ },
+ {
   "discussion_id": "rtca-reaction-variants-and-assay-scope",
   "prompt": "Resolve organism-matched flux, ferredoxin partners and reaction variants using full primary experiments.",
   "kind": "KNOWLEDGE_GAP",
@@ -20020,9 +20039,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1005,
- "total_knowledge_gaps": 660,
- "total_source_entries": 692,
+ "total_discussions": 1006,
+ "total_knowledge_gaps": 661,
+ "total_source_entries": 693,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

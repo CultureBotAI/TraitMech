@@ -176959,7 +176959,7 @@
   {
     "identifier": "traitmech:000036",
     "label": "proteorhodopsin phototrophy",
-    "definition": "A light-harvesting metabolism in which a retinal-containing membrane protein (proteorhodopsin) acts as a light-driven proton pump, generating proton motive force without chlorophyll-based reaction centers. Widespread among marine bacterioplankton.",
+    "definition": "A microbial energy-harvesting trait in which retinal-containing proteorhodopsin pumps protons under suitable illumination, contributing to transmembrane proton motive force.",
     "definition_source": "DOI:10.1126/science.289.5486.1902",
     "trait_category": "METABOLISM",
     "term_kind": "CLASS",
@@ -176977,20 +176977,26 @@
     "evidence": [
       {
         "reference": "DOI:10.1126/science.289.5486.1902",
-        "snippet": "bound retinal to form an active, light-driven proton pump",
-        "notes": "B\u00e9j\u00e0 et al. identified proteorhodopsin, a retinal-binding light-driven proton pump in an uncultivated marine bacterium, as evidence for a new type of phototrophy in the sea."
+        "snippet": "light-driven proton pump",
+        "notes": "The original functional-expression study supports the retinal-dependent light-energy-capture mechanism; its recombinant assays do not establish growth benefits for all native hosts."
       },
       {
-        "reference": "DOI:10.1038/35081051",
-        "notes": "B\u00e9j\u00e0 et al., \"Proteorhodopsin phototrophy in the ocean\", supports proteorhodopsin as a widespread, spectrally tuned light-energy capture system in marine bacteria."
+        "reference": "DOI:10.1073/pnas.0611470104",
+        "snippet": "ATP synthesis",
+        "notes": "Primary cellular ATP and inhibitor experiments support a downstream ATP-synthase branch in environmental-fosmid expression hosts."
+      },
+      {
+        "reference": "DOI:10.1038/ismej.2011.36",
+        "snippet": "retinal biosynthesis",
+        "notes": "The complete primary abstract supports conditional MED134 light-enhanced growth and its loss upon retinal-biosynthesis inhibition, with a separate sodium-linked metabolic contribution."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:313590",
         "taxon_label": "Dokdonia sp. MED134",
-        "note": "Canonical proteorhodopsin phototroph: light stimulates growth under oligotrophic conditions (retinal-inhibition causally proven). Ca. Pelagibacter ubique uses PR for starvation maintenance.",
-        "reference": "PMID:17215843"
+        "note": "Dokdonia MED134 showed light-enhanced growth under low-carbon conditions. Retinal-biosynthesis inhibition abolished that response, and NQR inhibitor experiments also implicated sodium-linked metabolism. This is conditional physiological/inhibitor evidence, not a PR-gene knockout or a universal growth response; detailed Methods were unavailable in the inspected complete abstract.",
+        "reference": "DOI:10.1038/ismej.2011.36"
       },
       {
         "taxon_id": "NCBITaxon:133804",
@@ -177002,23 +177008,23 @@
     "causal_graphs": [
       {
         "graph_id": "proteorhodopsin_light_driven_proton_pump",
-        "title": "Proteorhodopsin pumps protons under illumination, generating PMF",
-        "description": "Evidence-backed causal sketch linking retinal-based proteorhodopsin light-driven proton pumping to proton motive force without chlorophyll-based reaction centers.",
+        "title": "Retinal-dependent proteorhodopsin pumping, ATP synthesis and conditional motor support",
+        "description": "Separates the pump protein, active-transport function, pumping process, motive-force state and downstream ATP-synthase chemistry. A bacterial Blh branch supplies retinal; a distinct recombinant assay supports conditional flagellar rotation.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Represents the directly demonstrated retinal-dependent light-driven proton pump and downstream proton-motive-force branch; the exemplar is the original EBAC31A08 proteorhodopsin.",
+        "scope_notes": "The core EBAC31A08 pump, environmental alphaproteobacterial fosmids in EPI300, Walter recombinant motor system, purified66A03 Blh and native MED134 growth evidence are distinct contexts. Pump direction is scoped to the selected assays; universal pH dependence is not resolved. ATP readout is net pool accumulation, and inhibitor evidence is not a subunit knockout. Two formal reactions balance atoms and charge without specifying translocated proton number, photon/ATP ratio, Mg coordination or a complete cellular budget. Retinal biosynthesis is optional for hosts supplied with the chromophore. Blh and MED134 sources were inspected as complete primary abstracts. No universal growth benefit, carbon fixation or inability of whole cells to generate reducing equivalents is asserted.",
         "nodes": [
           {
             "node_id": "proteorhodopsin_trait",
             "label": "proteorhodopsin phototrophy",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000036",
-            "description": "Retinal-based light-driven proton-pumping phototrophy."
+            "description": "Microbial capacity for retinal-dependent light-energy capture through proteorhodopsin proton pumping.",
+            "grounding": "traitmech:000036"
           },
           {
             "node_id": "proteorhodopsin",
             "label": "proteorhodopsin",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Retinal-binding light-driven proton pump.",
+            "description": "Retinal-binding membrane protein; the exemplar is the original EBAC31A08 pump, while the downstream experiments use distinct recombinant systems.",
             "grounding": "InterPro:IPR017402",
             "protein_examples": [
               {
@@ -177027,154 +177033,408 @@
                 "taxon_id": "NCBITaxon:133804",
                 "taxon_label": "gamma proteobacterium EBAC31A08",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 98,
+                "retrieved_on": "2026-12-12",
+                "entry_version": 99,
                 "sequence_version": 1,
-                "role": "Retinal-binding light-driven proton pump that establishes the core energy-transduction mechanism represented in this graph.",
+                "role": "Reviewed EBAC31A08 reference proteorhodopsin, not an asserted sequence identity for the environmental alphaproteobacterial fosmids or the Walter expression construct.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1126/science.289.5486.1902",
-                    "snippet": "primarily as a light-driven proton pump",
-                    "notes": "The discovery study functionally characterized proteorhodopsin from environmental clone EBAC31A08; UniProtKB Q9F7P4 verifies the reviewed protein and source taxon."
+                    "snippet": "proteorhodopsin",
+                    "notes": "Original primary study, Figures 3\u20135 and Methods notes 17/20/34: retinal-dependent activity was measured after heterologous expression. Native UniProt Q9F7P4 verifies entry99/sequence1, source taxon133804 and the proteorhodopsin family. Its electronic ion-channel annotation is not transferred to the active-pump function."
                   }
                 ]
               }
             ]
           },
           {
-            "node_id": "proton_motive_force",
-            "label": "proton motive force",
-            "node_type": "STATE",
-            "grounding": "METPO:1007500",
-            "description": "Transmembrane proton gradient generated by light-driven pumping."
+            "node_id": "pr_light_driven_transport_activity",
+            "label": "light-driven active monoatomic ion transmembrane transporter activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The grounded function is broader than proton transport; the selected proteorhodopsin realization actively pumps protons under the tested illumination and assay conditions.",
+            "grounding": "GO:0015454"
           },
           {
             "node_id": "proton_pumping",
             "label": "light-driven proton pumping",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Proteorhodopsin-mediated transmembrane proton transport driven by light."
+            "description": "Retinal-dependent outward proton transport in the selected recombinant-cell and right-side-out-vesicle assays. Direction is not asserted universally across pH or membrane orientation."
           },
           {
-            "node_id": "atp_production",
-            "label": "ATP production",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "ATP biosynthesis driven by PMF generated by proteorhodopsin proton pumping."
+            "node_id": "pr_suitable_illumination",
+            "label": "illumination within the proteorhodopsin absorption range",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Light exposure appropriate to the expressed pigment; the selected green-absorbing constructs and assay illumination do not define every proteorhodopsin spectrum."
           },
           {
-            "node_id": "nadph",
-            "label": "NAD(P)H",
-            "node_type": "CHEMICAL",
-            "description": "Reducing equivalents for anabolic metabolism, not generated by proteorhodopsin.",
-            "grounding": "CHEBI:13392"
+            "node_id": "proton_motive_force",
+            "label": "proton motive force",
+            "node_type": "STATE",
+            "description": "Transmembrane proton electrochemical potential, with electrical and concentration components. External acidification, vesicle potential and motor response provide different experimental readouts. METPO:1007500 is the maintained repository proposal grounding.",
+            "grounding": "METPO:1007500"
           },
           {
             "node_id": "all_trans_retinal",
-            "label": "all-trans retinal",
+            "label": "all-trans-retinal",
             "node_type": "CHEMICAL",
-            "description": "Chromophore cofactor that forms a Schiff base with a central lysine in proteorhodopsin."
+            "description": "Chromophore required for the functional pump; retinal is not consumed once per transported proton. CHEBI:15035 was rejected as an exact grounding because its geometry is unspecified.",
+            "grounding": "CHEBI:17898"
           },
           {
             "node_id": "beta_carotene",
             "label": "beta-carotene",
             "node_type": "CHEMICAL",
-            "description": "Carotenoid precursor cleaved by dioxygenase to yield retinal.",
+            "description": "Formal substrate of the selected bacterial Blh central-cleavage reaction.",
             "grounding": "CHEBI:17579"
+          },
+          {
+            "node_id": "pr_dioxygen",
+            "label": "dioxygen",
+            "node_type": "CHEMICAL",
+            "description": "Oxygen source for the represented retinal-biosynthesis reaction; this does not make oxygen an immediate substrate of proteorhodopsin proton transport.",
+            "grounding": "CHEBI:15379"
+          },
+          {
+            "node_id": "pr_blh_protein",
+            "label": "Blh beta-carotene-cleaving enzyme",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Taxon-agnostic protein role supported by purified recombinant enzyme from marine bacterium66A03. The selected study used a codon-optimized gene expressed in E. coli; no mammalian enzyme-family identity is substituted.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "No exact taxon-agnostic term was selected for this complete protein role in this review; a broader enzyme family or organism-specific accession is not substituted for it."
+          },
+          {
+            "node_id": "pr_blh_cleavage_activity",
+            "label": "beta-carotene 15,15\u2032-dioxygenase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Central cleavage represented as beta-carotene + O2 \u2192 2 all-trans-retinal. Detailed oxygen-origin assay methods were not available in the inspected complete primary abstract."
+          },
+          {
+            "node_id": "pr_atp_synthase_complex",
+            "label": "proton-transporting ATP synthase complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "F-type ATP synthase complex as the downstream energy-converting machinery. Cellular DCCD evidence supports its role; no host subunit knockout or purified reconstitution is claimed.",
+            "grounding": "GO:0045259"
+          },
+          {
+            "node_id": "pr_atp_synthase_activity",
+            "label": "proton-transporting ATP synthase activity, rotational mechanism",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Gradient-driven rotational ATP synthesis. Chemical participants use ADP(3\u2212) + hydrogenphosphate + hydron \u2192 ATP(4\u2212) + water; translocated proton number and Mg coordination are omitted. The registry reference coupling ratio is not transferred to these assays.",
+            "grounding": "GO:0046933"
+          },
+          {
+            "node_id": "atp_production",
+            "label": "proton motive force-driven ATP synthesis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "ATP synthesis driven by proton motive force. The selected cellular luciferase experiment measured net ATP accumulation, not gross synthetic flux.",
+            "grounding": "GO:0015986"
+          },
+          {
+            "node_id": "pr_adp",
+            "label": "ADP(3-)",
+            "node_type": "CHEMICAL",
+            "description": "One formal ADP(3\u2212) substrate; no intracellular speciation measurement is implied.",
+            "grounding": "CHEBI:456216"
+          },
+          {
+            "node_id": "pr_phosphate",
+            "label": "hydrogenphosphate",
+            "node_type": "CHEMICAL",
+            "description": "One formal hydrogenphosphate substrate.",
+            "grounding": "CHEBI:43474"
+          },
+          {
+            "node_id": "pr_hydron",
+            "label": "hydron",
+            "node_type": "CHEMICAL",
+            "description": "One chemical hydron consumed in the reference synthesis equation; this is distinct from the omitted number of protons translocated across the membrane.",
+            "grounding": "CHEBI:15378"
+          },
+          {
+            "node_id": "pr_atp",
+            "label": "ATP(4-)",
+            "node_type": "CHEMICAL",
+            "description": "One formal ATP(4\u2212) product. Cellular total ATP accumulation does not resolve protonation or Mg binding.",
+            "grounding": "CHEBI:30616"
+          },
+          {
+            "node_id": "pr_water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "description": "One water product in the reference ATP synthesis equation.",
+            "grounding": "CHEBI:15377"
+          },
+          {
+            "node_id": "pr_flagellar_rotation",
+            "label": "proton-motive-force-driven flagellar rotation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Conditional motor response in the selected recombinant E. coli experiments with impaired respiration; no universal motility response or direct ATP measurement is asserted."
           }
         ],
         "edges": [
           {
             "subject": "proteorhodopsin",
-            "predicate": "confers",
-            "object": "proteorhodopsin_trait",
-            "description": "The retinal-binding pump realizes proteorhodopsin phototrophy.",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "pr_light_driven_transport_activity",
+            "description": "Retinal-containing proteorhodopsin supplies the light-driven active proton-transport function.",
             "evidence": [
               {
                 "reference": "DOI:10.1126/science.289.5486.1902",
-                "snippet": "bound retinal to form an active, light-driven proton pump",
-                "notes": "B\u00e9j\u00e0 et al. identified proteorhodopsin as a retinal-binding light-driven proton pump."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "proteorhodopsin_trait",
-            "predicate": "contributes to",
-            "object": "proton_motive_force",
-            "description": "Light-driven proton pumping by proteorhodopsin generates PMF.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.0611035104",
-                "snippet": "Illumination of these cells with light coinciding with PR's absorption spectrum creates a proton motive force (pmf)",
-                "notes": "A primary physiological study directly measured light-dependent PMF generation in proteorhodopsin-expressing cells."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "proton_pumping",
-            "predicate": "generates",
-            "object": "proton_motive_force",
-            "description": "Light-driven proton pumping by proteorhodopsin drives PMF generation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.0611035104",
-                "snippet": "Illumination of these cells with light coinciding with PR's absorption spectrum creates a proton motive force (pmf)",
-                "notes": "The measured light-dependent PMF is the direct output of the represented proton-pumping process."
-              }
-            ],
-            "predicate_id": "biolink:produces"
-          },
-          {
-            "subject": "proton_motive_force",
-            "predicate": "enables",
-            "object": "atp_production",
-            "description": "PR-mediated proton transport generates a membrane potential sufficient for ATP production.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.0611035104",
-                "snippet": "Sinks include rotation of the flagellar motor and ATP synthesis.",
-                "notes": "The primary study's PMF model identifies ATP synthesis as a sink for the proteorhodopsin-generated motive force."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "proteorhodopsin_trait",
-            "predicate": "does not produce",
-            "object": "nadph",
-            "description": "Proteorhodopsin phototrophy cannot generate NAD(P)H for anabolic metabolism; ATP-only energy module.",
-            "evidence": [
-              {
-                "reference": "DOI:10.4014/jmb.2410.10034",
-                "snippet": "the PR function of strain IMCC1322, which supplies only ATP.",
-                "notes": "Oh 2024: \"PR can never be harnessed to generate NAD(P)H for anabolic metabolism\"."
-              }
-            ],
-            "predicate_id": "METPO:2007801"
-          },
-          {
-            "subject": "all_trans_retinal",
-            "predicate": "required for",
-            "object": "proteorhodopsin",
-            "description": "Functional proteorhodopsin requires all-trans retinal bound via a Schiff base to a central lysine.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-50960-3",
-                "snippet": "all-trans retinal needs to be incorporated by forming a Schiff base with a central lysine in the chromophore binding pocket.",
-                "notes": "Hirschi 2024: \"Functional proteorhodopsin requires insertion of all-trans retinal by formation of a Schiff base with a central lysine\"."
+                "snippet": "light-driven proton pump",
+                "notes": "Figures 3\u20135: induced E. coli UT5600 expressing EBAC31A08 PR showed retinal-dependent pigment, photocycle and external acidification; the opposite-orientation construct was a control. This is heterologous functional evidence, not native SAR86 growth evidence."
               }
             ]
           },
           {
-            "subject": "beta_carotene",
-            "predicate": "cleaved to produce",
+            "subject": "pr_light_driven_transport_activity",
+            "predicate": "depends on",
+            "predicate_id": "RO:0002502",
             "object": "all_trans_retinal",
-            "description": "Beta-carotene is cleaved by dioxygenase into retinal, an essential element of functional PR.",
+            "description": "Functional light-driven transport requires the retinal chromophore.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/MMBR.69.1.51-78.2005",
-                "snippet": "converts \u03b2,\u03b2-carotene into retinal",
-                "notes": "Jing 2022: \"beta-carotene can be cleaved by dioxygenase into retinal, which is an important element in functional PR\"."
+                "reference": "DOI:10.1126/science.289.5486.1902",
+                "snippet": "all-trans retinal",
+                "notes": "Figures 3/5 and Methods: exogenous all-trans-retinal was supplied to the recombinant system. Spectra support a protonated Schiff-base chromophore. Detailed residue relay assignments and direct covalent-site experiments are outside this edge."
+              }
+            ]
+          },
+          {
+            "subject": "pr_light_driven_transport_activity",
+            "predicate": "depends on",
+            "predicate_id": "RO:0002502",
+            "object": "pr_suitable_illumination",
+            "description": "The represented transport activity requires appropriate illumination.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0611470104",
+                "snippet": "illumination",
+                "notes": "Results and proton-pumping Methods: washed EPI300 cells carrying environmental PR/retinal-synthesis fosmids acidified the external medium during illumination. Salt-suspension assays used pH7 and22\u00b0C; no universal irradiance threshold is asserted."
+              }
+            ]
+          },
+          {
+            "subject": "pr_light_driven_transport_activity",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "proton_pumping",
+            "description": "The active-transport function realizes the represented proton-pumping process.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.289.5486.1902",
+                "snippet": "proton pumping",
+                "notes": "Figure5 and Methods note34 establish the light-dependent transport readouts. This function/process decomposition is a curation representation of the experiment, not an additional independent measurement."
+              }
+            ]
+          },
+          {
+            "subject": "proton_pumping",
+            "predicate": "generates",
+            "predicate_id": "biolink:produces",
+            "object": "proton_motive_force",
+            "description": "Outward pumping establishes a transmembrane proton electrochemical potential under the selected conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.289.5486.1902",
+                "snippet": "membrane potential",
+                "notes": "Figure5: whole-cell external acidification and TPP uptake by right-side-out vesicles support proton pumping and inside-negative potential. The reported potential is calculated from the uptake assay; cellular pH change alone is not a measurement of every PMF component."
+              }
+            ]
+          },
+          {
+            "subject": "proton_pumping",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "proteorhodopsin_trait",
+            "description": "Functional retinal-dependent light-driven proton pumping realizes the represented phototrophic capacity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.289.5486.1902",
+                "snippet": "light-driven proton pump",
+                "notes": "The original study demonstrates the pump mechanism. This edge does not assert carbon fixation, native-host growth stimulation or an ATP-only metabolism for the entire cell."
+              }
+            ]
+          },
+          {
+            "subject": "pr_blh_protein",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "pr_blh_cleavage_activity",
+            "description": "The selected bacterial Blh enzyme catalyzes central beta-carotene cleavage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.m109.002618",
+                "snippet": "expressed enzyme",
+                "notes": "Complete native primary abstract: codon-optimized66A03 blh expressed in E. coli yielded a purified active dimer. The detailed Methods and figures were unavailable; kinetics and substrate specificity are not universalized."
+              }
+            ]
+          },
+          {
+            "subject": "pr_blh_cleavage_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "beta_carotene",
+            "description": "1 beta-carotene is cleaved at the central15,15\u2032 bond in the formal reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.m109.002618",
+                "snippet": "beta-carotene",
+                "notes": "The complete abstract reports cleavage at the central double bond. The formal molecular formula and stereospecified substrate identity were independently checked in the native chemical registry."
+              }
+            ]
+          },
+          {
+            "subject": "pr_blh_cleavage_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "pr_dioxygen",
+            "description": "1 dioxygen supplies the oxygen atoms for two retinal products in the formal reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.m109.002618",
+                "snippet": "molecular oxygen",
+                "notes": "The complete abstract reports oxygen originating from molecular oxygen rather than water. The balanced molecular equation follows from that report and the verified reference formulas; the unread assay method is not reconstructed."
+              }
+            ]
+          },
+          {
+            "subject": "pr_blh_cleavage_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "all_trans_retinal",
+            "description": "2 all-trans-retinal molecules are produced per beta-carotene in the formal reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.m109.002618",
+                "snippet": "all-trans-retinal",
+                "notes": "The complete abstract explicitly reports two all-trans-retinal products. This biosynthetic branch supplies a possible chromophore source; the original EBAC31A08 expression experiment instead received exogenous retinal."
+              }
+            ]
+          },
+          {
+            "subject": "pr_atp_synthase_complex",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "pr_atp_synthase_activity",
+            "description": "ATP synthase mediates the downstream conversion of motive force into ATP.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0611470104",
+                "snippet": "ATP synthase",
+                "notes": "Results/Figure3 and inhibitor Methods: DCCD pretreatment abolished the light-dependent ATP increase while retaining external acidification. This is cellular pharmacological support, not proof from an ATP-synthase knockout or purified enzyme reconstitution."
+              }
+            ]
+          },
+          {
+            "subject": "proton_motive_force",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "pr_atp_synthase_activity",
+            "description": "Proteorhodopsin-generated motive force can drive ATP synthase in the selected recombinant system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0611470104",
+                "snippet": "ATP synthesis",
+                "notes": "Luciferase measured increased total ATP after illumination in PR-positive environmental-fosmid clones but not the PR mutant. CCCP removed both acidification and ATP gain; DCCD separated those readouts. The reported five-minute ATP change is a net pool difference, not a universal flux or coupling ratio."
+              }
+            ]
+          },
+          {
+            "subject": "pr_atp_synthase_activity",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "atp_production",
+            "description": "The rotational ATP-synthase function contributes to the motive-force-driven ATP-synthesis process.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0015986",
+                "snippet": "ATP synthesis",
+                "notes": "Native GO identity establishes the process/function distinction. The experimental direction is gradient-driven synthesis; definition wording is not used to reverse the causal direction."
+              }
+            ]
+          },
+          {
+            "subject": "pr_atp_synthase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "pr_adp",
+            "description": "1 ADP(3\u2212) is consumed in the formal chemical projection.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0046933",
+                "snippet": "ADP + phosphate",
+                "notes": "Native ATP-synthase reference function plus verified chemical formulas establish this balanced chemical projection. Translocated protons and Mg coordination are omitted; the hydron balance is not a measured H+/ATP transport ratio."
+              }
+            ]
+          },
+          {
+            "subject": "pr_atp_synthase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "pr_phosphate",
+            "description": "1 hydrogenphosphate is consumed in the formal chemical projection.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0046933",
+                "snippet": "ADP + phosphate",
+                "notes": "Native ATP-synthase reference function plus verified chemical formulas establish this balanced chemical projection. Translocated protons and Mg coordination are omitted; the hydron balance is not a measured H+/ATP transport ratio."
+              }
+            ]
+          },
+          {
+            "subject": "pr_atp_synthase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "pr_hydron",
+            "description": "1 chemical hydron is consumed in the formal chemical projection.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0046933",
+                "snippet": "transfer of protons",
+                "notes": "Native ATP-synthase reference function plus verified chemical formulas establish this balanced chemical projection. Translocated protons and Mg coordination are omitted; the hydron balance is not a measured H+/ATP transport ratio."
+              }
+            ]
+          },
+          {
+            "subject": "pr_atp_synthase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "pr_atp",
+            "description": "1 ATP(4\u2212) is produced in the formal chemical projection.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0046933",
+                "snippet": "synthesis of ATP",
+                "notes": "Reference ATP-synthase chemistry and native chemical identities support the product. This formal species does not claim that the cellular luciferase assay resolved intracellular protonation, Mg binding or gross synthetic flux."
+              }
+            ]
+          },
+          {
+            "subject": "pr_atp_synthase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "pr_water",
+            "description": "1 water is produced in the formal chemical projection.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0046933",
+                "snippet": "synthesis of ATP",
+                "notes": "Reference ATP-synthase chemistry and native chemical identities support the product. This formal species does not claim that the cellular luciferase assay resolved intracellular protonation, Mg binding or gross synthetic flux."
+              }
+            ]
+          },
+          {
+            "subject": "proton_motive_force",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "pr_flagellar_rotation",
+            "description": "The light-supported motive force can sustain motor rotation when respiration is impaired in the selected assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0611035104",
+                "snippet": "flagellar motor",
+                "notes": "Figures1\u20133 and Methods: a recombinant SAR86 PR variant in E. coli RP437DE3\u0394cheY increased swimming or tethered rotation under azide treatment or oxygen depletion. Untreated respiring controls lacked that response; CCCP abolished motility. The motor is a PMF-dependent reporter, and ATP synthesis appears only in the model schematic."
               }
             ]
           }
@@ -177286,6 +177546,27 @@
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1126/science.289.5486.1902 (already present on causal_graphs[0].edges[0].evidence[0]) to record-level evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-004 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T14:16:15Z",
+        "curator": "codex",
+        "action": "CURATE_PROTEORHODOPSIN_ENERGY_TRANSDUCTION",
+        "changes": "Expanded proteorhodopsin phototrophy to 20 nodes and 19 edges separating the pump protein, active-transport function, pumping process, motive-force state, ATP-synthase machinery and reference chemical participants. Added source-backed Blh cleavage and conditional motor support. Replaced the ATP model-caption citation with cellular ATP-pool and inhibitor evidence, removed the unsupported universal NAD(P)H-negative edge, and corrected the retinal-biosynthesis citation and MED134 growth context. Verified all-trans-retinal identity, rejected the broader retinal term and electronic channel annotation as exact groundings, and refreshed Q9F7P4 to entry99/sequence1. Balanced two formal reactions while omitting unmeasured transport ratios and complete cellular budgets. Preserved identity, hierarchy, synonym, mapping status, graph ID and prior history. Verified nineteen source objects locally, with Drive publication pending; two primary sources remain abstract-only. No paid research or independent scientific sign-off is claimed.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "proteorhodopsin-context-and-coupling-boundaries",
+        "status": "OPEN",
+        "kind": "KNOWLEDGE_GAP",
+        "posed_by": "codex",
+        "posed_date": "2026-12-12",
+        "prompt": "Extend native-host energy budgets, photocycle steps and growth mechanisms with organism-matched primary evidence.",
+        "rationale": "The graph distinguishes direct pump assays, ATP-pool/inhibitor evidence and motor-based PMF readouts in different recombinant systems. It does not assign a universal transport direction across pH, photon/ATP or H+/ATP ratio, native-host ATP flux, reducing-equivalent limitation or growth benefit. The two formal chemical balances omit transported protons and Mg coordination. Blh and MED134 evidence is limited to complete native abstracts; detailed Methods, figures, inhibitor conditions and physiological coupling require further inspection. MED134 growth also depends on sodium-linked metabolism and is not attributed to PR alone. The unchanged rhodopsin-based-phototrophy synonym source was not newly reviewed. The broader retinal term and electronic channel annotation were rejected as exact graph groundings; detailed retinal-isomerization and residue-relay mechanisms remain outside scope.",
+        "attaches_to": [
+          "causal_graphs#proteorhodopsin_light_driven_proton_pump"
+        ]
       }
     ]
   },
