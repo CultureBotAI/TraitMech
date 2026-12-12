@@ -8,46 +8,68 @@ is actually counted, and that nothing reintroduces wall-clock nondeterminism.
 
 from __future__ import annotations
 
+import gzip
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from render_trait_pages import (  # noqa: E402
     corpus_timestamp,
-    matched_vector_source,
     reciprocal_neighbor_edges,
     template_environment,
     write_html,
 )
 
 
-def test_graph_caption_identifies_checked_in_vector_subset(tmp_path):
-    template = template_environment().get_template("graph.html")
-    page = tmp_path / "graph.html"
-    write_html(page, template.render(n_points=1, n_edges=0, graph_edges="[]", href_by_id="{}"))
-    html = page.read_text()
-    assert "kg-microbe DeepWalk v3 (512-D, 2026-06-26)" in html
-    assert "2026-04-25" not in html
+@pytest.mark.parametrize(("source", "expected"), [
+    ("released", "contains kg-microbe DeepWalk v3 vectors (512-D, 2026-06-26)"),
+    ("missing", "The saved file deepwalk_traits.tsv.gz is unavailable."),
+    ("changed", "The source release of deepwalk_traits.tsv.gz is unverified."),
+    ("standalone", "The source release of deepwalk_traits.tsv.gz is unverified."),
+])
+def test_vector_release_is_specific_to_file_sections(tmp_path, monkeypatch, source, expected):
+    if source in {"changed", "missing"}:
+        monkeypatch.setattr("render_trait_pages.EMBED_DIR", tmp_path)
+        if source == "changed":
+            (tmp_path / "deepwalk_traits.tsv.gz").write_bytes(gzip.compress(b"id\tdim1\n"))
+    env = template_environment()
+    if source == "standalone":
+        env.globals.pop("matched_vector_source")
 
+    for name in ("graph.html", "umap.html"):
+        html = env.get_template(name).render(n_points=1, n_edges=0)
+        body, footer = html.split("<footer", 1)
+        assert expected in footer and "deepwalk_traits.tsv.gz" in footer
+        assert "deepwalk_traits.tsv.gz" not in body and "2026-06-26" not in body
+        assert "2026-04-25" not in html
+        if source != "released":
+            assert "2026-06-26" not in html
+        if name == "umap.html":
+            assert "PaCMAP projection" in body and "n_neighbors=15" not in body
 
-def test_pacmap_caption_does_not_claim_umap_settings():
-    html = template_environment().get_template("umap.html").render(n_points=1)
-    assert "PaCMAP projection" in html
-    assert "n_neighbors=15" not in html
-
-
-def test_alternative_vector_bytes_do_not_inherit_release_date(tmp_path, monkeypatch):
-    monkeypatch.setattr("render_trait_pages.EMBED_DIR", tmp_path)
-    subset = tmp_path / "deepwalk_traits.tsv.gz"
-    assert matched_vector_source(subset) == "The saved vector subset is unavailable."
-    subset.write_bytes(b"a different source")
-    assert matched_vector_source(subset) == "The source release of the saved vector subset is unverified."
-    html = template_environment().get_template("graph.html").render(n_points=1, n_edges=0)
-    assert "source release of the saved vector subset is unverified" in html
-    assert "2026-06-26" not in html
+    for nodes in ([], ["node:1"]):
+        html = env.get_template("trait.html").render(
+            trait={"identifier": "example:1", "label": "Example"},
+            kgm_match={"n_kgm_nodes": len(nodes), "kgm_nodes": nodes},
+            nearest_neighbors=[{"label": "Other", "page": "other.html", "similarity": 0.8}],
+        )
+        body, footer = html.split("<footer", 1)
+        assert expected in footer and "deepwalk_traits.tsv.gz" in footer
+        context = body.split('<div class="card kg-context">', 1)[1].split("</div>", 1)[0]
+        neighbors = body.split("<h2>Nearest neighbors in embedding space</h2>", 1)[1].split("</div>", 1)[0]
+        if nodes:
+            assert expected in context and "deepwalk_traits.tsv.gz" in context
+        else:
+            assert "No kg-microbe node embedding matched this record" in context
+            assert "deepwalk_traits.tsv.gz" not in context
+        assert "deepwalk_traits.tsv.gz" not in neighbors and "2026-06-26" not in neighbors
+        if source != "released":
+            assert "2026-06-26" not in html
 
 
 def _doc(*timestamps):

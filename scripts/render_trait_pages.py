@@ -177,14 +177,14 @@ def curie_url(curie: object) -> str | None:
 def matched_vector_source(path: Path) -> str:
     """Identify only the checked-in vector bytes, independently of the layout date."""
     if not path.is_file():
-        return "The saved vector subset is unavailable."
+        return "The saved file deepwalk_traits.tsv.gz is unavailable."
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     if digest.hexdigest() == DEEPWALK_V3_SHA256:
-        return "The saved vector subset is kg-microbe DeepWalk v3 (512-D, 2026-06-26)."
-    return "The source release of the saved vector subset is unverified."
+        return "The file deepwalk_traits.tsv.gz contains kg-microbe DeepWalk v3 vectors (512-D, 2026-06-26)."
+    return "The source release of deepwalk_traits.tsv.gz is unverified."
 
 
 def template_environment() -> Environment:
