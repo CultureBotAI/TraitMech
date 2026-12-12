@@ -18817,6 +18817,26 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/photokinesis.html#photokinesis-strain-and-mechanism-grounding"
  },
  {
+  "discussion_id": "photolithotrophic-donor-and-energy-limits",
+  "prompt": "Resolve native sulfur-electron routing and organism-matched donor, light-energy and carbon-assimilation budgets.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photolithotrophic",
+  "source_id": "METPO:1000658",
+  "source_file": "photolithotrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#photolithotrophic_inorganic_electron_donors",
+   "causal_graphs#photolithotrophic_iron_donor"
+  ],
+  "rationale": "The sulfur study lacks complementation and native quinone-specific assays. Residual low-sulfide growth, precise SQR membrane orientation and sulfide toxicity remain unresolved. Type I activity is measured through heterologous spinach FNR, not native NADPH or carbon-fixation flux. The iron branch preserves the unmeasured PioA-to-PioC handoff and context-dependent PioB results. The old direct photosynthesis-to-biomass and universal sulfide-to-elemental-sulfur shortcuts are removed. Broad definition/hierarchy and historical definition citation remain; that review is not newly authenticated. Canonical examples are narrowed to currently assessed donor physiology; omission of the prior cyanobacterial example does not imply incapability. Oxygenic and other inorganic-donor realizations remain outside these representative graphs.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photolithotrophic.html#photolithotrophic-donor-and-energy-limits"
+ },
+ {
   "discussion_id": "photoorganoheterotrophic-context-specific-redox-and-diel-mechanisms",
   "prompt": "Resolve organism-matched energy/redox budgets and diel signaling without generalizing the representative systems.",
   "kind": "KNOWLEDGE_GAP",
@@ -20290,9 +20310,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1019,
- "total_knowledge_gaps": 674,
- "total_source_entries": 701,
+ "total_discussions": 1020,
+ "total_knowledge_gaps": 675,
+ "total_source_entries": 702,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
