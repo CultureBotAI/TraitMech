@@ -10919,6 +10919,44 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/photoferrotrophy.html#photoferrotrophy-pio-handoff-and-energy-budget"
  },
  {
+  "discussion_id": "photosynthesis-terminology-and-hierarchy",
+  "prompt": "Reconcile the broad reaction-center parent label with carbon-fixation-specific photosynthesis terminology.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photosynthesis",
+  "source_id": "traitmech:000038",
+  "source_file": "photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#photosynthesis_chlorophyll_reaction_center"
+  ],
+  "rationale": "The maintained parent and anoxygenic child use a reaction-center umbrella. Bryant-Frigaard Box1 and GO0015979 instead require light-powered CO2 reduction. The exact trait xref is retracted and the narrower GO node is explicitly scoped. A future coordinated rename or hierarchy/definition revision must consider photoheterotrophs and existing child membership; do not silently narrow this parent alone.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/photosynthesis.html#photosynthesis-terminology-and-hierarchy"
+ },
+ {
+  "discussion_id": "photosynthesis-cross-branch-energy-limits",
+  "prompt": "Extend native branch-specific energy and carbon coupling with matched experimental preparations.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photosynthesis",
+  "source_id": "traitmech:000038",
+  "source_file": "photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#photosynthesis_chlorophyll_reaction_center"
+  ],
+  "rationale": "Early RC spectroscopy, isolated-chromatophore ATP/proton measurements, membrane-potential perturbations and cyanobacterial carbon incorporation come from different preparations. Native TypeI cyclic energy conservation, reverse transfer, complete donor/acceptor budgets and taxon-specific carbon pathways require their own evidence. The Altamura and Bryant bodies were accessed only as bounded text extractions, with no original PDF pixels or supplemental data.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/photosynthesis.html#photosynthesis-cross-branch-energy-limits"
+ },
+ {
   "discussion_id": "propionate-cycle-energy-and-stock-boundaries",
   "prompt": "Resolve complete strain-matched propionate-cycle flux, energy coupling and alternative routes beyond the supported transfer chemistry and culture products.",
   "kind": "KNOWLEDGE_GAP",
@@ -20136,9 +20174,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1011,
- "total_knowledge_gaps": 666,
- "total_source_entries": 695,
+ "total_discussions": 1013,
+ "total_knowledge_gaps": 668,
+ "total_source_entries": 696,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
