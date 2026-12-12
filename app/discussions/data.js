@@ -10539,6 +10539,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/organohalide_respiration.html#organohalide-native-carriers-pcea-and-energy-gap"
  },
  {
+  "discussion_id": "oxphos-construct-coupling-and-alternative-chain-boundaries",
+  "prompt": "Resolve exact construct correspondences, direct proton-to-ATP stoichiometry and additional organism-matched respiratory entry branches.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Oxidative phosphorylation",
+  "source_id": "METPO:1000803",
+  "source_file": "oxidative_phosphorylation.yaml",
+  "attaches_to": [
+   "causal_graphs#oxidative_phosphorylation_chemiosmotic_coupling"
+  ],
+  "rationale": "The supported core distinguishes ATP synthesis from reverse hydrolysis, chemical proton bookkeeping from vectorial transport, and synthetic membranes from intact cells. Exact historical reference alignments, bo3 subunit accessions, physiological ATP yield, a narrower bacterial complex-IV ontology identity and source-matched complex-I or succinate-dehydrogenase branches remain separate follow-up. NDH-2 and the in vitro FRD preparation must not be silently substituted for those complexes. Unread supplementary files, figure pixels and raw measurements retain their source-specific access limits.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/oxidative_phosphorylation.html#oxphos-construct-coupling-and-alternative-chain-boundaries"
+ },
+ {
   "discussion_id": "perchlorate-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level perchlorate respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19732,9 +19751,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 990,
- "total_knowledge_gaps": 645,
- "total_source_entries": 677,
+ "total_discussions": 991,
+ "total_knowledge_gaps": 646,
+ "total_source_entries": 678,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
