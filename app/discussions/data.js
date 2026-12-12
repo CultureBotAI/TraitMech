@@ -9502,6 +9502,44 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/butyric_acid_fermentation.html#butyrate-route-and-energy-boundaries"
  },
  {
+  "discussion_id": "calvin-benson-bassham-cycle-reaction-and-organism-scope",
+  "prompt": "Add organism-matched primary measurements for unresolved pathway variants and compartment effects without transferring construct or growth-condition scope.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Calvin-Benson-Bassham cycle",
+  "source_id": "traitmech:000020",
+  "source_file": "calvin_benson_bassham_cycle.yaml",
+  "attaches_to": [
+   "causal_graphs#cbb_rubisco_co2_fixation"
+  ],
+  "rationale": "This graph distinguishes native reference chemistry from physiological evidence. Current P42721 identifies a plasmid large chain, not a complete assayed enzyme or authenticated historical stock. The 2020 main text and supplement differ in stock naming; substrate or growth effects cannot establish equal operon flux. Selected main-text representations, captions and the H16 supplement were inspected, but most figure pixels, raw data and sequence reads were not reanalyzed. The generic enzyme nodes remain reviewed label-only because the tested InterPro families are not exact identities for the functional proteins. Database reaction forms do not establish dominant intracellular ionization or a complete whole-cell energy balance. The composite combines separate organisms and constructs. H. neapolitanus shell deletion supports a diffusion-barrier interpretation; recombinant Cyanobium RuBP-dependent CA activation does not establish an in vivo growth benefit or the same effect in H. neapolitanus. Ectopic cytoplasmic CA effects remain explicitly secondary and context-dependent. Original figure pixels, exact shell permeability and matched in vivo allosteric perturbations remain open.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/calvin_benson_bassham_cycle.html#calvin-benson-bassham-cycle-reaction-and-organism-scope"
+ },
+ {
+  "discussion_id": "carbon-fixation-reaction-and-organism-scope",
+  "prompt": "Add organism-matched primary measurements for unresolved pathway variants and compartment effects without transferring construct or growth-condition scope.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "carbon fixation",
+  "source_id": "traitmech:000019",
+  "source_file": "carbon_fixation.yaml",
+  "attaches_to": [
+   "causal_graphs#carbon_fixation_co2_assimilation"
+  ],
+  "rationale": "This graph distinguishes native reference chemistry from physiological evidence. Current P42721 identifies a plasmid large chain, not a complete assayed enzyme or authenticated historical stock. The 2020 main text and supplement differ in stock naming; substrate or growth effects cannot establish equal operon flux. Selected main-text representations, captions and the H16 supplement were inspected, but most figure pixels, raw data and sequence reads were not reanalyzed. The generic enzyme nodes remain reviewed label-only because the tested InterPro families are not exact identities for the functional proteins. Database reaction forms do not establish dominant intracellular ionization or a complete whole-cell energy balance. The selected routes are non-exhaustive. The G11 glycine-reductase route is supported by growth, omics and formate labeling; its inferred acetyl-CoA/pyruvate alternatives and predicted wider occurrence are not universal enzyme requirements. Detailed CBB chemistry is represented in the companion CBB record.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/carbon_fixation.html#carbon-fixation-reaction-and-organism-scope"
+ },
+ {
   "discussion_id": "chlorate-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level chlorate respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19887,9 +19925,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 998,
- "total_knowledge_gaps": 653,
- "total_source_entries": 685,
+ "total_discussions": 1000,
+ "total_knowledge_gaps": 655,
+ "total_source_entries": 687,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

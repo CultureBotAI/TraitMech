@@ -19,244 +19,646 @@ synonyms:
   source: DOI:10.1128/AEM.02473-10
 evidence:
 - reference: DOI:10.1128/AEM.02473-10
-  snippet: The reductive pentose phosphate cycle is the quantitatively most important
-    mechanism of autotrophic CO2 fixation in nature.
-  notes: Berg review identifies the Calvin-Benson-Bassham (reductive pentose phosphate)
-    cycle as the reference autotrophic pathway against which the other five are distinguished.
-- reference: DOI:10.1146/annurev-marine-120709-142712
-  notes: Hügler & Sievert support the Calvin cycle as the most common/widespread CO2-fixation
-    pathway, including among marine cyanobacteria and proteobacteria.
+  snippet: reductive pentose phosphate
+  notes: The review supplies microbial pathway identity, RuBisCO carboxylation, reduction
+    and acceptor regeneration. The complete cycle consumes ATP and NADPH; these requirements
+    are not assigned to one isolated carboxylation.
+- reference: DOI:10.1186/s12934-020-01494-y
+  snippet: both CBB operons were active
+  notes: The study perturbs paired RuBisCO large/small-subunit genes and uses growth
+    as a fixation proxy. Supplement Table S1 identifies C5-derived mutants despite
+    H16 shorthand in the main text; equal single-subunit flux and exact historical
+    sequence identity are not demonstrated.
+- reference: DOI:10.1128/JB.181.14.4374-4380.1999
+  snippet: transcription depends
+  notes: Native-promoter reporters, cbbR deletion/complementation and whole-cell radiometric
+    activity support conditional CbbR regulation. Reporter output is distinct from
+    direct native RNA measurement; engineered consensus promoters retain activity
+    without CbbR.
 canonical_examples:
-- taxon_id: NCBITaxon:106590
-  taxon_label: Cupriavidus necator
-  note: Model chemolithoautotroph fixing CO2 via the Calvin-Benson-Bassham cycle on
-    H2+CO2 (strain H16).
-  reference: DOI:10.1038/nbt1244
 - taxon_id: NCBITaxon:381666
   taxon_label: Cupriavidus necator H16
-  note: Strain-level model whose two CBB operons are active during autotrophic carbon
-    fixation; paired here to the reviewed plasmid cbbL2 protein example.
-  reference: DOI:10.1186/s12934-020-01494-y
+  reference: DOI:10.1128/JB.181.14.4374-4380.1999
+  note: The primary study names Ralstonia eutropha H16 ATCC17699 and measures native-promoter
+    regulation, whole-cell 14CO2-fixing activity and conditional autotrophic growth.
+    Current C. necator H16 naming is independently checked in P42721. The separate
+    2020 C5-derived constructs and gas regime are not treated as the identical stock
+    or experiment.
 causal_graphs:
 - graph_id: cbb_rubisco_co2_fixation
-  title: Calvin-Benson-Bassham cycle fixes CO2 via RuBisCO
-  description: Evidence-backed causal sketch linking RuBisCO-catalyzed CO2 carboxylation
-    of RuBP to the reductive pentose phosphate cycle.
+  title: CBB reaction chemistry, regulation and source-scoped compartment effects
+  description: Separate proteins, catalytic functions, pathway membership and physiological
+    outcomes while retaining the experimental context of each edge.
   scope_status: MECHANISTIC
-  scope_notes: This is a composite bacterial CBB graph. The Cupriavidus example grounds
-    the RuBisCO and cbb-regulatory branch, whereas carboxysome and carbonic-anhydrase
-    edges describe source-backed cyanobacterial or other bacterial CO2-concentrating
-    modules that are not asserted to occur in C. necator H16.
+  scope_notes: Composite CBB mechanism, not one organism carrying every represented
+    module. Primary evidence concerns distinct H16-derived perturbations, H. neapolitanus
+    shell physiology and recombinant Cyanobium CsoSCA allostery. The cytoplasmic CA
+    effect is explicitly secondary and CCM-dependent. Current P42721 is a component
+    reference, not historical-stock authentication. No universal CbbR/CA requirement,
+    equal operon flux, direct shell permeability measurement, demonstrated in vivo
+    allosteric growth benefit or whole-cell energy yield is claimed. Native reference
+    reaction identities are distinct from primary growth and enzyme assays.
   nodes:
   - node_id: cbb_trait
     label: Calvin-Benson-Bassham cycle
     node_type: TRAIT
+    description: The maintained trait concept, illustrated by explicitly bounded microbial
+      mechanisms.
     grounding: traitmech:000020
-    description: Reductive pentose phosphate cycle that fixes CO2.
   - node_id: cbb_pathway
-    label: Calvin-Benson cycle
+    label: reductive pentose-phosphate cycle
     node_type: PATHWAY
+    description: 'CBB pathway: RuBisCO carboxylation, reduction to triose phosphate
+      and regeneration of RuBP. The native GO definition is plant-centered; microbial
+      scope comes from the cited literature.'
     grounding: GO:0019253
-    description: Reductive pentose phosphate (Calvin-Benson-Bassham) cycle.
   - node_id: rubisco
-    label: RuBisCO
+    label: ribulose-1,5-bisphosphate carboxylase/oxygenase (RuBisCO)
     node_type: GENE_OR_PROTEIN
-    description: Ribulose-1,5-bisphosphate carboxylase/oxygenase.
-    grounding: InterPro:IPR033966
+    description: Functional carboxylating enzyme; P42721 illustrates one plasmid large-subunit
+      component. Different organisms and enzyme assemblies are not combined into one
+      assayed complex.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR033966 includes noncarboxylating RuBisCO-like proteins and
+      individual component families. GO0016984 denotes an activity. Neither is exact
+      identity for this whole functional enzyme node.
     protein_examples:
     - uniprot_id: UniProtKB:P42721
       protein_label: Ribulose bisphosphate carboxylase large chain, plasmid
       gene_symbol: cbbL2
       taxon_id: NCBITaxon:381666
-      taxon_label: Cupriavidus necator H16
+      taxon_label: Cupriavidus necator (strain ATCC 17699 / DSM 428 / KCTC 22496 /
+        NCIMB 10442 / H16 / Stanier 337)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 154
+      retrieved_on: '2026-12-12'
+      entry_version: 155
       sequence_version: 3
-      role: Large-chain component of the plasmid-encoded RuBisCO in one of the two
-        active CBB operons of C. necator H16.
+      proteome_id: UP000008210
+      role: Current plasmid-encoded large-subunit component reference for H16 RuBisCO,
+        not the complete enzyme or an authenticated historical stock. Li2020 removes
+        paired large/small subunit genes; supplement Table S1 identifies C5-derived
+        constructs despite H16 shorthand in the main text. The reference does not
+        establish equal single-subunit flux.
       evidence:
       - reference: DOI:10.1186/s12934-020-01494-y
-        snippet: both CBB operons were active and contributed almost equally to the
-          carbon fixation process
-        notes: The strain-level perturbation study supports activity of both H16 CBB
-          operons; UniProtKB P42721 identifies the reviewed plasmid cbbL2 large chain
-          in that strain.
+        snippet: both CBB operons were active
+        notes: Results and supplement Table S1/Figure S1 support a role for both native
+          RuBisCO gene pairs in tested autotrophic growth. Growth is an assumed fixation
+          proxy, not a direct isotope-flux measurement. P42721 independently identifies
+          the current plasmid large chain; it does not authenticate the 2020 construct
+          or resolve the source ATCC-number discrepancy.
+  - node_id: rubisco_carboxylation
+    label: ribulose-bisphosphate carboxylase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Forward carboxylation of RuBP. Native GO/Rhea write the reference
+      equation in the opposite direction; competing oxygenation is a separate reaction.
+    grounding: GO:0016984
   - node_id: carbon_dioxide
     label: carbon dioxide
     node_type: CHEMICAL
+    description: CO2 substrate for RuBisCO; bicarbonate is a distinct inorganic carbon
+      species.
     grounding: CHEBI:16526
-    description: Substrate fixed by RuBisCO.
   - node_id: rubp
-    label: ribulose-1,5-bisphosphate
+    label: D-ribulose 1,5-bisphosphate(4-)
     node_type: CHEMICAL
-    description: CO2 acceptor substrate carboxylated by RuBisCO in the CBB cycle.
+    description: Reference RuBP anion used in the native carboxylase equation, without
+      measured assay speciation.
+    grounding: CHEBI:57870
   - node_id: three_pga
-    label: 3-phospho-D-glycerate
+    label: 3-phosphonato-D-glycerate(3-)
     node_type: CHEMICAL
-    description: Product of RuBisCO carboxylation of RuBP; first stable CBB intermediate.
-    grounding: CHEBI:17794
+    description: Reference (2R)-3-phosphoglycerate anion; two molecules are produced
+      per RuBP carboxylation.
+    grounding: CHEBI:58272
+  - node_id: water
+    label: water
+    node_type: CHEMICAL
+    description: Water participates in the reference carboxylase and carbonate-dehydratase
+      equations.
+    grounding: CHEBI:15377
+  - node_id: hydron
+    label: hydron
+    node_type: CHEMICAL
+    description: Reference H+ balance, not a measurement of intracellular protonation
+      or bulk pH change.
+    grounding: CHEBI:15378
+  - node_id: atp
+    label: ATP(4-)
+    node_type: CHEMICAL
+    description: ATP reference form used to represent pathway energy input, not a
+      universal measured ATP yield.
+    grounding: CHEBI:30616
+  - node_id: nadph
+    label: NADPH
+    node_type: CHEMICAL
+    description: Reduced nicotinamide cofactor in the reviewed CBB reduction sequence.
+      This neutral database reference is not assigned as the dominant cellular ion.
+    grounding: CHEBI:16474
+  - node_id: triose_reduction
+    label: phosphoglycerate reduction to triose phosphate
+    node_type: PATHWAY
+    description: ATP-dependent phosphorylation and reductive conversion of phosphoglycerate
+      to glyceraldehyde-3-phosphate; intermediate and cofactor turnover are summarized.
+  - node_id: rubp_regeneration
+    label: RuBP regeneration
+    node_type: PATHWAY
+    description: Sugar-phosphate rearrangements and phosphoribulokinase regenerate
+      the CO2 acceptor. This summary does not assert one aldolase/transaldolase architecture
+      in all organisms.
+  - node_id: triose_phosphate
+    label: glyceraldehyde-3-phosphate
+    node_type: CHEMICAL
+    description: Triose-phosphate intermediate and net assimilation product; no exact
+      protonation or complete net equation is assigned to this label-only intermediate.
+  - node_id: h16_autotrophic_growth
+    label: H16-derived autotrophic growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Li2020 growth under H2/CO2/O2 at 7:1:1. Named mutants are C5-derived
+      in supplement Table S1; OD is a growth measurement and assumed fixation proxy.
+  - node_id: cbbr
+    label: CbbR transcriptional regulator
+    node_type: GENE_OR_PROTEIN
+    description: H16 regulator of native cbb promoter activation; role is conditional
+      on promoter sequence and growth regime.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A general LysR family includes other regulator functions; retain
+      the mechanism-specific protein label rather than assert broad-family equivalence.
+    gene_symbols:
+    - cbbR
+  - node_id: cbb_operon
+    label: cbb operon transcription
+    node_type: BIOLOGICAL_PROCESS
+    description: Transcriptional activation assessed by cloned native-promoter reporter
+      fusions in the H16 deletion/complementation study; this is not a metabolic reaction
+      within the cycle.
   - node_id: carboxysome
     label: carboxysome
     node_type: ORGANELLE
-    description: Bacterial microcompartment that encapsulates RuBisCO and carbonic
-      anhydrase as part of the CO2-concentrating mechanism.
+    description: Bacterial microcompartment; the shell physiology below concerns H.
+      neapolitanus c2 ATCC23641, not H16.
     grounding: GO:0031470
   - node_id: bicarbonate
-    label: bicarbonate
+    label: hydrogencarbonate
     node_type: CHEMICAL
-    description: HCO3-, inorganic carbon species converted to CO2 by carbonic anhydrase
-      near RuBisCO.
+    description: Reference bicarbonate supplied to compartment-associated carbonic
+      anhydrase.
     grounding: CHEBI:17544
   - node_id: carboxysomal_ca
     label: carboxysomal carbonic anhydrase
     node_type: GENE_OR_PROTEIN
-    description: Carbonic anhydrase within the carboxysome that converts HCO3- to
-      CO2 to supply RuBisCO.
-    grounding: GO:0004089
-  - node_id: cbbr
-    label: CbbR transcriptional regulator
-    node_type: GENE_OR_PROTEIN
-    description: LysR-type master transcriptional activator of bacterial cbb CO2-fixation
-      operons.
+    description: Compartment-associated CA; recombinant CsoSCA allostery was tested
+      in separate Cyanobium and H. neapolitanus constructs.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: CbbR is a mechanism-specific LysR regulator label; a generic
-      LysR-family term would be broader than the protein role supported by the cited
-      cbb-operon evidence.
-  - node_id: cbb_operon
-    label: cbb operon transcription
-    node_type: BIOLOGICAL_PROCESS
-    description: Transcription of an operon encoding CBB-cycle CO2-fixation enzymes.
-  - node_id: cytoplasmic_ca
-    label: cytoplasmic carbonic anhydrase
-    node_type: GENE_OR_PROTEIN
-    description: Non-vectorial cytosolic carbonic anhydrase whose activity can dissipate
-      the CO2-concentrating mechanism.
+    grounding_notes: GO0004089 denotes catalytic activity; no one general family is
+      asserted as the exact identity of these source-scoped carboxysomal proteins.
+  - node_id: carboxysomal_ca_activity
+    label: carboxysomal carbonate dehydratase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Reversible inorganic-carbon interconversion associated with the carboxysome;
+      isotope-exchange activity is not net carbon-fixation flux.
     grounding: GO:0004089
+  - node_id: csos4_shell_proteins
+    label: CsoS4 shell vertex proteins
+    node_type: GENE_OR_PROTEIN
+    description: CsoS4A/B pair perturbed in H. neapolitanus c2; not a universal two-protein
+      requirement in every carboxysome.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The paired shell module is a functional protein grouping; individual
+      family terms would not establish exact identity of the combined experimental
+      module.
+    gene_symbols:
+    - csoS4A
+    - csoS4B
+  - node_id: shell_diffusion_barrier
+    label: carboxysome diffusion restriction
+    node_type: STATE
+    description: Diffusion-barrier interpretation from shell deletion, isolated-particle
+      kinetics and CO2-dependent growth, not a directly measured in vivo permeability
+      constant.
   - node_id: co2_leakage
     label: CO2 leakage
     node_type: BIOLOGICAL_PROCESS
-    description: Dissipation of concentrated CO2 from the CCM, reducing carbon-fixation
-      efficiency.
+    description: Dissipation of concentrated CO2 under a carbon-concentrating-mechanism
+      context. The 2009 shell study supports this interpretation indirectly.
+  - node_id: ambient_co2_growth
+    label: H. neapolitanus growth at ambient CO2
+    node_type: BIOLOGICAL_PROCESS
+    description: Air-grown c2 culture at 30 C; paired csoS4 deletion impairs growth,
+      with rescue by elevated CO2. Environmental rescue is distinct from genetic complementation.
+  - node_id: cytoplasmic_ca
+    label: ectopic cytoplasmic carbonic anhydrase
+    node_type: GENE_OR_PROTEIN
+    description: Review-described heterologous CA in a cyanobacterial carbon-concentrating
+      context; not a generally harmful native enzyme in H16.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO0004089 is activity, not the expressed protein. No exact organism-independent
+      identity is assigned to this source-scoped heterologous protein.
+  - node_id: cytoplasmic_ca_activity
+    label: cytoplasmic carbonate dehydratase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Reversible cytoplasmic DIC interconversion; its physiological effect
+      depends on transport, compartmentation and expression.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This source-scoped ectopic cytoplasmic activity has location-dependent
+      physiological consequences. GO:0004089 defines the broader reaction type and
+      is retained as contextual cross-reference; it does not distinguish this activity
+      from carboxysomal catalysis. The separate contextual node prevents those opposite
+      compartment effects from being conflated.
+    xrefs:
+    - GO:0004089
   edges:
   - subject: rubisco
-    predicate: enables
+    predicate: catalyzes
+    predicate_id: biolink:catalyzes
+    object: rubisco_carboxylation
+    description: RuBisCO carries out the carboxylating reaction.
+    evidence:
+    - reference: DOI:10.1128/JB.181.14.4374-4380.1999
+      notes: Whole-cell radiometric 14CO2-fixation assay and conditional genetic complementation
+        support RuBisCO activity in the H16 regulatory study; the stoichiometric identity
+        is independently defined by GO0016984 and current P42721. This is not purified
+        P42721 kinetics.
+      snippet: RubisCO activities
+  - subject: rubisco_carboxylation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: carbon_dioxide
+    description: This is an input to the forward reference carboxylation.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016984
+      notes: Native molecular-function reaction reversed into the CO2-fixing direction;
+        chemical reference identities checked separately. This is not a complete CBB-cycle
+        energy balance.
+      snippet: CO2 + D-ribulose
+  - subject: rubisco_carboxylation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: rubp
+    description: This is an input to the forward reference carboxylation.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016984
+      notes: Native molecular-function reaction reversed into the CO2-fixing direction;
+        chemical reference identities checked separately. This is not a complete CBB-cycle
+        energy balance.
+      snippet: D-ribulose 1,5-bisphosphate
+  - subject: rubisco_carboxylation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: water
+    description: This is an input to the forward reference carboxylation.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016984
+      notes: Native molecular-function reaction reversed into the CO2-fixing direction;
+        chemical reference identities checked separately. This is not a complete CBB-cycle
+        energy balance.
+      snippet: 1,5-bisphosphate + H2O
+  - subject: rubisco_carboxylation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: three_pga
+    description: The forward reaction yields two phosphoglycerates and two reference
+      protons.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016984
+      notes: Native reversible reference equation; edge multiplicity does not encode
+        stoichiometric coefficients, so the coefficient is stated explicitly in the
+        reaction description.
+      snippet: 2 (2R)-3-phosphoglycerate
+  - subject: rubisco_carboxylation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: hydron
+    description: The forward reaction yields two phosphoglycerates and two reference
+      protons.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0016984
+      notes: Native reversible reference equation; edge multiplicity does not encode
+        stoichiometric coefficients, so the coefficient is stated explicitly in the
+        reaction description.
+      snippet: (2R)-3-phosphoglycerate + 2 H+
+  - subject: rubisco_carboxylation
+    predicate: part of
+    predicate_id: biolink:part_of
     object: cbb_pathway
-    description: RuBisCO catalyzes the CO2-fixing carboxylation step of the cycle.
+    description: RuBisCO carboxylation is the carbon-fixing step of the CBB pathway.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019253
+      notes: Native pathway definition names the carboxylase step; Berg2011 independently
+        supplies microbial pathway chemistry. Incorrect intermediate names elsewhere
+        in the plant-centered GO prose are not adopted.
+      snippet: ribulose-bisphosphate carboxylase
+  - subject: cbb_pathway
+    predicate: has input
+    predicate_id: RO:0002233
+    object: atp
+    description: CBB carbon reduction and acceptor regeneration require energy and
+      reductant.
     evidence:
     - reference: DOI:10.1128/AEM.02473-10
-      notes: Berg identifies the CBB cycle as the reference autotrophic pathway.
-    predicate_id: RO:0002327
+      notes: Reviewed net triose-phosphate synthesis requires nine ATP and six NADPH
+        per three CO2. This is not the ATP cost of one carboxylation event, nor a
+        measured universal whole-cell yield.
+      snippet: ATP equivalents
+  - subject: cbb_pathway
+    predicate: has input
+    predicate_id: RO:0002233
+    object: nadph
+    description: CBB carbon reduction and acceptor regeneration require energy and
+      reductant.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      notes: Reviewed net triose-phosphate synthesis requires nine ATP and six NADPH
+        per three CO2. This is not the ATP cost of one carboxylation event, nor a
+        measured universal whole-cell yield.
+      snippet: and six NADPHs
+  - subject: triose_reduction
+    predicate: has input
+    predicate_id: RO:0002233
+    object: three_pga
+    description: This relationship summarizes the reduction and acceptor-regeneration
+      phases of the CBB cycle.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      notes: CBB narrative and Figure 1 caption. The complete pathway, rather than
+        carboxylation alone, consumes energy and produces net triose phosphate; exact
+        enzyme variants are not specified.
+      snippet: 3-phosphoglycerate
+  - subject: triose_reduction
+    predicate: has output
+    predicate_id: RO:0002234
+    object: triose_phosphate
+    description: This relationship summarizes the reduction and acceptor-regeneration
+      phases of the CBB cycle.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      notes: CBB narrative and Figure 1 caption. The complete pathway, rather than
+        carboxylation alone, consumes energy and produces net triose phosphate; exact
+        enzyme variants are not specified.
+      snippet: glyceraldehyde-3-phosphate
+  - subject: rubp_regeneration
+    predicate: has input
+    predicate_id: RO:0002233
+    object: triose_phosphate
+    description: This relationship summarizes the reduction and acceptor-regeneration
+      phases of the CBB cycle.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      notes: CBB narrative and Figure 1 caption. The complete pathway, rather than
+        carboxylation alone, consumes energy and produces net triose phosphate; exact
+        enzyme variants are not specified.
+      snippet: triose phosphates
+  - subject: rubp_regeneration
+    predicate: has output
+    predicate_id: RO:0002234
+    object: rubp
+    description: This relationship summarizes the reduction and acceptor-regeneration
+      phases of the CBB cycle.
+    evidence:
+    - reference: DOI:10.1128/AEM.02473-10
+      notes: CBB narrative and Figure 1 caption. The complete pathway, rather than
+        carboxylation alone, consumes energy and produces net triose phosphate; exact
+        enzyme variants are not specified.
+      snippet: ribulose-1,5-bisphosphate
+  - subject: triose_reduction
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: cbb_pathway
+    description: This relationship summarizes the reduction and acceptor-regeneration
+      phases of the CBB cycle.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019253
+      notes: The native pathway prose identifies the reduction or regeneration stage.
+        Berg2011 supplies the independently inspected reaction sequence; the GO prose
+        errors in other intermediate names are not adopted.
+      snippet: reduced by NADPH
+  - subject: rubp_regeneration
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: cbb_pathway
+    description: This relationship summarizes the reduction and acceptor-regeneration
+      phases of the CBB cycle.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019253
+      notes: The native pathway prose identifies the reduction or regeneration stage.
+        Berg2011 supplies the independently inspected reaction sequence; the GO prose
+        errors in other intermediate names are not adopted.
+      snippet: ribulose 5-phosphate is phosphorylated
   - subject: cbb_pathway
     predicate: confers
-    object: cbb_trait
-    description: The reductive pentose phosphate cycle realizes the trait.
-    evidence:
-    - reference: DOI:10.1146/annurev-marine-120709-142712
-      notes: Hügler & Sievert support the Calvin cycle as the most widespread CO2-fixation
-        pathway.
     predicate_id: METPO:2007700
-  - subject: carbon_dioxide
-    predicate: fixed by
     object: cbb_trait
-    description: CO2 is the substrate fixed by the CBB cycle.
+    description: The reductive pentose-phosphate pathway realizes the CBB-cycle trait.
     evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      notes: Berg identifies the CBB cycle as a CO2-fixing pathway.
-    predicate_id: METPO:2007404
-  - subject: rubisco
-    predicate: converts
-    object: three_pga
-    description: RuBisCO catalyzes the first CBB reaction, carboxylating RuBP with
-      CO2 to yield 3-phosphoglycerate.
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019253
+      notes: Native pathway identity interpreted using microbial primary and review
+        context; the plant-centered GO wording is not an organism restriction imposed
+        here.
+      snippet: reductive pentose-phosphate cycle
+  - subject: cbb_pathway
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: h16_autotrophic_growth
+    description: Native CBB function contributes to the tested H16-derived growth
+      phenotype.
     evidence:
-    - reference: DOI:10.1111/ppl.14140
-      notes: 'Kurkela 2024: "RubisCo... catalyses the first CBB reaction (RuBP + CO2
-        -> 3-PGA)."'
-  - subject: rubp
-    predicate: substrate of
-    object: rubisco
-    description: RuBP is the CO2-acceptor substrate carboxylated by RuBisCO.
-    evidence:
-    - reference: DOI:10.1111/ppl.14140
-      notes: 'Kurkela 2024: RuBP + CO2 -> 3-PGA is the first CBB reaction catalysed
-        by RubisCo.'
-  - subject: carboxysome
-    predicate: contains
-    object: rubisco
-    description: Carboxysomes encapsulate RuBisCO as part of the CO2-concentrating
-      mechanism.
-    evidence:
-    - reference: DOI:10.1111/ppl.14140
-      notes: 'Kurkela 2024: "carboxysomes that encapsulate RuBisCo and carbonic anhydrase."'
-  - subject: carboxysome
-    predicate: concentrates
-    object: carbon_dioxide
-    description: Carboxysomes concentrate CO2 near RuBisCO, bridging environmental
-      DIC supply to enzymatic demand.
-    evidence:
-    - reference: DOI:10.1128/AEM.01557-23
-      notes: 'Scott 2024: "carboxysomes... concentrate CO2 near Rubisco to bridge
-        environmental DIC supply to enzymatic demand."'
-  - subject: carboxysomal_ca
-    predicate: converts
-    object: carbon_dioxide
-    description: Carboxysomal carbonic anhydrase converts HCO3- to CO2 to elevate
-      luminal CO2 and promote RuBisCO fixation.
-    evidence:
-    - reference: DOI:10.1126/sciadv.adk7283
-      notes: 'Pulsford 2024: within carboxysomes, CA converts HCO3- to CO2 to elevate
-        luminal CO2 and promote Rubisco-catalyzed CO2 fixation.'
-  - subject: bicarbonate
-    predicate: substrate of
-    object: carboxysomal_ca
-    description: Bicarbonate is dehydrated by carboxysomal carbonic anhydrase to supply
-      CO2 to RuBisCO.
-    evidence:
-    - reference: DOI:10.1126/sciadv.adk7283
-      notes: 'Pulsford 2024: carboxysomal CA converts HCO3- to CO2 to promote Rubisco-catalyzed
-        CO2 fixation.'
+    - reference: DOI:10.1186/s12934-020-01494-y
+      notes: Separate deletion of either large/small RuBisCO pair reduced growth;
+        double-mutant complementation partially restored growth. The experiment does
+        not measure equal individual-subunit flux or demonstrate every energy-supply
+        contribution.
+      snippet: recovered its autotrophic growth ability
   - subject: cbbr
-    predicate: activates transcription of
+    predicate: positively regulates
+    predicate_id: RO:0002213
     object: cbb_operon
-    description: CbbR is the master transcriptional activator that elevates expression
-      of bacterial cbb CO2-fixation operons.
+    description: CbbR activates native cbb promoter output under inducing conditions.
     evidence:
-    - reference: DOI:10.1128/JB.00442-15
-      notes: 'Dangel 2015: "CbbR, the Master Regulator for Microbial Carbon Dioxide
-        Fixation"; elevates expression of the cbb CO2 fixation operons. Broad evidence
-        across bacteria.'
-  - subject: cytoplasmic_ca
-    predicate: can cause
-    object: co2_leakage
-    description: Cytosolic (non-vectorial) carbonic anhydrase activity can dissipate
-      the CCM by causing CO2 leakage.
-    evidence:
-    - reference: DOI:10.1128/AEM.01557-23
-      notes: 'Scott 2024: "cytosolic (non-vectoral) CA activity can dissipate the
-        CCM by causing CO2 leakage."'
+    - reference: DOI:10.1128/JB.181.14.4374-4380.1999
+      notes: Native PL reporter activation is lost in cbbR deletion strains and restored
+        by complementation. Engineered consensus promoters can retain activity without
+        CbbR, so this is not a universal requirement for all cbb expression.
+      snippet: activator protein CbbR
   - subject: cbb_operon
-    predicate: part of
-    object: cbb_pathway
-    description: The cbb operon specifies enzymes of the CBB pathway.
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: rubisco_carboxylation
+    description: Regulated expression supports downstream RuBisCO activity.
     evidence:
-    - reference: DOI:10.1128/JB.00442-15
-      snippet: cbb operons that specify enzymes of the Calvin-Bassham-Benson (CBB)
-        pathway
-      notes: Verified against the public PMC full text.
+    - reference: DOI:10.1128/JB.181.14.4374-4380.1999
+      notes: Promoter reporters and whole-cell 14CO2-fixing activity support the regulatory-to-functional
+        connection; transcription is not part of the chemical cycle and does not alone
+        establish complete pathway flux.
+      snippet: RubisCO activities similar
+  - subject: carboxysomal_ca
+    predicate: catalyzes
+    predicate_id: biolink:catalyzes
+    object: carboxysomal_ca_activity
+    description: Carboxysomal CA catalyzes inorganic-carbon interconversion.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adk7283
+      notes: MIMS 18O-exchange assays use recombinant truncated Cyanobium PCC7001
+        delta-N116 and H. neapolitanus delta-N49 preparations; these are not intact
+        native carboxysome growth assays.
+      snippet: CsoSCA activity
+  - subject: rubisco
+    predicate: part of
     predicate_id: biolink:part_of
-  - subject: co2_leakage
-    predicate: negatively regulates
-    object: cbb_pathway
-    description: CO2 leakage opposes the carboxysome concentration mechanism that
-      supplies Rubisco for the CBB pathway.
+    object: carboxysome
+    description: These enzymes occur within the assayed bacterial carboxysome.
     evidence:
     - reference: DOI:10.1371/journal.pone.0007521
-      snippet: the carboxysome shell constitutes a diffusional barrier for CO2, thereby
-        preventing leakage of this Ci species out of the microcompartment
-      notes: Verified against the public PMC full text; the same introduction identifies
-        Rubisco as catalyzing the first CBB-cycle step.
+      notes: Isolated H. neapolitanus particles contain RubisCO and CA; this compartment
+        membership is not transferred to the H16 protein-reference example.
+      snippet: they encapsulate
+  - subject: carboxysomal_ca
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: carboxysome
+    description: These enzymes occur within the assayed bacterial carboxysome.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0007521
+      notes: Isolated H. neapolitanus particles contain RubisCO and CA; this compartment
+        membership is not transferred to the H16 protein-reference example.
+      snippet: shell-associated CsoSCA
+  - subject: carboxysomal_ca_activity
+    predicate: occurs in
+    predicate_id: biolink:occurs_in
+    object: carboxysome
+    description: The compartment-associated activity supplies local inorganic-carbon
+      conversion.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0007521
+      notes: Isolated-compartment CA and Rubisco measurements support location and
+        activity; luminal CO2 was not directly measured.
+      snippet: CsoSCA activity in
+  - subject: carboxysomal_ca_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: bicarbonate
+    description: Reference bicarbonate dehydration uses this participant.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004089
+      notes: Native reversible equation; source-specific experiments establish catalytic
+        activity, not exact assay-dominant ionic speciation.
+      snippet: hydrogencarbonate
+  - subject: carboxysomal_ca_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: hydron
+    description: Reference bicarbonate dehydration uses this participant.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004089
+      notes: Native reversible equation; source-specific experiments establish catalytic
+        activity, not exact assay-dominant ionic speciation.
+      snippet: hydrogencarbonate + H+
+  - subject: carboxysomal_ca_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: carbon_dioxide
+    description: Reference bicarbonate dehydration yields this participant.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004089
+      notes: Native reversible equation; do not infer net fixation or a universally
+        beneficial cellular direction from the equation alone.
+      snippet: = CO2 + H2O.
+  - subject: carboxysomal_ca_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: water
+    description: Reference bicarbonate dehydration yields this participant.
+    evidence:
+    - reference: https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004089
+      notes: Native reversible equation; do not infer net fixation or a universally
+        beneficial cellular direction from the equation alone.
+      snippet: H+ = CO2 + H2O.
+  - subject: rubp
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: carboxysomal_ca_activity
+    description: RuBP activates the tested Cyanobium CsoSCA preparation.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adk7283
+      notes: Positive effect in recombinant delta-N116 Cyanobium PCC7001 CA, absent
+        in the tested H. neapolitanus delta-N49 preparation. The modeled pH change
+        is not direct evidence of increased carboxylation or growth in vivo.
+      snippet: allosterically activated
+  - subject: csos4_shell_proteins
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: shell_diffusion_barrier
+    description: The CsoS4 shell module contributes to effective diffusion restriction.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0007521
+      notes: Paired deletion preserves most particle morphology and similar maximal
+        isolated Rubisco activity but changes apparent kinetics; evidence supports
+        a shell-function defect rather than destruction of the core catalyst.
+      snippet: diffusion barrier properties
+  - subject: shell_diffusion_barrier
+    predicate: negatively regulates
     predicate_id: RO:0002212
+    object: co2_leakage
+    description: A functional shell limits CO2 escape in the proposed compartment
+      mechanism.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0007521
+      notes: Leakage is a supported interpretation of genetic growth and isolated-particle
+        enzyme kinetics, not direct native luminal CO2 or permeability measurement.
+      snippet: preventing leakage
+  - subject: shell_diffusion_barrier
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: ambient_co2_growth
+    description: Functional compartment restriction supports growth at ambient CO2.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0007521
+      notes: Mutant failed to grow in air during the reported observation, while 5
+        percent CO2 restored a near-wild-type rate but lower final density; no inspected
+        genetic complementation is claimed.
+      snippet: mutant culture grew
+  - subject: csos4_shell_proteins
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: carboxysome
+    description: The CsoS4 proteins are components of the carboxysome shell.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0007521
+      notes: Shell-protein localization is distinct from the inferred diffusion-barrier
+        function; morphology alone is not treated as a measurement of physiological
+        function.
+      snippet: contain CsoS4A and CsoS4B
+  - subject: cytoplasmic_ca
+    predicate: catalyzes
+    predicate_id: biolink:catalyzes
+    object: cytoplasmic_ca_activity
+    description: The ectopic enzyme accelerates cytoplasmic DIC interconversion.
+    evidence:
+    - reference: DOI:10.1128/aem.01557-23
+      notes: Secondary review context for heterologous human CA in Synechococcus elongatus;
+        the original experiment was not independently inspected here.
+      snippet: human CA in the cytoplasm
+  - subject: cytoplasmic_ca_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: co2_leakage
+    description: Ectopic CA can dissipate a cyanobacterial carbon-concentrating mechanism.
+    evidence:
+    - reference: DOI:10.1128/aem.01557-23
+      notes: Condition-specific secondary evidence; intracellular CA can instead benefit
+        carboxysomeless organisms or other engineered contexts. This is not a universal
+        negative CA-to-CBB relation.
+      snippet: CO 2 leakage
+  - subject: co2_leakage
+    predicate: negatively regulates
+    predicate_id: RO:0002212
+    object: cbb_pathway
+    description: Loss of concentrated CO2 can oppose the compartment-supported CBB
+      mechanism.
+    evidence:
+    - reference: DOI:10.1128/aem.01557-23
+      notes: CCM-dependent context only. Neither a fixed growth penalty nor universal
+        requirement for a carboxysome is asserted.
+      snippet: low CO 2 conditions
 curation_history:
 - timestamp: '2026-05-30T00:00:00Z'
   curator: claude
@@ -336,3 +738,54 @@ curation_history:
     to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-011
     in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-12T09:04:57Z'
+  curator: codex
+  action: CURATE_CARBON_FIXATION_CHEMISTRY_AND_SCOPE
+  changes: Separated functional proteins from catalytic activities and qualified pathway
+    membership, reaction chemistry and physiological effects. Native GO/ChEBI reference
+    reactions are distinguished from primary growth and enzyme assays; current P42721
+    entry 155 sequence 3 is a plasmid large-chain reference, not a whole enzyme or
+    authenticated historical stock. The broad InterPro families do not exactly identify
+    the functional RuBisCO or CA proteins and are no longer used as exact groundings.
+    H16 CbbR and whole-cell radiometric activity, the separate C5-derived 2020 growth
+    constructs, G11 assimilation, H. neapolitanus shell deletion and recombinant Cyanobium
+    CA allostery retain their separate organism, preparation and assay scopes. No
+    equal single-subunit flux, universal CA/CbbR requirement, fixed whole-cell ATP
+    yield or direct shell permeability measurement is claimed. Retained identifiers,
+    definition sources, hierarchy, synonyms, mapping status, graph IDs, pinned pathway
+    context and all prior history. Replaced newly unverified exemplar/evidence claims
+    with inspected sources and recorded unresolved source and scientific limits. All
+    29 selected originals and immutable library objects were checked; publication
+    through Drive remains pending. No paid research, delegation or independent sign-off
+    is claimed. Preserved the definition. Added a balanced reference RuBisCO carboxylation
+    with two phosphoglycerates and two protons, carbonic-anhydrase reference chemistry,
+    reduction/regeneration phases and conditional CbbR-to-expression-to-activity links.
+    Compartment membership, shell-function inference, environmental CO2 rescue and
+    Cyanobium-specific RuBP activation are distinguished; no in vivo allosteric growth
+    benefit is inferred.
+  llm_assisted: true
+discussions:
+- discussion_id: calvin-benson-bassham-cycle-reaction-and-organism-scope
+  status: OPEN
+  kind: KNOWLEDGE_GAP
+  posed_by: codex
+  posed_date: '2026-12-12'
+  prompt: Add organism-matched primary measurements for unresolved pathway variants
+    and compartment effects without transferring construct or growth-condition scope.
+  rationale: This graph distinguishes native reference chemistry from physiological
+    evidence. Current P42721 identifies a plasmid large chain, not a complete assayed
+    enzyme or authenticated historical stock. The 2020 main text and supplement differ
+    in stock naming; substrate or growth effects cannot establish equal operon flux.
+    Selected main-text representations, captions and the H16 supplement were inspected,
+    but most figure pixels, raw data and sequence reads were not reanalyzed. The generic
+    enzyme nodes remain reviewed label-only because the tested InterPro families are
+    not exact identities for the functional proteins. Database reaction forms do not
+    establish dominant intracellular ionization or a complete whole-cell energy balance.
+    The composite combines separate organisms and constructs. H. neapolitanus shell
+    deletion supports a diffusion-barrier interpretation; recombinant Cyanobium RuBP-dependent
+    CA activation does not establish an in vivo growth benefit or the same effect
+    in H. neapolitanus. Ectopic cytoplasmic CA effects remain explicitly secondary
+    and context-dependent. Original figure pixels, exact shell permeability and matched
+    in vivo allosteric perturbations remain open.
+  attaches_to:
+  - causal_graphs#cbb_rubisco_co2_fixation
