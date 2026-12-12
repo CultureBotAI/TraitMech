@@ -149102,20 +149102,20 @@
       },
       {
         "reference": "DOI:10.1186/1471-2180-9-168",
-        "snippet": "Not all, but nearly half of the K. pneumoniae clinical isolates carry the genes responsible for anaerobic growth on citrate.",
-        "notes": "Chen et al. found citrate-growth gene clusters in clinical K. pneumoniae isolates, supporting K. pneumoniae as a canonical citrate fermenter with strain-level variation."
+        "snippet": "anaerobic growth",
+        "notes": "Chen2009 measures OD600 in citrate-containing artificial urine medium and contrasts citrate-region genotypes. These are culture-growth observations, not enzyme assays, direct citrate consumption, product quantification or ATP measurements. The regional perturbation does not isolate CitE necessity; no host-infection claim or prevalence estimate is adopted."
       },
       {
         "reference": "DOI:10.1111/j.1365-2958.1994.tb01295.x",
-        "snippet": "In the course of studies on anaerobic citrate metabolism in Klebsiella pneumoniae, the DNA region upstream of the gene for the sodium-dependent citrate carrier (citS) was investigated. Nucleotide sequence analysis revealed a cluster of five new genes that were oriented inversely to citS and probably form an operon. The genes were named citCDEFG. Based on known protein sequence data, the gene products derived from citD, citE and citF could be identified as the gamma-, beta-, and alpha-subunits of citrate lyase, respectively. This enzyme catalyses the cleavage of citrate to oxaloacetate and acetate.",
-        "notes": "Bott and Dimroth sequenced and expressed the Klebsiella pneumoniae citCDEFG gene cluster encoding citrate lyase subunits CitD, CitE (UniProtKB:P17725), and CitF (UniProtKB:P45413) for anaerobic citrate cleavage."
+        "snippet": "sequence analysis",
+        "notes": "Bott1994 maps CitD/CitE/CitF to the carrier, beta lyase and alpha transferase components and tests native and recombinant preparations. The overall cleavage assay follows oxaloacetate through added malate dehydrogenase and NADH. CitE is one component; activation, maturation and coupled detection are separate from citrate-cleavage chemistry."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:573",
         "taxon_label": "Klebsiella pneumoniae",
-        "note": "Chen et al. and Meyer et al. both studied anaerobic citrate fermentation in K. pneumoniae strains.",
+        "note": "Klebsiella pneumoniae includes experimentally observed anaerobic citrate-growth strains. Chen2009 culture genotypes and Bott1994 ATCC13882 enzyme preparations are distinct. Current P17725 is a source-linked CitE reference, with unresolved historical sequence differences; species identity does not imply every strain ferments citrate.",
         "reference": "DOI:10.1186/1471-2180-9-168"
       }
     ],
@@ -149172,6 +149172,18 @@
         ],
         "resolved_date": "2026-11-05",
         "resolution_note": "Promoted citrate_fermentation_pathway_sketch to MECHANISTIC by adding InterPro:IPR006475-grounded GENE_OR_PROTEIN node citrate_lyase_beta_cite (operon citCDEFG) with reviewed Klebsiella pneumoniae (NCBITaxon:573) protein_examples UniProtKB:P17725 (CitE) backed by DOI:10.1111/j.1365-2958.1994.tb01295.x."
+      },
+      {
+        "discussion_id": "citrate-cleavage-and-energy-boundaries",
+        "status": "OPEN",
+        "kind": "KNOWLEDGE_GAP",
+        "posed_by": "codex",
+        "posed_date": "2026-12-12",
+        "prompt": "Resolve source-matched uptake, maturation, oxaloacetate decarboxylation and energy conservation beyond the supported citrate-cleavage branch.",
+        "rationale": "The mature-complex reaction and separate growth observations do not measure sodium coupling, complete products or ATP balance. Current CitE sequence annotation and historical residue wording remain discrepant. Older resolved discussions do not close these source-specific boundaries, and the exact trait ontology xref remains a separate existing OPEN task.",
+        "attaches_to": [
+          "causal_graphs#citrate_fermentation_pathway_sketch"
+        ]
       }
     ],
     "curation_history": [
@@ -149209,36 +149221,50 @@
         "action": "CURATE_PROTEIN_TAXON_EXAMPLE",
         "changes": "Promoted citrate_fermentation_pathway_sketch to MECHANISTIC; added InterPro:IPR006475-grounded GENE_OR_PROTEIN node citrate_lyase_beta_cite with reviewed Klebsiella pneumoniae (NCBITaxon:573) protein_examples UniProtKB:P17725 (CitE) backed by DOI:10.1111/j.1365-2958.1994.tb01295.x; resolved citrate-fermentation-protein-example-gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T01:25:52Z",
+        "curator": "codex",
+        "action": "CURATE_CITRATE_COMPLEX_REACTION_BOUNDARIES",
+        "changes": "Rebuilt the citrate-fermentation graph as nine nodes and nine edges distinguishing CitE, the mature CitDEF complex, its balanced citrate-to-acetate/oxaloacetate activity and separate culture-growth evidence. Retained current P17725 as a source-linked beta-subunit reference with explicit historical sequence limits. Corrected conflation of coupled NADH detection, ATP-dependent activation and citrate-cleavage chemistry; no direct ATP output, free CoA requirement or complete sodium-energy pathway is inferred. Qualified the canonical note and two existing primary-evidence entries, corrected the earlier Chen/Repizo attribution in the replaced graph, and added an OPEN discussion for uptake, maturation, downstream energy conservation and sequence boundaries. The regional culture perturbation is not a CitE-specific lesion or host-infection mechanism. Preserved definition, hierarchy, PROPOSED status, graph ID, older Meyer evidence and prior discussions/history. Nine originals have verified local objects, metadata and pending receipts. Twelve selected excerpt occurrences and the native identities passed the private canary. No paid research or independent scientific sign-off is claimed.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "citrate_fermentation_pathway_sketch",
-        "title": "Anaerobic fermentative catabolism of citrate",
-        "description": "Evidence-backed metabolic mechanism sketch linking anaerobic citrate-consuming fermentation to the citrate fermentation phenotype.",
+        "title": "Citrate lyase cleavage and separate anaerobic culture evidence",
+        "description": "A distinct CitE component, mature complex and balanced citrate-cleavage activity, with separately bounded culture-growth observations.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Mechanistic graph backed by DOI:10.1128/JB.183.18.5248-5256.2001, DOI:10.1186/1471-2180-9-168, and DOI:10.1111/j.1365-2958.1994.tb01295.x; exemplified on citrate_lyase_beta_cite with Klebsiella pneumoniae (NCBITaxon:573) citrate lyase subunit beta CitE (UniProtKB:P17725).",
+        "scope_notes": "Bott1994 native ATCC13882 extracts, recombinant preparations and activation assays are separate from Chen2009 culture genotypes. Current P17725 maps the beta-subunit reference without resolving complete historical sequence equality. Coupled malate-dehydrogenase/NADH detection is not citrate-lyase redox chemistry; ATP-dependent activation is not ATP production by cleavage. Regional growth phenotypes do not isolate CitE, quantify fermentation products or establish host infection effects. Other transport, maturation, sodium-energy and downstream branches remain OPEN. Historical resolved discussions and older Meyer evidence are preserved as prior context.",
         "nodes": [
           {
             "node_id": "citrate_fermentation_trait",
             "label": "citrate fermentation",
             "node_type": "TRAIT",
             "grounding": "traitmech:000182",
-            "description": "Fermentation phenotype in which a microorganism catabolizes citrate anaerobically via citrate lyase and oxaloacetate decarboxylase."
-          },
-          {
-            "node_id": "citrate_fermentation_process",
-            "label": "fermentation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0006113",
-            "description": "Anaerobic fermentative catabolism of citrate via CitS uptake, CitDEF cleavage to acetate and oxaloacetate, and OadGAB decarboxylation to pyruvate."
+            "description": "Fermentation with citrate as the primary fermentable substrate. The represented cleavage reaction and separate culture context do not reconstruct the complete energy-conserving pathway."
           },
           {
             "node_id": "citrate_fermentation_citrate",
-            "label": "citrate",
+            "label": "citrate(3-)",
             "node_type": "CHEMICAL",
             "grounding": "CHEBI:16947",
-            "description": "Tricarboxylic acid substrate imported and cleaved into acetate and oxaloacetate during anaerobic citrate fermentation."
+            "description": "Reference chemical form for the citrate-cleavage reaction. Identity does not measure intracellular speciation, substrate transport or complete culture carbon flux."
+          },
+          {
+            "node_id": "acetate",
+            "label": "acetate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:30089",
+            "description": "Reference chemical form for the citrate-cleavage reaction. Identity does not measure intracellular speciation, substrate transport or complete culture carbon flux."
+          },
+          {
+            "node_id": "oxaloacetate",
+            "label": "oxaloacetate(2-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:16452",
+            "description": "Reference chemical form for the citrate-cleavage reaction. Identity does not measure intracellular speciation, substrate transport or complete culture carbon flux."
           },
           {
             "node_id": "citrate_lyase_beta_cite",
@@ -149249,7 +149275,7 @@
               "citE"
             ],
             "operon": "citCDEFG",
-            "description": "Citrate lyase catalytic beta subunit (citryl-CoA lyase, CitE; EC 4.1.3.34; InterPro:IPR006475) of the bacterial citrate lyase complex (CitDEF) that cleaves citrate into acetate and oxaloacetate during anaerobic citrate fermentation.",
+            "description": "Bacterial beta-subunit family, separate from the complete alpha/beta/acyl-carrier complex and its overall activity. The native prosthetic-group context is not replaced by free-CoA reaction shorthand.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P17725",
@@ -149258,61 +149284,171 @@
                 "taxon_id": "NCBITaxon:573",
                 "taxon_label": "Klebsiella pneumoniae",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-11-05",
+                "retrieved_on": "2026-12-11",
                 "entry_version": 131,
                 "sequence_version": 2,
-                "role": "Catalytic beta (acyl-lyase) subunit CitE of the Klebsiella pneumoniae citrate lyase complex that cleaves citrate to oxaloacetate and acetate during anaerobic citrate fermentation.",
+                "role": "Reviewed 289-residue CitE beta-subunit reference linked to ATCC13882 and X79817/CAA56216.1. It is a component of mature CitDEF, not a standalone citrate-cleaving enzyme. Current position216 N/D annotation differs from the historical paper wording; complete historical sequence equality is not established.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1111/j.1365-2958.1994.tb01295.x",
-                    "snippet": "In the course of studies on anaerobic citrate metabolism in Klebsiella pneumoniae, the DNA region upstream of the gene for the sodium-dependent citrate carrier (citS) was investigated. Nucleotide sequence analysis revealed a cluster of five new genes that were oriented inversely to citS and probably form an operon. The genes were named citCDEFG. Based on known protein sequence data, the gene products derived from citD, citE and citF could be identified as the gamma-, beta-, and alpha-subunits of citrate lyase, respectively. This enzyme catalyses the cleavage of citrate to oxaloacetate and acetate.",
-                    "notes": "Bott and Dimroth characterized the Klebsiella pneumoniae citCDEFG cluster encoding the citrate lyase beta subunit CitE (UniProtKB:P17725)."
+                    "snippet": "protein sequence",
+                    "notes": "The study assigns the beta subunit using sequence evidence. Current P17725 links the primary study, ATCC13882 strain comments and the sequenced locus. No proteome or exact complete construct alignment is asserted."
                   }
                 ]
               }
             ]
+          },
+          {
+            "node_id": "citrate_lyase_complex",
+            "label": "ATP-independent citrate lyase complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "GO:0009346",
+            "description": "Mature bacterial alpha/beta/acyl-carrier citrate lyase complex. ATP independence refers to the cleavage reaction, not to all prosthetic-group maturation or ligase-mediated activation."
+          },
+          {
+            "node_id": "citrate_lyase_activity",
+            "label": "citrate (pro-3S)-lyase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0008815",
+            "description": "Overall citrate cleavage to acetate and oxaloacetate. Added NADH and malate dehydrogenase belong to the assay readout; this reaction neither consumes free CoA nor directly forms ATP."
+          },
+          {
+            "node_id": "citrate_supported_anaerobic_growth",
+            "label": "anaerobic growth in citrate-containing medium",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Chen2009 culture phenotype measured as OD600 in artificial urine medium. Citrate omission and regional-genotype comparisons support a bounded nutritional role; no direct substrate-consumption, product-flux or ATP measurement is implied."
+          },
+          {
+            "node_id": "citrate_region_disruption",
+            "label": "citrate-utilization-region disruption",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The source regional perturbation affects transport and shared regulatory context. It is not a CitE-specific catalytic lesion; background and endpoint-description limits remain explicit."
           }
         ],
         "edges": [
           {
-            "subject": "citrate_fermentation_process",
-            "predicate": "has input",
-            "predicate_id": "RO:0002233",
-            "object": "citrate_fermentation_citrate",
-            "description": "Klebsiella pneumoniae grows anaerobically with citrate as the sole carbon source via the citS-oadGAB and citCDEFG citrate fermentation gene clusters.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/JB.183.18.5248-5256.2001",
-                "snippet": "Klebsiella pneumoniae is able to grow anaerobically with citrate as a sole carbon and energy source by a fermentative pathway",
-                "notes": "Meyer et al. describe the genes required in Klebsiella pneumoniae for anaerobic growth with citrate as sole carbon source."
-              }
-            ]
-          },
-          {
-            "subject": "citrate_fermentation_process",
-            "predicate": "confers",
-            "predicate_id": "METPO:2007700",
-            "object": "citrate_fermentation_trait",
-            "description": "Citrate fermentation in Enterobacteria and lactic acid bacteria proceeds via CitS uptake, citrate lyase cleavage, and oxaloacetate decarboxylation, conferring the citrate fermentation phenotype.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/1471-2180-9-168",
-                "snippet": "Not all, but nearly half of the K. pneumoniae clinical isolates carry the genes responsible for anaerobic growth on citrate.",
-                "notes": "Repizo et al. detail the conserved bacterial citrate fermentation pathway involving CitS uptake, CitDEF cleavage of citrate into acetate and oxaloacetate, and oxaloacetate decarboxylation to pyruvate and CO2."
-              }
-            ]
-          },
-          {
             "subject": "citrate_lyase_beta_cite",
-            "predicate": "is causal agent in",
-            "predicate_id": "RO:0002608",
-            "object": "citrate_fermentation_process",
-            "description": "Citrate lyase beta subunit (CitE) is a catalytic subunit and causal agent in citrate lyase cleavage of citrate into acetate and oxaloacetate during anaerobic citrate fermentation.",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "citrate_lyase_complex",
+            "description": "CitE supplies the beta component of the citrate lyase complex.",
             "evidence": [
               {
                 "reference": "DOI:10.1111/j.1365-2958.1994.tb01295.x",
-                "snippet": "In the course of studies on anaerobic citrate metabolism in Klebsiella pneumoniae, the DNA region upstream of the gene for the sodium-dependent citrate carrier (citS) was investigated. Nucleotide sequence analysis revealed a cluster of five new genes that were oriented inversely to citS and probably form an operon. The genes were named citCDEFG. Based on known protein sequence data, the gene products derived from citD, citE and citF could be identified as the gamma-, beta-, and alpha-subunits of citrate lyase, respectively. This enzyme catalyses the cleavage of citrate to oxaloacetate and acetate.",
-                "notes": "Bott and Dimroth identify CitE as the beta subunit of Klebsiella pneumoniae citrate lyase catalyzing the cleavage of citrate to oxaloacetate and acetate in anaerobic citrate metabolism."
+                "snippet": "three subunits",
+                "notes": "Sequence and expression evidence identifies CitD, CitE and CitF. Subunit presence alone does not establish a fully matured active complex; the recombinant preparation has an explicitly investigated prosthetic-group limitation."
+              }
+            ]
+          },
+          {
+            "subject": "citrate_lyase_complex",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "citrate_lyase_activity",
+            "description": "The mature complex supports overall citrate cleavage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.1994.tb01295.x",
+                "snippet": "lyase activity",
+                "notes": "Native Klebsiella extracts show citrate-lyase activity. Recombinant citCDEFG preparations and commercial enzyme used for activation assays are separate objects; no single-subunit sufficiency is claimed."
+              }
+            ]
+          },
+          {
+            "subject": "citrate_lyase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "citrate_fermentation_citrate",
+            "description": "Citrate is the substrate for the represented cleavage reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.1994.tb01295.x",
+                "snippet": "potassium citrate",
+                "notes": "The controlled assay supplies citrate and detects coupled oxaloacetate formation. The native reference citrate trianion does not assert exact assay protonation or membrane uptake."
+              }
+            ]
+          },
+          {
+            "subject": "citrate_lyase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "oxaloacetate",
+            "description": "The cleavage reaction produces oxaloacetate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.1994.tb01295.x",
+                "snippet": "oxaloacetate",
+                "notes": "Added malate dehydrogenase couples oxaloacetate formation to NADH oxidation. This readout does not make NADH a substrate of citrate lyase; it is distinct from direct measurement of all products."
+              }
+            ]
+          },
+          {
+            "subject": "citrate_lyase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetate",
+            "description": "The overall citrate-cleavage reaction yields acetate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.1994.tb01295.x",
+                "snippet": "oxaloacetate and acetate",
+                "notes": "Product assignment follows the source-defined overall reaction and checked balanced chemical identities. The selected activity assay detects the oxaloacetate branch; no separate direct acetate assay is claimed."
+              }
+            ]
+          },
+          {
+            "subject": "citrate_lyase_activity",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "citrate_fermentation_trait",
+            "description": "Citrate cleavage contributes to the represented fermentative route.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.1994.tb01295.x",
+                "snippet": "anaerobic growth",
+                "notes": "The study uses anaerobically grown citrate-utilizing Klebsiella for enzyme characterization. Separate culture evidence supports the phenotype. Uptake, oxaloacetate decarboxylation and downstream ATP formation are not newly demonstrated by the cleavage assay."
+              }
+            ]
+          },
+          {
+            "subject": "citrate_supported_anaerobic_growth",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "citrate_fermentation_citrate",
+            "description": "Supplied citrate supports growth in the represented medium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/1471-2180-9-168",
+                "snippet": "without citrate",
+                "notes": "The no-citrate comparator lacks observed growth over the reported observation window. This is a controlled supplied-substrate comparison, not a direct citrate-consumption trace or universal nutritional requirement."
+              }
+            ]
+          },
+          {
+            "subject": "citrate_supported_anaerobic_growth",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "citrate_fermentation_trait",
+            "description": "The bounded culture phenotype supports citrate-fermentation occurrence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/1471-2180-9-168",
+                "snippet": "fermentation potential",
+                "notes": "OD600 and genotype comparisons supply physiological context separate from Bott1994 enzyme preparations. The experiment does not quantify fermentation products, cellular ATP or an invariant species-wide pathway."
+              }
+            ]
+          },
+          {
+            "subject": "citrate_region_disruption",
+            "predicate": "negatively regulates",
+            "predicate_id": "RO:0002212",
+            "object": "citrate_supported_anaerobic_growth",
+            "description": "The tested regional perturbation reduces growth in the selected medium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/1471-2180-9-168",
+                "snippet": "crippled its ability",
+                "notes": "The reported growth comparison concerns a region containing transport and shared regulatory sequence. It does not isolate CitE catalytic necessity or prove a single-protein effect; conflicting endpoint wording is not converted into a precise construct claim."
               }
             ]
           }

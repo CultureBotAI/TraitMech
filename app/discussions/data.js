@@ -9561,6 +9561,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/citrate_fermentation.html#citrate-fermentation-protein-example-gap"
  },
  {
+  "discussion_id": "citrate-cleavage-and-energy-boundaries",
+  "prompt": "Resolve source-matched uptake, maturation, oxaloacetate decarboxylation and energy conservation beyond the supported citrate-cleavage branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "citrate fermentation",
+  "source_id": "traitmech:000182",
+  "source_file": "citrate_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#citrate_fermentation_pathway_sketch"
+  ],
+  "rationale": "The mature-complex reaction and separate growth observations do not measure sodium coupling, complete products or ATP balance. Current CitE sequence annotation and historical residue wording remain discrepant. Older resolved discussions do not close these source-specific boundaries, and the exact trait ontology xref remains a separate existing OPEN task.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/citrate_fermentation.html#citrate-cleavage-and-energy-boundaries"
+ },
+ {
   "discussion_id": "complete-ammonia-oxidation-xref-gap",
   "prompt": "Resolve an exact external ontology class for one-organism complete ammonia oxidation before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19656,8 +19675,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 986,
- "total_knowledge_gaps": 641,
+ "total_discussions": 987,
+ "total_knowledge_gaps": 642,
  "total_source_entries": 675,
  "kinds": [
   "CONTROVERSY",
