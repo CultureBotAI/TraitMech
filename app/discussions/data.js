@@ -10261,6 +10261,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/metabolism.html#metabolism-definition-and-representative-branch-boundaries"
  },
  {
+  "discussion_id": "methanogenesis-terminal-reaction-and-classical-scope",
+  "prompt": "Extend the terminal MCR example with organism-matched upstream pathways, activation and native energy coupling, and reassess the broad definition against complete sources.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Methanogenesis",
+  "source_id": "METPO:1000844",
+  "source_file": "methanogenesis.yaml",
+  "attaches_to": [
+   "causal_graphs#methanogenesis_c1_reduction"
+  ],
+  "rationale": "The prior McrA preparation claim misread a sulfite-reductase study: its proteomics identifies Fsr, whereas MCR band assignments are suggested. Current P11558 provides a bounded replacement reference. The paper-based complex, molecular function, substrates and products do not establish a universal mcrABG operon, exact isoform, elementary radical mechanism, complete cofactor cycle or ATP stoichiometry. Existing definition wording and GO synonym/xref scope need full-source reconciliation beyond the newly authenticated hydrogenotrophic review abstract. Generic alternative branches, F420 intermediate reductions and free-CoM recycling remain outside this terminal graph, without asserting absence. Raw figures, exact historical stock sequences and a direct native heterodisulfide product balance remain unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/methanogenesis.html#methanogenesis-terminal-reaction-and-classical-scope"
+ },
+ {
   "discussion_id": "methanol-oxidation-causal-graph-source-gap",
   "prompt": "Extend evidence to alternative MxaFI/NAD-dependent routes, downstream formaldehyde oxidation and native electron transfer; resolve remaining construct and lineage boundaries.",
   "kind": "KNOWLEDGE_GAP",
@@ -19811,9 +19830,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 994,
- "total_knowledge_gaps": 649,
- "total_source_entries": 681,
+ "total_discussions": 995,
+ "total_knowledge_gaps": 650,
+ "total_source_entries": 682,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
