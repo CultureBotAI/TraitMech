@@ -13941,22 +13941,65 @@ window.searchData = [
   "discussion_id": "acid-phosphatase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for secreted or periplasmic acid phosphatase catalysis (EC 3.1.3.2, e.g. SapM, AphA, PhoN) and substrate dephosphorylation products before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "acid phosphatase activity",
+  "source_id": "traitmech:000142",
+  "source_file": "acid_phosphatase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#apha_acid_phosphatase_mechanism"
+  ],
+  "rationale": "The current record carries one culture-filtrate detection snippet and one API ZYM profile snippet (DOI:10.1128/JB.182.23.6850-6853.2000, DOI:10.1155/2021/8888641) without distinct catalytic substrate/product quotes for a multi-edge graph.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1016/j.bbapap.2005.08.028"
+  ],
+  "posed_by": "claude",
+  "page_url": "../../pages/traits/physiology/acid_phosphatase_activity.html#acid-phosphatase-activity-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "acid-phosphatase-apha-physiological-role",
+  "prompt": "Determine the contribution of AphA to native nucleotide scavenging and growth relative to CpdB and UshA.",
+  "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "acid phosphatase activity",
   "source_id": "traitmech:000142",
   "source_file": "acid_phosphatase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#apha_acid_phosphatase_mechanism"
   ],
-  "rationale": "The current record carries one culture-filtrate detection snippet and one API ZYM profile snippet (DOI:10.1128/JB.182.23.6850-6853.2000, DOI:10.1155/2021/8888641) without distinct catalytic substrate/product quotes for a multi-edge graph.",
+  "rationale": "Biochemical hydrolysis does not establish a nonredundant nutritional role in vivo. Native metal occupancy and detailed substrate-binding mechanism are also outside this graph.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/JB.182.23.6850-6853.2000"
+   "DOI:10.1016/j.bbapap.2005.08.028"
   ],
-  "posed_by": "claude",
-  "page_url": "../../pages/traits/physiology/acid_phosphatase_activity.html#acid-phosphatase-activity-causal-graph-source-gap"
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/acid_phosphatase_activity.html#acid-phosphatase-apha-physiological-role"
+ },
+ {
+  "discussion_id": "acid-phosphatase-apha-glucose6p-conflict",
+  "prompt": "Reconcile the UniProt P0AE22 substrate summary with the primary glucose-6-phosphate kinetic result.",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "acid phosphatase activity",
+  "source_id": "traitmech:000142",
+  "source_file": "acid_phosphatase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#apha_phosphatase_family"
+  ],
+  "rationale": "P0AE22 entry 148 reports no glucose-6-phosphate activity, while the 2006 Table 1 gives low nonzero activity. The graph does not copy the blanket negative; its selected reaction is AMP hydrolysis.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1016/j.bbapap.2005.08.028",
+   "https://rest.uniprot.org/uniprotkb/P0AE22.json"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/acid_phosphatase_activity.html#acid-phosphatase-apha-glucose6p-conflict"
  },
  {
   "discussion_id": "stress-resistance-memory-scope-and-hierarchy",
@@ -20367,8 +20410,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1023,
- "total_knowledge_gaps": 678,
+ "total_discussions": 1025,
+ "total_knowledge_gaps": 679,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",

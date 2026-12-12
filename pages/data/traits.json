@@ -231840,13 +231840,13 @@
     "evidence": [
       {
         "reference": "DOI:10.1128/JB.182.23.6850-6853.2000",
-        "snippet": "the presence of acid phosphatase activity in the culture filtrate of M. tuberculosis was confirmed and a 28-kDa protein possessing this activity was purified and characterized",
-        "notes": "Saleh and Belisle confirmed Mycobacterium tuberculosis acid phosphatase activity and purified the SapM protein carrying that activity."
+        "snippet": "28-kDa acid phosphatase",
+        "notes": "Saleh and Belisle abstract: characterization of M. tuberculosis SapM localized to culture filtrate supports this enzyme-activity phenotype. Detailed Methods were unavailable through the attempted full-text endpoint."
       },
       {
         "reference": "DOI:10.1155/2021/8888641",
         "snippet": "According to the API ZYM assays, all three isolates were positive for alkaline phosphatase, leucine aryl amidase, acid phosphatase, and naphthol_AS_BI_phosphohydrolase.",
-        "notes": "Mekonnen et al. treated acid phosphatase as an assayed bacterial exoenzyme phenotype in rapid urease-producing soil isolates."
+        "notes": "Mekonnen et al., Methods 2.8 and Results 3.3/Table 2: acid-phosphatase-positive API ZYM results in three isolates selected for high urease activity. This does not identify a responsible protein or establish active secretion. Nearest relatives are not exact isolate identities."
       }
     ],
     "canonical_examples": [
@@ -231871,19 +231871,66 @@
         "discussion_id": "acid-phosphatase-activity-causal-graph-source-gap",
         "prompt": "Add primary microbial literature evidence for secreted or periplasmic acid phosphatase catalysis (EC 3.1.3.2, e.g. SapM, AphA, PhoN) and substrate dephosphorylation products before constructing causal_graphs.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#apha_acid_phosphatase_mechanism"
         ],
         "rationale": "The current record carries one culture-filtrate detection snippet and one API ZYM profile snippet (DOI:10.1128/JB.182.23.6850-6853.2000, DOI:10.1155/2021/8888641) without distinct catalytic substrate/product quotes for a multi-edge graph.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "DOI:10.1128/JB.182.23.6850-6853.2000",
+            "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+            "supports": "SUPPORT",
+            "snippet": "nucleoside species",
+            "explanation": "Results 3.2/Table 2 identify products of AphA-catalyzed nucleotide dephosphorylation; the new graph represents this supported route."
+          }
+        ],
+        "resolved_date": "2026-12-12",
+        "resolution_note": "Resolved for a representative AphA mechanism by substrate/product experiments and the current taxon-paired P0AE22 reference. This does not establish a single mechanism for SapM, PhoN or every positive isolate."
+      },
+      {
+        "discussion_id": "acid-phosphatase-apha-physiological-role",
+        "prompt": "Determine the contribution of AphA to native nucleotide scavenging and growth relative to CpdB and UshA.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#apha_acid_phosphatase_mechanism"
+        ],
+        "rationale": "Biochemical hydrolysis does not establish a nonredundant nutritional role in vivo. Native metal occupancy and detailed substrate-binding mechanism are also outside this graph.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-12",
+        "evidence": [
+          {
+            "reference": "DOI:10.1016/j.bbapap.2005.08.028",
             "supports": "PARTIAL",
-            "snippet": "the presence of acid phosphatase activity in the culture filtrate of M. tuberculosis was confirmed and a 28-kDa protein possessing this activity was purified and characterized",
-            "explanation": "Existing record-level evidence supports the trait definition and diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme quotes and strain-matched UniProtKB protein accessions needed for a connected causal graph."
+            "snippet": "remains to be clarified",
+            "explanation": "Discussion identifies unresolved physiological significance in the presence of alternative periplasmic nucleotidases."
+          }
+        ]
+      },
+      {
+        "discussion_id": "acid-phosphatase-apha-glucose6p-conflict",
+        "prompt": "Reconcile the UniProt P0AE22 substrate summary with the primary glucose-6-phosphate kinetic result.",
+        "kind": "CURATION_TODO",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#apha_phosphatase_family"
+        ],
+        "rationale": "P0AE22 entry 148 reports no glucose-6-phosphate activity, while the 2006 Table 1 gives low nonzero activity. The graph does not copy the blanket negative; its selected reaction is AMP hydrolysis.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-12",
+        "evidence": [
+          {
+            "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+            "supports": "REFUTE",
+            "snippet": "poor substrates",
+            "explanation": "Table 1 reports glucose-6-P KM 1288 micromolar, kcat 10/s, and catalytic efficiency 7.8e3/M/s."
+          },
+          {
+            "reference": "https://rest.uniprot.org/uniprotkb/P0AE22.json",
+            "supports": "PARTIAL",
+            "explanation": "Reviewed entry 148 function summary conflicts with the primary assay on this substrate; retained as a database assertion, not decisive experimental evidence."
           }
         ]
       }
@@ -231902,6 +231949,182 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (acid-phosphatase-activity-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T23:39:22Z",
+        "curator": "codex",
+        "action": "CURATE_APHA_ACID_PHOSPHATASE_MECHANISM",
+        "changes": "Add one representative bacterial AphA acid-phosphatase mechanism with 7 nodes and 6 evidence-backed relationships: protein family, molecular function, AMP and water inputs, adenosine and inorganic-phosphate outputs, and the enzyme-activity phenotype. Ground the family to InterPro IPR010025 and function to GO0003993; use reviewed P0AE22 entry148/sequence1 as the current E. coli K12 reference after checking the P32697 demerge and excluding its Shigella successor. Keep MG1655 gene source, DH5alpha recombinant host, precursor reference and experimental enzyme distinct. Represent balanced chemical reference forms without claiming measured solution speciation or an independent water-consumption assay. Preserve definition, identifier, hierarchy, canonical M. tuberculosis example and PROPOSED status. Replace the SapM quotation with an inspected abstract excerpt and scope the soil-isolate API ZYM evidence. Resolve the representative graph gap while retaining unresolved native physiological role and the UniProt versus primary glucose-6-phosphate conflict. Fourteen selected source objects and immutable library records verified with publication pending; thirteen exact evidence occurrences checked. No paid research, delegation, human sign-off or status promotion.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "apha_acid_phosphatase_mechanism",
+        "title": "Representative AphA phosphomonoester hydrolysis",
+        "description": "E. coli AphA provides a representative bacterial mechanism; SapM and the soil-isolate assays remain separate phenotype evidence.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Biochemical hydrolysis at pH 6 and 37 \u00b0C with purified recombinant AphA; three independent measurements are not three independent cultures. AMP(2-)+H2O -> adenosine+HPO4(2-) balances reference atoms and charge. No universal metal identity, residue mechanism, native growth benefit or phosphorylation-transfer branch is asserted.",
+        "nodes": [
+          {
+            "node_id": "apha_phosphatase_family",
+            "label": "AphA acid-phosphatase family",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR010025",
+            "gene_symbols": [
+              "aphA"
+            ],
+            "description": "Taxon-agnostic AphA family; the representative evidence concerns the E. coli enzyme, not every acid phosphatase.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P0AE22",
+                "protein_label": "Acid phosphatase AphA",
+                "gene_symbol": "aphA",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-12",
+                "entry_version": 148,
+                "sequence_version": 1,
+                "role": "Reviewed K12 reference for the MG1655 AphA studied by cloning and biochemical assays. The assayed recombinant expression host was DH5alpha(pATac); the 237-residue precursor reference is not an authenticated experimental-stock sequence.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/j.1574-6968.1997.tb10192.x",
+                    "snippet": "cloning and expression experiments",
+                    "notes": "Thaller et al. abstract links the MG1655 chromosomal aphA gene to an acid-phosphatase enzyme; full Methods unavailable."
+                  },
+                  {
+                    "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                    "snippet": "periplasmic extract",
+                    "notes": "Methods 2.1: purified recombinant AphA, expressed in DH5alpha. P32697 has since demerged; P0AE22 is the E. coli successor, whereas P0AE23 is Shigella."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "acid_phosphatase_function",
+            "label": "acid phosphatase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0003993",
+            "description": "Phosphomonoester hydrolysis with an acidic pH optimum. Input/output edges illustrate the assayed AphA/AMP reaction; substrate specificity differs among enzymes."
+          },
+          {
+            "node_id": "apha_amp_dianion",
+            "label": "adenosine 5'-monophosphate(2\u2212)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:456215",
+            "description": "AMP dianion reference form; actual protonation distribution at assay pH 6 was not measured."
+          },
+          {
+            "node_id": "apha_hydrolytic_water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15377",
+            "description": "Hydrolytic reactant inferred from reaction chemistry, not an independently measured solvent-consumption readout."
+          },
+          {
+            "node_id": "apha_adenosine",
+            "label": "adenosine",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:16335"
+          },
+          {
+            "node_id": "apha_hydrogenphosphate",
+            "label": "hydrogenphosphate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:43474",
+            "description": "HPO4(2-) reference form for measured inorganic phosphate; assay speciation was not determined."
+          },
+          {
+            "node_id": "acid_phosphatase_phenotype",
+            "label": "acid phosphatase activity phenotype",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000142",
+            "description": "Organism-level enzyme-activity phenotype, distinct from the GO molecular function."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "apha_phosphatase_family",
+            "predicate": "has function",
+            "predicate_id": "RO:0000085",
+            "object": "acid_phosphatase_function",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "phosphatase activity",
+                "notes": "Methods 2.1\u20132.3 and Results 3.1\u20133.2: the purified recombinant enzyme catalyzes phosphomonoester hydrolysis."
+              }
+            ]
+          },
+          {
+            "subject": "acid_phosphatase_function",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "apha_amp_dianion",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "nucleotide substrates",
+                "notes": "Table 2: 5-prime AMP is a tested substrate at pH 6. The dianion is a curated reference form, not measured speciation."
+              }
+            ]
+          },
+          {
+            "subject": "acid_phosphatase_function",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "apha_hydrolytic_water",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "following hydrolysis",
+                "notes": "Table 2 identifies hydrolytic products. Water participation is the chemical interpretation of hydrolysis, not a separate water assay."
+              }
+            ]
+          },
+          {
+            "subject": "acid_phosphatase_function",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "apha_adenosine",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "Adenosine, Pi",
+                "notes": "Methods 2.2.2 and Table 2: adenosine identified by HPLC with standards and zero-time blanks."
+              }
+            ]
+          },
+          {
+            "subject": "acid_phosphatase_function",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "apha_hydrogenphosphate",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "Adenosine, Pi",
+                "notes": "Methods 2.3 and Table 2: phosphate release accompanies AMP dephosphorylation; HPO4(2-) is the chosen reference form."
+              }
+            ]
+          },
+          {
+            "subject": "acid_phosphatase_function",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "acid_phosphatase_phenotype",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "acidic pH values",
+                "notes": "Acidic assay activity exemplifies the phenotype. This is a representative enzyme mechanism, not a claim of universal AphA dependence."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
