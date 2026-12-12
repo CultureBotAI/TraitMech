@@ -9118,6 +9118,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/anaerobic_oxidation_of_methane.html#aom-native-catalysis-oxygen-source-and-lineage-boundaries"
  },
  {
+  "discussion_id": "anaerobic-respiration-acceptor-and-energy-boundaries",
+  "prompt": "Resolve additional acceptor branches, native electron donors, exact stock identities and organism-specific energy coupling.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Anaerobic respiration",
+  "source_id": "METPO:1000802",
+  "source_file": "anaerobic_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#anaerobic_respiration_denitrification"
+  ],
+  "rationale": "The selected Paracoccus NO/N2O preparations support representative non-oxygen respiratory mechanisms. They do not establish a universal denitrification pathway, oxygen regulation, ATP yield or every alternative acceptor route. Earlier broad nitrate/reductase-umbrella and community-regulatory assertions are replaced by bounded experiments; removal does not establish biological absence. Preserved definition, xref, canonical examples and older overview evidence are historical context rather than newly authenticated claims.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/anaerobic_respiration.html#anaerobic-respiration-acceptor-and-energy-boundaries"
+ },
+ {
   "discussion_id": "aromatic-compound-degradation-causal-graph-source-gap",
   "prompt": "Add multi-step ring-cleavage pathway evidence (e.g. catechol or protocatechuate dioxygenase enzymes, substrates, and products) and a strain-matched canonical example before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
@@ -19618,9 +19637,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 984,
- "total_knowledge_gaps": 639,
- "total_source_entries": 674,
+ "total_discussions": 985,
+ "total_knowledge_gaps": 640,
+ "total_source_entries": 675,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

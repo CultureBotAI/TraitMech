@@ -143105,6 +143105,16 @@
         "reference": "DOI:10.1128/mmbr.61.4.533-616.1997",
         "snippet": "N oxides as terminal electron acceptors",
         "notes": "Denitrification review supports anaerobic respiration using non-oxygen terminal electron acceptors."
+      },
+      {
+        "reference": "DOI:10.1111/j.1432-1033.1989.tb14601.x",
+        "snippet": "ATP synthesis",
+        "notes": "NCIB8944 vesicle assays link NADH-dependent nitric-oxide reduction to coupled ATP formation, with explicit ATP-trapping and inhibitor controls. Whole-system energy conservation does not assign proton pumping to terminal Nor."
+      },
+      {
+        "reference": "DOI:10.1099/mic.0.054148-0",
+        "snippet": "NosZ-deficient strain",
+        "notes": "Insertion and gas-kinetic evidence supports the separate terminal N2O-reducing branch. Strain backgrounds, insertion polarity, absent complementation and current reference identity remain bounded."
       }
     ],
     "canonical_examples": [
@@ -143130,92 +143140,61 @@
     "causal_graphs": [
       {
         "graph_id": "anaerobic_respiration_denitrification",
-        "title": "Anaerobic respiration with nitrogen oxide acceptors",
-        "description": "Evidence-backed causal sketch using denitrification as a representative anaerobic respiratory process.",
+        "title": "Paracoccus non-oxygen reduction and membrane energy conservation",
+        "description": "Separate membrane NO reduction with ATP formation and terminal NosZ-associated N2O reduction, with explicit preparation boundaries.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "This graph uses complete denitrification as one representative branch of anaerobic respiration. The P. denitrificans NosZ example supports only its terminal N2O-reduction step; metal, fumarate, sulfate, and other acceptor routes use different reductases.",
+        "scope_notes": "Carr1989 NCIB8944 inverted membrane vesicles provide NO-to-N2O and ATP-trapping evidence; Bergaust2012 provides separate DSM413/Pd1222-derived cellular insertion and gas phenotypes. These are not one reconstructed preparation. The graph distinguishes the membrane energy-conserving pathway from terminal Nor and NosZ activities and from current Q51705 reference identity. No universal anoxia trigger, complete donor/product balance, fixed ATP yield, isolated Nor proton pump or equivalence of every Paracoccus stock is asserted. Other acceptor and regulatory branches remain OPEN.",
         "nodes": [
           {
             "node_id": "anaerobic_respiration_trait",
             "label": "Anaerobic respiration",
             "node_type": "TRAIT",
             "grounding": "METPO:1000802",
-            "description": "Respiration using terminal electron acceptors other than oxygen."
+            "description": "Broad respiratory trait using non-oxygen acceptors for energy conservation. The selected Paracoccus preparations represent bounded branches, not all anaerobic respiratory pathways."
           },
           {
-            "node_id": "low_oxygen_condition",
-            "label": "anaerobic or microaerophilic condition",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Low-oxygen condition permissive for denitrifying respiration."
-          },
-          {
-            "node_id": "denitrification",
-            "label": "denitrification",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0019333",
-            "description": "Respiratory reduction of nitrogen oxides."
-          },
-          {
-            "node_id": "nitrogen_oxides",
-            "label": "nitrogen oxides",
+            "node_id": "denitrification_nitric_oxide",
+            "label": "nitric oxide",
             "node_type": "CHEMICAL",
-            "description": "Non-oxygen terminal electron acceptors used in denitrification.",
-            "grounding": "CHEBI:35196"
+            "description": "Intermediate detected by electrodes or trapping in the represented preparations. Low abundance at a sampling time does not imply its absence from the pathway.",
+            "grounding": "CHEBI:16480"
           },
           {
-            "node_id": "terminal_electron_acceptor",
-            "label": "terminal electron acceptor",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Electron-accepting role in respiratory bioenergetics.",
-            "grounding": "METPO:1007504"
+            "node_id": "denitrification_nitrous_oxide",
+            "label": "dinitrogen oxide",
+            "node_type": "CHEMICAL",
+            "description": "Nitrous oxide intermediate, whose formation and further consumption are separate measured steps.",
+            "grounding": "CHEBI:17045"
           },
           {
-            "node_id": "energy_conservation",
-            "label": "cellular energy conservation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Bioenergetic output of respiratory electron transport."
+            "node_id": "dinitrogen",
+            "label": "dinitrogen",
+            "node_type": "CHEMICAL",
+            "description": "Terminal nitrogen product measured in culture headspace; no universal rate of release to the atmosphere is asserted.",
+            "grounding": "CHEBI:17997"
           },
           {
-            "node_id": "oxygen_limitation",
-            "label": "oxygen limitation / anoxic transition",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Onset of low-oxygen / anoxic conditions that triggers expression and activity of anaerobic respiratory reductases."
-          },
-          {
-            "node_id": "denitrification_reductases",
-            "label": "denitrification reductases",
+            "node_id": "nor",
+            "label": "NorB/NorC-associated nitric oxide reductase complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Respiratory reductases (e.g., Nar, Nos) that catalyze stepwise reduction of nitrogen oxides during denitrification.",
+            "description": "Membrane-associated machinery implicated by Pd1222-derived norB/norC insertion phenotypes. Separate NCIB8944 vesicles establish the NO-to-N2O product step; they are not an isolated-subunit preparation.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This plural umbrella node groups unrelated Nar, Nir, Nor, and Nos enzyme families, so no single protein-family, activity, or complex term exactly represents it."
+            "grounding_notes": "Source-defined protein or complex. Its molecular activity is a separate node; a species-specific sequence is not the generic identity.",
+            "gene_symbols": [
+              "norB",
+              "norC"
+            ]
           },
           {
-            "node_id": "nitrate_reductase",
-            "label": "respiratory nitrate reductase (NarGHI)",
+            "node_id": "nosz",
+            "label": "nitrous oxide reductase NosZ",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane-bound respiratory nitrate reductase complex that reduces nitrate to nitrite.",
-            "grounding": "GO:0009325"
-          },
-          {
-            "node_id": "nitrate",
-            "label": "nitrate",
-            "node_type": "CHEMICAL",
-            "description": "Oxidized nitrogen oxyanion reduced to nitrite during nitrate respiration.",
-            "grounding": "CHEBI:17632"
-          },
-          {
-            "node_id": "nitrite",
-            "label": "nitrite",
-            "node_type": "CHEMICAL",
-            "description": "Reduced product of nitrate reduction and substrate for subsequent denitrification or DNRA.",
-            "grounding": "CHEBI:16301"
-          },
-          {
-            "node_id": "nitrous_oxide_reductase",
-            "label": "nitrous oxide reductase (NosZ)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Terminal reductase of denitrification reducing nitrous oxide to dinitrogen.",
-            "grounding": "GO:0050304",
+            "description": "NosZ protein class, separate from the terminal molecular activity and from the organism-specific reference example.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Source-defined protein or complex. Its molecular activity is a separate node; a species-specific sequence is not the generic identity.",
+            "gene_symbols": [
+              "nosZ"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:Q51705",
@@ -143227,203 +143206,295 @@
                 "retrieved_on": "2026-12-11",
                 "entry_version": 136,
                 "sequence_version": 1,
-                "role": "NosZ enzyme catalyzing the terminal N2O-to-dinitrogen step in P. denitrificans.",
+                "role": "Species-level NosZ reference for the terminal reductase class implicated by the insertion phenotype. Native citations distinguish NL1B8944, Pd1222 and1657 stocks. PDB1FWX matches the mature reference but its deposited polymer has precursor60G/A and358A/V differences. No exact equivalence to the mutant assay stock or a purified kinetic result for this reference is asserted.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1042/BJ20020782",
-                    "snippet": "N2OR is a multicopper protein which converts N2O into dinitrogen and water.",
-                    "notes": "The primary structural study purified and characterized N2O reductase from P. denitrificans; UniProtKB Q51705 verifies the reviewed NosZ protein and matching taxon."
+                    "reference": "DOI:10.1099/mic.0.054148-0",
+                    "snippet": "NosZ-deficient strain",
+                    "notes": "Figure2 links the nosZ insertion to N2O accumulation. Current Q51705 verifies reviewed PE1 NosZ identity and species; the experiment does not sequence that reference or isolate a nonpolar catalytic lesion."
                   }
                 ]
               }
             ]
           },
           {
-            "node_id": "nitrous_oxide",
-            "label": "nitrous oxide",
-            "node_type": "CHEMICAL",
-            "description": "Denitrification intermediate reduced to dinitrogen by NosZ.",
-            "grounding": "CHEBI:17045"
+            "node_id": "denitrification_nitric_oxide_reduction",
+            "label": "membrane-associated nitric oxide reduction to nitrous oxide",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "NO-to-N2O activity of the represented vesicle and cellular systems. No single isolated Nor subunit, universal donor or direct terminal-enzyme proton pump is implied."
           },
           {
-            "node_id": "dinitrogen",
-            "label": "dinitrogen",
+            "node_id": "denitrification_nitrous_oxide_reductase_activity",
+            "label": "nitrous-oxide reductase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Terminal N2O-to-N2 activity supported by supplied-substrate gas assays and insertion phenotypes. Its ontology reaction is written in the reverse convention; measured biological direction is used here.",
+            "grounding": "GO:0050304"
+          },
+          {
+            "node_id": "denitrification_nosz_insertion",
+            "label": "nosZ insertion in Pd1222-derived cells",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "Pd102.21 nosZ insertion context in Bergaust2012. Insertion polarity and complementation are not resolved by the inspected main data."
+          },
+          {
+            "node_id": "phosphate",
+            "label": "hydrogenphosphate",
             "node_type": "CHEMICAL",
-            "description": "Gaseous end product of complete denitrification.",
-            "grounding": "CHEBI:17997"
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:43474"
+          },
+          {
+            "node_id": "adp",
+            "label": "ADP(3-)",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:456216"
+          },
+          {
+            "node_id": "atp",
+            "label": "ATP(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:30616"
+          },
+          {
+            "node_id": "nadh",
+            "label": "NADH(2-)",
+            "node_type": "CHEMICAL",
+            "description": "Native reference chemical form. Exact assay protonation, intracellular pool size and metabolic flux are not inferred from this identity.",
+            "grounding": "CHEBI:57945"
+          },
+          {
+            "node_id": "paracoccus_nadh_no_energy_branch",
+            "label": "Paracoccus NADH-to-NO membrane energy-conservation branch",
+            "node_type": "PATHWAY",
+            "description": "NCIB8944 inverted membrane-vesicle system couples NADH-dependent NO reduction to ATP formation. This summarizes selected measured inputs and outputs, not a balanced single-enzyme reaction. Added yeast coupling enzymes belong to the assay; terminal Nor is not assigned the entire energy-conserving machinery."
           }
         ],
         "edges": [
           {
-            "subject": "denitrification",
-            "predicate": "occurs in",
-            "object": "low_oxygen_condition",
-            "description": "Denitrification can occur under anaerobic and microaerophilic conditions.",
+            "subject": "nor",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "denitrification_nitric_oxide_reduction",
+            "description": "The NorB/NorC-associated system supports cellular nitric oxide reduction.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mmbr.61.4.533-616.1997",
-                "snippet": "under anaerobic, microaerophilic, and occasionally aerobic conditions",
-                "notes": "Supports low-oxygen context for denitrification."
-              }
-            ],
-            "predicate_id": "biolink:occurs_in"
-          },
-          {
-            "subject": "nitrogen_oxides",
-            "predicate": "acts as",
-            "object": "terminal_electron_acceptor",
-            "description": "Nitrogen oxides serve as terminal electron acceptors.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mmbr.61.4.533-616.1997",
-                "snippet": "N oxides as terminal electron acceptors",
-                "notes": "Supports the terminal electron acceptor role."
+                "reference": "DOI:10.1099/mic.0.054148-0",
+                "snippet": "NOR-deficient strains",
+                "notes": "NorB/NorC insertion strains accumulate NO, with similar phenotypes. This implicates their system without establishing isolated-subunit sufficiency or excluding insertion polarity."
               }
             ]
           },
           {
-            "subject": "denitrification",
-            "predicate": "uses",
-            "object": "nitrogen_oxides",
-            "description": "Denitrification uses nitrogen oxides in respiratory bioenergetics.",
+            "subject": "denitrification_nitric_oxide_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "denitrification_nitric_oxide",
+            "description": "Nitric oxide enters the represented membrane reduction step.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mmbr.61.4.533-616.1997",
-                "snippet": "making use of N oxides",
-                "notes": "Supports nitrogen oxides as denitrification substrates."
+                "reference": "DOI:10.1111/j.1432-1033.1989.tb14601.x",
+                "snippet": "nitric oxide",
+                "notes": "Figure1 follows NO disappearance with several donors; no-vesicle controls lack the reaction. Membrane material is distinct from purified cd1."
               }
             ]
           },
           {
-            "subject": "denitrification",
-            "predicate": "conserves",
-            "object": "energy_conservation",
-            "description": "Denitrification is a respiratory route for energy conservation.",
+            "subject": "denitrification_nitric_oxide_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "denitrification_nitrous_oxide",
+            "description": "The represented membrane reaction forms nitrous oxide.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mmbr.61.4.533-616.1997",
-                "snippet": "distinct means of energy conservation",
-                "notes": "Supports energy conservation via denitrification."
+                "reference": "DOI:10.1111/j.1432-1033.1989.tb14601.x",
+                "snippet": "converted into nitrous oxide",
+                "notes": "Figures2\u20133 and page687 identify N2O by calibrated electrode response and acetylene-sensitive whole-cell consumption, with15% tolerance for2NO:1N2O."
               }
             ]
           },
           {
-            "subject": "anaerobic_respiration_trait",
-            "predicate": "exemplified by",
-            "object": "denitrification",
-            "description": "Denitrification is a representative anaerobic respiratory process.",
+            "subject": "nosz",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "denitrification_nitrous_oxide_reductase_activity",
+            "description": "NosZ-associated machinery supports the terminal reduction step.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mmbr.61.4.533-616.1997",
-                "snippet": "terminal electron acceptors for cellular bioenergetics",
-                "notes": "Supports denitrification as non-oxygen respiratory bioenergetics."
+                "reference": "DOI:10.1099/mic.0.054148-0",
+                "snippet": "lacked a functional",
+                "notes": "The nosZ insertion strain lacks functional terminal reduction and accumulates N2O. This is a cellular genotype\u2013phenotype result, not purified NosZ kinetics."
               }
             ]
           },
           {
-            "subject": "oxygen_limitation",
-            "predicate": "increases activity of",
-            "object": "denitrification_reductases",
-            "description": "Onset of anoxia drives early transcription and activity of denitrification reductases.",
+            "subject": "denitrification_nitrous_oxide_reductase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "denitrification_nitrous_oxide",
+            "description": "Supplied nitrous oxide enters the terminal gas-reduction assay.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-51688-w",
-                "notes": "early transcription of NAR (and sometimes NOS) at the cusp of anoxia; environmental driver activating denitrification reductases."
+                "reference": "DOI:10.1099/mic.0.054148-0",
+                "snippet": "N 2 O reduction",
+                "notes": "Methods and Table3 test supplied N2O and monitor gases after oxygen depletion. Inconsistent initial-series dose reporting is not propagated as an exact condition."
               }
             ]
           },
           {
-            "subject": "nitrate_reductase",
-            "predicate": "catalyzes reduction of",
-            "object": "nitrate",
-            "description": "Respiratory nitrate reductase NarGHI catalyzes the reduction of nitrate to nitrite.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/msystems.00967-23",
-                "notes": "the narGHI nitrate reductase cluster; NarGHI catalyzes nitrate reduction to nitrite, the canonical first step of nitrate respiration."
-              }
-            ]
-          },
-          {
-            "subject": "nitrate_reductase",
-            "predicate": "produces",
-            "object": "nitrite",
-            "description": "Reduction of nitrate by NarGHI yields nitrite.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/msystems.00967-23",
-                "notes": "NarGHI nitrate reductase produces nitrite from nitrate."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "nitrous_oxide_reductase",
-            "predicate": "reduces",
-            "object": "nitrous_oxide",
-            "description": "NosZ reduces nitrous oxide to dinitrogen, the terminal step of complete denitrification.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/msystems.00967-23",
-                "notes": "NosZ reduces N2O to N2; canonical terminal denitrification step."
-              }
-            ],
-            "predicate_id": "METPO:2007802"
-          },
-          {
-            "subject": "nitrous_oxide_reductase",
-            "predicate": "produces",
+            "subject": "denitrification_nitrous_oxide_reductase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
             "object": "dinitrogen",
-            "description": "NosZ-catalyzed reduction of nitrous oxide produces dinitrogen.",
+            "description": "The terminal branch yields dinitrogen.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/msystems.00967-23",
-                "notes": "NosZ reduces N2O to N2; produces dinitrogen as denitrification end product."
+                "reference": "DOI:10.1099/mic.0.054148-0",
+                "snippet": "N 2 production",
+                "notes": "Gas measurements distinguish N2 from N2O; Figure2 shows terminal-product changes with nosZ and maturation-system lesions. Stock backgrounds and assay conditions remain explicit."
               }
-            ],
-            "predicate_id": "METPO:2007800"
+            ]
           },
           {
-            "subject": "nitrate_reductase",
-            "predicate": "example of",
-            "object": "denitrification_reductases",
-            "description": "Respiratory NarGHI is one of the reductase systems used in denitrifying respiration.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/msystems.00967-23",
-                "snippet": "the narGHI nitrate reductase cluster; NarGHI catalyzes nitrate reduction to nitrite, the canonical first step of nitrate respiration.",
-                "notes": "Verified against the free public article text."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "nitrous_oxide_reductase",
-            "predicate": "example of",
-            "object": "denitrification_reductases",
-            "description": "NosZ is the terminal member of the denitrification-reductase set.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mmbr.61.4.533-616.1997",
-                "snippet": "the isolation of the novel enzymes nitric oxide reductase and nitrous oxide reductase",
-                "notes": "Verified against the free public article text."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "denitrification_reductases",
+            "subject": "denitrification_nitrous_oxide_reductase_activity",
             "predicate": "contributes to",
-            "object": "denitrification",
-            "description": "The respiratory reductase ensemble executes the sequential reductions of denitrification.",
+            "predicate_id": "RO:0002326",
+            "object": "anaerobic_respiration_trait",
+            "description": "The terminal N2O-reducing activity contributes to the represented non-oxygen respiratory branch.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mmbr.61.4.533-616.1997",
-                "snippet": "unexpected relationships among denitrification enzymes and respiratory oxygen reductases",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.1099/mic.0.054148-0",
+                "snippet": "complete reduction",
+                "notes": "Completion requires the rest of the cellular pathway. The terminal enzyme alone does not confer complete denitrification."
               }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
+          },
+          {
+            "subject": "denitrification_nosz_insertion",
+            "predicate": "negatively regulates",
+            "predicate_id": "RO:0002212",
+            "object": "denitrification_nitrous_oxide_reductase_activity",
+            "description": "The nosZ insertion impairs terminal N2O reduction under the tested conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.054148-0",
+                "snippet": "final product of denitrification",
+                "notes": "Figure2 records N2O accumulation in Pd102.21. No nonpolar catalytic lesion or universal quantitative effect is claimed."
+              }
+            ]
+          },
+          {
+            "subject": "denitrification_nitric_oxide_reduction",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "paracoccus_nadh_no_energy_branch",
+            "description": "Membrane NO reduction is the acceptor-side step of this measured energy-conservation branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1989.tb14601.x",
+                "snippet": "denitrification",
+                "notes": "Carr1989 distinguishes vesicle NO reduction from purified cd1 chemistry. The whole NADH-dependent membrane system conserves energy; terminal Nor is not thereby identified as the proton pump."
+              }
+            ]
+          },
+          {
+            "subject": "paracoccus_nadh_no_energy_branch",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadh",
+            "description": "NADH supplies electrons to the represented membrane system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1989.tb14601.x",
+                "snippet": "NADH-dependent",
+                "notes": "The vesicle assay uses added NADH. Native intracellular donation routes, membrane transport and complete NAD-pool flux are not established."
+              }
+            ]
+          },
+          {
+            "subject": "paracoccus_nadh_no_energy_branch",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "adp",
+            "description": "ADP supplies the adenylate substrate for ATP formation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1989.tb14601.x",
+                "snippet": "ADP that had",
+                "notes": "Table2 includes added ADP in the ATP-trapping assay. The measured product is inferred through the coupled glucose-6-phosphate readout, not a direct ATP concentration trace."
+              }
+            ]
+          },
+          {
+            "subject": "paracoccus_nadh_no_energy_branch",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "phosphate",
+            "description": "Phosphate supplies the phosphoryl substrate in the energy-conserving preparation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1989.tb14601.x",
+                "snippet": "10 mM Pi/Tris",
+                "notes": "Table2 uses phosphate/Tris buffer with ADP. The reference hydrogenphosphate species does not assert exact assay speciation or a measured membrane phosphate transport mechanism."
+              }
+            ]
+          },
+          {
+            "subject": "paracoccus_nadh_no_energy_branch",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "denitrification_nitric_oxide",
+            "description": "NO is the non-oxygen terminal acceptor in this vesicle branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1989.tb14601.x",
+                "snippet": "nitric oxide",
+                "notes": "NO electrode measurements and separately verified N2O formation establish the selected acceptor step. Nitrate comparator assays are separate and do not establish a complete nitrate-to-N2 balance."
+              }
+            ]
+          },
+          {
+            "subject": "paracoccus_nadh_no_energy_branch",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "denitrification_nitrous_oxide",
+            "description": "The represented NO-reducing branch produces N2O.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1989.tb14601.x",
+                "snippet": "nitrous oxide",
+                "notes": "Product identity uses calibrated electrodes and acetylene-sensitive consumption by cells. Vesicle products and the separate downstream NosZ-containing cells are distinct preparations."
+              }
+            ]
+          },
+          {
+            "subject": "paracoccus_nadh_no_energy_branch",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "atp",
+            "description": "The membrane system conserves energy through ATP formation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1989.tb14601.x",
+                "snippet": "ATP synthesis",
+                "notes": "Table2 measures ATP by glucose-6-phosphate trapping with added yeast hexokinase and a later dehydrogenase readout. Uncoupling controls remove detected ATP while permitting NO reduction. Representative runs from one preparation do not establish universal ATP yields or a terminal-Nor proton pump."
+              }
+            ]
+          },
+          {
+            "subject": "paracoccus_nadh_no_energy_branch",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "anaerobic_respiration_trait",
+            "description": "The measured non-oxygen respiratory branch demonstrates membrane-associated energy conservation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1989.tb14601.x",
+                "snippet": "ATP synthesis",
+                "notes": "NADH-dependent NO reduction and ATP trapping support the energy-conservation criterion. This ex vivo experiment is not an in vivo growth yield or proof that every anaerobic respirer uses the same chain."
+              }
+            ]
           }
         ]
       }
@@ -143540,6 +143611,27 @@
         "action": "REFRESH_SHARED_NOSZ_METADATA",
         "changes": "Refreshed the Q51705 NosZ example from entry version 135 to 136 and retrieval date 2026-12-11 after the shared-accession live audit failed during denitrification curation. Verified native reviewed status, taxon 266 and unchanged sequence version 1 against the retained UniProt object. No graph claim, identity, evidence or REVIEWED status was otherwise changed; full anaerobic-respiration causal review remains pending. Source manifest: research/denitrification-causal-sources-2026-12-11.json.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T00:28:23Z",
+        "curator": "codex",
+        "action": "CURATE_ANAEROBIC_ENERGY_BOUNDARIES",
+        "changes": "Rebuilt the representative anaerobic-respiration graph as fourteen nodes and sixteen edges distinguishing NCIB8944 membrane NO reduction with ATP formation from separate NosZ-associated cellular N2O reduction. Explicit NADH, NO, ADP, phosphate, N2O and ATP links describe selected membrane-system inputs/outputs without claiming a complete stoichiometric reaction or assigning proton pumping to terminal Nor. Retained Q51705 as a checked species-level NosZ reference with explicit stock and deposited-sequence limitations, separate from its GO molecular activity. Added Carr1989 and Bergaust2012 record evidence and an OPEN discussion for additional acceptors, donors, regulation and complete energy balances. Preserved definition, hierarchy, xref, canonical context, REVIEWED status, prior graph ID and histories. Carr Table2 was newly visually inspected; its coupled ATP-trapping assay and representative runs from one vesicle preparation do not establish universal yields. Earlier full/partial source assessments and current selected-passage checks remain distinct. Thirteen original sources have verified local objects, metadata and pending publication receipts. The first private reused-snippet finding and its repair are retained. No paid research or independent scientific sign-off is claimed.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "anaerobic-respiration-acceptor-and-energy-boundaries",
+        "status": "OPEN",
+        "kind": "KNOWLEDGE_GAP",
+        "posed_by": "codex",
+        "posed_date": "2026-12-12",
+        "prompt": "Resolve additional acceptor branches, native electron donors, exact stock identities and organism-specific energy coupling.",
+        "rationale": "The selected Paracoccus NO/N2O preparations support representative non-oxygen respiratory mechanisms. They do not establish a universal denitrification pathway, oxygen regulation, ATP yield or every alternative acceptor route. Earlier broad nitrate/reductase-umbrella and community-regulatory assertions are replaced by bounded experiments; removal does not establish biological absence. Preserved definition, xref, canonical examples and older overview evidence are historical context rather than newly authenticated claims.",
+        "attaches_to": [
+          "causal_graphs#anaerobic_respiration_denitrification"
+        ]
       }
     ]
   },

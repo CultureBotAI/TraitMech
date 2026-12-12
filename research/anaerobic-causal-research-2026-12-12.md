@@ -1,0 +1,19 @@
+# Anaerobic respiration: membrane energy conservation and terminal reduction
+
+The representative Paracoccus graph distinguishes an energy-conserving membrane system from its terminal reductase activities. It contains 14 nodes and 16 edges, with explicit evidence on every edge. The broad trait identity, REVIEWED mapping status, canonical context and graph identifier remain unchanged.
+
+Carr and Ferguson's [1989 primary study](https://doi.org/10.1111/j.1432-1033.1989.tb14601.x) supports NADH-dependent NO reduction and ATP formation in NCIB8944 membrane vesicles. Separate product experiments identify N2O. Table 2 measures ATP through glucose-6-phosphate trapping with added yeast hexokinase, followed by a dehydrogenase readout. Those coupling enzymes are assay reagents. Uncoupling removes detected ATP while allowing NO reduction. The reported runs come from one vesicle preparation; they do not establish a universal ATP yield or locate proton pumping at terminal Nor.
+
+The graph therefore assigns NADH, NO, ADP and phosphate inputs, and N2O and ATP outputs, to the measured membrane pathway. This is a summary of selected system inputs and outputs, not a balanced single-enzyme reaction. Terminal NO reduction is represented separately as part of that pathway.
+
+[Bergaust and colleagues' 2012 study](https://doi.org/10.1099/mic.0.054148-0) supplies distinct cellular gas and insertion phenotypes for NorB/NorC-associated NO reduction and NosZ-associated N2O reduction. DSM413 wild type, Pd1222-derived mutants and Carr's vesicle preparation remain separate experimental contexts. The nosZ insertion impairs terminal reduction, but the inspected study does not resolve insertion polarity or complementation. The activity and protein class occupy separate nodes.
+
+[Q51705](https://www.uniprot.org/uniprotkb/Q51705/entry) is retained as a reviewed species-level NosZ reference, not an authenticated sequence of the mutant preparation. Native citations distinguish NL1B8944, Pd1222 and 1657 stocks. The earlier comparison with [PDB 1FWX](https://www.rcsb.org/structure/1FWX) remains explicitly bounded: its mature reference matches, while its deposited polymer differs at two precursor positions. The full structural paper was not acquired or newly assessed.
+
+The existing full and partial source assessments are reused with their original scope. This pass additionally reread selected native passages and identity objects and visually inspected the complete Carr PDF page containing Table 2 (PDF page 3, printed page 685). Nineteen selected excerpt occurrences were verified against original-source text after Unicode and whitespace normalization. Nine native identity objects support the selected activity, seven chemicals and current protein reference. The first private repeated-excerpt finding and its repaired draft are retained.
+
+Thirteen original source objects, library metadata hashes and publication receipts were verified. Licensed originals remain private. Local imports are durable, but Drive publication remains pending; this report does not claim successful sharing. Earlier CBORG budget failures are retained. No paid research or delegation was used.
+
+Other electron acceptors and donors, upstream reductases, regulation, complete energy and redox balances, and exact strain-matched Nor references remain OPEN. Replacing the former generic scaffold does not establish absence of its other mechanisms. The historical canonical examples and overview citation were preserved and are not newly validated by these two primary studies.
+
+The accompanying source manifest records the target hash, original-source hashes, reuse provenance, source-specific assessment limits, excerpt verification and both history layers. Maintained validation and regeneration, source-commit QC and a separate structured author self-review accompany the change. Self-review is not independent scientific sign-off.
