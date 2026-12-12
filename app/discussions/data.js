@@ -10771,6 +10771,44 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/oxidative_phosphorylation.html#oxphos-construct-coupling-and-alternative-chain-boundaries"
  },
  {
+  "discussion_id": "oxygenic-psi-independent-route",
+  "prompt": "Resolve the electron-transfer route supporting PSI-independent oxygenic photoautotrophy.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "oxygenic photosynthesis",
+  "source_id": "traitmech:000034",
+  "source_file": "oxygenic_photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#oxygenic_photosynthesis_water_splitting"
+  ],
+  "rationale": "Ludwiczak 2026 supports an engineered/evolved phenotype with background-dependent FusA substitutions and an incompletely segregated ndhB disruption. Reverse NDH-1 transfer, oxidase allocation and FusA/LmbP molecular effects remain proposed. Resolve direction-specific flux, co-mutation dependence and supplementary construct/segregation evidence before adding an alternative mechanistic graph; natural occurrence remains open.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/oxygenic_photosynthesis.html#oxygenic-psi-independent-route"
+ },
+ {
+  "discussion_id": "oxygenic-d1-processing-source-limits",
+  "prompt": "Extend the bounded D1-processing branch with original assay and construct evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "oxygenic photosynthesis",
+  "source_id": "traitmech:000034",
+  "source_file": "oxygenic_photosynthesis.yaml",
+  "attaches_to": [
+   "causal_graphs#oxygenic_photosynthesis_water_splitting"
+  ],
+  "rationale": "The inspected 1994/2004 native abstracts support genetic/immunoblot and isolated-PSII dependencies. Full Methods/figures, exact D1 isoform/stock, detection limits, direct cleavage kinetics and temporal assembly order were not inspected because selected full-text routes failed. Preserve the distinction between isolated PSII and mutant membranes; Psb27 association alone is not a demonstrated causal step.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/oxygenic_photosynthesis.html#oxygenic-d1-processing-source-limits"
+ },
+ {
   "discussion_id": "perchlorate-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level perchlorate respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -20098,9 +20136,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1009,
- "total_knowledge_gaps": 664,
- "total_source_entries": 694,
+ "total_discussions": 1011,
+ "total_knowledge_gaps": 666,
+ "total_source_entries": 695,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
