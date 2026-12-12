@@ -10630,6 +10630,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/photoferrotrophy.html#photoferrotrophy-protein-example-gap"
  },
  {
+  "discussion_id": "propionate-cycle-energy-and-stock-boundaries",
+  "prompt": "Resolve complete strain-matched propionate-cycle flux, energy coupling and alternative routes beyond the supported transfer chemistry and culture products.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "propionic acid fermentation",
+  "source_id": "traitmech:000029",
+  "source_file": "propionic_acid_fermentation.yaml",
+  "attaches_to": [
+   "causal_graphs#propionic_acid_fermentation_propionate"
+  ],
+  "rationale": "Primary enzyme reconstitution stops at malate and contains contamination-limited omission assays. Modern culture acids do not measure every intermediate, CO2 or ATP, while the Hall structure and current 12S reference retain accession/sequence differences. Additional primary enzyme, genetic and flux evidence is needed before restoring a complete cycle or fixed energy yield.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/propionic_acid_fermentation.html#propionate-cycle-energy-and-stock-boundaries"
+ },
+ {
   "discussion_id": "respiration-of-sulfur-compounds-causal-graph-source-gap",
   "prompt": "Extend the experimentally supported branch to native electron transport, energy conservation, soluble sulfur intermediates and directly measured product balance; assess other taxa and sulfur substrates separately.",
   "kind": "KNOWLEDGE_GAP",
@@ -19694,9 +19713,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 988,
- "total_knowledge_gaps": 643,
- "total_source_entries": 675,
+ "total_discussions": 989,
+ "total_knowledge_gaps": 644,
+ "total_source_entries": 676,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

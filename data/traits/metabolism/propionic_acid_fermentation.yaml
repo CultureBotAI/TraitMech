@@ -22,6 +22,46 @@ evidence:
 - reference: DOI:10.3389/fmicb.2021.703525
   notes: Review of fermentative energy conservation supports propionate formation
     as a redox-balancing, energy-conserving fermentation route.
+- reference: DOI:10.1093/emboj/cdg244
+  snippet: 12S hexameric core
+  notes: Hall (2003) characterizes a recombinant 524-residue 12S component and its
+    substrate-bound crystal structure. Current Q8GBW6 links the study, while historical
+    accession wording and sequence differences remain unresolved. Isolated 12S is
+    distinct from the complete biotin-carrier/5S/12S complex; no culture flux or direct
+    ATP yield is measured.
+- reference: DOI:10.1128/jb.87.1.171-187.1964
+  snippet: CoA transferase
+  notes: Allen (1964) fractionates enzymes from historical P. shermanii 52W and measures
+    coupled transfer reactions and partial-cycle reconstitution. Unequal purity and
+    cross-contamination limit component-omission interpretation. NADH detection, ATP-consuming
+    initiation and proposed physiological ATP conservation are separate; this is not
+    a complete measured energy balance.
+- reference: DOI:10.1111/1462-2920.15532
+  snippet: lactate was consumed
+  notes: Dank (2021) quantifies lactate, propionate and acetate in DSM 20271 cultures.
+    Anaerobic lactate consumption and acid accumulation are distinct from later acid
+    consumption with low oxygen supply. Biomass calibration and theoretical ATP calculations
+    do not establish a direct cellular ATP balance.
+- reference: DOI:10.1128/msystems.00615-24
+  snippet: propionate and acetate
+  notes: Loivamaa (2024) independently measures organic acids in DSM 20271 cultures
+    under nitrogen-sparged and controlled aerobic conditions. Anaerobic acid accumulation
+    supports the represented culture branch. Transcript and surface-protein changes,
+    tentative pathway diagrams and other-strain growth tests do not establish each
+    catalytic step or whole-pathway flux.
+- reference: DOI:10.1128/jb.175.17.5301-5308.1993
+  snippet: partial reaction
+  notes: Thornton (1993) measures recombinant 12S transfer to biotinylated 1.3S and
+    reconstitutes overall activity with 5S. Partial and overall assays are distinct;
+    the reported 604-residue L04196 protein differs from the later 524-residue reference.
+    Neither exact construct equality nor whole-cell fermentation flux is established.
+- reference: DOI:10.1073/pnas.47.3.289
+  snippet: carboxyl transfer
+  notes: Wood (1961) measures reversible methylmalonyl-CoA/pyruvate transfer in enriched
+    P. shermanii 52W preparations. Substrate/product analysis supports the reaction,
+    with separate coupled NADH detection and ATP-dependent analytical steps. Neighboring
+    papers on printed 289/303 are excluded; preparation purity and stereochemistry
+    remain bounded.
 canonical_examples:
 - taxon_id: NCBITaxon:1744
   taxon_label: Propionibacterium freudenreichii
@@ -29,243 +69,353 @@ canonical_examples:
   reference: PMID:21620505
 - taxon_id: NCBITaxon:1752
   taxon_label: Propionibacterium freudenreichii subsp. shermanii
-  note: Source organism for structural and substrate-bound characterization of the
-    methylmalonyl-CoA transcarboxylase 12S component.
+  note: Hall (2003) uses the P. shermanii 12S component for recombinant structural
+    characterization. Current Q8GBW6 is a linked 524-residue reference, not proof
+    of complete historical construct identity or identity to Allen (1964) strain 52W
+    or the modern DSM 20271 culture stock.
   reference: DOI:10.1093/emboj/cdg244
 causal_graphs:
 - graph_id: propionic_acid_fermentation_propionate
-  title: Propionic acid fermentation produces propionate via the Wood-Werkman pathway
-  description: Evidence-backed causal sketch linking methylmalonyl-CoA-pathway catabolism
-    of sugars or lactate to propionate, acetate, and CO2.
+  title: Propionibacterial transcarboxylation, CoA transfer and culture products
+  description: Separate protein component, complete enzyme and balanced transfer activities,
+    connected to bounded lactate-fed culture evidence.
   scope_status: MECHANISTIC
-  scope_notes: Represents the Wood-Werkman reaction sequence and its biotin-dependent
-    transcarboxylation step; the exemplar is explicitly one component of the three-subunit
-    transcarboxylase, not the complete complex.
+  scope_notes: Wood (1961) and Allen (1964) historical P. shermanii 52W enzyme mixtures,
+    Thornton (1993) reconstitution, Hall (2003) recombinant 12S and modern DSM 20271
+    cultures are separate evidence objects. Current Q8GBW6 is a source-linked component
+    reference, without complete construct or stock alignment. The partial reconstitution
+    lacks steps needed to close the cycle; coupled NADH detection and ATP-consuming
+    initiation do not measure whole-pathway ATP production. The CoA transfer retains
+    CoA on succinyl-CoA, and transcarboxylation transfers a carboxyl group without
+    direct free CO2 release. Native chemical charge and broad methylmalonyl stereochemistry
+    do not establish exact assay speciation. Culture acid measurements support occurrence,
+    while complete flux, additional routes, energy coupling and historical sequence
+    differences remain OPEN. Prior definition, mapping status and overview evidence
+    are preserved as context.
   nodes:
   - node_id: propionic_acid_fermentation_trait
     label: propionic acid fermentation
     node_type: TRAIT
     grounding: traitmech:000029
-    description: Fermentation producing propionate via the Wood-Werkman pathway.
-  - node_id: fermentation_process
-    label: fermentation
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0006113
-    description: ATP-yielding catabolism with organic terminal acceptors.
-  - node_id: propionate
-    label: propionate
-    node_type: CHEMICAL
-    description: Reduced end product characteristic of propionibacteria.
-    grounding: CHEBI:17272
-  - node_id: wood_werkman_cycle
-    label: Wood-Werkman cycle
-    node_type: PATHWAY
-    description: Methylmalonyl-CoA cycle; predominant propionate-forming route in
-      propionibacteria.
+    description: Propionate-producing fermentation, represented by separately bounded
+      propionibacterial transfer chemistry and lactate-fed culture measurements.
   - node_id: pyruvate
     label: pyruvate
     node_type: CHEMICAL
-    description: Central glycolytic intermediate feeding the Wood-Werkman cycle.
     grounding: CHEBI:15361
+    description: Reference chemical form for the selected reaction or culture measurement.
+      Identity does not establish exact assay protonation, transport or intracellular
+      flux.
   - node_id: oxaloacetate
-    label: oxaloacetate
+    label: oxaloacetate(2-)
     node_type: CHEMICAL
-    description: Formed by biotin-dependent carboxylation of pyruvate.
     grounding: CHEBI:16452
-  - node_id: malate
-    label: malate
-    node_type: CHEMICAL
-    description: Reduction product of oxaloacetate in the reductive branch.
-  - node_id: fumarate
-    label: fumarate
-    node_type: CHEMICAL
-    description: Dehydration product of malate in the Wood-Werkman route.
-    grounding: CHEBI:29806
-  - node_id: succinate
-    label: succinate
-    node_type: CHEMICAL
-    description: Reduction product of fumarate en route to propionate.
-  - node_id: succinyl_coa
-    label: succinyl-CoA
-    node_type: CHEMICAL
-    description: Intermediate formed from succinate before rearrangement.
+    description: Reference chemical form for the selected reaction or culture measurement.
+      Identity does not establish exact assay protonation, transport or intracellular
+      flux.
   - node_id: methylmalonyl_coa
-    label: methylmalonyl-CoA
+    label: methylmalonyl-CoA(5-)
     node_type: CHEMICAL
-    description: Intermediate rearranged toward propionyl-CoA.
+    grounding: CHEBI:59916
+    description: Reference chemical form for the selected reaction or culture measurement.
+      Identity does not establish exact assay protonation, transport or intracellular
+      flux. The broad stereochemical identity avoids assigning historical isomers
+      (a)/(b) to an unverified modern R/S designation. Thornton (1993) independently
+      reports S activity in its partial assay; this node does not assert that both
+      isomers are enzyme substrates.
   - node_id: propionyl_coa
-    label: propionyl-CoA
+    label: propionyl-CoA(4-)
     node_type: CHEMICAL
-    description: Immediate CoA-thioester precursor of propionate.
-    grounding: CHEBI:15539
+    grounding: CHEBI:57392
+    description: Reference chemical form for the selected reaction or culture measurement.
+      Identity does not establish exact assay protonation, transport or intracellular
+      flux.
+  - node_id: succinate
+    label: succinate(2-)
+    node_type: CHEMICAL
+    grounding: CHEBI:30031
+    description: Reference chemical form for the selected reaction or culture measurement.
+      Identity does not establish exact assay protonation, transport or intracellular
+      flux.
+  - node_id: succinyl_coa
+    label: succinyl-CoA(5-)
+    node_type: CHEMICAL
+    grounding: CHEBI:57292
+    description: Reference chemical form for the selected reaction or culture measurement.
+      Identity does not establish exact assay protonation, transport or intracellular
+      flux.
+  - node_id: propionate
+    label: propionate
+    node_type: CHEMICAL
+    grounding: CHEBI:17272
+    description: Reference chemical form for the selected reaction or culture measurement.
+      Identity does not establish exact assay protonation, transport or intracellular
+      flux.
+  - node_id: lactate
+    label: (S)-lactate
+    node_type: CHEMICAL
+    grounding: CHEBI:16651
+    description: Reference chemical form for the selected reaction or culture measurement.
+      Identity does not establish exact assay protonation, transport or intracellular
+      flux. L-lactate is the supplied substrate; reported HPLC measurements do not
+      independently establish chiral separation of every metabolite.
+  - node_id: acetate
+    label: acetate
+    node_type: CHEMICAL
+    grounding: CHEBI:30089
+    description: Reference chemical form for the selected reaction or culture measurement.
+      Identity does not establish exact assay protonation, transport or intracellular
+      flux.
   - node_id: mmc_carboxytransferase
-    label: methylmalonyl-CoA carboxytransferase
+    label: methylmalonyl-oxaloacetate transcarboxylase 12S subunit
     node_type: GENE_OR_PROTEIN
-    description: Biotin-dependent transcarboxylase converting pyruvate to oxaloacetate.
-    grounding: GO:0047154
+    description: Taxon-agnostic 12S catalytic core component, distinct from the complete
+      transcarboxylase and its molecular function. No GO activity identifier is used
+      as a protein-family identity.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The primary structure and current Q8GBW6 identify the 12S component.
+      No independently verified exact taxon-agnostic family term is imposed; GO:0047154
+      identifies the separate whole-complex activity.
     protein_examples:
     - uniprot_id: UniProtKB:Q8GBW6
       protein_label: Methylmalonyl-CoA carboxyltransferase 12S subunit
       taxon_id: NCBITaxon:1752
       taxon_label: Propionibacterium freudenreichii subsp. shermanii
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 98
+      retrieved_on: '2026-12-12'
+      entry_version: 99
       sequence_version: 4
-      role: Forms the substrate-binding 12S component of the three-subunit transcarboxylase
-        that couples methylmalonyl-CoA decarboxylation to pyruvate carboxylation.
+      role: Reviewed 524-residue 12S component reference linked to the Hall (2003)
+        structure. Current AJ535715/CAD59919.1 metadata differs from the Hall PS535715
+        wording; the linked older L04196 report has 604 residues. No full historical
+        construct or deposited-polymer alignment is asserted. The hexameric core transfers
+        carboxyl groups to the biotin carrier within the complete complex, rather
+        than alone executing pyruvate carboxylation.
       evidence:
       - reference: DOI:10.1093/emboj/cdg244
-        snippet: TC 12S bound to its MMCoA substrate
-        notes: The primary structural study used the P. shermanii 12S component and
-          resolved methylmalonyl-CoA binding; UniProtKB Q8GBW6 verifies the reviewed
-          component identity and source taxon.
-  - node_id: biotin
-    label: biotin
-    node_type: CHEMICAL
-    description: Cofactor required by the carboxytransferase step.
-  - node_id: acetate
-    label: acetate
-    node_type: CHEMICAL
-    description: Co-product of propionic acid fermentation.
+        snippet: TC 12S bound
+        notes: The primary study resolves the substrate-bound 12S core from a recombinant
+          E. coli JM109 preparation. Native Q8GBW6 links the study and current sequence
+          reference; structure binding does not identify the exact historical stock
+          of every biochemical experiment.
+  - node_id: methylmalonyl_oxaloacetate_transcarboxylase_complex
+    label: methylmalonyl-oxaloacetate transcarboxylase complex
+    node_type: GENE_OR_PROTEIN
+    description: Complete microbial transcarboxylase containing 12S, 5S and biotinylated
+      1.3S components. It couples two carboxyl transfers; this label does not assert
+      a newly measured assembly stoichiometry or a historical stock-to-sequence match.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Primary enzyme reconstitution and structural context support
+      the complete complex label. No exact cellular-component identifier has been
+      independently authenticated; the molecular-function term remains on a separate
+      activity node.
+  - node_id: methylmalonyl_coa_carboxytransferase_activity
+    label: methylmalonyl-CoA carboxytransferase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0047154
+    description: Complete methylmalonyl-CoA/pyruvate transfer yielding propionyl-CoA/oxaloacetate.
+      Bound biotin shuttles carboxyl groups within the complex; free CO2, free CoA
+      and ATP are not assigned as direct outputs.
+  - node_id: propionate_coa_transferase_activity
+    label: propionyl-CoA:succinate CoA-transferase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0043821
+    description: Reversible transfer between propionyl-CoA plus succinate and succinyl-CoA
+      plus propionate, represented in the propionate-producing direction. ATP and
+      other reagents in coupled detection or initiation systems are not direct substrates
+      of this transfer.
+  - node_id: lactate_to_propionate_acetate_culture
+    label: anaerobic lactate utilization with propionate and acetate production
+    node_type: PATHWAY
+    description: Net DSM 20271 culture behavior measured by extracellular organic-acid
+      analysis under the specified anaerobic conditions. This is separate from historical
+      enzyme reconstitution, recombinant crystallography and oxygen-supported acid
+      consumption.
   edges:
-  - subject: propionic_acid_fermentation_trait
-    predicate: participates in
-    object: fermentation_process
-    description: Propionic acid fermentation is a class of fermentation metabolism.
+  - subject: mmc_carboxytransferase
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: methylmalonyl_oxaloacetate_transcarboxylase_complex
+    description: The 12S core is a component of the complete transcarboxylase.
     evidence:
-    - reference: DOI:10.3389/fmicb.2021.703525
-      snippet: fermentation is defined as an anaerobic bacterial redox process of
-        an organic substrate leading to different products
-      notes: Energy-conservation review supports propionate formation as a redox-balancing
-        fermentation route.
-    predicate_id: biolink:participates_in
-  - subject: propionic_acid_fermentation_trait
-    predicate: produces
+    - reference: DOI:10.1128/jb.175.17.5301-5308.1993
+      snippet: central 12S subunit
+      notes: Thornton (1993) measures the partial carboxyl transfer by isolated 12S
+        and reconstitutes overall activity with authentic 5S and biotinylated 1.3S.
+        Historical 604-residue and current 524-residue sequence references remain
+        distinct.
+  - subject: methylmalonyl_oxaloacetate_transcarboxylase_complex
+    predicate: enables
+    predicate_id: RO:0002327
+    object: methylmalonyl_coa_carboxytransferase_activity
+    description: The complete enzyme supports coupled carboxyl transfer.
+    evidence:
+    - reference: DOI:10.1128/jb.175.17.5301-5308.1993
+      snippet: overall reaction
+      notes: Reconstitution with 12S, 5S and 1.3S supports the complete transfer,
+        monitored through oxaloacetate-dependent NADH detection. Isolated 12S alone
+        supports only its partial reaction; no native-organism genetic necessity or
+        full fermentative flux is inferred.
+  - subject: methylmalonyl_coa_carboxytransferase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: methylmalonyl_coa
+    description: Methylmalonyl-CoA supplies the transferred carboxyl group.
+    evidence:
+    - reference: DOI:10.1073/pnas.47.3.289
+      snippet: methylmalonyl CoA
+      notes: Printed 290 reaction 1 and the substrate/product analysis on 299–300
+        support the transfer. The broad chemical identity avoids assigning the historical
+        natural/unnatural stereoisomers to a modern R/S designation; it does not assert
+        that both forms react.
+  - subject: methylmalonyl_coa_carboxytransferase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: pyruvate
+    description: Pyruvate accepts the transferred carboxyl group.
+    evidence:
+    - reference: DOI:10.1073/pnas.47.3.289
+      snippet: CoA and pyruvate
+      notes: Printed 290 reaction 1 and the assays on 294–296 identify pyruvate as
+        an input. Malate dehydrogenase and NADH supply a separate readout; different
+        endpoint and continuous protocols must not be combined into a cellular rate.
+  - subject: methylmalonyl_coa_carboxytransferase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: propionyl_coa
+    description: Carboxyl transfer yields propionyl-CoA.
+    evidence:
+    - reference: DOI:10.1073/pnas.47.3.289
+      snippet: propionyl CoA
+      notes: The reversible transfer retains the CoA thioester. Table 4 determines
+        substrate/product changes through separate analytical reactions, including
+        an ATP-dependent propionyl carboxylase readout; that ATP is not a transcarboxylase
+        substrate or output.
+  - subject: methylmalonyl_coa_carboxytransferase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: oxaloacetate
+    description: The transfer reaction yields oxaloacetate.
+    evidence:
+    - reference: DOI:10.1073/pnas.47.3.289
+      snippet: formation of oxaloacetate
+      notes: Oxaloacetate is detected through added malate dehydrogenase and NADH
+        oxidation or endpoint product analysis. Spontaneous keto-acid breakdown and
+        preparation contamination are addressed by distinct controls; this is not
+        a whole-cell flux measurement.
+  - subject: methylmalonyl_coa_carboxytransferase_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: propionic_acid_fermentation_trait
+    description: Transcarboxylation supports the represented propionate-forming route.
+    evidence:
+    - reference: DOI:10.1128/jb.87.1.171-187.1964
+      snippet: partial reconstitution
+      notes: The reconstituted system converts succinate and pyruvate to propionate
+        and malate with NADH oxidation. It lacks the fumarase and fumarate-reduction
+        steps needed to close the cycle and does not establish a complete energy yield.
+  - subject: propionate_coa_transferase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: propionyl_coa
+    description: Propionyl-CoA donates CoA in the selected forward transfer.
+    evidence:
+    - reference: DOI:10.1128/jb.87.1.171-187.1964
+      snippet: propionyl-CoA
+      notes: Printed 177 reaction 1 identifies the donor. The preparation also accepts
+        other acyl donors; no universal exclusivity is inferred.
+  - subject: propionate_coa_transferase_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: succinate
+    description: Succinate accepts CoA in the selected forward transfer.
+    evidence:
+    - reference: DOI:10.1128/jb.87.1.171-187.1964
+      snippet: propionyl-CoA + succinate
+      notes: The forward assay combines succinate and propionyl-CoA and couples downstream
+        enzymes to NADH detection. These assay components are not all direct CoA-transferase
+        substrates.
+  - subject: propionate_coa_transferase_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: succinyl_coa
+    description: The selected transfer forms succinyl-CoA.
+    evidence:
+    - reference: DOI:10.1128/jb.87.1.171-187.1964
+      snippet: succinyl-CoA + propionate
+      notes: Printed 177 reaction 1 retains CoA on the succinyl product. Free CoA,
+        ATP hydrolysis and bicarbonate in other coupled assays are not part of this
+        direct reference reaction.
+  - subject: propionate_coa_transferase_activity
+    predicate: has output
+    predicate_id: RO:0002234
     object: propionate
-    description: Propionate is the characteristic end product of the pathway.
+    description: The selected forward reaction releases propionate.
     evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: substrates such as glucose, glycerol or lactic acid are converted into
-        propionic acid
-      notes: Classical-fermentation review describes propionic acid fermentation via
-        the Wood-Werkman pathway in propionibacteria.
-    predicate_id: METPO:2007800
-  - subject: propionic_acid_fermentation_trait
-    predicate: has major pathway
-    object: wood_werkman_cycle
-    description: The Wood-Werkman methylmalonyl-CoA cycle is the predominant propionate-forming
+    - reference: DOI:10.1128/jb.87.1.171-187.1964
+      snippet: propionate is formed
+      notes: Coupled forward and reverse assays support assigned transfer chemistry.
+        Separate modern cultures quantify extracellular propionate; no direct mass-spectrometric
+        enzyme-product assay is claimed here.
+  - subject: propionate_coa_transferase_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: propionic_acid_fermentation_trait
+    description: The CoA-transfer activity supports propionate formation in the represented
       route.
     evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: In Propionibacterium spp., the predominant route is the Wood-Werkman
-        pathway
-      notes: Wood-Werkman cycle described as the predominant propionate-forming route
-        in Propionibacterium and Acidipropionibacterium.
-  - subject: pyruvate
-    predicate: causally upstream of
-    object: oxaloacetate
-    description: Pyruvate is carboxylated to oxaloacetate in a biotin-dependent reaction.
+    - reference: DOI:10.1128/jb.87.1.171-187.1964
+      snippet: cyclic pathway
+      notes: Historical 52W enzyme reconstitution supplies biochemical evidence separately
+        from DSM 20271 culture products. Approximately 56 percent transferase purity
+        and probable acetyl-kinase contamination qualify quantitative and omission
+        interpretations.
+  - subject: lactate_to_propionate_acetate_culture
+    predicate: has input
+    predicate_id: RO:0002233
+    object: lactate
+    description: The selected anaerobic cultures consume lactate.
     evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: pyruvate is converted to oxaloacetate in a biotin-dependent carboxyl
-        transfer reaction
-      notes: Pyruvate is carboxylated to oxaloacetate by methylmalonyl-CoA carboxytransferase
-        in a biotin-dependent reaction.
-  - subject: biotin
-    predicate: cofactor for
-    object: mmc_carboxytransferase
-    description: The transcarboxylation step is biotin-dependent.
-    evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: biotin-dependent carboxyl transfer reaction catalyzed by methylmalonyl-CoA
-        carboxytransferase
-      notes: The transcarboxylation converting pyruvate to oxaloacetate is explicitly
-        described as biotin-dependent.
-  - subject: oxaloacetate
-    predicate: causally upstream of
-    object: malate
-    description: Oxaloacetate is reduced to malate in the reductive branch.
-    evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: Oxaloacetate is then reduced to malate
-      notes: Oxaloacetate is reduced to malate in the reductive branch leading toward
-        succinate.
-  - subject: malate
-    predicate: causally upstream of
-    object: fumarate
-    description: Malate is dehydrated to fumarate.
-    evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: reduced to malate, dehydrated to fumarate
-      notes: Malate is dehydrated to fumarate in the Wood-Werkman route.
-  - subject: fumarate
-    predicate: causally upstream of
-    object: succinate
-    description: Fumarate is reduced to succinate.
-    evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: dehydrated to fumarate and reduced to succinate
-      notes: Fumarate is reduced to succinate en route to propionate formation.
-  - subject: succinyl_coa
-    predicate: causally upstream of
-    object: methylmalonyl_coa
-    description: The pathway proceeds through succinyl-CoA and methylmalonyl-CoA intermediates.
-    evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: Succinate is converted to succinyl-CoA by succinyl-CoA synthetase and
-        rearranged via a vitamin B12-dependent methylmalonyl-CoA mutase to methylmalonyl-CoA
-      notes: The pathway proceeds through succinyl-CoA and methylmalonyl-CoA intermediates
-        during propionate formation.
-  - subject: propionyl_coa
-    predicate: causally upstream of
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: lactate was consumed
+      notes: DSM 20271 is cultured in YEL with L-lactate at controlled 30 °C and pH
+        7. HPLC measures extracellular metabolites; no complete intracellular carbon
+        flux or exact cell-energy balance is established.
+  - subject: lactate_to_propionate_acetate_culture
+    predicate: has output
+    predicate_id: RO:0002234
     object: propionate
-    description: Propionyl-CoA is converted to propionate by a CoA-transferase.
+    description: Propionate accumulates during the represented anaerobic cultivation.
     evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: propionyl-CoA is converted to propionic acid with the release of CoA
-        by a CoA-transferase
-      notes: Propionyl-CoA is finally converted to propionic acid or propionate by
-        a CoA-transferase.
-  - subject: propionic_acid_fermentation_trait
-    predicate: has byproduct
+    - reference: DOI:10.1128/msystems.00615-24
+      snippet: propionate and acetate
+      notes: Results text and Figure 2 captions report extracellular acid accumulation
+        under nitrogen-sparged conditions. Controlled aerobic cultures show different
+        time-dependent behavior; low or undetectable concentrations are not proof
+        of zero synthesis flux.
+  - subject: lactate_to_propionate_acetate_culture
+    predicate: has output
+    predicate_id: RO:0002234
     object: acetate
-    description: The fermentation produces propionate with acetate as a co-product.
+    description: Acetate accumulates alongside propionate in the selected cultures.
     evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: accompanied by acetic acid and CO2 formation
-      notes: The fermentation is defined as producing propionic acid with acetate
-        as a co-product.
-  - subject: pyruvate
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: propionate:acetate ratio
+      notes: The anaerobic culture measurements report both acids. Their ratio depends
+        on conditions; theoretical ATP calculations and inferred carbon-dioxide loss
+        are not promoted to measured outputs of this branch.
+  - subject: lactate_to_propionate_acetate_culture
     predicate: contributes to
-    object: wood_werkman_cycle
-    description: Pyruvate carboxylation initiates the Wood-Werkman cycle.
-    evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: 'It starts from pyruvate, generated via glycolysis, which can follow
-        two alternative routes: Carboxylation to oxaloacetate: this initiates the
-        Wood–Werkman cycle and leads to propionic acid'
-      notes: Verified against the public PMC full text.
     predicate_id: RO:0002326
-  - subject: succinate
-    predicate: causally upstream of
-    object: succinyl_coa
-    description: The propionate pathway converts succinate through succinyl-CoA.
+    object: propionic_acid_fermentation_trait
+    description: The measured culture products express propionate-producing fermentation.
     evidence:
-    - reference: DOI:10.1186/s12864-016-3367-x
-      snippet: Succinate is then converted into succinyl-CoA, methyl malonyl CoA,
-        propanoyl CoA and propionate by specific enzymes
-      notes: Verified against the open article full text.
-  - subject: mmc_carboxytransferase
-    predicate: catalyzes conversion of
-    object: pyruvate
-    description: Methylmalonyl-CoA carboxytransferase catalyzes the pyruvate-to-oxaloacetate
-      entry reaction.
-    evidence:
-    - reference: DOI:10.3390/molecules31020333
-      snippet: pyruvate is converted to oxaloacetate in a biotin-dependent carboxyl
-        transfer reaction catalyzed by methylmalonyl-CoA carboxytransferase
-      notes: Verified against the public PMC full text.
+    - reference: DOI:10.1128/msystems.00615-24
+      snippet: Under anaerobic conditions
+      notes: The DSM 20271 culture observations are distinct from the historical 52W
+        biochemical preparation, Hall recombinant 12S, other-strain bottle tests and
+        transcript-based pathway hypotheses. No complete causal pathway is inferred
+        from expression alone.
 curation_history:
 - timestamp: '2026-08-23T09:02:00Z'
   curator: codex
@@ -360,3 +510,37 @@ curation_history:
     (Cycle 2 Stage 5 remediation of F-DEF-SRC-PROPIONIC-FERM-012 in group G-C2S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS,
     issue #1995).'
   llm_assisted: true
+- timestamp: '2026-12-12T03:29:50Z'
+  curator: codex
+  action: CURATE_PROPIONATE_TRANSFER_AND_CULTURE_BOUNDARIES
+  changes: 'Rebuilt the propionate-fermentation graph with fifteen nodes and sixteen
+    edges separating the 12S component, complete transcarboxylase, two balanced transfer
+    activities and independently measured lactate-fed culture products. Retained Q8GBW6
+    as a source-linked 12S reference with historical accession, sequence and stock
+    limits. Corrected free-CoA and energy conflations: CoA remains on succinyl-CoA,
+    and transcarboxylation transfers a carboxyl group without direct free-CO2 release.
+    Coupled NADH detection, ATP-consuming initiation, incomplete cycle reconstitution
+    and modern extracellular-acid measurements remain distinct. Added six primary-evidence
+    entries, qualified one canonical note and opened a discussion for full cycle,
+    energy and strain alignment. Corrected the single GO:0047154 mapping row from
+    protein to molecular function, preserving label-only component/complex identities.
+    Preserved definition, hierarchy, REVIEWED status, graph ID, older evidence and
+    history. Nineteen original sources and twenty-three selected excerpt occurrences
+    were verified, with pending library publication explicitly retained. No paid research
+    or independent scientific sign-off is claimed.'
+  llm_assisted: true
+discussions:
+- discussion_id: propionate-cycle-energy-and-stock-boundaries
+  status: OPEN
+  kind: KNOWLEDGE_GAP
+  posed_by: codex
+  posed_date: '2026-12-12'
+  prompt: Resolve complete strain-matched propionate-cycle flux, energy coupling and
+    alternative routes beyond the supported transfer chemistry and culture products.
+  rationale: Primary enzyme reconstitution stops at malate and contains contamination-limited
+    omission assays. Modern culture acids do not measure every intermediate, CO2 or
+    ATP, while the Hall structure and current 12S reference retain accession/sequence
+    differences. Additional primary enzyme, genetic and flux evidence is needed before
+    restoring a complete cycle or fixed energy yield.
+  attaches_to:
+  - causal_graphs#propionic_acid_fermentation_propionate
