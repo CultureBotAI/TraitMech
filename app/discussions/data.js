@@ -10748,6 +10748,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/selenate_respiration.html#selenate-native-donor-coupling-and-example-gap"
  },
  {
+  "discussion_id": "slp-construct-flux-and-alternative-route-boundaries",
+  "prompt": "Resolve exact construct correspondences, in vivo ATP flux and additional microbial SLP routes beyond the two supported local transfers.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Substrate-level phosphorylation",
+  "source_id": "METPO:1000804",
+  "source_file": "substrate_level_phosphorylation.yaml",
+  "attaches_to": [
+   "causal_graphs#substrate_level_phosphorylation_direct_atp"
+  ],
+  "rationale": "The selected evidence distinguishes purified tagged YbcF, archaeal crude-extract chemistry and E. coli gene-deletion ATP pools. Exact historical sequence alignments, complete metabolic energy balances, additional kinase routes and the HSC5 ArcC biochemical mechanism require separate primary evidence. Source-specific figure and supplementary access limits remain explicit.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/substrate_level_phosphorylation.html#slp-construct-flux-and-alternative-route-boundaries"
+ },
+ {
   "discussion_id": "sulfur-oxidation-unresolved-native-pathway-coupling",
   "prompt": "Resolve native sulfur transfer, transport and energy coupling without treating genetic contribution or a proposed model as direct intermediate evidence.",
   "kind": "KNOWLEDGE_GAP",
@@ -19713,9 +19732,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 989,
- "total_knowledge_gaps": 644,
- "total_source_entries": 676,
+ "total_discussions": 990,
+ "total_knowledge_gaps": 645,
+ "total_source_entries": 677,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
