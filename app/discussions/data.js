@@ -9080,6 +9080,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/acetone_butanol_ethanol_fermentation.html#abe-enzyme-flux-and-culture-access-boundaries"
  },
  {
+  "discussion_id": "aerobic-oxidase-construct-and-energy-boundaries",
+  "prompt": "Resolve additional organism-matched terminal oxidases, exact constructs and direct cellular energy yields.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "Aerobic respiration",
+  "source_id": "METPO:1000801",
+  "source_file": "aerobic_respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#aerobic_respiration_terminal_oxidase"
+  ],
+  "rationale": "The supported bo3 core does not exhaust aerobic respiratory mechanisms. A bacterial cytochrome-c-oxidase complex requires an appropriate protein-class identity and verified source/stock correspondence; the checked thirteen-subunit GO term and P08306 abstract pairing do not resolve this. Exact bo3 subunit references, historical tagged-construct alignments, measured proton/ATP ratios and intact-cell ATP flux remain separate questions. Source-specific unread figure pixels, supplements and raw data remain explicitly bounded.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/aerobic_respiration.html#aerobic-oxidase-construct-and-energy-boundaries"
+ },
+ {
   "discussion_id": "anaerobic-ammonium-oxidation-xref-gap",
   "prompt": "Resolve an exact external ontology class for anaerobic ammonium oxidation before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19751,9 +19770,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 991,
- "total_knowledge_gaps": 646,
- "total_source_entries": 678,
+ "total_discussions": 992,
+ "total_knowledge_gaps": 647,
+ "total_source_entries": 679,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
