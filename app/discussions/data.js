@@ -18744,6 +18744,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/phenylalanine_arylamidase_activity.html#phenylalanine-arylamidase-activity-causal-graph-source-gap"
  },
  {
+  "discussion_id": "photoautotrophic-compartment-and-energy-limits",
+  "prompt": "Resolve organism-matched energy/carbon flux and native carboxysome regulation while preserving alternative photoautotrophic realizations.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photoautotrophic",
+  "source_id": "METPO:1000656",
+  "source_file": "photoautotrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#photoautotrophic_cyanobacterial_carbon_fixation"
+  ],
+  "rationale": "The selected studies concern distinct organisms and assays. Reverse NDH-1 flux in engineered PSI-less cells remains proposed; CsoSCA allostery was measured in a truncated recombinant protein, not native growth; the PCC7942 CA experiment is available as an inspected primary abstract with original full-paper access failures retained. B5ILN4 demerged to deleted A0ACD6B9N8, so no active UniProt CsoSCA example is claimed. The previous quantified oxygenase-suppression claim, combined ATP/NADPH chemical, whole-cycle Rubisco catalysis and direct cycle-to-biomass output are replaced. Incident-light emission grounding and overbroad IPR033966 enzyme identity are removed locally. The previous Chlorobaculum example is outside the currently inspected physiological evidence, not asserted incapable of photoautotrophy. Anoxygenic alternatives and matched in-vivo transport/CA/carboxylation budgets remain outside this representative graph.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photoautotrophic.html#photoautotrophic-compartment-and-energy-limits"
+ },
+ {
   "discussion_id": "photoheterotrophic-matched-native-energy-carbon-flux",
   "prompt": "Resolve native energy-to-carbon coupling without merging reaction-center and retinal-pump systems.",
   "kind": "KNOWLEDGE_GAP",
@@ -20271,9 +20290,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1018,
- "total_knowledge_gaps": 673,
- "total_source_entries": 700,
+ "total_discussions": 1019,
+ "total_knowledge_gaps": 674,
+ "total_source_entries": 701,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
