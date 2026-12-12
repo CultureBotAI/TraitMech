@@ -10808,7 +10808,7 @@ window.searchData = [
   "discussion_id": "photoferrotrophy-protein-example-gap",
   "prompt": "Resolve a live, audit-clean UniProt protein example for a taxon-specific photoferrotrophy branch.",
   "kind": "CURATION_TODO",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Other discussion",
   "source_name": "photoferrotrophy",
   "source_id": "traitmech:000193",
@@ -10820,6 +10820,25 @@ window.searchData = [
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/metabolism/photoferrotrophy.html#photoferrotrophy-protein-example-gap"
+ },
+ {
+  "discussion_id": "photoferrotrophy-pio-handoff-and-energy-budget",
+  "prompt": "Resolve PioA-to-PioC electron transfer, PioA processing/assembly and native photoferrotrophic energy/carbon budgets.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photoferrotrophy",
+  "source_id": "traitmech:000193",
+  "source_file": "photoferrotrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#photoferrotrophy_light_feii_oxidation"
+  ],
+  "rationale": "The selected studies support processing, PioAB-dependent FeII oxidation and PioC reaction-center donation in distinct assays. Direct PioA/PioC transfer, the processing protease, native assembly chronology, the reason for 2007/2019 PioB activity differences and quantitative cell budgets remain unmeasured or unresolved. A predicted conduit model and single-turnover redox equilibration cannot close these gaps.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/photoferrotrophy.html#photoferrotrophy-pio-handoff-and-energy-budget"
  },
  {
   "discussion_id": "propionate-cycle-energy-and-stock-boundaries",
@@ -20039,8 +20058,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1006,
- "total_knowledge_gaps": 661,
+ "total_discussions": 1007,
+ "total_knowledge_gaps": 662,
  "total_source_entries": 693,
  "kinds": [
   "CONTROVERSY",

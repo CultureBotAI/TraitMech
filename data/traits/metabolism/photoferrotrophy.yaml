@@ -2,7 +2,7 @@ identifier: traitmech:000193
 label: photoferrotrophy
 definition: A metabolism in which anoxygenic phototrophs use light energy to oxidize
   Fe(II) as an electron donor for carbon fixation and biomass formation.
-definition_source: DOI:10.3389/fmicb.2014.00713
+definition_source: DOI:10.1128/mBio.02668-19
 trait_category: METABOLISM
 term_kind: CLASS
 mapping_status: PROPOSED
@@ -17,19 +17,20 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: DOI:10.3389/fmicb.2017.00323
 evidence:
-- reference: DOI:10.3389/fmicb.2014.00713
-  snippet: photoferrotrophic bacteria use light as energy and Fe(II) as an electron
-    source for carbon fixation and biomass formation
-  notes: Walter et al. directly describe the defining light-powered Fe(II)-donor physiology
-    of photoferrotrophic bacteria.
-- reference: DOI:10.3389/fmicb.2017.00323
-  snippet: reduced iron [Fe(II)] as an electron donor
-  notes: Camacho et al. review Fe(II) as the inorganic electron donor used by photoferrotrophs
-    during anoxygenic photosynthesis.
 - reference: DOI:10.1128/JB.00776-06
-  snippet: that is necessary for phototrophic Fe(II) oxidation
-  notes: Jiao & Newman discovered the R. palustris TIE-1 pio operon and showed that
-    it is necessary for phototrophic Fe(II) oxidation.
+  snippet: reductive CO(2) fixation
+  notes: Complete primary abstract defines light-dependent ferrous-iron donor physiology
+    and supports the native TIE-1 canonical example.
+- reference: DOI:10.1128/mBio.02668-19
+  snippet: carbon dioxide (CO2) fixation using the energy of light
+  notes: Primary article introduction provides definition context; its main experiments
+    separately establish PioAC processing, association and bounded redox/phenotype
+    evidence.
+- reference: DOI:10.1128/JB.00843-13
+  snippet: can reduce the reaction centers of membrane suspensions
+  notes: Publisher abstract and extracted main text support a distinct PioC step.
+    Original PDF, figure pixels, supplements and raw data remain unavailable for this
+    source.
 canonical_examples:
 - taxon_id: NCBITaxon:395960
   taxon_label: Rhodopseudomonas palustris TIE-1
@@ -37,135 +38,401 @@ canonical_examples:
   reference: DOI:10.1128/JB.00776-06
 causal_graphs:
 - graph_id: photoferrotrophy_light_feii_oxidation
-  title: Photoferrotrophy couples light to Fe(II) oxidation
-  description: Evidence-backed causal sketch linking light, Fe(II) oxidation, photosynthetic
-    electron transport, and carbon fixation in photoferrotrophic metabolism.
-  scope_status: NONMECHANISTIC
-  scope_notes: The graph captures the shared light, Fe(II)-donor, Fe(III) product,
-    and carbon-fixation processes. It stays process-level because lineage-specific
-    PioABC, FoxEYZ, and Cyc2 branches do not yet have a reviewed or audit-verifiable
-    exact UniProt protein example for this TraitRecord.
+  title: TIE-1 PioAB iron oxidation and PioC reaction-center donation
+  description: A representative mechanism separating native protein processing and
+    FeII-growth genetics, purified alkaline PioAC redox capacity, and PioC/cytochrome
+    c2 membrane photochemistry.
+  scope_status: MECHANISTIC
+  scope_notes: 'TIE-1-specific branch. Assay contexts are not one reconstituted pathway:
+    PioA-to-PioC transfer remains proposed, PioC redox relaxation is not catalytic
+    turnover, and the PioAC/PioB topology is not an experimental structure. The2007/2019
+    PioB activity difference is retained. The PioC example uses the existing experimentally
+    linked structure route; no reviewed status or proteome is invented. No universal
+    lineage mechanism, ferric mineral yield, complete atom/charge budget, carbon flux,
+    photon/ATP ratio or NAD(P)H budget is claimed.'
   nodes:
   - node_id: photoferrotrophy_trait
     label: photoferrotrophy
     node_type: TRAIT
+    description: Light-supported Fe(II)-donor carbon-fixing metabolism; the mechanism
+      below is a representative TIE-1 branch.
     grounding: traitmech:000193
-    description: Anoxygenic photosynthetic Fe(II)-oxidizing metabolism.
-  - node_id: light
-    label: light
+  - node_id: photoferro_light
+    label: illumination
     node_type: ENVIRONMENTAL_FACTOR
-    grounding: PATO:0001717
-    description: Energy source for anoxygenic phototrophic Fe(II) oxidation.
-  - node_id: ferrous_iron
-    label: ferrous iron
+    description: Illumination used in the native growth and separate membrane photochemistry
+      assays; no photon yield or universal light optimum.
+  - node_id: photoferro_assayed_feii
+    label: assayed ferrous-iron donor pool
     node_type: CHEMICAL
-    grounding: CHEBI:29033
-    description: Fe(II), the electron-donor substrate.
-  - node_id: ferric_iron
-    label: ferric iron
-    node_type: CHEMICAL
-    grounding: CHEBI:29034
-    description: Fe(III), the oxidized iron product.
-  - node_id: photosynthetic_electron_transport
-    label: photosynthetic electron transport
-    node_type: PATHWAY
-    grounding: GO:0009767
-    description: Light-driven electron-transport chain powered by photochemical reaction
-      centers.
-  - node_id: carbon_fixation
-    label: carbon fixation
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0015977
-    description: Inorganic carbon assimilation into organic compounds.
-  - node_id: carbon_dioxide
+    description: 'Operational Fe(II) pool: FeII/NTA in the 2019 pH 7 cell assay, FeCl2/bicarbonate
+      in 2014 cells, and alkaline FeCl2 in purified-PioAC spectroscopy. These preparations
+      are distinguished on edges; no common free-ion activity, ferric mineral phase
+      or stoichiometric product yield is asserted.'
+  - node_id: photoferro_co2
     label: carbon dioxide
     node_type: CHEMICAL
+    description: Inorganic carbon substrate of photoferrotrophic assimilation; the
+      selected source does not measure intracellular CO2/bicarbonate speciation.
     grounding: CHEBI:16526
-    description: Inorganic carbon source fixed by photoferrotrophs.
-  - node_id: biomass
-    label: biomass
-    node_type: CHEMICAL
-    grounding: METPO:1007501
-    description: Cell material formed from fixed carbon.
+  - node_id: photoferro_carbon_fixation
+    label: carbon fixation
+    node_type: BIOLOGICAL_PROCESS
+    description: Incorporation of inorganic carbon into organic compounds; no specific
+      cycle or measured carbon flux is assigned.
+    grounding: GO:0015977
+  - node_id: photoferro_growth
+    label: TIE-1 photoferrotrophic growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Native light-supported growth with Fe(II) as electron donor, distinguished
+      from washed-cell FeII depletion and reconstituted membrane assays.
+  - node_id: photoferro_pioa_precursor
+    label: PioA precursor
+    node_type: GENE_OR_PROTEIN
+    description: Full 540-aa TIE-1 reference PioA precedes observed C-terminal processing;
+      native full-length precursor accumulation was not detected. A1EBT2 identifies
+      the source sequence but is not a qualifying protein example.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Named source-defined protein or proteoform, not a gene or operon
+      node. No exact whole-protein/complex term was selected from the native protein
+      metadata and maintained mapping; broader HiPIP, cytochrome or porin families
+      are not substituted. UniProt identities belong only in examples.
+    gene_symbols:
+    - pioA
+    operon: pioABC
+  - node_id: photoferro_pioa_processing
+    label: PioA N-terminal processing
+    node_type: BIOLOGICAL_PROCESS
+    description: Edman sequencing of native-host His-tagged PioAC locates Val242/Ala243
+      cleavage. Protease identity, exact timing relative to heme attachment and native
+      assembly kinetics are unresolved.
+  - node_id: photoferro_pioac
+    label: processed heme-bound PioAC
+    node_type: GENE_OR_PROTEIN
+    description: Approximately 34-kDa C-terminal heme protein. Native-host processing/association
+      and recombinant E. coli redox experiments are distinct contexts; the deleted
+      200-aa extension is not absolutely required for FeII growth.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Named source-defined protein or proteoform, not a gene or operon
+      node. No exact whole-protein/complex term was selected from the native protein
+      metadata and maintained mapping; broader HiPIP, cytochrome or porin families
+      are not substituted. UniProt identities belong only in examples.
+    gene_symbols:
+    - pioA
+    operon: pioABC
+  - node_id: photoferro_piob
+    label: PioB
+    node_type: GENE_OR_PROTEIN
+    description: Porin component associated with PioAC in TIE-1 membrane fractions.
+      No atomic structure or experimentally fixed subunit stoichiometry is claimed.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Named source-defined protein or proteoform, not a gene or operon
+      node. No exact whole-protein/complex term was selected from the native protein
+      metadata and maintained mapping; broader HiPIP, cytochrome or porin families
+      are not substituted. UniProt identities belong only in examples.
+    gene_symbols:
+    - pioB
+    operon: pioABC
+  - node_id: photoferro_pioacb
+    label: PioAC-PioB membrane complex
+    node_type: GENE_OR_PROTEIN
+    description: Associated processed PioAC and PioB identified by fractionation,
+      immunoblotting and MS. Heat-dependent SDS migration is not native complex mass
+      or stoichiometry; RaptorX topology is predictive.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Named source-defined protein or proteoform, not a gene or operon
+      node. No exact whole-protein/complex term was selected from the native protein
+      metadata and maintained mapping; broader HiPIP, cytochrome or porin families
+      are not substituted. UniProt identities belong only in examples.
+    gene_symbols:
+    - pioA
+    - pioB
+    operon: pioABC
+  - node_id: photoferro_native_feii_oxidation
+    label: TIE-1 Fe(II) oxidation
+    node_type: BIOLOGICAL_PROCESS
+    description: Native washed-cell FeII depletion in the 2019 illuminated anaerobic
+      pH 7 HEPES/NaCl assay with 1 mM Fe(II) and 5 mM NTA. No isolated-enzyme turnover
+      or exact ferric product speciation follows.
+  - node_id: photoferro_pioac_acceptance
+    label: PioAC electron acceptance from Fe(II)
+    node_type: MOLECULAR_FUNCTION
+    description: Spectral reduction of purified recombinant heme-bound PioAC by FeII
+      chloride only at pH 9-10. Finite heme reduction is distinct from steady-state
+      pH 7 catalysis or an oxygen-dependent ferroxidase reaction.
+  - node_id: photoferro_pioc
+    label: PioC
+    node_type: GENE_OR_PROTEIN
+    description: High-potential 4Fe-4S electron-transfer protein with a source-specific
+      reaction-center role. Generic HiPIP annotations do not establish that role in
+      every family member.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Named source-defined protein or proteoform, not a gene or operon
+      node. No exact whole-protein/complex term was selected from the native protein
+      metadata and maintained mapping; broader HiPIP, cytochrome or porin families
+      are not substituted. UniProt identities belong only in examples.
+    gene_symbols:
+    - pioC
+    operon: pioABC
+    protein_examples:
+    - uniprot_id: UniProtKB:A1EBT4
+      protein_label: PioC
+      gene_symbol: pioC
+      taxon_id: NCBITaxon:395960
+      taxon_label: Rhodopseudomonas palustris (strain TIE-1)
+      entry_status: UNREVIEWED
+      experimental_structure: PDB:6XYV
+      retrieved_on: '2026-12-12'
+      entry_version: 111
+      sequence_version: 1
+      role: Native 94-aa TIE-1 precursor reference. The 54-aa NMR fragment maps to
+        residues 41-94 and was produced in E. coli BL21(DE3) with a thioredoxin/His/thrombin
+        construct and FeS-assembly support, then purified tag-free. Native UniProt
+        links NMR 6XYV to the structural DOI and reports protein-level evidence. The
+        functional study used separately purified recombinant PioC and TIE-1 membranes;
+        this is not a native cleavage-site measurement or whole-cell flux proof.
+      evidence:
+      - reference: DOI:10.1128/JB.00843-13
+        snippet: can reduce the reaction centers of membrane suspensions
+        notes: 'Publisher HTML complete abstract and extracted main Methods/Results:
+          PioC-dependent light-coupled reaction-center reduction; ascorbate and myxothiazol
+          membrane assays are distinct from FeII-fed growth.'
+      - reference: DOI:10.1111/febs.15615
+        snippet: the full set of NMR restraints
+        notes: Original PDF p. 3010 database statement and Figures 2/4 identify 6XYV
+          as the full-restraint NMR ensemble; pp. 3017-3018 describe recombinant construct/purification.
+          Native UniProt directly links this DOI to 6XYV chain A 41-94. Structure
+          supports identity, while Bird 2014 supports the functional role.
+  - node_id: photoferro_pioc_rc_reduction
+    label: PioC-mediated reaction-center rereduction
+    node_type: MOLECULAR_FUNCTION
+    description: Rereduction of the photooxidized primary donor in TIE-1 membrane
+      fragments by purified PioC under reducing assay conditions; observed relaxation
+      reflects equilibration, not intrinsic transfer rate.
+  - node_id: photoferro_cytochrome_c2
+    label: cytochrome c2
+    node_type: GENE_OR_PROTEIN
+    description: TIE-1 CycA protein; deletion/complementation establishes phototrophic
+      growth dependence on acetate/H2, while purified-protein assays show reaction-center
+      reduction. FeII-growth failure of the cycA mutant was explicitly inconclusive.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Named source-defined protein or proteoform, not a gene or operon
+      node. No exact whole-protein/complex term was selected from the native protein
+      metadata and maintained mapping; broader HiPIP, cytochrome or porin families
+      are not substituted. UniProt identities belong only in examples.
+    gene_symbols:
+    - cycA
+  - node_id: photoferro_c2_rc_reduction
+    label: cytochrome c2-mediated reaction-center rereduction
+    node_type: MOLECULAR_FUNCTION
+    description: Purified native cytochrome c2 reduces the photooxidized reaction
+      center and supports cyclic photosynthetic electron flow; it is distinct from
+      PioC acquisition of electrons associated with photoferrotrophy.
+  - node_id: photoferro_rc_photochemistry
+    label: TIE-1 reaction-center photochemistry
+    node_type: BIOLOGICAL_PROCESS
+    description: Light-driven primary-donor photooxidation and donor-dependent rereduction.
+      PioC and cytochrome c2 enter this process through distinct tested activities;
+      the complete upstream FeII-to-PioC handoff is unresolved.
   edges:
-  - subject: photoferrotrophy_trait
-    predicate: has energy source
-    object: light
-    description: Photoferrotrophy uses light as the metabolism's energy source.
+  - subject: photoferro_pioa_processing
+    predicate: has input
+    predicate_id: RO:0002233
+    object: photoferro_pioa_precursor
+    description: PioA undergoes N-terminal processing.
     evidence:
-    - reference: DOI:10.3389/fmicb.2014.00713
-      snippet: photoferrotrophic bacteria use light as energy
-      notes: Verified against the open Frontiers primary article full text.
-    predicate_id: METPO:2007807
-  - subject: photoferrotrophy_trait
-    predicate: has electron donor
-    object: ferrous_iron
-    description: Fe(II) is the electron donor for photoferrotrophy.
+    - reference: DOI:10.1128/mBio.02668-19
+      snippet: identified Ala243 as the N-terminal residue
+      notes: 'Results s2.3/Figure 3: native-host tagged protein Edman sequencing;
+        full 540-aa precursor is sequence context, not an accumulated native intermediate.'
+  - subject: photoferro_pioa_processing
+    predicate: has output
+    predicate_id: RO:0002234
+    object: photoferro_pioac
+    description: Processing yields the observed C-terminal heme-bound protein.
     evidence:
-    - reference: DOI:10.3389/fmicb.2017.00323
-      snippet: reduced iron [Fe(II)] as an electron donor
-      notes: Supports Fe(II) as the inorganic electron donor for anoxygenic photoferrotrophy.
-    predicate_id: METPO:2007701
-  - subject: light
+    - reference: DOI:10.1128/mBio.02668-19
+      snippet: identified Ala243 as the N-terminal residue
+      notes: Figure 3 and native fractions establish a processed approximately 34-kDa
+        form; no unidentified protease or kinetic order is asserted.
+  - subject: photoferro_pioac
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: photoferro_pioacb
+    description: The named protein is a component of the membrane-associated complex.
+    evidence:
+    - reference: DOI:10.1128/mBio.02668-19
+      snippet: complex is composed of holo-PioAC
+      notes: Results s2.2/Figure 1 and Figure 5 component association; the sentence
+        explicitly names PioB as the other component. No fixed atomic geometry or
+        stoichiometry is assigned.
+  - subject: photoferro_piob
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: photoferro_pioacb
+    description: The named protein is a component of the membrane-associated complex.
+    evidence:
+    - reference: DOI:10.1128/mBio.02668-19
+      snippet: complex is composed of holo-PioAC
+      notes: Results s2.2/Figure 1 and Figure 5 component association; the sentence
+        explicitly names PioB as the other component. No fixed atomic geometry or
+        stoichiometry is assigned.
+  - subject: photoferro_pioacb
     predicate: enables
-    object: photosynthetic_electron_transport
-    description: Light powers the photosynthetic electron flow in photoferrotrophic
-      metabolism.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2014.00713
-      snippet: photoferrotrophic bacteria use light as energy
-      notes: Supports light as the energetic input for the photoferrotrophic electron-transport
-        chain.
     predicate_id: RO:0002327
-  - subject: ferrous_iron
-    predicate: feeds electrons into
-    object: photosynthetic_electron_transport
-    description: Fe(II) supplies electrons to anoxygenic photosynthetic electron transport
-      in photoferrotrophs.
+    object: photoferro_native_feii_oxidation
+    description: PioAC/PioB membrane association supports the selected native oxidation
+      phenotype.
     evidence:
-    - reference: DOI:10.3389/fmicb.2014.00713
-      snippet: Fe(II) as an electron source for carbon fixation and biomass formation
-      notes: Supports ferrous iron as the electron source feeding photoferrotrophic
-        carbon fixation.
-    predicate_id: METPO:2007402
-  - subject: ferrous_iron
-    predicate: oxidized to
-    object: ferric_iron
-    description: Photoferrotrophy oxidizes Fe(II) to Fe(III).
+    - reference: DOI:10.1128/mBio.02668-19
+      snippet: cannot oxidize Fe(II) in cell suspension assays
+      notes: 'Results s2.5/Figure 5: delta-pioB retains soluble PioAC but loses activity
+        in the 2019 assay. This differs from partial activity in the 2007 abstract;
+        no universal absolute PioB requirement is inferred.'
+    - reference: DOI:10.1128/JB.00776-06
+      snippet: only partial loss of Fe(II) oxidation activity
+      notes: Complete 2007 abstract reports partial loss for individual pioB or pioC
+        deletions. Preserve the context difference; its cause is unresolved.
+  - subject: photoferro_native_feii_oxidation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: photoferro_assayed_feii
+    description: The native oxidation assay consumes the operational ferrous pool.
+    evidence:
+    - reference: DOI:10.1128/mBio.02668-19
+      snippet: cannot oxidize Fe(II) in cell suspension assays
+      notes: 'Main Methods: illuminated anaerobic washed-cell assay,1 mM Fe(II)/5
+        mM NTA, pH 7. Ferrozine tracks FeII depletion, not exact ferric speciation.'
+  - subject: photoferro_pioac
+    predicate: enables
+    predicate_id: RO:0002327
+    object: photoferro_pioac_acceptance
+    description: Processed holo-PioAC accepts electrons in the purified-protein assay.
+    evidence:
+    - reference: DOI:10.1128/mBio.02668-19
+      snippet: accept electrons from Fe(II)
+      notes: 'Results s2.4/Figure 4: recombinant E. coli-produced purified protein
+        is reduced by FeII only at pH 9-10; not evidence of steady-state pH 7 turnover.'
+  - subject: photoferro_pioac_acceptance
+    predicate: has input
+    predicate_id: RO:0002233
+    object: photoferro_assayed_feii
+    description: The purified redox assay uses FeII chloride as reductant.
+    evidence:
+    - reference: DOI:10.1128/mBio.02668-19
+      snippet: accept electrons from Fe(II)
+      notes: Figure 4 chemical context is alkaline FeII chloride, distinct from native
+        FeII/NTA assays. No oxygen-dependent ferroxidase equation is assigned.
+  - subject: photoferro_native_feii_oxidation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: photoferro_growth
+    description: FeII oxidation supplies donor metabolism for photoferrotrophic growth.
     evidence:
     - reference: DOI:10.1128/JB.00776-06
-      snippet: phototrophic Fe(II) oxidation in Rhodopseudomonas palustris TIE-1
-      notes: Supports Fe(II) oxidation by the model R. palustris TIE-1 photoferrotrophy
-        system.
-    predicate_id: METPO:2007405
-  - subject: photosynthetic_electron_transport
+      snippet: loss of Fe(II) oxidation activity and growth on Fe(II)
+      notes: 'Complete abstract: pioABC deletion removes both readouts and complementation
+        restores the attributable phenotype. This is physiological/genetic support,
+        not a reconstituted downstream electron-transfer sequence.'
+  - subject: photoferro_growth
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: photoferrotrophy_trait
+    description: Native light-supported FeII-donor growth realizes this trait.
+    evidence:
+    - reference: DOI:10.1128/JB.00776-06
+      snippet: loss of Fe(II) oxidation activity and growth on Fe(II)
+      notes: TIE-1 exemplar from the complete primary abstract. Other lineages need
+        their own mechanisms; no global PioABC sufficiency.
+  - subject: photoferro_light
     predicate: enables
-    object: carbon_fixation
-    description: Light-driven electron transport supports carbon fixation in photoferrotrophic
-      metabolism.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2014.00713
-      snippet: Fe(II) as an electron source for carbon fixation
-      notes: Supports electron flow from Fe(II) into photoferrotrophic carbon fixation.
     predicate_id: RO:0002327
-  - subject: carbon_dioxide
-    predicate: fixed during
-    object: carbon_fixation
-    description: Photoferrotrophs assimilate inorganic carbon by carbon fixation.
+    object: photoferro_rc_photochemistry
+    description: Illumination drives reaction-center photochemistry.
     evidence:
-    - reference: DOI:10.3389/fmicb.2017.00323
-      snippet: inorganic carbon is fixed into organic matter
-      notes: Supports carbon fixation during photoferrotrophic anoxygenic photosynthesis.
-  - subject: carbon_fixation
-    predicate: has output
-    object: biomass
-    description: Carbon fixed during photoferrotrophy supports biomass formation.
+    - reference: DOI:10.1128/JB.00843-13
+      snippet: in a light-dependent manner
+      notes: Complete publisher abstract and extracted EPR/flash Methods distinguish
+        illumination from dark controls and primary-donor photooxidation.
+  - subject: photoferro_pioc
+    predicate: enables
+    predicate_id: RO:0002327
+    object: photoferro_pioc_rc_reduction
+    description: PioC supports reaction-center rereduction.
     evidence:
-    - reference: DOI:10.3389/fmicb.2014.00713
-      snippet: photoferrotrophic bacteria use light as energy and Fe(II) as an electron
-        source for carbon fixation and biomass formation
-      notes: Supports biomass formation coupled to Fe(II)-fed photoferrotrophic metabolism.
-    predicate_id: RO:0002234
+    - reference: DOI:10.1128/JB.00843-13
+      snippet: can reduce the reaction centers of membrane suspensions
+      notes: EPR/flash experiments with purified PioC and membrane fragments;450 mV
+        was measured at pH 9 and the 15 per second relaxation is equilibration, not
+        intrinsic catalytic rate.
+  - subject: photoferro_pioc_rc_reduction
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: photoferro_rc_photochemistry
+    description: PioC donation is one experimentally supported reaction-center step.
+    evidence:
+    - reference: DOI:10.1128/JB.00843-13
+      snippet: can reduce the reaction centers of membrane suspensions
+      notes: The membrane assay uses ascorbate and bc1 inhibitor myxothiazol; it does
+        not demonstrate direct transfer from PioA to PioC or measure FeII-to-carbon
+        flux.
+  - subject: photoferro_cytochrome_c2
+    predicate: enables
+    predicate_id: RO:0002327
+    object: photoferro_c2_rc_reduction
+    description: Cytochrome c2 supports the distinct cyclic-flow donor role.
+    evidence:
+    - reference: DOI:10.1128/JB.00843-13
+      snippet: cannot be replaced by either HiPIP
+      notes: Complete abstract plus extracted mutant/complementation and purified-protein
+        experiments. Phototrophic growth tested on acetate/H2; the FeII-growth knockout
+        result was inconclusive.
+  - subject: photoferro_c2_rc_reduction
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: photoferro_rc_photochemistry
+    description: Cytochrome c2 donation supplies the cyclic photosynthetic branch.
+    evidence:
+    - reference: DOI:10.1128/JB.00843-13
+      snippet: required for cyclic electron flow
+      notes: Complete abstract and extracted main Results support a role distinct
+        from PioC; no universal interchangeability of HiPIPs or cytochromes.
+  - subject: photoferro_rc_photochemistry
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: photoferro_growth
+    description: Photosynthetic reaction-center activity supports the light-dependent
+      physiology.
+    evidence:
+    - reference: DOI:10.1128/JB.00843-13
+      snippet: PioC linearly transfers electrons from iron
+      notes: This phrase is explicitly a hypothesis supported by genetic and membrane
+        evidence, not a reconstituted complete chain. PioA-to-PioC handoff and whole-cell
+        energy/carbon budgets remain unresolved.
+    - reference: DOI:10.1128/JB.00776-06
+      snippet: by using light energy
+      notes: Complete abstract defines coupled FeII oxidation and reductive CO2 fixation
+        in phototrophic metabolism.
+  - subject: photoferro_carbon_fixation
+    predicate: has input
+    predicate_id: RO:0002233
+    object: photoferro_co2
+    description: Photoferrotrophic assimilation uses inorganic carbon.
+    evidence:
+    - reference: DOI:10.1128/JB.00776-06
+      snippet: reductive CO(2) fixation
+      notes: Complete abstract directly describes the defining assimilation physiology,
+        without specifying carbon-fixation-cycle enzymes or a measured carbon flux.
+  - subject: photoferro_carbon_fixation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: photoferro_growth
+    description: Carbon assimilation supports photoautotrophic biomass formation.
+    evidence:
+    - reference: DOI:10.1128/mBio.02668-19
+      snippet: carbon dioxide (CO2) fixation using the energy of light
+      notes: Introduction defines the physiology; this is biological context, not
+        a new isotope-flux experiment in the PioAB paper.
 discussions:
 - discussion_id: photoferrotrophy-xref-gap
   prompt: Resolve an exact external ontology class for photoferrotrophy before adding
@@ -182,10 +449,50 @@ discussions:
   prompt: Resolve a live, audit-clean UniProt protein example for a taxon-specific
     photoferrotrophy branch.
   kind: CURATION_TODO
-  status: OPEN
+  status: RESOLVED
   rationale: R. palustris TIE-1 PioA and R. ferrooxidans SW2 FoxE have DOI-backed
     primary evidence, but their current exact UniProtKB accessions are unreviewed
     entries without live Proteomes cross-references. The first graph therefore stays
     process-level until a reviewed or audit-verifiable exact entry is available.
   posed_by: codex
   posed_date: '2026-09-14'
+  resolved_date: '2026-12-12'
+  resolution_note: The TIE-1 PioC example uses native UniProt A1EBT4 entry 111/sequence
+    1, protein-level evidence and NMR 6XYV directly linked to DOI:10.1111/febs.15615.
+    The original NMR paper establishes the recombinant 54-aa fragment; DOI:10.1128/JB.00843-13
+    supplies functional evidence. PioA A1EBT2 still lacks a qualifying proteome/structure
+    route. The graph is representative, not a universal PioABC mechanism.
+- discussion_id: photoferrotrophy-pio-handoff-and-energy-budget
+  prompt: Resolve PioA-to-PioC electron transfer, PioA processing/assembly and native
+    photoferrotrophic energy/carbon budgets.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#photoferrotrophy_light_feii_oxidation
+  rationale: The selected studies support processing, PioAB-dependent FeII oxidation
+    and PioC reaction-center donation in distinct assays. Direct PioA/PioC transfer,
+    the processing protease, native assembly chronology, the reason for 2007/2019
+    PioB activity differences and quantitative cell budgets remain unmeasured or unresolved.
+    A predicted conduit model and single-turnover redox equilibration cannot close
+    these gaps.
+  posed_by: codex
+  posed_date: '2026-12-12'
+curation_history:
+- timestamp: '2026-12-12T15:00:38Z'
+  curator: codex
+  action: CURATE_PHOTOFERROTROPHY_PIO_MECHANISM
+  changes: 'Replaced the process-only photoferrotrophy graph with a representative
+    TIE-1 mechanism containing 18 nodes and 18 edges. Separated PioA precursor processing,
+    processed heme protein and PioB complex association, native FeII oxidation, purified
+    alkaline PioAC redox capacity, and PioC/cytochrome c2 reaction-center donation.
+    Resolved the protein-example gap through unreviewed A1EBT4 entry 111/sequence
+    1 and native experimentally linked NMR 6XYV, with source strain, 94-aa precursor,
+    54-aa fragment and recombinant host distinguished. Preserved the 2007/2019 PioB
+    phenotype difference and unresolved PioA/PioC handoff, processing and cell budgets.
+    Replaced free-ion/product shortcuts with operational assay pools and made no complete
+    reaction, energy or carbon-flux claim. Refreshed definition evidence while preserving
+    identifier, hierarchy, synonyms, canonical example, mapping status and graph ID.
+    Eight source objects were verified locally with Drive publication pending: Jiao
+    2007 is abstract-only, Bird 2014 is publisher web extraction, and the NMR article
+    is a licensed original PDF. No paid research, independent sign-off or status promotion.'
+  llm_assisted: true
