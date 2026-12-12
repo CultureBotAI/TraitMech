@@ -14027,6 +14027,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/aerobic_anoxygenic_phototrophy.html#aerobic-anoxygenic-phototrophy-xref-gap"
  },
  {
+  "discussion_id": "aap-matched-energy-carbon-budget",
+  "prompt": "Extend matched AAP ATP, membrane and carbon-flux measurements without merging organisms or assay endpoints.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "aerobic anoxygenic phototrophy",
+  "source_id": "traitmech:000194",
+  "source_file": "aerobic_anoxygenic_phototrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#aerobic_anoxygenic_phototrophy_light_organic_carbon"
+  ],
+  "rationale": "OCh114 supplies direct light ATP/proton responses and a reviewed reaction-center component; NAP1 supplies conditional carbon-yield and respiration evidence. The ATP synthase identity, complete carrier chain, quantitative coupling, same-cell ATP/carbon balance, direct carboxylase flux and proposed redox explanation for anaerobic failure remain unresolved here. An empty bounded UniProt pufL/pufM query does not establish gene absence in NAP1.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/aerobic_anoxygenic_phototrophy.html#aap-matched-energy-carbon-budget"
+ },
+ {
   "discussion_id": "aerobic-overflow-scope-and-parent",
   "prompt": "Retain oxygen-sufficient overflow as a conditional phenotype with an explicit hierarchy boundary.",
   "kind": "CURATION_TODO",
@@ -20212,8 +20231,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1015,
- "total_knowledge_gaps": 670,
+ "total_discussions": 1016,
+ "total_knowledge_gaps": 671,
  "total_source_entries": 698,
  "kinds": [
   "CONTROVERSY",

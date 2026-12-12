@@ -231998,170 +231998,317 @@
     "evidence": [
       {
         "reference": "DOI:10.1128/AEM.01747-12",
-        "snippet": "Aerobic anoxygenic phototrophs contain photosynthetic reaction centers composed of bacteriochlorophyll",
-        "notes": "Hauruseu and Koblizek define AAPs by bacteriochlorophyll-containing photosynthetic reaction centers."
-      },
-      {
-        "reference": "DOI:10.1128/AEM.01747-12",
-        "snippet": "These organisms are photoheterotrophs, as they require organic carbon substrates for their growth whereas light-derived energy has only an auxiliary function",
-        "notes": "The Erythrobacter sp. NAP1 chemostat study supports organic carbon as required for AAP growth and light as an auxiliary energy input."
+        "snippet": "only an auxiliary function",
+        "notes": "The primary NAP1 study supports the retained auxiliary-energy definition and required organic-carbon growth context."
       },
       {
         "reference": "DOI:10.1186/s40168-024-01786-0",
-        "snippet": "Aerobic anoxygenic phototrophic (AAP) bacteria are heterotrophic bacteria that supply their metabolism with light energy harvested by bacteriochlorophyll-a-containing reaction centers",
-        "notes": "Villena-Alemany et al. corroborate the AAP scope as heterotrophic bacteria with light-harvesting bacteriochlorophyll-a reaction centers."
+        "snippet": "heterotrophic bacteria",
+        "notes": "The native background supplies AAP terminology; its new community results are not enzyme-mechanism experiments."
       },
       {
         "reference": "DOI:10.1186/s40793-024-00573-6",
-        "snippet": "Aerobic anoxygenic phototrophs (AAPs) are a polyphyletic group of bacteria capable of photoheterotrophy",
-        "notes": "Stojan et al. place AAPs as a polyphyletic bacterial photoheterotrophic functional group rather than a taxonomic lineage."
+        "snippet": "a polyphyletic group",
+        "notes": "The native Background defines a functional group rather than a taxonomic lineage."
+      },
+      {
+        "reference": "DOI:10.1128/jb.168.3.1142-1146.1986",
+        "snippet": "Light-induced ATP synthesis",
+        "notes": "The original five scanned pages and complete abstract support a representative OCh114 energy endpoint, distinct from NAP1 carbon yield."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:237727",
         "taxon_label": "Erythrobacter sp. NAP1",
-        "note": "Carbon-limited aerobic anoxygenic phototroph showing light-enhanced organic-carbon assimilation.",
+        "note": "Aerobic carbon-limited Erythrobacter sp. NAP1 shows substrate- and irradiance-dependent biomass-carbon yield and a separate glucose-grown oxygen-consumption response. These do not directly measure ATP flux or establish faster chemostat growth.",
         "reference": "DOI:10.1128/AEM.01747-12"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "aerobic_anoxygenic_phototrophy_light_organic_carbon",
-        "title": "Aerobic anoxygenic phototrophy couples light to organic carbon assimilation",
-        "description": "Evidence-backed causal sketch linking bacteriochlorophyll-based light harvesting, photophosphorylation, and light-enhanced organic-carbon assimilation in aerobic anoxygenic phototrophs.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This first graph captures process-level light harvesting, photophosphorylation, and organic-carbon assimilation without claiming an exact AAP reaction-center protein family. pufLM examples need an audit-verifiable accession/proteome pair before promotion to a mechanistic protein-level graph.",
+        "title": "AAP membrane energy conversion and conditional organic-carbon yield",
+        "description": "Representative OCh114 membrane/ATP evidence is separated from NAP1 respiration and carbon-yield responses.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Two explicitly distinct biological contexts: OCh114 light-energy transduction and NAP1 carbon-limited physiology. The reviewed PufM example identifies an OCh114 component, not a NAP1 protein. Proton-motive-force coupling is a mechanistic interpretation of separate measurements; no named ATP synthase is assigned. ATP, oxygen consumption, fluorescence-derived electron flow, biomass yield and growth rate are different endpoints. Substrate, irradiance and culture geometry limit generalization. No complete redox/carbon/ATP budget, universal oxygen threshold, autotrophic growth or enzyme-specific carbon-assimilation pathway is claimed.",
         "nodes": [
           {
             "node_id": "aerobic_anoxygenic_phototrophy_trait",
             "label": "aerobic anoxygenic phototrophy",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000194",
-            "description": "Aerobic photoheterotrophy using bacteriochlorophyll-containing reaction centers."
+            "description": "Aerobic photoheterotrophy in which reaction-center light energy supplements metabolism while organic substrates remain required for growth.",
+            "grounding": "traitmech:000194"
           },
           {
-            "node_id": "light",
-            "label": "light",
+            "node_id": "aap_incident_light",
+            "label": "incident light energy",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "grounding": "PATO:0001717",
-            "description": "Auxiliary energy source harvested by AAPs."
+            "description": "Illumination of the stated preparations or cultures. No universal wavelength, intensity threshold or monotonic growth benefit is asserted; this is not an emission-intensity quality."
           },
           {
-            "node_id": "bacteriochlorophyll",
-            "label": "bacteriochlorophyll",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:38201",
-            "description": "Light-harvesting pigment in AAP reaction centers."
+            "node_id": "aap_reaction_center",
+            "label": "bacteriochlorophyll-containing reaction center",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The represented AAP pigment-protein complex, with a reviewed OCh114 M-chain component example. It is not identified with one subunit or with a NAP1 sequence.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Complex-level identity is retained as a reviewed label. PufM is a component, not an exact grounding of the complete reaction-center complex.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P26279",
+                "protein_label": "Reaction center protein M chain",
+                "gene_symbol": "pufM",
+                "taxon_id": "NCBITaxon:375451",
+                "taxon_label": "Roseobacter denitrificans (strain ATCC 33942 / OCh 114)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-12",
+                "entry_version": 155,
+                "sequence_version": 1,
+                "role": "Reviewed 330-aa OCh114 PufM component reference. The historical Erythrobacter name maps to this strain reference, but the 1991 abstract reports331 residues and UniProt flags alternative initiation in older translations. The current sequence is not asserted to authenticate the historical experimental stock.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/j.1365-2958.1991.tb00792.x",
+                    "snippet": "reaction-centre (RC) polypeptides",
+                    "notes": "The complete primary abstract identifies pufL/pufM products and a multigene-fragment rescue. It is not a PufM-only intervention. Native UniProt verifies the component, taxon and current sequence version independently."
+                  }
+                ]
+              }
+            ]
           },
           {
-            "node_id": "photophosphorylation",
-            "label": "photophosphorylation",
+            "node_id": "aap_membrane_photoenergization",
+            "label": "light-driven membrane energization",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Light-driven ATP synthesis in AAPs."
+            "description": "OCh114 membrane photochemical energy transduction, supported by light-induced proton movements and the separately measured ATP endpoint. A complete electron-carrier cycle and redox stoichiometry are not reconstructed."
+          },
+          {
+            "node_id": "proton_motive_force",
+            "label": "proton motive force",
+            "node_type": "STATE",
+            "description": "The proton electrochemical potential inferred in OCh114 chromatophores from proton uptake and ionophore responses. Potential components and proton-to-ATP stoichiometry were not separately quantified. METPO:1007500 is a repository proposal placeholder.",
+            "grounding": "METPO:1007500"
+          },
+          {
+            "node_id": "aap_atp_synthesis",
+            "label": "light-coupled ATP biosynthesis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "ATP formation in illuminated OCh114 intact cells and chromatophores under the stated aerobic assay conditions. Dark oxidative phosphorylation is a separate measurement.",
+            "grounding": "GO:0006754"
           },
           {
             "node_id": "atp",
             "label": "ATP",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:30616",
-            "description": "Energy carrier produced by photophosphorylation."
+            "description": "Measured energy-conservation product; the reference identity does not specify intracellular protonation, magnesium binding or a complete ATP balance.",
+            "grounding": "CHEBI:15422"
           },
           {
-            "node_id": "organic_carbon",
-            "label": "organic carbon",
+            "node_id": "aap_organic_substrates",
+            "label": "organic molecules used as carbon substrates",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:50860",
-            "description": "Required organic substrate used as carbon source."
+            "description": "External organic molecular substrates supplying carbon, with glutamate, pyruvate and glucose distinguished in NAP1 experiments. This node denotes molecules rather than a measured amount of carbon.",
+            "grounding": "CHEBI:50860"
+          },
+          {
+            "node_id": "aap_carbon_assimilation",
+            "label": "organic-carbon incorporation into biomass",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Net carbon incorporation represented by carbon-normalized NAP1 biomass yield under substrate-limited cultivation. This is not an identified enzyme pathway or a direct same-cell ATP/carbon-flux measurement."
           },
           {
             "node_id": "biomass",
-            "label": "biomass",
+            "label": "microbial biomass",
             "node_type": "CHEMICAL",
-            "grounding": "METPO:1007501",
-            "description": "Cell material accumulated from supplied organic carbon."
+            "description": "Cell material produced from supplied substrates; carbon content was measured separately from chemostat growth rate fixed by dilution. METPO:1007501 is a repository proposal placeholder.",
+            "grounding": "METPO:1007501"
+          },
+          {
+            "node_id": "aap_oxygen_consuming_respiration",
+            "label": "oxygen-consuming respiration",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Glucose-grown NAP1 oxygen-consumption endpoint in the illumination experiment. Residual respiration remains; this is not a named respiratory complex or a directly measured ATP-production rate."
           }
         ],
         "edges": [
           {
             "subject": "aerobic_anoxygenic_phototrophy_trait",
             "predicate": "has energy source",
-            "object": "light",
-            "description": "AAPs supplement their heterotrophic metabolism with light energy.",
+            "predicate_id": "METPO:2007807",
+            "object": "aap_incident_light",
+            "description": "AAP physiology uses light as an auxiliary energy input.",
             "evidence": [
               {
                 "reference": "DOI:10.1186/s40168-024-01786-0",
-                "snippet": "supply their metabolism with light energy",
-                "notes": "Verified against the Springer full text."
-              }
-            ],
-            "predicate_id": "METPO:2007807"
-          },
-          {
-            "subject": "aerobic_anoxygenic_phototrophy_trait",
-            "predicate": "has carbon source",
-            "object": "organic_carbon",
-            "description": "AAP growth relies on external organic carbon.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s40168-024-01786-0",
-                "snippet": "rely upon external sources of organic carbon",
-                "notes": "Verified against the Springer full text."
-              }
-            ],
-            "predicate_id": "METPO:2007806"
-          },
-          {
-            "subject": "bacteriochlorophyll",
-            "predicate": "captures",
-            "object": "light",
-            "description": "Bacteriochlorophyll-containing AAP reaction centers harvest light.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s40168-024-01786-0",
-                "snippet": "energy obtained from light through bacteriochlorophyll-a (BChl-a) type II reaction centers",
-                "notes": "Verified against the Springer full text."
+                "snippet": "light energy harvested",
+                "notes": "Native background terminology supports this trait-to-energy-source role. Community seasonal associations do not establish an enzyme-specific mechanism."
               }
             ]
           },
           {
-            "subject": "light",
+            "subject": "aerobic_anoxygenic_phototrophy_trait",
+            "predicate": "has carbon source",
+            "predicate_id": "METPO:2007806",
+            "object": "aap_organic_substrates",
+            "description": "AAP growth depends on external organic substrates.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s40168-024-01786-0",
+                "snippet": "external sources of organic carbon",
+                "notes": "Native Introduction supports the carbon-source role. Minor anaplerotic bicarbonate incorporation in NAP1 does not establish autotrophic growth."
+              }
+            ]
+          },
+          {
+            "subject": "aap_reaction_center",
             "predicate": "enables",
-            "object": "photophosphorylation",
-            "description": "Light drives the AAP photophosphorylation branch.",
+            "predicate_id": "RO:0002327",
+            "object": "aap_membrane_photoenergization",
+            "description": "The reaction-center apparatus contributes the represented light-energy transduction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.1991.tb00792.x",
+                "snippet": "reconstituted a photoinactive mutant",
+                "notes": "The abstract reports rescue by a 2.728-kbp fragment carrying multiple puf structural genes. Combined with OCh114 primary energy measurements, this supports apparatus-level function, not PufM-specific causality or a fully resolved electron-transfer chain."
+              }
+            ]
+          },
+          {
+            "subject": "aap_incident_light",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "aap_membrane_photoenergization",
+            "description": "Illumination energizes the OCh114 photosynthetic membrane.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.168.3.1142-1146.1986",
+                "snippet": "translocation of H+",
+                "notes": "Native page1144 distinguishes chromatophore proton uptake from reported intact-cell proton efflux. PMS, valinomycin, CCCP and KCN responses are preparation-specific; no universal proton stoichiometry is assigned."
+              }
+            ]
+          },
+          {
+            "subject": "aap_membrane_photoenergization",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "proton_motive_force",
+            "description": "The light response supports the authors proton-electrochemical-potential interpretation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.168.3.1142-1146.1986",
+                "snippet": "energy transduction",
+                "notes": "Page1144 infers an electrochemical potential from proton uptake and ionophore responses. The separate voltage and pH contributions were not directly resolved; this is a mechanistic interpretation, not a complete reconstructed chain."
+              }
+            ]
+          },
+          {
+            "subject": "proton_motive_force",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "aap_atp_synthesis",
+            "description": "Membrane energization supplies the represented chemiosmotic driving force.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.168.3.1142-1146.1986",
+                "snippet": "ATP synthesis",
+                "notes": "This coupling interpretation connects the separately measured proton response and light-dependent ATP formation in OCh114. CCCP was tested on proton translocation here, not as a direct paired ATP-coupling intervention. The ATPase-hydrolysis assay does not identify a particular ATP synthase complex."
+              }
+            ]
+          },
+          {
+            "subject": "aap_incident_light",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "aap_atp_synthesis",
+            "description": "Light increases ATP in the tested aerobic OCh114 preparations.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.168.3.1142-1146.1986",
+                "snippet": "under illumination",
+                "notes": "Figures1-2 and page1144 directly support light-dependent ATP accumulation in distinct chromatophore/intact-cell assays. The oxygen comparison is assay-specific; oxygen is not assigned as the photochemical electron donor."
+              }
+            ]
+          },
+          {
+            "subject": "aap_atp_synthesis",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "atp",
+            "description": "Light-coupled biosynthesis yields ATP.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.168.3.1142-1146.1986",
+                "snippet": "ATP was synthesized",
+                "notes": "The native pH and luciferin-luciferase endpoints support the product. Antimycin inhibition belongs to the pH assay. Dark NADH/succinate ATP formation and adenylate interconversion are separate measurements."
+              }
+            ]
+          },
+          {
+            "subject": "aap_atp_synthesis",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aerobic_anoxygenic_phototrophy_trait",
+            "description": "The measured ATP response supplies a representative auxiliary light-energy mechanism.",
             "evidence": [
               {
                 "reference": "DOI:10.1186/s40793-024-00573-6",
-                "snippet": "harvest light energy and generate ATP by photophosphorylation",
-                "notes": "Verified against the Springer full text."
+                "snippet": "generate ATP by photophosphorylation",
+                "notes": "Background terminology connects the OCh114 endpoint to the AAP functional trait. It does not establish a universal light-energy fraction or replace the organic-carbon growth requirement."
               }
-            ],
-            "predicate_id": "RO:0002327"
+            ]
           },
           {
-            "subject": "photophosphorylation",
+            "subject": "aap_carbon_assimilation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "aap_organic_substrates",
+            "description": "External substrates provide carbon for the NAP1 biomass response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01747-12",
+                "snippet": "organic carbon substrates",
+                "notes": "The native full text distinguishes defined carbon sources and culture geometry. Glutamate/pyruvate light-dark comparisons use chemostats; dark glucose uses flasks. Gene-based carboxylase proposals are not added as measured causal steps."
+              }
+            ]
+          },
+          {
+            "subject": "aap_carbon_assimilation",
             "predicate": "has output",
-            "object": "atp",
-            "description": "AAP photophosphorylation conserves light energy as ATP.",
+            "predicate_id": "RO:0002234",
+            "object": "biomass",
+            "description": "Net incorporation of supplied carbon yields cell material.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/AEM.01747-12",
-                "snippet": "respiration decreased to approximately 25% of its dark value and was replaced by photophosphorylation",
-                "notes": "Supports replacement of respiration by photophosphorylation as light intensity increased in carbon-limited Erythrobacter sp. NAP1 cultures."
+                "snippet": "biomass in terms of carbon",
+                "notes": "The endpoint is biomass carbon normalized to substrate carbon. Dilution fixes chemostat growth rate; analytical samples are not asserted to be independent culture replicates."
               }
-            ],
-            "predicate_id": "RO:0002234"
+            ]
           },
           {
-            "subject": "organic_carbon",
-            "predicate": "assimilated into",
-            "object": "biomass",
-            "description": "Light lets AAPs accumulate supplied organic carbon as biomass.",
+            "subject": "aap_incident_light",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aap_carbon_assimilation",
+            "description": "Moderate illumination improves net carbon incorporation under the stated NAP1 conditions.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/AEM.01747-12",
-                "snippet": "accumulate the supplied organic carbon which would otherwise be respired",
-                "notes": "Supports light-enhanced organic-carbon assimilation into biomass by AAPs."
+                "snippet": "accumulate the supplied organic carbon",
+                "notes": "Carbon sparing is the authors interpretation of biomass yield and separate respiration/fluorescence readouts. High irradiance inhibits glutamate-grown yield, whereas pyruvate differs. No same-cell ATP/carbon balance, universal benefit or direct enzyme flux is asserted."
+              }
+            ]
+          },
+          {
+            "subject": "aap_incident_light",
+            "predicate": "inhibits",
+            "predicate_id": "RO:0002212",
+            "object": "aap_oxygen_consuming_respiration",
+            "description": "Increasing illumination reduces oxygen consumption in the reported glucose-grown NAP1 assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01747-12",
+                "snippet": "respiration decreased",
+                "notes": "The oxygen electrode directly measures this conditional response. FRR-derived electron flow and its assumed 36 BChl-a molecules per reaction center are distinct estimates, not direct ATP flux or universal one-for-one stoichiometry."
               }
             ]
           }
@@ -232177,6 +232324,18 @@
         "rationale": "The pinned METPO snapshot carries aerobic_anoxygenic_phototrophy only as a related synonym on broad phototrophic, and GO photosynthetic electron transport classes denote the intracellular pathway rather than this organism-level aerobic photoheterotrophic trait.",
         "posed_by": "codex",
         "posed_date": "2026-09-14"
+      },
+      {
+        "discussion_id": "aap-matched-energy-carbon-budget",
+        "prompt": "Extend matched AAP ATP, membrane and carbon-flux measurements without merging organisms or assay endpoints.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#aerobic_anoxygenic_phototrophy_light_organic_carbon"
+        ],
+        "rationale": "OCh114 supplies direct light ATP/proton responses and a reviewed reaction-center component; NAP1 supplies conditional carbon-yield and respiration evidence. The ATP synthase identity, complete carrier chain, quantitative coupling, same-cell ATP/carbon balance, direct carboxylase flux and proposed redox explanation for anaerobic failure remain unresolved here. An empty bounded UniProt pufL/pufM query does not establish gene absence in NAP1.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-12"
       }
     ],
     "curation_history": [
@@ -232185,6 +232344,13 @@
         "curator": "codex",
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Minted aerobic anoxygenic phototrophy as a DOI-backed photoheterotrophy, anoxygenic photosynthesis, and aerobic trait after a repository-wide duplicate review covering ignored and hidden files; the pinned METPO snapshot only stores aerobic_anoxygenic_phototrophy as a related synonym on broad phototrophic.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T19:07:26Z",
+        "curator": "codex",
+        "action": "CURATE_AAP_ENERGY_AND_CARBON_YIELD",
+        "changes": "Rebuilt aerobic anoxygenic phototrophy as a bounded 11-node,13-edge mechanism. Separated OCh114 membrane/proton and direct light ATP endpoints from NAP1 carbon-normalized biomass yield and oxygen consumption. Added reviewed P26279 entry155/sequence1 as an OCh114 reaction-center M-chain component, not a whole-complex identity or authenticated historical sequence. The1991 abstract reports331 residues while the current corrected reference has330. Replaced the missing-protein NONMECHANISTIC rationale with supported apparatus-level scope. Made organic substrate input and assimilation process explicit; distinguished biomass yield from growth rate and light-dependent carbon sparing from directly measured ATP flux. Preserved definition, identifier, synonyms, hierarchy, PROPOSED status and the existing exact-xref gap. Retracted incident-light emission-quality grounding, corrected ATP reference identity, and retained proposal placeholders explicitly. No named ATP synthase, complete electron-transfer chain, universal oxygen threshold, autotrophic growth or same-cell ATP/carbon budget is claimed. Nineteen source objects and immutable library records were verified with publication pending. No paid research, independent sign-off, delegation, PR or merge.",
         "llm_assisted": true
       }
     ]
