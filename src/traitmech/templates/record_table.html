@@ -24,13 +24,19 @@
   <button type="button" id="facet-clear-btn" class="facet-clear">Clear all filters</button>
 </aside>
 <div class="browse-main">
-<form id="record-filters" class="record-filters" hidden>
+<form id="record-filters" class="record-filters" data-content-keys="{{ content_profile.features | map(attribute='key') | join(' ') }}" hidden>
   <div class="record-query-wrap"><label for="record-query">Search records</label><input id="record-query" type="search" placeholder="Search by label, METPO CURIE, synonym, or definition…"></div>
   <div><label for="record-category">Category</label><select id="record-category"><option value="">All categories</option>{% for value in records|map(attribute='category')|unique|sort %}<option value="{{ value }}">{{ value }}</option>{% endfor %}</select></div>
   <div><label for="record-kind">Kind</label><select id="record-kind"><option value="">All kinds</option>{% for value in records|map(attribute='kind')|select|unique|sort %}{% if value %}<option value="{{ value }}">{{ value }}</option>{% endif %}{% endfor %}</select></div>
   <div><label for="record-sort">Sort by</label><select id="record-sort" name="sort"><option value="label-asc">Label (A–Z)</option><option value="label-desc">Label (Z–A)</option><option value="id-asc">Identifier (A–Z)</option><option value="category">Category</option><option value="kind">Kind</option><option value="kgm-desc">kg-microbe nodes (high–low)</option><option value="synonyms-desc">Synonyms (high–low)</option></select></div>
+  <details id="content-filters" data-state-labels='{{ content_labels | tojson }}'>
+    <summary>Record content</summary>
+    {{ facets.controls(facets.counts(records | map(attribute='content_vector'))) | safe }}
+  </details>
+  <p id="content-unavailable" hidden>Content filters could not load. Search and other filters are available.</p>
   <button type="reset">Clear filters</button>
 </form>
+{{ facets.legend() | safe }}
 <p id="record-count" role="status" aria-live="polite">{{ records|length }} records</p>
 <p id="record-empty" hidden>No records match. Clear the search or filters to show more records.</p>
 <div class="record-table-scroll" role="region" aria-label="Record catalogue" tabindex="0">
@@ -39,11 +45,13 @@
 <thead><tr><th scope="col">Label and definition</th><th scope="col">Identifier</th><th scope="col">Category</th><th scope="col">Kind</th><th scope="col">kg-microbe nodes</th><th scope="col">Synonyms</th></tr></thead>
 <tbody>
 {% for r in records %}
-<tr data-category="{{ r.category }}" data-kind="{{ r.kind or '' }}" data-synonyms="{{ r.synonyms | default('') }}"><td><a href="{{ root }}{{ r.page }}">{{ r.label }}</a><p class="record-definition">{{ r.definition }}</p></td><td><code>{{ r.identifier }}</code></td><td>{{ r.category }}</td><td>{{ r.kind or '' }}</td><td>{{ r.n_kgm_nodes or 0 }}</td><td>{{ r.synonyms_count }}</td></tr>
+<tr data-content-vector="{{ r.content_vector }}" data-category="{{ r.category }}" data-kind="{{ r.kind or '' }}" data-synonyms="{{ r.synonyms | default('') }}"><td><a href="{{ root }}{{ r.page }}">{{ r.label }}</a><div>{{ facets.strip(r.content_vector) | safe }}</div><p class="record-definition">{{ r.definition }}</p></td><td><code>{{ r.identifier }}</code></td><td>{{ r.category }}</td><td>{{ r.kind or '' }}</td><td>{{ r.n_kgm_nodes or 0 }}</td><td>{{ r.synonyms_count }}</td></tr>
 {% endfor %}
 </tbody>
 </table>
 </div>
 </div>
 </div>
+<script id="content-profile" type="application/json">{{ content_profile | tojson }}</script>
+<script src="{{ root }}assets/record-facets.js" defer></script>
 <script src="{{ root }}assets/record-browser.js" defer></script>
