@@ -259,18 +259,17 @@
         <li><code>{{ node }}</code>{% if node in node_dim_preview %} <span class="dim-preview">{{ node_dim_preview[node] }}</span>{% endif %}</li>
         {% endfor %}
       </ul>
-      <p class="meta">512-dim DeepWalkSkipGramEnsmallen embedding from kg-microbe ({{ embedding_release }}).</p>
+      <p class="meta">{{ matched_vector_source }}</p>
       {% else %}
-      <p class="no-match">No kg-microbe node embedding matched this record
-        in the {{ embedding_release }} deepwalk.</p>
+      <p class="no-match">No kg-microbe node embedding matched this record.</p>
       {% endif %}
     </div>
 
     {% if nearest_neighbors %}
     <div class="card">
       <h2>Nearest neighbors in embedding space</h2>
-      <p class="meta">Top-{{ nearest_neighbors|length }} cosine-similar METPO traits
-        from the 2026-04-25 deepwalk (512-D).</p>
+      <p class="meta">Top-{{ nearest_neighbors|length }} cosine-similar traits.
+        {{ matched_vector_source }}</p>
       <ul class="nn-list">
         {% for nn in nearest_neighbors %}
         <li>

@@ -15,7 +15,39 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from render_trait_pages import corpus_timestamp, reciprocal_neighbor_edges, write_html  # noqa: E402
+from render_trait_pages import (  # noqa: E402
+    corpus_timestamp,
+    matched_vector_source,
+    reciprocal_neighbor_edges,
+    template_environment,
+    write_html,
+)
+
+
+def test_graph_caption_identifies_checked_in_vector_subset(tmp_path):
+    template = template_environment().get_template("graph.html")
+    page = tmp_path / "graph.html"
+    write_html(page, template.render(n_points=1, n_edges=0, graph_edges="[]", href_by_id="{}"))
+    html = page.read_text()
+    assert "kg-microbe DeepWalk v3 (512-D, 2026-06-26)" in html
+    assert "2026-04-25" not in html
+
+
+def test_pacmap_caption_does_not_claim_umap_settings():
+    html = template_environment().get_template("umap.html").render(n_points=1)
+    assert "PaCMAP projection" in html
+    assert "n_neighbors=15" not in html
+
+
+def test_alternative_vector_bytes_do_not_inherit_release_date(tmp_path, monkeypatch):
+    monkeypatch.setattr("render_trait_pages.EMBED_DIR", tmp_path)
+    subset = tmp_path / "deepwalk_traits.tsv.gz"
+    assert matched_vector_source(subset) == "The saved vector subset is unavailable."
+    subset.write_bytes(b"a different source")
+    assert matched_vector_source(subset) == "The source release of the saved vector subset is unverified."
+    html = template_environment().get_template("graph.html").render(n_points=1, n_edges=0)
+    assert "source release of the saved vector subset is unverified" in html
+    assert "2026-06-26" not in html
 
 
 def _doc(*timestamps):

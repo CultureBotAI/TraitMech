@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
 import re
 import shutil
 import sys
@@ -56,7 +57,8 @@ SEQUENCE_MAP_JSON = EMBED_DIR / "sequence_map.json"
 NN_JSON = EMBED_DIR / "trait_nearest_neighbors.json"
 
 DIM_PREVIEW = 4  # number of dims to show inline next to each kg-microbe node
-EMBEDDING_RELEASE = "2026-04-25"
+# The vendored subset in the v3 regeneration, commit 8cd7a58046 (PR #134).
+DEEPWALK_V3_SHA256 = "27d0e7927d3ede186ba9d1d4055eac12705a73d152d5e95d0e0b0af7e771b6b7"
 
 # Provider precedence for the deep-research lookup.
 #
@@ -172,6 +174,19 @@ def curie_url(curie: object) -> str | None:
     return tmpl.format(curie=curie.strip(), local=local.strip())
 
 
+def matched_vector_source(path: Path) -> str:
+    """Identify only the checked-in vector bytes, independently of the layout date."""
+    if not path.is_file():
+        return "The saved vector subset is unavailable."
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() == DEEPWALK_V3_SHA256:
+        return "The saved vector subset is kg-microbe DeepWalk v3 (512-D, 2026-06-26)."
+    return "The source release of the saved vector subset is unverified."
+
+
 def template_environment() -> Environment:
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
@@ -179,6 +194,7 @@ def template_environment() -> Environment:
     )
     env.filters["reference_url"] = reference_url
     env.globals.update(template_context())
+    env.globals["matched_vector_source"] = matched_vector_source(EMBED_DIR / "deepwalk_traits.tsv.gz")
     env.filters["curie_url"] = curie_url
     return env
 
@@ -593,7 +609,6 @@ def render_pages(args: argparse.Namespace) -> int:
             research_blob_url=(
                 f"{GH_BLOB_BASE}/{research_rel}" if research_rel else ""
             ),
-            embedding_release=EMBEDDING_RELEASE,
             metpo_version=metpo_version,
             yaml_path=yaml_rel,
             yaml_blob_url=f"{GH_BLOB_BASE}/{yaml_rel}",
