@@ -10957,6 +10957,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/photosynthesis.html#photosynthesis-cross-branch-energy-limits"
  },
  {
+  "discussion_id": "phototrophy-native-context-and-energy-budgets",
+  "prompt": "Extend phototrophic energy conservation with matched native physiology and branch-specific coupling evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phototrophy",
+  "source_id": "traitmech:000037",
+  "source_file": "phototrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#phototrophy_light_energy_capture"
+  ],
+  "rationale": "The graph combines recombinant pumping/ATP evidence, isolated chromatophores and canonical cyanobacterial context. Native MED134 growth is conditional and includes sodium-linked metabolism. Other rhodopsin ion specificities, direct native ATP/PMF fluxes, complete carbon-assimilation budgets, light-damage chemistry and detailed photocycles need separately matched evidence. Do not infer energy conservation from pigmentation, a generic rhodopsin label or gene presence alone.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/phototrophy.html#phototrophy-native-context-and-energy-budgets"
+ },
+ {
   "discussion_id": "propionate-cycle-energy-and-stock-boundaries",
   "prompt": "Resolve complete strain-matched propionate-cycle flux, energy coupling and alternative routes beyond the supported transfer chemistry and culture products.",
   "kind": "KNOWLEDGE_GAP",
@@ -20174,9 +20193,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1013,
- "total_knowledge_gaps": 668,
- "total_source_entries": 696,
+ "total_discussions": 1014,
+ "total_knowledge_gaps": 669,
+ "total_source_entries": 697,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

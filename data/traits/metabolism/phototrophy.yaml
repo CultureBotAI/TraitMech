@@ -15,211 +15,371 @@ synonyms:
   source: DOI:10.1016/j.tim.2006.09.001
 evidence:
 - reference: DOI:10.1016/j.tim.2006.09.001
-  notes: Bryant & Frigaard, "Prokaryotic photosynthesis and phototrophy illuminated",
-    frames phototrophy as the broad use of light for energy, spanning chlorophyll-
-    and rhodopsin-based mechanisms; parent of the photosynthesis and proteorhodopsin
-    phototrophy sub-variants.
+  snippet: photosynthesis and phototrophy
+  notes: The native abstract provides a context anchor. The separately inspected review
+    glossary distinguishes light-energy conservation from carbon-fixation-specific
+    photosynthesis; it is terminology/background authority, not a primary mechanistic
+    experiment.
 - reference: DOI:10.1126/science.289.5486.1902
-  notes: Béjà et al. established retinal-based proteorhodopsin phototrophy as a light-energy
-    capture mechanism distinct from chlorophyll-based photosynthesis.
+  snippet: light-driven proton pump
+  notes: Original recombinant and vesicle experiments support the retinal-dependent
+    energy-conservation branch without establishing native SAR86 growth.
+- reference: DOI:10.1038/s41467-026-74903-2
+  snippet: light-driven oxygen evolution
+  notes: Whole-cell cyanobacterial physiology supports the oxygenic context; the proposed
+    PSI-independent electron route remains unresolved.
+- reference: DOI:10.1038/ismej.2011.36
+  snippet: retinal biosynthesis
+  notes: The complete native abstract supports conditional MED134 light-enhanced growth
+    and an additional sodium-linked metabolic contribution. Retinal inhibition is
+    not a PR-gene deletion or a universal growth result.
 canonical_examples:
 - taxon_id: NCBITaxon:1148
   taxon_label: Synechocystis sp. PCC 6803
-  note: photolithotroph
-  reference: DOI:10.3390/md11082894
-- taxon_id: NCBITaxon:1085
-  taxon_label: Rhodospirillum rubrum
-  note: photoorganotroph
-  reference: DOI:10.4056/sigs.1804360
-- taxon_id: NCBITaxon:1111708
-  taxon_label: Synechocystis sp. PCC 6803
-  note: Strain-level oxygenic phototroph paired to the reviewed PsbA2/D1 example in
-    the photosystem II branch.
-  reference: DOI:10.1074/jbc.M806116200
+  note: Oxygenic reaction-center model; the inspected engineered/evolved study distinguishes
+    carbon-fixation phenotype from unresolved electron-transfer route and reference-strain
+    identity.
+  reference: DOI:10.1038/s41467-026-74903-2
+- taxon_id: NCBITaxon:313590
+  taxon_label: Dokdonia sp. MED134
+  note: Dokdonia MED134 showed light-enhanced growth under low-carbon conditions.
+    Retinal-biosynthesis inhibition abolished that response, and NQR inhibitor experiments
+    also implicated sodium-linked metabolism. This is conditional physiological/inhibitor
+    evidence, not a PR-gene knockout or a universal growth response; detailed Methods
+    were unavailable in the inspected complete abstract.
+  reference: DOI:10.1038/ismej.2011.36
 causal_graphs:
 - graph_id: phototrophy_light_energy_capture
-  title: Phototrophy captures light as cellular energy
-  description: Evidence-backed causal sketch linking light input to ATP/PMF generation
-    across chlorophyll- and retinal-based phototrophic mechanisms.
+  title: Reaction-center and proteorhodopsin branches conserve light energy
+  description: Representative oxygenic, purple-bacterial and proteorhodopsin mechanisms
+    converge on membrane energization and ATP synthesis, with a separate ATP product.
   scope_status: MECHANISTIC
-  scope_notes: This parent-trait graph intentionally combines independent chlorophyll-based
-    and microbial-rhodopsin branches. The Synechocystis protein example supports only
-    the photosystem II branch; no rhodopsin protein is implied for the canonical taxa.
+  scope_notes: Shared architecture across distinct experimental contexts, not one
+    reconstructed organism. The EBAC31A08 recombinant pump, environmental alphaproteobacterial
+    fosmids, purple-bacterial chromatophores and cyanobacterial light reactions are
+    separate preparations. ATP synthesis, native growth and carbon assimilation are
+    not interchangeable readouts. The rhodopsin branch is restricted to the represented
+    proton pump; sensory proteins and channels are not assigned this mechanism. Net
+    oxygenic reductant production is not caused by the proton gradient. Detailed photocycle
+    chemistry, all other ion-pumping rhodopsins, light-damage mechanisms, universal
+    growth responses and quantitative whole-cell budgets remain outside this summary.
   nodes:
   - node_id: phototrophy_trait
     label: phototrophy
     node_type: TRAIT
+    description: Microbial use of light energy through energy-conserving mechanisms;
+      pigment or photoreceptor presence alone does not establish this trait.
     grounding: traitmech:000037
-    description: Use of light as cellular energy source.
-  - node_id: light
-    label: light
+  - node_id: phototrophy_energy_conservation
+    label: phototrophic energy conservation
+    node_type: BIOLOGICAL_PROCESS
+    description: Conservation of absorbed light energy in the represented reaction-center
+      and proteorhodopsin branches. Carbon fixation and enhanced growth are conditional
+      downstream outcomes.
+  - node_id: light_energy
+    label: light energy
     node_type: ENVIRONMENTAL_FACTOR
-    grounding: PATO:0001717
-    description: Radiant energy captured for cellular use.
-  - node_id: proton_motive_force
-    label: proton motive force
-    node_type: STATE
-    grounding: METPO:1007500
-    description: Bioenergetic gradient driving ATP synthesis.
-  - node_id: microbial_rhodopsin
-    label: microbial rhodopsin
+    description: Illumination appropriate to the represented pigments and experimental
+      conditions; no universal spectral range or intensity is asserted.
+  - node_id: proteorhodopsin
+    label: proteorhodopsin
     node_type: GENE_OR_PROTEIN
-    description: Retinal-binding light-activated membrane protein driving the photocycle.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Microbial rhodopsin is an umbrella label spanning pumps, channels,
-      and sensory receptors; the broad graph evidence does not identify one exact
-      family.
-  - node_id: rhodopsin_photocycle
-    label: rhodopsin photocycle
+    description: Retinal-binding membrane protein; the exemplar is the original EBAC31A08
+      pump, while the downstream experiments use distinct recombinant systems.
+    grounding: InterPro:IPR017402
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9F7P4
+      protein_label: Green-light absorbing proteorhodopsin
+      taxon_id: NCBITaxon:133804
+      taxon_label: gamma proteobacterium EBAC31A08
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-12'
+      entry_version: 99
+      sequence_version: 1
+      role: Reviewed EBAC31A08 reference proteorhodopsin, not an asserted sequence
+        identity for the environmental alphaproteobacterial fosmids or the Walter
+        expression construct.
+      evidence:
+      - reference: DOI:10.1126/science.289.5486.1902
+        snippet: proteorhodopsin
+        notes: 'Original primary study, Figures 3–5 and Methods notes 17/20/34: retinal-dependent
+          activity was measured after heterologous expression. Native UniProt Q9F7P4
+          verifies entry99/sequence1, source taxon133804 and the proteorhodopsin family.
+          Its electronic ion-channel annotation is not transferred to the active-pump
+          function.'
+  - node_id: all_trans_retinal
+    label: all-trans-retinal
+    node_type: CHEMICAL
+    description: Chromophore supplied to the original recombinant pump assay. This
+      chemical reference does not imply one retinal molecule is consumed per transported
+      proton.
+    grounding: CHEBI:17898
+  - node_id: proton_pumping
+    label: light-driven proton pumping
     node_type: BIOLOGICAL_PROCESS
-    description: Light-driven cyclic conformational/photochemical cycle of microbial
-      rhodopsins.
-  - node_id: atp_synthesis
-    label: ATP synthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Synthesis of ATP driven by the transmembrane proton gradient.
-    grounding: GO:0006754
+    description: Retinal-dependent outward proton transport in the represented recombinant
+      cells and right-side-out vesicles. Pump direction is scoped to these assay conditions;
+      channels and sensory rhodopsins are not included.
   - node_id: photosystem_ii
     label: photosystem II
     node_type: GENE_OR_PROTEIN
-    description: Light-driven water-oxidizing complex initiating photosynthetic electron
-      transport.
+    description: Water-oxidizing pigment-protein complex in the oxygenic cyanobacterial
+      context. D1 is one component, not the complete complex. The broader GO type-II
+      identity alone does not establish oxygen evolution.
     grounding: GO:0009523
     protein_examples:
     - uniprot_id: UniProtKB:P16033
       protein_label: Photosystem II protein D1 2
       gene_symbol: psbA2
       taxon_id: NCBITaxon:1111708
-      taxon_label: Synechocystis sp. PCC 6803
+      taxon_label: Synechocystis sp. PCC 6803 (strain Kazusa)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 187
+      retrieved_on: '2026-12-12'
+      entry_version: 188
       sequence_version: 1
-      role: D1 reaction-center component of photosystem II in the oxygenic phototrophy
-        branch; this accession is not the complete PSII complex.
+      proteome_id: UP000001425
+      role: D1 component reference, not the complete PSII complex. The native entry
+        includes both psbA2/slr1311 and psbA3/sll1867; psbA2 is the representative
+        gene label here, not an experimentally assigned isoform. The 360-aa precursor
+        has chain 1-344 and propeptide 345-360 annotations. Neither the exact historical
+        mutant stock nor its D1 locus/sequence was authenticated.
       evidence:
-      - reference: DOI:10.1074/jbc.M806116200
-        snippet: the PsbA (D1) subunit of photosystem II (PSII)
-        notes: A primary Synechocystis PCC 6803 study identifies PsbA/D1 as a PSII
-          subunit and studies its biogenesis; UniProtKB P16033 verifies the reviewed
-          PsbA2 protein and strain taxon.
+      - reference: DOI:10.1073/pnas.91.17.8082
+        snippet: D1 protein of the photosystem II (PSII) complex
+        notes: Complete native primary abstract identifies D1 within PSII and reports
+          precursor accumulation in T564. Native UniProt independently establishes
+          reference sequence, strain taxon and entry versions; the abstract does not
+          prove the exact experimental allele or stock matches this reference.
   - node_id: photosynthetic_electron_transport
     label: photosynthetic electron transport chain
     node_type: PATHWAY
-    description: Electron flow from water through PSII, cytochrome b6f and PSI.
+    description: The represented canonical cyanobacterial branch couples water-derived
+      electron transfer to membrane energization and reductant formation. PSII and
+      net NADPH production are not requirements of every phototroph, and the proposed
+      PSI-independent route is not resolved here.
     grounding: GO:0009767
-  - node_id: nadph
-    label: NADPH
-    node_type: CHEMICAL
-    description: Reducing power produced by photosynthetic electron transport.
-    grounding: CHEBI:16474
+  - node_id: phototrophy_purple_cyclic_transfer
+    label: purple-bacterial cyclic electron transfer
+    node_type: PATHWAY
+    description: Representative reaction-center, quinone and cytochrome cycling in
+      R. sphaeroides chromatophores. The cyclic-chain background and ATP endpoint
+      are distinguished; this is not a universal anoxygenic architecture.
+  - node_id: proton_motive_force
+    label: proton motive force
+    node_type: STATE
+    description: Transmembrane proton electrochemical potential. External pH changes,
+      vesicle potential and downstream ATP accumulation are different readouts. METPO:1007500
+      remains a repository proposal placeholder.
+    grounding: METPO:1007500
+  - node_id: atp_synthase
+    label: proton-transporting ATP synthase complex
+    node_type: GENE_OR_PROTEIN
+    description: F-type complex supporting ATP formation in the represented membrane
+      systems. Cellular inhibitor evidence does not establish a subunit knockout,
+      purified reconstitution or universal coupling ratio.
+    grounding: GO:0045259
+  - node_id: atp_synthesis
+    label: ATP biosynthetic process
+    node_type: BIOLOGICAL_PROCESS
+    description: ATP formation coupled to membrane energization in this graph. The
+      broader GO identity does not specify a light source or one enzyme.
+    grounding: GO:0006754
   - node_id: atp
     label: ATP
     node_type: CHEMICAL
-    description: Cellular energy currency produced from the photosynthetic proton
-      gradient.
-  - node_id: high_light
-    label: high light intensity
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Excess photon flux causing photodamage.
+    description: Energy-conservation product. Net cellular pool changes are distinguished
+      from gross synthesis flux and from intracellular charge, protonation or magnesium
+      complexation.
+    grounding: CHEBI:15422
   edges:
-  - subject: light
-    predicate: causes
-    object: phototrophy_trait
-    description: Light availability is the input the phototrophic trait realizes.
-    evidence:
-    - reference: DOI:10.1016/j.tim.2006.09.001
-      notes: Bryant & Frigaard frame phototrophy as the broad use of light for energy.
-    predicate_id: biolink:causes
-  - subject: phototrophy_trait
-    predicate: contributes to
-    object: proton_motive_force
-    description: Chlorophyll- and retinal-based phototrophy generate proton motive
-      force from absorbed light.
+  - subject: light_energy
+    predicate: enables
+    predicate_id: RO:0002327
+    object: proton_pumping
+    description: Appropriate illumination supports the represented pump process.
     evidence:
     - reference: DOI:10.1126/science.289.5486.1902
-      notes: Béjà et al. established retinal-based proteorhodopsin phototrophy as
-        a light-driven proton pump, complementing chlorophyll-based photosynthesis.
-    predicate_id: RO:0002326
-  - subject: light
-    predicate: activates
-    object: rhodopsin_photocycle
-    description: Visible light activates the microbial rhodopsin photocycle across
-      taxa.
-    evidence:
-    - reference: DOI:10.1093/ismejo/wrae175
-      notes: '"All rhodopsins are activated by visible light and return to their original
-        state through a photocycle"; broad rhodopsin mechanism, not limited to one
-        taxon.'
-    predicate_id: RO:0002213
-  - subject: microbial_rhodopsin
+      snippet: presence of retinal and light
+      notes: Original EBAC31A08 expression and vesicle assays require light and retinal.
+        These conditions do not define every rhodopsin spectrum or imply all illuminated
+        cells become phototrophic.
+  - subject: proteorhodopsin
     predicate: enables
-    object: rhodopsin_photocycle
-    description: During the photocycle, microbial rhodopsins exhibit ion-transport
-      function.
-    evidence:
-    - reference: DOI:10.1093/ismejo/wrae175
-      notes: '"During the photocycle, they exhibit their cognate protein functions
-        such as ion transport"; general mechanistic edge for rhodopsin phototrophy.'
     predicate_id: RO:0002327
-  - subject: proton_motive_force
-    predicate: drives
-    object: atp_synthesis
-    description: The proton gradient drives ATP synthesis, conserving light-derived
-      energy.
+    object: proton_pumping
+    description: The selected proteorhodopsin enables light-driven proton transport.
     evidence:
-    - reference: DOI:10.1128/spectrum.02177-23
-      notes: '"creating a proton gradient to drive the synthesis of ATP"; direct support
-        for rhodopsin-based energy conservation.'
-  - subject: photosystem_ii
-    predicate: supplies electrons to
+    - reference: DOI:10.1126/science.289.5486.1902
+      snippet: light-driven proton pump
+      notes: Protein function was tested after heterologous expression in E. coli;
+        the current sequence reference is not substituted for every environmental
+        fosmid or native organism.
+  - subject: proton_pumping
+    predicate: depends on
+    predicate_id: RO:0002502
+    object: all_trans_retinal
+    description: Retinal is required for the represented active pigment.
+    evidence:
+    - reference: DOI:10.1126/science.289.5486.1902
+      snippet: presence of retinal
+      notes: The source supplies chromophore-dependent pigment and pumping evidence.
+        Atomic retinal-pocket geometry and detailed microscopic photocycle steps are
+        not reconstructed here.
+  - subject: proton_pumping
+    predicate: generates
+    predicate_id: biolink:produces
+    object: proton_motive_force
+    description: The represented pumping process contributes membrane energization.
+    evidence:
+    - reference: DOI:10.1126/science.289.5486.1902
+      snippet: membrane potential
+      notes: External acidification and electrical potential in right-side-out vesicles
+        are separate readouts. No universal pH-independent direction or photon/proton
+        ratio is claimed.
+  - subject: light_energy
+    predicate: enables
+    predicate_id: RO:0002327
     object: photosynthetic_electron_transport
-    description: PSII water oxidation supplies electrons to the photosynthetic electron
-      transport chain.
+    description: Light powers the represented oxygenic branch.
     evidence:
-    - reference: DOI:10.1111/1751-7915.14519
-      notes: '"electrons from the photo-oxidation of water in PSII are transferred
-        through plastoquinone to cytochrome b6f"; canonical oxygenic phototrophy edge.'
-  - subject: photosynthetic_electron_transport
-    predicate: has output
-    object: nadph
-    description: Electron flow through cytochrome b6f and PSI reduces ferredoxin/NADP+
-      to NADPH.
-    evidence:
-    - reference: DOI:10.1111/1751-7915.14519
-      notes: '"These electrons are eventually transferred to ferredoxin and NADP+
-        to form NADPH"; canonical oxygenic phototrophy edge.'
-    predicate_id: RO:0002234
-  - subject: photosynthetic_electron_transport
-    predicate: has output
-    object: atp
-    description: Photosynthetic electron transfer establishes a proton gradient that
-      produces ATP.
-    evidence:
-    - reference: DOI:10.1111/1751-7915.14519
-      notes: '"NADPH and ATP are produced from a proton gradient"; canonical oxygenic
-        phototrophy edge.'
-    predicate_id: RO:0002234
-  - subject: high_light
-    predicate: damages
-    object: photosystem_ii
-    description: High light intensity and resulting free radicals damage PSII (photoinhibition).
-    evidence:
-    - reference: DOI:10.1111/1751-7915.14519
-      notes: '"High-energy photons and the generation of free radicals damage PSII";
-        strong environmental inhibitor edge.'
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: linear electron flow
+      notes: Canonical background in the Introduction and Figure 1 is distinct from
+        the engineered/evolved PSI-independent experiments.
   - subject: photosystem_ii
     predicate: contributes to
-    object: phototrophy_trait
-    description: Photosystem II contributes the light-sensing and reaction-center
-      machinery of the graph's oxygenic phototrophy branch.
-    evidence:
-    - reference: DOI:10.1111/1751-7915.14519
-      snippet: Both photosystems bind chlorophylls to sense light, use chlorophylls
-        and other pigments to transfer light to a photosynthetic reaction centre
-      notes: Verified against the public PMC full text; the description keeps this
-        connector scoped to oxygenic phototrophy.
     predicate_id: RO:0002326
+    object: photosynthetic_electron_transport
+    description: PSII supplies water-derived electrons in the canonical oxygenic branch.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: from water at photosystem II (PSII)
+      notes: This contribution is scoped to the represented cyanobacterial route and
+        is not a requirement for proteorhodopsin or anoxygenic phototrophy.
+  - subject: photosynthetic_electron_transport
+    predicate: generates
+    predicate_id: biolink:produces
+    object: proton_motive_force
+    description: Canonical oxygenic transfer contributes membrane energization.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: during water oxidation and electron transfer through Cyt b6f drives
+      notes: This is biochemical background, not a new whole-cell measurement of every
+        proton flux or proof of the proposed reverse-NDH-1 alternative.
+  - subject: light_energy
+    predicate: enables
+    predicate_id: RO:0002327
+    object: phototrophy_purple_cyclic_transfer
+    description: Illumination supports the represented purple-bacterial chain.
+    evidence:
+    - reference: DOI:10.1073/pnas.2012170118
+      snippet: photophosphorylation
+      notes: The native abstract establishes light-driven ATP output. Cyclic-chain
+        organization is background in the separately inspected institutional extraction,
+        not a new measurement of each intermediate flux.
+  - subject: phototrophy_purple_cyclic_transfer
+    predicate: generates
+    predicate_id: biolink:produces
+    object: proton_motive_force
+    description: The represented cyclic chain contributes membrane energization.
+    evidence:
+    - reference: DOI:10.1073/pnas.2012170118
+      snippet: photophosphorylation proteins
+      notes: Cyclic-chain background, separate pyranine proton-uptake experiments
+        and ATP output remain distinct. Calculated voltage and turnover are not treated
+        as directly measured intermediates.
+  - subject: proton_motive_force
+    predicate: enables
+    predicate_id: RO:0002327
+    object: atp_synthesis
+    description: Membrane energization supplies the driving force for ATP synthesis.
+    evidence:
+    - reference: DOI:10.1073/pnas.0611470104
+      snippet: electrochemical gradient
+      notes: CCCP abolished both external pH change and ATP accumulation in environmental-fosmid
+        expression hosts. This supports the energy dependency, without a universal
+        stoichiometry.
+    - reference: DOI:10.1016/0005-2728(75)90158-9
+      snippet: electric potential
+      notes: The complete primary abstract independently links valinomycin-accelerated
+        potential decay with ATP inhibition in chromatophores; full Methods and figures
+        were unavailable.
+  - subject: atp_synthase
+    predicate: enables
+    predicate_id: RO:0002327
+    object: atp_synthesis
+    description: ATP synthase supports the downstream ATP-forming process.
+    evidence:
+    - reference: DOI:10.1073/pnas.0611470104
+      snippet: ATP synthase complex
+      notes: DCCD prevented the light-dependent ATP increase while preserving external
+        pH change. This is cellular inhibitor evidence in a different recombinant
+        system from the original EBAC31A08 assay.
+  - subject: atp_synthesis
+    predicate: has output
+    predicate_id: RO:0002234
+    object: atp
+    description: The represented process produces ATP.
+    evidence:
+    - reference: DOI:10.1073/pnas.0611470104
+      snippet: measures total ATP
+      notes: Luciferase reports a net ATP-pool increase after illumination, not gross
+        synthesis flux or a universal per-cell production rate.
+  - subject: proton_pumping
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: phototrophy_energy_conservation
+    description: The represented proton pump is one light-energy-conserving branch.
+    evidence:
+    - reference: DOI:10.1126/science.289.5486.1902
+      snippet: light-driven energy generation
+      notes: The primary recombinant mechanism supports this branch. It does not establish
+        native SAR86 growth or classify all microbial rhodopsins as energy-conserving
+        pumps.
+  - subject: photosynthetic_electron_transport
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: phototrophy_energy_conservation
+    description: Canonical oxygenic electron transfer is one represented branch.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-74903-2
+      snippet: Components of linear electron flow (LEF)
+      notes: The canonical chain provides context; evolved PSI-independent carbon
+        fixation is a distinct measured phenotype with an incompletely resolved electron
+        route.
+  - subject: phototrophy_purple_cyclic_transfer
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: phototrophy_energy_conservation
+    description: Purple-bacterial cyclic transfer is another represented reaction-center
+      branch.
+    evidence:
+    - reference: DOI:10.1073/pnas.2012170118
+      snippet: Bacterial chromatophores
+      notes: The source preparation derives from photoheterotrophic R26 culture. Isolated
+        chromatophore ATP production does not itself establish whole-cell carbon fixation.
+  - subject: atp_synthesis
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: phototrophy_energy_conservation
+    description: ATP synthesis conserves light-derived energy in the represented systems.
+    evidence:
+    - reference: DOI:10.1073/pnas.0611470104
+      snippet: photophosphorylation
+      notes: The cellular ATP endpoint and inhibitor dependence support this step
+        without equating ATP accumulation with growth or assigning the original EBAC31A08
+        construct to the environmental fosmids.
+  - subject: phototrophy_energy_conservation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: phototrophy_trait
+    description: Light-energy conservation underlies the organismal trait.
+    evidence:
+    - reference: DOI:10.1073/pnas.0611470104
+      snippet: biochemical energy conversion
+      notes: The selected experiments support one realized mechanism. The parent encompasses
+        other light-energy-conserving systems and does not require universal ATP yields,
+        carbon fixation or enhanced growth.
 curation_history:
 - timestamp: '2026-05-31T00:00:00Z'
   curator: claude
@@ -326,3 +486,38 @@ curation_history:
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P16033 (186 -> 187 on photosystem_ii).'
   llm_assisted: true
+- timestamp: '2026-12-12T18:09:17Z'
+  curator: codex
+  action: CURATE_PHOTOTROPHY_ENERGY_CONSERVATION
+  changes: Rebuilt the phototrophy parent with 13 nodes and 17 edges separating representative
+    oxygenic, purple-bacterial and proteorhodopsin branches. Replaced direct light-to-trait
+    and electron-transfer-to-ATP shortcuts with membrane energization, an ATP-synthesis
+    process, an explicit ATP product and energy conservation. Restricted the rhodopsin
+    branch to the represented retinal-dependent proton pump, preserving recombinant,
+    vesicle, chromatophore and native-growth contexts. Refreshed D1 P16033 and added
+    Q9F7P4 as bounded component references without authenticating historical stocks
+    or conflating native taxa with expression hosts. Retained Synechocystis and conditional
+    Dokdonia MED134 examples, independently checking the latter taxon identity. Retracted
+    the emission-intensity quality grounding from the incident-light node; no global
+    mapping decision is implied. Preserved the broad trait definition, identifier,
+    synonym, parent and status. Eighteen source originals and local library records
+    were verified with publication pending. Source bodies remain private. No paid
+    research, independent scientific sign-off, status promotion, delegation, PR or
+    merge.
+  llm_assisted: true
+discussions:
+- discussion_id: phototrophy-native-context-and-energy-budgets
+  prompt: Extend phototrophic energy conservation with matched native physiology and
+    branch-specific coupling evidence.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#phototrophy_light_energy_capture
+  rationale: The graph combines recombinant pumping/ATP evidence, isolated chromatophores
+    and canonical cyanobacterial context. Native MED134 growth is conditional and
+    includes sodium-linked metabolism. Other rhodopsin ion specificities, direct native
+    ATP/PMF fluxes, complete carbon-assimilation budgets, light-damage chemistry and
+    detailed photocycles need separately matched evidence. Do not infer energy conservation
+    from pigmentation, a generic rhodopsin label or gene presence alone.
+  posed_by: codex
+  posed_date: '2026-12-12'

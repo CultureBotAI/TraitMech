@@ -1,0 +1,9 @@
+# Phototrophy: distinct routes to light-energy conservation
+
+The parent graph now has 13 nodes and 17 edges connecting representative oxygenic, purple-bacterial and proteorhodopsin branches to membrane energization and ATP synthesis. ATP is an explicit product. The graph distinguishes light-energy conservation, carbon fixation and growth, and limits its rhodopsin branch to the represented proton pump.
+
+[Beja et al.](https://doi.org/10.1126/science.289.5486.1902) establish retinal-dependent pumping in recombinant cells and vesicles. [Martinez et al.](https://doi.org/10.1073/pnas.0611470104) provide separate environmental-fosmid ATP-pool and inhibitor evidence. These experiments do not establish native SAR86 growth. [Kimura et al.](https://doi.org/10.1038/ismej.2011.36), inspected as a complete abstract, support conditional MED134 growth with retinal-dependent and sodium-linked contributions; its taxon identity was checked independently.
+
+[Altamura et al.](https://doi.org/10.1073/pnas.2012170118) provide chromatophore ATP output, with canonical cyclic-chain context kept separate from individual flux measurements. [Saphon et al.](https://doi.org/10.1016/0005-2728(75)90158-9), inspected as a complete abstract, connect electrical-potential decay and ATP inhibition. [Ludwiczak et al.](https://doi.org/10.1038/s41467-026-74903-2) provide canonical oxygenic context and a distinct engineered/evolved PSI-independent phenotype whose alternative electron route remains unresolved.
+
+The D1 and proteorhodopsin examples are reference components, not stock authentication. The former light grounding denotes an emission-intensity quality and has been retracted from the incident-light node. The existing broad definition, identifier, synonym, parent and status are preserved. 18 source originals and library records were verified; 18 publication receipts were pending at verification. Raw bodies remain private; no paid research or independent sign-off is claimed.
