@@ -18744,6 +18744,26 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/phenylalanine_arylamidase_activity.html#phenylalanine-arylamidase-activity-causal-graph-source-gap"
  },
  {
+  "discussion_id": "photoheterotrophic-matched-native-energy-carbon-flux",
+  "prompt": "Resolve native energy-to-carbon coupling without merging reaction-center and retinal-pump systems.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "photoheterotrophic",
+  "source_id": "METPO:1000657",
+  "source_file": "photoheterotrophic.yaml",
+  "attaches_to": [
+   "causal_graphs#photoheterotrophic_reaction_center_energy_and_carbon",
+   "causal_graphs#photoheterotrophic_retinal_energy_and_growth"
+  ],
+  "rationale": "Representative mechanisms cover distinct organisms and preparations. OCh114 ATP/proton measurements, NAP1 carbon yield, recombinant PR energy assays and MED134 growth/isotope/transcript results do not constitute a matched cellular energy/carbon budget. MED134 enzyme fluxes and signaling links, native ATP synthase identities, substrate-dependent light effects and the breadth of other reaction-center realizations need organism-matched primary evidence. The full MED1342014 main text, Table1 and figure captions were inspected; figure pixels, supplements and raw data were not. The2011 retinal-inhibition source was inspected only as a complete primary abstract. The former whole-cell NAD(P)H impossibility edge is removed because pump chemistry does not determine every coupled cellular redox route. Legacy encyclopedia citations and taxon examples are replaced by the selected directly assessed sources; identity, hierarchy and REVIEWED mapping status remain unchanged.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/photoheterotrophic.html#photoheterotrophic-matched-native-energy-carbon-flux"
+ },
+ {
   "discussion_id": "photokinesis-speed-and-direction-boundaries",
   "prompt": "Preserve the speed-response scope when mapping light responses.",
   "kind": "CURATION_TODO",
@@ -20231,9 +20251,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1016,
- "total_knowledge_gaps": 671,
- "total_source_entries": 698,
+ "total_discussions": 1017,
+ "total_knowledge_gaps": 672,
+ "total_source_entries": 699,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
