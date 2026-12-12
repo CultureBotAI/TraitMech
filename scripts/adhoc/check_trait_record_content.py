@@ -85,6 +85,11 @@ def check_browser(url, expected):
             else:
                 page.locator("#record-filters [type=reset]").click()
             verify({})
+            expect(panel.locator('[name="content-evidence"] option[value="unassessed"]')).to_have_count(0)
+            page.goto(url + "?content-evidence=unassessed")
+            panel.locator('[name="content-evidence"]').select_option("present")
+            verify({2: "+"})
+            expect(panel.locator('[name="content-evidence"] option[value="unassessed"]')).to_have_count(0)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             scope_path = next(iter(expected)).split("/")[1]
             candidates = {path for path in expected if path.split("/")[1] == scope_path}
@@ -104,9 +109,9 @@ def check_browser(url, expected):
         expect(degraded.locator("#record-count")).to_contain_text("Results unavailable")
         assert "content-evidence=present" in degraded.url
         degraded.locator("#record-filters [type=reset]").click()
+        expect(degraded.locator("#record-table tbody tr:visible")).to_have_count(len(expected))
         expect(degraded.locator("#record-empty")).to_be_hidden()
         assert "content-evidence" not in degraded.url and "from=retry" in degraded.url
-        expect(degraded.locator("#record-table tbody tr:visible")).to_have_count(len(expected))
         degraded.fill("#record-query", "no-such-trait")
         expect(degraded.locator("#record-empty")).to_be_visible()
         degraded.locator("#record-filters [type=reset]").click()
@@ -130,6 +135,23 @@ def check_browser(url, expected):
             expect(broken.locator("#record-table tbody tr:visible")).to_have_count(len(expected))
             assert "content-evidence" not in broken.url and "from=" + selector in broken.url
             broken.close()
+        for history_write in ("undefined", "() => { throw new DOMException('Denied', 'SecurityError'); }"):
+            for reset in ("#record-filters [type=reset]", "#facet-clear-btn"):
+                restricted = browser.new_page(viewport={"width": 1280, "height": 850})
+                errors = []
+                restricted.on("pageerror", lambda error, seen=errors: seen.append(str(error)))
+                restricted.add_init_script("history.replaceState = " + history_write)
+                restricted.route("**/record-facets.js", lambda route: route.abort())
+                restricted.goto(url + "?content-evidence=present")
+                visible = restricted.locator("#record-table tbody tr:visible")
+                expect(restricted.locator("#record-count")).to_contain_text("Results unavailable")
+                expect(visible).to_have_count(0)
+                restricted.locator(reset).click()
+                expect(visible).to_have_count(len(expected))
+                restricted.fill("#record-query", "no-such-trait")
+                expect(restricted.locator("#record-empty")).to_be_visible()
+                assert not errors, errors
+                restricted.close()
         offline = browser.new_page(java_script_enabled=False)
         offline.goto(url)
         assert offline.locator(".mech-content-strip[aria-label]").count() == len(expected)

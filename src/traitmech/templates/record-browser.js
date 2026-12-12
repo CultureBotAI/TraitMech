@@ -14,6 +14,7 @@
   var declaredKeys = ((form.dataset && form.dataset.contentKeys) || '').split(' ').filter(Boolean);
   var states = ['present', 'missing', 'unassessed', 'inapplicable'];
   var content = null, controls = [], labels = {};
+  var unavailableSelection = false;
   if (panel && profile && window.MechContentFacets) {
     try {
       var settings = JSON.parse(profile.textContent);
@@ -84,16 +85,18 @@
     sorted.forEach(function (r) { tbody.appendChild(r.row); });
   }
   function apply() {
+    controls.forEach(function (control) {
+      control.querySelectorAll('option[data-bookmark-state]').forEach(function (option) {
+        if (option.value !== control.value) option.remove();
+      });
+    });
     sortRecords();
     var term = query.value.trim().toLowerCase();
-    if (!content && declaredKeys.length) {
-      var params = new URLSearchParams(window.location.search);
-      if (declaredKeys.some(function (key) { return states.includes(params.get('content-' + key)); })) {
-        records.forEach(function (record) { record.row.hidden = true; });
-        count.textContent = 'Results unavailable for the selected record content. Clear filters to browse.';
-        empty.hidden = true;
-        return;
-      }
+    if (unavailableSelection) {
+      records.forEach(function (record) { record.row.hidden = true; });
+      count.textContent = 'Results unavailable for the selected record content. Clear filters to browse.';
+      empty.hidden = true;
+      return;
     }
     var matchesContent = content && content.matching(Object.fromEntries(
       controls.map(function (control) { return [control.dataset.contentFilter, control.value]; })
@@ -113,6 +116,9 @@
   form.addEventListener('submit', function (event) { event.preventDefault(); });
   function remember() {
     var url = new URL(window.location.href);
+    if (!content && !unavailableSelection) {
+      declaredKeys.forEach(function (key) { url.searchParams.delete('content-' + key); });
+    }
     controls.forEach(function (control) {
       if (control.value) url.searchParams.set(control.name, control.value);
       else url.searchParams.delete(control.name);
@@ -125,15 +131,25 @@
       if (sort.value && sort.value !== 'label-asc') url.searchParams.set('sort', sort.value);
       else url.searchParams.delete('sort');
     }
-    history.replaceState(null, '', url);
+    if (typeof history !== 'undefined' && history.replaceState) {
+      try { history.replaceState(null, '', url); }
+      catch (_) { /* Embedded and local pages can disallow history writes. */ }
+    }
     apply();
   }
   function restore() {
     var params = new URLSearchParams(window.location.search);
+    unavailableSelection = !content && declaredKeys.some(function (key) {
+      return states.includes(params.get('content-' + key));
+    });
     controls.forEach(function (control) {
       var value = params.get(control.name);
       control.value = Object.hasOwn(labels, value) ? value : '';
-      if (control.selectedIndex < 0) control.add(new Option(labels[value] + ' (0)', value, false, true));
+      if (control.selectedIndex < 0) {
+        var option = new Option(labels[value] + ' (0)', value, false, true);
+        option.dataset.bookmarkState = '';
+        control.add(option);
+      }
       if (control.value) panel.open = true;
     });
     [["q", query], ["category", category], ["kind", kind]].forEach(function (pair) {
@@ -146,14 +162,8 @@
   form.addEventListener('change', remember);
   window.addEventListener('pageshow', restore);
   // Native reset restores controls after the event has been dispatched.
-  function clearUnavailableContent() {
-    if (content || !declaredKeys.length) return;
-    var url = new URL(window.location.href);
-    declaredKeys.forEach(function (key) { url.searchParams.delete('content-' + key); });
-    history.replaceState(null, '', url);
-  }
   form.addEventListener('reset', function () {
-    clearUnavailableContent();
+    unavailableSelection = false;
     setTimeout(remember, 0);
   });
   if (sidebar && sidebar.querySelectorAll) {
@@ -173,7 +183,7 @@
         category.value = '';
         kind.value = '';
         controls.forEach(function (control) { control.value = ''; });
-        clearUnavailableContent();
+        unavailableSelection = false;
         if (sort) sort.value = 'label-asc';
         remember();
       });
