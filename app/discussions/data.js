@@ -10687,6 +10687,26 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/propionic_acid_fermentation.html#propionate-cycle-energy-and-stock-boundaries"
  },
  {
+  "discussion_id": "respiration-branch-stock-and-ion-coupling-boundaries",
+  "prompt": "Extend organism-matched respiratory branches and resolve exact stocks, ion coupling and cellular energy yields.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "respiration",
+  "source_id": "METPO:1000800",
+  "source_file": "respiration.yaml",
+  "attaches_to": [
+   "causal_graphs#respiration_electron_acceptor_energy_conservation",
+   "causal_graphs#respiration_paracoccus_no_energy_conservation"
+  ],
+  "rationale": "The two examples preserve oxygen versus non-oxygen experimental boundaries. They do not exhaust donor/acceptor diversity, native electron-entry routes, regulatory switching, complete redox/energy balances, ion specificity or cellular ATP flux. The generic complex-I, nitrate and anoxic-microsite assertions are outside these bounded examples without being declared absent. Exact historical constructs and the NosZ insertion/stock limitations remain open. The Simon overview is checked as an author abstract only; unread source components remain bounded.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/respiration.html#respiration-branch-stock-and-ion-coupling-boundaries"
+ },
+ {
   "discussion_id": "respiration-of-sulfur-compounds-causal-graph-source-gap",
   "prompt": "Extend the experimentally supported branch to native electron transport, energy conservation, soluble sulfur intermediates and directly measured product balance; assess other taxa and sulfur substrates separately.",
   "kind": "KNOWLEDGE_GAP",
@@ -19770,9 +19790,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 992,
- "total_knowledge_gaps": 647,
- "total_source_entries": 679,
+ "total_discussions": 993,
+ "total_knowledge_gaps": 648,
+ "total_source_entries": 680,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
