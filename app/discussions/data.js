@@ -11116,6 +11116,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/three_hydroxypropionate_bicycle.html#threehp-loop-boundaries-and-evidence-scope"
  },
  {
+  "discussion_id": "threehpfourhb-enzyme-variants-and-evidence-scope",
+  "prompt": "Resolve remaining native flux, cofactor and enzyme-assignment limits without collapsing archaeal variants.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "3-hydroxypropionate/4-hydroxybutyrate cycle",
+  "source_id": "traitmech:000024",
+  "source_file": "three_hydroxypropionate_four_hydroxybutyrate_cycle.yaml",
+  "attaches_to": [
+   "causal_graphs#three_hp_four_hb_sulfolobales"
+  ],
+  "rationale": "Msed_2001/Msed_1423 dominance is supported by kinetics, genomic context and measured or prior expression evidence, not deletion mutants or direct intracellular flux partition. Msed_0399 remains catalytically verified; Msed_0394 also has ligase activity. Detailed purified reductase measurements sometimes used S.tokodaii homologs, and the native 3HP ligase paper used an engineered homolog for recombinant measurements. Oxygen stability, metal stimulation and modeled oligomer/active-site structures are condition-bounded observations or hypotheses. Nmar proteins and ADP-forming ligases require a separate organism-matched mechanism. Mixed reference protonation states, omitted oxidized cofactors and adenylate products preclude a complete atom/charge-balanced graph or universal energy budget. Figure pixels, supplements and raw data were not independently inspected; the 2003 carboxylase source was accessible as retained publisher text extraction, not native HTML/PDF.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/three_hydroxypropionate_four_hydroxybutyrate_cycle.html#threehpfourhb-enzyme-variants-and-evidence-scope"
+ },
+ {
   "discussion_id": "trimethylamine-n-oxide-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level trimethylamine N-oxide respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19963,9 +19982,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1002,
- "total_knowledge_gaps": 657,
- "total_source_entries": 689,
+ "total_discussions": 1003,
+ "total_knowledge_gaps": 658,
+ "total_source_entries": 690,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

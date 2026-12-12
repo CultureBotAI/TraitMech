@@ -182804,8 +182804,8 @@
   {
     "identifier": "traitmech:000024",
     "label": "3-hydroxypropionate/4-hydroxybutyrate cycle",
-    "definition": "An autotrophic carbon-fixation pathway that fixes two molecules of bicarbonate per turn via 3-hydroxypropionate and 4-hydroxybutyrate intermediates. It operates in aerobic and microaerophilic Crenarchaeota such as Sulfolobus and Metallosphaera.",
-    "definition_source": "DOI:10.1126/science.1149976",
+    "definition": "An autotrophic carbon-fixation cycle in which acetyl-CoA accepts two bicarbonate molecules through a 3-hydroxypropionate arm to form succinyl-CoA. Conversion through 4-hydroxybutyrate then yields two acetyl-CoA molecules, regenerating the acceptor and providing one net acetyl-CoA. Distinct enzyme variants occur in characterized archaeal lineages.",
+    "definition_source": "DOI:10.1128/JB.00068-09",
     "trait_category": "METABOLISM",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -182821,103 +182821,217 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1126/science.1149976",
-        "notes": "Berg et al. described the 3-hydroxypropionate/4-hydroxybutyrate autotrophic CO2-assimilation pathway in Archaea (Sulfolobales)."
+        "reference": "DOI:10.1128/JB.00068-09",
+        "snippet": "acetyl-CoA and two bicarbonates",
+        "notes": "The primary enzyme study describes the two-bicarbonate cycle boundary and acetyl-CoA regeneration."
       },
       {
-        "reference": "DOI:10.1128/AEM.02473-10",
-        "notes": "Berg review situates the 3HP/4HB cycle among the six recognized autotrophic carbon-fixation pathways."
+        "reference": "DOI:10.1128/mSphere.01079-20",
+        "snippet": "crenarchaeal and thaumarchaeal versions",
+        "notes": "Later biochemical work distinguishes archaeal variants and reassigns the principal Msed hydratase without denying alternative catalysts."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:43687",
         "taxon_label": "Metallosphaera sedula",
-        "note": "Thermoacidophilic crenarchaeon where the 3-hydroxypropionate/4-hydroxybutyrate CO2-fixation cycle was characterized.",
-        "reference": "DOI:10.1126/science.1149976"
+        "note": "M. sedula is a characterized exemplar; species identity does not authenticate every strain or imply an invariant enzyme repertoire.",
+        "reference": "DOI:10.1128/JB.00068-09"
       },
       {
         "taxon_id": "NCBITaxon:399549",
         "taxon_label": "Metallosphaera sedula DSM 5348",
-        "note": "Reference strain used to map the three carboxylase components and Msed_1321 4-hydroxybutyryl-CoA dehydratase in biochemical reconstruction of the cycle.",
+        "note": "TH2/DSM5348 supplies the native culture and sequence context. Four recombinant proteins reconstruct five reactions from 4-hydroxybutyrate to acetyl-CoA; Table 1 separately maps broader cycle components. Culture, purified-enzyme assays and whole-cell flux evidence are distinct.",
         "reference": "DOI:10.1128/AEM.04146-13"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "three_hp_four_hb_sulfolobales",
-        "title": "3HP/4HB cycle fixes bicarbonate in aerobic Crenarchaeota",
-        "description": "Evidence-backed causal sketch linking bicarbonate fixation via 3-hydroxypropionate and 4-hydroxybutyrate intermediates in Sulfolobales.",
+        "title": "M. sedula 3HP/4HB cycle: individual reactions and alternative terminal catalysts",
+        "description": "Carbon-flow mechanism resolves both bicarbonate-fixing reactions, distinct semialdehydes, S/R methylmalonyl-CoA conversion and the five-reaction acetyl-CoA regeneration route.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph represents the experimentally characterized M. sedula 3HP/4HB cycle. Its bifunctional carboxylase is a three-component complex, so each component is recorded separately rather than treating one accession as the complete enzyme.",
+        "scope_notes": "Model: M. sedula TH2/DSM5348. Native enrichment, purified recombinant activity, homolog assays, transcript responses and inferred physiological assignments are distinguished. The 2014 four-protein reconstruction covers 4-hydroxybutyrate to acetyl-CoA, with Msed_0399 catalyzing two reactions; it is not a reconstruction of the whole cycle. Later studies favor Msed_2001 and Msed_1423 in cells without knockout or direct flux-partition proof. Thaumarchaeal ligase energetics and enzyme architectures differ. Cofactor/product projections and mixed reference protonation states do not constitute a complete balanced pathway equation. NAD-favored terminal oxidation makes NADH, so a universal literal four-NADPH budget is not asserted. Figure captions and native tables were read; figure pixels, supplementary files and raw experimental data were not independently inspected.",
         "nodes": [
           {
             "node_id": "three_hp_four_hb_trait",
             "label": "3-hydroxypropionate/4-hydroxybutyrate cycle",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000024",
-            "description": "Archaeal autotrophic carbon-fixation cycle."
+            "description": "Capacity to assimilate inorganic carbon through the 3HP/4HB cycle.",
+            "grounding": "traitmech:000024"
           },
           {
-            "node_id": "bicarbonate",
-            "label": "hydrogencarbonate",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:17544",
-            "description": "Inorganic carbon substrate fixed by the cycle."
+            "node_id": "three_hp_four_hb_pathway",
+            "label": "3-hydroxypropionate/4-hydroxybutyrate cycle",
+            "node_type": "PATHWAY",
+            "description": "One acetyl-CoA accepts two bicarbonates to reach succinyl-CoA; conversion through 4-hydroxybutyrate yields two acetyl-CoA molecules, one regenerating the acceptor. This is the characterized M. sedula mechanism, not an invariant enzyme cassette across Archaea."
           },
           {
             "node_id": "carbon_fixation_process",
             "label": "carbon fixation",
             "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0015977",
-            "description": "Conversion of inorganic carbon into organic compounds."
+            "description": "Assimilation of inorganic carbon into organic compounds.",
+            "grounding": "GO:0015977"
+          },
+          {
+            "node_id": "bicarbonate",
+            "label": "hydrogencarbonate",
+            "node_type": "CHEMICAL",
+            "description": "Two carbon equivalents enter through distinct carboxylation events.",
+            "grounding": "CHEBI:17544"
           },
           {
             "node_id": "acetyl_coa",
-            "label": "acetyl-CoA",
+            "label": "acetyl-CoA(4-)",
             "node_type": "CHEMICAL",
-            "description": "Central product/regenerated CoA-thioester of the cycle."
+            "description": "Reference tetraanion; both regenerated acceptor and net carbon product.",
+            "grounding": "CHEBI:57288"
+          },
+          {
+            "node_id": "malonyl_coa",
+            "label": "malonyl-CoA(5-)",
+            "node_type": "CHEMICAL",
+            "description": "Reference pentaanion.",
+            "grounding": "CHEBI:57384"
+          },
+          {
+            "node_id": "malonate_semialdehyde",
+            "label": "3-oxopropanoate",
+            "node_type": "CHEMICAL",
+            "description": "Reference monoanion of malonic semialdehyde; distinct from its CoA ester.",
+            "grounding": "CHEBI:33190"
+          },
+          {
+            "node_id": "three_hydroxypropionate",
+            "label": "3-hydroxypropionate",
+            "node_type": "CHEMICAL",
+            "description": "Reference monoanion.",
+            "grounding": "CHEBI:16510"
+          },
+          {
+            "node_id": "three_hydroxypropionyl_coa",
+            "label": "3-hydroxypropanoyl-CoA",
+            "node_type": "CHEMICAL",
+            "description": "Neutral reference parent; its formula and structural synonyms were inspected despite an absent textual OLS definition. Not silently treated as a tetraanion.",
+            "grounding": "CHEBI:27762"
+          },
+          {
+            "node_id": "acryloyl_coa",
+            "label": "acryloyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Reference tetraanion.",
+            "grounding": "CHEBI:57367"
+          },
+          {
+            "node_id": "propionyl_coa",
+            "label": "propionyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Reference tetraanion.",
+            "grounding": "CHEBI:57392"
+          },
+          {
+            "node_id": "s_methylmalonyl_coa",
+            "label": "(S)-methylmalonyl-CoA(5-)",
+            "node_type": "CHEMICAL",
+            "description": "S reference pentaanion formed by propionyl-CoA carboxylation.",
+            "grounding": "CHEBI:57327"
+          },
+          {
+            "node_id": "r_methylmalonyl_coa",
+            "label": "(R)-methylmalonyl-CoA(5-)",
+            "node_type": "CHEMICAL",
+            "description": "R reference pentaanion used by the mutase.",
+            "grounding": "CHEBI:57326"
           },
           {
             "node_id": "succinyl_coa",
-            "label": "succinyl-CoA",
+            "label": "succinyl-CoA(5-)",
             "node_type": "CHEMICAL",
-            "description": "Central CoA-thioester intermediate of the 3HP/4HB cycle."
+            "description": "Reference pentaanion entering the 4-hydroxybutyrate arm.",
+            "grounding": "CHEBI:57292"
+          },
+          {
+            "node_id": "succinate_semialdehyde",
+            "label": "succinic semialdehyde",
+            "node_type": "CHEMICAL",
+            "description": "Neutral succinic semialdehyde reference molecule; distinct from succinyl-CoA and the broader succinate-semialdehyde class CHEBI:26805.",
+            "grounding": "CHEBI:16265"
           },
           {
             "node_id": "four_hydroxybutyrate",
             "label": "4-hydroxybutyrate",
             "node_type": "CHEMICAL",
-            "description": "Defining 4-hydroxybutyrate intermediate of the cycle.",
+            "description": "Free hydroxyacid intermediate, distinct from its activated CoA ester.",
             "grounding": "CHEBI:16724"
-          },
-          {
-            "node_id": "crotonyl_coa",
-            "label": "crotonyl-CoA",
-            "node_type": "CHEMICAL",
-            "description": "CoA-thioester intermediate formed by 4-hydroxybutyryl-CoA dehydration."
           },
           {
             "node_id": "four_hydroxybutyryl_coa",
             "label": "4-hydroxybutyryl-CoA",
             "node_type": "CHEMICAL",
-            "description": "Activated CoA-thioester of 4-hydroxybutyrate.",
+            "description": "Selected parent reference for the activated 4-hydroxybutyrate thioester.",
             "grounding": "CHEBI:28522"
+          },
+          {
+            "node_id": "crotonyl_coa",
+            "label": "crotonoyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "description": "E-crotonoyl-CoA reference tetraanion.",
+            "grounding": "CHEBI:57332"
+          },
+          {
+            "node_id": "s_hydroxybutyryl_coa",
+            "label": "(S)-3-hydroxybutanoyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "description": "S-3-hydroxybutanoyl-CoA reference tetraanion; not the R stereoisomer.",
+            "grounding": "CHEBI:57316"
+          },
+          {
+            "node_id": "acetoacetyl_coa",
+            "label": "acetoacetyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Reference tetraanion cleaved with free CoA to two acetyl-CoA molecules.",
+            "grounding": "CHEBI:57286"
+          },
+          {
+            "node_id": "coa",
+            "label": "coenzyme A(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Free coenzyme A reference tetraanion.",
+            "grounding": "CHEBI:57287"
+          },
+          {
+            "node_id": "water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "description": "Water released by dehydrations and consumed in crotonyl-CoA hydration.",
+            "grounding": "CHEBI:15377"
+          },
+          {
+            "node_id": "atp",
+            "label": "ATP(4-)",
+            "node_type": "CHEMICAL",
+            "description": "ATP reference tetraanion. Carboxylases form ADP/phosphate, whereas the Msed ligases form AMP/pyrophosphate; these products are described but not graph nodes.",
+            "grounding": "CHEBI:30616"
           },
           {
             "node_id": "nadph",
             "label": "NADPH",
             "node_type": "CHEMICAL",
-            "description": "Reducing cofactor consumed by reductive steps of the cycle.",
+            "description": "Reduced NADP parent reference used in the reductive arm. This graph does not encode a universal four-NADPH budget or a complete ion-balanced redox equation.",
             "grounding": "CHEBI:16474"
           },
           {
             "node_id": "acetyl_propionyl_coa_carboxylase",
             "label": "acetyl-CoA/propionyl-CoA carboxylase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Primary carboxylase fixing inorganic carbon in the cycle.",
+            "description": "Native biotin-dependent complex supports both carboxylations. Its biotin carboxylase, biotin carrier and carboxyltransferase components remain separate examples. Proposed oligomer stoichiometry is not a solved structure.",
+            "gene_symbols": [
+              "Msed_0147",
+              "Msed_0148",
+              "Msed_1375"
+            ],
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This node denotes the complete archaeal three-component bifunctional carboxylase; available GO terms describe catalytic activities or subunits rather than this exact complex.",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:A4YD22",
@@ -182927,15 +183041,15 @@
                 "taxon_label": "Metallosphaera sedula DSM 5348",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000000242",
-                "retrieved_on": "2026-08-24",
-                "entry_version": 93,
+                "retrieved_on": "2026-12-12",
+                "entry_version": 94,
                 "sequence_version": 1,
                 "role": "Alpha component (biotin carboxylase) of the three-component acetyl-CoA/propionyl-CoA carboxylase; this accession is not the complete enzyme.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1128/AEM.04146-13",
-                    "snippet": "Acetyl-CoA/propionyl-CoA carboxylase Msed_0147, Msed_0148, Msed_1375",
-                    "notes": "The primary M. sedula pathway reconstruction maps all three loci to the bifunctional carboxylase. UniProtKB A4YD22 is the Msed_0147 component from the reference proteome."
+                    "reference": "https://www.uniprot.org/uniprotkb/A4YD22",
+                    "snippet": "Biotin carboxylase",
+                    "notes": "Native unreviewed UniProt entry supplies locus, taxon, proteome and version identity. The submitted label alone does not establish the biochemical role, which is supported on the catalytic edge by the inspected primary study."
                   }
                 ]
               },
@@ -182947,47 +183061,151 @@
                 "taxon_label": "Metallosphaera sedula DSM 5348",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000000242",
-                "retrieved_on": "2026-08-24",
-                "entry_version": 75,
+                "retrieved_on": "2026-12-12",
+                "entry_version": 76,
                 "sequence_version": 1,
                 "role": "Biotin-carboxyl-carrier component of the three-component acetyl-CoA/propionyl-CoA carboxylase; this accession is not the complete enzyme.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1128/AEM.04146-13",
-                    "snippet": "Acetyl-CoA/propionyl-CoA carboxylase Msed_0147, Msed_0148, Msed_1375",
-                    "notes": "The primary M. sedula pathway reconstruction maps all three loci to the bifunctional carboxylase. UniProtKB A4YD23 is the Msed_0148 component from the reference proteome."
+                    "reference": "https://www.uniprot.org/uniprotkb/A4YD23",
+                    "snippet": "Biotin carboxyl carrier protein",
+                    "notes": "Native unreviewed UniProt entry supplies locus, taxon, proteome and version identity. The submitted label alone does not establish the biochemical role, which is supported on the catalytic edge by the inspected primary study."
                   }
                 ]
               },
               {
                 "uniprot_id": "UniProtKB:A4YGI1",
-                "protein_label": "Propionyl-CoA carboxylase beta chain",
+                "protein_label": "Acetyl-CoA carboxylase carboxyltransferase subunit alpha / acetyl-CoA carboxylase carboxyltransferase subunit beta / propionyl-CoA carboxylase carboxyltransferase subunit",
                 "gene_symbol": "Msed_1375",
                 "taxon_id": "NCBITaxon:399549",
                 "taxon_label": "Metallosphaera sedula DSM 5348",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000000242",
-                "retrieved_on": "2026-10-22",
+                "retrieved_on": "2026-12-12",
                 "entry_version": 86,
                 "sequence_version": 1,
                 "role": "Gamma carboxyltransferase component of the three-component acetyl-CoA/propionyl-CoA carboxylase; this accession is not the complete enzyme.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1128/AEM.04146-13",
-                    "snippet": "Acetyl-CoA/propionyl-CoA carboxylase Msed_0147, Msed_0148, Msed_1375",
-                    "notes": "The primary M. sedula pathway reconstruction maps all three loci to the bifunctional carboxylase. UniProtKB A4YGI1 is the Msed_1375 component from the reference proteome."
+                    "reference": "https://www.uniprot.org/uniprotkb/A4YGI1",
+                    "snippet": "carboxyltransferase subunit",
+                    "notes": "Native unreviewed UniProt entry supplies locus, taxon, proteome and version identity. The submitted label alone does not establish the biochemical role, which is supported on the catalytic edge by the inspected primary study."
                   }
                 ]
               }
             ]
           },
           {
+            "node_id": "malonyl_succinyl_coa_reductase",
+            "label": "malonyl-CoA/succinyl-CoA reductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Native Msed_0709 was enriched and peptide-identified with both acyl-CoA reductions; detailed purified recombinant kinetics in the original study concern the S. tokodaii homolog.",
+            "gene_symbols": [
+              "Msed_0709"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
+            "node_id": "malonate_semialdehyde_reductase",
+            "label": "malonate semialdehyde reductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Separate reductase in M. sedula, unlike the Chloroflexus bifunctional MCR fusion. NADPH is preferred, with weaker NADH activity reported.",
+            "gene_symbols": [
+              "Msed_1993"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
+            "node_id": "three_hydroxypropionate_coa_ligase",
+            "label": "3-hydroxypropionate-CoA ligase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Native Msed ligase activates the free acid with ATP and CoA. Recombinant kinetic measurements in the original study used an engineered S. tokodaii homolog.",
+            "gene_symbols": [
+              "Msed_1456"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
+            "node_id": "hydroxypropionyl_dehydratase_crotonyl_hydratase",
+            "label": "3-hydroxypropionyl-CoA dehydratase/crotonyl-CoA hydratase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Promiscuous Msed_2001 supports two cycle reactions. Kinetics and measured native abundance favor its physiological contribution; the calculated percentage of activity is not directly measured intracellular flux.",
+            "gene_symbols": [
+              "Msed_2001"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
+            "node_id": "acryloyl_coa_reductase",
+            "label": "acryloyl-CoA reductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Native Msed_1426 was enriched and identified; the purified recombinant specificity and zinc-content measurements concern S. tokodaii ST0480.",
+            "gene_symbols": [
+              "Msed_1426"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
+            "node_id": "methylmalonyl_coa_epimerase",
+            "label": "methylmalonyl-CoA epimerase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Recombinant Msed_0639 supports S-to-R conversion in a sequential mutase-coupled assay. Several divalent cations stimulate activity; no unique physiological metal is assigned.",
+            "gene_symbols": [
+              "Msed_0639"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
+            "node_id": "methylmalonyl_coa_mutase",
+            "label": "methylmalonyl-CoA mutase complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Msed_0638 catalytic and Msed_2055 adenosylcobalamin-binding components were coexpressed and assayed as holoenzyme. An alpha2beta2 assembly is inferred from chromatography and electrophoresis.",
+            "gene_symbols": [
+              "Msed_0638",
+              "Msed_2055"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
+            "node_id": "succinate_semialdehyde_reductase",
+            "label": "succinate semialdehyde reductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Msed_1424 reduces succinate semialdehyde to 4-hydroxybutyrate. NADPH is preferred; weaker NADH activity and zinc content do not establish an exclusive cofactor or free-zinc requirement.",
+            "gene_symbols": [
+              "Msed_1424"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
+            "node_id": "four_hydroxybutyrate_coa_ligase",
+            "label": "4-hydroxybutyrate-CoA ligase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Msed_0406 was used in the four-protein terminal-route reconstruction. Msed_0394 also has measured ligase activity; the relative in-vivo contributions are not established by knockout tests.",
+            "gene_symbols": [
+              "Msed_0406",
+              "Msed_0394"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
             "node_id": "four_hydroxybutyryl_coa_dehydratase",
             "label": "4-hydroxybutyryl-CoA dehydratase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme dehydrating 4-hydroxybutyryl-CoA to crotonyl-CoA.",
+            "description": "Msed_1321 supports dehydration in the recombinant terminal route. Anaerobic preparation and aerobic assays do not make oxygen a substrate or establish universal oxygen tolerance.",
+            "gene_symbols": [
+              "Msed_1321"
+            ],
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Current resources use divergent functional names for this radical enzyme, including vinylacetyl-CoA Delta-isomerase; no exact verified GO or InterPro term was assigned to the historical pathway-level label.",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:A4YGC7",
@@ -182997,143 +183215,1186 @@
                 "taxon_label": "Metallosphaera sedula DSM 5348",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000000242",
-                "retrieved_on": "2026-08-24",
-                "entry_version": 82,
+                "retrieved_on": "2026-12-12",
+                "entry_version": 83,
                 "sequence_version": 1,
                 "role": "Msed_1321 protein biochemically assigned as 4-hydroxybutyryl-CoA dehydratase in the M. sedula pathway; the current UniProt label reflects alternate nomenclature.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1128/AEM.04146-13",
-                    "snippet": "4-hydroxybutyryl-CoA dehydratase (Msed_1321)",
-                    "notes": "Recombinant Msed_1321 was assigned to the dehydration step in the primary pathway reconstruction. UniProtKB A4YGC7 is the corresponding reference-proteome entry."
+                    "reference": "https://www.uniprot.org/uniprotkb/A4YGC7",
+                    "snippet": "Vinylacetyl-CoA Delta-isomerase",
+                    "notes": "Native unreviewed UniProt entry supplies locus, taxon, proteome and version identity. The submitted label alone does not establish the biochemical role, which is supported on the catalytic edge by the inspected primary study."
                   }
                 ]
               }
             ]
+          },
+          {
+            "node_id": "s_hydroxybutyryl_coa_dehydrogenase",
+            "label": "S-3-hydroxybutyryl-CoA dehydrogenase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Kinetic and genomic evidence favors Msed_1423 for cycle oxidation; genetic essentiality and exact flux share remain untested. NAD is strongly favored over NADP by catalytic efficiency.",
+            "gene_symbols": [
+              "Msed_1423"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
+            "node_id": "acetoacetyl_coa_thiolase",
+            "label": "acetoacetyl-CoA thiolase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Msed_0656 catalyzes CoA-dependent cleavage of acetoacetyl-CoA in the reconstituted terminal route.",
+            "gene_symbols": [
+              "Msed_0656"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
+            "node_id": "bifunctional_hydratase_dehydrogenase",
+            "label": "crotonyl-CoA hydratase/S-3-hydroxybutyryl-CoA dehydrogenase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Msed_0399 is a measured bifunctional catalyst and was used in the 2014 reconstruction. Later evidence favors Msed_2001 and Msed_1423 as principal cellular catalysts; these alternatives are not additive obligatory steps.",
+            "gene_symbols": [
+              "Msed_0399"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Functional protein or complete complex entity. Catalytic activity has a separate molecular-function node; no exact family or complete-complex identifier was selected, and organism-specific accessions remain examples."
+          },
+          {
+            "node_id": "acc_activity",
+            "label": "acetyl-CoA carboxylase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Native complex; ATP yields ADP and phosphate. Coupled-assay NADPH oxidation belongs to the added Chloroflexus detector.",
+            "grounding": "GO:0003989"
+          },
+          {
+            "node_id": "malonyl_reduction",
+            "label": "malonyl-CoA reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Native Msed enrichment/peptide identity plus purified homolog evidence. NADPH oxidation produces oxidized NADP, omitted here. No exact GO term was selected from the inspected candidates for this reaction."
+          },
+          {
+            "node_id": "malonate_semialdehyde_reduction",
+            "label": "malonate semialdehyde reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Recombinant Msed enzyme; NADPH preferred, with weaker NADH activity. Oxidized cofactor/proton accounting is omitted. No exact GO term was selected from the inspected candidates for this reaction."
+          },
+          {
+            "node_id": "three_hp_activation",
+            "label": "3-hydroxypropionyl-CoA synthetase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Native Msed ligase produces AMP and pyrophosphate. NADH/lactate in the coupled AMP assay are detector components.",
+            "grounding": "GO:0043955"
+          },
+          {
+            "node_id": "three_hp_dehydration",
+            "label": "3-hydroxypropionyl-CoA dehydratase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Measured Msed_2001 activity; coupling Ccr consumes bicarbonate/NADPH outside this dehydration.",
+            "grounding": "GO:0043956"
+          },
+          {
+            "node_id": "acryloyl_reduction",
+            "label": "acryloyl-CoA reductase (NADPH) activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Native Msed enrichment and identity; detailed purified recombinant evidence is S.tokodaii ST0480. Oxidized cofactor is omitted.",
+            "grounding": "GO:0043957"
+          },
+          {
+            "node_id": "pcc_activity",
+            "label": "propionyl-CoA carboxylase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Same native bifunctional complex as acetyl carboxylation; ATP yields ADP and phosphate, omitted here.",
+            "grounding": "GO:0004658"
+          },
+          {
+            "node_id": "methylmalonyl_epimerization",
+            "label": "methylmalonyl-CoA epimerase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Sequential coupled HPLC assay supports epimerization; this is not independent chiral chromatography or a unique physiological-metal assignment.",
+            "grounding": "GO:0004493"
+          },
+          {
+            "node_id": "methylmalonyl_coa_mutase_activity",
+            "label": "methylmalonyl-CoA mutase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Adenosylcobalamin-loaded recombinant complex converts the R substrate; reverse activity was also measured.",
+            "grounding": "GO:0004494"
+          },
+          {
+            "node_id": "succinyl_reduction",
+            "label": "succinyl-CoA reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Same native Msed acyl-CoA reductase assignment; detailed purified recombinant kinetics concern the S.tokodaii homolog. No exact GO term was selected from the inspected candidates for this reaction."
+          },
+          {
+            "node_id": "succinate_semialdehyde_reduction",
+            "label": "succinate semialdehyde reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Recombinant Msed enzyme favors NADPH but also uses NADH weakly; oxidized cofactor/proton accounting is omitted. No exact GO term was selected from the inspected candidates for this reaction."
+          },
+          {
+            "node_id": "four_hb_activation",
+            "label": "4-hydroxybutyrate-CoA ligase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Recombinant Msed_0406 in the terminal route; assigned to the AMP/pyrophosphate-forming ligase class. CoA-ester formation was measured, but nucleotide-product stoichiometry was not independently quantified in the inspected assays. No exact GO term was selected from the inspected candidates for this reaction."
+          },
+          {
+            "node_id": "four_hb_dehydration",
+            "label": "4-hydroxybutanoyl-CoA dehydratase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Msed recombinant terminal-route evidence. Oxygen exposure and preparation conditions are not oxygen-substrate or universal oxygen-tolerance claims.",
+            "grounding": "GO:0043721"
+          },
+          {
+            "node_id": "crotonyl_hydration",
+            "label": "(2E)-butenoyl-CoA hydratase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Direct UHPLC hydration assay plus native abundance favors Msed_2001. Relative activity contributions are calculated, not measured intracellular flux.",
+            "grounding": "GO:0120092"
+          },
+          {
+            "node_id": "s_hydroxybutyryl_oxidation",
+            "label": "S-3-hydroxybutyryl-CoA oxidation",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "NAD-favored oxidation produces NADH and H+. Neither cofactor is a node here; weaker NADP activity is not excluded and no deletion-mutant proof is asserted.",
+            "grounding": "GO:0003857"
+          },
+          {
+            "node_id": "acetoacetyl_cleavage",
+            "label": "acetyl-CoA C-acetyltransferase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Thiolytic direction consumes free CoA and releases TWO acetyl-CoA molecules. The single output edge does not encode this multiplicity; PfACS/acetate detection is outside the native route.",
+            "grounding": "GO:0003985"
           }
         ],
         "edges": [
           {
-            "subject": "bicarbonate",
-            "predicate": "fixed by",
-            "object": "three_hp_four_hb_trait",
-            "description": "Two molecules of bicarbonate are fixed per cycle turn.",
+            "subject": "acetyl_propionyl_coa_carboxylase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "acc_activity",
+            "description": "The protein entity supplies this separately represented activity.",
             "evidence": [
               {
-                "reference": "DOI:10.1126/science.1149976",
-                "notes": "Berg et al. describe the 3HP/4HB cycle in Sulfolobales."
+                "reference": "DOI:10.1046/j.1432-1033.2003.03434.x",
+                "snippet": "acetyl-CoA carboxylase",
+                "notes": "Native complex; ATP yields ADP and phosphate. Coupled-assay NADPH oxidation belongs to the added Chloroflexus detector."
               }
-            ],
-            "predicate_id": "METPO:2007404"
+            ]
           },
           {
-            "subject": "three_hp_four_hb_trait",
-            "predicate": "contributes to",
-            "object": "carbon_fixation_process",
-            "description": "The 3HP/4HB cycle is among the six recognized autotrophic pathways.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/AEM.02473-10",
-                "notes": "Berg situates the 3HP/4HB cycle among recognized carbon-fixation pathways."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "three_hp_four_hb_trait",
-            "predicate": "produces",
+            "subject": "acc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
             "object": "acetyl_coa",
-            "description": "A complete cycle turn fixes two bicarbonate to produce one acetyl-CoA.",
+            "description": "Selected reaction participant.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s40643-023-00705-9",
-                "notes": "A complete 3HP/4HB cycle fixes two HCO3- to produce one acetyl-CoA."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "three_hp_four_hb_trait",
-            "predicate": "forms intermediate",
-            "object": "succinyl_coa",
-            "description": "Carboxylation of acetyl-CoA/propionyl-CoA yields succinyl-CoA from two bicarbonate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s40643-023-00705-9",
-                "notes": "The pathway carboxylates acetyl-CoA/propionyl-CoA to form succinyl-CoA from two HCO3-."
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003989",
+                "snippet": "ATP + acetyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Native complex; ATP yields ADP and phosphate. Coupled-assay NADPH oxidation belongs to the added Chloroflexus detector."
               }
             ]
           },
           {
-            "subject": "succinyl_coa",
-            "predicate": "is reduced to",
-            "object": "four_hydroxybutyrate",
-            "description": "Succinyl-CoA is reduced to 4-hydroxybutyrate.",
+            "subject": "acc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "bicarbonate",
+            "description": "Selected reaction participant.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s40643-023-00705-9",
-                "notes": "Succinyl-CoA is reduced to 4-hydroxybutyrate."
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003989",
+                "snippet": "acetyl-CoA + HCO3-",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Native complex; ATP yields ADP and phosphate. Coupled-assay NADPH oxidation belongs to the added Chloroflexus detector."
               }
             ]
           },
           {
-            "subject": "four_hydroxybutyryl_coa_dehydratase",
-            "predicate": "dehydrates",
-            "object": "four_hydroxybutyryl_coa",
-            "description": "4-hydroxybutyryl-CoA is dehydrated to crotonyl-CoA.",
+            "subject": "acc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "atp",
+            "description": "Selected reaction participant.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s42003-024-06432-x",
-                "notes": "The cycle dehydrates 4-hydroxybutyryl-CoA to crotonyl-CoA."
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003989",
+                "snippet": "ATP + acetyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Native complex; ATP yields ADP and phosphate. Coupled-assay NADPH oxidation belongs to the added Chloroflexus detector."
               }
             ]
           },
           {
-            "subject": "four_hydroxybutyryl_coa_dehydratase",
-            "predicate": "produces",
-            "object": "crotonyl_coa",
-            "description": "Dehydration of 4-hydroxybutyryl-CoA yields crotonyl-CoA.",
+            "subject": "acc_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "malonyl_coa",
+            "description": "Selected reaction participant.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s42003-024-06432-x",
-                "notes": "The pathway diagram shows dehydration to crotonyl-CoA."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "crotonyl_coa",
-            "predicate": "regenerates",
-            "object": "acetyl_coa",
-            "description": "Crotonyl-CoA is processed/cleaved to regenerate acetyl-CoA for further cycle turns.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s40643-023-00705-9",
-                "notes": "The pathway finally cleaves to yield acetyl-CoA for further turns."
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003989",
+                "snippet": "phosphate + malonyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Native complex; ATP yields ADP and phosphate. Coupled-assay NADPH oxidation belongs to the added Chloroflexus detector."
               }
             ]
           },
           {
-            "subject": "nadph",
-            "predicate": "is required by",
-            "object": "three_hp_four_hb_trait",
-            "description": "Reductive steps of the cycle consume NADPH (about four NADPH per turn).",
+            "subject": "malonyl_succinyl_coa_reductase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "malonyl_reduction",
+            "description": "The protein entity supplies this separately represented activity.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s40643-023-00705-9",
-                "notes": "Five reactions in the cycle require oxidation of NADPH; full cycle consumes four NADPH."
+                "reference": "DOI:10.1128/JB.00794-09",
+                "snippet": "malonyl-CoA reductase",
+                "notes": "Native Msed enrichment/peptide identity plus purified homolog evidence. NADPH oxidation produces oxidized NADP, omitted here."
+              }
+            ]
+          },
+          {
+            "subject": "malonyl_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "malonyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "Malonyl-SCoA",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Native Msed enrichment/peptide identity plus purified homolog evidence. NADPH oxidation produces oxidized NADP, omitted here."
+              }
+            ]
+          },
+          {
+            "subject": "malonyl_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadph",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "Malonyl-SCoA \u2212 + NADPH",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Native Msed enrichment/peptide identity plus purified homolog evidence. NADPH oxidation produces oxidized NADP, omitted here."
+              }
+            ]
+          },
+          {
+            "subject": "malonyl_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "malonate_semialdehyde",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00794-09",
+                "snippet": "malonic semialdehyde",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Native Msed enrichment/peptide identity plus purified homolog evidence. NADPH oxidation produces oxidized NADP, omitted here."
+              }
+            ]
+          },
+          {
+            "subject": "malonyl_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "NADP + + CoASH",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Native Msed enrichment/peptide identity plus purified homolog evidence. NADPH oxidation produces oxidized NADP, omitted here."
+              }
+            ]
+          },
+          {
+            "subject": "malonate_semialdehyde_reductase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "malonate_semialdehyde_reduction",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00794-09",
+                "snippet": "malonic semialdehyde reductase",
+                "notes": "Recombinant Msed enzyme; NADPH preferred, with weaker NADH activity. Oxidized cofactor/proton accounting is omitted."
+              }
+            ]
+          },
+          {
+            "subject": "malonate_semialdehyde_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "malonate_semialdehyde",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "Malonic semialdehyde",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Recombinant Msed enzyme; NADPH preferred, with weaker NADH activity. Oxidized cofactor/proton accounting is omitted."
+              }
+            ]
+          },
+          {
+            "subject": "malonate_semialdehyde_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadph",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "Malonic semialdehyde \u2212 + NADPH",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Recombinant Msed enzyme; NADPH preferred, with weaker NADH activity. Oxidized cofactor/proton accounting is omitted."
+              }
+            ]
+          },
+          {
+            "subject": "malonate_semialdehyde_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "three_hydroxypropionate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00794-09",
+                "snippet": "3-hydroxypropionate",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Recombinant Msed enzyme; NADPH preferred, with weaker NADH activity. Oxidized cofactor/proton accounting is omitted."
+              }
+            ]
+          },
+          {
+            "subject": "three_hydroxypropionate_coa_ligase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "three_hp_activation",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01593-07",
+                "snippet": "3-hydroxypropionyl-CoA synthetase",
+                "notes": "Native Msed ligase produces AMP and pyrophosphate. NADH/lactate in the coupled AMP assay are detector components."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_activation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "three_hydroxypropionate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043955",
+                "snippet": "3-hydroxypropionate",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Native Msed ligase produces AMP and pyrophosphate. NADH/lactate in the coupled AMP assay are detector components."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_activation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043955",
+                "snippet": "ATP + CoA = 3-hydroxypropionyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Native Msed ligase produces AMP and pyrophosphate. NADH/lactate in the coupled AMP assay are detector components."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_activation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "atp",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043955",
+                "snippet": "3-hydroxypropionate + ATP",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Native Msed ligase produces AMP and pyrophosphate. NADH/lactate in the coupled AMP assay are detector components."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_activation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "three_hydroxypropionyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043955",
+                "snippet": "3-hydroxypropionyl-CoA + AMP",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Native Msed ligase produces AMP and pyrophosphate. NADH/lactate in the coupled AMP assay are detector components."
+              }
+            ]
+          },
+          {
+            "subject": "hydroxypropionyl_dehydratase_crotonyl_hydratase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "three_hp_dehydration",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mSphere.01079-20",
+                "snippet": "3-hydroxypropionyl-CoA dehydratase",
+                "notes": "Measured Msed_2001 activity; coupling Ccr consumes bicarbonate/NADPH outside this dehydration."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_dehydration",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "three_hydroxypropionyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043956",
+                "snippet": "3-hydroxypropionyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Measured Msed_2001 activity; coupling Ccr consumes bicarbonate/NADPH outside this dehydration."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_dehydration",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acryloyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043956",
+                "snippet": "acryloyl-CoA + H2O",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Measured Msed_2001 activity; coupling Ccr consumes bicarbonate/NADPH outside this dehydration."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_dehydration",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "water",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043956",
+                "snippet": "acryloyl-CoA + H2O",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Measured Msed_2001 activity; coupling Ccr consumes bicarbonate/NADPH outside this dehydration."
+              }
+            ]
+          },
+          {
+            "subject": "acryloyl_coa_reductase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "acryloyl_reduction",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00068-09",
+                "snippet": "acryloyl-CoA reductase",
+                "notes": "Native Msed enrichment and identity; detailed purified recombinant evidence is S.tokodaii ST0480. Oxidized cofactor is omitted."
+              }
+            ]
+          },
+          {
+            "subject": "acryloyl_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acryloyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043957",
+                "snippet": "acryloyl-CoA + NADPH",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Native Msed enrichment and identity; detailed purified recombinant evidence is S.tokodaii ST0480. Oxidized cofactor is omitted."
+              }
+            ]
+          },
+          {
+            "subject": "acryloyl_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadph",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043957",
+                "snippet": "NADPH + H+ = propionyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Native Msed enrichment and identity; detailed purified recombinant evidence is S.tokodaii ST0480. Oxidized cofactor is omitted."
+              }
+            ]
+          },
+          {
+            "subject": "acryloyl_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "propionyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043957",
+                "snippet": "propionyl-CoA + NADP+",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Native Msed enrichment and identity; detailed purified recombinant evidence is S.tokodaii ST0480. Oxidized cofactor is omitted."
               }
             ]
           },
           {
             "subject": "acetyl_propionyl_coa_carboxylase",
-            "predicate": "mediates carboxylation in",
-            "object": "three_hp_four_hb_trait",
-            "description": "Acetyl-CoA/propionyl-CoA carboxylase is the primary carboxylase fixing inorganic carbon.",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "pcc_activity",
+            "description": "The protein entity supplies this separately represented activity.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s42003-024-06432-x",
-                "notes": "The cycle fixes CO2 onto acetyl-CoA via an acetyl-CoA/propionyl-CoA carboxylase, the primary carboxylase."
+                "reference": "DOI:10.1046/j.1432-1033.2003.03434.x",
+                "snippet": "propionyl-CoA carboxylase",
+                "notes": "Same native bifunctional complex as acetyl carboxylation; ATP yields ADP and phosphate, omitted here."
+              }
+            ]
+          },
+          {
+            "subject": "pcc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "propionyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004658",
+                "snippet": "ATP + propanoyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Same native bifunctional complex as acetyl carboxylation; ATP yields ADP and phosphate, omitted here."
+              }
+            ]
+          },
+          {
+            "subject": "pcc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "bicarbonate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004658",
+                "snippet": "propanoyl-CoA + HCO3-",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Same native bifunctional complex as acetyl carboxylation; ATP yields ADP and phosphate, omitted here."
+              }
+            ]
+          },
+          {
+            "subject": "pcc_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "atp",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004658",
+                "snippet": "ATP + propanoyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Same native bifunctional complex as acetyl carboxylation; ATP yields ADP and phosphate, omitted here."
+              }
+            ]
+          },
+          {
+            "subject": "pcc_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "s_methylmalonyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004658",
+                "snippet": "(S)-methylmalonyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Same native bifunctional complex as acetyl carboxylation; ATP yields ADP and phosphate, omitted here."
+              }
+            ]
+          },
+          {
+            "subject": "methylmalonyl_coa_epimerase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "methylmalonyl_epimerization",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01312-12",
+                "snippet": "methylmalonyl-CoA epimerase",
+                "notes": "Sequential coupled HPLC assay supports epimerization; this is not independent chiral chromatography or a unique physiological-metal assignment."
+              }
+            ]
+          },
+          {
+            "subject": "methylmalonyl_epimerization",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "s_methylmalonyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004493",
+                "snippet": "(S)-methylmalonyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Sequential coupled HPLC assay supports epimerization; this is not independent chiral chromatography or a unique physiological-metal assignment."
+              }
+            ]
+          },
+          {
+            "subject": "methylmalonyl_epimerization",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "r_methylmalonyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004493",
+                "snippet": "(R)-methylmalonyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Sequential coupled HPLC assay supports epimerization; this is not independent chiral chromatography or a unique physiological-metal assignment."
+              }
+            ]
+          },
+          {
+            "subject": "methylmalonyl_coa_mutase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "methylmalonyl_coa_mutase_activity",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01312-12",
+                "snippet": "methylmalonyl-CoA mutase",
+                "notes": "Adenosylcobalamin-loaded recombinant complex converts the R substrate; reverse activity was also measured."
+              }
+            ]
+          },
+          {
+            "subject": "methylmalonyl_coa_mutase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "r_methylmalonyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004494",
+                "snippet": "(R)-methylmalonyl-CoA = succinyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Adenosylcobalamin-loaded recombinant complex converts the R substrate; reverse activity was also measured."
+              }
+            ]
+          },
+          {
+            "subject": "methylmalonyl_coa_mutase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "succinyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004494",
+                "snippet": "(R)-methylmalonyl-CoA = succinyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Adenosylcobalamin-loaded recombinant complex converts the R substrate; reverse activity was also measured."
+              }
+            ]
+          },
+          {
+            "subject": "malonyl_succinyl_coa_reductase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "succinyl_reduction",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00794-09",
+                "snippet": "succinyl-CoA reductase",
+                "notes": "Same native Msed acyl-CoA reductase assignment; detailed purified recombinant kinetics concern the S.tokodaii homolog."
+              }
+            ]
+          },
+          {
+            "subject": "succinyl_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "succinyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00794-09",
+                "snippet": "Succinyl-CoA reduction",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Same native Msed acyl-CoA reductase assignment; detailed purified recombinant kinetics concern the S.tokodaii homolog."
+              }
+            ]
+          },
+          {
+            "subject": "succinyl_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadph",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "Succinyl-SCoA \u2212 + NADPH",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Same native Msed acyl-CoA reductase assignment; detailed purified recombinant kinetics concern the S.tokodaii homolog."
+              }
+            ]
+          },
+          {
+            "subject": "succinyl_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "succinate_semialdehyde",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00794-09",
+                "snippet": "succinic semialdehyde",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Same native Msed acyl-CoA reductase assignment; detailed purified recombinant kinetics concern the S.tokodaii homolog."
+              }
+            ]
+          },
+          {
+            "subject": "succinyl_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "NADP + + CoASH",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Same native Msed acyl-CoA reductase assignment; detailed purified recombinant kinetics concern the S.tokodaii homolog."
+              }
+            ]
+          },
+          {
+            "subject": "succinate_semialdehyde_reductase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "succinate_semialdehyde_reduction",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00794-09",
+                "snippet": "succinic semialdehyde reductase",
+                "notes": "Recombinant Msed enzyme favors NADPH but also uses NADH weakly; oxidized cofactor/proton accounting is omitted."
+              }
+            ]
+          },
+          {
+            "subject": "succinate_semialdehyde_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "succinate_semialdehyde",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00794-09",
+                "snippet": "Succinic semialdehyde",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Recombinant Msed enzyme favors NADPH but also uses NADH weakly; oxidized cofactor/proton accounting is omitted."
+              }
+            ]
+          },
+          {
+            "subject": "succinate_semialdehyde_reduction",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadph",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00794-09",
+                "snippet": "reduced with NADPH",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Recombinant Msed enzyme favors NADPH but also uses NADH weakly; oxidized cofactor/proton accounting is omitted."
+              }
+            ]
+          },
+          {
+            "subject": "succinate_semialdehyde_reduction",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "four_hydroxybutyrate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00794-09",
+                "snippet": "4-hydroxybutyrate",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Recombinant Msed enzyme favors NADPH but also uses NADH weakly; oxidized cofactor/proton accounting is omitted."
+              }
+            ]
+          },
+          {
+            "subject": "four_hydroxybutyrate_coa_ligase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "four_hb_activation",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.04146-13",
+                "snippet": "4-Hydroxybutyrate-CoA ligase",
+                "notes": "Recombinant Msed_0406 in the terminal route; assigned to the AMP/pyrophosphate-forming ligase class. CoA-ester formation was measured, but nucleotide-product stoichiometry was not independently quantified in the inspected assays."
+              },
+              {
+                "reference": "DOI:10.1074/jbc.M112.413195",
+                "snippet": "Msed_0394 and Msed_0406",
+                "notes": "Both Msed_0394 and Msed_0406 produced the CoA ester in purified-protein assays; the relative native contributions and direct nucleotide-product stoichiometry remain bounded."
+              }
+            ]
+          },
+          {
+            "subject": "four_hb_activation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "four_hydroxybutyrate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M112.413195",
+                "snippet": "from 4HB and CoA",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Recombinant Msed_0406 in the terminal route; assigned to the AMP/pyrophosphate-forming ligase class. CoA-ester formation was measured, but nucleotide-product stoichiometry was not independently quantified in the inspected assays."
+              }
+            ]
+          },
+          {
+            "subject": "four_hb_activation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M112.413195",
+                "snippet": "ligation of CoA to 4HB",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Recombinant Msed_0406 in the terminal route; assigned to the AMP/pyrophosphate-forming ligase class. CoA-ester formation was measured, but nucleotide-product stoichiometry was not independently quantified in the inspected assays."
+              }
+            ]
+          },
+          {
+            "subject": "four_hb_activation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "atp",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M112.413195",
+                "snippet": "4-hydroxybutyrate-CoA synthetase",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Recombinant Msed_0406 in the terminal route; assigned to the AMP/pyrophosphate-forming ligase class. CoA-ester formation was measured, but nucleotide-product stoichiometry was not independently quantified in the inspected assays."
+              }
+            ]
+          },
+          {
+            "subject": "four_hb_activation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "four_hydroxybutyryl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M112.413195",
+                "snippet": "production of 4HB-CoA",
+                "notes": "The inspected primary reaction table or assay passage supports this participant. Recombinant Msed_0406 in the terminal route; assigned to the AMP/pyrophosphate-forming ligase class. CoA-ester formation was measured, but nucleotide-product stoichiometry was not independently quantified in the inspected assays."
+              }
+            ]
+          },
+          {
+            "subject": "four_hydroxybutyryl_coa_dehydratase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "four_hb_dehydration",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.04146-13",
+                "snippet": "4-Hydroxybutyryl-CoA dehydratase",
+                "notes": "Msed recombinant terminal-route evidence. Oxygen exposure and preparation conditions are not oxygen-substrate or universal oxygen-tolerance claims."
+              }
+            ]
+          },
+          {
+            "subject": "four_hb_dehydration",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "four_hydroxybutyryl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043721",
+                "snippet": "4-hydroxybutanoyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Msed recombinant terminal-route evidence. Oxygen exposure and preparation conditions are not oxygen-substrate or universal oxygen-tolerance claims."
+              }
+            ]
+          },
+          {
+            "subject": "four_hb_dehydration",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "crotonyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043721",
+                "snippet": "(2E)-butenoyl-CoA + H2O",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Msed recombinant terminal-route evidence. Oxygen exposure and preparation conditions are not oxygen-substrate or universal oxygen-tolerance claims."
+              }
+            ]
+          },
+          {
+            "subject": "four_hb_dehydration",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "water",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043721",
+                "snippet": "(2E)-butenoyl-CoA + H2O",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Msed recombinant terminal-route evidence. Oxygen exposure and preparation conditions are not oxygen-substrate or universal oxygen-tolerance claims."
+              }
+            ]
+          },
+          {
+            "subject": "hydroxypropionyl_dehydratase_crotonyl_hydratase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "crotonyl_hydration",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mSphere.01079-20",
+                "snippet": "crotonyl-CoA hydratase",
+                "notes": "Direct UHPLC hydration assay plus native abundance favors Msed_2001. Relative activity contributions are calculated, not measured intracellular flux."
+              }
+            ]
+          },
+          {
+            "subject": "crotonyl_hydration",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "crotonyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0120092",
+                "snippet": "(2E)-butenoyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Direct UHPLC hydration assay plus native abundance favors Msed_2001. Relative activity contributions are calculated, not measured intracellular flux."
+              }
+            ]
+          },
+          {
+            "subject": "crotonyl_hydration",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "water",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0120092",
+                "snippet": "3-hydroxybutanoyl-CoA = (2E)-butenoyl-CoA + H2O",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Direct UHPLC hydration assay plus native abundance favors Msed_2001. Relative activity contributions are calculated, not measured intracellular flux."
+              }
+            ]
+          },
+          {
+            "subject": "crotonyl_hydration",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "s_hydroxybutyryl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0120092",
+                "snippet": "3-hydroxybutanoyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Direct UHPLC hydration assay plus native abundance favors Msed_2001. Relative activity contributions are calculated, not measured intracellular flux."
+              }
+            ]
+          },
+          {
+            "subject": "s_hydroxybutyryl_coa_dehydrogenase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "s_hydroxybutyryl_oxidation",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2020.00354",
+                "snippet": "3-hydroxybutyryl-CoA dehydrogenase",
+                "notes": "NAD-favored oxidation produces NADH and H+. Neither cofactor is a node here; weaker NADP activity is not excluded and no deletion-mutant proof is asserted."
+              }
+            ]
+          },
+          {
+            "subject": "s_hydroxybutyryl_oxidation",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "s_hydroxybutyryl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003857",
+                "snippet": "a (3S)-3-hydroxyacyl-CoA + NAD+",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. NAD-favored oxidation produces NADH and H+. Neither cofactor is a node here; weaker NADP activity is not excluded and no deletion-mutant proof is asserted."
+              }
+            ]
+          },
+          {
+            "subject": "s_hydroxybutyryl_oxidation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetoacetyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003857",
+                "snippet": "a 3-oxoacyl-CoA + NADH",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. NAD-favored oxidation produces NADH and H+. Neither cofactor is a node here; weaker NADP activity is not excluded and no deletion-mutant proof is asserted."
+              }
+            ]
+          },
+          {
+            "subject": "acetoacetyl_coa_thiolase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "acetoacetyl_cleavage",
+            "description": "The protein entity supplies this separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.04146-13",
+                "snippet": "Acetoacetyl-CoA \u03b2-ketothiolase",
+                "notes": "Thiolytic direction consumes free CoA and releases TWO acetyl-CoA molecules. The single output edge does not encode this multiplicity; PfACS/acetate detection is outside the native route."
+              }
+            ]
+          },
+          {
+            "subject": "acetoacetyl_cleavage",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetoacetyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003985",
+                "snippet": "CoA + acetoacetyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Thiolytic direction consumes free CoA and releases TWO acetyl-CoA molecules. The single output edge does not encode this multiplicity; PfACS/acetate detection is outside the native route."
+              }
+            ]
+          },
+          {
+            "subject": "acetoacetyl_cleavage",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003985",
+                "snippet": "CoA + acetoacetyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Thiolytic direction consumes free CoA and releases TWO acetyl-CoA molecules. The single output edge does not encode this multiplicity; PfACS/acetate detection is outside the native route."
+              }
+            ]
+          },
+          {
+            "subject": "acetoacetyl_cleavage",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetyl_coa",
+            "description": "Two acetyl-CoA equivalents are released.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003985",
+                "snippet": "2 acetyl-CoA",
+                "notes": "The inspected native term defines reaction chemistry; the primary catalytic edge establishes the Msed enzyme. Reaction reversibility, S stereochemistry and C4 specificity are taken from the primary assays where the term is broader. Thiolytic direction consumes free CoA and releases TWO acetyl-CoA molecules. The single output edge does not encode this multiplicity; PfACS/acetate detection is outside the native route."
+              }
+            ]
+          },
+          {
+            "subject": "bifunctional_hydratase_dehydrogenase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "crotonyl_hydration",
+            "description": "Verified alternative activity of the fusion protein.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.04146-13",
+                "snippet": "Crotonyl-CoA hydratase/",
+                "notes": "The four-protein 2014 reconstruction used this bifunctional enzyme; later physiological reassessment does not negate its measured catalytic activity."
+              }
+            ]
+          },
+          {
+            "subject": "bifunctional_hydratase_dehydrogenase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "s_hydroxybutyryl_oxidation",
+            "description": "Verified alternative activity of the fusion protein.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.04146-13",
+                "snippet": "3-hydroxybutyryl-CoA dehydrogenase",
+                "notes": "The four-protein 2014 reconstruction used this bifunctional enzyme; later physiological reassessment does not negate its measured catalytic activity."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_four_hb_pathway",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "bicarbonate",
+            "description": "Two bicarbonate equivalents supply one net acetyl-CoA per completed cycle.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00068-09",
+                "snippet": "two bicarbonates",
+                "notes": "Cycle carbon boundary; this does not specify total cellular ATP or reductant cost."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_four_hb_pathway",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetyl_coa",
+            "description": "One net acetyl-CoA remains after regenerating the initial acceptor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00068-09",
+                "snippet": "two acetyl-CoA molecules",
+                "notes": "The terminal thiolase releases two acetyl-CoA molecules; one returns to the carboxylation arm."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_four_hb_pathway",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "carbon_fixation_process",
+            "description": "The cycle assimilates inorganic carbon.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00068-09",
+                "snippet": "carbon fixation",
+                "notes": "Biochemical pathway evidence does not establish identical enzyme repertoires or fluxes in all archaeal taxa."
+              }
+            ]
+          },
+          {
+            "subject": "three_hp_four_hb_pathway",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "three_hp_four_hb_trait",
+            "description": "The complete reaction sequence provides this carbon-fixation capacity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00068-09",
+                "snippet": "3-hydroxypropionate/4-hydroxybutyrate",
+                "notes": "Individual enzyme activities or homolog presence alone are insufficient to establish the full organismal trait."
               }
             ]
           }
@@ -183224,6 +184485,34 @@
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:A4YGI1 (85 -> 86 on acetyl_propionyl_coa_carboxylase).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T11:51:07Z",
+        "curator": "codex",
+        "action": "CURATE_THREEHPFOURHB_REACTIONS_AND_ENZYME_VARIANTS",
+        "changes": "Expanded the M. sedula 3HP/4HB cycle to 54 nodes and 73 evidence-backed edges with individual catalytic activities, semialdehydes, S/R methylmalonyl-CoA conversion and acetyl-CoA regeneration. Separated protein entities from GO molecular functions and refreshed four unreviewed UniProt examples from native entries. Distinguished native enrichment, recombinant Msed assays and purified or engineered S.tokodaii homolog measurements. Retained measured bifunctional Msed_0399 as an alternative while later kinetics, expression and abundance evidence favor Msed_2001 and Msed_1423 without knockout or flux-partition proof. Selected the NAD-specific terminal oxidation term and explicitly represented two terminal acetyl-CoA products as edge-description stoichiometry. Four selected reference-ion reactions balance atoms and charge; carbon additions were checked separately, without claiming complete redox, adenylate or cellular-energy accounting. Preserved archaeal-variant, oxygen, metal, structural-model and assay-detector limits. Reverified 48 source originals and immutable local library objects with 80 exact excerpt occurrences; Drive publication remains pending. Preserved concept identity, hierarchy, synonyms, mapping status, graph ID and existing history.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T11:54:29Z",
+        "curator": "codex",
+        "action": "CORRECT_THREEHPFOURHB_MUTASE_NODE_ID",
+        "changes": "Renamed the individual methylmalonyl-CoA mutase activity node from methylmalonyl_rearrangement to methylmalonyl_coa_mutase_activity. The full corpus audit found the old ID also names a grouped BIOLOGICAL_PROCESS in the separate 3HP bicycle. Only this node ID and its edge references change; enzyme, reaction, evidence, chemistry and neighboring record are preserved.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "threehpfourhb-enzyme-variants-and-evidence-scope",
+        "status": "OPEN",
+        "kind": "KNOWLEDGE_GAP",
+        "posed_by": "codex",
+        "posed_date": "2026-12-12",
+        "prompt": "Resolve remaining native flux, cofactor and enzyme-assignment limits without collapsing archaeal variants.",
+        "rationale": "Msed_2001/Msed_1423 dominance is supported by kinetics, genomic context and measured or prior expression evidence, not deletion mutants or direct intracellular flux partition. Msed_0399 remains catalytically verified; Msed_0394 also has ligase activity. Detailed purified reductase measurements sometimes used S.tokodaii homologs, and the native 3HP ligase paper used an engineered homolog for recombinant measurements. Oxygen stability, metal stimulation and modeled oligomer/active-site structures are condition-bounded observations or hypotheses. Nmar proteins and ADP-forming ligases require a separate organism-matched mechanism. Mixed reference protonation states, omitted oxidized cofactors and adenylate products preclude a complete atom/charge-balanced graph or universal energy budget. Figure pixels, supplements and raw data were not independently inspected; the 2003 carboxylase source was accessible as retained publisher text extraction, not native HTML/PDF.",
+        "attaches_to": [
+          "causal_graphs#three_hp_four_hb_sulfolobales"
+        ]
       }
     ]
   },
