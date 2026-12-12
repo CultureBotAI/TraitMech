@@ -152413,8 +152413,8 @@
   {
     "identifier": "traitmech:000025",
     "label": "dicarboxylate/4-hydroxybutyrate cycle",
-    "definition": "An autotrophic carbon-fixation pathway that fixes one molecule of CO2 and one of bicarbonate per turn via a dicarboxylate stage and a 4-hydroxybutyrate stage. It operates in anaerobic and microaerophilic Crenarchaeota such as Ignicoccus and Thermoproteales.",
-    "definition_source": "DOI:10.1126/science.1149976",
+    "definition": "An autotrophic carbon-fixation cycle that incorporates one carbon dioxide and one bicarbonate into one net acetyl-CoA through a dicarboxylate stage and a 4-hydroxybutyrate stage, while regenerating the acetyl-CoA acceptor.",
+    "definition_source": "DOI:10.1073/pnas.0801043105",
     "trait_category": "METABOLISM",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -152430,84 +152430,273 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1128/AEM.02473-10",
-        "notes": "Berg review describes the dicarboxylate/4-hydroxybutyrate cycle as the anaerobic archaeal counterpart of the 3HP/4HB cycle."
+        "reference": "DOI:10.1128/JB.00047-07",
+        "snippet": "carbon fixation",
+        "notes": "Native carbon-arm activities were established in 2007; acetyl-CoA regeneration and whole-cycle interpretation are supported by the 2008 definition source, not by the 2007 study alone."
       },
       {
-        "reference": "DOI:10.1126/science.1149976",
-        "notes": "Berg et al.'s archaeal carbon-fixation work establishes the 4-hydroxybutyrate chemistry shared by this cycle in Crenarchaeota."
+        "reference": "DOI:10.1093/femsml/uqaf045",
+        "snippet": "Obligate heterotrophy",
+        "notes": "The Pyrobaculum study bounds trait inference: two tested strains failed to establish sustained autotrophic growth under the tested conditions despite prior assignments. Partial isotope labeling and homology do not establish a closed autotrophic cycle; this does not generalize to every Pyrobaculum species."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:160233",
         "taxon_label": "Ignicoccus hospitalis",
-        "note": "Hyperthermophilic crenarchaeon in which the dicarboxylate/4-hydroxybutyrate autotrophic CO2-fixation cycle was discovered.",
+        "note": "Species exemplar for the characterized DC/4HB carbon-flow route; organism-level evidence is not equivalent to a complete purified-enzyme reconstruction.",
         "reference": "DOI:10.1073/pnas.0801043105"
       },
       {
         "taxon_id": "NCBITaxon:453591",
         "taxon_label": "Ignicoccus hospitalis KIN4/I",
-        "note": "Strain-level DC/4HB model paired to the Igni_0341 PEP-carboxylase example.",
+        "note": "KIN4/I supplies native cell, sequence and localization context. Three recombinant enzyme proteins were catalytically characterized; the Igni_0341 preparation was inactive.",
         "reference": "DOI:10.1073/pnas.2022114118"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "dc_four_hb_anaerobic_archaeal_co2_fixation",
-        "title": "DC/4HB cycle fixes CO2 in anaerobic Crenarchaeota",
-        "description": "Evidence-backed causal sketch linking dicarboxylate and 4-hydroxybutyrate intermediates to CO2 fixation in anaerobic / microaerophilic Crenarchaeota.",
+        "title": "I. hospitalis DC/4HB cycle: individual reactions and measured enzyme localizations",
+        "description": "Fourteen reactions distinguish the two carbon additions, dicarboxylate reduction, 4-hydroxybutyrate activation and acetyl-CoA regeneration.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph represents the experimentally reconstructed I. hospitalis DC/4HB cycle. The Igni_0341 PEP-carboxylase example supports one of its two carbon-fixing reactions; its recombinant protein was insoluble, so the source treats gene identity as unambiguous but does not report purified-enzyme activity for that locus.",
+        "scope_notes": "I.hospitalis carbon-flow mechanism supported by cell-extract activities and whole-cell isotope labeling, supplemented by selected recombinant enzyme results. Three enzymes were catalytically characterized in Flechsler2021; recombinant Igni_0341 remained inactive. The complete cycle was not reconstituted from purified I.hospitalis proteins. Whole-cell isotope labeling supports carbon connectivity, not absolute flux partition. Native cell-extract assays, recombinant proteins and T. neutrophilus/M. sedula reference chemistry are distinguished. Ferredoxin donors, several gene assignments and complete pathway localization remain unresolved or inferred. Four localization targets were measured; protection of nucleic acids is a hypothesis. Lower-temperature assays and extrapolated 90-degree kinetic values are not measured in-vivo fluxes. Mixed reference protonation states and omitted reductants, oxidized NADP and ligase nucleotide products preclude a complete pathway atom/charge/redox balance. Figure captions and selected native tables were inspected; figure pixels, supplements and raw data were not independently reviewed.",
         "nodes": [
           {
             "node_id": "dc_four_hb_trait",
             "label": "dicarboxylate/4-hydroxybutyrate cycle",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000025",
-            "description": "Anaerobic archaeal autotrophic carbon-fixation cycle."
+            "description": "Capacity for net inorganic-carbon assimilation through the DC/4HB cycle.",
+            "grounding": "traitmech:000025"
           },
           {
-            "node_id": "carbon_dioxide",
-            "label": "carbon dioxide",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:16526",
-            "description": "One CO2 and one bicarbonate fixed per cycle turn."
+            "node_id": "dc_four_hb_pathway",
+            "label": "dicarboxylate/4-hydroxybutyrate cycle",
+            "node_type": "PATHWAY",
+            "description": "The characterized I. hospitalis route incorporates CO2 and bicarbonate into one net acetyl-CoA while regenerating the acetyl-CoA acceptor. Enzyme identities and physiological electron donors are not all resolved."
           },
           {
             "node_id": "carbon_fixation_process",
             "label": "carbon fixation",
             "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0015977",
-            "description": "Conversion of inorganic carbon into organic compounds."
+            "description": "Assimilation of inorganic carbon into organic compounds.",
+            "grounding": "GO:0015977"
           },
           {
-            "node_id": "molecular_oxygen",
-            "label": "molecular oxygen",
+            "node_id": "acetyl_coa",
+            "label": "acetyl-CoA(4-)",
             "node_type": "CHEMICAL",
-            "description": "O2; inactivates O2-sensitive enzymes and electron carriers of the cycle.",
-            "grounding": "CHEBI:15379"
+            "description": "Reference tetraanion: one acceptor is regenerated and one net acetyl-CoA is produced.",
+            "grounding": "CHEBI:57288"
+          },
+          {
+            "node_id": "carbon_dioxide",
+            "label": "carbon dioxide",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:16526"
+          },
+          {
+            "node_id": "pyruvate",
+            "label": "pyruvate",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:15361"
+          },
+          {
+            "node_id": "coa",
+            "label": "coenzyme A(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:57287"
+          },
+          {
+            "node_id": "atp",
+            "label": "ATP(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:30616"
+          },
+          {
+            "node_id": "water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:15377"
+          },
+          {
+            "node_id": "phosphoenolpyruvate",
+            "label": "phosphonatoenolpyruvate",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:58702"
+          },
+          {
+            "node_id": "amp",
+            "label": "adenosine 5'-monophosphate(2-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:456215"
+          },
+          {
+            "node_id": "phosphate",
+            "label": "hydrogenphosphate",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:43474"
+          },
+          {
+            "node_id": "hydron",
+            "label": "hydron",
+            "node_type": "CHEMICAL",
+            "description": "Reference hydrogen cation. Coefficients describe selected reference equations rather than measured cellular proton balance.",
+            "grounding": "CHEBI:15378"
           },
           {
             "node_id": "bicarbonate",
-            "label": "bicarbonate",
+            "label": "hydrogencarbonate",
             "node_type": "CHEMICAL",
-            "description": "HCO3-; inorganic carbon species used as a carboxylation cosubstrate.",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
             "grounding": "CHEBI:17544"
           },
           {
+            "node_id": "oxaloacetate",
+            "label": "oxaloacetate(2-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:16452"
+          },
+          {
+            "node_id": "nadph",
+            "label": "NADPH",
+            "node_type": "CHEMICAL",
+            "description": "Reduced NADP parent reference; the oxidized cofactor and proton of the malate reaction are omitted. NADH is a measured alternative substrate for Igni_1263.",
+            "grounding": "CHEBI:16474"
+          },
+          {
+            "node_id": "s_malate",
+            "label": "(S)-malate(2-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:15589"
+          },
+          {
+            "node_id": "fumarate",
+            "label": "fumarate(2-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:29806"
+          },
+          {
+            "node_id": "succinate",
+            "label": "succinate(2-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:30031"
+          },
+          {
+            "node_id": "succinyl_coa",
+            "label": "succinyl-CoA(5-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:57292"
+          },
+          {
+            "node_id": "adp",
+            "label": "ADP(3-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:456216"
+          },
+          {
+            "node_id": "succinate_semialdehyde",
+            "label": "succinic semialdehyde",
+            "node_type": "CHEMICAL",
+            "description": "Neutral succinic semialdehyde, distinct from succinyl-CoA.",
+            "grounding": "CHEBI:16265"
+          },
+          {
+            "node_id": "nadh",
+            "label": "NADH(2-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:57945"
+          },
+          {
+            "node_id": "four_hydroxybutyrate",
+            "label": "4-hydroxybutyrate",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:16724"
+          },
+          {
+            "node_id": "nad_oxidized",
+            "label": "NAD(1-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:57540"
+          },
+          {
+            "node_id": "four_hydroxybutyryl_coa",
+            "label": "4-hydroxybutyryl-CoA",
+            "node_type": "CHEMICAL",
+            "description": "Neutral reference parent; downstream CoA esters use charged reference species, so this projection is not a fully balanced pathway.",
+            "grounding": "CHEBI:28522"
+          },
+          {
+            "node_id": "crotonyl_coa",
+            "label": "crotonoyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:57332"
+          },
+          {
+            "node_id": "s_hydroxybutyryl_coa",
+            "label": "(S)-3-hydroxybutanoyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "description": "S-3-hydroxybutanoyl-CoA tetraanion, distinct from the R stereoisomer.",
+            "grounding": "CHEBI:57316"
+          },
+          {
+            "node_id": "acetoacetyl_coa",
+            "label": "acetoacetyl-CoA(4-)",
+            "node_type": "CHEMICAL",
+            "description": "Selected chemical reference species; its charge does not establish intracellular protonation or a complete pathway energy/redox balance.",
+            "grounding": "CHEBI:57286"
+          },
+          {
+            "node_id": "molecular_oxygen",
+            "label": "dioxygen",
+            "node_type": "CHEMICAL",
+            "description": "Oxygen sensitivity is attached only to the measured succinyl-CoA-reducing activity.",
+            "grounding": "CHEBI:15379"
+          },
+          {
             "node_id": "pyruvate_synthase",
-            "label": "pyruvate synthase (pyruvate:ferredoxin oxidoreductase)",
+            "label": "pyruvate synthase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Reductively carboxylates acetyl-CoA to pyruvate using CO2.",
-            "grounding": "GO:0019164"
+            "description": "Native extract oxidoreductase and CO2-exchange assays support this role; putative alternative gene clusters and physiological ferredoxin use remain inferred.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples."
+          },
+          {
+            "node_id": "pep_synthase",
+            "label": "pyruvate water dikinase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Water-dependent PEP synthesis, distinguished from phosphate dikinase by the native coupled assays.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples."
           },
           {
             "node_id": "pep_carboxylase",
             "label": "phosphoenolpyruvate carboxylase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Carboxylates PEP to oxaloacetate using bicarbonate.",
-            "grounding": "GO:0008964",
+            "description": "Native PEP-carboxylation activity is supported. Recombinant Igni_0341 was insoluble and inactive; locus identity and localization do not constitute purified catalytic proof.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples.",
+            "gene_symbols": [
+              "Igni_0341"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:A8A9C2",
@@ -152516,232 +152705,1312 @@
                 "taxon_label": "Ignicoccus hospitalis KIN4/I",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000000262",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 71,
+                "retrieved_on": "2026-12-12",
+                "entry_version": 72,
                 "sequence_version": 1,
-                "role": "Igni_0341 PEP carboxylase assigned to the bicarbonate-fixing reaction of the I. hospitalis DC/4HB cycle.",
+                "role": "Igni_0341 PEP-carboxylase identity and localization example; recombinant preparation was inactive, while native extract carboxylation was measured separately.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1073/pnas.2022114118",
-                    "snippet": "the identity of the PEP carboxylase gene was unambiguous",
-                    "notes": "The primary localization study explicitly maps PEP carboxylase to Igni_0341 while disclosing failed recovery of active recombinant protein. UniProtKB A8A9C2 is the exact unreviewed Igni_0341 entry in reference proteome UP000000262."
+                    "snippet": "gene was unambiguous",
+                    "notes": "The source maps the locus and reports inactive insoluble recombinant protein; it does not establish purified catalysis."
+                  },
+                  {
+                    "reference": "https://www.uniprot.org/uniprotkb/A8A9C2",
+                    "snippet": "Phosphoenolpyruvate carboxylase",
+                    "notes": "Native unreviewed Igni_0341 entry, taxon, proteome and sequence versions verified; computational annotations are not independent catalytic measurements."
                   }
                 ]
               }
             ]
           },
           {
-            "node_id": "acetyl_coa",
-            "label": "acetyl-CoA",
-            "node_type": "CHEMICAL",
-            "description": "Starting and regenerated C2 acceptor of the cycle."
+            "node_id": "malate_dehydrogenase",
+            "label": "malate dehydrogenase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Recombinant enzyme accepts both NADPH and NADH, with NADPH favored in the reported kinetics.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples.",
+            "gene_symbols": [
+              "Igni_1263"
+            ]
           },
           {
-            "node_id": "pyruvate",
-            "label": "pyruvate",
-            "node_type": "CHEMICAL",
-            "description": "Product of reductive carboxylation of acetyl-CoA.",
-            "grounding": "CHEBI:15361"
+            "node_id": "fumarase",
+            "label": "fumarate hydratase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Cell-extract hydration activity supports the reversible malate/fumarate step; the cycle uses dehydration.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples."
           },
           {
-            "node_id": "phosphoenolpyruvate",
-            "label": "phosphoenolpyruvate",
-            "node_type": "CHEMICAL",
-            "description": "Substrate for carboxylation to oxaloacetate."
+            "node_id": "fumarate_reductase",
+            "label": "soluble fumarate reductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "I. hospitalis cell-extract activity used reduced viologen dyes. Native donor and precise protein assignment are unresolved; homology does not establish the Hydrogenobacter NADH-dependent complex.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples."
           },
           {
-            "node_id": "oxaloacetate",
-            "label": "oxaloacetate",
-            "node_type": "CHEMICAL",
-            "description": "C4 product of PEP carboxylation in the dicarboxylate stage.",
-            "grounding": "CHEBI:16452"
+            "node_id": "succinyl_coa_synthetase",
+            "label": "succinate-CoA ligase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "ADP-forming succinate activation. The M. sedula reductase in the detection system is an assay reagent.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples."
           },
           {
-            "node_id": "four_hydroxybutyryl_coa",
-            "label": "4-hydroxybutyryl-CoA",
-            "node_type": "CHEMICAL",
-            "description": "Substrate of the hallmark radical dehydratase in the 4HB branch.",
-            "grounding": "CHEBI:28522"
+            "node_id": "succinyl_coa_reductase",
+            "label": "succinyl-CoA reductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Native activity accepted reduced methyl viologen and was inactive with NAD(P)H. Natural electron donor and gene identity remain unresolved.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples."
+          },
+          {
+            "node_id": "succinate_semialdehyde_reductase",
+            "label": "succinate semialdehyde reductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Recombinant enzyme accepts NADH and NADPH, with NADH favored in the reported kinetics.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples.",
+            "gene_symbols": [
+              "Igni_0132"
+            ]
+          },
+          {
+            "node_id": "four_hydroxybutyrate_coa_ligase",
+            "label": "4-hydroxybutyrate-CoA ligase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Native pathway role; no specific I. hospitalis gene is assigned. The corrected Igni_0256/0257 product failed to act on 4-hydroxybutyrate in the 2011 study.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples."
           },
           {
             "node_id": "four_hydroxybutyryl_coa_dehydratase",
             "label": "4-hydroxybutyryl-CoA dehydratase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Hallmark radical enzyme dehydrating 4-hydroxybutyryl-CoA to crotonyl-CoA.",
+            "description": "Native branch activity; this review does not newly establish purified I. hospitalis cofactor requirements or oxygen stability.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Available family signatures cover domains shared with related HpaB/PvcC/vinylacetyl-CoA isomerase proteins rather than an exact reviewed whole-protein family for the historical 4-hydroxybutyryl-CoA dehydratase label."
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples."
           },
           {
-            "node_id": "crotonyl_coa",
-            "label": "crotonyl-CoA",
-            "node_type": "CHEMICAL",
-            "description": "Product of the radical dehydratase; cleaved via beta-oxidation to two acetyl-CoA."
+            "node_id": "crotonyl_coa_hydratase_hydroxybutyryl_coa_dehydrogenase",
+            "label": "crotonyl-CoA hydratase/(S)-3-hydroxybutyryl-CoA dehydrogenase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "One bifunctional protein supplies two measured activities. The recombinant protein was refolded; oxidation used NAD and the S substrate, without detected NADP or R-substrate activity under the tested conditions.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples.",
+            "gene_symbols": [
+              "Igni_1058"
+            ]
+          },
+          {
+            "node_id": "acetoacetyl_coa_thiolase",
+            "label": "acetoacetyl-CoA thiolase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Native terminal thiolysis regenerates two acetyl-CoA equivalents. Igni_1401 is a homolog assignment; the 2011 purified recombinant thiolase was Tneu_0249, not the Ignicoccus protein.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Protein entity is distinct from its molecular function. No exact whole-protein family or complete-complex identifier was selected; organism-specific accessions remain paired examples."
+          },
+          {
+            "node_id": "dc_pyruvate_synthesis_activity",
+            "label": "pyruvate synthesis",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Native assays used methyl viologen and CO2 exchange. Ferredoxin remains an inferred physiological donor; GO:0019164 is retained as comparison evidence, without upgrading donor specificity."
+          },
+          {
+            "node_id": "dc_pep_synthesis_activity",
+            "label": "PEP synthesis by water dikinase",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Water dikinase, not phosphate dikinase. Proton coefficients describe the selected reference species.",
+            "grounding": "GO:0008986"
+          },
+          {
+            "node_id": "dc_pep_carboxylation_activity",
+            "label": "PEP carboxylation",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Native cell-extract carboxylation is distinct from the failed recombinant Igni_0341 preparation; coupled NADH detection is not a reaction substrate.",
+            "grounding": "GO:0008964"
+          },
+          {
+            "node_id": "dc_malate_reduction_activity",
+            "label": "NADPH-dependent oxaloacetate reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Represent the measured NADPH-dependent aspect of Igni_1263, with measured NADH use as an explicit alternative. Oxidized cofactor/proton details are omitted from this projection.",
+            "grounding": "GO:0046554"
+          },
+          {
+            "node_id": "dc_malate_dehydration_activity",
+            "label": "malate dehydration",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Cycle dehydration direction is separated from the hydration direction used in enzyme assays.",
+            "grounding": "GO:0004333"
+          },
+          {
+            "node_id": "dc_fumarate_reduction_activity",
+            "label": "fumarate reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Soluble I.hospitalis activity was measured with reduced viologen dyes; physiological donor and protein identity remain bounded. Do not assume a quinol or NADH mechanism."
+          },
+          {
+            "node_id": "dc_succinate_activation_activity",
+            "label": "succinate activation",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "ADP-forming activation. The M.sedula reductase in the coupled assay is a detector reagent.",
+            "grounding": "GO:0004775"
+          },
+          {
+            "node_id": "dc_succinyl_reduction_activity",
+            "label": "succinyl-CoA reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "I.hospitalis activity used reduced methyl viologen, not NAD(P)H; natural donor and gene unresolved. Oxygen effect is restricted to the assayed activity."
+          },
+          {
+            "node_id": "dc_semialdehyde_reduction_activity",
+            "label": "NADH-dependent succinate semialdehyde reduction",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Igni_0132 accepts NADH and NADPH, with NADH favored by the reported kinetics. The selected NAD-dependent reaction is not exclusive physiological cofactor usage.",
+            "grounding": "GO:0047577"
+          },
+          {
+            "node_id": "dc_fourhb_activation_activity",
+            "label": "4-hydroxybutyrate activation",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "AMP-forming class per pathway context. Native I.hospitalis nucleotide-product stoichiometry was not independently inspected; candidate Igni_0256/0257 did not act on 4HB. No gene assignment from similarity alone."
+          },
+          {
+            "node_id": "dc_fourhb_dehydration_activity",
+            "label": "4-hydroxybutyryl-CoA dehydration",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Retain 4HB branch role; no new purified Ignicoccus cofactor or oxygen-tolerance measurements are claimed. Neutral 4HB-CoA versus charged downstream species is a chemical-reference limitation.",
+            "grounding": "GO:0043721"
+          },
+          {
+            "node_id": "dc_crotonyl_hydration_activity",
+            "label": "crotonyl-CoA hydration",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Igni_1058 is the shared bifunctional protein; primary experiments supply the S stereochemistry.",
+            "grounding": "GO:0120092"
+          },
+          {
+            "node_id": "dc_hydroxybutyryl_oxidation_activity",
+            "label": "NAD-dependent (S)-3-hydroxybutyryl-CoA oxidation",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Igni_1058 uses NAD and the S substrate in the tested assays, with no detected NADP or R-substrate activity. The GO term is broader than C4.",
+            "grounding": "GO:0003857"
+          },
+          {
+            "node_id": "dc_acetoacetyl_thiolysis_activity",
+            "label": "acetoacetyl-CoA thiolysis",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Two acetyl-CoA equivalents close the cycle, of which one regenerates the acceptor. Igni_1401 is a homolog assignment; direct recombinant thiolysis in RamosVera2011 used Tneu_0249.",
+            "grounding": "GO:0003985"
+          },
+          {
+            "node_id": "dc_peripheral_cytoplasmic_compartment",
+            "label": "peripheral cytoplasmic compartment",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "The compartment between the inner and outer cytoplasmic membranes of I. hospitalis, termed peripheric CC in the primary source. No exact GO term was selected; it is not equated to bacterial periplasm."
           }
         ],
         "edges": [
           {
-            "subject": "carbon_dioxide",
-            "predicate": "fixed by",
-            "object": "dc_four_hb_trait",
-            "description": "CO2 is fixed by the anaerobic archaeal DC/4HB cycle.",
+            "subject": "pyruvate_synthase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_pyruvate_synthesis_activity",
+            "description": "Protein entity supplies the separately represented activity.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.02473-10",
-                "notes": "Berg describes the DC/4HB cycle as the anaerobic counterpart of the 3HP/4HB cycle."
+                "reference": "DOI:10.1128/JB.00047-07",
+                "snippet": "Pyruvate-acceptor oxidoreductase",
+                "notes": "Native assays used methyl viologen and CO2 exchange. Ferredoxin remains an inferred physiological donor; GO:0019164 is retained as comparison evidence, without upgrading donor specificity."
               }
-            ],
-            "predicate_id": "METPO:2007404"
+            ]
           },
           {
-            "subject": "dc_four_hb_trait",
-            "predicate": "contributes to",
-            "object": "carbon_fixation_process",
-            "description": "The DC/4HB cycle is one of the recognized autotrophic CO2 pathways.",
+            "subject": "dc_pyruvate_synthesis_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetyl_coa",
+            "description": "Selected reaction participant.",
             "evidence": [
               {
-                "reference": "DOI:10.1126/science.1149976",
-                "notes": "Berg et al. establish 4-hydroxybutyrate chemistry shared by the cycle in Crenarchaeota."
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019164",
+                "snippet": "acetyl-CoA + CO2",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Native assays used methyl viologen and CO2 exchange. Ferredoxin remains an inferred physiological donor; GO:0019164 is retained as comparison evidence, without upgrading donor specificity. GO:0019164 supplies only the carbon/thioester projection; its ferredoxin participants are not asserted for the physiological Ignicoccus donor."
               }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
+          },
+          {
+            "subject": "dc_pyruvate_synthesis_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "carbon_dioxide",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019164",
+                "snippet": "CO2 + 2 reduced",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Native assays used methyl viologen and CO2 exchange. Ferredoxin remains an inferred physiological donor; GO:0019164 is retained as comparison evidence, without upgrading donor specificity. GO:0019164 supplies only the carbon/thioester projection; its ferredoxin participants are not asserted for the physiological Ignicoccus donor."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pyruvate_synthesis_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "pyruvate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019164",
+                "snippet": "pyruvate + CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Native assays used methyl viologen and CO2 exchange. Ferredoxin remains an inferred physiological donor; GO:0019164 is retained as comparison evidence, without upgrading donor specificity. GO:0019164 supplies only the carbon/thioester projection; its ferredoxin participants are not asserted for the physiological Ignicoccus donor."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pyruvate_synthesis_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0019164",
+                "snippet": "CoA + 2 oxidized",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Native assays used methyl viologen and CO2 exchange. Ferredoxin remains an inferred physiological donor; GO:0019164 is retained as comparison evidence, without upgrading donor specificity. GO:0019164 supplies only the carbon/thioester projection; its ferredoxin participants are not asserted for the physiological Ignicoccus donor."
+              }
+            ]
+          },
+          {
+            "subject": "pep_synthase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_pep_synthesis_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00047-07",
+                "snippet": "Pyruvate-water dikinase",
+                "notes": "Water dikinase, not phosphate dikinase. Proton coefficients describe the selected reference species."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pep_synthesis_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "pyruvate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008986",
+                "snippet": "H2O + pyruvate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Water dikinase, not phosphate dikinase. Proton coefficients describe the selected reference species."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pep_synthesis_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "atp",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008986",
+                "snippet": "reaction: ATP",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Water dikinase, not phosphate dikinase. Proton coefficients describe the selected reference species."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pep_synthesis_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "water",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008986",
+                "snippet": "reaction: ATP + H2O",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Water dikinase, not phosphate dikinase. Proton coefficients describe the selected reference species."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pep_synthesis_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "phosphoenolpyruvate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008986",
+                "snippet": "phosphoenolpyruvate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Water dikinase, not phosphate dikinase. Proton coefficients describe the selected reference species."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pep_synthesis_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "amp",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008986",
+                "snippet": "pyruvate = AMP",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Water dikinase, not phosphate dikinase. Proton coefficients describe the selected reference species."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pep_synthesis_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "phosphate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008986",
+                "snippet": "phosphate + phosphoenolpyruvate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Water dikinase, not phosphate dikinase. Proton coefficients describe the selected reference species."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pep_synthesis_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "hydron",
+            "description": "2 equivalents are released in the selected reference equation.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008986",
+                "snippet": "AMP + 2 H+ + phosphate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Water dikinase, not phosphate dikinase. Proton coefficients describe the selected reference species."
+              }
+            ]
+          },
+          {
+            "subject": "pep_carboxylase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_pep_carboxylation_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00047-07",
+                "snippet": "PEP carboxylase",
+                "notes": "Native cell-extract carboxylation is distinct from the failed recombinant Igni_0341 preparation; coupled NADH detection is not a reaction substrate."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pep_carboxylation_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "phosphoenolpyruvate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008964",
+                "snippet": "phosphoenolpyruvate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Native cell-extract carboxylation is distinct from the failed recombinant Igni_0341 preparation; coupled NADH detection is not a reaction substrate."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pep_carboxylation_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "bicarbonate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008964",
+                "snippet": "phosphoenolpyruvate + HCO3-",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Native cell-extract carboxylation is distinct from the failed recombinant Igni_0341 preparation; coupled NADH detection is not a reaction substrate."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pep_carboxylation_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "oxaloacetate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008964",
+                "snippet": "oxaloacetate =",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Native cell-extract carboxylation is distinct from the failed recombinant Igni_0341 preparation; coupled NADH detection is not a reaction substrate."
+              }
+            ]
+          },
+          {
+            "subject": "dc_pep_carboxylation_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "phosphate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0008964",
+                "snippet": "reaction: phosphate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Native cell-extract carboxylation is distinct from the failed recombinant Igni_0341 preparation; coupled NADH detection is not a reaction substrate."
+              }
+            ]
+          },
+          {
+            "subject": "malate_dehydrogenase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_malate_reduction_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2022114118",
+                "snippet": "Igni_1263 catalyzed",
+                "notes": "Represent the measured NADPH-dependent aspect of Igni_1263, with measured NADH use as an explicit alternative. Oxidized cofactor/proton details are omitted from this projection."
+              }
+            ]
+          },
+          {
+            "subject": "dc_malate_reduction_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "oxaloacetate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0046554",
+                "snippet": "oxaloacetate +",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Represent the measured NADPH-dependent aspect of Igni_1263, with measured NADH use as an explicit alternative. Oxidized cofactor/proton details are omitted from this projection."
+              }
+            ]
+          },
+          {
+            "subject": "dc_malate_reduction_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadph",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0046554",
+                "snippet": "oxaloacetate + NADPH",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Represent the measured NADPH-dependent aspect of Igni_1263, with measured NADH use as an explicit alternative. Oxidized cofactor/proton details are omitted from this projection."
+              }
+            ]
+          },
+          {
+            "subject": "dc_malate_reduction_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "s_malate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0046554",
+                "snippet": "(S)-malate + NADP+",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Represent the measured NADPH-dependent aspect of Igni_1263, with measured NADH use as an explicit alternative. Oxidized cofactor/proton details are omitted from this projection."
+              }
+            ]
+          },
+          {
+            "subject": "fumarase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_malate_dehydration_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00047-07",
+                "snippet": "Fumarate hydratase",
+                "notes": "Cycle dehydration direction is separated from the hydration direction used in enzyme assays."
+              }
+            ]
+          },
+          {
+            "subject": "dc_malate_dehydration_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "s_malate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004333",
+                "snippet": "(S)-malate = fumarate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Cycle dehydration direction is separated from the hydration direction used in enzyme assays."
+              }
+            ]
+          },
+          {
+            "subject": "dc_malate_dehydration_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "fumarate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004333",
+                "snippet": "fumarate + H2O.",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Cycle dehydration direction is separated from the hydration direction used in enzyme assays."
+              }
+            ]
+          },
+          {
+            "subject": "dc_malate_dehydration_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "water",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004333",
+                "snippet": "= fumarate + H2O.",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Cycle dehydration direction is separated from the hydration direction used in enzyme assays."
+              }
+            ]
+          },
+          {
+            "subject": "fumarate_reductase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_fumarate_reduction_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00047-07",
+                "snippet": "Fumarate reductase",
+                "notes": "Soluble I.hospitalis activity was measured with reduced viologen dyes; physiological donor and protein identity remain bounded. Do not assume a quinol or NADH mechanism."
+              }
+            ]
+          },
+          {
+            "subject": "dc_fumarate_reduction_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "fumarate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "Fumarate 2\u2212 + 2",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Soluble I.hospitalis activity was measured with reduced viologen dyes; physiological donor and protein identity remain bounded. Do not assume a quinol or NADH mechanism. Table 1 provides reference reaction connectivity for T. neutrophilus/M. sedula; native Ignicoccus assays support the corresponding transformation. Its donor specificity, energetics and gene assignments are not transferred."
+              }
+            ]
+          },
+          {
+            "subject": "dc_fumarate_reduction_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "succinate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "2 \u201cH\u201d l \u2192succinate2\u2212",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Soluble I.hospitalis activity was measured with reduced viologen dyes; physiological donor and protein identity remain bounded. Do not assume a quinol or NADH mechanism. Table 1 provides reference reaction connectivity for T. neutrophilus/M. sedula; native Ignicoccus assays support the corresponding transformation. Its donor specificity, energetics and gene assignments are not transferred."
+              }
+            ]
+          },
+          {
+            "subject": "succinyl_coa_synthetase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_succinate_activation_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0801043105",
+                "snippet": "succinate thiokinase",
+                "notes": "ADP-forming activation. The M.sedula reductase in the coupled assay is a detector reagent."
+              }
+            ]
+          },
+          {
+            "subject": "dc_succinate_activation_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "succinate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004775",
+                "snippet": "ATP + succinate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. ADP-forming activation. The M.sedula reductase in the coupled assay is a detector reagent."
+              }
+            ]
+          },
+          {
+            "subject": "dc_succinate_activation_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004775",
+                "snippet": "succinate + CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. ADP-forming activation. The M.sedula reductase in the coupled assay is a detector reagent."
+              }
+            ]
+          },
+          {
+            "subject": "dc_succinate_activation_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "atp",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004775",
+                "snippet": "reaction: ATP",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. ADP-forming activation. The M.sedula reductase in the coupled assay is a detector reagent."
+              }
+            ]
+          },
+          {
+            "subject": "dc_succinate_activation_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "succinyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004775",
+                "snippet": "+ succinyl-CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. ADP-forming activation. The M.sedula reductase in the coupled assay is a detector reagent."
+              }
+            ]
+          },
+          {
+            "subject": "dc_succinate_activation_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "adp",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004775",
+                "snippet": "CoA = ADP + succinyl-CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. ADP-forming activation. The M.sedula reductase in the coupled assay is a detector reagent."
+              }
+            ]
+          },
+          {
+            "subject": "dc_succinate_activation_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "phosphate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0004775",
+                "snippet": "succinyl-CoA + phosphate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. ADP-forming activation. The M.sedula reductase in the coupled assay is a detector reagent."
+              }
+            ]
+          },
+          {
+            "subject": "succinyl_coa_reductase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_succinyl_reduction_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0801043105",
+                "snippet": "succinyl-CoA reductase",
+                "notes": "I.hospitalis activity used reduced methyl viologen, not NAD(P)H; natural donor and gene unresolved. Oxygen effect is restricted to the assayed activity."
+              }
+            ]
+          },
+          {
+            "subject": "dc_succinyl_reduction_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "succinyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "Succinyl-SCoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. I.hospitalis activity used reduced methyl viologen, not NAD(P)H; natural donor and gene unresolved. Oxygen effect is restricted to the assayed activity. Table 1 provides reference reaction connectivity for T. neutrophilus/M. sedula; native Ignicoccus assays support the corresponding transformation. Its donor specificity, energetics and gene assignments are not transferred."
+              }
+            ]
+          },
+          {
+            "subject": "dc_succinyl_reduction_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "succinate_semialdehyde",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0801043105",
+                "snippet": "succinate semialdehyde",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. I.hospitalis activity used reduced methyl viologen, not NAD(P)H; natural donor and gene unresolved. Oxygen effect is restricted to the assayed activity."
+              }
+            ]
+          },
+          {
+            "subject": "dc_succinyl_reduction_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "NADP + + CoASH",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. I.hospitalis activity used reduced methyl viologen, not NAD(P)H; natural donor and gene unresolved. Oxygen effect is restricted to the assayed activity. Table 1 provides reference reaction connectivity for T. neutrophilus/M. sedula; native Ignicoccus assays support the corresponding transformation. Its donor specificity, energetics and gene assignments are not transferred."
+              }
+            ]
+          },
+          {
+            "subject": "succinate_semialdehyde_reductase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_semialdehyde_reduction_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2022114118",
+                "snippet": "Igni_0132 had",
+                "notes": "Igni_0132 accepts NADH and NADPH, with NADH favored by the reported kinetics. The selected NAD-dependent reaction is not exclusive physiological cofactor usage."
+              }
+            ]
+          },
+          {
+            "subject": "dc_semialdehyde_reduction_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "succinate_semialdehyde",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0047577",
+                "snippet": "succinate semialdehyde",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_0132 accepts NADH and NADPH, with NADH favored by the reported kinetics. The selected NAD-dependent reaction is not exclusive physiological cofactor usage."
+              }
+            ]
+          },
+          {
+            "subject": "dc_semialdehyde_reduction_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nadh",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0047577",
+                "snippet": "H+ + NADH + succinate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_0132 accepts NADH and NADPH, with NADH favored by the reported kinetics. The selected NAD-dependent reaction is not exclusive physiological cofactor usage."
+              }
+            ]
+          },
+          {
+            "subject": "dc_semialdehyde_reduction_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "four_hydroxybutyrate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0047577",
+                "snippet": "4-hydroxybutanoate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_0132 accepts NADH and NADPH, with NADH favored by the reported kinetics. The selected NAD-dependent reaction is not exclusive physiological cofactor usage."
+              }
+            ]
+          },
+          {
+            "subject": "dc_semialdehyde_reduction_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "nad_oxidized",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0047577",
+                "snippet": "4-hydroxybutanoate + NAD+",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_0132 accepts NADH and NADPH, with NADH favored by the reported kinetics. The selected NAD-dependent reaction is not exclusive physiological cofactor usage."
+              }
+            ]
+          },
+          {
+            "subject": "four_hydroxybutyrate_coa_ligase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_fourhb_activation_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "4-hydroxybutyrate-CoA ligase",
+                "notes": "AMP-forming class per pathway context. Native I.hospitalis nucleotide-product stoichiometry was not independently inspected; candidate Igni_0256/0257 did not act on 4HB. No gene assignment from similarity alone. Ramos-Vera2011 directly characterizes the T. neutrophilus ligase and discusses the unresolved Ignicoccus assignment; native I. hospitalis pathway activity is supported by Huber2008, not by transferring Tneu_0420 identity."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.0801043105",
+                "snippet": "(AMP forming)",
+                "notes": "Native I. hospitalis pathway caption identifies the AMP-forming activation class; direct nucleotide-product measurements are not newly established."
+              }
+            ]
+          },
+          {
+            "subject": "dc_fourhb_activation_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "four_hydroxybutyrate",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "4-Hydroxybutyrate",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. AMP-forming class per pathway context. Native I.hospitalis nucleotide-product stoichiometry was not independently inspected; candidate Igni_0256/0257 did not act on 4HB. No gene assignment from similarity alone. Table 1 provides reference reaction connectivity for T. neutrophilus/M. sedula; native Ignicoccus assays support the corresponding transformation. Its donor specificity, energetics and gene assignments are not transferred."
+              }
+            ]
+          },
+          {
+            "subject": "dc_fourhb_activation_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "CoASH\u21924-hydroxybutyryl-SCoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. AMP-forming class per pathway context. Native I.hospitalis nucleotide-product stoichiometry was not independently inspected; candidate Igni_0256/0257 did not act on 4HB. No gene assignment from similarity alone. Table 1 provides reference reaction connectivity for T. neutrophilus/M. sedula; native Ignicoccus assays support the corresponding transformation. Its donor specificity, energetics and gene assignments are not transferred."
+              }
+            ]
+          },
+          {
+            "subject": "dc_fourhb_activation_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "atp",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "+ ATP + CoASH",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. AMP-forming class per pathway context. Native I.hospitalis nucleotide-product stoichiometry was not independently inspected; candidate Igni_0256/0257 did not act on 4HB. No gene assignment from similarity alone. Table 1 provides reference reaction connectivity for T. neutrophilus/M. sedula; native Ignicoccus assays support the corresponding transformation. Its donor specificity, energetics and gene assignments are not transferred."
+              }
+            ]
+          },
+          {
+            "subject": "dc_fourhb_activation_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "four_hydroxybutyryl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01156-10",
+                "snippet": "4-hydroxybutyryl-SCoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. AMP-forming class per pathway context. Native I.hospitalis nucleotide-product stoichiometry was not independently inspected; candidate Igni_0256/0257 did not act on 4HB. No gene assignment from similarity alone. Table 1 provides reference reaction connectivity for T. neutrophilus/M. sedula; native Ignicoccus assays support the corresponding transformation. Its donor specificity, energetics and gene assignments are not transferred."
+              }
+            ]
+          },
+          {
+            "subject": "four_hydroxybutyryl_coa_dehydratase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_fourhb_dehydration_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0801043105",
+                "snippet": "4-hydroxybutyryl-CoA dehydratase",
+                "notes": "Retain 4HB branch role; no new purified Ignicoccus cofactor or oxygen-tolerance measurements are claimed. Neutral 4HB-CoA versus charged downstream species is a chemical-reference limitation."
+              }
+            ]
+          },
+          {
+            "subject": "dc_fourhb_dehydration_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "four_hydroxybutyryl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043721",
+                "snippet": "4-hydroxybutanoyl-CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Retain 4HB branch role; no new purified Ignicoccus cofactor or oxygen-tolerance measurements are claimed. Neutral 4HB-CoA versus charged downstream species is a chemical-reference limitation."
+              }
+            ]
+          },
+          {
+            "subject": "dc_fourhb_dehydration_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "crotonyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043721",
+                "snippet": "(2E)-butenoyl-CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Retain 4HB branch role; no new purified Ignicoccus cofactor or oxygen-tolerance measurements are claimed. Neutral 4HB-CoA versus charged downstream species is a chemical-reference limitation."
+              }
+            ]
+          },
+          {
+            "subject": "dc_fourhb_dehydration_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "water",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0043721",
+                "snippet": "(2E)-butenoyl-CoA + H2O.",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Retain 4HB branch role; no new purified Ignicoccus cofactor or oxygen-tolerance measurements are claimed. Neutral 4HB-CoA versus charged downstream species is a chemical-reference limitation."
+              }
+            ]
+          },
+          {
+            "subject": "crotonyl_coa_hydratase_hydroxybutyryl_coa_dehydrogenase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_crotonyl_hydration_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2022114118",
+                "snippet": "for Igni_1058",
+                "notes": "Igni_1058 is the shared bifunctional protein; primary experiments supply the S stereochemistry."
+              }
+            ]
+          },
+          {
+            "subject": "dc_crotonyl_hydration_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "crotonyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0120092",
+                "snippet": "(2E)-butenoyl-CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_1058 is the shared bifunctional protein; primary experiments supply the S stereochemistry."
+              }
+            ]
+          },
+          {
+            "subject": "dc_crotonyl_hydration_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "water",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0120092",
+                "snippet": "butenoyl-CoA + H2O.",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_1058 is the shared bifunctional protein; primary experiments supply the S stereochemistry."
+              }
+            ]
+          },
+          {
+            "subject": "dc_crotonyl_hydration_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "s_hydroxybutyryl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0120092",
+                "snippet": "3-hydroxybutanoyl-CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_1058 is the shared bifunctional protein; primary experiments supply the S stereochemistry."
+              }
+            ]
+          },
+          {
+            "subject": "crotonyl_coa_hydratase_hydroxybutyryl_coa_dehydrogenase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_hydroxybutyryl_oxidation_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2022114118",
+                "snippet": "specific for NAD",
+                "notes": "Igni_1058 uses NAD and the S substrate in the tested assays, with no detected NADP or R-substrate activity. The GO term is broader than C4."
+              }
+            ]
+          },
+          {
+            "subject": "dc_hydroxybutyryl_oxidation_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "s_hydroxybutyryl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003857",
+                "snippet": "(3S)-3-hydroxyacyl-CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_1058 uses NAD and the S substrate in the tested assays, with no detected NADP or R-substrate activity. The GO term is broader than C4."
+              }
+            ]
+          },
+          {
+            "subject": "dc_hydroxybutyryl_oxidation_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "nad_oxidized",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003857",
+                "snippet": "hydroxyacyl-CoA + NAD+",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_1058 uses NAD and the S substrate in the tested assays, with no detected NADP or R-substrate activity. The GO term is broader than C4."
+              }
+            ]
+          },
+          {
+            "subject": "dc_hydroxybutyryl_oxidation_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetoacetyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003857",
+                "snippet": "3-oxoacyl-CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_1058 uses NAD and the S substrate in the tested assays, with no detected NADP or R-substrate activity. The GO term is broader than C4."
+              }
+            ]
+          },
+          {
+            "subject": "dc_hydroxybutyryl_oxidation_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "nadh",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003857",
+                "snippet": "CoA + NADH + H+.",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_1058 uses NAD and the S substrate in the tested assays, with no detected NADP or R-substrate activity. The GO term is broader than C4."
+              }
+            ]
+          },
+          {
+            "subject": "dc_hydroxybutyryl_oxidation_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "hydron",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003857",
+                "snippet": "3-oxoacyl-CoA + NADH + H+.",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Igni_1058 uses NAD and the S substrate in the tested assays, with no detected NADP or R-substrate activity. The GO term is broader than C4."
+              }
+            ]
+          },
+          {
+            "subject": "acetoacetyl_coa_thiolase",
+            "predicate": "catalyzes",
+            "predicate_id": "biolink:catalyzes",
+            "object": "dc_acetoacetyl_thiolysis_activity",
+            "description": "Protein entity supplies the separately represented activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0801043105",
+                "snippet": "acetoacetyl-CoA \u03b2-ketothiolase",
+                "notes": "Two acetyl-CoA equivalents close the cycle, of which one regenerates the acceptor. Igni_1401 is a homolog assignment; direct recombinant thiolysis in RamosVera2011 used Tneu_0249."
+              }
+            ]
+          },
+          {
+            "subject": "dc_acetoacetyl_thiolysis_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "acetoacetyl_coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003985",
+                "snippet": "acetoacetyl-CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Two acetyl-CoA equivalents close the cycle, of which one regenerates the acceptor. Igni_1401 is a homolog assignment; direct recombinant thiolysis in RamosVera2011 used Tneu_0249."
+              }
+            ]
+          },
+          {
+            "subject": "dc_acetoacetyl_thiolysis_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "coa",
+            "description": "Selected reaction participant.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003985",
+                "snippet": "CoA + acetoacetyl-CoA",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Two acetyl-CoA equivalents close the cycle, of which one regenerates the acceptor. Igni_1401 is a homolog assignment; direct recombinant thiolysis in RamosVera2011 used Tneu_0249."
+              }
+            ]
+          },
+          {
+            "subject": "dc_acetoacetyl_thiolysis_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetyl_coa",
+            "description": "2 equivalents are released in the selected reference equation.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0003985",
+                "snippet": "2 acetyl-CoA =",
+                "notes": "Primary catalytic evidence and native reference chemistry jointly support this projected participant. Two acetyl-CoA equivalents close the cycle, of which one regenerates the acceptor. Igni_1401 is a homolog assignment; direct recombinant thiolysis in RamosVera2011 used Tneu_0249."
+              }
+            ]
+          },
+          {
+            "subject": "pep_carboxylase",
+            "predicate": "located in",
+            "predicate_id": "biolink:located_in",
+            "object": "dc_peripheral_cytoplasmic_compartment",
+            "description": "Immunogold localization in I. hospitalis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2022114118",
+                "snippet": "almost exclusive localization",
+                "notes": "The source explicitly tests this target among four enzymes, with primary-antibody omission, cryosection and DNA-localization controls. Whole-cycle localization and DNA-protection benefits are separate inferences; no tight membrane binding or universal archaeal compartment is asserted."
+              }
+            ]
+          },
+          {
+            "subject": "malate_dehydrogenase",
+            "predicate": "located in",
+            "predicate_id": "biolink:located_in",
+            "object": "dc_peripheral_cytoplasmic_compartment",
+            "description": "Immunogold localization in I. hospitalis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2022114118",
+                "snippet": "peripheric CC",
+                "notes": "The source explicitly tests this target among four enzymes, with primary-antibody omission, cryosection and DNA-localization controls. Whole-cycle localization and DNA-protection benefits are separate inferences; no tight membrane binding or universal archaeal compartment is asserted."
+              }
+            ]
+          },
+          {
+            "subject": "succinate_semialdehyde_reductase",
+            "predicate": "located in",
+            "predicate_id": "biolink:located_in",
+            "object": "dc_peripheral_cytoplasmic_compartment",
+            "description": "Immunogold localization in I. hospitalis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2022114118",
+                "snippet": "thawed cryosections",
+                "notes": "The source explicitly tests this target among four enzymes, with primary-antibody omission, cryosection and DNA-localization controls. Whole-cycle localization and DNA-protection benefits are separate inferences; no tight membrane binding or universal archaeal compartment is asserted."
+              }
+            ]
+          },
+          {
+            "subject": "crotonyl_coa_hydratase_hydroxybutyryl_coa_dehydrogenase",
+            "predicate": "located in",
+            "predicate_id": "biolink:located_in",
+            "object": "dc_peripheral_cytoplasmic_compartment",
+            "description": "Immunogold localization in I. hospitalis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2022114118",
+                "snippet": "peripheric CC",
+                "notes": "The source explicitly tests this target among four enzymes, with primary-antibody omission, cryosection and DNA-localization controls. Whole-cycle localization and DNA-protection benefits are separate inferences; no tight membrane binding or universal archaeal compartment is asserted."
+              }
+            ]
           },
           {
             "subject": "molecular_oxygen",
             "predicate": "negatively regulates",
-            "object": "dc_four_hb_trait",
-            "description": "O2 constrains the cycle because key enzymes and electron carriers are oxygen-sensitive, restricting it to anoxic conditions.",
+            "predicate_id": "RO:0002212",
+            "object": "dc_succinyl_reduction_activity",
+            "description": "Oxygen sensitivity of the measured native succinyl-CoA-reducing activity.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.02473-10",
-                "notes": "Restricted to organisms growing under anoxic conditions due to oxygen sensitivity of key enzymes and electron carriers."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "carbon_dioxide",
-            "predicate": "is cosubstrate for",
-            "object": "pyruvate_synthase",
-            "description": "CO2 serves as the carboxylation cosubstrate for pyruvate synthase in the cycle.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/9783527629916",
-                "notes": "CO2 as cosubstrate for pyruvate synthase."
+                "reference": "DOI:10.1073/pnas.0801043105",
+                "snippet": "sensitive to oxygen",
+                "notes": "Huber2008 reports sensitivity in the cell-extract reaction measured with reduced methyl viologen. This does not impose oxygen exclusion on all DC/4HB organisms or establish every enzyme oxygen response."
               }
             ]
           },
           {
-            "subject": "bicarbonate",
-            "predicate": "is cosubstrate for",
-            "object": "pep_carboxylase",
-            "description": "Bicarbonate is the inorganic carbon cosubstrate for PEP carboxylase, supporting mixed CO2/HCO3- usage.",
+            "subject": "dc_four_hb_pathway",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "carbon_dioxide",
+            "description": "One CO2 is incorporated per cycle.",
             "evidence": [
               {
-                "reference": "DOI:10.1002/9783527629916",
-                "notes": "Bicarbonate as cosubstrate for PEP carboxylase."
+                "reference": "DOI:10.1073/pnas.0801043105",
+                "snippet": "acetyl-CoA, one CO 2",
+                "notes": "Cycle carbon connectivity is supported by native activities and whole-cell labeling, without claiming a purified full-cycle reconstruction."
               }
             ]
           },
           {
-            "subject": "pyruvate_synthase",
-            "predicate": "catalyzes conversion of",
+            "subject": "dc_four_hb_pathway",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "bicarbonate",
+            "description": "One bicarbonate is incorporated per cycle.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0801043105",
+                "snippet": "one bicarbonate",
+                "notes": "This is the PEP-carboxylase carbon addition; it does not include unrelated anaplerotic cellular flux."
+              }
+            ]
+          },
+          {
+            "subject": "dc_four_hb_pathway",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
             "object": "acetyl_coa",
-            "description": "Pyruvate synthase reductively carboxylates acetyl-CoA to pyruvate, the first fixation step.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/9783527629916",
-                "notes": "Starts from acetyl-CoA, which is reductively carboxylated to pyruvate."
-              }
-            ]
-          },
-          {
-            "subject": "pyruvate_synthase",
-            "predicate": "produces",
-            "object": "pyruvate",
-            "description": "Reductive carboxylation of acetyl-CoA by pyruvate synthase yields pyruvate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/9783527629916",
-                "notes": "Acetyl-CoA is reductively carboxylated to pyruvate."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "pep_carboxylase",
-            "predicate": "catalyzes conversion of",
-            "object": "phosphoenolpyruvate",
-            "description": "PEP carboxylase carboxylates phosphoenolpyruvate to oxaloacetate in the dicarboxylate stage.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/9783527629916",
-                "notes": "Pyruvate is converted to PEP and then carboxylated to oxaloacetate."
-              }
-            ]
-          },
-          {
-            "subject": "pep_carboxylase",
-            "predicate": "produces",
-            "object": "oxaloacetate",
-            "description": "Carboxylation of PEP by PEP carboxylase yields oxaloacetate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/9783527629916",
-                "notes": "PEP is carboxylated to oxaloacetate."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "four_hydroxybutyryl_coa_dehydratase",
-            "predicate": "catalyzes conversion of",
-            "object": "four_hydroxybutyryl_coa",
-            "description": "Hallmark radical 4-hydroxybutyryl-CoA dehydratase dehydrates 4-hydroxybutyryl-CoA to crotonyl-CoA.",
+            "description": "One net acetyl-CoA remains after regeneration of the initial acceptor.",
             "evidence": [
               {
                 "reference": "DOI:10.1073/pnas.0801043105",
-                "notes": "Dehydrated by a radical 4-hydroxybutyryl-CoA dehydratase to crotonyl-CoA; core hallmark enzyme of the 4HB branch."
+                "snippet": "two molecules of acetyl-CoA",
+                "notes": "Terminal thiolysis produces two acetyl-CoA equivalents; one regenerates the starting acceptor."
               }
             ]
           },
           {
-            "subject": "four_hydroxybutyryl_coa_dehydratase",
-            "predicate": "produces",
-            "object": "crotonyl_coa",
-            "description": "The radical dehydratase yields crotonyl-CoA in the 4-hydroxybutyrate branch.",
+            "subject": "dc_four_hb_pathway",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "carbon_fixation_process",
+            "description": "The cycle assimilates inorganic carbon.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.0801043105",
-                "notes": "Dehydrated to crotonyl-CoA."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "crotonyl_coa",
-            "predicate": "is converted via beta-oxidation to",
-            "object": "acetyl_coa",
-            "description": "Crotonyl-CoA is cleaved via beta-oxidation to regenerate two acetyl-CoA, closing the cycle.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.0801043105",
-                "notes": "Via beta-oxidation yields two acetyl-CoA."
+                "reference": "https://www.ebi.ac.uk/ols4/ontologies/go/terms?obo_id=GO%3A0015977",
+                "snippet": "carbon dioxide",
+                "notes": "GO defines the general process; native pathway evidence establishes this mechanism."
               }
             ]
           },
           {
-            "subject": "pep_carboxylase",
-            "predicate": "contributes to",
+            "subject": "dc_four_hb_pathway",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
             "object": "dc_four_hb_trait",
-            "description": "PEP carboxylase performs one of the two carboxylating reactions that constitute the DC/4HB carbon-fixation cycle.",
+            "description": "The complete sequence provides this carbon-fixation capacity.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.02473-10",
-                "snippet": "In the DC/HB cycle, pyruvate synthase and PEP carboxylase are the two carboxylating enzymes",
-                "notes": "Verified against the public PMC full text; contributes-to does not claim that PEP carboxylase alone is sufficient for the cycle."
+                "reference": "DOI:10.1073/pnas.2022114118",
+                "snippet": "CO 2 fixation",
+                "notes": "Individual enzyme activities and homolog presence alone do not establish the complete organismal trait."
               }
-            ],
-            "predicate_id": "RO:0002326"
+            ]
           }
         ]
       }
@@ -152844,6 +154113,27 @@
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:A8A9C2 (70 -> 71 on pep_carboxylase).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-12T12:50:25Z",
+        "curator": "codex",
+        "action": "CURATE_DCHB_REACTIONS_AND_NATIVE_ASSAY_SCOPE",
+        "changes": "Expanded the I. hospitalis DC/4HB graph to 58 nodes and 78 evidence-backed edges resolving fourteen reactions, distinct protein entities and molecular functions, both carbon additions and two terminal acetyl-CoA equivalents. Corrected the definition source to the native DC/4HB study. Distinguished water dikinase from phosphate dikinase, NADH/NADPH alternatives, native extract activities, recombinant proteins and T. neutrophilus/M. sedula reference chemistry. Retained the inactive recombinant Igni_0341 caveat while refreshing its UniProt metadata; represented bifunctional Igni_1058 and four measured enzyme localizations. Restricted oxygen sensitivity to measured succinyl-CoA reduction. Natural electron donors, unresolved ligase/reductase identities and whole-cycle localization remain explicit limits. Eight selected reference-species reactions balance atoms and charge, without claiming complete pathway redox or energy balance. Recent tested Pyrobaculum heterotrophy bounds trait inference from homology. Source originals, native identities, exact excerpts and immutable local library objects verified; Drive publication remains pending. Preserved concept identity, hierarchy, synonyms, mapping status, graph ID and existing history.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "dchb-native-donors-and-enzyme-assignments",
+        "status": "OPEN",
+        "kind": "KNOWLEDGE_GAP",
+        "posed_by": "codex",
+        "posed_date": "2026-12-12",
+        "prompt": "Resolve physiological electron donors and remaining I. hospitalis enzyme identities with organism-matched biochemical evidence.",
+        "rationale": "Methyl viologen was an artificial assay donor for the native reductive activities; physiological ferredoxin assignments remain inferred. Succinyl-CoA reductase and 4-hydroxybutyrate-CoA ligase gene identities are not established here. Igni_0256/0257 failed to act on 4-hydroxybutyrate, while Igni_0341 was catalytically inactive after recombinant preparation. NADH/NADPH preferences are assay-specific and are not exclusive physiological cofactor assignments. Only four proteins were localized; whole-cycle peripheral localization and nucleic-acid protection remain inferences. Mixed reference species and omitted redox/adenylate participants prevent a complete stoichiometric energy model. Recent tested Pyrobaculum phenotypes show why homolog presence and partial carbon labeling are insufficient for trait assignment. Jahn2007 was inspected as a partial publisher-text extraction. Figure pixels, supplements and raw data were not independently inspected.",
+        "attaches_to": [
+          "causal_graphs#dc_four_hb_anaerobic_archaeal_co2_fixation"
+        ]
       }
     ]
   },

@@ -9816,6 +9816,25 @@ window.searchData = [
   "page_url": "../../pages/traits/metabolism/denitrification.html#denitrification-lineages-regulation-and-stock-boundaries"
  },
  {
+  "discussion_id": "dchb-native-donors-and-enzyme-assignments",
+  "prompt": "Resolve physiological electron donors and remaining I. hospitalis enzyme identities with organism-matched biochemical evidence.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "dicarboxylate/4-hydroxybutyrate cycle",
+  "source_id": "traitmech:000025",
+  "source_file": "dicarboxylate_four_hydroxybutyrate_cycle.yaml",
+  "attaches_to": [
+   "causal_graphs#dc_four_hb_anaerobic_archaeal_co2_fixation"
+  ],
+  "rationale": "Methyl viologen was an artificial assay donor for the native reductive activities; physiological ferredoxin assignments remain inferred. Succinyl-CoA reductase and 4-hydroxybutyrate-CoA ligase gene identities are not established here. Igni_0256/0257 failed to act on 4-hydroxybutyrate, while Igni_0341 was catalytically inactive after recombinant preparation. NADH/NADPH preferences are assay-specific and are not exclusive physiological cofactor assignments. Only four proteins were localized; whole-cycle peripheral localization and nucleic-acid protection remain inferences. Mixed reference species and omitted redox/adenylate participants prevent a complete stoichiometric energy model. Recent tested Pyrobaculum phenotypes show why homolog presence and partial carbon labeling are insufficient for trait assignment. Jahn2007 was inspected as a partial publisher-text extraction. Figure pixels, supplements and raw data were not independently inspected.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/metabolism/dicarboxylate_four_hydroxybutyrate_cycle.html#dchb-native-donors-and-enzyme-assignments"
+ },
+ {
   "discussion_id": "dimethyl-sulfoxide-respiration-xref-gap",
   "prompt": "Resolve an exact external ontology class for organism-level dimethyl sulfoxide respiration before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -19982,9 +20001,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1003,
- "total_knowledge_gaps": 658,
- "total_source_entries": 690,
+ "total_discussions": 1004,
+ "total_knowledge_gaps": 659,
+ "total_source_entries": 691,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
