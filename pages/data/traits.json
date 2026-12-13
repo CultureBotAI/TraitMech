@@ -254472,21 +254472,27 @@
     "evidence": [
       {
         "reference": "DOI:10.22207/JPAM.16.4.27",
-        "snippet": "Lipase-producing bacteria were isolated using tributyrin agar as a selective medium",
-        "notes": "Savalia and Dungrechiya used tributyrin agar to isolate lipase-producing bacteria from waste samples."
+        "snippet": "Lipase-producing bacteria were isolated using tributyrin agar",
+        "notes": "Native publisher abstract and Methods describe a selected seven-isolate screen, followed by crude-supernatant titration. The selected isolate is HAL-2 in Results and is called S113 in the Conclusion; no exact stock equivalence is authenticated. This short-chain substrate assay does not by itself distinguish lipase from esterase or identify a protein."
       },
       {
         "reference": "DOI:10.1016/j.mex.2018.01.004",
-        "snippet": "to identify lipase producers. The addition of calcium and magnesium ions can provide an easier screening procedure for selection of lipolytic bacterial strains",
-        "notes": "Carrazco-Palafox et al. optimized modified tributyrin agar as a microbial lipolytic-activity screen."
+        "snippet": "indicative of lipase or esterase activity",
+        "notes": "Native full-text Background and Validation explicitly give this assay boundary. Medium calcium/magnesium and agar consistency affect clearing; halo size is not a purified-enzyme rate, a metal-binding experiment or direct evidence of gene induction. Tables/prose have inconsistent mm/cm labeling, so no numeric halo claim is imported."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1408",
         "taxon_label": "Bacillus pumilus",
-        "note": "Bacillus pumilus S113 was isolated as the strongest lipase producer in a tributyrin-agar screen.",
+        "note": "The study isolate HAL-2 was selected from seven waste-associated isolates and assigned to B. pumilus by partial 16S sequencing (reported accession MT539145). The Conclusion calls it S113, but an independently authenticated stock equivalence is not established. Tributyrin clearing and crude-supernatant titration support the reported lipolytic phenotype without identifying a specific enzyme or proving long-chain substrate specificity.",
         "reference": "DOI:10.22207/JPAM.16.4.27"
+      },
+      {
+        "taxon_id": "NCBITaxon:224308",
+        "taxon_label": "Bacillus subtilis (strain 168)",
+        "reference": "DOI:10.1016/S0014-5793(01)02665-5",
+        "note": "Wild-type strain 168 secreted LipA under both tested rich and glucose minimal culture conditions, assessed by immunoblotting in Figure 1. The supernatant activity assay used p-nitrophenyl palmitate. Triglyceride cleavage and product identities were established separately with purified LipA from BCL1051 overproducer; no native growth on triolein or exact identity of every historical construct is inferred."
       }
     ],
     "discussions": [
@@ -254503,21 +254509,23 @@
         "discussion_id": "lipase-activity-causal-graph-source-gap",
         "prompt": "Add primary microbial literature evidence for extracellular triacylglycerol lipase (EC 3.1.1.3) ester hydrolysis to diacylglycerol/fatty acids and enzyme identity before constructing causal_graphs.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#lipase_lipa_triacylglycerol_hydrolysis"
         ],
-        "rationale": "The current record carries two tributyrin/screening assay snippets (DOI:10.22207/JPAM.16.4.27, DOI:10.1016/j.mex.2018.01.004) without verbatim catalytic reaction or enzyme-mechanism quotes.",
+        "rationale": "Original microbial biochemical, secretion and structural papers now support a representative extracellular LipA reaction with a separately versioned protein example. The record distinguishes short-chain screening from identified triglyceride hydrolysis and retains historical construct limits.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "DOI:10.22207/JPAM.16.4.27",
-            "supports": "PARTIAL",
-            "snippet": "Lipase-producing bacteria were isolated using tributyrin agar as a selective medium",
-            "explanation": "Existing record-level evidence supports the trait definition and diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme quotes and strain-matched UniProtKB protein accessions needed for a connected causal graph."
+            "reference": "DOI:10.1111/j.1432-1033.1993.tb18127.x",
+            "supports": "SUPPORT",
+            "snippet": "1,2(2,3)-dioleyl glycerol",
+            "explanation": "Primary product analysis supports a partial-glyceride product, with fatty-acid release and separately assessed enzyme identity. This does not prove complete glycerol liberation or growth on the substrate."
           }
-        ]
+        ],
+        "resolved_date": "2026-12-13",
+        "resolution_note": "Added a seven-node, six-edge graph with separate EstA/EstB family and GO molecular function, substrate/water inputs and measured product classes. Preserved definition, identifier, parent, synonyms, PROPOSED status and the organism-level external-xref gap. Clarified HAL-2/S113 naming uncertainty and added native strain-168 secretion context; no interfacial-activation, LipB-regulation, direct metal-binding or downstream-growth edge is inferred."
       }
     ],
     "curation_history": [
@@ -254534,6 +254542,190 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (lipase-activity-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-13T07:21:22Z",
+        "curator": "codex",
+        "action": "CURATE_LIPASE_TRIGLYCERIDE_HYDROLYSIS",
+        "changes": "Add a representative LipA graph with seven nodes and six evidence-backed relationships, separating the broad EstA/EstB family, triacylglycerol-lipase molecular function and cellular production phenotype. Represent triglyceride and inferred net water inputs with diacylglycerol and fatty-acid outputs. Retain further monoacylglycerol accumulation as a distinct repeated-cleavage finding, without complete glycerol liberation, uptake or growth claims. Distinguish native strain-168 secretion from purified BCL1051 overproducer assays. Add reviewed P37957 entry 161/sequence 2, taxon 224308, proteome UP000001570, with mature-to-precursor residue mapping and historical sequence conflicts. LipA lacks a lid; no required interfacial-activation switch, direct metal-binding edge or modeled substrate contact is promoted to measured mechanism. LipB regulation and A76G stability remain separate. Clarify the HAL-2/S113 naming uncertainty and tributyrin lipase/esterase screening boundary. Thirteen native source objects and eleven exact evidence occurrences verify locally; library publication remains pending. Preserve definition, identifier, parent, synonyms, PROPOSED disposition and organism-level external-xref gap. No paid research, independent sign-off or status promotion.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "lipase_lipa_triacylglycerol_hydrolysis",
+        "title": "Representative extracellular LipA triglyceride hydrolysis",
+        "description": "A bacterial LipA example connects a protein family and molecular function to triglyceride and water inputs, diacylglycerol and fatty-acid outputs, and the cellular production phenotype.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Representative B. subtilis LipA route, separating wild-type strain-168 secretion from BCL1051 purified-enzyme experiments and the current P37957 reference. The graph represents the first triglyceride cleavage; further monoacylglycerol accumulation is supported in the source but is not the single GO:0004806 reaction. No complete glycerol release, uptake, growth on triglycerides, universal positional specificity or fixed product mixture is asserted. Water is net chemistry. LipA lacks a lid and does not require interfacial activation; acting on an emulsified substrate does not imply such a switch. Crude tributyrin screens can include esterase activity and do not identify this enzyme. Native protein metadata, family identity and primary experiments have distinct roles. Historical sequence conflicts, model-only substrate contacts and source-specific assay conditions are retained.",
+        "nodes": [
+          {
+            "node_id": "lipase_esta_estb_family",
+            "label": "Lipase EstA/Esterase EstB family",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR002918",
+            "gene_symbols": [
+              "estA",
+              "lipA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P37957",
+                "protein_label": "Lipase EstA",
+                "gene_symbol": "estA",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001570",
+                "entry_version": 161,
+                "sequence_version": 2,
+                "retrieved_on": "2026-12-13",
+                "role": "Current reviewed 212-residue strain-168 EstA/LipA precursor reference, checked against the cached native entry and the focused live audit. Signal 1\u201331 and chain 32\u2013212 map mature Ser77/Asp133/His156 to precursor Ser108/Asp164/His187. The biochemical and structural preparations used BCL1051 overproducer. Current precursor position 133 has an L/V conflict with the early sequence reference, so exact historical full-construct identity is not assumed. LipB and LipB A76G are distinct proteins.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/j.1432-1033.1993.tb18127.x",
+                    "snippet": "extracellular lipase of Bacillus subtilis 168",
+                    "notes": "Abstract and Methods identify the purified extracellular enzyme from BCL1051. The current UniProt reference links this paper and strain-168 sequence history, with historical sequence conflicts retained."
+                  },
+                  {
+                    "reference": "DOI:10.1006/jmbi.2001.4659",
+                    "snippet": "Ser77, Asp133 and His156 are arranged",
+                    "notes": "Page 217 directly describes the catalytic-triad geometry in the LipA structure. These are mature-protein positions. Earlier mutant results are cited background, and the substrate/inhibitor complex is modeled rather than measured in this structure."
+                  }
+                ]
+              }
+            ],
+            "description": "Broad family containing the representative LipA enzyme and esterase members. The characterized LipA example, not every family member, has the long-chain triglyceride activity represented here. Native InterPro identity is used without relying on its unchecked organism/enzyme narrative."
+          },
+          {
+            "node_id": "lipase_triacylglycerol_function",
+            "label": "triacylglycerol lipase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0004806",
+            "description": "Ester cleavage represented by the LipA serine-hydrolase reaction. A single cleavage yields diacylglycerol and fatty acid. Mature LipA has a solvent-exposed catalytic site without a lid; an interfacial-activation switch is not required. Detailed substrate contacts in the 2001 paper are modeled, not a bound-substrate observation."
+          },
+          {
+            "node_id": "lipase_triacylglycerol",
+            "label": "triglyceride",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:17855",
+            "description": "Substrate class exemplified by emulsified trioleyl glycerol in the primary TLC experiment. C8 substrate preference does not imply inactivity on the long-chain substrate or uniform specificity across lipases."
+          },
+          {
+            "node_id": "lipase_water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15377",
+            "description": "Net chemical input inferred for ester hydrolysis. The selected assays did not directly trace water consumption or isotope incorporation."
+          },
+          {
+            "node_id": "lipase_diacylglycerol",
+            "label": "diglyceride",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:18035",
+            "description": "Partial cleavage product class, predominantly 1,2(2,3)-dioleyl glycerol in the selected triolein experiment. The broad ontology class does not fix positional or enantiomeric composition or imply formation of its ether-substituted members."
+          },
+          {
+            "node_id": "lipase_fatty_acid",
+            "label": "fatty acid",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:35366",
+            "description": "Released acyl-chain product class, with oleic acid identified against a standard in the triolein experiment. Neutral class notation is used; physiological protonation fractions and a charge-balanced Rhea equation are not asserted."
+          },
+          {
+            "node_id": "lipase_activity_trait",
+            "label": "lipase activity",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000139",
+            "description": "A physiological enzyme-activity phenotype in which a cell produces active lipases that hydrolyze triglycerides at lipid-water interfaces."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "lipase_esta_estb_family",
+            "predicate": "has function",
+            "predicate_id": "RO:0000085",
+            "object": "lipase_triacylglycerol_function",
+            "description": "The representative secreted LipA family member catalyzes triglyceride ester cleavage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1993.tb18127.x",
+                "snippet": "esters and triacylglycerides",
+                "notes": "Abstract, Table 2 and Figure 7 establish activity of purified LipA. The edge is scoped to the characterized example; the broader EstA/EstB family includes proteins with different substrate specificity."
+              }
+            ]
+          },
+          {
+            "subject": "lipase_triacylglycerol_function",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "lipase_triacylglycerol",
+            "description": "Triglyceride supplies esterified fatty-acyl groups.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1993.tb18127.x",
+                "snippet": "trioleyl glycerol as substrate",
+                "notes": "Abstract and Methods identify the long-chain triglyceride used for product analysis. The TLC experiment is distinct from p-nitrophenyl-ester assays and the no-activation-jump triacetin experiment."
+              }
+            ]
+          },
+          {
+            "subject": "lipase_triacylglycerol_function",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "lipase_water",
+            "description": "Net ester hydrolysis consumes water.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1993.tb18127.x",
+                "snippet": "glycerol hydrolysis",
+                "notes": "The primary biochemical study measures glyceride hydrolysis. Water is the chemical interpretation of ester cleavage, supported by the GO reaction definition, not an independently measured consumption rate or isotope-tracing result."
+              }
+            ]
+          },
+          {
+            "subject": "lipase_triacylglycerol_function",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "lipase_diacylglycerol",
+            "description": "A triglyceride ester cleavage produces diacylglycerol.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1993.tb18127.x",
+                "snippet": "amount of 1,2(2,3)-dioleyl glycerol",
+                "notes": "Page 159 and Figure 7 identify the dominant diglyceride product against standards, with no-enzyme control. Subsequent 2-monooleyl glycerol accumulation is a separate further-cleavage outcome; it does not establish complete glycerol release."
+              }
+            ]
+          },
+          {
+            "subject": "lipase_triacylglycerol_function",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "lipase_fatty_acid",
+            "description": "Cleavage releases fatty acids.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1993.tb18127.x",
+                "snippet": "released fatty acids",
+                "notes": "Page 156 describes acid-release assays and Figure 7 includes an oleic-acid standard. The graph does not impose a fixed mixed-product ratio or a charge-balanced physiological equation."
+              }
+            ]
+          },
+          {
+            "subject": "lipase_triacylglycerol_function",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "lipase_activity_trait",
+            "description": "Producing active extracellular LipA supports the cellular lipase phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/S0014-5793(01)02665-5",
+                "snippet": "B. subtilis 168 secretes at least two",
+                "notes": "Section 3.1 and Figure 1 detect native LipA in both tested media. The supernatant activity assay uses p-nitrophenyl palmitate; combined with purified-LipA triglyceride cleavage, it supports the cellular capability. LipB induction and the LipB A76G stability phenotype are not transferred to LipA."
+              }
+            ]
+          }
+        ]
       }
     ]
   },

@@ -17896,19 +17896,19 @@ window.searchData = [
   "discussion_id": "lipase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for extracellular triacylglycerol lipase (EC 3.1.1.3) ester hydrolysis to diacylglycerol/fatty acids and enzyme identity before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "lipase activity",
   "source_id": "traitmech:000139",
   "source_file": "lipase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#lipase_lipa_triacylglycerol_hydrolysis"
   ],
-  "rationale": "The current record carries two tributyrin/screening assay snippets (DOI:10.22207/JPAM.16.4.27, DOI:10.1016/j.mex.2018.01.004) without verbatim catalytic reaction or enzyme-mechanism quotes.",
+  "rationale": "Original microbial biochemical, secretion and structural papers now support a representative extracellular LipA reaction with a separately versioned protein example. The record distinguishes short-chain screening from identified triglyceride hydrolysis and retains historical construct limits.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.22207/JPAM.16.4.27"
+   "DOI:10.1111/j.1432-1033.1993.tb18127.x"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/lipase_activity.html#lipase-activity-causal-graph-source-gap"
