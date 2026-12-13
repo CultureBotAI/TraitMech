@@ -1,8 +1,9 @@
 identifier: traitmech:000170
 label: glycine arylamidase activity
 definition: A physiological enzyme-activity phenotype in which a cell produces active
-  glycine arylamidase enzymes that hydrolyze glycine arylamide substrates.
-definition_source: DOI:10.1099/ijsem.0.006017
+  enzymes capable of hydrolyzing glycyl arylamides, exemplified by cleavage of glycine
+  p-nitroanilide.
+definition_source: DOI:10.1099/mic.0.26518-0
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: PROPOSED
@@ -13,29 +14,39 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: DOI:10.1099/ijsem.0.006017
 evidence:
+- reference: DOI:10.1099/mic.0.26518-0
+  snippet: purified PepN
+  notes: 'Chandu and Nandi2003, readable primary author-text Methods/Results/Table1:
+    purified E. coli DH5alpha/pBM15 PepN cleaves the named L-Gly-pNA reporter. Assays
+    used20mM phosphate pH8.0,37C,1mM aminopeptidase substrate,7.5ng enzyme and one
+    hour, with free-reporter standards and control subtraction. absorbance410nm measured
+    reporter release. Corrupted kinetic numbers and unseen figure bars are not transcribed.'
 - reference: DOI:10.1099/ijsem.0.006017
-  snippet: 'enzymatic activities are present for: α-galactosidase, N-acetyl-β-glucosaminidase,
-    arginine arylamidase, proline arylamidase, leucyl glycine arylamidase, phenylalanine
-    arylamidase, leucine arylamidase, tyrosine arylamidase, alanine arylamidase, glycine
-    arylamidase, histidine arylamidase, glutamyl glutamic acid arylamidase, serine
-    arylamidase, valine arylamidase, cysteine arylamidase, esterase, esterase lipase,
-    alpha-chymotrypsin'
-  notes: Srinivasan et al. listed glycine arylamidase among enzymatic activities present
-    in the Amygdalobacter indicium species description, supporting the API arylamidase
-    row as a directly assayed bacterial enzyme-activity phenotype.
+  snippet: Glycine arylamidase
+  notes: 'Native Table3: API Rapid32A positivity in both A. indicium isolates, both
+    A. nucleatus isolates and the F. sanguinis comparator. Biochemical tests were
+    duplicated; exact panel incubation, threshold, reporter chemistry and causal gene
+    are not independently specified.'
 - reference: DOI:10.1128/JCM.40.9.3427-3431.2002
-  snippet: When the API rapid ID32A system was used, all eight strains displayed activity
-    for alanine arylamidase, arginine arylamidase, α-glucosidase, glycine arylamidase,
-    histidine arylamidase, leucine arylamidase, leucylglycine arylamidase, proline
-    arylamidase, phenylalanine arylamidase, serine arylamidase, and tyrosine arylamidase
-  notes: Hall et al. reported glycine arylamidase activity in all eight Actinomyces
-    cardiffensis clinical isolates tested with the API rapid ID32A system.
+  snippet: glycine arylamidase
+  notes: 'Original Hall2002 PDF page3428, visually checked: all eight historical A.
+    cardiffensis isolates were positive in API rapid ID32A. Anaerobic37C Columbia-blood-agar
+    preculture is distinct from unspecified panel-reaction conditions. The separate
+    rapid32S combined arylamidase result is not this row. No causal enzyme is identified.'
 canonical_examples:
 - taxon_id: NCBITaxon:3029272
   taxon_label: Amygdalobacter indicium
-  note: Srinivasan et al. reported Amygdalobacter indicium as positive for glycine
-    arylamidase activity in an enzyme activity panel.
   reference: DOI:10.1099/ijsem.0.006017
+  note: UPII610-J and CHIC021186E3-8 were glycine-arylamidase positive in native Table3,
+    API Rapid32A. Exact reporter and causal gene remain unidentified.
+- taxon_id: NCBITaxon:83333
+  taxon_label: Escherichia coli K-12
+  reference: DOI:10.1099/mic.0.26518-0
+  note: K-12 PepN reference context for the E. coli biochemical example. The primary
+    paper purified DH5alpha/pBM15 PepN and separately compared K-12 RV/9218 and DH5alpha/delta-pepN
+    extracts. Current P04825 does not independently authenticate the full historical
+    allele. Individual substrate-specific mutant bar heights and native diagnostic-kit
+    positivity are not claimed.
 discussions:
 - discussion_id: glycine-arylamidase-activity-xref-gap
   prompt: Resolve an exact external ontology class for glycine arylamidase activity
@@ -48,29 +59,28 @@ discussions:
   posed_by: codex
   posed_date: '2026-09-12'
 - discussion_id: glycine-arylamidase-activity-causal-graph-source-gap
-  prompt: Add primary microbial literature evidence for glycyl aminopeptidase/arylamidase
-    catalysis and substrate cleavage before constructing causal_graphs.
+  prompt: Maintain a source-backed representative reporter-hydrolysis branch while
+    separating native diagnostic phenotypes.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries diagnostic enzyme-panel survey snippets without
-    verbatim catalytic reaction or multi-step mechanism quotes.
+  - causal_graphs#glycine_arylamidase_pepn_hydrolysis
+  rationale: Primary purified E. coli PepN results now support the exact glycyl para-nitroanilide
+    branch. Reporter identity and balanced net chemistry are explicit; diagnostic
+    positivity alone does not identify a causal enzyme.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.1099/ijsem.0.006017
-    supports: PARTIAL
-    snippet: 'enzymatic activities are present for: α-galactosidase, N-acetyl-β-glucosaminidase,
-      arginine arylamidase, proline arylamidase, leucyl glycine arylamidase, phenylalanine
-      arylamidase, leucine arylamidase, tyrosine arylamidase, alanine arylamidase,
-      glycine arylamidase, histidine arylamidase, glutamyl glutamic acid arylamidase,
-      serine arylamidase, valine arylamidase, cysteine arylamidase, esterase, esterase
-      lipase, alpha-chymotrypsin'
-    explanation: Existing record-level evidence supports the trait definition and
-      diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme
-      quotes and strain-matched UniProtKB protein accessions needed for a connected
-      causal graph.
+  - reference: DOI:10.1099/mic.0.26518-0
+    supports: SUPPORT
+    snippet: purified PepN
+    explanation: Readable primary Methods, qualitative Results and Table1 support
+      the named reporter reaction. Native PDF and original bar pixels remain unavailable,
+      so kinetic numerics and individual mutant effects are excluded.
+  resolved_date: '2026-12-13'
+  resolution_note: Curated seven nodes and six edge-level-evidenced relationships
+    with explicit assay, chemical-inference and protein-reference boundaries. No native
+    nutrition or growth claim is added.
 curation_history:
 - timestamp: '2026-09-12T13:05:26Z'
   curator: codex
@@ -86,3 +96,190 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (glycine-arylamidase-activity-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-13T11:47:18Z'
+  curator: codex
+  action: CURATE_GLYCINE_ARYLAMIDASE_PEPN_HYDROLYSIS
+  changes: Add a representative glycine arylamidase graph with seven nodes and six
+    evidence-backed edges. Clarify the same cellular capacity using direct E. coli
+    PepN cleavage of glycyl para-nitroanilide. Ground the taxon-agnostic family to
+    IPR012779 and broad aminopeptidase function to GO0004177; add reviewed P04825
+    entry218/sequence2, K-12 taxon83333, proteomeUP000000625. Chandu2003 author-text
+    Methods/Results/Table1 support purified DH5alpha/pBM15 PepN turnover at37C in20mM
+    phosphate pH8.0,1mM substrate,7.5ng enzyme and one hour, with410nm reporter readout
+    and free-product standards. Current sequence reference, K-12 and DH5alpha experiments,
+    and the full historical clone are kept distinct. Add PubChem3738367 reporter,
+    ChEBI water, free glycine and4-nitroaniline with balanced neutral net chemistry.
+    Free glycine and water consumption are inferred, not measured. Preserve API Rapid32A
+    Amygdalobacter positivity and original Hall2002 API rapid ID32A results in eight
+    isolates without assigning causal PepN alleles or exact kit chemistry. Exclude
+    corrupted kinetic numerics, unseen mutant bar heights, universal specificity,
+    atomic catalysis, secretion, native nutrition and growth. Eleven selected source
+    objects and eleven short evidence occurrences verify locally; ten objects are
+    native and one is a truthful tool-derived primary-text representation. Five new
+    registrations and six reuses remain pending Drive publication. Preserve identifier,
+    hierarchy, synonyms, PROPOSED status and external-xref gap. No paid research or
+    independent sign-off.
+  llm_assisted: true
+causal_graphs:
+- graph_id: glycine_arylamidase_pepn_hydrolysis
+  title: Representative PepN hydrolysis of a glycyl reporter
+  description: A versioned bacterial PepN reference connects a directly assayed reporter
+    to aminopeptidase function, measured aromatic-amine release, inferred net coproducts
+    and cellular capacity.
+  scope_status: MECHANISTIC
+  scope_notes: 'Representative purified E. coli DH5alpha/pBM15 PepN assay: 20 mM phosphate
+    pH 8.0, 37 C, 1 mM reporter, 7.5 ng enzyme, one hour. absorbance410nm measures
+    release with free-reporter standards and control subtraction. Current P04825 entry
+    218/sequence 2 is a K-12 reference; the historical full clone remains unverified.
+    Neutral atom/charge bookkeeping: C8H9N3O3 + H2O = C2H5NO2 + C6H6N2O2; all selected
+    species have formal charge 0. Net water and free amino acid are inferred. The
+    source is inspected author-uploaded primary text via web extraction, not a native
+    PDF; corrupted kinetic numerics and unseen figure bars are excluded. No exact
+    diagnostic-kit substrate equivalence, homolog-wide specificity, atomic catalytic
+    cycle, metal requirement, membrane orientation, secretion, native peptide nutrition,
+    stress response or growth benefit is inferred. Diagnostic-isolate results remain
+    separate.'
+  nodes:
+  - node_id: glycine_arylamidase_pepn
+    label: M1 PepN aminopeptidase family
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR012779
+    gene_symbols:
+    - pepN
+    description: Taxon-agnostic family exemplified by E. coli PepN. Family membership
+      alone does not establish exact reporter specificity, preferred substrate or
+      activity in every homolog.
+    protein_examples:
+    - uniprot_id: UniProtKB:P04825
+      protein_label: Aminopeptidase N
+      gene_symbol: pepN
+      taxon_id: NCBITaxon:83333
+      taxon_label: Escherichia coli K-12
+      entry_status: REVIEWED
+      proteome_id: UP000000625
+      retrieved_on: '2026-12-13'
+      entry_version: 218
+      sequence_version: 2
+      role: Reviewed870-residue K-12 PepN/b0932/JW0915 reference. Native UniProt GO
+        evidence cites Chandu2003 PMID14663077. The paper purifies DH5alpha/pBM15
+        PepN and tests separate K-12 and DH5alpha mutant-parent pairs; the complete
+        historical construct is not independently sequence-authenticated. Current
+        localization and residue annotations are not promoted to assay-specific mechanism.
+      evidence:
+      - reference: DOI:10.1099/mic.0.26518-0
+        snippet: purified PepN
+        notes: Direct purified-enzyme reporter activity; the native accession separately
+          supplies the current reference sequence, taxon, proteome and citation linkage.
+  - node_id: glycine_arylamidase_catalytic_activity
+    label: aminopeptidase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0004177
+    description: Current broad molecular function; the exact assayed branch is specified
+      by its reporter input and products. This is not an exact organism-level phenotype
+      or a residue-exclusive enzyme class.
+  - node_id: glycine_arylamidase_reporter_substrate
+    label: glycine p-nitroanilide
+    node_type: CHEMICAL
+    grounding: PubChem:3738367
+    description: Neutral achiral glycyl para-nitroanilide, C8H9N3O3. Covalent reporter
+      identity is distinct from a salt formulation, protected oligopeptide or nitrophenyl
+      ester. Exact reagent lot and equivalence to diagnostic-kit chemistry remain
+      unverified.
+  - node_id: glycine_arylamidase_water
+    label: water
+    node_type: CHEMICAL
+    grounding: CHEBI:15377
+    description: Chemically inferred net hydrolysis input, without direct water-consumption
+      measurement or assignment to an elementary catalytic step.
+  - node_id: glycine_arylamidase_glycine
+    label: glycine
+    node_type: CHEMICAL
+    grounding: CHEBI:15428
+    description: Free neutral glycine is the inferred coproduct of reporter-amide
+      hydrolysis. It is not an attached residue or an assertion of dominant assay-pH
+      speciation; it was not separately quantified.
+  - node_id: glycine_arylamidase_aromatic_amine
+    label: 4-nitroaniline
+    node_type: CHEMICAL
+    grounding: CHEBI:17064
+    description: Free aromatic reporter whose release was followed by absorbance410nm
+      with product standards. This optical readout is distinct from separate chromatographic
+      product identification.
+  - node_id: glycine_arylamidase_activity_trait
+    label: glycine arylamidase activity
+    node_type: TRAIT
+    grounding: traitmech:000170
+    description: A physiological enzyme-activity phenotype in which a cell produces
+      active enzymes capable of hydrolyzing glycyl arylamides, exemplified by cleavage
+      of glycine p-nitroanilide.
+  edges:
+  - subject: glycine_arylamidase_pepn
+    predicate: has function
+    predicate_id: RO:0000085
+    object: glycine_arylamidase_catalytic_activity
+    description: The characterized E. coli PepN family member supplies the selected
+      aminopeptidase activity.
+    evidence:
+    - reference: DOI:10.1099/mic.0.26518-0
+      snippet: purified PepN
+      notes: 'Methods/Results: purified DH5alpha/pBM15 preparation and direct reporter
+        assay. The current K-12 accession is a reference; homolog-wide specificity
+        is not inferred.'
+  - subject: glycine_arylamidase_catalytic_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: glycine_arylamidase_reporter_substrate
+    description: The selected reaction consumes glycine p-nitroanilide.
+    evidence:
+    - reference: DOI:10.1099/mic.0.26518-0
+      snippet: aminopeptidase substrates
+      notes: Methods names L-Gly-pNA; readable Results and Table1 confirm qualitative
+        turnover. Native PubChem independently resolves the neutral covalent identity.
+        Corrupted kinetic values are excluded.
+  - subject: glycine_arylamidase_catalytic_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: glycine_arylamidase_water
+    description: Net hydrolysis of the reporter amide consumes water.
+    evidence:
+    - reference: DOI:10.1099/mic.0.26518-0
+      snippet: after hydrolysis by PepN
+      notes: Balanced chemical interpretation of reporter-amide cleavage, not direct
+        water-consumption measurement, proton flux or a metal-bound catalytic-water
+        assignment.
+  - subject: glycine_arylamidase_catalytic_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: glycine_arylamidase_glycine
+    description: Reporter-amide hydrolysis releases free glycine.
+    evidence:
+    - reference: DOI:10.1099/mic.0.26518-0
+      snippet: cleavage of peptide
+      notes: The verified covalent reporter and hydrolytic bond cleavage imply the
+        amino-acid coproduct. The assay measured aromatic reporter release, not separate
+        free-amino-acid concentration.
+  - subject: glycine_arylamidase_catalytic_activity
+    predicate: has output
+    predicate_id: RO:0002234
+    object: glycine_arylamidase_aromatic_amine
+    description: The reaction releases 4-nitroaniline, measured by the optical reporter
+      assay.
+    evidence:
+    - reference: DOI:10.1099/mic.0.26518-0
+      snippet: free p NA released
+      notes: 'Methods: absorbance410nm and free-product standard curves, with control
+        subtraction. No separate chromatographic identification is asserted.'
+  - subject: glycine_arylamidase_catalytic_activity
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: glycine_arylamidase_activity_trait
+    description: Producing active PepN with the selected reporter capacity provides
+      a representative biochemical basis for the phenotype.
+    evidence:
+    - reference: DOI:10.1099/mic.0.26518-0
+      snippet: PepN overexpression
+      notes: A recombinant enzyme produced in bacterial cells supports the capacity
+        model. Broad extract loss and complementation are separate observations; individual
+        substrate-specific mutant effects were not read from figure pixels. Native
+        kit positivity, universal necessity and a causal gene in the diagnostic isolates
+        are not established.

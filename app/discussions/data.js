@@ -17159,21 +17159,21 @@ window.searchData = [
  },
  {
   "discussion_id": "glycine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for glycyl aminopeptidase/arylamidase catalysis and substrate cleavage before constructing causal_graphs.",
+  "prompt": "Maintain a source-backed representative reporter-hydrolysis branch while separating native diagnostic phenotypes.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "glycine arylamidase activity",
   "source_id": "traitmech:000170",
   "source_file": "glycine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#glycine_arylamidase_pepn_hydrolysis"
   ],
-  "rationale": "The current record carries diagnostic enzyme-panel survey snippets without verbatim catalytic reaction or multi-step mechanism quotes.",
+  "rationale": "Primary purified E. coli PepN results now support the exact glycyl para-nitroanilide branch. Reporter identity and balanced net chemistry are explicit; diagnostic positivity alone does not identify a causal enzyme.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1099/mic.0.26518-0"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/glycine_arylamidase_activity.html#glycine-arylamidase-activity-causal-graph-source-gap"
