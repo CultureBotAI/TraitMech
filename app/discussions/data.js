@@ -14471,11 +14471,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_fucosidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.2.1.51 reaction snippet with a diagnostic assay-panel list (DOI:10.1128/jcm.22.3.333-335.1985), leaving only one mechanistic quote.",
+  "rationale": "Historical mechanism/protein gap reassessed with primary bacterial hydrolysis, a printed construct matching the current reference, native family/function/chemical identities and a separately scoped diagnostic cohort.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/51.html"
+   "https://etheses.whiterose.ac.uk/id/eprint/11552/"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alpha_fucosidase_activity.html#alpha-fucosidase-activity-causal-graph-source-gap"
@@ -14492,11 +14492,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_fucosidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.51, DOI:10.1128/jcm.22.3.333-335.1985) establishes hydrolytic cleavage of alpha-L-fucosides with H2O to L-fucose and an alcohol and positive alpha-fucosidase activity in Tannerella forsythia (NCBITaxon:28112), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Historical mechanism/protein gap reassessed with primary bacterial hydrolysis, a printed construct matching the current reference, native family/function/chemical identities and a separately scoped diagnostic cohort.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/jcm.22.3.333-335.1985"
+   "https://etheses.whiterose.ac.uk/id/eprint/11552/"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alpha_fucosidase_activity.html#alpha-fucosidase-activity-protein-example-gap"
