@@ -17849,7 +17849,7 @@ window.searchData = [
   "source_id": "traitmech:000178",
   "source_file": "leucyl_glycine_arylamidase_activity.yaml",
   "attaches_to": [],
-  "rationale": "GO:0016805 covers broad dipeptidase activity at molecular-function scope, and no live GO class provides an exact leucyl-glycine-specific arylamidase production phenotype at organism-level scope.",
+  "rationale": "An exact organism-level ontology match remains unresolved. Broad peptide hydrolysis does not establish activity on this dipeptidyl arylamide; hydrolysis of free leucyl-glycine is a distinct reaction.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17858,7 +17858,7 @@ window.searchData = [
  },
  {
   "discussion_id": "leucyl-glycine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for aminopeptidase cleavage of leucyl-glycine arylamide substrates and enzyme identity before constructing causal_graphs.",
+  "prompt": "Resolve the exact microbial protein and supported cleavage route for leucyl-glycine arylamide hydrolysis before adding a causal graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -17868,11 +17868,12 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The current record carries two diagnostic API rapid ID32A / species-description snippets (DOI:10.1099/ijsem.0.006017, DOI:10.1128/JCM.40.9.3427-3431.2002) without verbatim catalytic reaction quotes.",
+  "rationale": "Direct reporter turnover is available beyond diagnostic lists: Watanabe et al. report activity in a partially purified IFO1466 yeast preparation, and Suido et al. describe a whole-cell Leu-Gly naphthylamide assay. The yeast preparation lacks sequence identity; Q08225 is a modern S288c reference without a verified bridge to that experiment, while the inspected sequence-defined BY4741 study tests Arg-Arg reporter. Arg-Arg coproduct analysis cannot establish intact Leu-Gly release or exclude every sequential-cleavage route. Exact commercial-kit chemistry and the catalytic proteins in the diagnostic isolates remain unresolved. This is a bounded evidence gap, not proof that no mechanism can be established.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 2,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1248/cpb.38.246",
+   "DOI:10.1177/00220345860650111101"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/leucyl_glycine_arylamidase_activity.html#leucyl-glycine-arylamidase-activity-causal-graph-source-gap"
