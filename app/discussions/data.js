@@ -15434,11 +15434,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_glucuronidase_uida_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.2.1.31 reaction snippet with one fluorogenic MUG-assay snippet (DOI:10.1128/aem.50.6.1383-1387.1985) without physiological pathway or UniProtKB protein grounding.",
+  "rationale": "Historical mechanism/protein gap reassessed with primary purified-enzyme MUG hydrolysis, the K-12 cloning abstract, current family/function/chemical identities and a separately scoped diagnostic cohort. Native physiological catabolism and historical construct identity are not inferred.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/31.html"
+   "DOI:10.1126/science.1191175"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_glucuronidase_activity.html#beta-glucuronidase-activity-causal-graph-source-gap"
@@ -15455,11 +15455,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_glucuronidase_uida_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.31, DOI:10.1128/aem.50.6.1383-1387.1985) establishes beta-D-glucuronoside hydrolysis to D-glucuronate and alcohol and MUG substrate cleavage in Escherichia coli (NCBITaxon:562), but a verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Historical mechanism/protein gap reassessed with primary purified-enzyme MUG hydrolysis, the K-12 cloning abstract, current family/function/chemical identities and a separately scoped diagnostic cohort. Native physiological catabolism and historical construct identity are not inferred.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/aem.50.6.1383-1387.1985"
+   "DOI:10.1126/science.1191175"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_glucuronidase_activity.html#beta-glucuronidase-activity-protein-example-gap"

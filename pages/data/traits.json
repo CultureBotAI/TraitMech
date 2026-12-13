@@ -238760,8 +238760,8 @@
   {
     "identifier": "traitmech:000151",
     "label": "beta-glucuronidase activity",
-    "definition": "A physiological enzyme-activity phenotype in which a cell produces active beta-glucuronidase enzymes that hydrolyze beta-D-glucuronosides to D-glucuronate and an alcohol.",
-    "definition_source": "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/31.html",
+    "definition": "A physiological enzyme-activity phenotype in which a cell produces active beta-glucuronidases that hydrolyze beta-D-glucuronosidic bonds, releasing D-glucuronate and the corresponding aglycone.",
+    "definition_source": "http://purl.obolibrary.org/obo/GO_0004566",
     "trait_category": "PHYSIOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "PROPOSED",
@@ -238770,32 +238770,37 @@
     ],
     "evidence": [
       {
-        "reference": "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/31.html",
-        "snippet": "Reaction: a \u03b2-D-glucuronoside + H2O = D-glucuronate + an alcohol",
-        "notes": "The NC-IUBMB EC 3.2.1.31 entry defines beta-glucuronidase by its accepted name and hydrolytic reaction, grounding the enzyme activity named by the organism-level phenotype."
+        "reference": "http://purl.obolibrary.org/obo/GO_0004566",
+        "snippet": "Catalysis of the reaction: a beta-D-glucuronoside + H2O = an alcohol + D-glucuronate.",
+        "notes": "The active native GO molecular-function definition supports hydrolysis with water. The TraitRecord describes cellular enzyme production, not an equivalent molecular-function class. The primary MUG assay supplies a phenolic aglycone example, so the phenotype definition uses the broader aglycone wording."
       },
       {
         "reference": "DOI:10.1128/aem.50.6.1383-1387.1985",
         "snippet": "The beta-glucuronidase produced by E. coli cleaves the MUG substrate to yield a fluorescent end product.",
-        "notes": "Moberg used beta-glucuronidase cleavage of MUG to detect Escherichia coli in food samples."
+        "notes": "The native primary abstract describes MUG in lauryl tryptose broth in more than 1400 food/dairy samples. The reported 1.4% false positives were attributed to beta-glucuronidase-producing staphylococci. No false negatives in this sample set does not imply universal E. coli activity or species-specific identification. Original Methods and tables were not assessed; no protein identity or MUG-supported growth is assigned to this cohort."
       },
       {
         "reference": "DOI:10.1073/pnas.83.22.8447",
-        "snippet": "We have developed a gene-fusion system based on the Escherichia coli beta-glucuronidase gene (uidA). The uidA gene has been cloned from E. coli K-12 and its entire nucleotide sequence has been determined. beta-Glucuronidase has been purified to homogeneity and characterized.",
-        "notes": "Jefferson et al. cloned and sequenced the Escherichia coli K-12 uidA gene encoding beta-glucuronidase and purified the enzyme to homogeneity."
+        "snippet": "The uidA gene has been cloned from E. coli K-12",
+        "notes": "The native primary abstract reports cloning and sequencing K-12 uidA and purification of beta-glucuronidase. Only citation metadata and abstract were acquired: the attempted original pages and LBNL fallback yielded browser challenges. Current P05804 records later sequence corrections, so historical and current full sequences are not presumed identical."
+      },
+      {
+        "reference": "DOI:10.1126/science.1191175",
+        "snippet": "conversion of 4-methylumbelliferyl-glucuronide (4-MUG) to 4-methylumbelliferone (4-MU)",
+        "notes": "The primary author manuscript describes purified full-length E. coli beta-glucuronidase and fluorescence detection of 4-MU at excitation 365 nm/emission 450 nm. Original figure pixels and supplemental Methods were not assessed. This directly supports aglycone release; glucuronate and water are net-reaction interpretation."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:562",
         "taxon_label": "Escherichia coli",
-        "note": "Moberg reported beta-glucuronidase-mediated cleavage of MUG by Escherichia coli in a fluorogenic detection assay.",
+        "note": "Moberg reported beta-glucuronidase-dependent MUG fluorescence in a food/dairy detection workflow. The abstract also reports glucuronidase-positive staphylococcal false positives. This is a tested diagnostic phenotype, not a claim that every E. coli strain is positive, that the assay is species-specific, or that MUG supports growth.",
         "reference": "DOI:10.1128/aem.50.6.1383-1387.1985"
       },
       {
         "taxon_id": "NCBITaxon:83333",
         "taxon_label": "Escherichia coli K-12",
-        "note": "Jefferson et al. cloned and sequenced the Escherichia coli K-12 uidA gene encoding beta-glucuronidase and purified the enzyme to homogeneity.",
+        "note": "Jefferson et al. cloned and sequenced K-12 uidA and purified beta-glucuronidase, according to the native abstract. Current reviewed P05804 anchors the K-12 reference. Later database-linked sequence corrections prevent assuming complete historical allele identity; the full 1986 paper was not successfully acquired.",
         "reference": "DOI:10.1073/pnas.83.22.8447"
       }
     ],
@@ -238817,19 +238822,19 @@
         "attaches_to": [
           "causal_graphs#beta_glucuronidase_uida_sketch"
         ],
-        "rationale": "The current record pairs one IUBMB EC 3.2.1.31 reaction snippet with one fluorogenic MUG-assay snippet (DOI:10.1128/aem.50.6.1383-1387.1985) without physiological pathway or UniProtKB protein grounding.",
+        "rationale": "Historical mechanism/protein gap reassessed with primary purified-enzyme MUG hydrolysis, the K-12 cloning abstract, current family/function/chemical identities and a separately scoped diagnostic cohort. Native physiological catabolism and historical construct identity are not inferred.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/31.html",
-            "supports": "PARTIAL",
-            "snippet": "Reaction: a \u03b2-D-glucuronoside + H2O = D-glucuronate + an alcohol",
-            "explanation": "Existing record-level evidence supports the trait definition and diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme quotes and strain-matched UniProtKB protein accessions needed for a connected causal graph."
+            "reference": "DOI:10.1126/science.1191175",
+            "supports": "SUPPORT",
+            "snippet": "conversion of 4-methylumbelliferyl-glucuronide (4-MUG) to 4-methylumbelliferone (4-MU)",
+            "explanation": "Primary main text directly describes substrate conversion and fluorescent aglycone detection. Sugar and water are net-reaction interpretation; supplemental Methods and original figure pixels remain unverified."
           }
         ],
         "resolved_date": "2026-10-25",
-        "resolution_note": "Added connected NONMECHANISTIC causal_graphs entry (beta_glucuronidase_uida_sketch) anchored on existing verbatim record evidence snippets, and tracked the remaining strain-matched UniProtKB protein-example requirement in beta-glucuronidase-activity-protein-example-gap."
+        "resolution_note": "Added connected NONMECHANISTIC causal_graphs entry (beta_glucuronidase_uida_sketch) anchored on existing verbatim record evidence snippets, and tracked the remaining strain-matched UniProtKB protein-example requirement in beta-glucuronidase-activity-protein-example-gap. On 2026-12-13, the graph was rebuilt around primary MUG hydrolysis with both chemical outputs and water, verified NCBIfam NF007538 and current reviewed P05804 entry 192/sequence 2. Historical resolution text is retained as history; its broad GH2 grounding and implication of fully strain-matched historical sequence are superseded by the bounded reference and assay scope. Native glucuronide nutrition and growth remain unestablished."
       },
       {
         "discussion_id": "beta-glucuronidase-activity-protein-example-gap",
@@ -238839,19 +238844,19 @@
         "attaches_to": [
           "causal_graphs#beta_glucuronidase_uida_sketch"
         ],
-        "rationale": "The record's primary literature (EC 3.2.1.31, DOI:10.1128/aem.50.6.1383-1387.1985) establishes beta-D-glucuronoside hydrolysis to D-glucuronate and alcohol and MUG substrate cleavage in Escherichia coli (NCBITaxon:562), but a verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+        "rationale": "Historical mechanism/protein gap reassessed with primary purified-enzyme MUG hydrolysis, the K-12 cloning abstract, current family/function/chemical identities and a separately scoped diagnostic cohort. Native physiological catabolism and historical construct identity are not inferred.",
         "posed_by": "claude",
         "posed_date": "2026-10-25",
         "evidence": [
           {
-            "reference": "DOI:10.1128/aem.50.6.1383-1387.1985",
-            "supports": "PARTIAL",
-            "snippet": "The beta-glucuronidase produced by E. coli cleaves the MUG substrate to yield a fluorescent end product.",
-            "explanation": "Existing record-level evidence supports the connected NONMECHANISTIC pathway/function graph but does not provide strain-matched UniProtKB protein accessions for protein_examples."
+            "reference": "DOI:10.1126/science.1191175",
+            "supports": "SUPPORT",
+            "snippet": "conversion of 4-methylumbelliferyl-glucuronide (4-MUG) to 4-methylumbelliferone (4-MU)",
+            "explanation": "Primary main text directly describes substrate conversion and fluorescent aglycone detection. Sugar and water are net-reaction interpretation; supplemental Methods and original figure pixels remain unverified."
           }
         ],
         "resolved_date": "2026-10-25",
-        "resolution_note": "Added canonical_examples entry Escherichia coli K-12 (NCBITaxon:83333; DOI:10.1073/pnas.83.22.8447) and promoted beta_glucuronidase_uida_sketch to MECHANISTIC by adding InterPro:IPR006101-grounded GENE_OR_PROTEIN node beta_glucuronidase_uida with reviewed Escherichia coli K-12 (NCBITaxon:83333; UP000000625) protein_examples UniProtKB:P05804 (UidA) backed by DOI:10.1073/pnas.83.22.8447."
+        "resolution_note": "Added canonical_examples entry Escherichia coli K-12 (NCBITaxon:83333; DOI:10.1073/pnas.83.22.8447) and promoted beta_glucuronidase_uida_sketch to MECHANISTIC by adding InterPro:IPR006101-grounded GENE_OR_PROTEIN node beta_glucuronidase_uida with reviewed Escherichia coli K-12 (NCBITaxon:83333; UP000000625) protein_examples UniProtKB:P05804 (UidA) backed by DOI:10.1073/pnas.83.22.8447. On 2026-12-13, the graph was rebuilt around primary MUG hydrolysis with both chemical outputs and water, verified NCBIfam NF007538 and current reviewed P05804 entry 192/sequence 2. Historical resolution text is retained as history; its broad GH2 grounding and implication of fully strain-matched historical sequence are superseded by the bounded reference and assay scope. Native glucuronide nutrition and growth remain unestablished."
       }
     ],
     "curation_history": [
@@ -238889,47 +238894,33 @@
         "action": "CURATE_PROTEIN_TAXON_EXAMPLE",
         "changes": "Added Escherichia coli K-12 (NCBITaxon:83333; DOI:10.1073/pnas.83.22.8447) canonical example; promoted beta_glucuronidase_uida_sketch to MECHANISTIC; added InterPro:IPR006101-grounded GENE_OR_PROTEIN node beta_glucuronidase_uida with reviewed Escherichia coli K-12 (NCBITaxon:83333) protein_examples UniProtKB:P05804 (UidA) backed by DOI:10.1073/pnas.83.22.8447; resolved beta-glucuronidase-activity-protein-example-gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-13T04:58:52Z",
+        "curator": "codex",
+        "action": "CURATE_UIDA_MUG_HYDROLYSIS_MECHANISM",
+        "changes": "Rebuild the representative microbial beta-glucuronidase graph with 7 nodes and 6 evidence-backed relationships. Separate the protein family and molecular function from exact CHEBI144582 MUG and water inputs, broad D-glucuronate and 4-methylumbelliferone outputs, and the cellular phenotype. Broaden definition wording to corresponding aglycones, including the phenolic fluorescent product. Replace broad GH2 IPR006101 with native NCBIfam NF007538/PRK10150 linked by P05804. Refresh reviewed K-12 P05804 to entry 192/sequence 2, 603 residues; later sequence corrections and unverified supplemental Methods preclude authenticating the complete historical allele or Wallace expression construct. The primary main text directly follows MUG-to-4-MU fluorescence at excitation 365/emission 450 nm. Water and complementary sugar are net-reaction interpretation, without independently measured stoichiometry, initial anomer, ring population or assay protonation state. The reference chemical formula and charge balance are explicit. Scope Moberg diagnostic observations to the tested workflow, including glucuronidase-positive staphylococcal false positives; no universal E.coli activity or species-specific assay claim. Distinguish inhibitor-bound structures, proposed catalytic residues and mouse outcomes from ordinary-turnover intermediates and microbial growth. No native glucuronide nutrition, cellular location or carbon-supported growth is inferred. Thirteen original objects and thirteen exact evidence occurrences verify locally; library publication remains pending. Preserve phenotype identifier, parent, PROPOSED disposition and prior history. No paid research or independent sign-off.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "beta_glucuronidase_uida_sketch",
-        "title": "Beta-glucuronidase hydrolysis of beta-D-glucuronosides to D-glucuronate",
-        "description": "Evidence-backed physiological mechanism sketch linking beta-glucuronidase catalytic activity and D-glucuronate release to the beta-glucuronidase activity phenotype.",
+        "title": "Beta-glucuronidase MUG hydrolysis and its products",
+        "description": "A representative microbial hydrolysis graph separates the enzyme family, molecular function, exact MUG and water inputs, D-glucuronate and fluorescent aglycone outputs, and cellular enzyme activity.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Mechanistic graph backed by EC 3.2.1.31, DOI:10.1128/aem.50.6.1383-1387.1985, and DOI:10.1073/pnas.83.22.8447; exemplified on beta_glucuronidase_uida with Escherichia coli K-12 (NCBITaxon:83333; UP000000625) beta-glucuronidase UidA (UniProtKB:P05804).",
+        "scope_notes": "Wallace2010 main text supplies direct purified E. coli MUG-to-4-MU fluorescence evidence. The native primary Jefferson abstract anchors K-12 uidA, and current P05804 supplies the versioned reference; complete historical allele and Wallace construct identity remain unverified. Water and complementary sugar production are net-reaction interpretation, not separately measured products. The reference balance is C16H15O9(-1) + H2O = C10H8O3 + C6H9O7(-1); no measured product ratio, initial sugar anomer or dominant assay protonation state is claimed. Broad D-glucuronate avoids forcing a ring form. The exact beta-glucuronidase family replaces the broad GH2 grounding. Main-text inhibitor-bound structures, proposed catalytic residues, bacterial-loop comparisons, bovine controls and mouse outcomes do not establish an ordinary-turnover intermediate, universal microbial specificity or human treatment effect. Supplemental Methods and figure S1 were not acquired as usable scientific content. No native glucuronide nutrition, cellular location or carbon-supported growth is established. The diagnostic cohort is separate from the reference sequence, and PROPOSED disposition is retained.",
         "nodes": [
           {
-            "node_id": "beta_glucuronidase_activity_trait",
-            "label": "beta-glucuronidase activity",
-            "node_type": "TRAIT",
-            "grounding": "traitmech:000151",
-            "description": "Physiological enzyme-activity phenotype in which a cell produces active beta-glucuronidase enzymes that hydrolyze beta-D-glucuronosides."
-          },
-          {
-            "node_id": "beta_glucuronidase_catalytic_activity",
-            "label": "beta-glucuronidase activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "grounding": "GO:0004566",
-            "description": "Glycosidase catalytic activity hydrolyzing a beta-D-glucuronoside with H2O to yield D-glucuronate and an alcohol (EC 3.2.1.31)."
-          },
-          {
-            "node_id": "beta_glucuronidase_d_glucuronate",
-            "label": "D-glucuronate",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:15748",
-            "description": "Free D-glucuronate released by beta-glucuronidase hydrolysis of beta-D-glucuronosides."
-          },
-          {
             "node_id": "beta_glucuronidase_uida",
-            "label": "beta-glucuronidase UidA",
+            "label": "beta-glucuronidase family",
             "node_type": "GENE_OR_PROTEIN",
-            "grounding": "InterPro:IPR006101",
+            "grounding": "NCBIfam:NF007538",
             "gene_symbols": [
               "uidA",
               "gusA"
             ],
-            "description": "Glycoside hydrolase family 2 (GH2) beta-glucuronidase (UidA) that hydrolyzes beta-D-glucuronosides to D-glucuronate and an alcohol.",
+            "description": "Taxon-agnostic beta-glucuronidase family, represented by the K-12 UidA reference. Native NCBIfam NF007538 / PRK10150 and the P05804 cross-reference support the family identity. InterPro IPR006101 denotes the broader GH2 family and is not retained as the exact UidA-family grounding. The selected enzyme assay does not establish identical substrate ranges in every member.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P05804",
@@ -238939,33 +238930,103 @@
                 "taxon_label": "Escherichia coli K-12",
                 "entry_status": "REVIEWED",
                 "proteome_id": "UP000000625",
-                "retrieved_on": "2026-10-25",
-                "entry_version": 191,
+                "retrieved_on": "2026-12-13",
+                "entry_version": 192,
                 "sequence_version": 2,
-                "role": "UidA is the Escherichia coli K-12 beta-glucuronidase that hydrolyzes beta-D-glucuronosides to D-glucuronate and an alcohol.",
+                "role": "Reviewed current P05804 reference: 603 residues, protein evidence level 1, uidA/gurA/gusA, b1617/JW1609, K-12 taxon 83333 and proteome UP000000625. The 1986 primary abstract establishes K-12 uidA cloning and enzyme purification. Native sequence-history annotations identify later corrections at residue 279 and residues 420\u2013425; these later papers were not independently assessed. No complete historical allele, physical sample or exact Wallace expression construct is authenticated.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1073/pnas.83.22.8447",
-                    "snippet": "We have developed a gene-fusion system based on the Escherichia coli beta-glucuronidase gene (uidA). The uidA gene has been cloned from E. coli K-12 and its entire nucleotide sequence has been determined. beta-Glucuronidase has been purified to homogeneity and characterized.",
-                    "notes": "Jefferson et al. cloned, sequenced, and purified Escherichia coli K-12 uidA-encoded beta-glucuronidase (UniProtKB:P05804)."
+                    "snippet": "The uidA gene has been cloned from E. coli K-12",
+                    "notes": "Primary K-12 identity comes from the native abstract; current accession, taxon, proteome, entry and sequence versions come from the verified UniProt record. The current sequence is not silently substituted for the historical construct."
                   }
                 ]
               }
             ]
+          },
+          {
+            "node_id": "beta_glucuronidase_catalytic_activity",
+            "label": "beta-glucuronidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0004566",
+            "description": "Hydrolysis of a beta-D-glucuronosidic bond, represented here by the purified E. coli MUG assay. Fluorescent aglycone release was directly followed; sugar release and water consumption are complementary reaction chemistry. Structural discussion of E413/E504 and inhibitor complexes is distinct from an observed ordinary-turnover intermediate."
+          },
+          {
+            "node_id": "bgur_mug",
+            "label": "4-methylumbelliferone beta-D-glucuronide(1-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:144582",
+            "description": "MUG substrate reference identity, C16H15O9 with charge -1, preserving the beta-D-glucopyranosiduronate stereochemistry. The primary article names 4-MUG; native chemical and UniProt reaction records supply its reference ionic representation. This does not authenticate a particular reagent lot or the dominant species under an unverified assay buffer."
+          },
+          {
+            "node_id": "beta_glucuronidase_water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15377",
+            "description": "Net hydrolytic water input. Its consumption is inferred from reaction chemistry rather than directly quantified or traced by isotope incorporation in the selected assay."
+          },
+          {
+            "node_id": "beta_glucuronidase_d_glucuronate",
+            "label": "D-glucuronate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15748",
+            "description": "Complementary sugar product, C6H9O7 with charge -1. The broad class leaves ring form and initial anomer unspecified. CHEBI:58720 is the more specific, anomer-unspecified D-glucopyranuronate used in the native UniProt reaction; the fluorescence assay did not measure sugar speciation or product ratio."
+          },
+          {
+            "node_id": "bgur_methylumbelliferone",
+            "label": "4-methylumbelliferone",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:17224",
+            "description": "Released fluorescent phenolic aglycone, 7-hydroxy-4-methylcoumarin, represented by neutral C10H8O3. Fluorescence at excitation 365 nm/emission 450 nm is the primary readout. The neutral reference formula does not establish that the neutral species dominates under assay conditions."
+          },
+          {
+            "node_id": "beta_glucuronidase_activity_trait",
+            "label": "beta-glucuronidase activity",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000151",
+            "description": "A physiological enzyme-activity phenotype in which a cell produces active beta-glucuronidases that hydrolyze beta-D-glucuronosidic bonds, releasing D-glucuronate and the corresponding aglycone."
           }
         ],
         "edges": [
           {
-            "subject": "beta_glucuronidase_catalytic_activity",
-            "predicate": "confers",
-            "predicate_id": "METPO:2007700",
-            "object": "beta_glucuronidase_activity_trait",
-            "description": "Cellular production of active beta-glucuronidase that cleaves beta-D-glucuronide substrates such as MUG confers the beta-glucuronidase activity phenotype.",
+            "subject": "beta_glucuronidase_uida",
+            "predicate": "has function",
+            "predicate_id": "RO:0000085",
+            "object": "beta_glucuronidase_catalytic_activity",
+            "description": "The represented beta-glucuronidase carries the hydrolytic molecular function.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/aem.50.6.1383-1387.1985",
-                "snippet": "The beta-glucuronidase produced by E. coli cleaves the MUG substrate to yield a fluorescent end product.",
-                "notes": "Moberg shows that the beta-glucuronidase produced by Escherichia coli cleaves the MUG substrate to yield a fluorescent end product."
+                "reference": "DOI:10.1126/science.1191175",
+                "snippet": "Full-length E. coli \u03b2-glucuronidase was purified",
+                "notes": "The native main text describes purified full-length E. coli beta-glucuronidase and directly assays 4-MUG conversion to 4-MU. The exact expression construct and Methods remain unverified; the family identity and current K-12 reference are separate database-supported context."
+              }
+            ]
+          },
+          {
+            "subject": "beta_glucuronidase_catalytic_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "bgur_mug",
+            "description": "MUG supplies the cleaved beta-D-glucuronosidic bond.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.1191175",
+                "snippet": "conversion of 4-methylumbelliferyl-glucuronide (4-MUG) to 4-methylumbelliferone (4-MU)",
+                "notes": "The primary main text identifies the substrate and fluorescent product. CHEBI:144582 verifies the beta-D reference structure; neither a natural-substrate range nor MUG-supported growth follows from this assay."
+              }
+            ]
+          },
+          {
+            "subject": "beta_glucuronidase_catalytic_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "beta_glucuronidase_water",
+            "description": "Net hydrolysis consumes water.",
+            "evidence": [
+              {
+                "reference": "http://purl.obolibrary.org/obo/GO_0004566",
+                "snippet": "Catalysis of the reaction: a beta-D-glucuronoside + H2O = an alcohol + D-glucuronate.",
+                "notes": "Water is an input in the curated reaction definition. Combined with the primary MUG hydrolysis and verified formulas, this supports the net chemical interpretation, not a direct measurement of water consumption."
               }
             ]
           },
@@ -238974,26 +239035,40 @@
             "predicate": "has output",
             "predicate_id": "RO:0002234",
             "object": "beta_glucuronidase_d_glucuronate",
-            "description": "Beta-glucuronidase hydrolyzes a beta-D-glucuronoside with H2O to produce D-glucuronate and an alcohol.",
+            "description": "Cleavage releases the glucuronosyl moiety as D-glucuronate.",
             "evidence": [
               {
-                "reference": "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/31.html",
-                "snippet": "Reaction: a \u03b2-D-glucuronoside + H2O = D-glucuronate + an alcohol",
-                "notes": "IUBMB EC 3.2.1.31 defines the beta-glucuronidase reaction hydrolyzing a beta-D-glucuronoside with H2O to D-glucuronate and an alcohol."
+                "reference": "http://purl.obolibrary.org/obo/GO_0004566",
+                "snippet": "Catalysis of the reaction: a beta-D-glucuronoside + H2O = an alcohol + D-glucuronate.",
+                "notes": "The curated reaction definition and the verified MUG structure support complementary D-glucuronate production. Wallace directly follows the aglycone; no independent sugar measurement, initial anomer or observed stoichiometric ratio is claimed."
               }
             ]
           },
           {
-            "subject": "beta_glucuronidase_uida",
-            "predicate": "enables",
-            "predicate_id": "RO:0002327",
-            "object": "beta_glucuronidase_catalytic_activity",
-            "description": "Beta-glucuronidase UidA enables beta-glucuronidase catalytic activity.",
+            "subject": "beta_glucuronidase_catalytic_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "bgur_methylumbelliferone",
+            "description": "Hydrolysis releases 4-methylumbelliferone detected by fluorescence.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.83.22.8447",
-                "snippet": "We have developed a gene-fusion system based on the Escherichia coli beta-glucuronidase gene (uidA). The uidA gene has been cloned from E. coli K-12 and its entire nucleotide sequence has been determined. beta-Glucuronidase has been purified to homogeneity and characterized.",
-                "notes": "Jefferson et al. cloned and characterized Escherichia coli K-12 uidA encoding beta-glucuronidase."
+                "reference": "DOI:10.1126/science.1191175",
+                "snippet": "conversion of 4-methylumbelliferyl-glucuronide (4-MUG) to 4-methylumbelliferone (4-MU)",
+                "notes": "The primary assay directly follows the named aglycone at excitation 365 nm/emission 450 nm. Native CHEBI:17224 supplies the neutral reference identity. Exact buffer, substrate concentration and expression construct are in the unverified supplement and are not inferred."
+              }
+            ]
+          },
+          {
+            "subject": "beta_glucuronidase_catalytic_activity",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "beta_glucuronidase_activity_trait",
+            "description": "Cellular beta-glucuronidase activity underlies the diagnostic enzyme-activity phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.50.6.1383-1387.1985",
+                "snippet": "The beta-glucuronidase produced by E. coli cleaves the MUG substrate to yield a fluorescent end product.",
+                "notes": "The native primary abstract describes MUG in lauryl tryptose broth in more than 1400 food/dairy samples. The reported 1.4% false positives were attributed to beta-glucuronidase-producing staphylococci. No false negatives in this sample set does not imply universal E. coli activity or species-specific identification. Original Methods and tables were not assessed; no protein identity or MUG-supported growth is assigned to this cohort."
               }
             ]
           }
