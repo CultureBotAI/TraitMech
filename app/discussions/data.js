@@ -15278,7 +15278,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_galactosidase_lacz_sketch"
   ],
-  "rationale": "The current record pairs one EC 3.2.1.23 reaction snippet (DOI:10.3389/fmicb.2021.742300) with a diagnostic assay-panel list (DOI:10.1128/jcm.22.3.333-335.1985), leaving only one mechanistic quote.",
+  "rationale": "Historical source/protein gap, now reassessed. The earlier sequence and diagnostic citations support distinct evidence contexts and do not alone establish every LacZ mechanism or an exact strain-matched assay allele. The current graph uses the primary Juers structure study, verified family/reference identities and explicit substrate/product chemistry, with bounded limitations.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -15299,7 +15299,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_galactosidase_lacz_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.23, DOI:10.3389/fmicb.2021.742300, DOI:10.1128/jcm.22.3.333-335.1985) establishes beta-galactosidase hydrolysis of lactose O-glycosidic bonds to glucose and galactose and positive beta-galactosidase activity in Selenomonas sputigena (NCBITaxon:69823), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Historical source/protein gap, now reassessed. The earlier sequence and diagnostic citations support distinct evidence contexts and do not alone establish every LacZ mechanism or an exact strain-matched assay allele. The current graph uses the primary Juers structure study, verified family/reference identities and explicit substrate/product chemistry, with bounded limitations.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -15307,6 +15307,25 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_galactosidase_activity.html#beta-galactosidase-activity-protein-example-gap"
+ },
+ {
+  "discussion_id": "beta-galactosidase-lacz-construct-and-atomic-scope",
+  "prompt": "Resolve exact experimental construct sequences and obtain direct biochemical support before adding residue-specific kinetic, proton-transfer or native transport/regulation edges.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "beta-galactosidase activity",
+  "source_id": "traitmech:000148",
+  "source_file": "beta_galactosidase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#beta_galactosidase_lacz_sketch"
+  ],
+  "rationale": "Juers et al. (2001) uses native and altered preparations, modified substrate traps and mechanistic interpretation. Native P00722 links the traditional catalytic-residue numbering to current positions, but a complete construct alignment was not performed. The present graph captures the supported net hydrolysis reaction; assay-specific quantitative kinetics, transgalactosylation regulation and transport require their own source checks.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/beta_galactosidase_activity.html#beta-galactosidase-lacz-construct-and-atomic-scope"
  },
  {
   "discussion_id": "beta-glucosidase-activity-xref-gap",
@@ -20555,8 +20574,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1032,
- "total_knowledge_gaps": 686,
+ "total_discussions": 1033,
+ "total_knowledge_gaps": 687,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
