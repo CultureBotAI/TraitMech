@@ -16384,19 +16384,19 @@ window.searchData = [
   "discussion_id": "dnase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for secreted extracellular deoxyribonuclease (e.g. Nuc, EndA) phosphodiester cleavage and oligonucleotide products before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "DNase activity",
   "source_id": "traitmech:000138",
   "source_file": "dnase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#dnase_nuca_hydrolysis"
   ],
-  "rationale": "The current record carries two general DNase agar-screening snippets (DOI:10.3389/fmicb.2019.00969, DOI:10.22207/JPAM.14.1.44) without specific nuclease enzyme or catalytic product quotes.",
+  "rationale": "The historical source gap is addressed for a representative Serratia route with primary biochemical, product-text and versioned protein evidence. This does not establish every microbial nuclease mechanism or a strain-matched protein for the Bacillus example.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.3389/fmicb.2019.00969"
+   "DOI:10.1016/S0021-9258(18)63649-X"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/dnase_activity.html#dnase-activity-causal-graph-source-gap"
