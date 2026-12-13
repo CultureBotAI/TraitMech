@@ -14020,15 +14020,17 @@ window.searchData = [
  },
  {
   "discussion_id": "stress-resistance-memory-evidence-limits",
-  "prompt": "Resolve natural strain provenance and assay-specific mechanisms before extending this draft.",
+  "prompt": "Resolve other causal mechanisms and precise inheritance steps.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "memory of acquired stress resistance",
   "source_id": "traitmech:000712",
   "source_file": "acquired_stress_resistance_memory.yaml",
-  "attaches_to": [],
-  "rationale": "Neither a uniform species-wide phenotype nor a shared molecular mechanism is established. Laboratory backgrounds and engineered reporters remain qualified evidence, not natural canonical taxa. No causal graph, exact synonym or external equivalence is asserted. MED/Crossref and visible publisher notice checks on 2026-10-12 exposed no linked correction or retraction for the retained sources; this bounded check does not prove notice absence. Guan's Crossref has-review relation is not a correction or independent experiment. The publisher HTML was directly retrieved through its public redirect after other endpoints failed. Source access limits and section-specific assay descriptions are retained rather than silently harmonized.",
+  "attaches_to": [
+   "causal_graphs#stress_memory_ctt1_persistence"
+  ],
+  "rationale": "A conditional Ctt1 graph and qualified BY4741 laboratory example are supported. Protein production, abundance, catalase function, division-associated dilution and retained protection remain distinct, with composite-inference limits on partition and detoxification during memory. Berry initial acquired resistance is not the Guan post-removal persistence assay; heat/DTT and bacterial aggregates need their own mechanisms. Chaperone enrichment in the bacterial study does not establish direct memory-specific causality. Direct native Ctt1 partition, selective degradation, absolute threshold and natural-strain provenance remain unresolved. Broader October ontology/notice checks remain historical; current DOI-keyed web searches did not establish a linked notice, but are not comprehensive surveillance. Source-specific genotype, dose, timing and denominator discrepancies are retained. Definition, parent and PROPOSED status remain unchanged.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
