@@ -14812,7 +14812,7 @@ window.searchData = [
  },
  {
   "discussion_id": "arginine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for aminopeptidase B (EC 3.4.11.6) catalysis and physiological peptide cleavage in the exemplar taxon before constructing causal_graphs.",
+  "prompt": "Maintain a source-backed representative reporter-hydrolysis branch while separating native diagnostic phenotypes.",
   "kind": "KNOWLEDGE_GAP",
   "status": "RESOLVED",
   "is_gap": "Knowledge gap",
@@ -14822,18 +14822,18 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#arginine_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.4.11.6 reaction snippet with two multi-enzyme diagnostic profile lists (DOI:10.3389/fgene.2023.1240581, DOI:10.1099/ijsem.0.006017), leaving only one mechanistic quote.",
+  "rationale": "Primary purified E. coli PepN results now support the exact arginyl AMC branch. Reporter identity and balanced net chemistry are explicit; diagnostic positivity alone does not identify a causal enzyme.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/4/11/6.html"
+   "DOI:10.1099/mic.0.26518-0"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/arginine_arylamidase_activity.html#arginine-arylamidase-activity-causal-graph-source-gap"
  },
  {
   "discussion_id": "arginine-arylamidase-activity-protein-example-gap",
-  "prompt": "Add strain-matched UniProtKB protein_examples for Lactococcus lactis subsp. cremoris MG1363 aminopeptidase C PepC (UniProtKB:Q48677) or Escherichia coli K-12 aminopeptidase B PepB (UniProtKB:P37095) so arginine_arylamidase_hydrolysis_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
+  "prompt": "Maintain the characterized PepN reference without reassigning unrelated PepA or PepB proteins.",
   "kind": "CURATION_TODO",
   "status": "RESOLVED",
   "is_gap": "Other discussion",
@@ -14843,11 +14843,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#arginine_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.4.11.6, DOI:10.3389/fgene.2023.1240581) establishes N-terminal L-arginine and L-lysine release from oligopeptides and arylamides and positive L-arginine arylamidase activity in Helicobacter zhangjianzhongii (NCBITaxon:2974574), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Native P04825 entry218/sequence2 links Chandu2003 through GO evidence. The current reference and the historical DH5alpha/pBM15 preparation remain distinct; structural amino-acid binding alone is not an exact reporter-turnover assay.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.3389/fgene.2023.1240581"
+   "DOI:10.1099/mic.0.26518-0"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/arginine_arylamidase_activity.html#arginine-arylamidase-activity-protein-example-gap"
