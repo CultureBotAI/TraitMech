@@ -18246,7 +18246,7 @@ window.searchData = [
   "source_id": "traitmech:000174",
   "source_file": "naphthol_as_bi_phosphohydrolase_activity.yaml",
   "attaches_to": [],
-  "rationale": "GO:0016791 covers broad phosphatase activity at molecular-function scope, and no live GO class provides an exact naphthol-AS-BI-phosphate-specific phosphohydrolase production phenotype at organism-level scope.",
+  "rationale": "An exact organism-level external ontology match remains unresolved. A broad phosphatase molecular function does not establish this reporter specificity or the corresponding cellular enzyme-production phenotype; no exhaustive live-ontology absence is claimed.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -18255,7 +18255,7 @@ window.searchData = [
  },
  {
   "discussion_id": "naphthol-as-bi-phosphohydrolase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for the phosphohydrolase enzyme catalyzing naphthol-AS-BI-phosphate hydrolysis and its physiological substrate before constructing causal_graphs.",
+  "prompt": "Identify a microbial protein directly responsible for authenticated Naphthol-AS-BI-phosphate hydrolysis and verify the supported reaction products before adding a causal graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -18265,11 +18265,12 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The current record carries two API ZYM diagnostic substrate/panel snippets (DOI:10.14202/vetworld.2024.143-149, DOI:10.1128/JCM.43.8.3713-3717.2005) without catalytic product or enzyme-identity quotes.",
+  "rationale": "The inspected primary sources establish exact named-reporter assay conditions and positive microbial isolates, without assigning a sequence-defined catalytic protein or directly identifying reaction products. Broad acid/alkaline-phosphatase functions, mammalian reporter experiments, 2-naphthyl phosphate, p-nitrophenyl phosphate and AS-BI glucuronide hydrolysis do not establish this exact microbial mechanism. The earlier requirement for a native physiological substrate was overbroad: a supported synthetic-reporter mechanism can be curated on its own, while native substrate, localization, regulation and physiological benefit require separate evidence. This is a bounded unresolved source gap, not proof that no microbial enzyme can be identified.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 2,
   "evidence_refs": [
-   "DOI:10.14202/vetworld.2024.143-149"
+   "DOI:10.14202/vetworld.2024.143-149",
+   "DOI:10.1128/JCM.43.8.3713-3717.2005"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/naphthol_as_bi_phosphohydrolase_activity.html#naphthol-as-bi-phosphohydrolase-activity-causal-graph-source-gap"
