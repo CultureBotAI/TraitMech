@@ -16552,15 +16552,17 @@ window.searchData = [
  },
  {
   "discussion_id": "transcriptional-memory-evidence-limits",
-  "prompt": "Resolve strain provenance and assay-specific mechanisms before extending this draft.",
+  "prompt": "Resolve additional assay mechanisms and precise inheritance chemistry.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "enhanced transcriptional reactivation memory",
   "source_id": "traitmech:000713",
   "source_file": "enhanced_transcriptional_reactivation_memory.yaml",
-  "attaches_to": [],
-  "rationale": "Sump and Guan report different laboratory assays, not independent replication of the same experiment. Laboratory and engineered yeast backgrounds are qualified evidence, not natural canonical taxa. Sump's retrieved v2 strain table has a CHO1 DBY1428 figure locator and an HTA1-mCherry versus Methods Pho88 description discrepancy; no strain-wide extrapolation follows. Selected publisher and XML text agrees after normalization, not complete byte-level version equivalence. Publisher figure images were inspected at limited resolution, without numerical reanalysis. Bounded publisher, qualified MED and Crossref checks on 2026-10-12 exposed no linked correction or retraction; this does not prove notice absence. No causal graph, exact synonym, external equivalence or species-wide phenotype is asserted. Source access challenges and caption discrepancies are retained in the source-verification sidecar.",
+  "attaches_to": [
+   "causal_graphs#transcriptional_memory_ino1_chromatin_poising"
+  ],
+  "rationale": "One conditional INO1 chromatin/poising graph and qualified engineered ADY40 example are supported. Establishment, maintenance, polymerase occupancy and later transcript response remain distinct. Mark persistence after Sfl1 loss does not preserve every memory feature. Direct reader-writer copying, exact kinase substrate, Nup100-COMPASS binding and Guan stress-response mechanisms remain unresolved. The native v2 strain table was fully read and rendered: Figure5 clone mapping, duplicated JMY049 rows, DBY1428 reporter/figure conflicts and several panel locators remain inconsistent. Do not reconstruct missing genotype details or infer a precise ADY40 lineage. Native PDF authorship/date differs from some discovery metadata without a verified explanation. Bounded current DOI-keyed searches did not establish a linked notice but are not exhaustive surveillance; older XML/publisher comparisons and supplement inspections remain historical. Definition, conservative phenotype parent and PROPOSED status remain unchanged.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
