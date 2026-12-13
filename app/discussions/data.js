@@ -15337,7 +15337,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_glucosidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one EC 3.2.1.21 definition snippet (DOI:10.1007/s13205-015-0328-z) with two API ZYM diagnostic survey snippets (DOI:10.2323/jgam.60.59, DOI:10.3390/microorganisms12040776), leaving only one mechanistic quote.",
+  "rationale": "The original gap arose from a review-level definition and two strain-level API ZYM observations. PMID:37736388 now supplies primary BglX aryl-glucoside evidence. Cellobiose activity is not established by that study, and glucose release from pNPGlc is chemically inferred rather than independently measured. The original resolution is retained as historical provenance.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -15358,7 +15358,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_glucosidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.21, DOI:10.1007/s13205-015-0328-z, DOI:10.2323/jgam.60.59) establishes beta-glucosidase hydrolysis of carbohydrate glycosidic bonds to release nonreducing terminal glycosyl residues and oligosaccharides and positive beta-glucosidase activity in Flavobacterium panaciterrae (NCBITaxon:1222002), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "The Singh2016 source is a review; Jin2014 supplies an API ZYM phenotype without identifying an enzyme. Current reviewed P33363 and the K-12-derived BglX experiment in PMID:37736388 support the representative protein example, while exact assay-stock sequence identity remains unresolved. NCBIfam:NF011678 replaces the broad domain grounding. The original promotion rationale is retained only in the historical resolution and curation events.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -15366,6 +15366,25 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_glucosidase_activity.html#beta-glucosidase-activity-protein-example-gap"
+ },
+ {
+  "discussion_id": "beta-glucosidase-physiological-substrate-and-allele-gap",
+  "prompt": "Resolve the physiological substrate and exact assayed BglX allele before adding native substrate-use, growth or atomic-mechanism claims.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "beta-glucosidase activity",
+  "source_id": "traitmech:000146",
+  "source_file": "beta_glucosidase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#beta_glucosidase_hydrolysis_sketch"
+  ],
+  "rationale": "PMID:37736388 uses K-12 genomic DNA from ATCC without a reported substrain/catalog identifier and expresses BglX in BL21(DE3). P33363 is the current K-12 reference, but complete construct-to-reference identity was not independently verified. The enzyme prefers the tested galactosides, and cellobiose was negative under the disaccharide assay. Physiological substrate, direct D111/D287/E293 catalytic assignments, and endogenous growth or biofilm roles remain unresolved; model predictions and overexpression observations do not settle them.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/beta_glucosidase_activity.html#beta-glucosidase-physiological-substrate-and-allele-gap"
  },
  {
   "discussion_id": "beta-glucuronidase-activity-xref-gap",
@@ -20536,8 +20555,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1031,
- "total_knowledge_gaps": 685,
+ "total_discussions": 1032,
+ "total_knowledge_gaps": 686,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
