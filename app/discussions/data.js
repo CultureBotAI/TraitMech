@@ -15667,22 +15667,62 @@ window.searchData = [
   "discussion_id": "caseinase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for secreted extracellular caseinolytic protease identification, peptide release, and strain-matched UniProtKB protein accessions before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "caseinase activity",
+  "source_id": "traitmech:000137",
+  "source_file": "caseinase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#prtp_caseinase_mechanism"
+  ],
+  "rationale": "The current record carries two general casein-hydrolysis screening snippets (DOI:10.3389/fmicb.2018.01148, DOI:10.2174/1874285801408010025) without specific protease gene/enzyme or multi-step mechanism quotes.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1128/AEM.66.12.5134-5140.2000"
+  ],
+  "posed_by": "claude",
+  "page_url": "../../pages/traits/physiology/caseinase_activity.html#caseinase-activity-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "caseinase-rc6-protein-identity",
+  "prompt": "Identify the proteins responsible for caseinolytic activity in the RC6 fractions by direct sequence or recombinant evidence.",
+  "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "caseinase activity",
   "source_id": "traitmech:000137",
   "source_file": "caseinase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#casi_activity_phenotype"
   ],
-  "rationale": "The current record carries two general casein-hydrolysis screening snippets (DOI:10.3389/fmicb.2018.01148, DOI:10.2174/1874285801408010025) without specific protease gene/enzyme or multi-step mechanism quotes.",
+  "rationale": "The2018paper directly measures casein hydrolysis and a casein-derived peptide, but bac4240/P1 and bac3135/P2 are structural-model/docking assignments. Fraction combination is not gene-level essentiality. RC6was identified by16S similarity; no modern genomic species or exact protein-stock authentication is supplied here. The PrtP graph is an independent example and does not resolve those identities.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/caseinase_activity.html#caseinase-rc6-protein-identity"
+ },
+ {
+  "discussion_id": "caseinase-prtp-allele-and-atomic-scope",
+  "prompt": "Resolve historical PrtP allele/construct sequences and direct atomic evidence before adding specific catalytic or autoproteolysis-site steps.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "caseinase activity",
+  "source_id": "traitmech:000137",
+  "source_file": "caseinase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#casi_prtp_enzyme"
+  ],
+  "rationale": "CurrentP15292sequence2 has conflict features against the original sequence. The assay distinguishes anchored, autoproteolyzed and anchor-truncated preparations. The calcium/conformation and specific autoproteolysis-site explanations are hypotheses or secondary citations; exact peptide profiles are condition-dependent. No full sequence comparison or original figure-pixel review was performed.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.3389/fmicb.2018.01148"
+   "DOI:10.1128/AEM.66.12.5134-5140.2000"
   ],
-  "posed_by": "claude",
-  "page_url": "../../pages/traits/physiology/caseinase_activity.html#caseinase-activity-causal-graph-source-gap"
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/caseinase_activity.html#caseinase-prtp-allele-and-atomic-scope"
  },
  {
   "discussion_id": "cell-body-contraction-scope-and-parent",
@@ -20496,8 +20536,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1029,
- "total_knowledge_gaps": 683,
+ "total_discussions": 1031,
+ "total_knowledge_gaps": 685,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
