@@ -16319,15 +16319,17 @@ window.searchData = [
  },
  {
   "discussion_id": "diauxie-provenance-and-mechanism",
-  "prompt": "Ground conditional examples and taxon-specific mechanisms before adding canonical taxa or a graph.",
+  "prompt": "Resolve other nutrient-specific mechanisms and natural strain provenance.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "diauxic growth",
   "source_id": "traitmech:000704",
   "source_file": "diauxic_growth.yaml",
-  "attaches_to": [],
-  "rationale": "The studies include laboratory strains and engineered reporter derivatives. No natural canonical example is asserted without primary strain provenance and authority-resolved taxon identity. No shared universal molecular mechanism or taxon-paired protein branch is established here. Gene presence, lac-locus annotation, RpoS expression or predicted flux alone cannot establish observed diauxic growth. It is conditional on culture and nutrients, not a fixed species identity or sequence-feature trait. Qualified MED and Crossref metadata for all five sources exposed no linked correction or retraction at the 2026-10-11 check; available primary pages were also inspected. This bounded check does not guarantee absence of notices; Wang's preprint link is not a correction. Canonical examples, causal graphs and external equivalences remain unasserted rather than being inferred from these observations.",
+  "attaches_to": [
+   "causal_graphs#diauxic_growth_lac_pts"
+  ],
+  "rationale": "A representative lac/PTS graph and qualified W3110 laboratory phenotype example are now supported. The composite distinguishes direct mixed-species transport inhibition, genetic contributions, indirectly estimated inducer feedback and population growth. No common universal molecular mechanism is established for bacterial, yeast, acetate-first or nitrogen-source diauxie. Gene presence, reporter expression and model fluxes alone do not establish the phenotype. Protein accessions illustrate reviewed K12 references and are not proofs of exact historical clone identity. Natural isolate provenance, a complete molecular account of the transition and other nutrient branches remain open. The 2026-10-11 correction/retraction check is historical; no comprehensive notice audit was repeated. The definition, phenotype parent and PROPOSED mapping status remain unchanged.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
