@@ -14262,7 +14262,7 @@ window.searchData = [
  },
  {
   "discussion_id": "alanine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for alanine aminopeptidase/arylamidase catalysis and physiological peptide cleavage in the exemplar taxon before constructing causal_graphs.",
+  "prompt": "Support the representative alanyl-reporter branch while separating diagnostic positivity from native peptide physiology.",
   "kind": "KNOWLEDGE_GAP",
   "status": "RESOLVED",
   "is_gap": "Knowledge gap",
@@ -14272,18 +14272,18 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alanine_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.4.11.2 reaction snippet with a multi-enzyme API ZYM species-description list (DOI:10.1099/ijsem.0.006017), leaving only one mechanistic quote.",
+  "rationale": "The earlier sketch relied on enzyme nomenclature, a structural abstract and a species-description list without an explicit reporter input or complete net products. Primary recombinant-enzyme data and the dissertation now support a bounded reporter branch; Table 3 corrects the phenotype panel attribution to API Rapid 32A.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/4/11/2.html"
+   "DOI:10.1016/j.pep.2005.11.012"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alanine_arylamidase_activity.html#alanine-arylamidase-activity-causal-graph-source-gap"
  },
  {
   "discussion_id": "alanine-arylamidase-activity-protein-example-gap",
-  "prompt": "Add strain-matched UniProtKB protein_examples for Escherichia coli K-12 aminopeptidase N PepN (UniProtKB:P04825) so alanine_arylamidase_hydrolysis_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
+  "prompt": "Maintain the K-12 PepN reference with explicit donor, host and historical-allele boundaries.",
   "kind": "CURATION_TODO",
   "status": "RESOLVED",
   "is_gap": "Other discussion",
@@ -14293,11 +14293,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alanine_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.4.11.2, DOI:10.1099/ijsem.0.006017) establishes N-terminal amino-acid release preferentially cleaving L-alanine from peptides, amides, or arylamides and positive alanine arylamidase activity in Amygdalobacter indicium (NCBITaxon:3029272), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "The reviewed P04825 reference has W3110 genomic and original structural literature links. Golich\u2019s dissertation identifies W3110 donor DNA and BL21(DE3) expression, while the reporter assay and diagnostic-isolate phenotypes remain separate experiments.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=miami1143229893&disposition=inline"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alanine_arylamidase_activity.html#alanine-arylamidase-activity-protein-example-gap"
