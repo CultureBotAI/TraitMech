@@ -11,55 +11,82 @@ parent_traits:
 evidence:
 - reference: DOI:10.14202/vetworld.2024.143-149
   snippet: Cystine arylamidase 7.5 L-cystyl-2-naphthylamide
-  notes: Ludfiani et al. list L-cystyl-2-naphthylamide as the API ZYM cystine arylamidase
-    substrate, grounding the organism-level phenotype as an arylamide-hydrolyzing
-    enzyme activity.
+  notes: Ludfiani et al., Table 1, name the API ZYM reagent and pH. Publisher-derived
+    text was inspected; the original PDF and page pixels were unavailable. This supports
+    the diagnostic enzyme-activity phenotype, without an exact chemical registry mapping,
+    purified enzyme identity or EC 3.4.11.3 assignment.
 - reference: DOI:10.3389/fmicb.2022.1034816
-  snippet: Positive alkaline phosphatase, cystine arylamidase, esterase(C4), esterase
-    lipase(C8), leucine arylamidase, naphthol-AS-B1-phosphohydrolase, valine arylamidase
-  notes: Jiang et al. detected cystine arylamidase in the Geminicoccus harenae type
-    strain with the API ZYM enzyme activity panel.
+  snippet: Positive alkaline phosphatase, cystine arylamidase
+  notes: Jiang et al., native Table 1 and G. harenae species description, report CPCC
+    101083 positive in API ZYM. Table 1 also reports CPCC 101082 positive and G. roseus
+    DSM 18922 negative. The later corrigendum corrects the G. harenae KCTC alias;
+    diagnostic positivity does not identify its causal aminopeptidase.
 - reference: DOI:10.2323/jgam.60.59
-  snippet: In API ZYM, activities are positive for alkaline phosphatase, esterase
-    (C4), leucine arylamidase, valine arylamidase, cystine arylamidase
-  notes: An et al. reported cystine arylamidase among positive API ZYM activities
-    for the Flavobacterium panaciterrae DCY69T type strain.
+  snippet: leucine arylamidase, valine arylamidase, cystine arylamidase
+  notes: Jin et al., Table 1 footnote and species description, report F. panaciterrae
+    DCY69 positive in API ZYM. The original PDF pages were inspected for this wording.
+    Corrects the previous An et al. attribution. Missing glyph mappings affecting
+    other symbols and quantitative ranges were not interpreted.
+- reference: DOI:10.1128/AEM.01460-06
+  snippet: including the oxidized form of cysteine-pNA, cystinyl-pNA
+  notes: Arima et al. directly measured purified recombinant wild-type Streptomyces
+    septatus TH-2 SSAP turnover of an oxidized cysteinyl reporter, with p-nitroaniline
+    release at pH 6 and 37 C. The publisher-derived text distinguishes wild-type from
+    engineered variants. This is a mechanistic lead for a separate reporter assay,
+    not a gene assignment to the diagnostic exemplars or proof that the API naphthylamide
+    is identical.
 canonical_examples:
 - taxon_id: NCBITaxon:2498453
   taxon_label: Geminicoccus harenae
-  note: Jiang et al. reported Geminicoccus harenae as positive for cystine arylamidase
-    in the API ZYM enzyme activity panel.
-  reference: DOI:10.3389/fmicb.2022.1034816
+  note: Geminicoccus harenae CPCC 101083 (= NBRC 113514 = KCTC 62854) is positive
+    for cystine arylamidase in the corrected species description. The original 2022
+    Table 1 independently reports positivity; the 2023 corrigendum corrects the KCTC
+    alias. No causal enzyme allele is assigned.
+  reference: DOI:10.3389/fmicb.2023.1285950
 discussions:
 - discussion_id: cystine-arylamidase-activity-xref-gap
   prompt: Resolve an exact external ontology class for cystine arylamidase activity
     before adding a TraitRecord xref.
   kind: CURATION_TODO
   status: OPEN
-  rationale: GO:0004177 covers aminopeptidase activity at molecular-function scope
-    and no live GO class provides an exact residue-specific cystine arylamidase production
-    phenotype at organism-level scope.
+  rationale: GO:0004177 denotes a broad aminopeptidase molecular function rather than
+    an exact cellular cystine-arylamidase-production phenotype. An exact organism-level
+    external class remains unresolved in this record.
   posed_by: codex
   posed_date: '2026-09-11'
 - discussion_id: cystine-arylamidase-activity-causal-graph-source-gap
-  prompt: Add primary microbial literature evidence for cystinyl aminopeptidase/arylamidase
-    (EC 3.4.11.3) catalysis in the exemplar taxon before constructing causal_graphs.
+  prompt: Resolve an eligible exact microbial protein example and the reporter-chemistry
+    boundary before adding a representative cystine-arylamide causal graph.
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
   - causal_graphs
-  rationale: The current record pairs one IUBMB EC 3.4.11.3 reaction snippet with
-    two multi-enzyme API ZYM diagnostic lists, leaving only one mechanistic quote.
+  rationale: Direct microbial substrate-turnover evidence is available for recombinant
+    S. septatus TH-2 SSAP in Arima et al. 2006. The current native Q75V72 entry (unreviewed,
+    entry 46/sequence 1) has neither a proteome nor an experimental PDB cross-reference
+    and reports evidence inferred from homology, so it does not meet the maintained
+    unreviewed-example route. A predicted model or S. griseus ortholog is not a substitute.
+    The cystinyl p-nitroanilide assay and API ZYM naphthylamide are distinct representations;
+    complete cleavage of both disulfide-linked arms and exact product stoichiometry
+    remain unverified. The previous claim that the cited API reagent list supplied
+    an IUBMB EC 3.4.11.3 reaction was incorrect. This bounded review does not establish
+    absence of an eligible enzyme elsewhere.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.14202/vetworld.2024.143-149
+  - reference: DOI:10.1128/AEM.01460-06
     supports: PARTIAL
-    snippet: Cystine arylamidase 7.5 L-cystyl-2-naphthylamide
-    explanation: Existing record-level evidence supports the trait definition and
-      diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme
-      quotes and strain-matched UniProtKB protein accessions needed for a connected
-      causal graph.
+    snippet: For cystinyl-pNA hydrolysis, an assay was performed at pH 6.0
+    explanation: Primary publisher-derived Methods and Tables 1–3 support wild-type
+      SSAP reporter turnover. Enhanced mutant constants are not assigned to wild type.
+      Protein registry eligibility, exact diagnostic-substrate mapping and complete
+      chemical products are separate unresolved requirements; the graph remains absent.
+  - reference: DOI:10.3389/fmicb.2023.1285950
+    supports: PARTIAL
+    snippet: The type strain CPCC 101083 T (=NBRC 113514 T =KCTC 62854 T )
+    explanation: The complete native corrigendum supports the corrected canonical
+      strain and retains cystine-arylamidase positivity, without naming its catalytic
+      protein.
 curation_history:
 - timestamp: '2026-09-11T19:19:57Z'
   curator: codex
@@ -73,4 +100,23 @@ curation_history:
   action: RECORD_MECHANISM_KNOWLEDGE_GAP
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (cystine-arylamidase-activity-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
+  llm_assisted: true
+- timestamp: '2026-12-13T09:53:52Z'
+  curator: codex
+  action: CLARIFY_CYSTINE_ARYLAMIDASE_EVIDENCE_GAP
+  changes: Correct the Flavobacterium source attribution to Jin et al. and clarify
+    the API ZYM assay evidence. Retain the G. harenae phenotype with the corrected
+    CPCC 101083/NBRC 113514/KCTC 62854 identity. Replace the incorrect IUBMB EC 3.4.11.3
+    reaction claim with the directly observed recombinant S. septatus TH-2 SSAP cystinyl
+    reporter turnover and its actual unresolved boundaries. Current unreviewed Q75V72
+    entry 46/sequence 1 lacks a qualifying proteome or experimental PDB link and reports
+    homology-level protein existence. Preserve the distinction between the diagnostic
+    naphthylamide reagent and oxidized cystinyl p-nitroanilide; complete disulfide-linked
+    substrate/product stoichiometry is unverified. No mechanistic graph or proxy ortholog
+    is added. Narrow the ontology gap to the broad molecular-function versus cellular
+    phenotype distinction. Twelve selected objects, ten native originals and two explicit
+    derived extractions, and six short evidence occurrences are verified locally.
+    Six new sources and six reused sources remain pending Drive publication. Preserve
+    identifier, definition/source, parent and PROPOSED disposition. No paid research,
+    independent sign-off or status promotion.
   llm_assisted: true

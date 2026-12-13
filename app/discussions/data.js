@@ -16131,7 +16131,7 @@ window.searchData = [
   "source_id": "traitmech:000147",
   "source_file": "cystine_arylamidase_activity.yaml",
   "attaches_to": [],
-  "rationale": "GO:0004177 covers aminopeptidase activity at molecular-function scope and no live GO class provides an exact residue-specific cystine arylamidase production phenotype at organism-level scope.",
+  "rationale": "GO:0004177 denotes a broad aminopeptidase molecular function rather than an exact cellular cystine-arylamidase-production phenotype. An exact organism-level external class remains unresolved in this record.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -16140,7 +16140,7 @@ window.searchData = [
  },
  {
   "discussion_id": "cystine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for cystinyl aminopeptidase/arylamidase (EC 3.4.11.3) catalysis in the exemplar taxon before constructing causal_graphs.",
+  "prompt": "Resolve an eligible exact microbial protein example and the reporter-chemistry boundary before adding a representative cystine-arylamide causal graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16150,11 +16150,12 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.4.11.3 reaction snippet with two multi-enzyme API ZYM diagnostic lists, leaving only one mechanistic quote.",
+  "rationale": "Direct microbial substrate-turnover evidence is available for recombinant S. septatus TH-2 SSAP in Arima et al. 2006. The current native Q75V72 entry (unreviewed, entry 46/sequence 1) has neither a proteome nor an experimental PDB cross-reference and reports evidence inferred from homology, so it does not meet the maintained unreviewed-example route. A predicted model or S. griseus ortholog is not a substitute. The cystinyl p-nitroanilide assay and API ZYM naphthylamide are distinct representations; complete cleavage of both disulfide-linked arms and exact product stoichiometry remain unverified. The previous claim that the cited API reagent list supplied an IUBMB EC 3.4.11.3 reaction was incorrect. This bounded review does not establish absence of an eligible enzyme elsewhere.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 2,
   "evidence_refs": [
-   "DOI:10.14202/vetworld.2024.143-149"
+   "DOI:10.1128/AEM.01460-06",
+   "DOI:10.3389/fmicb.2023.1285950"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/cystine_arylamidase_activity.html#cystine-arylamidase-activity-causal-graph-source-gap"
