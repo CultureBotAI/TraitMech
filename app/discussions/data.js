@@ -17435,21 +17435,21 @@ window.searchData = [
  },
  {
   "discussion_id": "histidine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for histidyl aminopeptidase/arylamidase catalysis and substrate cleavage before constructing causal_graphs.",
+  "prompt": "Maintain the source-backed representative reporter-hydrolysis branch and its experimental limits.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "histidine arylamidase activity",
   "source_id": "traitmech:000171",
   "source_file": "histidine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#histidine_arylamidase_anapa_hydrolysis"
   ],
-  "rationale": "The current record carries diagnostic enzyme-panel survey snippets without verbatim catalytic reaction or multi-step mechanism quotes.",
+  "rationale": "Primary purified microbial aminopeptidase assays now support the reported His-pNA branch. Current protein identity, measured reporter release and inferred net coproducts remain distinct from diagnostic positivity.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1007/s10068-020-00813-8"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/histidine_arylamidase_activity.html#histidine-arylamidase-activity-causal-graph-source-gap"
