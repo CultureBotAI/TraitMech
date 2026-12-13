@@ -16072,15 +16072,17 @@ window.searchData = [
  },
  {
   "discussion_id": "outer-membrane-exchange-strain-and-mechanism-grounding",
-  "prompt": "Ground strain-specific transfer machinery beyond sequence predictions.",
+  "prompt": "Resolve remaining fusion and strain-specific extensions of the TraAB mechanism.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "contact-dependent outer membrane exchange",
   "source_id": "traitmech:000650",
   "source_file": "contact_dependent_outer_membrane_exchange.yaml",
-  "attaches_to": [],
-  "rationale": "TraA/TraB dependence and live material transfer are supported, but no accession-resolved universal fusogen pathway is asserted. Before adding causal graphs, resolve protein accessions, inspect remaining supplements and distinguish measured transfer, binding and fusion-model steps. PA14/MYXO-CTERM/OmpA-like sequence features or a traAB annotation alone do not establish the phenotype. Reporter-bearing and deletion strains remain qualified evidence, not unqualified natural exemplars. Natural provenance and direct positive transfer evidence must be paired before adding canonical examples; the 2019 negative kin-discrimination result cannot supply that positive anchor. These are outstanding grounding tasks, not a claim that no mechanism is known.",
+  "attaches_to": [
+   "causal_graphs#outer_membrane_exchange_traab_recognition"
+  ],
+  "rationale": "Native DK1622 TraA/TraB references, primary locus assignments, strain tables and allele-specific recognition support the representative graph. A condition-qualified DK1622 canonical example is supported by native Table S1 and the directly inspected positive recognition matrix; it is explicitly a wild-type laboratory strain. New natural-isolate examples still need separately resolved taxa and direct-positive endpoints. Remaining gaps include purified fusion mechanism, adhesin stoichiometry, the indirect motility requirement and sequence-resolved DZ2/HW-1 examples. Narrow tubes, slime trails and ecological antagonism do not substitute for direct transfer evidence. Other supplement pixels, movies and raw data remain uninspected.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
