@@ -17112,7 +17112,7 @@ window.searchData = [
   "source_id": "traitmech:000173",
   "source_file": "glutamyl_glutamic_acid_arylamidase_activity.yaml",
   "attaches_to": [],
-  "rationale": "GO:0016805 covers broad dipeptidase activity at molecular-function scope, and no live GO class provides an exact glutamyl-glutamic-acid-specific arylamidase production phenotype at organism-level scope.",
+  "rationale": "An exact organism-level ontology match remains unresolved. A broad peptide-hydrolysis molecular function does not establish this reporter specificity, its inter-residue linkage or whether cleavage is direct or sequential.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17121,7 +17121,7 @@ window.searchData = [
  },
  {
   "discussion_id": "glutamyl-glutamic-acid-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for glutamyl aminopeptidase (EC 3.4.11.7) catalysis and N-terminal dicarboxylic amino-acid cleavage before constructing causal_graphs.",
+  "prompt": "Identify a microbial protein directly responsible for cleavage of an authenticated glutamyl-glutamic-acid arylamide before adding a causal graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -17131,11 +17131,12 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The current record carries two diagnostic enzyme-panel survey snippets (DOI:10.1099/ijsem.0.006017, DOI:10.1099/ijs.0.63642-0) without verbatim catalytic reaction or enzyme-mechanism quotes.",
+  "rationale": "Source-backed diagnostic positivity and a named historical Glu-Glu naphthylamide assay are available. The inspected sources do not assign a purified enzyme, gene or sequence to this exact reporter or distinguish single-step dipeptide removal from sequential cleavage. The earlier EC 3.4.11.7 glutamyl-aminopeptidase suggestion was not established for this dipeptidyl reporter. Free Glu-Glu dipeptidase activity, broad acidic-residue specificity, and experiments with other reporters do not close that gap. Inter-residue alpha versus gamma linkage is not authenticated by the selected historical reagent name. This is a bounded evidence limitation, not a claim that a mechanism cannot exist.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 2,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1007/BF00429320",
+   "DOI:10.1099/ijs.0.63642-0"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/glutamyl_glutamic_acid_arylamidase_activity.html#glutamyl-glutamic-acid-arylamidase-activity-causal-graph-source-gap"
