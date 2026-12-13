@@ -11866,18 +11866,24 @@ window.searchData = [
  },
  {
   "discussion_id": "adhesive-column-strains-and-mechanism",
-  "prompt": "Resolve natural strain provenance and column-specific mechanisms.",
+  "prompt": "Resolve column-specific molecular causation and remaining YMF strain provenance.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal adhesive-column trap formation",
   "source_id": "traitmech:000681",
   "source_file": "fungal_adhesive_column_trap_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Live NCBI https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=taxonomy&id=47266 resolves Dactylellina cionopaga at species rank, with Monacrosporium cionopagum and Dactylella cionopaga synonyms. It does not identify YMF1.01472 as a strain accession or establish its origin. The 2020 paper's cionopagum spelling and experimental strain must be reconciled before a canonical example is added; do not conflate strains across these papers. Formation, adhesion, capture, penetration and digestion are separate endpoints; formation alone does not guarantee capture in every condition. Protein-resolved causal graphs require column-specific perturbation/complementation evidence and taxon-paired accessions. Sequence features and expression correlations are not validated phenotype predictors. No mechanism is transferred from nets, knobs or rings; mechanism is deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs"
+  ],
+  "rationale": "Fresh NCBI taxon 47266 resolves Dactylellina cionopaga at species rank and retains Monacrosporium cionopagum and Dactylella cionopaga synonyms. The 2012 AS3.6776 (SQ27-3) soil-isolate example is now explicitly supported, but it is not equated to the 2020 YMF1.00569 or 2016 YMF1.01472 stock. Full Su2016 Methods establish a reported culture-collection context for YMF1.01472, not its isolation origin. Snodprot is a specific sequence-defined lead: current unreviewed UniProt G3FEJ1 (143 residues, entry 22/sequence 1) links AS3.6776, JF699730/AEN99945.1 and the 2012 paper. Current automatic signal-peptide prediction spans residues 1-19 whereas the paper predicted 17; neither is a measured cleavage site. Its temporal expression, fixed-sample localization and recombinant effects on nematode behavior do not establish fungal column formation. There is no column-specific Snodprot deletion/rescue or direct receptor interaction in the inspected paper; its proposed neuronal targets are hypotheses. Ji2020 adhesion-gene expansion and upregulation are correlations, with the cited perturbation performed in a network-former. Ammonia induction provides environmental-response evidence but no column-specific molecular sensor or signaling chain. Formation, adhesion, capture, penetration and digestion remain separate. A qualified natural phenotype example and an exact protein-reference lead do not close the graph gap; no mechanism is transferred from nets, knobs or rings and no generic placeholder is added. This is a bounded unresolved gap, not an assertion that no relevant mechanism exists anywhere.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1271/bbb.120173",
+   "DOI:10.1111/lam.12557",
+   "DOI:10.1016/j.isci.2020.101057"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_adhesive_column_trap_formation.html#adhesive-column-strains-and-mechanism"
  },
