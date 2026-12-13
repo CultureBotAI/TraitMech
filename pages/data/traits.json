@@ -254056,21 +254056,27 @@
     "evidence": [
       {
         "reference": "DOI:10.2147/IDR.S365254",
-        "snippet": "all tested isolates were positive for lecithinase reaction and showed opaque zone around colonies on egg yolk agar",
-        "notes": "Algammal et al. used an egg-yolk agar lecithinase reaction to phenotype Bacillus cereus isolates."
+        "snippet": "all tested isolates were positive for lecithinase reaction",
+        "notes": "Selected full-text Methods, Results, Table 3 and Discussion support an egg-yolk precipitation phenotype in all 60 cultured B. cereus isolates. pc-plc PCR was positive in 30 of 60 isolates; assay-negative PCR does not prove gene absence, and assay-positive PCR does not identify the exact P09598 allele. These are isolate counts, distinct from fish-sampling denominators. No whole-genome or PLC sequence authentication follows from the reported partial gyrB sequence."
       },
       {
         "reference": "DOI:10.1128/jb.81.6.939-945.1961",
         "snippet": "egg yolk were used for the demonstration of lecithinase activity",
-        "notes": "Esselmann and Liu surveyed lecithinase production by Gram-negative bacteria on egg-yolk agar."
+        "notes": "The complete original seven-page scanned paper was inspected. Esselmann and Liu compared lecithinase detection in Gram-negative bacteria across agar, broth and crude extracts. Acid-soluble phosphorus and free-choline readouts do not uniquely identify the PLC cleavage products. Agar-negative Pseudomonas aeruginosa could yield active extracts; medium and enzyme preparation affect the phenotype. The proposed staged breakdown and lipase explanations are hypotheses."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1396",
         "taxon_label": "Bacillus cereus",
-        "note": "Bacillus cereus isolates from diseased Mugil seheli were positive for lecithinase reaction on egg-yolk agar.",
+        "note": "The study reports an egg-yolk lecithinase reaction for all 60 cultured B. cereus isolates from diseased Mugil seheli; pc-plc PCR was positive for 30 of 60. This supports the reported cellular phenotype without assigning every isolate to a particular enzyme or exact allele. Partial gyrB sequencing of one isolate is not PLC or whole-genome authentication.",
         "reference": "DOI:10.2147/IDR.S365254"
+      },
+      {
+        "taxon_id": "NCBITaxon:1396",
+        "taxon_label": "Bacillus cereus",
+        "reference": "DOI:10.1111/j.1432-1033.1977.tb11828.x",
+        "note": "Purified phospholipase C from the culture supernatant of ATCC 10987 strain AB-1 hydrolyzed phosphatidylcholine. This directly supports extracellular enzyme production and a biochemical route. Its reported historical size, composition and N-terminal position-2 assignment differ from the current P09598 reference; exact full-sequence equivalence is not assumed."
       }
     ],
     "discussions": [
@@ -254087,21 +254093,23 @@
         "discussion_id": "lecithinase-activity-causal-graph-source-gap",
         "prompt": "Add primary microbial literature evidence for phospholipase C (Plc, EC 3.1.4.3) phosphatidylcholine cleavage to 1,2-diacylglycerol and phosphocholine before constructing causal_graphs.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#lecithinase_pc_plc_hydrolysis"
         ],
-        "rationale": "The current record carries two egg-yolk/lecithinase diagnostic assay snippets (DOI:10.2147/IDR.S365254, DOI:10.1128/jb.81.6.939-945.1961) without distinct phospholipid cleavage product quotes.",
+        "rationale": "Selected original microbial biochemical evidence and primary structural, kinetic and sequence abstracts support a representative PC-PLC mechanism with a separately versioned current protein example. Original scans clarify the assay boundary; the exact organism-level ontology equivalence remains open.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "DOI:10.2147/IDR.S365254",
-            "supports": "PARTIAL",
-            "snippet": "all tested isolates were positive for lecithinase reaction and showed opaque zone around colonies on egg yolk agar",
-            "explanation": "Existing record-level evidence supports the trait definition and diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme quotes and strain-matched UniProtKB protein accessions needed for a connected causal graph."
+            "reference": "DOI:10.1021/bi9821216",
+            "supports": "SUPPORT",
+            "snippet": "phosphodiester bond",
+            "explanation": "The primary kinetic abstract links phospholipid phosphodiester hydrolysis with phosphorylcholine and diacylglycerol products. The catalytic sequence is a proposed model; current reference chemistry supplies ionic and stereochemical conventions."
           }
-        ]
+        ],
+        "resolved_date": "2026-12-13",
+        "resolution_note": "Added nine nodes and eight evidence-backed relationships: protein-domain identity, exact molecular function, two net inputs, three net outputs, bound zinc and cellular phenotype. Preserved identifier, definition, parent, synonyms, PROPOSED status and the organism-level external-xref gap. Kept historical protein discrepancies, assay/PCR distinctions and abstract-only evidence limits explicit; no all-isolate allele assignment or host-damage edge was added."
       }
     ],
     "curation_history": [
@@ -254118,6 +254126,230 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (lecithinase-activity-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-13T07:55:52Z",
+        "curator": "codex",
+        "action": "CURATE_LECITHINASE_PC_PLC_HYDROLYSIS",
+        "changes": "Add a representative bacterial PC-preferring phospholipase C graph with nine nodes and eight evidence-backed relationships. Separate the InterPro zinc-dependent PLC domain, GO molecular function and cellular enzyme-production phenotype. Represent phosphatidylcholine and net water inputs, diacylglycerol, phosphocholine anion and net hydron outputs, and bound zinc as an interaction rather than consumed substrate. Preserve the distinction between direct purified-enzyme assays, primary sequence/structural/kinetic abstracts, native database identities and egg-yolk/PCR endpoints. Add reviewed P09598 entry 151/sequence 1, taxon 1396, without inventing a proteome or strain assignment. Retain historical precursor, mature-sequence and size discrepancies; Asp55 activation and product-release order remain proposed models. All ten pages of the 1977 PDF and seven original 1961 scanned pages were inspected; selected 2022 XML sections and three primary abstracts supply further scoped evidence. Twenty-three native source objects and thirteen exact evidence occurrences verify locally; Drive publication remains pending. Preserve definition, identifier, parent, synonyms, PROPOSED disposition and organism-level external-xref gap. No paid research, independent sign-off, host-damage edge or status promotion.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "lecithinase_pc_plc_hydrolysis",
+        "title": "Representative bacterial phosphatidylcholine phospholipase C hydrolysis",
+        "description": "A zinc-associated bacterial PLC domain and its molecular function connect phosphatidylcholine hydrolysis to diacylglycerol and phosphocholine products and the cellular lecithinase phenotype.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Representative B. cereus PC-preferring PLC route. The 1977 purified native enzyme, 1988 sequence-paper abstract, 1993 inhibitor-analog structure abstract, 1999 kinetic abstract and current P09598 metadata provide distinct evidence tiers; historical preparations and fish isolates are not assumed to have one exact sequence. Water and hydron are net chemistry, and the sn-specific product representation comes from the reference reaction rather than the old DL-substrate assay. Zinc binding is separate from chemical consumption. Asp55 water activation and release order are proposed mechanisms, not observed elementary intermediates. Egg-yolk precipitation and crude phosphorus/choline readouts do not uniquely identify this enzyme or its direct products. No prevalence, downstream nutrient uptake, growth, host damage or universal phospholipid specificity is asserted.",
+        "nodes": [
+          {
+            "node_id": "lecithinase_zinc_plc_domain",
+            "label": "Zinc-dependent phospholipase C domain",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR001531",
+            "gene_symbols": [
+              "plc"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P09598",
+                "protein_label": "Phospholipase C",
+                "gene_symbol": "plc",
+                "taxon_id": "NCBITaxon:1396",
+                "taxon_label": "Bacillus cereus",
+                "entry_status": "REVIEWED",
+                "entry_version": 151,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-13",
+                "role": "Current reviewed 283-residue precursor, with evidence at protein level. The entry has no Proteomes cross-reference or single top-level strain assignment; no genome accession is invented. Signal 1\u201324, propeptide 25\u201338 and mature chain 39\u2013283 provide the reference numbering; mature Asp55 maps to precursor Asp93. The gene-derived precursor model is described as probable in the sequence-paper abstract. Native references name SE1, VKM B-164 and IAM 1208 in distinct contexts, with IAM 1208 sequence variants. The 1977 AB-1 protein study has a historical position-2 Glu-X assignment versus current Ser and a shorter composition-based size estimate; exact identity of all historical preparations and fish isolates is not asserted.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1016/0378-1119(88)90466-0",
+                    "snippet": "mature, secreted enzyme comprises 245 aa residues",
+                    "notes": "Primary sequence-paper abstract links the gene to functional phospholipase C and reports the 245-residue mature enzyme. Only the abstract and native current protein metadata were inspected for this paper; the full sequence figure and exact cloned construct were not authenticated."
+                  },
+                  {
+                    "reference": "DOI:10.1111/j.1432-1033.1977.tb11828.x",
+                    "snippet": "amino-terminal fragment",
+                    "notes": "The complete 1977 protein paper provides direct protein-level biochemical evidence, with the historical sequence/composition discrepancies retained rather than silently equated to the current reference."
+                  }
+                ]
+              }
+            ],
+            "description": "Protein-domain identity, not a claim that InterPro classifies this entry as a whole-protein family. In current P09598 the mature enzyme contains this domain. Its characterized B. cereus representative supports the PC-preferring activity shown; the graph does not assign identical specificity to every domain-containing protein. Unchecked registry narrative is not primary mechanism evidence."
+          },
+          {
+            "node_id": "lecithinase_pc_plc_function",
+            "label": "phosphatidylcholine phospholipase C activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0034480",
+            "description": "Phosphodiester cleavage yielding diacylglycerol and phosphocholine. The primary kinetic abstract proposes Asp55-mediated water activation and a product-release order; these are an experimentally informed catalytic model, not directly imaged intermediates. The graph represents net chemistry rather than that unobserved sequence of elementary steps."
+          },
+          {
+            "node_id": "lecithinase_phosphatidylcholine",
+            "label": "phosphatidylcholine",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:57643",
+            "description": "Net-neutral phosphatidylcholine betaine class in the selected reference reaction. The 1977 study includes synthetic DL preparations and reports assay-dependent substrate preference; it does not itself establish sn stereospecificity, universal rates or exclusion of all other phospholipids."
+          },
+          {
+            "node_id": "lecithinase_water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15377",
+            "description": "Net input for phosphodiester hydrolysis. Water participation is supported by the catalytic interpretation; bulk consumption or isotope incorporation was not directly measured in the selected evidence."
+          },
+          {
+            "node_id": "lecithinase_diacyl_sn_glycerol",
+            "label": "1,2-diacyl-sn-glycerol",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:17815",
+            "description": "Neutral diacylglycerol product class in the reference reaction. The primary kinetic abstract identifies diacylglycerol; the sn-specific representation comes from the curated reaction identity, not a stereochemical measurement in the 1977 DL-substrate assays."
+          },
+          {
+            "node_id": "lecithinase_phosphocholine_anion",
+            "label": "choline phosphate(1-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:295975",
+            "description": "Phosphocholine anion in the selected reference equation. It is distinct from free choline or free inorganic phosphate, which are not the direct products of this PLC cleavage."
+          },
+          {
+            "node_id": "lecithinase_hydron",
+            "label": "hydron",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15378",
+            "description": "Net proton bookkeeping for neutral phosphatidylcholine plus water yielding neutral diacylglycerol, phosphocholine(1-) and H+. This is not a measured extracellular proton flux, membrane transport or an inference from the kinetic isotope effect alone."
+          },
+          {
+            "node_id": "lecithinase_zinc_ion",
+            "label": "zinc(2+)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:29105",
+            "description": "Bound catalytic metal represented separately from substrates and products. The 1993 inhibitor-analog complex reports three active-site Zn ions. The earlier paper cites a historical two-zinc estimate; the graph does not combine these as a single measurement or claim universal metal exclusivity."
+          },
+          {
+            "node_id": "lecithinase_activity_trait",
+            "label": "lecithinase activity",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000140",
+            "description": "A physiological enzyme-activity phenotype in which a cell produces active lecithinases that hydrolyze lecithin or phosphatidylcholine."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "lecithinase_zinc_plc_domain",
+            "predicate": "has function",
+            "predicate_id": "RO:0000085",
+            "object": "lecithinase_pc_plc_function",
+            "description": "The characterized B. cereus domain-bearing enzyme catalyzes PC phosphodiester cleavage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1977.tb11828.x",
+                "snippet": "Phospholipase C hydrolyses phosphatidylcholine",
+                "notes": "The complete primary protein study establishes purified-enzyme activity, distinct from egg-yolk diagnostic assays. This edge is scoped to the representative enzyme, not all proteins containing the domain."
+              }
+            ]
+          },
+          {
+            "subject": "lecithinase_pc_plc_function",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "lecithinase_phosphatidylcholine",
+            "description": "Phosphatidylcholine provides the glycerolipid and phosphocholine groups.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1977.tb11828.x",
+                "snippet": "phosphatidylcholine was the most rapidly",
+                "notes": "The substrate-specificity section reports this preference under the tested assay conditions. Physical presentation, buffer and substrate identity affect comparisons; no universal environmental optimum is inferred."
+              }
+            ]
+          },
+          {
+            "subject": "lecithinase_pc_plc_function",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "lecithinase_water",
+            "description": "Net phosphodiester hydrolysis uses water.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi9821216",
+                "snippet": "active site water molecule",
+                "notes": "The primary kinetic abstract proposes water activation by mature Asp55. Water as net reactant follows hydrolysis chemistry and the GO reaction definition; the proposed elementary mechanism is not treated as directly observed."
+              }
+            ]
+          },
+          {
+            "subject": "lecithinase_pc_plc_function",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "lecithinase_diacyl_sn_glycerol",
+            "description": "Cleavage yields diacylglycerol.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi9821216",
+                "snippet": "followed by diacylglycerol",
+                "notes": "The primary abstract identifies the product in its proposed catalytic cycle. The graph asserts product identity, not a directly measured release order or 1977 stereospecificity."
+              }
+            ]
+          },
+          {
+            "subject": "lecithinase_pc_plc_function",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "lecithinase_phosphocholine_anion",
+            "description": "Cleavage releases phosphocholine.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi9821216",
+                "snippet": "The phosphorylcholine product",
+                "notes": "The primary kinetic abstract names phosphorylcholine. Its anionic form is selected for charge-balanced reference chemistry; free choline or inorganic phosphate is not substituted as the direct product."
+              }
+            ]
+          },
+          {
+            "subject": "lecithinase_pc_plc_function",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "lecithinase_hydron",
+            "description": "The selected ionic-species equation includes a net proton.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi9821216",
+                "snippet": "hydrolysis of phospholipids",
+                "notes": "This is inferred reaction bookkeeping using the native GO/ChEBI species identities. The kinetic isotope-effect evidence does not by itself measure a net proton yield or establish membrane proton translocation."
+              }
+            ]
+          },
+          {
+            "subject": "lecithinase_zinc_plc_domain",
+            "predicate": "interacts with",
+            "predicate_id": "biolink:interacts_with",
+            "object": "lecithinase_zinc_ion",
+            "description": "The characterized active site coordinates zinc.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1006/jmbi.1993.1572",
+                "snippet": "three Zn ions",
+                "notes": "The primary structural abstract reports an inhibitor-analog complex with three active-site Zn ions. The bound molecule is a competitive substrate analog, not a natural substrate; its suggested attacking water remains a mechanistic interpretation. Zinc is not represented as consumed substrate."
+              }
+            ]
+          },
+          {
+            "subject": "lecithinase_pc_plc_function",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "lecithinase_activity_trait",
+            "description": "Production of active extracellular PC-PLC supports a cellular lecithinase route.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1977.tb11828.x",
+                "snippet": "purified from the culture",
+                "notes": "The complete Methods identifies culture-supernatant enzyme from B. cereus ATCC 10987 AB-1, and the biochemical results establish PC hydrolysis. This representative route does not identify the enzyme in every egg-yolk-positive isolate."
+              }
+            ]
+          }
+        ]
       }
     ]
   },

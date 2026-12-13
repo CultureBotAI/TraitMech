@@ -17712,19 +17712,19 @@ window.searchData = [
   "discussion_id": "lecithinase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for phospholipase C (Plc, EC 3.1.4.3) phosphatidylcholine cleavage to 1,2-diacylglycerol and phosphocholine before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "lecithinase activity",
   "source_id": "traitmech:000140",
   "source_file": "lecithinase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#lecithinase_pc_plc_hydrolysis"
   ],
-  "rationale": "The current record carries two egg-yolk/lecithinase diagnostic assay snippets (DOI:10.2147/IDR.S365254, DOI:10.1128/jb.81.6.939-945.1961) without distinct phospholipid cleavage product quotes.",
+  "rationale": "Selected original microbial biochemical evidence and primary structural, kinetic and sequence abstracts support a representative PC-PLC mechanism with a separately versioned current protein example. Original scans clarify the assay boundary; the exact organism-level ontology equivalence remains open.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.2147/IDR.S365254"
+   "DOI:10.1021/bi9821216"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/lecithinase_activity.html#lecithinase-activity-causal-graph-source-gap"
