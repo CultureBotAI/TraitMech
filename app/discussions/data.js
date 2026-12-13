@@ -19587,7 +19587,7 @@ window.searchData = [
  },
  {
   "discussion_id": "pyrrolidonyl-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for pyroglutamyl-peptidase I (PyrA, EC 3.4.19.3) catalysis and physiological peptide turnover in the exemplar taxon before constructing causal_graphs.",
+  "prompt": "Resolve the representative Pcp arylamide reaction while keeping diagnostic phenotype and natural peptide physiology separate.",
   "kind": "KNOWLEDGE_GAP",
   "status": "RESOLVED",
   "is_gap": "Knowledge gap",
@@ -19597,18 +19597,18 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#pyrrolidonyl_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.4.19.3 reaction snippet with a diagnostic strain-phenotyping list (DOI:10.1128/JCM.37.11.3443-3447.1999), leaving only one mechanistic quote.",
+  "rationale": "The initial graph used peptide-release nomenclature and diagnostic positivity without an explicit reporter input or complete net products. The primary purification abstract and native protein/chemical records now support a bounded representative arylamide branch; natural physiology and the diagnostic isolates\u2019 causal genes remain outside this graph.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/4/19/3.html"
+   "DOI:10.1016/0378-4347(92)80014-h"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/pyrrolidonyl_arylamidase_activity.html#pyrrolidonyl-arylamidase-activity-causal-graph-source-gap"
  },
  {
   "discussion_id": "pyrrolidonyl-arylamidase-activity-protein-example-gap",
-  "prompt": "Add strain-matched UniProtKB protein_examples for Bacillus subtilis 168 pyroglutamyl-peptidase I Pcp (UniProtKB:P46920) so pyrrolidonyl_arylamidase_hydrolysis_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
+  "prompt": "Maintain the exact B. subtilis Pcp reference and distinguish it from diagnostic-isolate gene attribution.",
   "kind": "CURATION_TODO",
   "status": "RESOLVED",
   "is_gap": "Other discussion",
@@ -19618,11 +19618,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#pyrrolidonyl_arylamidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.4.19.3, DOI:10.1128/JCM.37.11.3443-3447.1999) establishes pyroglutamyl-peptidase I hydrolytic release of an N-terminal pyroglutamyl group from a polypeptide and positive pyrrolidonyl arylamidase activity in Corynebacterium auriscanis (NCBITaxon:99807), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "P28618 is the reviewed Pcp reference linked to the B. subtilis 168 cloning study and biochemical purification paper. The historic P46920/OpuAA mis-citation was corrected previously; the diagnostic C. auriscanis paper does not assign Pcp to its isolates.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/JCM.37.11.3443-3447.1999"
+   "DOI:10.1016/0014-5793(92)80656-2"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/pyrrolidonyl_arylamidase_activity.html#pyrrolidonyl-arylamidase-activity-protein-example-gap"
