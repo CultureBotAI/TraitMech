@@ -20521,19 +20521,19 @@ window.searchData = [
   "discussion_id": "valine-arylamidase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for valyl aminopeptidase/arylamidase catalysis and substrate cleavage before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "valine arylamidase activity",
   "source_id": "traitmech:000144",
   "source_file": "valine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#valine_arylamidase_m42_hydrolysis"
   ],
-  "rationale": "The current record carries two API ZYM diagnostic survey snippets (DOI:10.3389/fmicb.2022.1034816, DOI:10.1099/ijsem.0.002327) without verbatim catalytic reaction quotes.",
+  "rationale": "A directly characterized bacterial M42 enzyme supports a representative valyl-arylamide reaction, with an exact native substrate model and a versioned protein/proteome reference. This resolves the representative-mechanism gap without identifying the enzyme responsible for diagnostic positivity in G. harenae or WiKim39.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.3389/fmicb.2022.1034816"
+   "DOI:10.1371/journal.pone.0050639"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/valine_arylamidase_activity.html#valine-arylamidase-activity-causal-graph-source-gap"
