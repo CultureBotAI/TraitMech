@@ -13300,7 +13300,7 @@ window.searchData = [
  },
  {
   "discussion_id": "colony-morphology-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for extracellular matrix, cell-surface appendage, and multicellular morphogenesis pathways before constructing causal_graphs on this upper colony-morphology class.",
+  "prompt": "Extend the representative BslA mechanism to other colony descriptors and resolve its physical mediation.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13308,9 +13308,9 @@ window.searchData = [
   "source_id": "METPO:1007062",
   "source_file": "colony_morphology.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#bsla_interfacial_assembly_colony_architecture"
   ],
-  "rationale": "The current record carries descriptive ASM protocol snippets enumerating macroscopic colony form, elevation, and margin categories without molecular or cellular mechanism quotes.",
+  "rationale": "A bounded primary-evidence BslA graph now links protein assembly with NCIB3610 wrinkled colony architecture. Colour, margin, size, cell-surface appendages and other organisms remain outside this path. The2023 D1/D2 asymmetry and 2017 cysteine mutants separate film stability, architecture and wetting. Exact in-vivo force transmission, matrix-partner specificity and atomic lattice details remain unresolved; proposed bilayers and direct TasA binding are not asserted. Selected Methods and original figures support the represented comparisons, but the complete2023 supplemental strain table remains unavailable. A supported example does not close all molecular explanations for this upper phenotype class.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
