@@ -234602,12 +234602,12 @@
       {
         "reference": "DOI:10.1371/journal.pone.0322500",
         "snippet": "Enzyme activities of acid- and alkaline-phosphatases, esterase, esterase lipase, leucine arylamidase, trypsin, naphthol-AS-BI phosphohydrolase, and alpha-glucosidase are present when assayed with API ZYM system.",
-        "notes": "Park et al. treated alpha-glucosidase as a positive API ZYM enzyme-activity phenotype in the Flexibacterium corallicola type species description."
+        "notes": "Park et al., species description and API ZYM methods: F. corallicola MaLMAid0302T is enzyme-panel positive. Culture temperature and general test handling are not a separately specified alpha-glucosidase reaction temperature/time. This supports the phenotype, without identifying its enzyme, initial product anomer or a HaG homolog."
       },
       {
         "reference": "DOI:10.3390/microorganisms13092005",
         "snippet": "alkaline phosphatase, esterase (C4), lipoid esterase (C8), lipase (C14), leucine arylamines, valine arylamines, cystine arylaminase, pancreatic coagulase, acid phosphatase, naphthol-AS-BI-phosphohydrolase, alpha-glucosidase, and N-acetyl-glucosaminidase were positive",
-        "notes": "Zhang and Liu detected alpha-glucosidase in Microbulbifer weihaiensis SDUM041083T with the API ZYM enzyme activity panel."
+        "notes": "Zhang and Liu, Table 1 and species description: Microbulbifer weihaiensis SDUM041083T is API ZYM alpha-glucosidase positive (intensity 3\u20135). Exact enzyme identity and reaction conditions are not specified; negative starch hydrolysis in the comparison table prevents treating this activity as proof of starch degradation."
       }
     ],
     "canonical_examples": [
@@ -234632,19 +234632,62 @@
         "discussion_id": "alpha-glucosidase-activity-causal-graph-source-gap",
         "prompt": "Add primary microbial literature evidence for alpha-glucosidase (EC 3.2.1.20) catalysis of terminal alpha-D-glucosidic linkages and maltose/oligosaccharide utilization before constructing causal_graphs.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#hag_alpha_glucosidase_mechanism"
         ],
         "rationale": "The current record carries two API ZYM enzyme-panel survey snippets (DOI:10.1371/journal.pone.0322500, DOI:10.3390/microorganisms13092005) without verbatim catalytic reaction or pathway quotes.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "DOI:10.1371/journal.pone.0322500",
+            "reference": "DOI:10.1128/AEM.07514-11",
+            "supports": "SUPPORT",
+            "snippet": "HaG showed high activity for maltose",
+            "explanation": "Purified native enzyme and substrate-specificity assays support the representative catalytic mechanism, distinct from organism growth or transport."
+          }
+        ],
+        "resolved_date": "2026-12-13",
+        "resolution_note": "Resolved for a representative native bacterial HaG hydrolysis mechanism, with directly measured maltose-derived glucose and conditional potassium activation. Maltose utilization in vivo remains unestablished and is separated into the native-role gap; the original API panels do not assign a HaG enzyme to their taxa."
+      },
+      {
+        "discussion_id": "alpha-glucosidase-hag-native-role",
+        "prompt": "Resolve HaG physiological substrates, expression control and contribution to H11 growth or osmotic adaptation.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#aglu_hag_enzyme"
+        ],
+        "rationale": "Mixed-medium enzyme recovery does not demonstrate starch utilization. The H11 phenotype panel reports negative use of maltose/glucose and negative starch hydrolysis. Derivative-dependent induction and physiological glucosylglycerol synthesis remain hypotheses. Alpha-glucosidase activity in the independent API ZYM taxa does not establish the same enzyme.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-13",
+        "evidence": [
+          {
+            "reference": "DOI:10.1128/AEM.07514-11",
             "supports": "PARTIAL",
-            "snippet": "Enzyme activities of acid- and alkaline-phosphatases, esterase, esterase lipase, leucine arylamidase, trypsin, naphthol-AS-BI phosphohydrolase, and alpha-glucosidase are present when assayed with API ZYM system.",
-            "explanation": "Existing record-level evidence supports the trait definition and diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme quotes and strain-matched UniProtKB protein accessions needed for a connected causal graph."
+            "snippet": "all of the following were negative",
+            "explanation": "Strain-identification Results include negative sugar-utilization and starch-hydrolysis outcomes; compare the mixed growth medium and the Discussion hypotheses."
+          }
+        ]
+      },
+      {
+        "discussion_id": "alpha-glucosidase-hag-atomic-mechanism",
+        "prompt": "Review complete HaG structural and kinetic primary evidence before adding catalytic-residue or cation-binding steps.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#aglu_potassium",
+          "causal_graphs#aglu_catalytic_function"
+        ],
+        "rationale": "The2012 model fits conditional activation but does not directly locate an ion site. The2015 structural paper was inspected at abstract level only; native PDB/citation links establish the protein example route without supplying a complete atomic-mechanism review. Direct product-anomer measurement and an independently retrieved full deposited sequence remain outside this assessment.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-13",
+        "evidence": [
+          {
+            "reference": "DOI:10.1107/S139900471500721X",
+            "supports": "PARTIAL",
+            "snippet": "an explanation of the \u03b1-glucosidase reaction mechanism is proposed",
+            "explanation": "The primary abstract describes structural interpretations. Full methods, controls, coordinates and figures were not reviewed here; these residue-level claims are not graph edges."
           }
         ]
       }
@@ -234663,6 +234706,190 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (alpha-glucosidase-activity-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-13T00:55:20Z",
+        "curator": "codex",
+        "action": "CURATE_HAG_ALPHA_GLUCOSIDASE_MECHANISM",
+        "changes": "Add a representative retaining HaG alpha-glucosidase graph with 7 nodes and 6 evidence-backed relationships. Separate the enzyme, GO0090599 catalytic function, maltose/water inputs, D-glucose output, conditional potassium activation and organism phenotype. Retain a justified label-only enzyme node because inspected GH13/domain identifiers are broader. H3K096 UNREVIEWED entry53/sequence1,538residues,taxon1076127 has protein-level evidence and experimental PDB3WY1 linked natively to primary DOI10.1107/S139900471500721X. Native enzyme activity is supported separately by DOI10.1128/AEM.07514-11 and matching published peptide sequences. No proteome is fabricated; full ENA sequence retrieval timed out twice. Distinguish native protein, recombinant structure and mutant constructs. Maltose-derived glucose is measured; hydrolytic water and two-glucose stoichiometry are interpreted reaction chemistry, with initial anomer and later mutarotation explicitly separate. KCl activation is conditional and nonessential, without an asserted binding site. Preserve definition, identifier, hierarchy, canonical example and PROPOSED status. Scope existing API ZYM evidence and resolve the representative graph gap while retaining native-role and atomic-mechanism questions. Reject SusB as a retaining alpha-glucosidase candidate based on its native beta-glucose-release annotation and distinct GO scope. Fifteen source objects and immutable local library records verify with publication pending; thirteen exact evidence occurrences checked. No paid research, independent sign-off or status promotion.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "hag_alpha_glucosidase_mechanism",
+        "title": "Representative HaG maltose hydrolysis and potassium activation",
+        "description": "Native enzyme purified from Halomonas sp.H11 supplies a representative retaining alpha-glucosidase mechanism. Existing F. corallicola and M. weihaiensis API ZYM evidence remains independent phenotype support.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Reference balance: maltose(C12H22O11)+water(H2O)->2D-glucose(C6H12O6), neutral overall. Multiplicity is specified here because output edges do not encode stoichiometric coefficients. Retention at the cleaved nonreducing-end linkage follows the enzyme-class interpretation; the primary glucose assay did not measure initial anomers, and the reducing-end glucose and later mutarotation are distinct. Standard assay:pH7,30C,10min; KCl activation is conditional and nonessential. H11 was grown in mixed starch/peptone/yeast medium; its physiological panel was negative for maltose/glucose utilization and starch hydrolysis. No transport, native sugar-growth benefit, essentiality, ion-binding site, catalytic-residue sequence, osmoprotection or transglucosylation mechanism is asserted.",
+        "nodes": [
+          {
+            "node_id": "aglu_hag_enzyme",
+            "label": "HaG-type alpha-glucosidase",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The native H3K096 cross-references describe broad GH13/alpha-amylase and component domains. They do not supply an exact HaG-type alpha-glucosidase identity. Retain this specific source-backed protein label; the organism accession is an example, not node grounding.",
+            "gene_symbols": [
+              "aglA"
+            ],
+            "description": "Representative retaining alpha-glucosidase with measured maltose hydrolysis. It is not every GH13 enzyme and is not the inverting GH97 SusB glucoamylase.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:H3K096",
+                "protein_label": "Alpha-glucosidase HaG",
+                "gene_symbol": "aglA",
+                "taxon_id": "NCBITaxon:1076127",
+                "taxon_label": "Halomonas sp. H11",
+                "entry_status": "UNREVIEWED",
+                "experimental_structure": "PDB:3WY1",
+                "retrieved_on": "2026-12-13",
+                "entry_version": 53,
+                "sequence_version": 1,
+                "role": "538-residue Halomonas sp. H11 HaG reference, with native protein-level evidence and the primary-linked experimental structure 3WY1. The published N-terminal and internal peptide sequences match the entry; its AB663683/BAL49684.1 cross-reference connects to the original study. Independent full deposited-sequence comparison was unavailable because ENA requests timed out. The 2012 activity evidence concerns enzyme purified from H11 cells; the recombinant crystallographic protein expressed in E. coli and the E271Q/D202N mutant structures are distinct constructs. No proteome accession or exact experimental-stock authentication is claimed.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/AEM.07514-11",
+                    "snippet": "HaG was purified",
+                    "notes": "Purification Results, substrate-specificity experiments and published sequence analysis establish the activity of the native H11 enzyme. N-terminal MQDNMMWWRGGVIYQIYPRS and internal TLGAPEANPY match the current reference."
+                  },
+                  {
+                    "reference": "DOI:10.1107/S139900471500721X",
+                    "snippet": "four crystal structures of HaG were solved",
+                    "notes": "Primary abstract only: the apo form, intermediate complex and E271Q/D202N mutant complexes are distinguished. Native UniProt ties experimental PDB3WY1 to this same primary DOI/PMID26057678. The abstract and metadata establish this identity route, not a full structural mechanism assessment."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "aglu_catalytic_function",
+            "label": "alpha-glucosidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0090599",
+            "description": "Hydrolysis of terminal nonreducing alpha-linked D-glucose residues with initial retention. The represented maltose assay measures glucose release without directly resolving its initial anomer."
+          },
+          {
+            "node_id": "aglu_maltose",
+            "label": "maltose",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:17306",
+            "description": "Neutral alpha(1->4)-linked D-glucose disaccharide; the reducing-end anomer is unspecified. This is the experimentally supplied substrate."
+          },
+          {
+            "node_id": "aglu_water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15377",
+            "description": "Chemically inferred hydrolytic input, not measured solvent consumption."
+          },
+          {
+            "node_id": "aglu_glucose",
+            "label": "D-glucose",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:17634",
+            "description": "Measured glucose output represented at the D-glucose class level. One maltose hydrolysis yields two glucose molecules; the initial nonreducing-end product and subsequent anomer equilibration are not separately measured here."
+          },
+          {
+            "node_id": "aglu_potassium",
+            "label": "potassium(1+)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:29103",
+            "description": "K+ supplied as KCl in the enzyme assay; a conditional nonessential activator, not a stoichiometrically consumed reactant."
+          },
+          {
+            "node_id": "aglu_activity_phenotype",
+            "label": "alpha-glucosidase activity phenotype",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000145",
+            "description": "Organism-level ability to produce active enzyme, separate from the molecular function and from growth on a particular sugar."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "aglu_hag_enzyme",
+            "predicate": "has function",
+            "predicate_id": "RO:0000085",
+            "object": "aglu_catalytic_function",
+            "description": "Purified HaG performs alpha-glucosidase catalysis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.07514-11",
+                "snippet": "high hydrolytic activities",
+                "notes": "Abstract and substrate-specificity Results/Table 1: purified H11 HaG hydrolyzes maltose. Broad GH13 membership or automatic alpha-amylase annotations are not the causal evidence."
+              }
+            ]
+          },
+          {
+            "subject": "aglu_catalytic_function",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "aglu_maltose",
+            "description": "Maltose supplies the cleaved alpha-glucosidic linkage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.07514-11",
+                "snippet": "maltase activity was measured",
+                "notes": "Standard assay Methods: 0.2% maltose in40mM HEPES-NaOH,pH7,30C,10min. This is an assay substrate, not evidence that H11 grows with maltose as sole carbon."
+              }
+            ]
+          },
+          {
+            "subject": "aglu_catalytic_function",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "aglu_water",
+            "description": "Hydrolysis uses one water per maltose molecule.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/api/ontologies/go/terms?obo_id=GO%3A0090599",
+                "snippet": "Catalysis of the hydrolysis",
+                "notes": "Native GO0090599 definition establishes the hydrolysis class; applying water consumption to the measured maltose reaction is chemical interpretation. Water consumption was not independently quantified."
+              }
+            ]
+          },
+          {
+            "subject": "aglu_catalytic_function",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "aglu_glucose",
+            "description": "The assay detects released glucose; notes supply stoichiometry absent from edge structure.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.07514-11",
+                "snippet": "the liberated glucose was measured",
+                "notes": "Standard assay Methods quantify glucose by glucose oxidase/peroxidase. Two D-glucose molecules per maltose follow the balanced hydrolysis reaction; this method does not directly resolve initial product anomers."
+              }
+            ]
+          },
+          {
+            "subject": "aglu_potassium",
+            "predicate": "positively regulates",
+            "predicate_id": "RO:0002213",
+            "object": "aglu_catalytic_function",
+            "description": "Under the tested conditions, added K+ increases HaG activity without being required.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.07514-11",
+                "snippet": "nonessential activator model",
+                "notes": "Salt Results/Table 2 report 601% maltose activity with10mM KCl relative to no added salt. Figures2\u20133 fit concentration-dependent enhancement, with at least two measurements and<5%SD rather than stated biological-culture replication. The model assumes rapid equilibration and does not establish an exact binding site."
+              }
+            ]
+          },
+          {
+            "subject": "aglu_catalytic_function",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "aglu_activity_phenotype",
+            "description": "HaG activity exemplifies the organismal enzyme-production phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.07514-11",
+                "snippet": "\u03b1-glucosidase activity",
+                "notes": "Purification and activity Methods establish that H11 produces active HaG. This representative production phenotype is distinct from the API ZYM positives in the canonical examples and from sugar uptake, sole-carbon growth or starch degradation."
+              }
+            ]
+          }
+        ]
       }
     ]
   },

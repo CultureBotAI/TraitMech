@@ -14581,22 +14581,65 @@ window.searchData = [
   "discussion_id": "alpha-glucosidase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for alpha-glucosidase (EC 3.2.1.20) catalysis of terminal alpha-D-glucosidic linkages and maltose/oligosaccharide utilization before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "alpha-glucosidase activity",
+  "source_id": "traitmech:000145",
+  "source_file": "alpha_glucosidase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#hag_alpha_glucosidase_mechanism"
+  ],
+  "rationale": "The current record carries two API ZYM enzyme-panel survey snippets (DOI:10.1371/journal.pone.0322500, DOI:10.3390/microorganisms13092005) without verbatim catalytic reaction or pathway quotes.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1128/AEM.07514-11"
+  ],
+  "posed_by": "claude",
+  "page_url": "../../pages/traits/physiology/alpha_glucosidase_activity.html#alpha-glucosidase-activity-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "alpha-glucosidase-hag-native-role",
+  "prompt": "Resolve HaG physiological substrates, expression control and contribution to H11 growth or osmotic adaptation.",
+  "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "alpha-glucosidase activity",
   "source_id": "traitmech:000145",
   "source_file": "alpha_glucosidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#aglu_hag_enzyme"
   ],
-  "rationale": "The current record carries two API ZYM enzyme-panel survey snippets (DOI:10.1371/journal.pone.0322500, DOI:10.3390/microorganisms13092005) without verbatim catalytic reaction or pathway quotes.",
+  "rationale": "Mixed-medium enzyme recovery does not demonstrate starch utilization. The H11 phenotype panel reports negative use of maltose/glucose and negative starch hydrolysis. Derivative-dependent induction and physiological glucosylglycerol synthesis remain hypotheses. Alpha-glucosidase activity in the independent API ZYM taxa does not establish the same enzyme.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1371/journal.pone.0322500"
+   "DOI:10.1128/AEM.07514-11"
   ],
-  "posed_by": "claude",
-  "page_url": "../../pages/traits/physiology/alpha_glucosidase_activity.html#alpha-glucosidase-activity-causal-graph-source-gap"
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/alpha_glucosidase_activity.html#alpha-glucosidase-hag-native-role"
+ },
+ {
+  "discussion_id": "alpha-glucosidase-hag-atomic-mechanism",
+  "prompt": "Review complete HaG structural and kinetic primary evidence before adding catalytic-residue or cation-binding steps.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "alpha-glucosidase activity",
+  "source_id": "traitmech:000145",
+  "source_file": "alpha_glucosidase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#aglu_potassium",
+   "causal_graphs#aglu_catalytic_function"
+  ],
+  "rationale": "The2012 model fits conditional activation but does not directly locate an ion site. The2015 structural paper was inspected at abstract level only; native PDB/citation links establish the protein example route without supplying a complete atomic-mechanism review. Direct product-anomer measurement and an independently retrieved full deposited sequence remain outside this assessment.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1107/S139900471500721X"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/alpha_glucosidase_activity.html#alpha-glucosidase-hag-atomic-mechanism"
  },
  {
   "discussion_id": "alpha-mannosidase-activity-xref-gap",
@@ -20453,8 +20496,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1027,
- "total_knowledge_gaps": 681,
+ "total_discussions": 1029,
+ "total_knowledge_gaps": 683,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
