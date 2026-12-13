@@ -14530,7 +14530,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_galactosidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one EC 3.2.1.22 catalytic definition snippet (DOI:10.3109/07388551.2013.794124) with a diagnostic assay-panel list (DOI:10.1128/jcm.22.3.333-335.1985), leaving only one mechanistic quote.",
+  "rationale": "Historical mechanism/protein gap, reassessed with primary Bacillus enzyme experiments, current native reference proteins and exact substrate/product identities. The review, diagnostic phenotype and historical sequence report remain distinct evidence tiers and organism contexts.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -14551,7 +14551,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_galactosidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.22, DOI:10.3109/07388551.2013.794124, DOI:10.1128/jcm.22.3.333-335.1985) establishes alpha-galactosidase hydrolysis of alpha-1,6-linked galactose residues in oligosaccharides and galactomannan and positive alpha-galactosidase activity in Selenomonas sputigena (NCBITaxon:69823), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Historical mechanism/protein gap, reassessed with primary Bacillus enzyme experiments, current native reference proteins and exact substrate/product identities. The review, diagnostic phenotype and historical sequence report remain distinct evidence tiers and organism contexts.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
