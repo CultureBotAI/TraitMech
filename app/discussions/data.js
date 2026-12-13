@@ -14107,15 +14107,17 @@ window.searchData = [
  },
  {
   "discussion_id": "aerobic-overflow-examples-and-mechanism",
-  "prompt": "Resolve natural strain provenance and taxon-specific mechanisms before adding canonical examples or a graph.",
+  "prompt": "Resolve other product branches, natural isolate provenance and conditional regulatory control.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "aerobic overflow metabolism",
   "source_id": "traitmech:000705",
   "source_file": "aerobic_overflow_metabolism.yaml",
-  "attaches_to": [],
-  "rationale": "Laboratory reference strains and engineered perturbations are qualified evidence, not proof that every member of a species has this phenotype under all conditions. Canonical taxa require primary strain provenance and authority-resolved identities. No common protein-resolved causal graph is established here; bacterial and yeast mechanisms must retain their experimental scope. Gene presence and predicted flux alone do not demonstrate overflow. Canonical examples, causal graphs and external xrefs are therefore unasserted. Qualified MED and Crossref records for all three citations exposed no linked correction or retraction on 2026-10-12; this bounded check is not a guarantee that no notice exists. Basan's publisher access remains unavailable.",
+  "attaches_to": [
+   "causal_graphs#aerobic_overflow_pta_acka_acetate"
+  ],
+  "rationale": "A representative Pta-AckA acetate graph and a qualified K12 laboratory example are now supported. The composite separates purified-protein chemistry, gene-dependent net excretion, isotope/model-derived gross exchange and an independent oxygen-controlled chemostat phenotype. Natural strain provenance, the transport step and a complete causal account of flux allocation remain unresolved. Pta deletion can divert products toward lactate; AckA loss leaves residual acetate; the reversible route can mediate uptake. Acs, proteome allocation and redox regulation differ across conditions, and the studies do not establish one necessary mechanism for all microbes. Yeast glucose-pulse ethanol formation remains a separate route requiring its own enzyme-resolved evidence. Existing identifier, phenotype parent and PROPOSED status remain unchanged. The 2026-10-12 correction/retraction check was historical and was not rerun as a comprehensive notice audit here.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
