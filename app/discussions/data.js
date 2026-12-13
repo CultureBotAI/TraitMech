@@ -17818,21 +17818,21 @@ window.searchData = [
  },
  {
   "discussion_id": "leucine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for leucyl aminopeptidase (PepA/Lap, EC 3.4.11.1) catalysis and peptide turnover in the exemplar taxon before constructing causal_graphs.",
+  "prompt": "Establish a source-backed microbial leucine-arylamide hydrolysis mechanism with a matched protein example.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "leucine arylamidase activity",
   "source_id": "traitmech:000143",
   "source_file": "leucine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#leucine_arylamidase_pepn_hydrolysis"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.4.11.1 reaction snippet with a diagnostic API ZYM panel snippet, leaving only one catalytic reaction quote.",
+  "rationale": "Primary Wg2 enzyme activity and sequence linkage now support a representative PepN/Lap route, EC 3.4.11.2. The earlier gap named PepA/EC 3.4.11.1 and described an IUBMB snippet absent from the inspected original record; neither establishes the mechanism of this assay phenotype. A causal protein example need not be the same taxon as the diagnostic canonical example.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.002327"
+   "DOI:10.1128/aem.56.2.526-532.1990"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/leucine_arylamidase_activity.html#leucine-arylamidase-activity-causal-graph-source-gap"
