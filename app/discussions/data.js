@@ -19785,15 +19785,17 @@ window.searchData = [
  },
  {
   "discussion_id": "rheotaxis-context-specific-mechanism-grounding",
-  "prompt": "Ground separate surface and bulk-flow mechanisms without inventing a shear-sensing protein.",
+  "prompt": "Extend separately grounded bulk and near-surface swimming mechanisms while preserving the representative PA14 surface-pilus graph.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "rheotaxis",
   "source_id": "traitmech:000582",
   "source_file": "rheotaxis.yaml",
-  "attaches_to": [],
-  "rationale": "The cited studies support hydrodynamic reorientation coupled to powered swimming, but surface-associated upstream motion and bulk transverse motion must not be collapsed into one universal mechanism. A protein-resolved causal graph is deferred pending a verified link between a primary mechanistic experiment, its precise strain and an accession-level protein example. OI4139 must not be silently identified as strain 168. No graph or protein accession is asserted in this first-pass identity record. QuickGO search for rheotaxis returned no term on 2026-10-04; no exact external xref is asserted.",
+  "attaches_to": [
+   "causal_graphs#rheotaxis_pa14_polar_pilus_retraction"
+  ],
+  "rationale": "The new PA14 graph resolves a representative protein-linked surface mechanism. Bulk transverse rheotaxis in OI4139 and near-wall swimming in K12 remain distinct; their primary studies do not identify the precise protein sequence for a new example. OI4139 must not be equated with strain 168 or unspecified K12 with a finer substrain. Individual PilT/PilU force contributions and motor dependence remain unresolved by the 2012 rheotaxis experiment; current family annotation cautions against universal independent PilU action. No shear-sensing receptor or exact external rheotaxis ontology class is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
