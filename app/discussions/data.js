@@ -19884,24 +19884,43 @@ window.searchData = [
  },
  {
   "discussion_id": "serine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for seryl aminopeptidase/arylamidase catalysis and substrate cleavage before constructing causal_graphs.",
+  "prompt": "Maintain the source-backed representative reporter-hydrolysis branch and its experimental limits.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "serine arylamidase activity",
   "source_id": "traitmech:000172",
   "source_file": "serine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#serine_arylamidase_anapa_hydrolysis"
   ],
-  "rationale": "The current record carries two diagnostic enzyme-panel survey snippets (DOI:10.1099/ijsem.0.006017, DOI:10.1128/JCM.40.9.3427-3431.2002) without verbatim catalytic reaction quotes.",
+  "rationale": "Primary purified microbial aminopeptidase assays now support the reported Ser-pNA branch. Current protein identity, measured reporter release and inferred net coproducts remain distinct from diagnostic positivity.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1007/s10068-020-00813-8"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/serine_arylamidase_activity.html#serine-arylamidase-activity-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "serine-arylamidase-reporter-grounding-gap",
+  "prompt": "Resolve an exact identifier for the reported seryl p-nitroanilide scope without inferring assay stereochemistry.",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "serine arylamidase activity",
+  "source_id": "traitmech:000172",
+  "source_file": "serine_arylamidase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#serine_arylamidase_anapa_hydrolysis"
+  ],
+  "rationale": "Song2020 reports Ser-pNA turnover but supplies no exact stereochemical or reagent catalog identifier. Native PubChem53371953 is the L-specific form; its structure supports connectivity context but not an exact grounding for the unspecified assay node. The inspected name and same-connectivity searches are bounded, not an exhaustive absence claim. Preserve the assayed mechanism while leaving this identifier unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/serine_arylamidase_activity.html#serine-arylamidase-reporter-grounding-gap"
  },
  {
   "discussion_id": "siderophore-production-xref-gap",
@@ -20575,7 +20594,7 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1033,
+ "total_discussions": 1034,
  "total_knowledge_gaps": 687,
  "total_source_entries": 703,
  "kinds": [
