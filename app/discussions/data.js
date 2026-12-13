@@ -17084,19 +17084,19 @@ window.searchData = [
   "discussion_id": "gelatinase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for secreted GelE/metalloprotease gelatin cleavage, peptide products, and quorum-sensing regulation before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "gelatinase activity",
   "source_id": "traitmech:000136",
   "source_file": "gelatinase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#gelatinase_gele_hydrolysis_regulation"
   ],
-  "rationale": "The current record carries two diagnostic gelatin-liquefaction assay snippets without specific protease identity or multi-step catalytic quotes.",
+  "rationale": "Primary biochemical and regulatory evidence now supports a representative GelE route with explicit substrate, product-class, maturation and quorum-regulation boundaries. The graph does not claim an exact protein allele for every historical experiment or complete microscopic catalytic chemistry.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/JB.01311-07"
+   "DOI:10.1016/S0021-9258(18)94069-X"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/gelatinase_activity.html#gelatinase-activity-causal-graph-source-gap"
