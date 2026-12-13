@@ -15612,15 +15612,17 @@ window.searchData = [
  },
  {
   "discussion_id": "carbon-memory-examples-and-mechanisms",
-  "prompt": "Resolve natural strain provenance and assay-specific causal branches before adding exemplars or a graph.",
+  "prompt": "Resolve other causal branches and natural-strain provenance.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "carbon-source memory",
   "source_id": "traitmech:000706",
   "source_file": "carbon_source_memory.yaml",
-  "attaches_to": [],
-  "rationale": "The retained observations do not establish a uniform species-wide phenotype or a common protein-resolved mechanism. Canonical taxa require primary provenance and authority-resolved taxon identity; no canonical_examples, causal_graphs or external xrefs are asserted. Source-qualified MED and Crossref records were checked on 2026-10-12. Lambert's linked correction was read and retained in evidence notes; no other linked correction or retraction was exposed by these bounded records. Publisher/full-text access limits are recorded per source, not treated as absence of notices. The pinned and current upstream METPO releases contain no exact memory class found by the ignored/hidden lexical and RDF assessment; the ontology baseline remains unchanged.",
+  "attaches_to": [
+   "causal_graphs#carbon_memory_lac_protein_persistence"
+  ],
+  "rationale": "A conditional lac-protein persistence graph and qualified engineered F3 laboratory example are now supported. Protein production, dilution, fluorescence, overexpression and history-dependent growth retain their assay boundaries; direct native-protein inheritance, exact threshold and complete molecular recovery remain unresolved. Yeast respiratory-history mechanisms and GAL induction are distinct branches, not evidence that all memory requires retained sugar-specific proteins. Residual-inducer response memory and stringent-response barriers require stronger direct measurements before adding their molecular edges. Protein references and K12 taxonomy do not authenticate exact experimental clones or natural origins. The October ontology and notice searches remain historical; the Lambert correction was freshly reread, but no comprehensive new notice or ontology-absence audit is claimed. Definition, parent and PROPOSED status are retained.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
