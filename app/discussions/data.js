@@ -19649,15 +19649,17 @@ window.searchData = [
  },
  {
   "discussion_id": "quorum-quenching-exemplars-and-mechanisms",
-  "prompt": "Resolve natural study strains and source-specific causal mechanisms.",
+  "prompt": "Extend separate signal-interference routes while preserving the bounded AiiA graph.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "quorum quenching",
   "source_id": "traitmech:000694",
   "source_file": "quorum_quenching.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical examples are assigned until taxonomic authorities and exact strain provenance are reconciled, including laboratory derivatives and the unread 2019 strain supplement. Preserve native coculture and supernatant evidence apart from isolated enzymes, recombinant hosts and synthetic peptides. AHL hydrolysis and agr interference need separate, source-bounded graphs; reporter inhibition alone does not establish receptor binding. Protein edges require functional evidence and taxon-paired accessions, not sequence homology alone. Mechanism is deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#quorum_quenching_aiia_lactone_ring_hydrolysis"
+  ],
+  "rationale": "The representative AiiA route and B2 example are now resolved. Native protein references, purified chemistry, whole-cell inactivation and plant assays remain separate evidence contexts. B1 is not kurstaki; B23 is plasmidless. Peptide agr antagonism needs its own protein/peptide-resolved graph and strain-supplement review. No receptor-binding edge follows from reporter inhibition alone. Atomic catalysis, cellular transport/localization, irreversible removal and ecological fitness require further evidence.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
