@@ -14670,11 +14670,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_mannosidase_hydrolysis_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.2.1.24 reaction snippet with a diagnostic strain-discrimination snippet (DOI:10.1128/jcm.32.3.854-855.1994), leaving only one mechanistic quote.",
+  "rationale": "The historical mechanism and protein-example gap has been reassessed against the primary SpGH38 study, native reference/family/chemical identities and the diagnostic letter and reply. Earlier organism/accession wording remains historical provenance; the maintained example is S. pyogenes SF370 Q99YP5.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/24.html"
+   "DOI:10.1371/journal.pone.0009006"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alpha_mannosidase_activity.html#alpha-mannosidase-activity-causal-graph-source-gap"
@@ -14691,11 +14691,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#alpha_mannosidase_hydrolysis_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.24, DOI:10.1128/jcm.32.3.854-855.1994) establishes alpha-mannosidase hydrolysis of terminal non-reducing alpha-D-mannose residues in alpha-D-mannosides and positive alpha-mannosidase activity in Arcanobacterium haemolyticum (NCBITaxon:28264), but a strain-matched canonical example and verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "The historical mechanism and protein-example gap has been reassessed against the primary SpGH38 study, native reference/family/chemical identities and the diagnostic letter and reply. Earlier organism/accession wording remains historical provenance; the maintained example is S. pyogenes SF370 Q99YP5.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/jcm.32.3.854-855.1994"
+   "DOI:10.1371/journal.pone.0009006"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/alpha_mannosidase_activity.html#alpha-mannosidase-activity-protein-example-gap"
