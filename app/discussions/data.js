@@ -657,12 +657,35 @@ window.searchData = [
   "source_id": "traitmech:000717",
   "source_file": "nutritional_fungal_mycoparasitism.yaml",
   "attaches_to": [],
-  "rationale": "The 2013 abstract reports inhibition of 80 +/- 0.19%; thesis Results gives 88 +/- 0.24% and Table 1 gives 80 +/- 0.29%. Fluorogenic-assay sampling days differ between Methods and Figure 2; soil-control isotope values differ between Results and Table 3. A no-difference statement is paired with P < 0.05, and abstract versus Results pathogen exclusions differ. These are unresolved, not silently harmonized. Selected thesis Methods, Results, Discussion and actual pages 69, 73, 75, 86 and 89 were inspected, not all figures, tables or raw data. Ground inoculum may include nonviable material; no killed-host control was inspected, which is not proof none exists. Table accessions identify BLAST reference strains, not experimental isolate deposits. No canonical taxa, exact external mappings, protein examples or causal graph are asserted. The measured enzyme activity is not a molecular effector identification. Metadata and notice checks were bounded; some publisher endpoints failed. Source URLs, hashes, version distinctions and native verification results are retained in the sidecar.",
+  "rationale": "The 2013 abstract reports inhibition of 80 +/- 0.19%; thesis Results gives 88 +/- 0.24% and Table 1 gives 80 +/- 0.29%. Fluorogenic-assay sampling days differ between Methods and Figure 2; soil-control isotope values differ between Results and Table 3. A no-difference statement is paired with P < 0.05, and abstract versus Results pathogen exclusions differ. These are unresolved, not silently harmonized. Selected thesis Methods, Results, Discussion and actual pages 69, 73, 75, 86 and 89 were inspected, not all figures, tables or raw data. Ground inoculum may include nonviable material; no killed-host control was inspected, which is not proof none exists. Table accessions identify BLAST reference strains, not experimental isolate deposits. No canonical taxa, exact external mappings, protein examples or causal graph are asserted. The measured enzyme activity is not a molecular effector identification. Metadata and notice checks were bounded; some publisher endpoints failed. Source URLs, hashes, version distinctions and native verification results are retained in the sidecar. These three legacy evidence blocks and their historical source-verification statuses are retained unchanged; the original isotope-study sources and review were not freshly reassessed in this pass. Newly inspected yeast and RNAi studies are assessed separately in the causal-graph gap. A predation genotype, overgrowth, expression change or species registry match alone does not resolve the nutritional endpoint or identify an exact eligible protein example.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/nutritional_fungal_mycoparasitism.html#nutritional-fungal-mycoparasitism-source-and-mechanism-limits"
+ },
+ {
+  "discussion_id": "nutritional-fungal-mycoparasitism-causal-graph-source-gap",
+  "prompt": "Connect an eligible exact protein example to fungal host-derived nutrition while retaining genotype, assay and inferred-step boundaries.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "nutritional fungal mycoparasitism",
+  "source_id": "traitmech:000717",
+  "source_file": "nutritional_fungal_mycoparasitism.yaml",
+  "attaches_to": [
+   "causal_graphs"
+  ],
+  "rationale": "Rij2024 establishes Kil1/Ste12-dependent penetration-peg formation and predation in S. schoenii, including Kil1 complementation. Direct Kil1 phosphorylation of Ste12 and individual hydrolase necessity are not demonstrated. Predator growth resumption and prey shrinkage support a nutritional interpretation, but do not quantify traced transfer. The strain table assigns the H4-GFP imaging predator G164 to NRRL YB-2401 and the knockout strains to CBS7425; these contexts must remain distinct. Both the exact species-name and taxonomy_id:44080 UniProt queries returned no entries on 2026-12-13, providing no qualifying exact Kil1/Ste12 example; this does not assert that the proteins or sequences do not exist. The RNAi study in T. atroviride IMI206040 supports Dcr2/Ago3 effects on confrontation, small-RNA profiles and expression modules, while host-derived nutrient flux, individual target mediation and cross-species RNA transfer remain unvalidated in those experiments. Predicted-network edges cannot be substituted for causal edges. These selected studies do not yet close the molecular-to-nutrition path; no cross-species composite, proxy ortholog, generic placeholder or NONMECHANISTIC classification is used. This is a bounded unresolved source gap, not exhaustive literature absence.",
+  "num_experiments": 0,
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1371/journal.ppat.1012503",
+   "DOI:10.1371/journal.ppat.1007692",
+   "DOI:10.1128/spectrum.03165-23"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/nutritional_fungal_mycoparasitism.html#nutritional-fungal-mycoparasitism-causal-graph-source-gap"
  },
  {
   "discussion_id": "periplasmic-predation-boundaries-and-mappings",
@@ -20641,8 +20664,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1035,
- "total_knowledge_gaps": 688,
+ "total_discussions": 1036,
+ "total_knowledge_gaps": 689,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
