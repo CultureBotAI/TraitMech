@@ -233495,12 +233495,12 @@
       {
         "reference": "DOI:10.1128/JB.185.16.4983-4991.2003",
         "snippet": "leads to constitutive expression of a protein with alkaline phosphatase activity",
-        "notes": "Kriakov et al. identified a Mycobacterium smegmatis phoA gene whose expression yields a protein with alkaline phosphatase activity."
+        "notes": "Kriakov et al., cloning/complementation Results and Table 2: mc2 155 derivatives express a functional PhoA. Whole-cell pNPP assays at pH 8 support the enzyme-activity phenotype; residual activity in the phoA deletion precludes universal PhoA dependence."
       },
       {
         "reference": "DOI:10.1155/2021/8888641",
-        "snippet": "According to the API ZYM assays, all three isolates were positive for alkaline phosphatase, leucine aryl amidase, acid phosphatase, and naphthol_AS_BI_phosphohydrolase.",
-        "notes": "Mekonnen et al. treated alkaline phosphatase as an assayed bacterial exoenzyme phenotype in rapid urease-producing soil isolates."
+        "snippet": "Alkaline phosphatase",
+        "notes": "Mekonnen et al., Methods 2.8 and Results 3.3/Table 2: API ZYM positivity in three isolates selected for high urease activity. This does not establish active secretion, prevalence, exact nearest-relative strain identities or a PhoA protein mechanism."
       }
     ],
     "canonical_examples": [
@@ -233525,9 +233525,9 @@
         "discussion_id": "alkaline-phosphatase-activity-causal-graph-source-gap",
         "prompt": "Add primary microbial literature evidence for PhoA/PhoX alkaline phosphatase catalysis (EC 3.1.3.1), phosphate-ester hydrolysis products, and PhoBR regulation before constructing causal_graphs.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#phoa_alkaline_phosphatase_mechanism"
         ],
         "rationale": "The current record carries one constitutive-expression snippet and one API ZYM profile list (DOI:10.1128/JB.185.16.4983-4991.2003, DOI:10.1155/2021/8888641) without distinct catalytic reaction/product quotes for a multi-edge graph.",
         "posed_by": "claude",
@@ -233535,9 +233535,57 @@
         "evidence": [
           {
             "reference": "DOI:10.1128/JB.185.16.4983-4991.2003",
+            "supports": "SUPPORT",
+            "snippet": "functional alkaline phosphatase",
+            "explanation": "Cloning/complementation, whole-cell assay and AY069934 deposition support the representative PhoA route."
+          },
+          {
+            "reference": "DOI:10.1128/JB.00190-07",
+            "supports": "SUPPORT",
+            "snippet": "directly bound",
+            "explanation": "RegX3 promoter binding, footprinting and expression experiments support the regulatory branch."
+          }
+        ],
+        "resolved_date": "2026-12-13",
+        "resolution_note": "Resolved for a representative PhoA hydrolysis route with sequence-matched A0QR75 and direct RegX3 expression control. This does not establish PhoX or import E. coli PhoBR regulation. Chemical outputs are explicitly identified as hydrolysis interpretation rather than new product assays."
+      },
+      {
+        "discussion_id": "alkaline-phosphatase-phosphate-sensing-boundary",
+        "prompt": "Resolve direct phosphate sensing, PhoU contacts and the context-dependent SenX3 phosphorylation balance before extending the upstream regulatory chain.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#alph_regx3"
+        ],
+        "rationale": "The 2025 pstB-deletion and soluble-SenX3 experiments challenge an obligatory membrane Pst-PhoU-SenX3 model. Purified-protein phosphotransfer assays support a PhoU/Pi-dependent shift in net RegX3 phosphorylation, while proposed binding residues, interfaces and conformational steps remain models. Intracellular Pi changes were inferred rather than directly measured.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-13",
+        "evidence": [
+          {
+            "reference": "DOI:10.1016/j.jbc.2025.110435",
             "supports": "PARTIAL",
-            "snippet": "leads to constitutive expression of a protein with alkaline phosphatase activity",
-            "explanation": "Existing record-level evidence supports the trait definition and diagnostic or organismal occurrence, but lacks multiple distinct pathway/enzyme quotes and strain-matched UniProtKB protein accessions needed for a connected causal graph."
+            "snippet": "absence of the Pst transporter",
+            "explanation": "Results 1.2/Figures 3\u20134 retain phosphate responsiveness without pstB; Results 1.4/Figures 7\u20138 test soluble proteins. This does not identify every direct sensing contact."
+          }
+        ]
+      },
+      {
+        "discussion_id": "alkaline-phosphatase-phoa-native-role",
+        "prompt": "Resolve PhoA maturation, native substrates and the source of residual phosphatase activity in the deletion strain.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#alph_phoa_family"
+        ],
+        "rationale": "Acylation and membrane association were tested, but exact processing and activating modifications remain unresolved. pNPP is an assay substrate; no universal growth benefit, metal occupancy, catalytic residue mechanism or contribution of every phosphatase follows. The sequence-matched A0QR75 entry lists two loci, which the protein-level attribution does not disambiguate.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-13",
+        "evidence": [
+          {
+            "reference": "DOI:10.1128/JB.185.16.4983-4991.2003",
+            "supports": "PARTIAL",
+            "snippet": "remains to be investigated",
+            "explanation": "Localization Results leave activating posttranslational steps unresolved; Table 2 shows residual activity in \u0394phoA under low phosphate."
           }
         ]
       }
@@ -233556,6 +233604,258 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (alkaline-phosphatase-activity-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-13T00:22:31Z",
+        "curator": "codex",
+        "action": "CURATE_PHOA_ALKALINE_PHOSPHATASE_MECHANISM",
+        "changes": "Add one representative bacterial PhoA/RegX3 mechanism with 9 nodes and 8 evidence-backed relationships. Separate the protein family, phosphomonoester hydrolysis, pNPP/water inputs, nitrophenol/inorganic-phosphate outputs, transcriptional regulation and organism phenotype. Ground PhoA to InterPro IPR001952, catalysis to GO0004035 and transcription regulation to GO0006355. Use A0QR75 UNREVIEWED entry131/sequence1 with verified UP000000757: its511-residue sequence exactly matches AY069934/AAL50185.1 and Q8VP63, but its two listed loci remain unresolved. Use reviewed RegX3 Q9F868 entry143/sequence1 and a justified label-only protein node. Distinguish precursor, mature enzyme, native strain reference and recombinant His6 constructs. Chemical outputs are hydrolysis interpretation, not independently measured coproducts; neutral nitrophenol is a reference form. Preserve definition, identifier, hierarchy, canonical example and PROPOSED status. Scope the soil-isolate API ZYM evidence and resolve the representative graph gap while retaining upstream sensing, maturation, native substrates and residual-activity gaps. Eighteen selected source acquisitions comprising seventeen distinct byte objects and their immutable local library records verify, with publication pending; seventeen exact evidence occurrences checked. No paid research, delegation, human sign-off or status promotion.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "phoa_alkaline_phosphatase_mechanism",
+        "title": "Representative PhoA hydrolysis and RegX3 expression control",
+        "description": "M. smegmatis mc2 155 derivatives provide the representative PhoA mechanism and the directly tested RegX3 regulatory branch. Soil-isolate API ZYM results remain independent phenotype evidence.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Chemical reference reaction: pNPP(2\u2212)+H2O -> 4-nitrophenol+HPO4(2\u2212), balanced in atoms and charge. Actual protonation distributions and independent coproduct measurements are not claimed. The 2003 assay uses pH 8 and 420 nm, with cultures grown at 37 \u00b0C; the assay reaction temperature is not separately specified there. The 2025 reaction uses 37 \u00b0C, 405 nm and a different pNPP concentration. The 2007 expression tests compare no added Pi with 50 mM Pi. Reported SD in the older studies does not establish independent-culture sample counts. RegX3 control is expression-mediated and phosphorylation-dependent; unresolved sensing, maturation, physiological substrates and other phosphatases are not collapsed into this route.",
+        "nodes": [
+          {
+            "node_id": "alph_phoa_family",
+            "label": "PhoA alkaline-phosphatase family",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR001952",
+            "gene_symbols": [
+              "phoA"
+            ],
+            "description": "Taxon-agnostic alkaline-phosphatase family represented by the experimentally cloned M. smegmatis PhoA. This node does not encompass every unrelated alkaline-phosphatase family.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0QR75",
+                "protein_label": "Alkaline phosphatase",
+                "gene_symbol": "phoA",
+                "taxon_id": "NCBITaxon:246196",
+                "taxon_label": "Mycolicibacterium smegmatis (strain ATCC 700084 / mc(2)155)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000000757",
+                "retrieved_on": "2026-12-13",
+                "entry_version": 131,
+                "sequence_version": 1,
+                "role": "Proteome-assigned mc2 155 reference with a 511-residue sequence exactly matching the primary-study AY069934/AAL50185.1 deposition and Q8VP63. This is sequence-level attribution, not a declared accession merge: A0QR75 lists MSMEG_1012 and MSMEG_2292. The native precursor is distinct from the mature membrane-associated enzyme and the experimental stock.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.185.16.4983-4991.2003",
+                    "snippet": "functional alkaline phosphatase",
+                    "notes": "Cloning/complementation Results, Table 2 and deposited sequence AY069934: the hsp60-driven mc2 1283 derivative has alkaline-phosphatase activity. The current accession was matched by full-sequence equality, not by gene name alone."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "alph_catalytic_function",
+            "label": "alkaline phosphatase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0004035",
+            "description": "Phosphomonoester hydrolysis. The connected chemical edges illustrate the whole-cell pNPP assay, not every physiological substrate or a measured pH optimum for this protein."
+          },
+          {
+            "node_id": "alph_pnpp_dianion",
+            "label": "4-nitrophenyl phosphate(2\u2212)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:61146",
+            "description": "Reference form of the assayed pNPP substrate; solution speciation was not measured."
+          },
+          {
+            "node_id": "alph_hydrolytic_water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15377",
+            "description": "Hydrolytic reactant inferred from the reaction class, not an independent solvent-consumption measurement."
+          },
+          {
+            "node_id": "alph_nitrophenol",
+            "label": "4-nitrophenol",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:16836",
+            "description": "Neutral chemical reference form of the released nitrophenol/phenolate product pool. It is not asserted to be the dominant colored species at assay pH 8."
+          },
+          {
+            "node_id": "alph_hydrogenphosphate",
+            "label": "hydrogenphosphate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:43474",
+            "description": "HPO4(2\u2212) reference form of inorganic phosphate expected from hydrolysis; not independently quantified in these whole-cell pNPP assays."
+          },
+          {
+            "node_id": "alph_regx3",
+            "label": "RegX3 response regulator",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Reviewed native Q9F868 cross-references identify receiver and DNA-binding domains and a broader WalR-like family, rather than an exact RegX3 identity. Retain the specific source-backed protein label; the accession remains an organism-specific example.",
+            "gene_symbols": [
+              "regX3"
+            ],
+            "operon": "senX3-regX3",
+            "description": "The promoter-binding and activating role concerns phosphorylated RegX3 in the tested M. smegmatis context. A universal essentiality claim or one-sign effect of every senX3 mutation is not implied.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q9F868",
+                "protein_label": "Sensory transduction protein RegX3",
+                "gene_symbol": "regX3",
+                "taxon_id": "NCBITaxon:246196",
+                "taxon_label": "Mycolicibacterium smegmatis (strain ATCC 700084 / mc(2)155)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000757",
+                "retrieved_on": "2026-12-12",
+                "entry_version": 143,
+                "sequence_version": 1,
+                "role": "Reviewed 228-residue mc2 155 RegX3 reference linked to the 2007 study. Native M. smegmatis regulation is distinguished from purified N-terminal His6 constructs expressed in E. coli and the D52N mutant; the entry is not an authenticated experimental-stock sequence.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.00190-07",
+                    "snippet": "directly bound",
+                    "notes": "Results and Figures 4\u20135: phosphorylated His6-RegX3 binds the phoA promoter and protects DNA from DNase I. ATP omission, D52N, SenX3-only and internal-DNA controls support specificity. Native entry cites PMID 17526710."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "alph_transcription_regulation",
+            "label": "regulation of DNA-templated transcription",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0006355",
+            "description": "Here, phosphorylation-dependent RegX3 control of phoA transcription. The GO term identifies the general process; the specific target, direction and conditions come from the primary experiments."
+          },
+          {
+            "node_id": "alph_activity_phenotype",
+            "label": "alkaline phosphatase activity phenotype",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000141",
+            "description": "Organism-level enzyme-activity phenotype, distinct from the GO molecular function."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "alph_phoa_family",
+            "predicate": "has function",
+            "predicate_id": "RO:0000085",
+            "object": "alph_catalytic_function",
+            "description": "The representative PhoA enzyme performs the assayed phosphatase function.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.185.16.4983-4991.2003",
+                "snippet": "functional alkaline phosphatase",
+                "notes": "Cloning/complementation Results and Table 2 establish activity of the deposited PhoA sequence in mc2 155 derivatives."
+              }
+            ]
+          },
+          {
+            "subject": "alph_catalytic_function",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "alph_pnpp_dianion",
+            "description": "The whole-cell assay supplies pNPP as phosphomonoester substrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.185.16.4983-4991.2003",
+                "snippet": "p-nitrophenyl phosphate",
+                "notes": "Alkaline-phosphatase Methods: substrate solution is 2 mM pNPP in 1 M Tris at pH 8; optical activity is reported at 420 nm. The dianion is a curated reference form."
+              }
+            ]
+          },
+          {
+            "subject": "alph_catalytic_function",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "alph_hydrolytic_water",
+            "description": "Hydrolysis consumes water; the paper did not measure water consumption.",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/api/ontologies/go/terms?obo_id=GO%3A0004035",
+                "snippet": "a phosphate monoester + H2O",
+                "notes": "Native GO molecular-function definition supports the hydrolysis reaction class. Applying this chemistry to the primary pNPP assay is a curator interpretation; product identities were not independently established by chromatography or a phosphate-release assay."
+              }
+            ]
+          },
+          {
+            "subject": "alph_catalytic_function",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "alph_nitrophenol",
+            "description": "Dephosphorylation of the assayed ester yields the nitrophenol product pool.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.185.16.4983-4991.2003",
+                "snippet": "p-nitrophenyl phosphate",
+                "notes": "Methods: the optical assay is interpreted as release of the nitrophenol/phenolate pool from pNPP. Neutral 4-nitrophenol is the balanced reference form, not measured dominant speciation."
+              },
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/api/ontologies/go/terms?obo_id=GO%3A0004035",
+                "snippet": "a phosphate monoester + H2O = an alcohol + phosphate",
+                "notes": "Native GO molecular-function definition supports the hydrolysis reaction class. Applying this chemistry to the primary pNPP assay is a curator interpretation; product identities were not independently established by chromatography or a phosphate-release assay."
+              }
+            ]
+          },
+          {
+            "subject": "alph_catalytic_function",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "alph_hydrogenphosphate",
+            "description": "Inorganic phosphate is the expected hydrolysis coproduct, represented as HPO4(2\u2212).",
+            "evidence": [
+              {
+                "reference": "https://www.ebi.ac.uk/ols4/api/ontologies/go/terms?obo_id=GO%3A0004035",
+                "snippet": "alcohol + phosphate",
+                "notes": "Native GO molecular-function definition supports the hydrolysis reaction class. Applying this chemistry to the primary pNPP assay is a curator interpretation; product identities were not independently established by chromatography or a phosphate-release assay."
+              }
+            ]
+          },
+          {
+            "subject": "alph_regx3",
+            "predicate": "participates in",
+            "predicate_id": "biolink:participates_in",
+            "object": "alph_transcription_regulation",
+            "description": "Phosphorylated RegX3 participates directly in phoA transcriptional regulation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00190-07",
+                "snippet": "transcriptional control of phoA",
+                "notes": "Results and Figures 4\u20135: phosphorylated RegX3 directly binds and footprints the phoA promoter; reporter and transcript experiments connect this interaction to regulation. His-tagged proteins and truncated SenX3 were used in vitro."
+              }
+            ]
+          },
+          {
+            "subject": "alph_transcription_regulation",
+            "predicate": "positively regulates",
+            "predicate_id": "RO:0002213",
+            "object": "alph_catalytic_function",
+            "description": "In the assayed context, RegX3-dependent expression increases available PhoA activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00190-07",
+                "snippet": "induction of PhoA activity",
+                "notes": "Results and Figure 2C: inducible wild-type RegX3 restores activity in the tested \u0394senX3 background, whereas D52N does not. Figures 3\u20135 link the expression response to promoter control. The effect is mediated by expression, not direct allosteric activation of PhoA."
+              }
+            ]
+          },
+          {
+            "subject": "alph_catalytic_function",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "alph_activity_phenotype",
+            "description": "PhoA-mediated activity exemplifies the organism-level phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.185.16.4983-4991.2003",
+                "snippet": "PhoA activity",
+                "notes": "Table 2 and whole-cell assay Methods support this representative organismal enzyme-activity phenotype. Residual deletion-strain activity and other enzyme families remain outside the graph."
+              }
+            ]
+          }
+        ]
       }
     ]
   },

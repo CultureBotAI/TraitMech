@@ -14323,22 +14323,65 @@ window.searchData = [
   "discussion_id": "alkaline-phosphatase-activity-causal-graph-source-gap",
   "prompt": "Add primary microbial literature evidence for PhoA/PhoX alkaline phosphatase catalysis (EC 3.1.3.1), phosphate-ester hydrolysis products, and PhoBR regulation before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "alkaline phosphatase activity",
+  "source_id": "traitmech:000141",
+  "source_file": "alkaline_phosphatase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#phoa_alkaline_phosphatase_mechanism"
+  ],
+  "rationale": "The current record carries one constitutive-expression snippet and one API ZYM profile list (DOI:10.1128/JB.185.16.4983-4991.2003, DOI:10.1155/2021/8888641) without distinct catalytic reaction/product quotes for a multi-edge graph.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1128/JB.185.16.4983-4991.2003",
+   "DOI:10.1128/JB.00190-07"
+  ],
+  "posed_by": "claude",
+  "page_url": "../../pages/traits/physiology/alkaline_phosphatase_activity.html#alkaline-phosphatase-activity-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "alkaline-phosphatase-phosphate-sensing-boundary",
+  "prompt": "Resolve direct phosphate sensing, PhoU contacts and the context-dependent SenX3 phosphorylation balance before extending the upstream regulatory chain.",
+  "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "alkaline phosphatase activity",
   "source_id": "traitmech:000141",
   "source_file": "alkaline_phosphatase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#alph_regx3"
   ],
-  "rationale": "The current record carries one constitutive-expression snippet and one API ZYM profile list (DOI:10.1128/JB.185.16.4983-4991.2003, DOI:10.1155/2021/8888641) without distinct catalytic reaction/product quotes for a multi-edge graph.",
+  "rationale": "The 2025 pstB-deletion and soluble-SenX3 experiments challenge an obligatory membrane Pst-PhoU-SenX3 model. Purified-protein phosphotransfer assays support a PhoU/Pi-dependent shift in net RegX3 phosphorylation, while proposed binding residues, interfaces and conformational steps remain models. Intracellular Pi changes were inferred rather than directly measured.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1016/j.jbc.2025.110435"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/alkaline_phosphatase_activity.html#alkaline-phosphatase-phosphate-sensing-boundary"
+ },
+ {
+  "discussion_id": "alkaline-phosphatase-phoa-native-role",
+  "prompt": "Resolve PhoA maturation, native substrates and the source of residual phosphatase activity in the deletion strain.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "alkaline phosphatase activity",
+  "source_id": "traitmech:000141",
+  "source_file": "alkaline_phosphatase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#alph_phoa_family"
+  ],
+  "rationale": "Acylation and membrane association were tested, but exact processing and activating modifications remain unresolved. pNPP is an assay substrate; no universal growth benefit, metal occupancy, catalytic residue mechanism or contribution of every phosphatase follows. The sequence-matched A0QR75 entry lists two loci, which the protein-level attribution does not disambiguate.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
    "DOI:10.1128/JB.185.16.4983-4991.2003"
   ],
-  "posed_by": "claude",
-  "page_url": "../../pages/traits/physiology/alkaline_phosphatase_activity.html#alkaline-phosphatase-activity-causal-graph-source-gap"
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/alkaline_phosphatase_activity.html#alkaline-phosphatase-phoa-native-role"
  },
  {
   "discussion_id": "alpha-chymotrypsin-activity-xref-gap",
@@ -20410,8 +20453,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1025,
- "total_knowledge_gaps": 679,
+ "total_discussions": 1027,
+ "total_knowledge_gaps": 681,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
