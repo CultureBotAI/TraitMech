@@ -450,7 +450,7 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-nematode-endoparasitism-evidence-limits",
-  "prompt": "Resolve assay endpoints and strain provenance before adding rates, canonical taxa or causal proteins.",
+  "prompt": "Keep infection-stage observations separate from attachment scores, strain identity and proposed molecular effectors.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -458,12 +458,36 @@ window.searchData = [
   "source_id": "traitmech:000727",
   "source_file": "fungal_nematode_endoparasitism.yaml",
   "attaches_to": [],
-  "rationale": "Sun's Methods 2.6 counts attached spores or colonization; reported parasitism percentages are not curated as internal infection rates. Its imaged HR-eGFP1 is engineered, and morphological similarity to the wild type does not establish unchanged virulence. Its intestinal-route suggestion remains tentative; the distinct 1997 primary abstract supports ingestion in Harposporium cycloides. Lebrigand's S1 Text reports long laboratory passage and related isolate provenance, so these are not independent natural-strain exemplars. Predicted genes, expression and disputed assembly or mating-type interpretations are not required causal effectors. No canonical taxa, proteins or causal graph are asserted without further authority and strain-provenance work. Microscopy does not measure nutrient flux; no quantitative threshold, field efficacy or safety is inferred. The verification sidecar retains actual source locators, hashes and native verdicts; direct matching does not upgrade NOT_IN_ABSTRACT or UNRESOLVED. Full Glockling Methods and all raw experimental data were not accessed, and bounded notice checks are not comprehensive correction/retraction clearance.",
+  "rationale": "The new qualified H. minnesotensis example is supported by original infection imaging and the published host-label correction. Sun2015 and the retained Sun2024 evidence use plate scores that can include attached conidia; neither is curated as an internal-infection rate. Engineered AS3G1, HR-eGFP1 and the long-passaged Drechmeria laboratory lines have distinct provenance and are not independent natural-strain exemplars. The retained Harposporium abstract supports an ingestion route without establishing its full Methods or molecular machinery. The 2024 and 1997 evidence blocks retain their historical NOT_IN_ABSTRACT and UNRESOLVED outcomes; their original sources were not freshly reassessed in this pass. Predicted genes, expression, fluorescence and microscopy do not establish a specific effector, nutrient flux, field efficacy or safety. Exact protein-to-entry/internal-growth links remain open in the causal-graph discussion. Bounded publication-notice checks are not comprehensive correction/retraction clearance.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/fungal_nematode_endoparasitism.html#fungal-nematode-endoparasitism-evidence-limits"
+ },
+ {
+  "discussion_id": "fungal-nematode-endoparasitism-causal-graph-source-gap",
+  "prompt": "Resolve the specific fungal protein-to-entry or internal-growth mechanism with assay and strain boundaries intact.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "fungal nematode endoparasitism",
+  "source_id": "traitmech:000727",
+  "source_file": "fungal_nematode_endoparasitism.yaml",
+  "attaches_to": [
+   "causal_graphs"
+  ],
+  "rationale": "Selected studies establish real molecular effects, but the complete causal bridge to this spore-initiated internal-infection phenotype remains unresolved. Drechmeria Dso deletion removes observed hyphal fusion while mutant hyphae still grow inside worms; SapA localization and co-precipitation with host SPP-5 do not establish antimicrobial inhibition or an in-vivo infection role. DcEntA/B expressed as signal-peptide-deleted chimeras in the host epidermis alter immunity and host health; those experiments do not establish fungal effector necessity during natural infection. Hirsutella HIM-SKN7 deletion and overexpression change conidiation and the reported parasitism assay, but hosts are added after 14 days of fungal culture without demonstrated equalization of the actual exposure, and no specific downstream target or isolated entry mediator is established. Purified Hasp proteolysis and juvenile killing in the primary abstract are not a demonstrated fungal-invasion mechanism. No cross-strain composite, generic protease placeholder or NONMECHANISTIC graph is added. This is a bounded source gap, not a claim that such mechanisms do not exist.",
+  "num_experiments": 0,
+  "num_evidence": 4,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pgen.1006017",
+   "DOI:10.1371/journal.pgen.1009600",
+   "DOI:10.1038/srep30047",
+   "DOI:10.1016/j.micres.2009.01.003"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/fungal_nematode_endoparasitism.html#fungal-nematode-endoparasitism-causal-graph-source-gap"
  },
  {
   "discussion_id": "fungal-nematophagy-scope-and-hierarchy",
@@ -20617,8 +20641,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1034,
- "total_knowledge_gaps": 687,
+ "total_discussions": 1035,
+ "total_knowledge_gaps": 688,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
