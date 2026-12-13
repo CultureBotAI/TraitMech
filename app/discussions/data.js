@@ -20431,15 +20431,17 @@ window.searchData = [
  },
  {
   "discussion_id": "unconventional-secretion-exemplars-and-mechanisms",
-  "prompt": "Resolve natural exemplars and mechanisms separately for each route.",
+  "prompt": "Resolve the missing causal links and route-specific export machinery.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "unconventional protein secretion",
   "source_id": "traitmech:000648",
   "source_file": "unconventional_protein_secretion.yaml",
-  "attaches_to": [],
-  "rationale": "Retain qualified laboratory observations without labeling engineered fluorescent cargo or conditional trafficking mutants as natural canonical exemplars. Natural strain provenance, source figures and accession-level functional evidence need further review before adding examples or a protein-resolved graph. The three CUPS papers share investigators and are not independent-laboratory replications; the Aspergillus study supports a different route, not replication of CUPS. No universal starvation trigger, signal-peptide absence, COPII independence, autophagosome or conserved export apparatus is asserted. ATG-dependent export remains a possible narrower research target, not an allocated additional trait.",
+  "attaches_to": [
+   "causal_graphs#cups_rcy1_snf7_yeast"
+  ],
+  "rationale": "The graph now records supported Snf7 assembly chemistry and separate Snf7/Rcy1 effects on CUPS morphology and Acb1 export. A direct demonstration that polymerization drives CUPS maintenance or that altered CUPS morphology mediates reduced secretion is still missing from the inspected experiments. Figure 6 L121D rescue does not measure morphology or equal mutant abundance/folding; the cited 2009 polymerization study remains unacquired. Final cargo collection, membrane crossing and delivery require further tests. Native figure-label discrepancies are preserved in evidence notes. Exact narrower protein-family grounding and natural strain exemplars remain open. The CUPS papers share investigators; the Aspergillus study supports a different route, not independent replication of CUPS. No universal apparatus or trigger is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
