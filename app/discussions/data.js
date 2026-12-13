@@ -18932,21 +18932,21 @@ window.searchData = [
  },
  {
   "discussion_id": "phenylalanine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Add primary microbial literature evidence for phenylalanyl aminopeptidase/arylamidase catalysis and substrate cleavage before constructing causal_graphs.",
+  "prompt": "Maintain the source-backed representative reporter-hydrolysis branch and its experimental limits.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "phenylalanine arylamidase activity",
   "source_id": "traitmech:000168",
   "source_file": "phenylalanine_arylamidase_activity.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#phenylalanine_arylamidase_pepn_hydrolysis"
   ],
-  "rationale": "The current record carries two diagnostic enzyme-panel survey snippets (DOI:10.1099/ijsem.0.006017, DOI:10.1128/JCM.40.9.3427-3431.2002) without verbatim catalytic reaction quotes.",
+  "rationale": "Primary purified microbial aminopeptidase assays now support the reported Phe-AMC branch. Current protein identity, measured reporter release and inferred net coproducts remain distinct from diagnostic positivity.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1128/JB.00108-12"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/phenylalanine_arylamidase_activity.html#phenylalanine-arylamidase-activity-causal-graph-source-gap"
