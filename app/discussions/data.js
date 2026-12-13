@@ -15493,11 +15493,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_n_acetylhexosaminidase_chb_sketch"
   ],
-  "rationale": "The current record pairs one IUBMB EC 3.2.1.52 reaction snippet with a strain enzyme-production snippet (DOI:10.1021/jf020965x) that does not state a distinct second mechanistic step.",
+  "rationale": "Historical Chb mechanism and protein gap reassessed against purified aryl-substrate kinetics, mutant structures, primary retention abstract and native family/function/chemical identities. The historical prompt does not establish NagZ equivalence, muropeptide cleavage or YS-1 sequence identity.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://iubmb.qmul.ac.uk/enzyme/EC3/2/1/52.html"
+   "DOI:10.1042/bj3280945"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_n_acetylhexosaminidase_activity.html#beta-n-acetylhexosaminidase-activity-causal-graph-source-gap"
@@ -15514,11 +15514,11 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#beta_n_acetylhexosaminidase_chb_sketch"
   ],
-  "rationale": "The record's primary literature (EC 3.2.1.52, DOI:10.1021/jf020965x) establishes hydrolytic release of terminal non-reducing N-acetyl-D-hexosamine residues and N-acetylhexosaminidase production in Serratia marcescens (NCBITaxon:615), but a verified UniProtKB accession on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "Historical Chb mechanism and protein gap reassessed against purified aryl-substrate kinetics, mutant structures, primary retention abstract and native family/function/chemical identities. The historical prompt does not establish NagZ equivalence, muropeptide cleavage or YS-1 sequence identity.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1021/jf020965x"
+   "DOI:10.1042/bj3280945"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/beta_n_acetylhexosaminidase_activity.html#beta-n-acetylhexosaminidase-activity-protein-example-gap"
