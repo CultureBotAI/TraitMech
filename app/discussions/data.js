@@ -16873,15 +16873,17 @@ window.searchData = [
  },
  {
   "discussion_id": "extracellular-vesicle-production-route-mechanisms",
-  "prompt": "Ground separate biogenesis mechanisms without universalizing them.",
+  "prompt": "Extend the supported lytic route with separately resolved biogenesis mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "extracellular membrane vesicle production",
   "source_id": "traitmech:000649",
   "source_file": "extracellular_membrane_vesicle_production.yaml",
-  "attaches_to": [],
-  "rationale": "The bacterial sources support distinct endolysin-associated routes; the yeast work supports trafficking contributions; the methanogen's budding and large-vesicle lysis models remain qualified. No common protein apparatus follows from these observations. Before adding route-specific causal graphs, inspect the remaining panels, supplements and strain provenance and resolve the relevant protein accessions with taxon-paired functional evidence. The verified PS exemplar does not ground bacterial Lys or yeast SEC proteins. Do not infer vesicle production from a sequence feature, cargo annotation, membrane blebbing alone or an isolation protocol that mechanically manufactures particles from cells.",
+  "attaches_to": [
+   "causal_graphs#vesicle_lys_explosive_lysis"
+  ],
+  "rationale": "A representative Lys-associated graph now separates muramidase chemistry, peptidoglycan breakdown, rupture, fragments and closed vesicles. Native PAO1 and PA14 references, the primary construct methods, selected main figures and all ten pages of the 2016 supplement resolve those bounded links. Remaining gaps include exact full-length Lys-family grounding, endogenous substrate-access machinery under each condition, direct spanin tests and sequence-resolved machinery for the distinct Bacillus, yeast and archaeal routes. Static archaeal wall passage does not identify a bacterial Lys homologue. Broader natural-isolate examples need direct particle evidence and resolved provenance. Original movies, raw microscopy, raw biochemical data and the 2025 supplement remain uninspected; no common apparatus follows from a shared phenotype.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
