@@ -19242,13 +19242,34 @@ window.searchData = [
   "source_name": "phagotrophy",
   "source_id": "traitmech:000628",
   "source_file": "phagotrophy.yaml",
-  "attaches_to": [],
-  "rationale": "Growth and isotope incorporation establish nutritional use without identifying a universal phagosomal digestion or assimilation mechanism. Distinguish prey origin, release of dissolved metabolites, direct organic assimilation and respiration followed by carbon refixation. Isotope mass balance does not by itself separate all these routes. Sequence annotation or differential expression alone would not establish native protein function. Obtain taxon-paired functional evidence and inspect relevant supplements before adding protein accessions or a causal graph.",
+  "attaches_to": [
+   "causal_graphs#phagotrophy_wash_contribution"
+  ],
+  "rationale": "The representative amoebal WASH branch now supplies native functional evidence for phagosomal proteolysis and prey-qualified growth. It does not transfer a protein mechanism to BG-1, identify a universal phagotrophic pathway or separate every direct organic-assimilation and respiration/refixation route. Growth and isotope incorporation remain complementary endpoints from different organisms. Relevant main assays were inspected; supplementary uptake controls, cited constructs, exact stock sequences and a selective mediation experiment remain unverified.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/phagotrophy.html#phagotrophy-assimilation-mechanism-evidence"
+ },
+ {
+  "discussion_id": "phagotrophy-wash-nutritional-mediation",
+  "prompt": "Resolve how WASH-dependent trafficking contributes to prey-specific nutritional growth.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phagotrophy",
+  "source_id": "traitmech:000628",
+  "source_file": "phagotrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#phagotrophy_wash_contribution"
+  ],
+  "rationale": "The knockout changes phagosomal degradation, hydrolase distribution and prey-dependent growth, without selectively isolating the degradation step as the cause of growth impairment. Whole-cell enzyme activity is not phagosomal activity, and fixed localization is not recycling flux. Figure 8 is a model. Native reference Q54CK9 does not authenticate experimental Ax2/Ax3 sequences. The prey-qualified plaque-growth process remains reviewed label-only; generic growth GO:0040007 describes size or mass increase and is not accepted as exact identity for this composite endpoint.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/phagotrophy.html#phagotrophy-wash-nutritional-mediation"
  },
  {
   "discussion_id": "phenylalanine-arylamidase-activity-xref-gap",
@@ -20979,8 +21000,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1051,
- "total_knowledge_gaps": 704,
+ "total_discussions": 1052,
+ "total_knowledge_gaps": 705,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
