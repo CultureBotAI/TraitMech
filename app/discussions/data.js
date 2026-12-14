@@ -16764,13 +16764,34 @@ window.searchData = [
   "source_name": "ER-phagy",
   "source_id": "traitmech:000642",
   "source_file": "er_phagy.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples remain unset because natural strain provenance has not been independently verified for the laboratory reporter and perturbation strains. Do not infer natural or engineered origin from a mutant label. The yeast doing the degradation carries this phenotype; a bacterium eliciting an animal-host response does not. Resolve native taxon-paired protein accessions and direct functional evidence before adding a causal graph. Neither Atg39/Atg40 nor Nem1-Spo7/ESCRT dependence is an unconditional definition of ER-phagy across all routes and microbial taxa. Keep reduced rates, residual turnover and complete absence distinct, and do not equate impaired vacuolar function with selective loss of this phenotype.",
+  "attaches_to": [
+   "causal_graphs#er_phagy_atg40_membrane_remodeling"
+  ],
+  "rationale": "A representative Atg40-dependent yeast macro-ER-phagy branch and a qualified laboratory reporter example are now supported by primary whole-text, original figure, strain-table and protein-reference inspection. Natural-isolate prevalence and exact physical-stock identity remain unresolved. Atg8/receptor assembly, membrane deformation, cargo capture, vacuolar reporter processing and complete degradation remain distinct. Atg40 dependence is not an unconditional definition across micro/macro routes or taxa. Three legacy evidence entries are preserved without fresh source reacquisition.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/er_phagy.html#er-phagy-exemplars-and-route-mechanisms"
+ },
+ {
+  "discussion_id": "er-phagy-atg40-remodeling-boundaries",
+  "prompt": "Resolve direct scission, cargo coupling and construct-dependent rescue.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ER-phagy",
+  "source_id": "traitmech:000642",
+  "source_file": "er_phagy.yaml",
+  "attaches_to": [
+   "causal_graphs#er_phagy_atg40_membrane_remodeling"
+  ],
+  "rationale": "Direct Atg40 scission remains unresolved. The 2020 reticulon-40C rescue and 2026 Rtn1-Atg40Ct failure to rescue independent cargo processing require construct/background/condition reconciliation. Neutral-lipid depletion and lst1 deletion demonstrate receptor-cargo uncoupling; lipid-ratio effects on bendability remain a proposed explanation. Preserve original caption, construct-order, table-filename, medium and statistical-reporting differences. Original source-data archives, raw images, full lipid-matrix reanalysis, stock sequences and 2020 analysis scripts remain outside the inspection. No independent scientific sign-off or exhaustive literature/notice clearance is claimed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/er_phagy.html#er-phagy-atg40-remodeling-boundaries"
  },
  {
   "discussion_id": "eukaryotic-flagellar-autotomy-scope",
@@ -20769,8 +20790,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1041,
- "total_knowledge_gaps": 694,
+ "total_discussions": 1042,
+ "total_knowledge_gaps": 695,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",

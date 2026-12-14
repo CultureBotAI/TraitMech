@@ -50,6 +50,29 @@ evidence:
     using unsaturated exposures. Uptake or membrane scission alone does not prove
     complete degradation. Actual figures, supplements, complete Methods and independent
     strain provenance were not inspected.
+- reference: DOI:10.1038/s41467-020-17163-y
+  snippet: Atg40 bends ER membranes
+  notes: PMID:32620754, PMC7335187. Complete native main text and Methods, original
+    yeast Figures 1-5 and model 7, supplemental yeast Figures 1-6/11, all strain/plasmid
+    rows, peptide/crystal tables and the reporting summary were inspected. Atg40 topology,
+    morphology rescue, receptor/chimera perturbations, Atg8-binding assays and ER-reporter
+    processing support a conditional macro-ER-phagy branch. Direct Atg40 membrane-scission
+    sufficiency remains unresolved. Artificial Atg8 tetramers, detergent-solubilized
+    protein, short peptide crystals and fusion constructs are not native whole-pathway
+    reconstitution. Mammalian figure pixels, original source-data archive, movie,
+    primers and analysis scripts remain uninspected.
+- reference: DOI:10.1126/sciadv.aee9856
+  snippet: Atg40, but not cargo
+  notes: 'PMID:42284410, PMC13262609. Complete native main text/Methods, all original
+    main Figures 1-5 and supplemental Figures S1-S10 were inspected. Neutral-lipid-deficient
+    and lst1-deleted laboratory cells separate Atg40 turnover from cargo capture.
+    Reporter cleavage is impaired with residual activity, while bulk-autophagy proxies
+    remain active under the tested rapamycin conditions. Temperature rescue correlates
+    with lipid ratios and receptor mobility; membrane bendability is predicted, not
+    directly measured. The original archive filenames are mismatched: table_s3.docx
+    contains strain Table S1, table_s1.xlsx contains ER-lipid Table S2, and table_s2.xlsx
+    contains whole-cell Table S3. All 87 strain rows were read; full lipid matrices
+    were not reanalyzed.'
 discussions:
 - discussion_id: er-phagy-route-scope-and-flux
   prompt: Review route-inclusive scope and cargo-selective degradative flux.
@@ -73,17 +96,34 @@ discussions:
   prompt: Resolve natural exemplars and route-specific protein mechanisms.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: Canonical examples remain unset because natural strain provenance has
-    not been independently verified for the laboratory reporter and perturbation strains.
-    Do not infer natural or engineered origin from a mutant label. The yeast doing
-    the degradation carries this phenotype; a bacterium eliciting an animal-host response
-    does not. Resolve native taxon-paired protein accessions and direct functional
-    evidence before adding a causal graph. Neither Atg39/Atg40 nor Nem1-Spo7/ESCRT
-    dependence is an unconditional definition of ER-phagy across all routes and microbial
-    taxa. Keep reduced rates, residual turnover and complete absence distinct, and
-    do not equate impaired vacuolar function with selective loss of this phenotype.
+  rationale: A representative Atg40-dependent yeast macro-ER-phagy branch and a qualified
+    laboratory reporter example are now supported by primary whole-text, original
+    figure, strain-table and protein-reference inspection. Natural-isolate prevalence
+    and exact physical-stock identity remain unresolved. Atg8/receptor assembly, membrane
+    deformation, cargo capture, vacuolar reporter processing and complete degradation
+    remain distinct. Atg40 dependence is not an unconditional definition across micro/macro
+    routes or taxa. Three legacy evidence entries are preserved without fresh source
+    reacquisition.
   posed_by: codex
   posed_date: '2026-10-06'
+  attaches_to:
+  - causal_graphs#er_phagy_atg40_membrane_remodeling
+- discussion_id: er-phagy-atg40-remodeling-boundaries
+  prompt: Resolve direct scission, cargo coupling and construct-dependent rescue.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-14'
+  attaches_to:
+  - causal_graphs#er_phagy_atg40_membrane_remodeling
+  rationale: Direct Atg40 scission remains unresolved. The 2020 reticulon-40C rescue
+    and 2026 Rtn1-Atg40Ct failure to rescue independent cargo processing require construct/background/condition
+    reconciliation. Neutral-lipid depletion and lst1 deletion demonstrate receptor-cargo
+    uncoupling; lipid-ratio effects on bendability remain a proposed explanation.
+    Preserve original caption, construct-order, table-filename, medium and statistical-reporting
+    differences. Original source-data archives, raw images, full lipid-matrix reanalysis,
+    stock sequences and 2020 analysis scripts remain outside the inspection. No independent
+    scientific sign-off or exhaustive literature/notice clearance is claimed.
 curation_history:
 - timestamp: '2026-10-06T12:48:38Z'
   curator: codex
@@ -94,3 +134,165 @@ curation_history:
     in v518 with v514's unchanged parent context. Deferred unverified examples, mappings
     and protein graphs.
   llm_assisted: true
+- timestamp: '2026-12-14T03:15:37Z'
+  curator: codex
+  action: ADD_ATG40_ER_REMODELING_MECHANISM
+  changes: Add a representative four-node/three-edge Atg40 membrane-remodeling branch
+    for yeast macro-ER-phagy, supported by complete primary main-text/Methods, original
+    microbial figures, relevant 2020 strain/plasmid/peptide tables and the 2026 strain
+    table. Distinguish protein-associated membrane bending, inferred contribution
+    to cargo turnover, receptor delivery and completed degradation. Preserve unresolved
+    direct scission and the differing 2020/2026 Rtn1-fusion rescue results. The 2026
+    lipid-deficient and lst1 perturbations separate receptor turnover from cargo capture;
+    predicted lipid mechanics are not encoded as demonstrated steps. Add one reviewed
+    Q99325 S288c reference with exact family identity and a separate qualified SFNY
+    laboratory reporter example at species level, without stock authentication. Fourteen
+    original source objects and seven new excerpts retain actual sharing status; one
+    taxonomy object is reused. Preserve the original archive filename/internal-table
+    mismatch, residual activity, assay conditions, construct and statistical-reporting
+    limits. Three legacy evidence entries remain unchanged without fresh source acquisition.
+    Definition, source, identifier, hierarchy, PROPOSED status and earlier history
+    are preserved. No universal Atg40 requirement, micro-ER-phagy mechanism, natural-isolate
+    prevalence, complete cargo mass balance, paid research or independent sign-off
+    is claimed.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.1126/sciadv.aee9856
+  note: 'Qualified laboratory example: the auxotrophic SFNY3651 Sec63-GFP control,
+    with supporting SFNY3655 Rtn1-GFP control, exhibits vacuolar reporter processing
+    after 16 h of rapamycin treatment in glucose synthetic medium at 30 C. Figure
+    1 and supplemental S1/S2 pair cleavage with vacuolar fluorescence and genetic
+    comparisons. The Methods specify 200-400 ng/ml rapamycin rather than a unique
+    concentration for every panel. Internal strain Table S1 is stored in the archive
+    file named table_s3.docx. This is a reporter-based degradative phenotype, not
+    complete ER mass balance, natural-isolate prevalence or physical identity with
+    the S288c reference protein stock.'
+causal_graphs:
+- graph_id: er_phagy_atg40_membrane_remodeling
+  title: Atg40-dependent ER remodeling in yeast macro-ER-phagy
+  description: A representative yeast branch links Atg40-associated membrane bending
+    to selective autophagosome-mediated ER turnover and the ER-phagy phenotype.
+  scope_status: MECHANISTIC
+  scope_notes: Source-qualified to yeast laboratory assays induced with rapamycin.
+    The 2020 study uses 200 ng/ml at 30 C with differing 3/6/8/24 h imaging, binding
+    and turnover endpoints; the 2026 study specifies 200-400 ng/ml, mainly 16 h reporter
+    measurements at 30 C and a separate 20 C rescue. Atg8 binding/assembly, reticulon-like
+    deformation and cargo turnover are related but distinct. Membrane bending is not
+    direct fission; Atg40 turnover does not alone establish cargo capture. Artificial
+    Atg8 tetramers, atg4/ypt7 perturbations and purified short peptides are not native
+    whole-cell equivalents. The 2020/2026 Rtn1-fusion rescue difference is retained.
+    Micro-ER-phagy, nucleophagy, mammalian mechanisms, complete cargo mass balance
+    and a universal Atg40 requirement are outside this branch.
+  nodes:
+  - node_id: atg40
+    label: Atg40 ER-phagy receptor
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR062649
+    gene_symbols:
+    - ATG40
+    description: Whole-protein ATG40 family identity. Native family annotations establish
+      identity; the primary experiments establish the represented function. Source-specific
+      Atg8 interaction and reticulon-like topology remain qualified to the tested
+      yeast system.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q99325
+      protein_label: Autophagy-related protein 40
+      gene_symbol: ATG40
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-14'
+      entry_version: 143
+      sequence_version: 1
+      role: Current S288c Atg40 reference for the yeast reticulon-like receptor; the
+        reference is distinct from BY4741/W303/BJ3505 and SFNY experimental stocks,
+        tagged proteins and short peptide constructs.
+      evidence:
+      - reference: DOI:10.1038/s41467-020-17163-y
+        snippet: Atg40 is a bona fide reticulon-like protein
+        notes: Figures 1-5 and supplementary strain/plasmid tables connect Atg40 topology,
+          morphology rescue, Atg8 binding and ER-reporter turnover. The native reviewed
+          Q99325 reference is 256 residues, entry 143/sequence 1, taxon 559292 and
+          proteome UP000002311. Primary Y242A/M245A AIM substitutions take precedence
+          over the registry feature that refers to M245 with A245 as partner. No exact
+          engineered-stock sequence or full-length atomic structure is asserted.
+  - node_id: er_membrane_bending
+    label: membrane bending
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0097753
+    description: Atg40-associated deformation and curvature of ER membranes during
+      the represented macroautophagic route. This does not equate curvature, fission
+      and cargo capture or assert direct isolated-protein scission.
+  - node_id: reticulophagy_process
+    label: reticulophagy
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0061709
+    description: The autophagosome-mediated ER turnover process in the inspected yeast
+      experiments. This GO process is narrower than the route-inclusive organismal
+      trait and is not its exact synonym.
+  - node_id: er_phagy_trait
+    label: ER-phagy
+    node_type: TRAIT
+    grounding: traitmech:000642
+    description: The microbial selective ER-degradation phenotype. The represented
+      macro route contributes without making Atg40 a universal requirement for micro-ER-phagy
+      or all taxa.
+  edges:
+  - subject: atg40
+    predicate: acts upstream of or within, positive effect
+    predicate_id: RO:0004032
+    object: er_membrane_bending
+    description: Atg40 positively contributes to ER membrane deformation in the assayed
+      yeast contexts.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-17163-y
+      snippet: generates membrane curvature in the ER
+      notes: Figure 1 combines cysteine-accessibility/topology evidence with morphology
+        rescue by Atg40 overexpression; the original Figure 1b background includes
+        rtn1/rtn2/yop1/atg40 deletions. Figure 4 uses induced Atg8 assemblies to test
+        local ER deformation. The relation allows a contribution within a functioning
+        system; it does not assert direct purified-protein membrane fission, exact
+        native oligomer stoichiometry or an unconditional requirement for overall
+        ER morphology.
+  - subject: er_membrane_bending
+    predicate: causally upstream of or within
+    predicate_id: RO:0002418
+    object: reticulophagy_process
+    description: Reticulon-like ER deformation contributes within the Atg40-dependent
+      cargo-sequestration and turnover route, with other machinery required.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-17163-y
+      snippet: important for ER-phagy
+      notes: Figure 2b/c compares non-reticulon TMD-40C chimeras and reticulon-40C
+        fusions using Sec63-GFP processing; Figure 2e tests lumenal continuity by
+        FRAP. Atg8 binding and membrane tethering alone do not restore the reporter
+        readout. The deformation-to-turnover link is an integrated causal interpretation
+        of these perturbations, not direct measurement of native scission or whole-pathway
+        sufficiency. The 2020 Rtn1-40C rescue is Figure 2c.
+    - reference: DOI:10.1126/sciadv.aee9856
+      snippet: these domains are not sufficient
+      notes: 'Discussion and original Supplementary Figure S6 qualify sufficiency:
+        Rtn1-Atg40Ct-3xHA fails to restore independent Sec63/Lst1 processing under
+        two promoters, despite fusion-protein delivery. This differs from the 2020
+        fusion-rescue result; tags, expression constructs, backgrounds and assay conditions
+        differ, and no head-to-head reconciliation was done. Lst1 dependence and the
+        neutral-lipid mutant separate receptor assembly/turnover from cargo capture.
+        Predicted PE:PC-dependent bendability is not encoded as an independently established
+        causal step.'
+  - subject: reticulophagy_process
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: er_phagy_trait
+    description: The assayed selective macroautophagic turnover of ER material contributes
+      to the microbial ER-phagy phenotype.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-17163-y
+      snippet: vacuolar cleavage
+      notes: Figure 2b/c Sec63-GFP processing and supplemental S6 Rtn1-GFP assays
+        support a degradative reporter endpoint in an operating autophagic system.
+        The phenotype bridge is scoped to this macro route. Reporter processing is
+        not complete ER destruction, a fixed rate, proof of every lipid/protein cargo
+        being degraded or evidence that all ER-phagy uses Atg40.
