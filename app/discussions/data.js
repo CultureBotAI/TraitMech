@@ -12453,15 +12453,17 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-nematode-trap-mechanism-and-source-limits",
-  "prompt": "Resolve trap-specific mechanisms and provenance without universalizing correlations.",
+  "prompt": "Resolve FIG2 developmental mediation and the remaining trap-specific mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal nematode-trap formation",
   "source_id": "traitmech:000718",
   "source_file": "fungal_nematode_trap_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Genomic homology, gene-family expansion and expression changes do not validate sequence-only phenotype predictions. Formation, adhesion, ring inflation and subsequent infection require separate functional evidence. No common protein inventory, inducer or mechanism is inferred across traps; protein examples and causal graphs remain unset. Existing narrow children retain their qualified canonical examples; none is duplicated onto the parent. Ji's ring isolate is described first as derived from a teleomorph and later as soil-derived, and Results/caption adhesive-layer measurements differ. Do not silently reconcile them. Its column strain is not the 2016 child's strain. Notice checks were bounded: Cell and Crossmark access failed, while PubMed, Crossref and three publisher records were inspected. Yang's linked CommentIn is commentary, not a correction designation or independent experiment. Source hashes, exact query outcomes and inspection limits are in the sidecar.",
+  "attaches_to": [
+   "causal_graphs#fungal_nematode_trap_formation_fig2"
+  ],
+  "rationale": "A representative FIG2-associated developmental contribution is now supported by targeted disruption in a net-forming fungus and RNAi in a constricting-ring fungus. The evidence supports conditional contribution, with growth pleiotropy, replicate independence, missing rescue and RNAi off-target limitations. It does not identify a common calcium-flux mechanism, complete signaling chain or universal protein inventory across every trap type. FIG1 is a separate homolog, and an organism-specific AoFIG2 reference does not identify DdaFIG2 or prove sequence-only phenotype prediction. Formation remains separate from adhesion, inflation, capture, killing, digestion and assimilation. Knob, column and nonconstricting-ring mechanisms remain separately open. Existing child examples remain unchanged. The parent gains the separate2019 phenotype-positive WT observation, qualified to the source strain and induction conditions. Historical definition, morphological-boundary and notice-check evidence retains its earlier scope. Ji source-specific isolate/adhesive-layer discrepancies are not silently reconciled.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
