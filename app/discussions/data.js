@@ -13371,22 +13371,41 @@ window.searchData = [
   "discussion_id": "filamentous-colony-causal-graph-source-gap",
   "prompt": "Add primary literature evidence for filamentous cell-chain growth, extracellular matrix, and swarming/sliding determinants of filamentous colony outline before constructing causal_graphs.",
   "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "filamentous colony",
+  "source_id": "METPO:1007066",
+  "source_file": "filamentous_colony.yaml",
+  "attaches_to": [
+   "causal_graphs#filamentous_colony_flo11_contribution"
+  ],
+  "rationale": "The original descriptive citation lacked an experimentally supported route. Two inspected primary yeast studies now support a conditional FLO11-to-pseudohyphal-colony contribution with an eligible current reference protein.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1111/j.1365-2958.2007.06014.x"
+  ],
+  "posed_by": "claude",
+  "page_url": "../../pages/traits/other/filamentous_colony.html#filamentous-colony-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "filamentous-colony-mechanism-and-boundary-scope",
+  "prompt": "Resolve additional colony-development routes and the context-specific boundary between filamentous and rhizoid outline.",
+  "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "filamentous colony",
   "source_id": "METPO:1007066",
   "source_file": "filamentous_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#filamentous_colony_flo11_contribution"
   ],
-  "rationale": "The current record carries a single general colony-morphology overview snippet (DOI:10.7759/cureus.374) without specific genetic or cellular morphogenesis quotes.",
+  "rationale": "The graph is one conditional yeast route. The inherited OMP definition distinguishes individual projections from rhizoid branching, while the papers describe branched pseudohyphal colony growth; do not infer a universal morphology rule or collapse the terms. Further bacterial, true-hyphal, extracellular-matrix and motility routes require their own primary causal evidence. Flo11 participation does not establish that homotypic binding is the sole mediator. Strain backgrounds, engineered FLO8 restoration, native reference sequences, microscopy and agar-wash endpoints remain distinct. Original main figures relevant to the colony comparisons were inspected; other figure pixels, Fichtner supplements, raw data and independent resequencing remain outside this review. No exhaustive literature or correction clearance is claimed.",
   "num_experiments": 0,
-  "num_evidence": 1,
-  "evidence_refs": [
-   "DOI:10.7759/cureus.374"
-  ],
-  "posed_by": "claude",
-  "page_url": "../../pages/traits/other/filamentous_colony.html#filamentous-colony-causal-graph-source-gap"
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/other/filamentous_colony.html#filamentous-colony-mechanism-and-boundary-scope"
  },
  {
   "discussion_id": "fried-egg-shaped-colony-causal-graph-source-gap",
@@ -20689,8 +20708,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1037,
- "total_knowledge_gaps": 690,
+ "total_discussions": 1038,
+ "total_knowledge_gaps": 691,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
