@@ -18288,13 +18288,34 @@ window.searchData = [
   "source_name": "mitophagy",
   "source_id": "traitmech:000639",
   "source_file": "mitophagy.yaml",
-  "attaches_to": [],
-  "rationale": "The evidence uses reporter and perturbation strains; natural strain provenance is not independently established. Keep canonical examples unset rather than presenting deficient mutants as positive exemplars. Atg43 in fission yeast and Atg32 in budding yeast do not define a universal receptor inventory. Atg43 also has mitophagy-independent functions, so growth effects alone do not measure mitophagy. Require native taxon-paired protein accession checks and direct functional evidence before a causal graph. Do not encode mitochondrial genes or a detector profile as the phenotype, or require every degraded mitochondrion to be damaged.",
+  "attaches_to": [
+   "causal_graphs#mitophagy_atg43_adaptor"
+  ],
+  "rationale": "A representative Atg43 branch and qualified TFSP407 laboratory reporter example now have fresh primary whole-text, main-figure, supplemental control-figure, resource-table and native reference inspection. Natural prevalence and exact historical stock sequences remain unresolved. The O13709 strain 972 reference is not asserted identical to engineered TFSP stocks. Atg43-dependent growth, mitochondrial localization, adaptor activity, reporter degradation and long-term regrowth remain distinct. Atg32 and the older microautophagy sources retain historical abstract-only scope; no universal receptor inventory or damaged-only selection is imposed.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/mitophagy.html#mitophagy-exemplars-and-native-mechanisms"
+ },
+ {
+  "discussion_id": "mitophagy-atg43-regulation-and-assay-limits",
+  "prompt": "Resolve native adaptor regulation and route-specific degradation limits.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "mitophagy",
+  "source_id": "traitmech:000639",
+  "source_file": "mitophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#mitophagy_atg43_adaptor"
+  ],
+  "rationale": "The 2026 follow-up supports regulation but does not identify the upstream kinase, directly measure phosphoregulation of Atg8 binding or reconstitute purified Ppa2 catalysis. GFP tags alter Atg43 growth or phosphorylation kinetics; phosphomimetics are not phosphoserines. Tom70 retains mitochondrial Atg43 and residual reporter processing, leaving alternative mechanisms. Preserve the original Atg40/Atg43 caption, Yta4 transmembrane-end, supplemental-figure and lysate/band-shift wording discrepancies. Other supplemental pixels, 2026 strain/plasmid tables, raw blots, exact stock sequences and complete mass balance remain outside this inspection. No independent scientific sign-off or exhaustive literature/notice clearance is claimed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/mitophagy.html#mitophagy-atg43-regulation-and-assay-limits"
  },
  {
   "discussion_id": "mucocyst-discharge-scope-and-homology",
@@ -20790,8 +20811,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1042,
- "total_knowledge_gaps": 695,
+ "total_discussions": 1043,
+ "total_knowledge_gaps": 696,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",

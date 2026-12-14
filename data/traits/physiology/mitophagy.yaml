@@ -10,18 +10,17 @@ parent_traits:
 - traitmech:000638
 evidence:
 - reference: DOI:10.7554/eLife.61245
-  snippet: Thus, we hereafter refer to the selective autophagic degradation of mitochondria
-    in fission yeast as mitophagy.
-  notes: PMID:33138913, PMC7609059. Full-text Results section s2-2, not the scientific
-    Abstract, directly read in Europe PMC XML at https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7609059/fullTextXML.
-    Results s2-1/s2-2, Methods s4-1/s4-5/s4-8 and actual Figure 1 plus its figure
-    supplement 1 were inspected. In Schizosaccharomyces pombe, mitochondrial reporter
-    processing has Atg1 and vacuolar-protease Isp6 controls; Atg43 perturbation and
-    complementation distinguish mitochondrial turnover from bulk, cytoplasmic and
-    ER turnover. atg43-1 is a partial allele, not the complete deletion, which also
-    impairs vegetative growth. Tom70 deletion retains weak processing on long exposure.
-    Other actual figures, complete Methods, Key Resources Table and natural strain
-    provenance were not inspected.
+  snippet: selective autophagic degradation of mitochondria
+  notes: PMID:33138913, PMC7609059. Fresh inspection covers the complete scientific
+    main JATS, all Methods and all 160 resource-table rows, original main Figures
+    1-7 and original Figure 1 supplement 1 panels A-I. Atg1/Isp6 controls, Atg43 perturbation/complementation,
+    distinct mitochondrial reporters and cytoplasmic/ER controls support selective
+    degradation during nitrogen starvation. atg43-1 retains a C-terminal fragment;
+    complete deletion also impairs vegetative growth. Tom70 deletion retains weak
+    processing on long exposure. Reporter time courses differ and do not establish
+    equal numerical flux. Raw blots, exact stock sequences, other supplemental figure
+    pixels, reporting form and peer-review subarticles remain uninspected. The shorter
+    definition excerpt is freshly verified against the native original.
 - reference: DOI:10.1016/j.devcel.2009.06.014
   snippet: This gene is not required for other types of selective autophagy or for
     nonspecific macroautophagy.
@@ -53,6 +52,18 @@ evidence:
     route-sensitive interpretation, not universal microautophagy or a universal UTH1
     requirement. Full text, actual electron micrographs and strain provenance were
     not inspected.
+- reference: DOI:10.1016/j.jbc.2026.111326
+  snippet: additional mechanisms
+  notes: PMID:41759732, PMC13018932. Complete scientific main text, embedded captions,
+    Discussion and Experimental Procedures were read. Yta4/Ppa2 perturbations and
+    Atg43 migration/site mutants qualify regulation, but phosphorylation and reporter
+    processing remain distinct. Residual activity, tagged-protein perturbations and
+    partial double-mutant rescue leave additional mechanisms unresolved. A phosphorylation
+    effect on Atg8 binding is proposed rather than directly measured; the upstream
+    kinase is unresolved. No purified Ppa2 catalytic dephosphorylation reconstitution
+    is described. Original figure pixels, supplemental strain/plasmid tables and raw
+    measurements were not inspected, so this source supplies bounded regulatory context
+    rather than additional graph edges.
 discussions:
 - discussion_id: mitophagy-selectivity-and-route-scope
   prompt: Review selective-turnover scope against route-specific terminology.
@@ -80,16 +91,36 @@ discussions:
   prompt: Resolve strain provenance and taxon-paired mechanisms before expansion.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The evidence uses reporter and perturbation strains; natural strain provenance
-    is not independently established. Keep canonical examples unset rather than presenting
-    deficient mutants as positive exemplars. Atg43 in fission yeast and Atg32 in budding
-    yeast do not define a universal receptor inventory. Atg43 also has mitophagy-independent
-    functions, so growth effects alone do not measure mitophagy. Require native taxon-paired
-    protein accession checks and direct functional evidence before a causal graph.
-    Do not encode mitochondrial genes or a detector profile as the phenotype, or require
-    every degraded mitochondrion to be damaged.
+  rationale: A representative Atg43 branch and qualified TFSP407 laboratory reporter
+    example now have fresh primary whole-text, main-figure, supplemental control-figure,
+    resource-table and native reference inspection. Natural prevalence and exact historical
+    stock sequences remain unresolved. The O13709 strain 972 reference is not asserted
+    identical to engineered TFSP stocks. Atg43-dependent growth, mitochondrial localization,
+    adaptor activity, reporter degradation and long-term regrowth remain distinct.
+    Atg32 and the older microautophagy sources retain historical abstract-only scope;
+    no universal receptor inventory or damaged-only selection is imposed.
   posed_by: codex
   posed_date: '2026-10-06'
+  attaches_to:
+  - causal_graphs#mitophagy_atg43_adaptor
+- discussion_id: mitophagy-atg43-regulation-and-assay-limits
+  prompt: Resolve native adaptor regulation and route-specific degradation limits.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-14'
+  attaches_to:
+  - causal_graphs#mitophagy_atg43_adaptor
+  rationale: The 2026 follow-up supports regulation but does not identify the upstream
+    kinase, directly measure phosphoregulation of Atg8 binding or reconstitute purified
+    Ppa2 catalysis. GFP tags alter Atg43 growth or phosphorylation kinetics; phosphomimetics
+    are not phosphoserines. Tom70 retains mitochondrial Atg43 and residual reporter
+    processing, leaving alternative mechanisms. Preserve the original Atg40/Atg43
+    caption, Yta4 transmembrane-end, supplemental-figure and lysate/band-shift wording
+    discrepancies. Other supplemental pixels, 2026 strain/plasmid tables, raw blots,
+    exact stock sequences and complete mass balance remain outside this inspection.
+    No independent scientific sign-off or exhaustive literature/notice clearance is
+    claimed.
 curation_history:
 - timestamp: '2026-10-06T10:04:49Z'
   curator: codex
@@ -100,3 +131,161 @@ curation_history:
     in v515, carrying v514's unchanged parent row as context. Deferred unverified
     examples, exact mappings and protein graphs.
   llm_assisted: true
+- timestamp: '2026-12-14T03:55:34Z'
+  curator: codex
+  action: ADD_ATG43_MITOPHAGY_ADAPTOR_MECHANISM
+  changes: Add a representative four-node/three-edge Atg43 adaptor branch for fission-yeast
+    mitophagy, supported by complete primary scientific main text and Methods, all
+    main figures, original supplemental degradation controls and the full resource
+    table. Distinguish protein identity, AIM-associated adaptor activity, selective
+    macroautophagic reporter processing and the broader route-inclusive phenotype.
+    Genetic, association and engineered tethering rescue evidence does not establish
+    purified membrane bridging, equal rescue flux, starvation-independent sufficiency
+    or complete mitochondrial mass balance. Add one reviewed O13709 strain 972 reference
+    with exact family identity and a separate qualified TFSP407 laboratory reporter
+    example at species level. Reverify and shorten the definition-source excerpt;
+    preserve three other historical abstract-only citations. The 2026 primary follow-up
+    supplies qualified regulatory context, with phosphorylation-to-Atg8 effects, kinase
+    identity and additional Yta4 functions unresolved. Nine native objects and six
+    verified excerpts retain actual publication status and source limits. Preserve
+    original caption/construct discrepancies, partial versus complete alleles, different
+    reporter time courses, tag perturbations and residual activity. Definition, source,
+    identifier, hierarchy, PROPOSED status and earlier history remain unchanged. No
+    universal receptor, damaged-only selection, natural prevalence, paid research
+    or independent sign-off is claimed.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:4896
+  taxon_label: Schizosaccharomyces pombe
+  reference: DOI:10.7554/eLife.61245
+  note: 'Qualified laboratory reporter example: TFSP407 (h- ura4-D18 tuf1-mRFP::ura4)
+    produces free mRFP during 12/24 h nitrogen starvation in Figure 1A. Cells grown
+    in EMM are washed into EMM lacking ammonium chloride; routine culture is 30 C.
+    Supplemental Figure 1A tests Atg1 and Isp6 dependence, while Figure 1 and its
+    supplement compare mitochondrial, cytoplasmic and ER reporters. At least two biological
+    replicates per experiment are stated; microscopy cell counts are not replicate
+    counts. This is a genetically marked laboratory phenotype, not natural-isolate
+    prevalence, complete mitochondrial mass balance or physical identity with the
+    strain 972 reference protein stock.'
+causal_graphs:
+- graph_id: mitophagy_atg43_adaptor
+  title: Atg43 adaptor mechanism in fission-yeast mitophagy
+  description: A representative microbial branch links Atg43-associated adaptor activity
+    to selective mitochondrial macroautophagy and the mitophagy phenotype.
+  scope_status: MECHANISTIC
+  scope_notes: Source-qualified to laboratory Schizosaccharomyces pombe under nitrogen
+    starvation, usually 30 C EMM-to-EMM-N transfer with 12/24 h mitochondrial-reporter
+    endpoints. Different bulk, cytoplasmic and ER reporters have different time courses.
+    The partial atg43-1 allele separates turnover from the vegetative-growth defect
+    of complete deletion. Native AIM perturbation, crude-lysate association and engineered
+    GFP/GBP tethering are distinct assays. Atg43 abundance alone is insufficient;
+    2026 regulatory context leaves the kinase, phosphorylation-to-Atg8 link and additional
+    Yta4 effects unresolved. GO:0000423 supplies the macro-process identity, not an
+    exact synonym of the route-inclusive trait. Micromitophagy, budding-yeast Atg32,
+    mammalian routes, full mitochondrial mass balance, damaged-only selection and
+    natural prevalence are outside this branch.
+  nodes:
+  - node_id: atg43
+    label: Atg43 mitophagy receptor
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR013898
+    gene_symbols:
+    - atg43
+    description: Whole-protein Atg43 family identity. The inspected fission-yeast
+      reference has an N-terminal Atg8-interacting motif and mitochondrial anchor;
+      broader C-terminal family conservation does not establish identical adaptor
+      function in every member.
+    protein_examples:
+    - uniprot_id: UniProtKB:O13709
+      protein_label: Mitophagy receptor Atg43
+      gene_symbol: atg43
+      taxon_id: NCBITaxon:284812
+      taxon_label: Schizosaccharomyces pombe (strain 972 / ATCC 24843)
+      entry_status: REVIEWED
+      proteome_id: UP000002485
+      retrieved_on: '2026-12-14'
+      entry_version: 103
+      sequence_version: 2
+      role: Current reviewed strain 972 Atg43 reference, distinct from engineered
+        TFSP reporter, AIM-mutant, truncation and fusion stocks.
+      evidence:
+      - reference: DOI:10.7554/eLife.61245
+        snippet: fission yeast MOM protein
+        notes: Introduction and Results s2-1 through s2-5 connect SPAC14C4.01c/atg43
+          with mitochondrial localization, selective reporter processing, AIM-dependent
+          Atg8 association and engineered tethering rescue. Native O13709 is 244 residues,
+          entry 103/sequence 2, taxon 284812 and proteome UP000002485. Y28/I31 and
+          adjacent S32/S35/S36 agree with reference numbering. The predicted transmembrane
+          interval is not an atomic boundary; exact historical stock sequences were
+          not authenticated.
+  - node_id: mitochondrial_autophagosome_adaptor_activity
+    label: mitochondrion autophagosome adaptor activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0140580
+    description: The Atg43 adaptor function connecting mitochondria with Atg8-associated
+      autophagic membranes. Genetic, association and engineered rescue evidence supports
+      this functional interpretation without purified whole-membrane reconstitution.
+  - node_id: selective_mitochondrial_macroautophagy
+    label: mitophagy
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0000423
+    description: Selective mitochondrial macroautophagy in the represented fission-yeast
+      branch. This route-specific GO process is narrower than the route-inclusive
+      microbial phenotype.
+  - node_id: mitophagy_trait
+    label: mitophagy
+    node_type: TRAIT
+    grounding: traitmech:000639
+    description: The microbial selective mitochondrial degradation phenotype. The
+      represented macro route contributes without imposing a universal receptor, damage
+      state or membrane route.
+  edges:
+  - subject: atg43
+    predicate: enables
+    predicate_id: RO:0002327
+    object: mitochondrial_autophagosome_adaptor_activity
+    description: Atg43 supplies a mitochondrial anchor and AIM-dependent Atg8 association
+      for the represented adaptor activity.
+    evidence:
+    - reference: DOI:10.7554/eLife.61245
+      snippet: tether Atg8 to mitochondria
+      notes: Results s2-3 through s2-5 and original Figures 2-4 integrate topology,
+        AIM mutations, two-hybrid, crude-lysate coimmunoprecipitation and engineered
+        mitochondrial tethering. Y28A/I31A retains detectable protein but loses the
+        reporter endpoint. Two-hybrid uses a budding-yeast host; coimmunoprecipitation
+        is not a purified binding-affinity measurement. The source proposes native
+        tethering from these experiments; no direct native phagophore force, stoichiometry
+        or purified membrane-bridging assay is asserted.
+  - subject: mitochondrial_autophagosome_adaptor_activity
+    predicate: causally upstream of or within
+    predicate_id: RO:0002418
+    object: selective_mitochondrial_macroautophagy
+    description: Atg43-associated adaptor activity contributes within selective mitochondrial
+      turnover during the tested starvation conditions.
+    evidence:
+    - reference: DOI:10.7554/eLife.61245
+      snippet: restored mitophagy
+      notes: Results s2-4/s2-5 and original Figures 3/4 connect AIM-dependent association
+        with mitochondrial reporter processing. GFP/GBP-Fis1 retargeting and mitochondrial
+        loading of the AIM-containing 21-40 segment or Atg8 restore detectable processing
+        in starved cells. Rescue bands and expression levels differ; these are engineered
+        rescues within an operating autophagic system, not equal flux, starvation-independent
+        sufficiency or complete pathway reconstitution. Several C-terminal tests coexpress
+        a C80 fragment to preserve growth. Figure 4F caption prints Atg40 despite
+        Atg43 panel labels; the discrepancy is retained.
+  - subject: selective_mitochondrial_macroautophagy
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: mitophagy_trait
+    description: Selective autophagic processing of mitochondrial reporters supports
+      the microbial mitophagy phenotype in the assayed system.
+    evidence:
+    - reference: DOI:10.7554/eLife.61245
+      snippet: degraded by autophagy
+      notes: Results s2-1/s2-2, original Figure 1 and original Figure 1 supplement
+        1 A-I supply Atg1/Isp6 controls, matrix/inner/outer mitochondrial reporters
+        and separate cytoplasmic/ER controls. This is a bounded degradative phenotype
+        bridge. Recruitment, puncta, fragmentation or growth effects alone do not
+        establish degradation. Reporter processing is not complete mitochondrial mass
+        balance, universal receptor dependence, damaged-only selection or measurement
+        of every route.
