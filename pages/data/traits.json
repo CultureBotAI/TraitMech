@@ -145596,6 +145596,11 @@
         "reference": "DOI:10.1007/BF00058836",
         "snippet": "benzene, certain arenes, biphenyl and selected fused aromatic hydrocarbons",
         "notes": "Smith reviews bacterial biodegradation of aromatic hydrocarbons as a distinct hydrocarbon-degradation branch."
+      },
+      {
+        "reference": "DOI:10.1128/jb.160.3.1003-1009.1984",
+        "snippet": "toluene dioxygenase enzyme system",
+        "notes": "Finette et al. 1984, PMID:6501223, primary publisher text extraction: separate toluene-growth tests and biochemical complementation of deficient extracts support a representative environmental bacterial entry route. Chemical mutagenesis does not isolate clean gene deletions, and extract rescue is not whole-cell genetic complementation. Original PDF and figure pixels were inaccessible; exact OCR table rates are not adopted."
       }
     ],
     "curation_history": [
@@ -145612,15 +145617,22 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (aromatic-hydrocarbon-degradation-causal-graph-source-gap) documenting the source-limited mechanism gap for causal_graphs.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-14T16:08:36Z",
+        "curator": "codex",
+        "action": "ADD_TOD_AROMATIC_HYDROCARBON_MECHANISM",
+        "changes": "Add a seven-node/six-edge representative aerobic pathway connecting four whole-protein components to toluene dioxygenase activity, nutritional toluene catabolism and the aromatic-hydrocarbon trait. Finette 1984 supplies deficient-extract complementation and separate toluene-growth tests; random-mutant and extract-versus-cell rescue limits remain explicit. Jiang 1999 supplies purified alpha/beta reconstitution and distinguishes alpha reduction from productive catalysis. Tecon and Or 2017 supplies integrated parental-lineage growth, kept separate from individual mutant and consortium phenotypes, with fluorescent tags and exposure conditions retained. Add the parental F1 example with independent NCBI taxon 351746 identity. Four reviewed references A5W4E9/A5W4F0/A5W4F2/A5W4F1 have verified strain, locus and version metadata; historical database links and an alpha N-terminal match do not prove full construct or assay-stock sequence identity. Reject unsupported beta cofactor and substrate-specificity claims and do not reverse physiological electron flow from database equation wording. Retain reviewed label-only whole-protein identities, GO0018624 molecular function and GO0042203 process. Seven selected objects include five native representations and two web-extraction artifacts, with one reused ontology. Older original PDFs/figures and the later supplement were unavailable; challenge pages are rejected. Eleven new literal excerpts and two unchanged historical excerpts keep actual scope. Preserve identifier, definition, two parents, PROPOSED status and prior history. Keep downstream ring-cleavage and assimilation gaps open. Actual receipts distinguish pending from shared. No complete carbon/energy budget, universal mechanism, paid research, independent sign-off, PR or merge is claimed.",
+        "llm_assisted": true
       }
     ],
     "discussions": [
       {
         "discussion_id": "aromatic-hydrocarbon-degradation-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for aromatic-ring hydroxylation and cleavage enzymes (e.g. benzene/biphenyl dioxygenase) and a strain-matched canonical example before constructing causal_graphs.",
+        "prompt": "Extend the supported toluene-dioxygenase entry route with directly verified downstream ring-cleavage and assimilation steps.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The current record carries a single substrate-list snippet (DOI:10.1007/BF00058836) enumerating benzene, arenes, biphenyl, and fused aromatic hydrocarbons without catalytic or pathway-step assertions.",
+        "rationale": "Primary extract complementation, purified-subunit reconstitution and parental toluene-supported growth now support one representative aromatic-hydrocarbon mechanism. The selected studies do not resolve every downstream enzyme, complete carbon/energy balance or mechanisms for other aromatic hydrocarbons. The pathway diagram in Tecon and Or is adapted from earlier work, and acetate cross-feeding is a candidate rather than an identified exchanged metabolite. Native beta-subunit cofactor annotations conflict with the purified-protein report; retain the experimental distinction and do not infer a beta Rieske center or substrate-specificity mechanism. Complete historical construct sequences and the inaccessible original PDFs of the older biochemical papers remain unverified. Existing broad-review excerpts below remain historical and are not relabeled freshly verified.",
         "posed_by": "claude",
         "posed_date": "2026-10-21",
         "evidence": [
@@ -145629,6 +145641,265 @@
             "supports": "PARTIAL",
             "snippet": "benzene, certain arenes, biphenyl and selected fused aromatic hydrocarbons",
             "explanation": "Existing record-level evidence supports the high-level metabolic trait definition but does not provide multi-step enzymatic mechanism quotes for a connected causal graph."
+          }
+        ],
+        "attaches_to": [
+          "causal_graphs#aromatic_hydrocarbon_degradation_tod"
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:351746",
+        "taxon_label": "Pseudomonas putida F1",
+        "reference": "DOI:10.1128/jb.160.3.1003-1009.1984",
+        "note": "The parental PpF1 strain is the toluene-utilizing reference in Finette et al. 1984; toluene-growth tests are distinct from arginine-supported indicator screening and induced extract preparation. Native NCBI taxonomy 351746 and the selected reviewed UniProt entries identify strain F1. Tecon and Or 2017 separately demonstrate parental-lineage growth with toluene as sole carbon source, using fluorescently tagged strains; that later experiment is not represented as tag-free or as the original assay stock. Mutant coculture growth is not assigned to an individual deficient mutant. No complete carbon balance or mineralization yield is claimed."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "aromatic_hydrocarbon_degradation_tod",
+        "title": "Toluene dioxygenase contribution to nutritional aromatic hydrocarbon degradation",
+        "description": "Four component contributions connect a measured entry reaction to toluene-supported growth in an environmental bacterial system.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Representative aerobic F1 pathway. Four parallel protein contributions mean joint function under the assayed conditions, not individual sufficiency. Extract complementation and purified-subunit reconstitution support distinct causal steps; separate growth assays support the nutritional endpoint. Random-mutant and expression-construct limits, alpha reduction without productive catalysis, and beta cofactor annotation conflict remain explicit. No alpha/beta stoichiometry, atomic interface, beta substrate-specificity mechanism, complete downstream ring-cleavage route or identified acetate exchange is asserted. This is one realization of an umbrella trait, with no universal aromatic-substrate range or quantitative carbon/energy budget.",
+        "nodes": [
+          {
+            "node_id": "aromh_toda",
+            "label": "TodA reductase protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Inspected FAD/NAD-binding and oxidoreductase domain/family annotations are broader than this whole source-named protein. GO:0008860 denotes a molecular function, with a reversible equation written toward NADH formation; it is not the identity of whole TodA or proof of assay electron-flow direction. Keep organism-specific accessions in protein_examples. This bounded annotation review does not establish global absence of an exact term.",
+            "gene_symbols": [
+              "todA"
+            ],
+            "description": "Whole protein component of a representative toluene-dioxygenase system, with a conditional contribution in the tested F1 system.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A5W4E9",
+                "protein_label": "Toluene 1,2-dioxygenase system ferredoxin--NAD(+) reductase component",
+                "gene_symbol": "todA",
+                "taxon_id": "NCBITaxon:351746",
+                "taxon_label": "Pseudomonas putida (strain ATCC 700007 / DSM 6899 / JCM 31910 / BCRC 17059 / LMG 24140 / F1)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 98,
+                "sequence_version": 1,
+                "role": "Reductase component of the F1 dioxygenase system. Finette et al. Results and Table 1 text describe restoration of deficient extract activity by the purified component. Jiang et al. 1999 names TodA in the purified reconstitution system. The native reference connects todA/Pput_2878 to J04996/AAA26008.1 and CP000712/ABQ79009.1. This is a current strain-matched reference, not independently verified full historical construct or assay-stock sequence identity.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.160.3.1003-1009.1984",
+                    "snippet": "purified protein components",
+                    "notes": "Reductase component of the F1 dioxygenase system. Finette et al. Results and Table 1 text describe restoration of deficient extract activity by the purified component. Jiang et al. 1999 names TodA in the purified reconstitution system. The native reference connects todA/Pput_2878 to J04996/AAA26008.1 and CP000712/ABQ79009.1. Native UniProt metadata supports accession, taxon and locus identity; primary experiments support the role. No single component is presented as the entire enzyme system."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "aromh_todb",
+            "label": "TodB ferredoxin protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Inspected Rieske domain and superfamily annotations encompass proteins beyond the whole TodB component; they do not supply an exact whole-protein identity. Keep organism-specific accessions in protein_examples. This bounded annotation review does not establish global absence of an exact term.",
+            "gene_symbols": [
+              "todB"
+            ],
+            "description": "Whole protein component of a representative toluene-dioxygenase system, with a conditional contribution in the tested F1 system.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A5W4F0",
+                "protein_label": "Toluene 1,2-dioxygenase system ferredoxin subunit",
+                "gene_symbol": "todB",
+                "taxon_id": "NCBITaxon:351746",
+                "taxon_label": "Pseudomonas putida (strain ATCC 700007 / DSM 6899 / JCM 31910 / BCRC 17059 / LMG 24140 / F1)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 87,
+                "sequence_version": 1,
+                "role": "Ferredoxin component of the F1 dioxygenase system. Finette et al. Results and Table 1 text describe restoration of deficient extract activity by the purified component. Jiang et al. 1999 names TodB in the purified reconstitution system. The native reference connects todB/Pput_2879 to J04996/AAA26007.1 and CP000712/ABQ79010.1. This is a current strain-matched reference, not independently verified full historical construct or assay-stock sequence identity.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.160.3.1003-1009.1984",
+                    "snippet": "purified protein components",
+                    "notes": "Ferredoxin component of the F1 dioxygenase system. Finette et al. Results and Table 1 text describe restoration of deficient extract activity by the purified component. Jiang et al. 1999 names TodB in the purified reconstitution system. The native reference connects todB/Pput_2879 to J04996/AAA26007.1 and CP000712/ABQ79010.1. Native UniProt metadata supports accession, taxon and locus identity; primary experiments support the role. No single component is presented as the entire enzyme system."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "aromh_todc1",
+            "label": "TodC1 toluene dioxygenase alpha subunit",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Inspected IPR001663 and Rieske/ring-hydroxylase domains describe broader families or parts, not this complete named subunit. GO:0018624 identifies the joint catalytic activity, not an alpha-subunit identity. Keep organism-specific accessions in protein_examples. This bounded annotation review does not establish global absence of an exact term.",
+            "gene_symbols": [
+              "todC1",
+              "bnzA"
+            ],
+            "description": "Whole protein component of a representative toluene-dioxygenase system, with a conditional contribution in the tested F1 system.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A5W4F2",
+                "protein_label": "Benzene 1,2-dioxygenase subunit alpha",
+                "gene_symbol": "todC1",
+                "taxon_id": "NCBITaxon:351746",
+                "taxon_label": "Pseudomonas putida (strain ATCC 700007 / DSM 6899 / JCM 31910 / BCRC 17059 / LMG 24140 / F1)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 99,
+                "sequence_version": 1,
+                "role": "F1-source alpha subunit, expressed in E. coli JM109(pDTG626) and purified for redox and reconstitution experiments. It accepts electrons without beta but does not by itself give the productive toluene reaction. Its reported N-terminal MNQTDTSPIR matches the current reference; the native entry connects todC1/bnzA/Pput_2881 with J04996/AAA26005.1 and CP000712/ABQ79012.1. The expression host is not a native hydrocarbon-growth example. This is a current strain-matched reference, not independently verified full historical construct or assay-stock sequence identity.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/aem.65.1.315-318.1999",
+                    "snippet": "Purified TodC1",
+                    "notes": "F1-source alpha subunit, expressed in E. coli JM109(pDTG626) and purified for redox and reconstitution experiments. It accepts electrons without beta but does not by itself give the productive toluene reaction. Its reported N-terminal MNQTDTSPIR matches the current reference; the native entry connects todC1/bnzA/Pput_2881 with J04996/AAA26005.1 and CP000712/ABQ79012.1. The expression host is not a native hydrocarbon-growth example. Native UniProt metadata supports accession, taxon and locus identity; primary experiments support the role. No single component is presented as the entire enzyme system."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "aromh_todc2",
+            "label": "TodC2 toluene dioxygenase beta subunit",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Inspected IPR000391/PF00866 and NTF2-like annotations are broader families/domains. They do not establish an exact identity for the entire source-named TodC2 subunit. Keep organism-specific accessions in protein_examples. This bounded annotation review does not establish global absence of an exact term.",
+            "gene_symbols": [
+              "todC2",
+              "bnzB"
+            ],
+            "description": "Whole protein component of a representative toluene-dioxygenase system, with a conditional contribution in the tested F1 system.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A5W4F1",
+                "protein_label": "Benzene 1,2-dioxygenase subunit beta",
+                "gene_symbol": "todC2",
+                "taxon_id": "NCBITaxon:351746",
+                "taxon_label": "Pseudomonas putida (strain ATCC 700007 / DSM 6899 / JCM 31910 / BCRC 17059 / LMG 24140 / F1)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 87,
+                "sequence_version": 1,
+                "role": "F1-source beta subunit required alongside alpha and redox partners in the purified reconstitution assay. The native entry connects todC2/bnzB/Pput_2880 with J04996/AAA26006.1 and CP000712/ABQ79011.1. The primary study reports no detectable iron or sulfur in beta; conflicting homology-based cofactor annotations are not adopted. A proposed substrate-specificity role is not established by these experiments. This is a current strain-matched reference, not independently verified full historical construct or assay-stock sequence identity.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/aem.65.1.315-318.1999",
+                    "snippet": "purified TodC2",
+                    "notes": "F1-source beta subunit required alongside alpha and redox partners in the purified reconstitution assay. The native entry connects todC2/bnzB/Pput_2880 with J04996/AAA26006.1 and CP000712/ABQ79011.1. The primary study reports no detectable iron or sulfur in beta; conflicting homology-based cofactor annotations are not adopted. A proposed substrate-specificity role is not established by these experiments. Native UniProt metadata supports accession, taxon and locus identity; primary experiments support the role. No single component is presented as the entire enzyme system."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "aromh_tdo_activity",
+            "label": "toluene dioxygenase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0018624",
+            "description": "Joint NADH- and oxygen-dependent entry activity yielding cis-toluene dihydrodiol. Primary assays distinguish radiolabeled product formation from reduction of the alpha Rieske center. The native GO term specifies stereochemistry; these selected experiments do not newly determine every atomic assignment or enzyme stoichiometry."
+          },
+          {
+            "node_id": "aromh_toluene_catabolism",
+            "label": "toluene catabolism supporting growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0042203",
+            "description": "Nutritional toluene breakdown in the demonstrated F1 context. The GO process is broader than the growth assay and does not itself establish assimilation, mineralization fraction or complete carbon/energy balance."
+          },
+          {
+            "node_id": "aromh_trait",
+            "label": "aromatic hydrocarbon degradation",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000129",
+            "description": "The broader microbial trait realized here by nutritional use of toluene, an aromatic hydrocarbon. This representative route does not specify mechanisms for all aromatic substrates or anaerobic conditions."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "aromh_toda",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aromh_tdo_activity",
+            "description": "TodA reductase protein contributes jointly with the other components to the measured entry activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.160.3.1003-1009.1984",
+                "snippet": "complemented with purified",
+                "notes": "Finette et al. 1984, Results on complementation and Table 1 qualitative interpretation: the corresponding purified component restores detected cis-toluene-dihydrodiol formation in representative deficient F1 extracts. This is biochemical extract rescue, not a clean gene deletion or whole-cell genetic rescue. NTG mutagenesis permits multiple lesions, regulatory effects and conformational compensation; F121 is not uniquely assigned. Jiang et al. 1999 independently uses the named component in purified reconstitution. Numeric OCR columns and equivalence claims are excluded."
+              }
+            ]
+          },
+          {
+            "subject": "aromh_todb",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aromh_tdo_activity",
+            "description": "TodB ferredoxin protein contributes jointly with the other components to the measured entry activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.160.3.1003-1009.1984",
+                "snippet": "complemented with purified",
+                "notes": "Finette et al. 1984, Results on complementation and Table 1 qualitative interpretation: the corresponding purified component restores detected cis-toluene-dihydrodiol formation in representative deficient F1 extracts. This is biochemical extract rescue, not a clean gene deletion or whole-cell genetic rescue. NTG mutagenesis permits multiple lesions, regulatory effects and conformational compensation; F121 is not uniquely assigned. Jiang et al. 1999 independently uses the named component in purified reconstitution. Numeric OCR columns and equivalence claims are excluded."
+              }
+            ]
+          },
+          {
+            "subject": "aromh_todc1",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aromh_tdo_activity",
+            "description": "TodC1 toluene dioxygenase alpha subunit contributes jointly with the other components to the measured entry activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.65.1.315-318.1999",
+                "snippet": "purified TodC1 and TodC2",
+                "notes": "Jiang et al. 1999, Results on reconstitution and Table 1: alpha and beta together with TodA/TodB restore detected cis-toluene-dihydrodiol formation; omission of either subunit eliminates detected activity under those assay conditions. Alpha can be reduced without beta, so reduction alone is not productive catalysis. The reconstituted rate is below the native preparation; no equivalence test or independent n is inferred. The Table 1 footnote names TodC1 among additions while the main reconstitution text explicitly names TodC2; preserve that wording discrepancy. Native figure pixels were not acquired."
+              }
+            ]
+          },
+          {
+            "subject": "aromh_todc2",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aromh_tdo_activity",
+            "description": "TodC2 toluene dioxygenase beta subunit contributes jointly with the other components to the measured entry activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.65.1.315-318.1999",
+                "snippet": "purified TodC1 and TodC2",
+                "notes": "Jiang et al. 1999, Results on reconstitution and Table 1: alpha and beta together with TodA/TodB restore detected cis-toluene-dihydrodiol formation; omission of either subunit eliminates detected activity under those assay conditions. Alpha can be reduced without beta, so reduction alone is not productive catalysis. The reconstituted rate is below the native preparation; no equivalence test or independent n is inferred. The Table 1 footnote names TodC1 among additions while the main reconstitution text explicitly names TodC2; preserve that wording discrepancy. Native figure pixels were not acquired."
+              }
+            ]
+          },
+          {
+            "subject": "aromh_tdo_activity",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aromh_toluene_catabolism",
+            "description": "The multicomponent entry activity contributes to nutritional toluene use in the tested F1 pathway.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.160.3.1003-1009.1984",
+                "snippet": "unable to grow with toluene",
+                "notes": "Finette et al. 1984, independent growth tests and component-complementation results connect loss of dioxygenase function with failure of nutritional toluene use. Indicator color in arginine medium is not the growth endpoint. Chemical mutants are not sequence-defined, and enzymatic rescue is in extracts; this conditional contribution does not establish sufficiency, a unique lesion or every downstream step. Tecon and Or 2017 separately observe growth failure of the dioxygenase-limited F4 monoculture under their conditions; consortium rescue does not restore intrinsic F4 enzyme activity."
+              }
+            ]
+          },
+          {
+            "subject": "aromh_toluene_catabolism",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "aromh_trait",
+            "description": "Demonstrated nutritional toluene catabolism realizes this aromatic-hydrocarbon trait.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/srep43726",
+                "snippet": "sole carbon source",
+                "notes": "Tecon and Or 2017, Figure 1b/c, Results and Methods: the parental F1 lineage grows with vapor-supplied toluene in minimal medium, while either deficient mutant alone fails and their coculture grows. The parental growth example is separate from mutant cross-feeding. LB precultures were washed, and fluorescent plasmid tags remain part of the later experimental context. Original PDF, all eleven pages and figure pixels were inspected; supplementary files were unavailable. Growth/CFU is an integrated nutritional assay, not a complete carbon balance. Gas-phase and nominal aqueous concentrations are not pooled, and the adapted pathway cartoon is not a new metabolite assay."
+              }
+            ]
           }
         ]
       }

@@ -9398,15 +9398,17 @@ window.searchData = [
  },
  {
   "discussion_id": "aromatic-hydrocarbon-degradation-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for aromatic-ring hydroxylation and cleavage enzymes (e.g. benzene/biphenyl dioxygenase) and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the supported toluene-dioxygenase entry route with directly verified downstream ring-cleavage and assimilation steps.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "aromatic hydrocarbon degradation",
   "source_id": "traitmech:000129",
   "source_file": "aromatic_hydrocarbon_degradation.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single substrate-list snippet (DOI:10.1007/BF00058836) enumerating benzene, arenes, biphenyl, and fused aromatic hydrocarbons without catalytic or pathway-step assertions.",
+  "attaches_to": [
+   "causal_graphs#aromatic_hydrocarbon_degradation_tod"
+  ],
+  "rationale": "Primary extract complementation, purified-subunit reconstitution and parental toluene-supported growth now support one representative aromatic-hydrocarbon mechanism. The selected studies do not resolve every downstream enzyme, complete carbon/energy balance or mechanisms for other aromatic hydrocarbons. The pathway diagram in Tecon and Or is adapted from earlier work, and acetate cross-feeding is a candidate rather than an identified exchanged metabolite. Native beta-subunit cofactor annotations conflict with the purified-protein report; retain the experimental distinction and do not infer a beta Rieske center or substrate-specificity mechanism. Complete historical construct sequences and the inaccessible original PDFs of the older biochemical papers remain unverified. Existing broad-review excerpts below remain historical and are not relabeled freshly verified.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
