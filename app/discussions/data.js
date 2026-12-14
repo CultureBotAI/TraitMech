@@ -12595,15 +12595,17 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-root-mantle-mechanism-and-readout",
-  "prompt": "Separate mantle morphogenesis from bulk expression and perturbation effects.",
+  "prompt": "Resolve molecular mediation and experimental controls beyond the MiSSP8 contribution.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal root mantle formation",
   "source_id": "traitmech:000668",
   "source_file": "fungal_root_mantle_formation.yaml",
-  "attaches_to": [],
-  "rationale": "A protein-resolved causal graph is deferred pending authority-verified proteins, sequence-to-culture links and inspection of the relevant perturbation images, not because mechanisms are absent. DOI:10.1128/AEM.01991-15 reports a thicker mantle in native ald1 overexpression; it does not establish an obligatory universal pathway. Its mte1 evidence is heterologous yeast growth rescue, not a native mantle-formation knockout. Keep increased thickness, first sheath formation, branching and plant responses separate. DOI:10.3390/microorganisms9122612 uses an EcM transcriptomic sample containing all fungal and mixed plant-fungal material within 0.5 cm of a root. Coexpression in that bulk sample is not mantle-specific localization or functional validation. The paper explicitly presents working models for future experimental tests.",
+  "attaches_to": [
+   "causal_graphs#fungal_root_mantle_formation_missp8"
+  ],
+  "rationale": "The MiSSP8 graph records a qualified sequence-backed reference and perturbation-supported contribution to external mantle development. It does not establish an adhesion partner, native peptide processing, receptor, universal requirement or exact experimental-stock identity. Original supplemental growth and insertion controls remain inaccessible, and the published expression timing and plot-caption discrepancies remain unresolved. The historical Ald1 overexpression and Mte1 yeast-rescue leads remain distinct: increased mantle thickness is not proof of an obligatory universal pathway, and heterologous yeast rescue is not a native mantle knockout. Bulk ectomycorrhizal coexpression from DOI:10.3390/microorganisms9122612 remains a candidate-generating observation rather than mantle-specific localization or functional validation.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
