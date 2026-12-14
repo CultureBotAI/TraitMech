@@ -20093,13 +20093,34 @@ window.searchData = [
   "source_name": "ribophagy",
   "source_id": "traitmech:000641",
   "source_file": "ribophagy.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples remain unset: the experiments use laboratory reporter and perturbation strains, and natural strain provenance has not been independently verified. The microbial cell doing the degradation carries the phenotype, not bacteria expressing purified yeast proteins or organisms eliciting an animal host response. Require native taxon-paired protein accessions and functional evidence before a causal graph; do not impose the 60S Ubp3/Bre5 mechanism on 40S turnover or all microbial taxa. Preserve the difference between normal rates, residual activity and complete absence of degradation. A predicted binding motif is not a separate trait or a proven causal contact.",
+  "attaches_to": [
+   "causal_graphs#ribophagy_rpl12_adaptor"
+  ],
+  "rationale": "A representative Rpl12 cargo-adaptor branch and a qualified YT25 laboratory reporter example now have source-backed experimental, strain-table and native reference inspection. Natural prevalence and exact physical stock sequences remain unresolved. The reviewed S288c P0CX53 reference differs from BY4741 reporter and AID/rescue constructs. IPR000911 describes a broad ribosomal family, not a function-specific ribophagy receptor identity. Preserve residual activity and separate 60S Ubp3/Ltn1 regulation, Rsa1-associated turnover, bulk RNA catabolism and the Rpl12 branch; their epistasis and condition dependence are not established here. Bacteria used for recombinant protein expression are not the phenotype-bearing organisms.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/ribophagy.html#ribophagy-exemplars-and-native-mechanisms"
+ },
+ {
+  "discussion_id": "ribophagy-rpl12-context-and-source-discrepancies",
+  "prompt": "Resolve receptor relationships, phosphorylation and exact assay stocks.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ribophagy",
+  "source_id": "traitmech:000641",
+  "source_file": "ribophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#ribophagy_rpl12_adaptor"
+  ],
+  "rationale": "Rpl12-Rsa1-Ubp3 pathway relationships and the dominant native turnover route remain unresolved. P3N/E21L and 2A mutants retain signal; fluorescence uses atg15 deletion and APEX uses pep4 deletion, unlike normal reporter processing. Source discrepancies include S79/S174 versus S79/S101, E21 amino-acid naming, reversed mutant names, kinase-antibody catalog numbers, Figure 1e atg8 versus Table 5 BY4741, and YT147-150 phosphomimetic construct labels. Do not silently repair these as experimentally verified genotypes. Recombinant Atg11 CC4 retains 2A binding; 2D enhancement under starvation does not establish starvation-independent sufficiency. The public PDF production stage, uninspected raw data, natural prevalence and independent scientific sign-off remain open.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/ribophagy.html#ribophagy-rpl12-context-and-source-discrepancies"
  },
  {
   "discussion_id": "serine-arylamidase-activity-xref-gap",
@@ -20832,8 +20853,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1044,
- "total_knowledge_gaps": 697,
+ "total_discussions": 1045,
+ "total_knowledge_gaps": 698,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
