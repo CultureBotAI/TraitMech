@@ -21,7 +21,10 @@ evidence:
     and the molecular identity of collar links are not established by these images.
     Actual supplements and movies were not inspected. The culture-provenance papers
     cited by the Methods were not followed, so this study is retained as trait evidence
-    without a canonical strain assignment.
+    without a canonical strain assignment. Current 2026-12-14 native XML recheck confirms
+    the retained Abstract excerpt and scientific text; historical figure inspection
+    remains historical. The newly read four main captions, supplemental captions and
+    movie descriptions are not new image or movie inspections.
 - reference: DOI:10.1111/nph.20388
   snippet: We found cells ingested proxy (up to 2 μm diameter) and natural (bacteria
     and cyanobacteria) prey particles
@@ -37,7 +40,21 @@ evidence:
     its S. apsteinii transcripts come from RCC1455, not the assayed RCC1456, and some
     candidates are from Gephyrocapsa huxleyi. Actual supplements and movies were not
     inspected. No negative comparator-species claim, bead-degrading enzyme assignment
-    or inferred nutrient quota is imported.'
+    or inferred nutrient quota is imported. Current 2026-12-14 Wiley native-PDF review
+    covers scientific pages 1–14 and the supporting-information inventory on page
+    17, including original Figures 1–10. The retained Summary excerpt was verified
+    visually on page 1 because text extraction changes the micrometre glyph. Conflicting
+    duration, error-bar, sampling and scale-bar statements are retained in the source
+    assessment; no supplemental data or movies were newly acquired.'
+- reference: DOI:10.1073/pnas.1611024113
+  snippet: particle uptake
+  notes: PMID:27821733, PMC5127317. Native scientific text and embedded SI Methods,
+    fifteen captions and Tables S1–S2 read; original Figures 3, 5 and 7 inspected.
+    AX2-derived forG-null cells retain reduced yeast-particle uptake, while purified
+    C-terminal fragments enhance profilin-dependent filament elongation. Cup-actin
+    profiles, growth rescue and uptake are separate endpoints. These data support
+    representative contributions without isolated proof that the biochemical activity
+    mediates the cellular uptake phenotype.
 canonical_examples:
 - taxon_id: NCBITaxon:418940
   taxon_label: Scyphosphaera apsteinii
@@ -51,6 +68,18 @@ canonical_examples:
     on 2001-02-01 was checked directly in the collection record https://www.roscoff-culture-collection.org/rcc-strain-details/1456.
     The transcript-source strain RCC1455 (AC505/TW16) is distinct and is not substituted
     for this exemplar.'
+- taxon_id: NCBITaxon:44689
+  taxon_label: Dictyostelium discoideum
+  reference: DOI:10.1073/pnas.1611024113
+  note: 'Qualified laboratory example: AX2-214 WT cells internalize TRITC-labeled
+    yeast particles in Figure 3E,G. Cells were maintained at 21 C in glucose-containing
+    HL5-C. Quantitative uptake followed overnight shaking at 150 rpm, with 2 million
+    cells/mL and sixfold yeast excess; cold Trypan Blue quenching, one PB wash and
+    protein normalization were used. Figure 3G reports four independent experiments.
+    Qualitative GFP-coronin imaging used different density, fivefold yeast excess
+    in PB and 30 minutes. Yeast is the prey, not the phagocytic subject. This is not
+    an absolute ingestion rate, natural-isolate provenance claim or exact match to
+    the AX4 genome reference.'
 discussions:
 - discussion_id: phagocytosis-trait-and-process-scope
   prompt: Keep particle uptake distinct from nutrition and process-level mappings.
@@ -75,16 +104,32 @@ discussions:
   prompt: Require native functional evidence before assigning molecular mechanisms.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The observed cellular uptake phenotypes do not identify a universal microbial
-    protein mechanism. Collar-link composition in S. rosetta remains unresolved. The
-    coccolithophore study's KEGG and Swiss-Prot sequence annotations concern RCC1455
-    transcripts and G. huxleyi gene models, not direct validation of the RCC1456 uptake
-    mechanism. Keep strain provenance, homology, localization, experimental dependence
-    and nutrient assimilation as separate evidence requirements. Inspect supplements
-    and obtain taxon-paired native protein evidence before adding a causal graph or
-    protein accessions.
+  rationale: The representative Dictyostelium ForG branch adds native cellular and
+    purified-fragment evidence without assigning that mechanism to other microbial
+    phagocytes. Collar-link composition in S. rosetta remains unresolved. The coccolithophore
+    pathway candidates derive from RCC1455 transcripts and G. huxleyi models rather
+    than protein perturbations in assayed RCC1456. Exact assay-stock sequence matching,
+    wider native mechanisms and nutritional assimilation remain separate evidence
+    requirements.
   posed_by: codex
   posed_date: '2026-10-05'
+  attaches_to:
+  - causal_graphs#phagocytosis_forg_contribution
+- discussion_id: phagocytosis-forg-mediation
+  prompt: Resolve the causal coupling of ForG assembly activity and particle engulfment.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-14'
+  attaches_to:
+  - causal_graphs#phagocytosis_forg_contribution
+  rationale: Purified-fragment activity, reduced basal cup F-actin and cellular particle
+    uptake are compatible with an actin-mediated contribution, but they do not isolate
+    that mediation. Twenty-five sampled cup contours per line are technical observations,
+    not biological replicate cultures. Growth rescue is separate from direct uptake
+    rescue. Ras interaction assays do not measure purified binding or release of full-length
+    autoinhibition. Exact comparison of reference Q1ZXK2 to deposited cDNA LN901451
+    remains unverified after timeout.
 curation_history:
 - timestamp: '2026-10-05T20:40:00Z'
   curator: codex
@@ -103,3 +148,148 @@ curation_history:
     OPEN for process-mapping review. Preserved definition, evidence, example and prior
     history.
   llm_assisted: true
+- timestamp: '2026-12-14T09:47:51Z'
+  curator: codex
+  action: ADD_FORG_PHAGOCYTOSIS_MECHANISM
+  changes: Add a representative four-node/three-edge Dictyostelium ForG graph with
+    separate actin-assembly and particle-engulfment contributions. Purified C-terminal
+    fragments promote profilin-dependent filament elongation; whole-protein loss reduces
+    but does not abolish yeast-particle uptake. Figure 3G reports four independent
+    uptake experiments, whereas twenty-five sampled cup contours per line in Figure
+    7 are technical structures. Growth rescue, tagged localization, cup F-actin profiles,
+    fragment activity and cellular uptake remain distinct. No actin-polymerization-to-engulfment
+    edge claims isolated mediation. Preserve the RCC1456 coccolithophore exemplar
+    and add a condition-qualified AX2-214 laboratory example. Do not transfer RCC1455
+    transcript or G. huxleyi gene-model predictions to RCC1456, or infer nutritional
+    assimilation from ingestion. Reviewed Q1ZXK2 entry 102/sequence 1 with native
+    UP000002195 membership remains a separate reference; exact assay-stock and LN901451
+    sequence equality is unresolved. Use reviewed label-only whole-protein identity,
+    active GO:0030041 for actin polymerization and GO:0006911 for engulfment without
+    importing lysosomal-delivery scope. Ten native objects include seven verified
+    reused objects. Five new literal excerpts and two retained excerpts are supported;
+    the Koester Summary excerpt is visually verified against native PDF page 1 because
+    extraction changes the micrometre glyph. Fresh Dayel native XML and Koester native
+    PDF checks preserve historical figure, collection and taxonomy verification scopes.
+    Original ForG Figures 3, 5 and 7 and Koester main Figures 1–10 were inspected;
+    other figures, movies, supplements, raw data and exact stock sequences remain
+    explicitly bounded. Retain source discrepancies and pending publication receipts.
+    Preserve identifier, definition, hierarchy, PROPOSED status and earlier history.
+    No universal machinery, nutritional flux, paid research or independent scientific
+    sign-off is claimed.
+  llm_assisted: true
+causal_graphs:
+- graph_id: phagocytosis_forg_contribution
+  title: ForG contributions to actin assembly and microbial particle engulfment
+  description: Separate biochemical and cellular branches capture the tested ForG
+    assembly region and its contribution to a representative phagocytic phenotype.
+  scope_status: MECHANISTIC
+  scope_notes: Restricted to AX2-derived Dictyostelium laboratory cells and specified
+    purified-fragment assays. No actin-polymerization-to-engulfment edge asserts isolated
+    mediation. Whole protein, fragments, reporter localization, growth rescue, yeast
+    uptake and cup-actin profiles remain distinct. Residual uptake, technical sampling,
+    source discrepancies, unavailable exact stock-sequence comparison and uninspected
+    movies/raw data remain explicit. No transfer to RCC1456, choanoflagellates, host
+    immune cells or all microbial phagocytes is asserted.
+  nodes:
+  - node_id: phago_forg
+    label: ForG protein
+    node_type: GENE_OR_PROTEIN
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Checked InterPro/Pfam references identify FH2, FH3 and broader
+      folds, rather than an accepted exact whole-ForG family. The organism-specific
+      UniProt reference remains an example; GO process terms describe separate nodes.
+    gene_symbols:
+    - forG
+    description: The representative formin tested in Dictyostelium laboratory cells
+      and as purified C-terminal fragments; these preparations are not interchangeable.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q1ZXK2
+      protein_label: Formin-G
+      gene_symbol: forG
+      taxon_id: NCBITaxon:44689
+      taxon_label: Dictyostelium discoideum
+      entry_status: REVIEWED
+      proteome_id: UP000002195
+      retrieved_on: '2026-12-14'
+      entry_version: 102
+      sequence_version: 1
+      role: Locus-matched 1074-residue genome reference for forG, distinct from AX2-214/JFL110
+        stocks, cDNA LN901451 and engineered fragments.
+      evidence:
+      - reference: DOI:10.1073/pnas.1611024113
+        snippet: ForG
+        notes: Native Q1ZXK2/FORG_DICDI maps forG to DDB_G0277175 and UP000002195
+          chromosome 2, with entry/sequence versions 102/1 and protein-level existence.
+          The 2016 experiments identify the named protein. Reference length agrees
+          with the paper, but exact reference-to-assay sequence identity is unverified.
+          Generic registry Rho/developmental annotations are not substituted for the
+          source-qualified 2016 findings.
+  - node_id: phago_actin_polymerization
+    label: actin filament polymerization
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0030041
+    description: Actin monomer addition to filaments, instantiated here by purified
+      ForG-fragment assays with specified profilin and actin preparations; this is
+      a process, not a molecular-function term.
+  - node_id: phago_engulfment
+    label: phagocytosis, engulfment
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0006911
+    description: Membrane-associated internalization of particulate material, instantiated
+      by the tested yeast-particle uptake assays; lysosomal delivery and nutrient
+      assimilation are separate endpoints.
+  - node_id: phago_trait
+    label: phagocytosis
+    node_type: TRAIT
+    grounding: traitmech:000627
+    description: The microbial particle-engulfment capability, distinct from phagotrophic
+      nutrition or host-cell uptake of microbes.
+  edges:
+  - subject: phago_forg
+    predicate: acts upstream of or within, positive effect
+    predicate_id: RO:0004032
+    object: phago_actin_polymerization
+    description: The tested ForG assembly region promotes filament elongation in profilin-containing
+      biochemical assays.
+    evidence:
+    - reference: DOI:10.1073/pnas.1611024113
+      snippet: filament elongation
+      notes: Figure 5 and SI TIRFM/Protein Purification use purified C-terminal 3P
+        residues 562–1074 or 1P residues 599–1074, rabbit actin and Dictyostelium
+        profilin I. Both fragments enhance elongation with profilin; without it the
+        3P fragment slightly reduces elongation. Weak nucleation is not absence of
+        nucleation. Tracked filaments from three movies are technical observations,
+        and full-length intracellular activity is not directly measured.
+  - subject: phago_forg
+    predicate: acts upstream of or within, positive effect
+    predicate_id: RO:0004032
+    object: phago_engulfment
+    description: ForG contributes positively to efficient particle engulfment in the
+      tested amoebal laboratory background.
+    evidence:
+    - reference: DOI:10.1073/pnas.1611024113
+      snippet: uptake rate of the forG− mutant cells was markedly reduced
+      notes: Figure 3G and SI Phagocytosis Assays compare AX2 WT with forG-null clone
+        10/JFL110. Four independent experiments show reduced but substantial residual
+        TRITC-yeast uptake; the reported null uptake rate reaches 55 percent of WT.
+        Quenching, cold washing and protein-normalized fluorescence complement qualitative
+        intracellular imaging in Figure 3E. Growth re-expression controls are separate
+        and do not constitute direct particle-uptake rescue. Accumulation does not
+        establish absolute ingestion flux, nutritional assimilation or isolated actin-mediated
+        causality.
+  - subject: phago_engulfment
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: phago_trait
+    description: Observed particulate internalization realizes the microbial engulfment
+      phenotype.
+    evidence:
+    - reference: DOI:10.1073/pnas.1611024113
+      snippet: phagocytosis
+      notes: Figure 3E,G and SI Phagocytosis Assays support intracellular yeast-particle
+        accumulation in Dictyostelium. Figure 7 shows partially engulfed yeast in
+        nascent cups, with twenty-five technical cup contours per line and stage/size
+        variation; it is not a quantitative assimilation assay. The active GO:0006911
+        process fits engulfment without importing the additional lysosomal-delivery
+        scope of GO:0006909. The organism is the phagocyte, not the ingested fungal
+        particle.

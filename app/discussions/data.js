@@ -19187,13 +19187,34 @@ window.searchData = [
   "source_name": "phagocytosis",
   "source_id": "traitmech:000627",
   "source_file": "phagocytosis.yaml",
-  "attaches_to": [],
-  "rationale": "The observed cellular uptake phenotypes do not identify a universal microbial protein mechanism. Collar-link composition in S. rosetta remains unresolved. The coccolithophore study's KEGG and Swiss-Prot sequence annotations concern RCC1455 transcripts and G. huxleyi gene models, not direct validation of the RCC1456 uptake mechanism. Keep strain provenance, homology, localization, experimental dependence and nutrient assimilation as separate evidence requirements. Inspect supplements and obtain taxon-paired native protein evidence before adding a causal graph or protein accessions.",
+  "attaches_to": [
+   "causal_graphs#phagocytosis_forg_contribution"
+  ],
+  "rationale": "The representative Dictyostelium ForG branch adds native cellular and purified-fragment evidence without assigning that mechanism to other microbial phagocytes. Collar-link composition in S. rosetta remains unresolved. The coccolithophore pathway candidates derive from RCC1455 transcripts and G. huxleyi models rather than protein perturbations in assayed RCC1456. Exact assay-stock sequence matching, wider native mechanisms and nutritional assimilation remain separate evidence requirements.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/phagocytosis.html#phagocytosis-native-mechanism-evidence"
+ },
+ {
+  "discussion_id": "phagocytosis-forg-mediation",
+  "prompt": "Resolve the causal coupling of ForG assembly activity and particle engulfment.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "phagocytosis",
+  "source_id": "traitmech:000627",
+  "source_file": "phagocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#phagocytosis_forg_contribution"
+  ],
+  "rationale": "Purified-fragment activity, reduced basal cup F-actin and cellular particle uptake are compatible with an actin-mediated contribution, but they do not isolate that mediation. Twenty-five sampled cup contours per line are technical observations, not biological replicate cultures. Growth rescue is separate from direct uptake rescue. Ras interaction assays do not measure purified binding or release of full-length autoinhibition. Exact comparison of reference Q1ZXK2 to deposited cDNA LN901451 remains unverified after timeout.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/phagocytosis.html#phagocytosis-forg-mediation"
  },
  {
   "discussion_id": "phagotrophy-nutrition-and-hierarchy-scope",
@@ -20958,8 +20979,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1050,
- "total_knowledge_gaps": 703,
+ "total_discussions": 1051,
+ "total_knowledge_gaps": 704,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
