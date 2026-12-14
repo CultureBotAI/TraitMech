@@ -18679,13 +18679,34 @@ window.searchData = [
   "source_name": "nucleophagy",
   "source_id": "traitmech:000643",
   "source_file": "nucleophagy.yaml",
-  "attaches_to": [],
-  "rationale": "The microbial cell carrying out degradation has the phenotype, not a bacterium eliciting an animal-host response. Whole-nucleus turnover in multinucleate cells need not cause cell death. Do not equate blebs, puncta, inhibited autophagic bodies, gene presence or partial rate reductions with completed flux or total absence. The 2003/2008 PMN dependence conflict needs full-text assay reconciliation before protein-resolved causal claims. Canonical examples remain unset pending independent natural-strain provenance; do not infer origin from a mutant label. Native taxon-paired protein accessions and functional evidence are required before adding a causal graph.",
+  "attaches_to": [
+   "causal_graphs#nucleophagy_atg39_adaptor"
+  ],
+  "rationale": "A representative Atg39 cargo-adaptor branch and a qualified BY4741 Tal1 reporter example now have original source, figure, strain-table and reference-protein support. Preserve distinct micro and macro routes and nuclear parts versus whole nuclei. The older 2003/2008 PMN dependence conflict still needs full-text reconciliation before its own protein-resolved graph. Natural prevalence and exact stock sequences remain open. The S288c Q06159 reference is distinct from BY4741/BJ3505 tagged constructs. Puncta, membrane targeting and terminal turnover are separate endpoints: ALPS-targeted Atg39 can fail degradation, Dnm1 affects only part of delivery, and Apq12 loss can preserve recruitment while blocking release. These studies do not establish a universal receptor or complete nuclear mass balance.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/nucleophagy.html#nucleophagy-flux-exemplars-and-mechanism"
+ },
+ {
+  "discussion_id": "nucleophagy-atg39-release-and-source-limits",
+  "prompt": "Resolve membrane-release chemistry, alternate routes and exact constructs.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "nucleophagy",
+  "source_id": "traitmech:000643",
+  "source_file": "nucleophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#nucleophagy_atg39_adaptor"
+  ],
+  "rationale": "Atg39 cargo selection, deformation and autophagy-machinery engagement contribute to a representative macro route. The exact relationships among Dnm1, Apq12/Brr6/Brl1, INM fission, Scs2-associated delivery and phagophore engagement remain unresolved. Candidate luminal collars, vesicle fusion and copy-number thresholds are not directly reconstituted reactions. Source discrepancies include the 2022 Figure 3A CUP1 versus HRR25 label, S1A tag wording and distinct Heh1 truncations; the 2025 manuscript section-thickness, plasmid-name and caption inconsistencies; and UniProt motif/mutagenesis text. Preserve these without authenticating a reconstructed stock. Other fungal receptors, whole-nucleus turnover, natural prevalence and independent scientific review remain open.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/nucleophagy.html#nucleophagy-atg39-release-and-source-limits"
  },
  {
   "discussion_id": "oogamy-scope-and-motility",
@@ -20853,8 +20874,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1045,
- "total_knowledge_gaps": 698,
+ "total_discussions": 1046,
+ "total_knowledge_gaps": 699,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
