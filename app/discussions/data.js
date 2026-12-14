@@ -16624,13 +16624,34 @@ window.searchData = [
   "source_name": "endocytosis",
   "source_id": "traitmech:000636",
   "source_file": "endocytosis.yaml",
-  "attaches_to": [],
-  "rationale": "The two independent studies both concern laboratory Saccharomyces cerevisiae, not independent taxon replication. BHY10.5's reporter background is not a natural isolate; the 1994 full methods and strain provenance remain unread. Canonical examples are left unset rather than generalize these assays to every strain or claim a wild-type provenance. Membrane-tracer transport, receptor uptake and fluid uptake need not report identical routes. The 1995 authors discuss nonvesicular alternatives and qualify endosome identity. No complete molecular mechanism, protein accessions or causal graph are inferred from tracer behavior or abstracts. Obtain taxon-paired functional and strain-provenance evidence before adding those fields.",
+  "attaches_to": [
+   "causal_graphs#endocytosis_sla2_pip2_uptake"
+  ],
+  "rationale": "A representative yeast Sla2 branch now combines native domain-binding experiments, cellular internalization assays, membrane-bending qualifications, family identity and a reviewed protein reference. The canonical species example is a qualified laboratory ANTH reporter, not a universal strain claim. Table S1 distinguishes DDY3444 from bar1-marked DDY3471 without assigning every stock to a figure; duplicate, incomplete and double-escaped genotype text remains unresolved. S288c reference P33338 is not an authenticated assay construct. Earlier 1995/1994 evidence and its historical inspection/access notes remain unchanged. Other membrane uptake routes, exact stock sequences and independent scientific sign-off remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/endocytosis.html#endocytosis-exemplar-and-mechanism"
+ },
+ {
+  "discussion_id": "endocytosis-binding-coupling-and-uptake-limits",
+  "prompt": "Separate lipid binding, mechanical coupling and completed uptake.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "endocytosis",
+  "source_id": "traitmech:000636",
+  "source_file": "endocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#endocytosis_sla2_pip2_uptake"
+  ],
+  "rationale": "Soluble-lipid binding by an isolated Sla2 ANTH domain contributes within a cellular endocytic route but is insufficient alone for vesicle formation. Endocytic machinery, partner proteins, actin coupling and lipid turnover remain required context. The 2007 ANTH fragment partly rescues uptake, whereas 2018 coupling mutants retain flat membranes at selected sites under different conditions; these constructs and assays are not equivalent. Growth rescue, fluorescent patches, open invaginations, scission proxies, acid-resistant ligand and vacuolar dye delivery report different events. The 2018 biochemical study models cooperativity and oligomer geometry under in-vitro conditions. Fungal and metazoan family members, exact constructs and alternative microbial routes must not be collapsed into a universal mechanism. Raw data, exact assay-stock mapping and full access to the earlier 2012 coupling paper remain open.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/endocytosis.html#endocytosis-binding-coupling-and-uptake-limits"
  },
  {
   "discussion_id": "energy-taxis-stimulus-and-mapping-boundaries",
@@ -20895,8 +20916,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1047,
- "total_knowledge_gaps": 700,
+ "total_discussions": 1048,
+ "total_knowledge_gaps": 701,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
