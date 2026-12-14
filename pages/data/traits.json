@@ -164971,6 +164971,11 @@
         "reference": "DOI:10.1128/MR.54.3.305-315.1990",
         "snippet": "Hydrocarbons are degraded primarily by bacteria and fungi",
         "notes": "Leahy and Colwell review microbial hydrocarbon degradation across environmental microorganisms."
+      },
+      {
+        "reference": "DOI:10.1128/jb.184.6.1733-1742.2002",
+        "snippet": "grow on n-alkanes",
+        "notes": "Smits et al.2002, PMID:11872725, native PMC scientific text and all four tables inspected. Aerobic minimal-medium growth, loss of C12\u2013C16 growth in CHA0 alkB mutants, and restoration by the native gene support a representative alkane nutritional route. Growth is the functional assay, not direct identification of the hydroxylation product. Figures1\u20132 captions were read, but their pixels and a publisher PDF were not inspected."
       }
     ],
     "curation_history": [
@@ -164987,15 +164992,22 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (hydrocarbon-degradation-causal-graph-source-gap) documenting the source-limited mechanism gap for causal_graphs.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-14T15:12:58Z",
+        "curator": "codex",
+        "action": "ADD_CHA0_ALKB_NUTRITIONAL_ALKANE_MECHANISM",
+        "changes": "Add a three-node/two-edge representative mechanism linking whole AlkB to nutritional alkane catabolism and the broader hydrocarbon-degradation trait. Native CHA0 loss and complementation support C12-C16 growth, with residual polar effects, lag differences, missing uncertainty and retained longer-chain growth explicit. Do not reconstruct unmeasured catalytic products, electron-transfer partners, downstream oxidation or assimilation. Add unperturbed CHA0 as the canonical example under current NCBITaxon1124983 Pseudomonas protegens, preserving the historical P. fluorescens name in notes. Unreviewed A0A2C9EMA3 entry29/sequence1 and proteome UP000013940 supply an exact430-residue sequence match to the historical Q9XAV1/CAB51045.2 protein associated with AJ009579 and the primary functional study. Do not assert assay-stock resequencing or upgrade native homology evidence. Retain reviewed label-only whole-protein identity and GO0043448 process identity; reject the historical camphor annotation and octane-specific GO0018685 as exact C12-C16 chemistry. The separately inspected Fontimonas structure and coupled NADH assay remain research context, without cross-strain mediation or native growth claims. Ten native source objects include nine new registrations and one reused ontology. Four new literal evidence occurrences and two unchanged historical review excerpts retain actual inspection scopes. Preserve identifier, definition, hierarchy, PROPOSED status and earlier history. Actual library receipts distinguish pending from shared. No universal mechanism, complete carbon/energy budget, independent sign-off, paid research, PR or merge is claimed.",
+        "llm_assisted": true
       }
     ],
     "discussions": [
       {
         "discussion_id": "hydrocarbon-degradation-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for alkane monooxygenase or anaerobic hydrocarbon-activating enzymes and a strain-matched canonical example before constructing causal_graphs.",
+        "prompt": "Extend the experimentally supported CHA0 AlkB contribution with direct chemical and downstream-pathway evidence.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The current record carries a single high-level review snippet (DOI:10.1128/MR.54.3.305-315.1990) stating that hydrocarbons are degraded primarily by bacteria and fungi, which is insufficient to ground a multi-edge mechanism graph without inventing unsupported edges.",
+        "rationale": "The former primary-source and strain-example gap is addressed by Smits et al.2002 and current CHA0 reference mapping. The representative graph now links the whole AlkB protein to nutritional alkane catabolism and the broader trait. Direct CHA0 alcohol-product identification, native electron-transfer partner identities, downstream oxidation and assimilation, and the separate longer-chain oxidation system remain unresolved in the inspected primary study. Residual polar effects and lag differences constrain the genetic interpretation. The separate Fontimonas structure and coupled NADH-loss assay do not demonstrate native Fontimonas hydrocarbon growth or identify CHA0 intermediates. The historical broad review evidence below remains unchanged and is not upgraded to fresh full-text verification.",
         "posed_by": "claude",
         "posed_date": "2026-10-21",
         "evidence": [
@@ -165004,6 +165016,106 @@
             "supports": "PARTIAL",
             "snippet": "Hydrocarbons are degraded primarily by bacteria and fungi",
             "explanation": "Existing record-level evidence supports the high-level metabolic trait definition but does not provide multi-step enzymatic mechanism quotes for a connected causal graph."
+          }
+        ],
+        "attaches_to": [
+          "causal_graphs#hydrocarbon_degradation_cha0_alkb"
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:1124983",
+        "taxon_label": "Pseudomonas protegens CHA0",
+        "reference": "DOI:10.1128/jb.184.6.1733-1742.2002",
+        "note": "The unperturbed CHA0 parent, called P. fluorescens CHA0 in the2002 paper, grows aerobically on C12, C14 and C16 n-alkanes as carbon sources in minimal medium. Tables2/4 report growth, with the native gene restoring growth to an alkB-disrupted derivative. The example is the parent strain, not the engineered derivative. Current NCBI taxonomy1124983 and the native UniProt strain entry establish the modern name. Different substrate-delivery conditions and retained mutant growth on longer alkanes are not pooled into one substrate-specific enzyme assay; exact historical laboratory-stock genome identity is not established."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "hydrocarbon_degradation_cha0_alkb",
+        "title": "CHA0 AlkB contribution to nutritional alkane catabolism",
+        "description": "A representative environmental bacterial mechanism anchored in loss and complementation of alkane-supported growth.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This compact graph captures a causal protein contribution established by genetic perturbation and complementation, with the integrated nutritional endpoint separately identified. It does not reconstruct unmeasured hydroxylation chemistry, native redox partners, downstream alcohol/aldehyde oxidation or assimilation. CHA0 is the source strain, historically named P. fluorescens and currently P. protegens. The C12\u2013C16 phenotype, residual polar effects, lag differences and retained longer-chain growth limit the inference. Fontimonas AlkB\u2013AlkG structure and coupled NADH consumption were separately reviewed as context, without importing them as direct CHA0 chemistry or a Fontimonas nutritional phenotype. This is one mechanism within a broader hydrocarbon trait, not universal machinery.",
+        "nodes": [
+          {
+            "node_id": "hydroc_alkb",
+            "label": "AlkB alkane hydroxylase protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The node denotes the whole source-named AlkB protein. Inspected PF00487 and AlkB/XylM annotations are broader domains/families; GO:0018685 denotes an octane-specific molecular function rather than this whole protein or the observed C12\u2013C16 growth range. Keep the strain-specific UniProt accession in the example. This bounded annotation review does not claim exhaustive absence of an exact protein term.",
+            "gene_symbols": [
+              "alkB",
+              "alkB1"
+            ],
+            "description": "Representative CHA0 alkane hydroxylase supported by native disruption and complementation. The graph asserts its conditional contribution to nutritional catabolism, without a separately measured catalytic reaction or identified electron-transfer partners.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A2C9EMA3",
+                "protein_label": "Alkane 1-monooxygenase",
+                "gene_symbol": "alkB1",
+                "taxon_id": "NCBITaxon:1124983",
+                "taxon_label": "Pseudomonas protegens (strain DSM 19095 / LMG 27888 / CFBP 6595 / CHA0)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000013940",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 29,
+                "sequence_version": 1,
+                "role": "Current CHA0 reference protein, locus PFLCHA0_c29810, for the source-named AlkB. Its430-residue sequence exactly equals the historical Q9XAV1/CAB51045.2 sequence linked to AJ009579 and the2002 functional study. Current AGL84751.1/CP003190 and historical AJ009579 are joined through exact protein sequence and source-strain identity, not a name-only match. Eligibility uses its verified proteome; the entry remains unreviewed with native homology-level protein-existence metadata. No assay-stock resequencing or promoter equivalence is claimed.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.184.6.1733-1742.2002",
+                    "snippet": "P. fluorescens CHA0, AJ009579",
+                    "notes": "The primary paper deposits the CHA0 locus as AJ009579 and tests its native gene by loss and complementation. The separately inspected historical UniProt entry supplies the functional-study citation and protein accession; the current proteome entry supplies an exactly matching full protein sequence and current strain taxon. The historical erroneous camphor-linked EC/GO annotation is rejected. Sequence and proteome metadata support reference identity, while the scientific role comes from the experiment."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "hydroc_alkane_catabolism",
+            "label": "alkane catabolism supporting growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0043448",
+            "description": "Breakdown of alkanes in the nutritional context demonstrated by aerobic CHA0 growth on C12\u2013C16 substrates. The GO process is broader than this experiment; growth supports carbon/energy utilization without specifying carbon balance, enzyme coupling or every intermediate."
+          },
+          {
+            "node_id": "hydroc_trait",
+            "label": "hydrocarbon degradation",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000128",
+            "description": "Hydrocarbon catabolism using the substrate for carbon and energy. Nutritional alkane use is one realization of this broader trait, which also includes other hydrocarbons and mechanisms."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "hydroc_alkb",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "hydroc_alkane_catabolism",
+            "description": "CHA0 AlkB contributes to the demonstrated nutritional use of C12\u2013C16 n-alkanes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.184.6.1733-1742.2002",
+                "snippet": "could be complemented for growth",
+                "notes": "Results on KOB2/KOB2\u03941 and Tables2/4 show loss of growth on C12\u2013C16 after alkB disruption and restoration with the native gene. Removal of the cassette terminator reduces but may not eliminate polar effects; complemented and parent strains differ in lag. Reported growth rates lack replicate counts, uncertainty and an equivalence test. The causal contribution is therefore conditional, without asserting purified CHA0 catalytic chemistry, universal necessity or a specific PraAB transport mechanism. Residual growth on C18 and longer substrates indicates another system without identifying its enzyme."
+              }
+            ]
+          },
+          {
+            "subject": "hydroc_alkane_catabolism",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "hydroc_trait",
+            "description": "The demonstrated nutritional alkane catabolism realizes hydrocarbon degradation in the tested environmental strain.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.184.6.1733-1742.2002",
+                "snippet": "n-alkanes as carbon sources",
+                "notes": "Methods and Tables2/4 establish aerobic growth in minimal medium with n-alkanes supplying carbon. This integrated nutritional phenotype supports the record definition; a generic oxidation assay alone would not. No complete carbon balance, energy yield, mineralization fraction or downstream enzyme sequence is measured. The edge describes a representative alkane route, not all aromatic or anaerobic hydrocarbon pathways."
+              }
+            ]
           }
         ]
       }

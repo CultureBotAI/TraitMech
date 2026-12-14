@@ -10306,15 +10306,17 @@ window.searchData = [
  },
  {
   "discussion_id": "hydrocarbon-degradation-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for alkane monooxygenase or anaerobic hydrocarbon-activating enzymes and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the experimentally supported CHA0 AlkB contribution with direct chemical and downstream-pathway evidence.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "hydrocarbon degradation",
   "source_id": "traitmech:000128",
   "source_file": "hydrocarbon_degradation.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single high-level review snippet (DOI:10.1128/MR.54.3.305-315.1990) stating that hydrocarbons are degraded primarily by bacteria and fungi, which is insufficient to ground a multi-edge mechanism graph without inventing unsupported edges.",
+  "attaches_to": [
+   "causal_graphs#hydrocarbon_degradation_cha0_alkb"
+  ],
+  "rationale": "The former primary-source and strain-example gap is addressed by Smits et al.2002 and current CHA0 reference mapping. The representative graph now links the whole AlkB protein to nutritional alkane catabolism and the broader trait. Direct CHA0 alcohol-product identification, native electron-transfer partner identities, downstream oxidation and assimilation, and the separate longer-chain oxidation system remain unresolved in the inspected primary study. Residual polar effects and lag differences constrain the genetic interpretation. The separate Fontimonas structure and coupled NADH-loss assay do not demonstrate native Fontimonas hydrocarbon growth or identify CHA0 intermediates. The historical broad review evidence below remains unchanged and is not upgraded to fresh full-text verification.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
