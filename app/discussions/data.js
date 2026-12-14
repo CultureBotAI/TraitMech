@@ -15134,13 +15134,53 @@ window.searchData = [
   "source_name": "autophagy",
   "source_id": "traitmech:000638",
   "source_file": "autophagy.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples remain unset because reference-strain provenance and historical yeast taxonomy have not been independently verified. Do not infer natural or engineered origin from a mutant label. Retain the qualified experimental evidence without treating inhibited or knockout cells as positive completed-flux exemplars. Route-specific proteins, their accessions and taxon-paired functional evidence need review before adding a causal graph. The amoeba infection studies do not establish one universal microbial host-defense mechanism or prove that autophagy always eliminates an intracellular pathogen.",
+  "attaches_to": [
+   "causal_graphs#autophagy_atg15_body_membrane_disassembly"
+  ],
+  "rationale": "One representative Atg15-dependent late membrane-disassembly mechanism is supported by complete primary main-text reading, original figures, strain/plasmid tables and a current reference protein. A separate original 1992 whole-cell study supplies a qualified YPH499 laboratory phenotype example, based on washout/refeeding and tracer comparisons rather than enzyme eluates or inhibited accumulation alone. The example is not a natural-isolate claim and does not authenticate S288c reference identity. Other cargo-selection and initiation routes, microautophagy and amoeba host-defense mechanisms remain outside this branch. The first legacy evidence entry now has freshly checked original-source context; four other legacy evidence entries remain unchanged without source reacquisition.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/autophagy.html#autophagy-exemplar-and-mechanism"
+ },
+ {
+  "discussion_id": "autophagy-atg15-activation-and-assay-boundaries",
+  "prompt": "Resolve native processing details and preserve assay/construct distinctions.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "autophagy",
+  "source_id": "traitmech:000638",
+  "source_file": "autophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#autophagy_atg15_body_membrane_disassembly"
+  ],
+  "rationale": "Pep4/Prb1 dependence does not by itself identify individual direct cleavage sites or order. The CPY-targeted luminal domain separates delivery from activation, while immunopurified eluates contain multiple processed species. Original source-data PDFs, videos, primer Table S3 and raw construct sequences remain uninspected. The paper prints AUT5/CVT1; native ATG15 aliases are AUT5/CVT17. Registry membrane coordinates 15-35 differ from the paper 13-35; no silent correction is made. Figure S5 caption and panel/Methods preparation names differ. S288c reference P25641 is not X2180-1B stock identity. IPR033819 is a saccharopepsin domain and is not used as a whole-Pep4 grounding; broad Prb1 families are likewise not exact identities. The separately inspected 2023 Chaetomium and 2026 follow-up scientific abstracts provide bounded context. Their complete Methods, figures and precise mutation/processing claims require primary-source inspection before expanding the graph. No exhaustive literature/notice clearance or independent scientific sign-off is claimed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/autophagy.html#autophagy-atg15-activation-and-assay-boundaries"
+ },
+ {
+  "discussion_id": "autophagy-yph499-assay-conditions",
+  "prompt": "Preserve the original whole-cell assay and medium boundaries.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "autophagy",
+  "source_id": "traitmech:000638",
+  "source_file": "autophagy.yaml",
+  "attaches_to": [
+   "discussions#autophagy-exemplar-and-mechanism"
+  ],
+  "rationale": "Figure 7 combines restoration after irreversible PMSF inhibition with rich-medium refeeding; disappearance is not an inhibitor-only or continued-starvation experiment. The Results/figure and tracer Methods use differing medium names. Figure 8 reports released radiolabel without a stated replicate count or error bars, not complete protein degradation or direct identification of released chemical species. Exact stock sequences and quantitative cargo mass balance remain unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/autophagy.html#autophagy-yph499-assay-conditions"
  },
  {
   "discussion_id": "bacterial-flagellar-internalization-scope",
@@ -20729,8 +20769,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1039,
- "total_knowledge_gaps": 692,
+ "total_discussions": 1041,
+ "total_knowledge_gaps": 694,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",

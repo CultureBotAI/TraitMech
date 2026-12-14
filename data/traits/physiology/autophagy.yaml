@@ -13,13 +13,15 @@ evidence:
 - reference: DOI:10.1083/jcb.119.2.301
   snippet: This is the first report that nutrient-deficient conditions induce extensive
     autophagic degradation of cytosolic components in the vacuoles of yeast cells.
-  notes: PMID:1400575, PMC2289660. Scientific Abstract directly read in Europe PMC
-    XML. Saccharomyces cerevisiae protease-deficient mutants and PMSF-treated reference
-    cells accumulate bodies containing cytosol and organelles; bodies disappear after
-    inhibitor removal. Sequestration and subsequent degradation, not inhibited-body
-    accumulation alone, support the phenotype. The study's starvation conditions are
-    not a universal trigger requirement. The XML body is sparse; full methods, actual
-    figures and natural strain provenance were not inspected.
+  notes: PMID:1400575, PMC2289660. Complete original paper, Methods, Figures 1-8 and
+    Tables I-IV were read and all eleven scanned PDF pages inspected. YPH499 whole-cell
+    washout/refeeding and radiolabel-release results support a qualified degradative
+    phenotype alongside sequestration controls. Figure 7 specifies SG plus 1 mM PMSF
+    for 4 h followed by 4 h in fresh YEPD; surrounding prose instead names SD(-N).
+    The tracer Methods use S(-N), whereas Results mention SG/SG(-N). Released radiolabel
+    is an indirect turnover readout, not complete cargo mass balance. Protease-deficient
+    accumulation alone is not the positive exemplar; starvation is not a universal
+    trigger.
 - reference: DOI:10.1242/jcs.108.1.25
   snippet: there exist in P. pastoris at least two pathways for the sequestration
     of peroxisomes into the vacuole for degradation.
@@ -64,6 +66,34 @@ evidence:
     nuclear cargo within autophagy. The nucleophagy child retains the assay and access
     limits. This repairs cytoplasmic to intracellular in the parent definition (#1754),
     without imposing this macro route on all autophagy or changing its stable identity.
+- reference: DOI:10.1083/jcb.202306120
+  snippet: AB membranes must be disrupted
+  notes: PMID:37917025, PMC10622257. Complete native main text and Methods, original
+    Figures 1-6 and S1-S5, and all stored cells in strain/plasmid Tables S1/S2 were
+    inspected. In rapamycin-treated X2180-1B-derived yeast, the study links Atg15
+    phospholipid hydrolysis to autophagic-body membrane opening. Active internally
+    tagged Atg15 eluates expose isolated-body cargo to exogenous proteinase K; S332A
+    controls do not. This is a membrane-access assay, not proteolysis by Atg15 or
+    quantitative complete cargo recycling. Pep4/Prb1-dependent activation is retained
+    as context without asserting individual direct cleavage sites or order. Original
+    source-data PDFs, videos, primer Table S3 and raw construct sequences were not
+    inspected.
+- reference: DOI:10.1016/j.celrep.2023.113567
+  snippet: recombinant Chaetomium thermophilum Atg15 lipase domain
+  notes: PMID:38118441. Native PubMed scientific abstract only. CtAtg15(73-475), engineered
+    human-rhinovirus 3C cleavage and S159/V160 refer to a Chaetomium protein tested
+    with yeast material. They are not endogenous S. cerevisiae Pep4/Prb1 cleavage
+    sites or a verified P25641 construct. The complete primary paper, figures and
+    constructs were not inspected in this review.
+- reference: DOI:10.1073/pnas.2601290123
+  snippet: Membrane binding induces a transition to an open state
+  notes: 'PMID:42490378, PMC13416927. Native 2026 PubMed scientific abstract only:
+    simulations, mutational tests and preferential association with positively curved
+    membranes extend the mechanistic context. Exact variants, assay conditions and
+    original figures remain uninspected. This prevents presenting the 2023 structural
+    uncertainty as exhaustive current knowledge; it does not itself establish an experimentally
+    solved atomic structure. The exact current public-cloud prefix returned zero objects,
+    which is not proof of an embargo or full-text absence elsewhere.'
 discussions:
 - discussion_id: autophagy-scope-and-flux
   prompt: Retain catabolic scope without equating markers with completed flux.
@@ -94,16 +124,55 @@ discussions:
   prompt: Resolve strain provenance and cargo-specific mechanism evidence.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: Canonical examples remain unset because reference-strain provenance and
-    historical yeast taxonomy have not been independently verified. Do not infer natural
-    or engineered origin from a mutant label. Retain the qualified experimental evidence
-    without treating inhibited or knockout cells as positive completed-flux exemplars.
-    Route-specific proteins, their accessions and taxon-paired functional evidence
-    need review before adding a causal graph. The amoeba infection studies do not
-    establish one universal microbial host-defense mechanism or prove that autophagy
-    always eliminates an intracellular pathogen.
+  rationale: One representative Atg15-dependent late membrane-disassembly mechanism
+    is supported by complete primary main-text reading, original figures, strain/plasmid
+    tables and a current reference protein. A separate original 1992 whole-cell study
+    supplies a qualified YPH499 laboratory phenotype example, based on washout/refeeding
+    and tracer comparisons rather than enzyme eluates or inhibited accumulation alone.
+    The example is not a natural-isolate claim and does not authenticate S288c reference
+    identity. Other cargo-selection and initiation routes, microautophagy and amoeba
+    host-defense mechanisms remain outside this branch. The first legacy evidence
+    entry now has freshly checked original-source context; four other legacy evidence
+    entries remain unchanged without source reacquisition.
   posed_by: codex
   posed_date: '2026-10-06'
+  attaches_to:
+  - causal_graphs#autophagy_atg15_body_membrane_disassembly
+- discussion_id: autophagy-atg15-activation-and-assay-boundaries
+  prompt: Resolve native processing details and preserve assay/construct distinctions.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-13'
+  attaches_to:
+  - causal_graphs#autophagy_atg15_body_membrane_disassembly
+  rationale: Pep4/Prb1 dependence does not by itself identify individual direct cleavage
+    sites or order. The CPY-targeted luminal domain separates delivery from activation,
+    while immunopurified eluates contain multiple processed species. Original source-data
+    PDFs, videos, primer Table S3 and raw construct sequences remain uninspected.
+    The paper prints AUT5/CVT1; native ATG15 aliases are AUT5/CVT17. Registry membrane
+    coordinates 15-35 differ from the paper 13-35; no silent correction is made. Figure
+    S5 caption and panel/Methods preparation names differ. S288c reference P25641
+    is not X2180-1B stock identity. IPR033819 is a saccharopepsin domain and is not
+    used as a whole-Pep4 grounding; broad Prb1 families are likewise not exact identities.
+    The separately inspected 2023 Chaetomium and 2026 follow-up scientific abstracts
+    provide bounded context. Their complete Methods, figures and precise mutation/processing
+    claims require primary-source inspection before expanding the graph. No exhaustive
+    literature/notice clearance or independent scientific sign-off is claimed.
+- discussion_id: autophagy-yph499-assay-conditions
+  prompt: Preserve the original whole-cell assay and medium boundaries.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-14'
+  attaches_to:
+  - discussions#autophagy-exemplar-and-mechanism
+  rationale: Figure 7 combines restoration after irreversible PMSF inhibition with
+    rich-medium refeeding; disappearance is not an inhibitor-only or continued-starvation
+    experiment. The Results/figure and tracer Methods use differing medium names.
+    Figure 8 reports released radiolabel without a stated replicate count or error
+    bars, not complete protein degradation or direct identification of released chemical
+    species. Exact stock sequences and quantitative cargo mass balance remain unresolved.
 curation_history:
 - timestamp: '2026-10-06T09:02:37Z'
   curator: codex
@@ -120,3 +189,163 @@ curation_history:
     evidence (#1754). Retained autophagy identity, prior evidence and route/flux limits;
     added the nucleophagy child and corrected parent context in proposal v519.
   llm_assisted: true
+- timestamp: '2026-12-14T02:43:20Z'
+  curator: codex
+  action: ADD_ATG15_MEMBRANE_DISASSEMBLY_MECHANISM
+  changes: 'Add one representative four-node/three-edge late autophagy mechanism in
+    yeast: activated Atg15 supplies glycerophospholipase activity that contributes
+    to autophagic-body membrane disassembly and the phenotype. Keep lipid hydrolysis,
+    membrane opening, subsequent exogenous proteinase-K cleavage and complete cargo
+    recycling distinct. Complete primary main text, Methods, original main/supplemental
+    figures and strain/plasmid tables support this branch. Preserve processed-eluate
+    heterogeneity, assay conditions, native activation uncertainty, caption/alias
+    discrepancies and reference-versus-experimental stock distinctions. Add one current
+    reviewed S288c Atg15 reference with a native whole-family identity; exclude unchecked
+    LLM family mechanism claims. A separate complete 1992 original study supports
+    a qualified YPH499 laboratory example using washout/refeeding and radiolabel-release
+    comparisons, with medium discrepancies and indirect endpoint limits retained.
+    Two native scientific abstracts provide bounded 2023/2026 context without importing
+    engineered Chaetomium cleavage sites into yeast. Fifteen original objects, seven
+    new excerpts and one freshly reverified legacy excerpt retain actual publication
+    status; four other legacy sources remain unreacquired. Preserve definition/source,
+    identity, hierarchy, PROPOSED status and prior history. No natural-isolate prevalence,
+    stock authentication, universal pathway, direct protease-cleavage order, paid
+    research or independent sign-off is asserted.'
+  llm_assisted: true
+causal_graphs:
+- graph_id: autophagy_atg15_body_membrane_disassembly
+  title: Atg15-driven autophagic-body membrane disassembly in yeast
+  description: 'A representative late degradative branch: activated yeast Atg15 hydrolyzes
+    membrane glycerophospholipids, opening intravacuolar autophagic bodies and contributing
+    to the autophagy phenotype.'
+  scope_status: MECHANISTIC
+  scope_notes: Restricted to the inspected S. cerevisiae experiments and their membrane-disassembly
+    endpoint. Cells were cultured at 30 C and induced with 0.2 micromolar rapamycin.
+    Vacuole preparations used 1 h induction; isolated bodies came from SMY345 after
+    6 h. Enzyme eluates contain multiple immunopurified processed forms, not a homogeneous
+    recombinant component. Membrane opening was measured after 3 h at 30 C by subsequent
+    exogenous proteinase-K access, with active-site-mutant and detergent controls.
+    This branch does not encode autophagosome formation, cargo selection, complete
+    cargo hydrolysis, recycling or a universal microbial route. Pep4/Prb1 dependence
+    and CPY-targeted luminal-domain controls qualify activation; individual native
+    protease cleavage steps remain outside the graph. Natural-isolate exemplars and
+    physical stock authentication are not supplied.
+  nodes:
+  - node_id: atg15
+    label: Atg15 lipase
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR050805
+    gene_symbols:
+    - ATG15
+    description: Whole-protein ATG15 family identity. The native family description
+      is unchecked LLM text; primary experiments supply the mechanism. The source-specific
+      active processed forms and S288c reference sequence are not interchangeable
+      with every family member.
+    protein_examples:
+    - uniprot_id: UniProtKB:P25641
+      protein_label: Atg15 lipase
+      gene_symbol: ATG15
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-14'
+      entry_version: 180
+      sequence_version: 2
+      role: Reference for the S. cerevisiae Atg15 protein whose activated forms hydrolyze
+        phospholipids and disrupt autophagic-body membranes; S288c reference sequence
+        is distinct from the experimental X2180-1B stocks and processed tagged constructs.
+      evidence:
+      - reference: DOI:10.1083/jcb.202306120
+        snippet: lipase activity derived from Atg15
+        notes: Figures 1C/E, 4F, 5 and 6B; Tables S1/S2. Deletion/complementation
+          and S332A controls connect Atg15 to vacuolar phospholipid turnover. SMY491
+          and SMY492 are APE1-deleted X2180-1B derivatives carrying pRS426 internal-3xFLAG
+          constructs after residue 168, respectively WT-site and S332A. They supply
+          the processed eluates; SMY345 supplies isolated reporter-containing bodies.
+          The native reviewed P25641 entry verifies a 520-aa S288c reference, not
+          exact physical stock or construct sequence. D168/S332/R59/W466 match the
+          reference positions. Its triacylglycerol-lipase registry annotation is not
+          substituted for the condition-specific phospholipid assays.
+  - node_id: phospholipid_hydrolysis
+    label: glycerophospholipase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0004620
+    description: The broad function is restricted here to the tested Atg15 phospholipase-B-like
+      hydrolysis of labeled glycerophospholipids/lysophospholipid. No universal substrate
+      preference, triglyceride reaction, exact enzyme molarity or net chemical stoichiometry
+      is encoded.
+  - node_id: body_membrane_disassembly
+    label: membrane disassembly
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0030397
+    description: Controlled breakdown of intravacuolar autophagic-body membranes in
+      the tested yeast system. This is not indiscriminate destruction of the vacuolar
+      limiting membrane. Loss of protease protection is distinguished from complete
+      cargo degradation.
+  - node_id: autophagy_trait
+    label: autophagy
+    node_type: TRAIT
+    grounding: traitmech:000638
+    description: The microbial degradative phenotype. The membrane-disassembly branch
+      contributes within a functioning autophagic system; it does not establish all
+      routes, cargos or natural isolates.
+  edges:
+  - subject: atg15
+    predicate: enables
+    predicate_id: RO:0002327
+    object: phospholipid_hydrolysis
+    description: Activated processed Atg15 supplies the assayed glycerophospholipase
+      activity.
+    evidence:
+    - reference: DOI:10.1083/jcb.202306120
+      snippet: functions as a phospholipase B
+      notes: Results section on activated Atg15; Figures 5B-E and S4, with S332A eluate/lysate
+        controls. Labeled phospholipid and lysophospholipid turnover supports broad
+        head-group phospholipase-B activity under pH 6.9 assay conditions. TG and
+        cholesterol-ester turnover was undetected under these conditions; this is
+        not an all-condition exclusion or proof of one pure catalytic species.
+  - subject: phospholipid_hydrolysis
+    predicate: causally upstream of or within
+    predicate_id: RO:0002418
+    object: body_membrane_disassembly
+    description: Atg15-dependent phospholipid hydrolysis contributes causally to loss
+      of the autophagic-body membrane barrier.
+    evidence:
+    - reference: DOI:10.1083/jcb.202306120
+      snippet: Atg15 degrades phospholipids in membrane
+      notes: Figures 5, 6B and S5 integrate lipid turnover, liposome assays and isolated-body
+        protease protection. Active Atg15 eluates permit subsequent cargo cleavage
+        by proteinase K whereas S332A eluates do not. The process-to-process relation
+        permits hydrolysis to occur within membrane breakdown rather than requiring
+        it to finish before breakdown starts. S5 panel labels say processed Atg15
+        while its caption says vacuolar lysate; that discrepancy is retained. No formal
+        curvature-selectivity test is inferred from the two S5 liposome sizes.
+  - subject: body_membrane_disassembly
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: autophagy_trait
+    description: Autophagic-body membrane breakdown contributes to the late vacuolar
+      degradative branch of the autophagy phenotype.
+    evidence:
+    - reference: DOI:10.1083/jcb.202306120
+      snippet: disrupt AB membranes in vitro
+      notes: Results on isolated autophagic bodies, Figure 6B and supporting cellular
+        Figure 2E-G/S2 controls. The contribution is scoped to membrane degradation
+        and access for downstream hydrolases in an operating autophagic system. Exogenous
+        proteinase-K cleavage is not attributed to Atg15, Ape1 maturation is not complete
+        protein destruction, and neither this experiment nor the proposed Figure 6C
+        model proves complete cargo recycling or all microbial autophagy pathways.
+canonical_examples:
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.1083/jcb.119.2.301
+  note: 'Qualified laboratory example: YPH499, a listed auxotrophic strain with intact
+    PRB1, at 30 C. In Figure 7, bodies accumulated after 4 h in SG plus 1 mM PMSF
+    disappear after transfer to fresh YEPD for 4 h; refeeding and inhibitor removal
+    occur together. Figure 8 separately shows greater starvation-associated 14C-leucine
+    release than the STY99 prb1::TRP1 comparison, with suppression by PMSF. This combines
+    morphology and biochemical turnover evidence; it does not establish natural-isolate
+    prevalence, complete cargo clearance, a precise degradation rate or stock identity
+    with reference strain S288c. Medium-notation differences remain in the evidence
+    note.'
