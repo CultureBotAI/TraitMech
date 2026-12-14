@@ -18129,13 +18129,34 @@ window.searchData = [
   "source_name": "lipophagy",
   "source_id": "traitmech:000644",
   "source_file": "lipophagy.yaml",
-  "attaches_to": [],
-  "rationale": "The phenotype belongs to the microbial cell performing autophagic degradation. Droplet docking, uptake, abundance changes and surface-protein processing are distinct readouts; none alone establishes completed lipid breakdown. Cytosolic lipases can also consume stored lipids. The condition-specific ATG dependence in these studies is not a universal sequence signature. Canonical examples remain unset pending independent natural-strain provenance; do not infer natural or engineered origin merely from a mutant label. Native taxon-paired protein accessions and direct functional support are needed before a causal graph is added. Shared contact machinery with nucleophagy traitmech:000643 does not make their cargo phenotypes equivalent. The third quote is directly source-matched despite the abstract API's abbreviation-only field; retain the resolver's actual inconclusive verdict rather than calling it VERIFIED.",
+  "attaches_to": [
+   "causal_graphs#lipophagy_ldo_vac8_contact"
+  ],
+  "rationale": "A representative LDO\u2013Vac8 contact branch now has primary-text, native family identity and taxon-paired protein support. Contact, uptake, surface-protein processing and completed lipid degradation remain distinct; contact alone fails to restore uptake. Cytosolic Tgl3/Tgl4 compensation can alter whole-cell droplet abundance after atg15 loss. The downstream intravacuolar neutral-lipid catalyst, alternative routes, condition-dependent ATG requirements and natural prevalence remain unresolved. A qualified BY4742-derived Faa4-GFP laboratory example is supported by the original 2014 Methods and Figures 1/3. The uninspected 2024 strain table does not authenticate that later stock or equate it with the 2014 reporter. S288c reference proteins are distinct from tagged BY4741/BY4742 assays. The legacy Kang quote retains its original front-matter XML inspection and inconclusive resolver status; new full-text retrieval attempts failed and do not authenticate additional claims.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/lipophagy.html#lipophagy-flux-exemplars-and-mechanism"
+ },
+ {
+  "discussion_id": "lipophagy-contact-to-degradation-limits",
+  "prompt": "Resolve uptake machinery, neutral-lipid mobilization and exact assay stocks.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "lipophagy",
+  "source_id": "traitmech:000644",
+  "source_file": "lipophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#lipophagy_ldo_vac8_contact"
+  ],
+  "rationale": "The LDO\u2013Vac8 contact function contributes within a representative microlipophagy route, without sufficiency for engulfment or degradation. Residual uptake in LDO mutants, Vac8 pleiotropy, tag perturbations and condition-specific dependencies limit universal claims. GST pull-down uses co-expressed proteins in bacterial lysate, not separately purified components. Predicted binding geometry and competition with NVJ partners remain models. The extracted DeltaC98 versus DeltaC94 and 57 cells versus 57 sections wording remain unresolved representation discrepancies. Original 2024 figure pixels, supplementary strain/statistics tables, native stock sequences and independent scientific sign-off remain open. Atg15 membrane disruption, vacuolar fraction neutral-lipid activity and cytosolic compensation must remain distinct.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/lipophagy.html#lipophagy-contact-to-degradation-limits"
  },
  {
   "discussion_id": "lysine-decarboxylase-activity-xref-gap",
@@ -20874,8 +20895,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1046,
- "total_knowledge_gaps": 699,
+ "total_discussions": 1047,
+ "total_knowledge_gaps": 700,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
