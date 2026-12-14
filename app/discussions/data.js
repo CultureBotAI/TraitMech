@@ -19567,13 +19567,34 @@ window.searchData = [
   "source_name": "pinocytosis",
   "source_id": "traitmech:000635",
   "source_file": "pinocytosis.yaml",
-  "attaches_to": [],
-  "rationale": "The two experimental papers concern Acanthamoeba and do not establish independent taxon replication. The 1972 nonconcentrative uptake interpretation is study-specific. Tracer loss, metabolism and static membrane profiles limit rate and route inference; the actual figures remain unaudited. Respiratory-inhibitor sensitivity does not identify a particular uptake protein. HRP is an external tracer, not a native microbial protein exemplar. No protein accessions or causal graph are inferred.",
+  "attaches_to": [
+   "causal_graphs#pinocytosis_iqgc_fluid_uptake"
+  ],
+  "rationale": "The retained Acanthamoeba experiments do not identify a native uptake protein or independently establish their detailed route. A new, separately scoped Dictyostelium IqgC branch supplies a representative fluid-uptake mechanism; it does not transfer the protein dependency to Neff or resolve the old tracer and figure-access limitations. Respiratory-inhibitor sensitivity still does not identify a particular protein, and external HRP remains a tracer. Other microbial pinocytic routes and native Acanthamoeba molecular dependencies remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/pinocytosis.html#pinocytosis-native-mechanism"
+ },
+ {
+  "discussion_id": "pinocytosis-iqgc-catalysis-and-uptake",
+  "prompt": "Separate IqgC GAP activity from its cellular suppression of fluid uptake.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "pinocytosis",
+  "source_id": "traitmech:000635",
+  "source_file": "pinocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#pinocytosis_iqgc_fluid_uptake"
+  ],
+  "rationale": "Purified-protein assays support RasG GTPase stimulation, while genetic perturbation supports a negative contribution of IqgC to macropinocytosis. The graph deliberately records these as separate outgoing edges from IqgC. No activity-to-uptake edge asserts that catalysis alone mediates the phenotype: the R205A mutant also loses RasG binding and cup recruitment, while partner/scaffolding roles remain possible. AX2 and DdB have different NF1 backgrounds; rescue dosage differs from endogenous expression. Nonzero residual uptake, unchanged 2019 cup frequency, nonsignificant WT-versus-overexpression cup size and independent 2024 residence-time comparisons constrain overgeneralization. Rab5A overexpression/knockout asymmetry and biochemical assay interference leave physiological competition and maturation unresolved. Q54I64 is an unreviewed AX4 genome reference with native proteome membership and a preliminary-sequence caution, not an authenticated assay stock. Separate supplements, raw measurements and stock sequences remain unavailable or uninspected.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/pinocytosis.html#pinocytosis-iqgc-catalysis-and-uptake"
  },
  {
   "discussion_id": "positive-autotropism-direction-and-fusion-scope",
@@ -20916,8 +20937,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1048,
- "total_knowledge_gaps": 701,
+ "total_discussions": 1049,
+ "total_knowledge_gaps": 702,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",

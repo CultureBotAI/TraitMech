@@ -275961,6 +275961,16 @@
         "reference": "DOI:10.1099/00221287-92-2-246",
         "snippet": "The reduced pinocytotic activity of stationary-phase cells remains sensitive to respiratory inhibitors.",
         "notes": "PMID:1255130. Scientific Abstract directly read at the publisher and in NCBI PubMed XML. This independent study reports reduced inulin uptake in stationary-phase Acanthamoeba trophozoites while bead phagocytosis essentially ceases. It supports a condition-dependent fluid-uptake phenotype, not organismal disjointness or a specific protein mechanism. Full text and figures were unavailable; no unread methods or strain accession is inferred."
+      },
+      {
+        "reference": "DOI:10.1073/pnas.1810268116",
+        "snippet": "RasG-specific GAP",
+        "notes": "PMID:30622175, PMC6347711. All ten original main-paper PDF pages, nine figures/captions and main scientific text read. Recombinant IqgC stimulates RasG GTP consumption in a coupled residual-GTP assay; AX2 loss/overexpression changes fluid uptake and cup size. AX2 is the laboratory reference with inactive NF1. Relative dextran accumulation, vesicle-axis length, reporter timing and growth are different endpoints. The supplementary methods, figures, data and movies were not obtained; native archive retrieval timed out and publisher/PMC supplement attempts failed. No complete SI-method review, exact stock sequence or universal substrate specificity is claimed."
+      },
+      {
+        "reference": "DOI:10.1098/rsob.230372",
+        "snippet": "restricting the size of macropinosomes",
+        "notes": "PMID:38263885, PMC10806400. Main scientific text and all five figure captions read; original PDF pages 1,2,3,5,6,7,9,13,14,15 visually inspected, including all five figures and complete Methods text separately. DdB iqgC deletion increases relative fluid uptake and cup size; extrachromosomal re-expression suppresses these endpoints and undershoots WT size. DdB is a laboratory NF1-positive background, not a newly authenticated environmental isolate. RasG binding and recruitment are linked, and R205A also impairs binding, so it is not a selective catalytic perturbation. Rab5A association does not resolve physiological release or maturation. The separate supplementary download returned an empty response and was not accepted as a PDF."
       }
     ],
     "canonical_examples": [
@@ -275969,6 +275979,12 @@
         "taxon_label": "Acanthamoeba castellanii str. Neff",
         "reference": "DOI:10.1083/jcb.53.3.681",
         "note": "Laboratory-maintained Neff cells studied in the 1972 paper, with fluid tracers and author-reported intracellular HRP. NCBI EFetch verified this exact strain-rank name on 2026-10-06. ATCC Neff provenance at https://www.atcc.org/products/30010 gives soil from Pacific Grove, California. The paper supplies no collection accession; this does not establish vial or genome identity with ATCC 30010 or an unchanged original isolate. The legacy NCBI name is retained despite the transfer of Neff to A. terricola in DOI:10.1016/j.ejop.2024.126091; see the open taxonomy discussion. This is not a species-wide assertion."
+      },
+      {
+        "taxon_id": "NCBITaxon:44689",
+        "taxon_label": "Dictyostelium discoideum",
+        "reference": "DOI:10.1098/rsob.230372",
+        "note": "Qualified laboratory fluid-uptake example: DdB WT and iqgC-null IW023 cells internalize fluorescent dextran under the Figure 1 conditions, with enhanced uptake in the null. DdB cells were maintained at 22 C with Klebsiella aerogenes in SorMC buffer or on bacterial lawns, then washed and adapted for 24 h to HL5 plus 10% FBS before the uptake assay. The separate liquid-growth assay used glucose-free HL5 with 18 g/L maltose; that growth-medium detail is not silently assigned to the uptake assay. Flow cytometry measures 2.5 microgram/mL Alexa647-dextran of molecular weight 10000, with background subtraction, azide washes and normalization to WT at 120 min. This is relative fluorescence, not an absolute fluid volume. Methods report at least five independent uptake experiments, whereas the caption says at least three. Cup-axis samples are vesicles, not cultures. DdB stock provenance, AX2 experiments and the AX4 genome reference are distinct; neither species-wide uptake efficiency nor exact reference-sequence identity is asserted."
       }
     ],
     "discussions": [
@@ -276005,9 +276021,24 @@
         "prompt": "Resolve uptake routes before asserting molecular dependencies.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The two experimental papers concern Acanthamoeba and do not establish independent taxon replication. The 1972 nonconcentrative uptake interpretation is study-specific. Tracer loss, metabolism and static membrane profiles limit rate and route inference; the actual figures remain unaudited. Respiratory-inhibitor sensitivity does not identify a particular uptake protein. HRP is an external tracer, not a native microbial protein exemplar. No protein accessions or causal graph are inferred.",
+        "rationale": "The retained Acanthamoeba experiments do not identify a native uptake protein or independently establish their detailed route. A new, separately scoped Dictyostelium IqgC branch supplies a representative fluid-uptake mechanism; it does not transfer the protein dependency to Neff or resolve the old tracer and figure-access limitations. Respiratory-inhibitor sensitivity still does not identify a particular protein, and external HRP remains a tracer. Other microbial pinocytic routes and native Acanthamoeba molecular dependencies remain open.",
         "posed_by": "codex",
-        "posed_date": "2026-10-06"
+        "posed_date": "2026-10-06",
+        "attaches_to": [
+          "causal_graphs#pinocytosis_iqgc_fluid_uptake"
+        ]
+      },
+      {
+        "discussion_id": "pinocytosis-iqgc-catalysis-and-uptake",
+        "prompt": "Separate IqgC GAP activity from its cellular suppression of fluid uptake.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "posed_by": "codex",
+        "posed_date": "2026-12-14",
+        "attaches_to": [
+          "causal_graphs#pinocytosis_iqgc_fluid_uptake"
+        ],
+        "rationale": "Purified-protein assays support RasG GTPase stimulation, while genetic perturbation supports a negative contribution of IqgC to macropinocytosis. The graph deliberately records these as separate outgoing edges from IqgC. No activity-to-uptake edge asserts that catalysis alone mediates the phenotype: the R205A mutant also loses RasG binding and cup recruitment, while partner/scaffolding roles remain possible. AX2 and DdB have different NF1 backgrounds; rescue dosage differs from endogenous expression. Nonzero residual uptake, unchanged 2019 cup frequency, nonsignificant WT-versus-overexpression cup size and independent 2024 residence-time comparisons constrain overgeneralization. Rab5A overexpression/knockout asymmetry and biochemical assay interference leave physiological competition and maturation unresolved. Q54I64 is an unreviewed AX4 genome reference with native proteome membership and a preliminary-sequence caution, not an authenticated assay stock. Separate supplements, raw measurements and stock sequences remain unavailable or uninspected."
       }
     ],
     "curation_history": [
@@ -276024,6 +276055,132 @@
         "action": "REFINE_ENDOCYTOSIS_PARENT",
         "changes": "Refined the direct parent to endocytosis traitmech:000636 and resolved the temporary parent gap by definition-based inference. Preserved the historical rationale, definition, evidence, Neff example, independent taxonomy/mechanism discussions and prior history.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-14T08:33:45Z",
+        "curator": "codex",
+        "action": "ADD_IQGC_PINOCYTOSIS_MECHANISM",
+        "changes": "Add one representative four-node/three-edge Dictyostelium IqgC graph with separate biochemical and cellular branches. Recombinant IqgC enables GTPase activator activity toward RasG; whole-protein perturbation supports a negative contribution to macropinocytosis, which realizes the broader pinocytosis phenotype. Do not assert a catalytic-activity-to-uptake edge because binding and recruitment are also changed by the R205A mutation. Preserve residual uptake, dosage effects, technical vesicle sampling, coupled-assay limitations and unresolved Rab5A physiology. Use reviewed label-only whole-protein identity, active GO:0005096 rather than its RasGAP alternate ID, and the unreviewed 817-residue Q54I64 AX4 reference with verified UP000002195 membership, versions 107/1 and preliminary-sequence caution. AX2, DdB and the AX4 reference remain distinct. Retain the existing Neff canonical example and taxonomy issue, adding one condition-qualified laboratory DdB example. Fourteen native source objects, eight new and three retained literal excerpts preserve access and actual publication status. The two IqgC supplements were unavailable; empty or failed responses are not accepted science. NF1 literature supplies separately assessed background without inventing a substrate-specific biochemical result. Preserve definition, definition source, hierarchy, identifier, PROPOSED status and earlier history. No universal pathway, exact assay-stock sequence, natural prevalence, paid research or independent sign-off is claimed.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "pinocytosis_iqgc_fluid_uptake",
+        "title": "IqgC regulation of microbial fluid uptake",
+        "description": "Separate biochemical and cellular branches connect the tested IqgC protein to RasG GAP activity and negative regulation of a representative macropinocytic realization of pinocytosis.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Restricted to Dictyostelium laboratory AX2 and DdB backgrounds and specified recombinant-protein assays. The biochemical activity and whole-protein uptake contribution are separate claims, without a catalytic-activity-to-uptake edge. R205A also changes binding/recruitment, leaving exclusive catalytic mediation unresolved. AX2 is NF1-defective, DdB is NF1-positive and the unreviewed Q54I64 genome reference is AX4-derived; these identities and engineered constructs are not equated. Nonzero uptake, dosage effects, assay-specific sampling and residual alternatives remain explicit. Broader microbial pinocytosis, Neff taxonomy, physiological Rab5A competition, other uptake machinery, natural prevalence and exact stock sequences are outside this representative branch.",
+        "nodes": [
+          {
+            "node_id": "pinoph_iqgc",
+            "label": "IqgC protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Whole IqgC protein identity is retained by label. Checked native cross-references describe IQGAP/RasGAP architecture; none is accepted as an exact whole-IqgC family anchor. The primary papers question its placement among IQGAP proteins. GO:0005096 identifies the separate activity node, and Q54I64 remains an organism-specific example.",
+            "gene_symbols": [
+              "iqgC"
+            ],
+            "description": "The tested IqgC representative in Dictyostelium laboratory backgrounds. The node does not imply equivalent activity or uptake regulation by every IQGAP or RasGAP-domain protein.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q54I64",
+                "protein_label": "Ras GTPase-activating protein IqgC",
+                "gene_symbol": "iqgC",
+                "taxon_id": "NCBITaxon:44689",
+                "taxon_label": "Dictyostelium discoideum",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000002195",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 107,
+                "sequence_version": 1,
+                "role": "Native locus-matched AX4 genome reference for IqgC; the unreviewed reference sequence is distinct from AX2/DdB assay stocks, fluorescent fusions and purified recombinant preparations.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.1810268116",
+                    "snippet": "IqgC",
+                    "notes": "Native Q54I64 is the 817-residue DDB_G0288977 entry with dictyBase gene name iqgC, proteome UP000002195 and entry/sequence versions 107/1. The registry retains preliminary-genome caution and predicted protein-existence status, alongside experimental GO annotations citing the 2019/2024 studies. Main-paper biochemical and cellular experiments establish the named IqgC role; the reference sequence is not asserted identical to each construct or stock. Broad IQGAP/RasGAP domain links do not identify an exact whole-protein family."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "pinoph_iqgc_gap",
+            "label": "GTPase activator activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0005096",
+            "description": "The broad active GO function is instantiated here by stimulation of RasG GTP hydrolysis in specified recombinant-protein assays. GO:0005099 is an alternate ID, not a separately active Ras-specific term. No universal GTPase substrate range is asserted."
+          },
+          {
+            "node_id": "pinoph_macropinocytosis",
+            "label": "macropinocytosis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0044351",
+            "description": "Ruffle-mediated uptake of extracellular fluid into intracellular vesicles in the studied Dictyostelium cells. Cup-axis measurements, retained dye, vesicle number and later trafficking are distinct endpoints."
+          },
+          {
+            "node_id": "pinoph_trait",
+            "label": "pinocytosis",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000635",
+            "description": "The broader microbial fluid-internalization phenotype, including routes other than the representative macropinocytic process."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "pinoph_iqgc",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "pinoph_iqgc_gap",
+            "description": "Recombinant IqgC stimulates GTP hydrolysis by the tested RasG substrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1810268116",
+                "snippet": "GTP hydrolysis",
+                "notes": "Figure 6 uses a two-hour residual-GTP endpoint coupled to ATP/luciferase; added IqgC increases consumption by immobilized GST-RasG WT but does not stimulate the Q61L mutant. IqgC-alone background, immobilization and representative curves constrain interpretation. This is activity evidence, not a steady-state kinetic constant or proof of catalytic necessity for fluid uptake."
+              },
+              {
+                "reference": "DOI:10.1098/rsob.230372",
+                "snippet": "RasGAP activity",
+                "notes": "Figure 4 and Methods 4.7\u20134.8 repeat RasG stimulation with 0.14 micromolar IqgC. Excess Rab5A Q68L at 1\u20132 micromolar counteracts the effect in vitro; human H-Ras behaves differently. The coupled endpoint and sample luminescence require controls. Rab5A binding without stimulation is not evidence of Rab5A GAP activity or physiological competition."
+              }
+            ]
+          },
+          {
+            "subject": "pinoph_iqgc",
+            "predicate": "acts upstream of or within, negative effect",
+            "predicate_id": "RO:0004033",
+            "object": "pinoph_macropinocytosis",
+            "description": "IqgC limits fluid uptake and macropinocytic cup size under the tested laboratory conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1810268116",
+                "snippet": "regulator of macropinocytosis and phagocytosis",
+                "notes": "Figure 7 compares AX2 WT, iqgC-null and overexpression conditions using relative TRITC-dextran uptake and cup-axis measurements. All retain uptake; cup frequency is not significantly different, and WT-versus-overexpression cup size is nonsignificant. The late uptake effect, expression heterogeneity and vesicle-level sampling limit generalization. This whole-protein contribution does not isolate catalytic activity from binding or other roles."
+              },
+              {
+                "reference": "DOI:10.1098/rsob.230372",
+                "snippet": "macropinosomes",
+                "notes": "Figure 1 tests the NF1-positive DdB background: null IW023 has enhanced relative uptake and larger cup axes, and extrachromosomal re-expression suppresses both. Dye-release kinetics provide a separate retention control. Two null clones were compared for growth, not every uptake assay; vesicles are technical samples. RasG-binding mutants also lose recruitment, so the cellular effect is not assigned exclusively to the GAP reaction."
+              }
+            ]
+          },
+          {
+            "subject": "pinoph_macropinocytosis",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "pinoph_trait",
+            "description": "The observed ruffle-mediated internalization supplies one realization of the broader fluid-uptake phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1098/rsob.230372",
+                "snippet": "fluid uptake",
+                "notes": "Figure 1 and Methods 4.4 and 4.9 combine fluorescent dextran uptake, cup-closure imaging and dye-release controls in DdB backgrounds. Relative cell fluorescence is not a universal absolute uptake rate; axis length is not directly measured vesicle volume. Macropinocytosis is a narrower process within pinocytosis, not an exact mapping of the phenotype. Neither IqgC dependence, NF1 status nor nutritional sufficiency is required by the broad trait definition."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
