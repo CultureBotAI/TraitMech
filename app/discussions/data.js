@@ -83,12 +83,29 @@ window.searchData = [
   "source_id": "traitmech:000696",
   "source_file": "bacterial_mycophagy.yaml",
   "attaches_to": [],
-  "rationale": "Causal graphs and protein examples are deferred, not claimed absent. Separate fungal damage, nutrient release and bacterial assimilation; require functional evidence and taxon-paired accessions before encoding protein mechanisms. CommunityMech CommunityMech:000364 led to DOI:10.1093/ismejo/wrag201 (PMID:42523014, PMC13615538). Its Abstract, antagonistic-assay Methods and mycophagy Results/Discussion passages were read: CFU after five days with sclerotia is compared with glass beads. This is a follow-up lead, not counted evidence of active feeding rather than released-nutrient consumption. Figures and supplement remain unread; no additional canonical taxon or independent replication is inferred from the assay name.",
+  "rationale": "Causal graphs and protein examples are deferred, not claimed absent. Separate fungal damage, nutrient release and bacterial assimilation; require functional evidence and taxon-paired accessions before encoding protein mechanisms. CommunityMech CommunityMech:000364 led to DOI:10.1093/ismejo/wrag201 (PMID:42523014, PMC13615538). Its Abstract, antagonistic-assay Methods and mycophagy Results/Discussion passages were read: CFU after five days with sclerotia is compared with glass beads. This is a follow-up lead, not counted evidence of active feeding rather than released-nutrient consumption. Figures and supplement remain unread; no additional canonical taxon or independent replication is inferred from the assay name. Fresh 2026-12-14 review of Swain2017, Yadav2020 and Das2023 main texts and complete supplements establishes molecular intervention evidence in NGJ1; lack of a graph must not be described as lack of such studies. Preserve scoped contributions of Bg_9562/T3SS, the reported glucanase candidate and nicotinate-associated perturbations, while separating fungal damage, foraging, bacterial growth and directly demonstrated nutrient transfer. Exact protein-instance representation and source-specific construct/locus conflicts remain unresolved. Regulatory models, sequence annotation and co-varying motility/biofilm phenotypes are not sufficient for every intermediate causal arrow. The historical CommunityMech lead remains a follow-up, not a newly assessed source.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/bacterial_mycophagy.html#bacterial-mycophagy-mechanisms-and-assays"
+ },
+ {
+  "discussion_id": "bacterial-mycophagy-protein-and-construct-mapping",
+  "prompt": "Resolve the exact experimentally studied NGJ1 protein references and construct conflicts.",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "bacterial mycophagy",
+  "source_id": "traitmech:000696",
+  "source_file": "bacterial_mycophagy.yaml",
+  "attaches_to": [],
+  "rationale": "KX620741.1/AOO34660.1 has a native five-prime partial-CDS flag; its 111-aa translation matches nonredundant WP_047836209.1, which does not itself identify one strain/proteome. Primer comparisons support specified cloning boundaries but do not authenticate the actual constructs. UniProt F2LI97/WP_013689095.1 is a BSR3 HrcC reference; F2LD87/WP_013697295.1 and F2LD81/WP_013697289.1 are also BSR3 instances. Their proteome membership cannot silently stand in for the NGJ1 source organism. The positive NGJ1 WGS master LEKY00000000.1 establishes a sequenced genome; bounded unsuccessful UniProt queries do not establish genome/proteome absence. Resolve the 2017/2020 complementation-background differences, 2023 nicX locus discrepancy and strain-table labels before exact instance/construct claims. The 2021-online/2022-issue rpoN1/rpoN2 study DOI:10.1111/1462-2920.15836 is an Abstract-read follow-up; full experimental and accession review remains open. Keep qualified causal candidates in research until a defensible exact mapping is established; do not substitute a convenient ortholog or label this protein mechanism nonmechanistic to satisfy coverage.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/bacterial_mycophagy.html#bacterial-mycophagy-protein-and-construct-mapping"
  },
  {
   "discussion_id": "kgscan-aa46cc9b34ab",
@@ -21038,7 +21055,7 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1054,
+ "total_discussions": 1055,
  "total_knowledge_gaps": 706,
  "total_source_entries": 703,
  "kinds": [
