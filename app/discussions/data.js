@@ -12353,15 +12353,17 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-hartig-net-mechanism-and-culture-identity",
-  "prompt": "Keep morphogenesis, symbiotic function and sequence identity separate.",
+  "prompt": "Resolve native-root mediation and experimental sequence identity beyond the scoped MiSSP7 mechanism.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal Hartig net formation",
   "source_id": "traitmech:000667",
   "source_file": "fungal_hartig_net_formation.yaml",
-  "attaches_to": [],
-  "rationale": "No universal nutrient-transfer rate, mutualistic outcome or cell-wall mechanism is part of the definition. Native RNAi perturbations are evidence leads, not proof that the entire network is absent; heterologous and purified-protein assays are separate. DOI:10.1111/nph.18358, directly read main text and actual Figures 3 and 8, reports shallower RNAi networks and deeper overexpression networks despite lower overall ectomycorrhizal frequency. Its T89 host is not INRA 717-1-B4, and Figure 8a/c are schematics. A causal graph is deferred pending authority-verified proteins and sequence-to-culture links, not because mechanisms are biologically absent. Keep S238N distinct from H82 reference/progeny material. The laboratory history calls an Oregon-derived antecedent S238-O, whereas DOI:10.7150/jgen.130158 assigns S238O to Quebec; those source-specific aliases are not silently equated.",
+  "attaches_to": [
+   "causal_graphs#fungal_hartig_net_formation_missp7"
+  ],
+  "rationale": "The MiSSP7 graph now records the source-backed fungal contribution, host JAZ repression and conditional morphological response. Primary 2020 locus 298595 supports a qualified H82 reference example, without equating H82 with the phenotyped S238N culture or claiming complete construct sequence identity. Original 2014 figure pixels/SI, native-root JAZ6 turnover, downstream cell-wall mediation, independent replication and other fungal effectors remain open. Existing LbGH28A corrected-cDNA and LbPME culture/sequence leads remain uncurated; DOI:10.1111/nph.18358 uses T89 and distinguishes depth from ectomycorrhizal frequency. The S238-O/S238O alias discrepancy is not resolved by this graph. No nutrient-transfer rate or mutualistic outcome becomes part of the trait definition.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
