@@ -18961,13 +18961,34 @@ window.searchData = [
   "source_name": "pexophagy",
   "source_id": "traitmech:000640",
   "source_file": "pexophagy.yaml",
-  "attaches_to": [],
-  "rationale": "The evidence uses reporter and perturbation strains; natural strain provenance is not independently established. Keep canonical examples unset rather than presenting deficient mutants as positive exemplars. Historical Pichia names also need strain-specific taxonomic review. Atg36 in budding yeast and PpAtg30 do not define a universal receptor inventory; putative BLAST orthologues are not functional protein examples. Require native taxon-paired protein accession checks and direct functional evidence before a causal graph. Neither an ATG locus nor a detector profile is the phenotype, and neither starvation nor damaged cargo is universally required.",
+  "attaches_to": [
+   "causal_graphs#pexophagy_atg36_adaptor"
+  ],
+  "rationale": "A representative Atg36 branch and qualified VDY5859 laboratory reporter example now have fresh primary-text, main-figure, selected supplemental, strain-table and native reference inspection. Natural prevalence and exact physical stock sequences remain unresolved. The reviewed S288c P46983 reference is distinct from engineered BY4741/BY4742/W303 stocks. Historical Pichia routes retain abstract-only source scope and require taxon-specific review. Atg36 and Atg30 do not define a universal receptor inventory. The fetched P46983 response lacks InterPro/Pfam cross-references; this bounded finding does not prove no exact family term exists anywhere. Registry mitophagy annotation is not treated as a newly verified mechanism. Neither ATG presence, puncta nor reporter abundance alone is the phenotype.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/pexophagy.html#pexophagy-exemplars-and-native-mechanisms"
+ },
+ {
+  "discussion_id": "pexophagy-atg36-regulation-and-assay-limits",
+  "prompt": "Resolve receptor regulation and native turnover beyond the represented branch.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "pexophagy",
+  "source_id": "traitmech:000640",
+  "source_file": "pexophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#pexophagy_atg36_adaptor"
+  ],
+  "rationale": "Atg36 AIM perturbations delay rather than universally abolish processing; Atg11/Atg8 nuclear competition does not establish physiological binding chronology. Pex1/6 directly inhibits Hrr25 phosphorylation in a soluble assay, but its molecular processing mechanism and physiological damage-sensing role remain unresolved. Pex3 association is not a demonstrated purified Pex3-exportomer interface. Protein-complex, phosphorylation and degradation assays have distinct strain backgrounds. Preserve original construct/caption, detergent, residue-number and timing discrepancies. Reporter processing is not complete peroxisomal mass balance or a universal membrane route; other original supplemental data and independent scientific sign-off remain outside this review.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/pexophagy.html#pexophagy-atg36-regulation-and-assay-limits"
  },
  {
   "discussion_id": "ph-taxis-scope-and-mapping-boundaries",
@@ -20811,8 +20832,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1043,
- "total_knowledge_gaps": 696,
+ "total_discussions": 1044,
+ "total_knowledge_gaps": 697,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
