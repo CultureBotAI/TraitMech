@@ -230684,26 +230684,38 @@
         "action": "RECORD_CURATION_DISCUSSION",
         "changes": "Recorded Cycle 3 Stage 3 UniProtKB audit note on indole-test-positive-protein-example-gap documenting the source-snippet and strain-taxon blocker between Escherichia coli H10407 (NCBITaxon:316401; DOI:10.1128/AEM.02787-15) and Escherichia coli K-12 Swiss-Prot TnaA (UniProtKB:P0A853; NCBITaxon:83333).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-13T23:58:00Z",
+        "curator": "codex",
+        "action": "CURATE_TNAA_INDOLE_TEST_MECHANISM",
+        "changes": "Replace the nonmechanistic tryptophan sketch with one bounded five-node/four-edge TnaA mechanism, retaining its graph identifier. Separate the taxon-agnostic InterPro tryptophanase family, GO catalytic function, L-tryptophan reference microstate, specific 1H-indole and organism assay phenotype. Add reviewed K12 P0A853 entry 164/sequence 1 and the primary MG1655-derived K270A perturbation; retain construct boundaries and the 10.9 percent table background rather than asserting a numerical zero. The BW25113 deletion production statement supports the role, while its survival experiments are not genetic complementation. H10407 remains an independently measured phenotype exemplar with BHI/tryptophan, temperature, shaking, incubation, replication and HIA-versus-Kovacs differences explicit. Its exact TnaA allele is not assigned. Refine the earlier indole-isomer class grounding to CHEBI16881. Water, pyruvate, ammonium and PLP appear only in the qualified reference-chemistry description, not a complete reaction or energy-budget claim. Eight native objects and eight short excerpt occurrences retain actual source, figure and registry provenance. The native Rhea RXN request failed; original Li figure pixels, supplement and earlier detailed assay protocol remain uninspected. Resolve the representative protein-path gap while keeping regulation, interference and broader strain mechanisms open. Preserve definition/source, identifier, hierarchy and SEEDED status. No paid research, independent sign-off or universal assay claim.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "DOI:10.1128/AEM.02787-15",
     "evidence": [
       {
         "reference": "DOI:10.1128/AEM.02787-15",
-        "snippet": "Indole, a bacterial product of tryptophan degradation",
-        "notes": "Darkoh et al. support microbial indole production as a tryptophan-degradation phenotype and evaluate indole detection in bacterial cultures."
+        "snippet": "The HIA detected 3.3 \u00b1 0.22 mM",
+        "notes": "Darkoh et al., complete native main article and original Figures 1/3 inspected. H10407/ATCC35401 was grown in BHI plus 5 mM L-tryptophan at 37 C, aerobically at 250 rpm for 24 h. HIA measured 3.3 +/- 0.22 mM versus 4.7 +/- 0.33 mM by Kovacs; Figure 3 reports SD from three experiments, each assayed in triplicate. Assay selectivity differs; the proposed interfering skatole was not chemically identified. No H10407 tnaA perturbation or accession was established."
       },
       {
-        "reference": "DOI:10.1128/AEM.02787-15",
-        "snippet": "enterotoxigenic Escherichia coli strain H10407 produces 3.3 \u00b1 0.22 mM indole during a 24-h period in the presence of 5 mM tryptophan",
-        "notes": "Darkoh et al. measured indole production by the enterotoxigenic E. coli H10407 strain under tryptophan-supplemented culture conditions."
+        "reference": "DOI:10.1371/journal.pone.0093168",
+        "snippet": "a tryptophanase knock-out that produces no indole",
+        "notes": "Gaimster et al., native Methods/Results/Discussion and original Figure 1 inspected. BW25113 delta-tnaA is described as nonproducing. Routine growth was LB, 37 C, 120 rpm; the parental production time course reached approximately 0.7-0.8 mM by supernatant Kovacs assay. The plotted knockout comparisons concern survival rather than direct production or genetic complementation. The calculated approximately 60 mM cell-associated pulse is a distinct measurement; its proposed survival mechanism is outside this graph."
+      },
+      {
+        "reference": "DOI:10.1186/s12866-015-0346-3",
+        "snippet": "indole was produced at background levels",
+        "notes": "Li and Young, native JATS main article, Tables 1-5 and captions read. All strains derive from MG1655; chromosomal TnaA-sfGFP K270A (A13) retained polar localization while production fell to background. Table 3 gives 10.9 percent of the comparator signal, not a numerical zero. The LB mutant assay used OD600 1.5 and averages of two independent cultures; detailed assay chemistry refers to earlier work. The tested fusions and mutants are distinct from native TnaA. Localization-dependent regulation and loop occlusion remain models."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:316401",
         "taxon_label": "Escherichia coli ETEC H10407",
-        "note": "Enterotoxigenic E. coli H10407 produced millimolar indole after 24 h of growth with tryptophan supplementation.",
+        "note": "Condition-qualified H10407/ATCC35401 example: BHI with 5 mM L-tryptophan, aerobic shaking at 250 rpm, 37 C, 24 h. The hydroxylamine assay gave 3.3 +/- 0.22 mM and Kovacs gave 4.7 +/- 0.33 mM (SD, three experiments with triplicate assays). These assay-specific measurements establish production under the tested conditions, not a species-wide constitutive phenotype or a protein-level intervention in H10407.",
         "reference": "DOI:10.1128/AEM.02787-15"
       }
     ],
@@ -230723,80 +230735,160 @@
         "discussion_id": "indole-test-positive-protein-example-gap",
         "prompt": "Add strain-matched UniProtKB protein_examples for Escherichia coli tryptophanase (TnaA) so indole_test_positive_tryptophan_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
         "kind": "CURATION_TODO",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
           "causal_graphs#indole_test_positive_tryptophan_sketch"
         ],
-        "rationale": "The record's primary literature (DOI:10.1128/AEM.02787-15) establishes L-tryptophan degradation to indole in enterotoxigenic Escherichia coli strain H10407 (NCBITaxon:316401), but a verified UniProtKB accession for tryptophanase (TnaA) on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+        "rationale": "The earlier record had an H10407 assay observation but no protein-supported catalytic path. Primary MG1655-derived experiments and current P0A853 identity metadata now supply that path with explicit construct and strain boundaries.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "DOI:10.1128/AEM.02787-15",
-            "supports": "PARTIAL",
-            "snippet": "enterotoxigenic Escherichia coli strain H10407 produces 3.3 \u00b1 0.22 mM indole during a 24-h period in the presence of 5 mM tryptophan",
-            "explanation": "Existing record-level evidence supports the connected NONMECHANISTIC pathway/function graph but does not provide strain-matched UniProtKB protein accessions for protein_examples."
+            "reference": "DOI:10.1186/s12866-015-0346-3",
+            "supports": "SUPPORT",
+            "explanation": "Primary MG1655-derived catalytic perturbations support the TnaA contribution; the current reviewed protein identity is verified separately."
           }
         ],
-        "notes": "Cycle 3 Stage 3 UniProt audit: canonical_examples cites enterotoxigenic Escherichia coli strain H10407 (NCBITaxon:316401; DOI:10.1128/AEM.02787-15), an analytical indole-assay study whose text does not mention tnaA or tryptophanase and for which UniProtKB lacks a strain H10407 tnaA entry, whereas reviewed Swiss-Prot tryptophanase TnaA (UniProtKB:P0A853) is annotated on Escherichia coli K-12 (NCBITaxon:83333; UP000000625). Keeping graph NONMECHANISTIC and discussion OPEN until a K-12 tnaA primary source snippet and canonical_examples entry are added."
+        "notes": "The October audit statement about availability of an H10407 UniProt entry is historical and is not repeated as a current absence claim. Current grounding policy permits an independently supported protein-source taxon. The present review does not authenticate a H10407 protein sequence.",
+        "resolved_date": "2026-12-13",
+        "resolution_note": "Added a native reviewed K12 TnaA reference paired with primary MG1655-derived catalytic perturbations, and promoted the existing graph to a bounded mechanism. Protein-source taxa need not duplicate canonical phenotype exemplars. H10407 remains an independently measured phenotype example; its exact TnaA allele and protein intervention are not asserted. This resolves the missing protein-supported representative path, not every strain mechanism or regulatory hypothesis."
+      },
+      {
+        "discussion_id": "indole-test-positive-assay-and-regulatory-scope",
+        "prompt": "Keep assay specificity, exact experimental constructs and proposed TnaA regulation distinct from the supported catalytic path.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "posed_by": "codex",
+        "posed_date": "2026-12-13",
+        "attaches_to": [
+          "causal_graphs#indole_test_positive_tryptophan_sketch"
+        ],
+        "rationale": "Indole production and its detection depend on growth conditions and assay chemistry. The sources do not establish universal test sensitivity, all interfering compounds, a protein intervention in H10407, a literal zero signal for every catalytic mutant, or deterministic regulation by focus assembly. Native Li tables provide key perturbation evidence, while original figure pixels, the primer supplement and the detailed earlier assay method remain uninspected. GO and UniProt supply reference chemistry rather than an independently inspected Rhea RXN file. Additional strain mechanisms may exist; no exhaustive literature or correction/retraction clearance is claimed."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "indole_test_positive_tryptophan_sketch",
-        "title": "Bacterial L-tryptophan catabolism to indole",
-        "description": "Evidence-backed metabolic pathway sketch linking bacterial tryptophan catabolism and indole formation to the indole test positive phenotype.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "Pathway-and-metabolite sketch backed by DOI:10.1128/AEM.02787-15; strain-matched UniProtKB protein examples for Escherichia coli tryptophanase (TnaA) remain to be curated.",
+        "title": "TnaA-dependent tryptophan conversion supports a positive indole test",
+        "description": "A representative bacterial protein-to-catalysis-to-assay-phenotype mechanism, with the substrate and chemically specific indole product explicit.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The catalytic role is supported by MG1655-derived TnaA perturbations and the BW25113 knockout production statement. H10407 independently exemplifies the measured phenotype; no H10407 protein intervention or exact accession is inferred. Cellular production assays are distinct from purified-enzyme kinetics and external color chemistry. Adequate substrate, enzyme expression, incubation and a suitable assay are conditions of the terminal phenotype link. The graph projects the tryptophan and indole participants of the GO/UniProt reference reaction; water, pyruvate and ammonium are described but not drawn as additional nodes. It is not a complete flux or cellular energy budget. The Rhea identifier is an inspected GO/UniProt cross-reference; the separate native RXN request returned HTTP403. Foci sequestration, active oligomer populations, loop motion, stationary-phase survival and universal regulation are not asserted. Original Li figure pixels, its primer supplement and detailed earlier assay protocol remain outside the inspected source scope.",
         "nodes": [
+          {
+            "node_id": "tnaa_tryptophanase_protein",
+            "label": "Tryptophanase (TnaA)",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR013440",
+            "gene_symbols": [
+              "tnaA"
+            ],
+            "description": "Taxon-agnostic tryptophanase protein family, separate from the molecular function and organism-specific reference. The broader beta-eliminating lyase family and tyrosine phenol-lyase sibling are not exact substitutes.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P0A853",
+                "protein_label": "Tryptophanase",
+                "gene_symbol": "tnaA",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-13",
+                "entry_version": 164,
+                "sequence_version": 1,
+                "role": "Native K12 TnaA reference, 471 residues, b3708/JW3686. UniProt explicitly links the MG1655 chromosome U00096/AAC76731.2 and MG1655 source-strain references. Li/Young constructed derivatives of MG1655 and report sequencing the tnaA region. The accession represents native protein, not the sfGFP fusion, K270A mutant, a resequenced experimental stock or H10407. The protein-source taxon is independent of the canonical phenotype exemplar.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1186/s12866-015-0346-3",
+                    "snippet": "indole was produced at background levels",
+                    "notes": "The MG1655-derived K270A fusion loses catalytic output despite retained polar localization. Current native UniProt metadata supplies the reference identity and versions; primary evidence supplies the role. Table 3 retains 10.9 percent background assay signal, with construct and replication limits preserved."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "tnaa_tryptophanase_activity",
+            "label": "tryptophanase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0009034",
+            "description": "Catalytic conversion of L-tryptophan and water to 1H-indole, pyruvate and ammonium in the GO/UniProt reference reaction (RHEA:19553). PLP is a cofactor, not a consumed input in that reference equation. Protein abundance, localization and detection chemistry are distinct concepts."
+          },
+          {
+            "node_id": "indole_test_positive_tryptophan",
+            "label": "L-tryptophan zwitterion",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:57912",
+            "description": "Reference-reaction form of the L-tryptophan substrate. The papers report supplemented L-tryptophan; its precise microstate was not measured in those cultures."
+          },
+          {
+            "node_id": "indole_test_positive_indole",
+            "label": "1H-indole",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:16881",
+            "description": "Chemically specific indole product in the reference reaction. This refines the earlier CHEBI:35581 term, which includes either indole isomer; substituted indoles are not asserted as this product."
+          },
           {
             "node_id": "indole_test_positive_trait",
             "label": "indole test positive",
             "node_type": "TRAIT",
             "grounding": "METPO:1005011",
-            "description": "Test-outcome phenotype in which an organism degrades tryptophan to produce indole."
-          },
-          {
-            "node_id": "indole_test_positive_tryptophan_catabolism",
-            "label": "L-tryptophan catabolic process",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0006569",
-            "description": "Bacterial catabolic degradation of L-tryptophan yielding extracellular indole."
-          },
-          {
-            "node_id": "indole_test_positive_indole",
-            "label": "indole",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:35581",
-            "description": "Indole metabolite produced from bacterial tryptophan degradation and detected by the indole test."
+            "description": "The organism produces indole from tryptophan and yields a positive result under an appropriate assay protocol."
           }
         ],
         "edges": [
           {
-            "subject": "indole_test_positive_tryptophan_catabolism",
-            "predicate": "has output",
-            "predicate_id": "RO:0002234",
-            "object": "indole_test_positive_indole",
-            "description": "Bacterial tryptophan degradation produces indole as a catabolic product.",
+            "subject": "tnaa_tryptophanase_protein",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "tnaa_tryptophanase_activity",
+            "description": "TnaA supplies the catalytic activity responsible for the represented conversion.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.02787-15",
-                "snippet": "Indole, a bacterial product of tryptophan degradation",
-                "notes": "Darkoh et al. characterize indole as a bacterial product of tryptophan degradation."
+                "reference": "DOI:10.1186/s12866-015-0346-3",
+                "snippet": "indole was produced at background levels",
+                "notes": "The K270A active-site substitution sharply lowers indole output while preserving polar localization in an MG1655-derived chromosomal fusion. This supports the catalytic contribution; it does not prove that focus formation controls enzyme activity. Table 3 background is 10.9 percent, and the assay measures cellular production."
               }
             ]
           },
           {
-            "subject": "indole_test_positive_tryptophan_catabolism",
+            "subject": "tnaa_tryptophanase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "indole_test_positive_tryptophan",
+            "description": "The represented catalytic reaction uses L-tryptophan.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0093168",
+                "snippet": "converts tryptophan into indole",
+                "notes": "The primary article describes TnaA conversion and measures indole production in a bacterial culture. GO0009034 and the native P0A853 reaction annotation specify the reference chemistry; CHEBI57912 is its zwitterionic substrate form, not an experimentally resolved culture microstate."
+              }
+            ]
+          },
+          {
+            "subject": "tnaa_tryptophanase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "indole_test_positive_indole",
+            "description": "The represented catalytic reaction yields 1H-indole.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0093168",
+                "snippet": "converts tryptophan into indole",
+                "notes": "The native article links TnaA to indole production and describes the nonproducing deletion strain. Original Figure 1 shows the parental supernatant time course with three independent repeats. The specific product grounding follows the inspected reference-reaction annotation; coproducts remain in the function description."
+              }
+            ]
+          },
+          {
+            "subject": "tnaa_tryptophanase_activity",
             "predicate": "confers",
             "predicate_id": "METPO:2007700",
             "object": "indole_test_positive_trait",
-            "description": "Catabolic conversion of supplemented tryptophan into millimolar indole confers the indole test positive phenotype.",
+            "description": "Sufficient indole production under suitable culture and detection conditions supports the positive indole-test phenotype.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/AEM.02787-15",
-                "snippet": "enterotoxigenic Escherichia coli strain H10407 produces 3.3 \u00b1 0.22 mM indole during a 24-h period in the presence of 5 mM tryptophan",
-                "notes": "Darkoh et al. show that enterotoxigenic Escherichia coli strain H10407 produces 3.3 +/- 0.22 mM indole in the presence of 5 mM tryptophan."
+                "snippet": "tested using the HIA and the Kov\u00e1cs assay",
+                "notes": "This is a qualified bridge between the TnaA mechanism and the assay-outcome phenotype. H10407 cultures were positive in both assays, with distinct quantitative estimates. The HIA/Kovacs comparison does not genetically establish TnaA in H10407. Calibration, blanks, interfering compounds and high-concentration nonlinearity limit interpretation; 1-methylindole also responds in HIA."
               }
             ]
           }

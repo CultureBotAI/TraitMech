@@ -13552,7 +13552,7 @@ window.searchData = [
   "discussion_id": "indole-test-positive-protein-example-gap",
   "prompt": "Add strain-matched UniProtKB protein_examples for Escherichia coli tryptophanase (TnaA) so indole_test_positive_tryptophan_sketch can be promoted from NONMECHANISTIC to MECHANISTIC.",
   "kind": "CURATION_TODO",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Other discussion",
   "source_name": "indole test positive",
   "source_id": "METPO:1005011",
@@ -13560,14 +13560,33 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#indole_test_positive_tryptophan_sketch"
   ],
-  "rationale": "The record's primary literature (DOI:10.1128/AEM.02787-15) establishes L-tryptophan degradation to indole in enterotoxigenic Escherichia coli strain H10407 (NCBITaxon:316401), but a verified UniProtKB accession for tryptophanase (TnaA) on a GENE_OR_PROTEIN node must be curated before marking the graph MECHANISTIC.",
+  "rationale": "The earlier record had an H10407 assay observation but no protein-supported catalytic path. Primary MG1655-derived experiments and current P0A853 identity metadata now supply that path with explicit construct and strain boundaries.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1128/AEM.02787-15"
+   "DOI:10.1186/s12866-015-0346-3"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/indole_test_positive.html#indole-test-positive-protein-example-gap"
+ },
+ {
+  "discussion_id": "indole-test-positive-assay-and-regulatory-scope",
+  "prompt": "Keep assay specificity, exact experimental constructs and proposed TnaA regulation distinct from the supported catalytic path.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "indole test positive",
+  "source_id": "METPO:1005011",
+  "source_file": "indole_test_positive.yaml",
+  "attaches_to": [
+   "causal_graphs#indole_test_positive_tryptophan_sketch"
+  ],
+  "rationale": "Indole production and its detection depend on growth conditions and assay chemistry. The sources do not establish universal test sensitivity, all interfering compounds, a protein intervention in H10407, a literal zero signal for every catalytic mutant, or deterministic regulation by focus assembly. Native Li tables provide key perturbation evidence, while original figure pixels, the primer supplement and the detailed earlier assay method remain uninspected. GO and UniProt supply reference chemistry rather than an independently inspected Rhea RXN file. Additional strain mechanisms may exist; no exhaustive literature or correction/retraction clearance is claimed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/other/indole_test_positive.html#indole-test-positive-assay-and-regulatory-scope"
  },
  {
   "discussion_id": "irregular-colony-causal-graph-source-gap",
@@ -20670,8 +20689,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1036,
- "total_knowledge_gaps": 689,
+ "total_discussions": 1037,
+ "total_knowledge_gaps": 690,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
