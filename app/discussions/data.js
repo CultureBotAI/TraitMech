@@ -12062,15 +12062,17 @@ window.searchData = [
  },
  {
   "discussion_id": "adhesive-net-mechanism",
-  "prompt": "Separate network morphogenesis from adhesion and predation mechanisms.",
+  "prompt": "Extend the supported Fus3 contribution while resolving signaling, fusion and adhesion mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal adhesive-net trap formation",
   "source_id": "traitmech:000678",
   "source_file": "fungal_adhesive_net_trap_formation.yaml",
-  "attaches_to": [],
-  "rationale": "The 2011 genomic/proteomic study contains mechanistic leads, but expression changes alone do not establish necessary or sufficient gene effects. Protein-resolved causal graphs require perturbation/complementation evidence, relevant remaining figures/supplements and taxon-paired accessions. Formation, adhesion, capture, penetration and digestion must remain separate endpoints. No universal lectin, signaling or fusion-gene requirement is asserted; mechanism is deferred, not claimed absent. Sequence annotation or taxonomic membership alone does not establish this phenotype.",
+  "attaches_to": [
+   "causal_graphs#fungal_adhesive_net_trap_formation_fus3"
+  ],
+  "rationale": "A representative Fus3 genetic contribution to adhesive-net morphogenesis now has two independent ATCC24927 deletion isolates and a separate TWF154 deletion/complementation study, with a taxon-paired ATCC24927 reference. Sparse coils and absent traps are strain/condition-specific outcomes. No activity-mediated or direct kinase-substrate pathway is asserted without the relevant perturbation/biochemistry. Nox-dependent receiving-site redox/polarity recruitment is a separate supported model; MAPK-to-Nox regulation, complete mediation, suitable TWF154 protein accessions and original figure/statistics checks remain open. Taxon2813651 is the species, not a TWF154-specific strain. Formation remains distinct from adhesive chemistry, capture, penetration, killing, digestion and nutrient assimilation. Historical definition, example and boundary-source inspections retain their earlier scope.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
