@@ -12096,15 +12096,17 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-appressorium-function-and-mechanism",
-  "prompt": "Separate formation, functional penetration and regulatory mechanisms.",
+  "prompt": "Extend the supported Pmk1 contribution while separating formation, penetration and regulatory mechanisms.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal appressorium formation",
   "source_id": "traitmech:000659",
   "source_file": "fungal_appressorium_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Formation does not guarantee successful penetration, host entry, invasion or disease. Do not require one shape, cell number, pigmentation, turgor level, surface chemistry or nutritional regime. Cellophane penetration is not evidence of natural-host infection or of a functional haustorium. The Colletotrichum cell-cycle results and the Guy11 Pmk1 comparison do not support a universal mitosis, autophagy or kinase dependency. A causal graph awaits review of primary perturbation/complementation experiments, remaining figures and supplements, and taxon-paired protein accessions. Transcriptional association or possession of a candidate gene is not proof of this formation phenotype. Keep the unresolved 3.1.3 provenance/species assignment and all unverified survey strains out of canonical examples.",
+  "attaches_to": [
+   "causal_graphs#fungal_appressorium_formation_pmk1"
+  ],
+  "rationale": "A representative Guy11 Pmk1 pathway now has direct biochemical and genetic support. Broader fungal mechanisms, downstream substrates and upstream signaling order remain open. Formation remains distinct from penetration, host invasion and disease; no universal mitosis, autophagy, pigmentation or turgor requirement is imposed. Artificial-surface development is not silently equated with host-restricted GO process scope. Current sequence and historical taxonomic/coordinate discrepancies remain documented. Earlier definition, canonical-example and boundary-source inspections are retained as historical, without fresh full-text verification in this pass.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
