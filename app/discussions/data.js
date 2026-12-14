@@ -17838,15 +17838,17 @@ window.searchData = [
  },
  {
   "discussion_id": "hyphal-anastomosis-strains-and-mechanism",
-  "prompt": "Resolve modern strain identities and native protein anchors before enrichment.",
+  "prompt": "Extend the supported HAM-5 scaffold contribution and resolve the remaining strain and fusion mechanisms.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "hyphal anastomosis",
   "source_id": "traitmech:000605",
   "source_file": "hyphal_anastomosis.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples await modern NCBI identity and original strain-provenance checks, especially for historical Glomus names and E2368. Transformed carrot roots in the 2009 culture method do not establish engineering of the fungi. The 2012 soft perturbation/rescue supports a native candidate mechanism but is not a universal dependency. Read its supplements and resolve taxon-paired protein accessions before adding causal nodes. Do not infer a ligand/receptor chain from approach or use NONMECHANISTIC to bypass missing protein grounding.",
+  "attaches_to": [
+   "causal_graphs#hyphal_anastomosis_ham5"
+  ],
+  "rationale": "A representative Neurospora HAM-5 mechanism now has primary genetic, biochemical and imaging support with a taxon-paired reference protein. Other fungal routes, extracellular signals, membrane docking and terminal membrane-merger machinery remain open. The modern OR74A/FGSC2489 reference bridge does not resolve historical Glomus strains, E2368 proteins or every engineered assay construct. The earlier soft perturbation is retained with failed-rescue and partial-inspection limits. Do not universalize the scaffold requirement, infer mating or recombination from vegetative fusion, or silently resolve conflicting promoter labels. Earlier definition and boundary-source inspections remain historical unless explicitly rechecked in this pass.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
