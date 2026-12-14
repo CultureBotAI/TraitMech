@@ -566,13 +566,34 @@ window.searchData = [
   "source_name": "fungal nematophagy",
   "source_id": "traitmech:000719",
   "source_file": "fungal_nematophagy.yaml",
-  "attaches_to": [],
-  "rationale": "Marlin's Table 2 conflicts with its Introduction on two host responses; Table 3 and Results differ for P. artyukhovskii. Those disputed host ranges are not imported. den Belder's Figure 2 panel labels/caption, Table 3 direction and significance notation disagree with prose; no numerical rates are adopted. Lin's Results uses mep1 where Table 1 and Figure 5 use mcp1; no protein identity is silently reconciled. Its linked DOI:10.1371/journal.pbio.3003178 is a later Update Article, not a correction or independent laboratory replication. Capture and digestion have distinct assays; expression associations do not establish universal effectors. No causal graph, protein example or chemical mechanism is asserted. Source-status checks are bounded: MDPI's notice page returned 403, and no comprehensive notice clearance is claimed. Source hashes, inspected sections and actual native verdicts are retained in the verification sidecar.",
+  "attaches_to": [
+   "causal_graphs#fungal_nematophagy_pii_and_proteolysis"
+  ],
+  "rationale": "Historical Marlin host-response and den Belder panel/table inconsistencies remain as recorded in the October verification sidecar; no disputed host ranges or rates are imported. The new graph represents PII-associated proteolysis and immobilization in ATCC24927 plus a separately qualified class-level protease contribution to TWF154 internal colonization. These are distinct strain and assay systems; the graph does not demonstrate PII mediation of the TWF154 inhibitor or knockout phenotypes. Native CAA63841.1 and UniProt G1X8P8 establish a mature-sequence match with explicit precursor/processing differences. TWF154 EYR41_010712 and EYR41_005433 loci are identified, while the mcp1/mep1 naming conflict and eligible exact UniProt mappings remain unresolved. TEP1 capture genetics and Sso2 secretion hypotheses are not imported as protein nodes without suitable reference mapping and assay reconciliation. No specific nutrient transporter, in-vivo cleavage target, complete assimilation pathway or universal effector is asserted. The linked2025 Update Article remains distinct from a correction or independent replication.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/fungal_nematophagy.html#fungal-nematophagy-source-and-mechanism-limits"
+ },
+ {
+  "discussion_id": "fungal-nematophagy-source-data-and-processing",
+  "prompt": "Resolve source-data and protein-processing discrepancies before stronger mechanistic claims.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "fungal nematophagy",
+  "source_id": "traitmech:000719",
+  "source_file": "fungal_nematophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#fungal_nematophagy_pii_and_proteolysis"
+  ],
+  "rationale": "Lin S1 Data and the original S4 plot contain materially different WT trap values and mutant sample patterns; Fig4H names differ between workbook and article, Fig3G escape values differ from the reported summary, and nominal6h Fig5 controls are separate experiments with different endpoint wording and values. Missing workbook cells are not zeros, and biological-replicate allocation is not resolved. The milk control uses a rich-broth mycelial extract and does not prove isolated extracellular-protease action in vivo. In Ahman2002, insertion rearrangements and unequal trap abundance limit the multicopy experiment; the plotted significance tests are treatment-versus-control comparisons. Recombinant PII processing and apparent mass differ from the earlier native preparation; the native HTML concentration-to-molarity conversion is inconsistent with the stated mass. Preserve these limits without inventing reconciled data or a precise potency.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/fungal_nematophagy.html#fungal-nematophagy-source-data-and-processing"
  },
  {
   "discussion_id": "kgscan-4fc1a06fa1e3",
@@ -21076,8 +21097,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1056,
- "total_knowledge_gaps": 707,
+ "total_discussions": 1057,
+ "total_knowledge_gaps": 708,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
