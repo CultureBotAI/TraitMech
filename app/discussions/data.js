@@ -12621,15 +12621,17 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-sclerotium-formation-and-function",
-  "prompt": "Separate formation from maturation, survival and mechanism.",
+  "prompt": "Resolve how the supported SSA contribution affects sclerotium development.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal sclerotium formation",
   "source_id": "traitmech:000660",
   "source_file": "fungal_sclerotium_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Initiation, maturation, persistence and germination are distinct readouts. Formation of a named resting body does not establish a particular dormancy duration, survival after stress or later germinability. Size, pigmentation, nutrient regime and density responses are not universal defining requirements. Do not infer plant pathogenicity, aflatoxin production or a sexual/asexual reproductive mode from formation alone. The SSA study separates delayed maturation from a complete block, and total mass per flask from body number. A causal graph awaits taxon-specific perturbation/complementation assessment, remaining figures/supplements and authority-verified protein accessions. Candidate gene possession or expression of ROS, pigmentation or signaling genes is not itself the formation phenotype.",
+  "attaches_to": [
+   "causal_graphs#fungal_sclerotium_formation_ssa"
+  ],
+  "rationale": "A representative SSA graph now separates measured carbohydrate-binding capability from a genetically supported contribution to sclerotium development. Whether binding mediates development remains open; no binding-to-development edge, obligatory cell adhesion, secretion or universal fungal dependence is asserted. Delayed maturation, body number and total mass are different readouts. Strain1980 mutants still form sclerotia, and fewer bodies can coexist with greater total mass. Survival, germination and reproductive mode remain separate. Current protein sequences agree across the selected references, but stock provenance and assembly history differ. Original2023 figure pixels were not reacquired in this pass; earlier figure inspection remains historical. Other definition and boundary sources retain their prior scope.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
