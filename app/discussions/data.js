@@ -713,13 +713,34 @@ window.searchData = [
   "source_name": "periplasmic bacterial predation",
   "source_id": "traitmech:000699",
   "source_file": "periplasmic_bacterial_predation.yaml",
-  "attaches_to": [],
-  "rationale": "A protein-resolved graph and protein examples are deferred, not claimed absent. The 2025 proteome and perturbation experiments provide leads, but protein abundance, gene presence and predicted sequence function do not establish the complete feeding mechanism. Heterologous prey lysis does not establish predator invasion or nutrient uptake. Verify exact accessions, taxon pairing and relevant supplements before curating machinery; do not transfer the HD100 mechanism to every periplasmic predator.",
+  "attaches_to": [
+   "causal_graphs#periplasmic_predation_entry_exit_contributions"
+  ],
+  "rationale": "A representative HD100 graph now links native protein perturbations to entry and escape stages, with separate Bd3459 enzymology and three versioned reference sequences. Generic family identity does not imply predatory function in all members. Stage membership in the cycle is contextual, not proof that entry or exit alone confers feeding. Nutrient release, transport, assimilation and their specific mediators remain unresolved by the selected experiments. Bd0816 direct catalysis, genetic rescue of entry mutants, exact stocks and constructs, and native Bd2269 substrate/localization remain gaps; no mechanism is transferred to every periplasmic predator.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/periplasmic_bacterial_predation.html#periplasmic-predation-mechanism-grounding"
+ },
+ {
+  "discussion_id": "periplasmic-predation-stage-evidence-limits",
+  "prompt": "Resolve stage-specific mediation, substrate identity and native nutritional consequences.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "periplasmic bacterial predation",
+  "source_id": "traitmech:000699",
+  "source_file": "periplasmic_bacterial_predation.yaml",
+  "attaches_to": [
+   "causal_graphs#periplasmic_predation_entry_exit_contributions"
+  ],
+  "rationale": "Entry deletions lack successful genetic complementation and do not abolish growth or change measured progeny yield. Bd2269 rescue uses an added C-terminal FLAG tag and native upstream fragment; it is not an untagged native-locus restoration. Escape times use two cultures with nested selected events and do not directly measure new feeding cycles. Heterologous lysis is not a native nutrition assay. Full-family identifiers are broader than these roles; IPR050131 explicitly labels its descriptive prose as LLM-generated and reviewed, and that prose is not used as functional evidence. The reviewed label-only crosslink-cleavage function avoids obsolete GO:0008717 and the non-equivalent carboxypeptidase GO:0009002.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/periplasmic_bacterial_predation.html#periplasmic-predation-stage-evidence-limits"
  },
  {
   "discussion_id": "abi2-family-boundary-gap",
@@ -21000,8 +21021,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1052,
- "total_knowledge_gaps": 705,
+ "total_discussions": 1053,
+ "total_knowledge_gaps": 706,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
