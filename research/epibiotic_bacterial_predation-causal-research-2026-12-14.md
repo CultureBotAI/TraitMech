@@ -1,0 +1,11 @@
+# Epibiotic bacterial predation: supported prey defense and unresolved graph representation
+
+The corrected [Santin et al. 2024 study](https://doi.org/10.1038/s41467-024-48042-5) supports external growth and division of JSS on selected prey. Its complete main text and all six main figures were inspected, along with the [2025 correction](https://doi.org/10.1038/s41467-025-58758-7). Imaging does not identify a nutrient importer, a specific degradative enzyme or direct nutrient flux.
+
+[Garcia et al. 2018](https://doi.org/10.1038/s41598-018-32330-4) provides genuine molecular intervention evidence: Serratia prey metalloproteases reduce Micavibrio killing under the tested conditions. The complete main article, all main figures/tables and its eight-page supplement were assessed. These are prey proteins. Attachment comparisons, prey CFU loss and purified-protease assays retain separate endpoints; they do not establish a complete predator feeding mechanism or a cleaved ecological substrate.
+
+The exact K904 PrtS sequence agrees between [UniProt A0A346M6V2](https://www.uniprot.org/uniprotkb/A0A346M6V2/entry) and GenBank MG020512.1, but the current unreviewed entry lacks the qualifying proteome or linked experimental-structure metadata. Reviewed [P23694](https://www.uniprot.org/uniprotkb/P23694/entry) is a distinct SM6 sequence. The cited [Butterworth et al. 2014 purification Methods](https://doi.org/10.1371/journal.pone.0100313) do not resolve the purified construct's exact accession in the inspected material. No convenient ortholog, another entry's structure or inferred proteome is substituted.
+
+Fresh native Abstracts strengthen the Koval provenance check and preserve the Mahmoud pilus lead within its mixed-strain scope. The earlier Pasternak full-text assessment remains historical after bounded current access failures. The manifest records twelve original objects, three fresh quotation checks, one retained historical quotation, original-source discrepancies and actual library publication receipts.
+
+The record receives stronger evidence notes and a specific open protein-representation item. No graph is added, and this partial review remains separate from completed graph coverage.

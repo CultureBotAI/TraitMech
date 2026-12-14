@@ -333,12 +333,29 @@ window.searchData = [
   "source_id": "traitmech:000697",
   "source_file": "epibiotic_bacterial_predation.yaml",
   "attaches_to": [],
-  "rationale": "Causal graphs and protein examples are deferred, not claimed absent. An external predator cell body does not exclude envelope-crossing feeding structures or secreted effectors. JSS imaging supports a feeding junction but does not identify its molecular machinery; fluorescence loss is not direct nutrient tracing. Comparative gene content is not functional causality. Do not require polar attachment, binary division, fixed progeny number, a universal prey range, or obligate dependence merely because particular models exhibit them. The corrected 2024 S-layer experiments concern tested prey backgrounds, not all predators or all S-layers. The 2013/2014 studies share authors and JSS material; three citations are not three independent laboratory replications.",
+  "rationale": "Keep the full attached-feeding phenotype distinct from attachment, prey killing, fluorescence loss and a feeding-junction image. Corrected JSS imaging supports external growth and reproduction but does not identify transport machinery or direct nutrient flux. A 2010 pilus-antibody study is a lead; its Abstract combines JSS and periplasmic strains, while original figures and supplements were not obtained in this review. Do not infer JSS genetic essentiality, specific PilA identity or a retraction mechanism from that mixed summary. The inspected Garcia2018 experiments establish prey-side serralysin inhibitory contributions to Micavibrio interaction endpoints; they do not identify predator feeding machinery or an ecological cleavage substrate. Causal graph integration remains unresolved for the exact reference and phenotype-bridge reasons documented separately, not because molecular perturbation evidence is absent. Avoid universal polarity, binary division, progeny count, prey range, obligate dependence or S-layer-defense claims. The older JSS studies share authors and material and are not independent-laboratory replication.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/epibiotic_bacterial_predation.html#epibiotic-predation-mechanism-limits"
+ },
+ {
+  "discussion_id": "epibiotic-predation-protein-reference-eligibility",
+  "prompt": "Resolve exact prey-protein representation before promoting the inhibitory graph candidate.",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "epibiotic bacterial predation",
+  "source_id": "traitmech:000697",
+  "source_file": "epibiotic_bacterial_predation.yaml",
+  "attaches_to": [],
+  "rationale": "Native UniProt A0A346M6V2 (K904 PrtS; entry version30, sequence version1) maps to GenBank MG020512.1/AXQ06505.1 with an identical complete 504-residue translation. The unreviewed entry has no Proteomes or experimental PDB cross-reference and reports homology-level protein existence, so it does not satisfy the maintained protein-example routes. Reviewed P23694 is a distinct 487-residue SM6 reference, not an exact full-sequence or substring match, and cannot silently replace K904. Preserve the source-supported prey-side inhibitory candidate in research while resolving an eligible exact mapping or a separately reviewed representation policy. Do not add Serratia as a canonical predator, infer a missing proteome, borrow another entry\u2019s structure, or label a protein mechanism nonmechanistic merely to pass coverage. The native GenBank and UniProt submission-author fields disagree and remain separately preserved. The cited Butterworth et al. 2014 purification Methods (DOI:10.1371/journal.pone.0100313) specify a pBAD-expressed Serratia serralysin but do not resolve its exact strain/accession or insert sequence in the inspected material. Do not assume the purified Garcia 2018 enzyme is either the K904 sequence or reviewed SM6 P23694 solely from the method citation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/epibiotic_bacterial_predation.html#epibiotic-predation-protein-reference-eligibility"
  },
  {
   "discussion_id": "kgscan-d5aefedf82bb",
@@ -21021,7 +21038,7 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1053,
+ "total_discussions": 1054,
  "total_knowledge_gaps": 706,
  "total_source_entries": 703,
  "kinds": [
