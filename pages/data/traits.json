@@ -145534,6 +145534,11 @@
         "reference": "DOI:10.3390/ijerph6010278",
         "snippet": "bacterial degradation pathways of selected aromatic compounds",
         "notes": "Seo et al. review bacterial pathways for degradation of aromatic compounds."
+      },
+      {
+        "reference": "DOI:10.1128/jb.181.20.6478-6487.1999",
+        "snippet": "protocatechuate catabolism",
+        "notes": "D'Argenio et al. 1999, PMID:10515940: sequence-defined pcaG/pcaH mutations and linked suppressors affect aromatic-substrate-supported growth in ADP1 derivatives. Initial selection for relief of toxic intermediate accumulation on succinate is distinguished from subsequent nutritional tests after restoration of the downstream pcaBDK deletion. Primary publisher text was inspected; no native article file or figure pixels were available."
       }
     ],
     "curation_history": [
@@ -145550,15 +145555,22 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (aromatic-compound-degradation-causal-graph-source-gap) documenting the source-limited mechanism gap for causal_graphs.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-14T16:42:27Z",
+        "curator": "codex",
+        "action": "ADD_PCAGH_AROMATIC_COMPOUND_MECHANISM",
+        "changes": "Add a five-node/four-edge representative aerobic pathway connecting whole-subunit PcaG and PcaH families to joint protocatechuate dioxygenase activity, nutritional catabolism and the broader aromatic-compound trait. The1999 primary genetic study separates toxic-intermediate resistance on succinate from aromatic-substrate growth after downstream restoration, with marker rescue and linked suppressors supporting conditional contributions. The2001 study independently measures native extract activity and growth on protocatechuate; reporter derivatives are distinct. Add the ADP1 canonical example using verified taxon62977 identity. Reviewed P20371 entry167/sequence3 and P20372 entry172/sequence2 provide qualified references. Full deposited-sequence comparison finds PcaH identical and PcaG differing only at linear64, Ser in AAC37154.1 versus Gly in P20371; structural numbering and actual assay stocks are not equated. Native InterPro alpha/beta family definitions ground whole-subunit identities, and active GO0018578/0019619 ground function and process. Reject a chemical-description typo, electronic alpha iron-binding implications, atomistic structural inferences and engineered catechol substrate-range generalization. Eight selected objects comprise six native representations, including one reused ontology, and two web-extraction artifacts. Older primary originals and figure pixels were unavailable through bounded legal routes. Seven new literal excerpts and two unchanged historical occurrences retain scope. Preserve identifier, definition, parent, PROPOSED status and prior history; keep downstream product/assimilation and broader pathway gaps open. Actual receipts distinguish shared from pending. No universal mechanism, purified mutant kinetics, complete carbon budget, paid research, independent sign-off, PR or merge is claimed.",
+        "llm_assisted": true
       }
     ],
     "discussions": [
       {
         "discussion_id": "aromatic-compound-degradation-causal-graph-source-gap",
-        "prompt": "Add multi-step ring-cleavage pathway evidence (e.g. catechol or protocatechuate dioxygenase enzymes, substrates, and products) and a strain-matched canonical example before constructing causal_graphs.",
+        "prompt": "Extend the supported PcaG/PcaH activity and nutritional-catabolism route with directly verified product chemistry, downstream assimilation and other aromatic pathways.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The current record carries a single broad FAPROTAX review snippet (DOI:10.3390/ijerph6010278) naming bacterial degradation pathways of aromatic compounds without specific enzyme or intermediate claims; constructing a multi-edge causal graph from that single 60-character phrase would require clause-splitting or unsupported edges.",
+        "rationale": "Primary genetic perturbation and suppression, native extract enzyme activity and aromatic-substrate growth support one representative protocatechuate route. Complete ring-cleavage product identification, downstream enzymes, transport/regulation and carbon fate require further primary sources. The selected genetic article does not provide purified kinetics for every mutant, and modeled structural consequences are not direct measurements. The current alpha reference differs from deposited AAC37154.1 at linear position 64; historical structural residue numbering and exact assay stocks remain separate. Current family descriptions contain an erroneous protocatechuate chemical gloss and inconsistent electronic alpha iron-binding annotation; these are not imported as chemical or cofactor claims. Historical broad-review excerpts below remain unchanged and are not freshly full-text verified.",
         "posed_by": "claude",
         "posed_date": "2026-10-21",
         "evidence": [
@@ -145567,6 +145579,169 @@
             "supports": "PARTIAL",
             "snippet": "bacterial degradation pathways of selected aromatic compounds",
             "explanation": "Existing record-level evidence supports the high-level metabolic trait definition but does not provide multi-step enzymatic mechanism quotes for a connected causal graph."
+          }
+        ],
+        "attaches_to": [
+          "causal_graphs#aromatic_compound_degradation_pcagh"
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:62977",
+        "taxon_label": "Acinetobacter baylyi ADP1",
+        "reference": "DOI:10.1128/jb.183.3.873-881.2001",
+        "note": "Trautwein and Gerischer 2001, Table 1, Methods and Results/Figure 5: wild-type ADP1 (BD413, ATCC33305) grows in mineral medium at 30 \u00b0C with 5 mM protocatechuate or p-hydroxybenzoate and exhibits protocatechuate 3,4-dioxygenase activity. Native NCBI taxonomy 62977 connects the historical Acinetobacter names to the contemporary strain. Reporter plasmids and recA-negative derivatives are separate from the wild-type enzyme measurements. No complete carbon balance, exact assay-stock sequence or universal substrate range is inferred."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "aromatic_compound_degradation_pcagh",
+        "title": "PcaG/PcaH contribution to aromatic compound catabolism",
+        "description": "Two whole-subunit families connect conditional genetic function to a measured native enzyme activity and nutritional aromatic catabolism.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Representative aerobic ADP1 protocatechuate branch. Genetic effects were selected in engineered backgrounds, then assessed after downstream restoration; toxic-intermediate resistance, aromatic-supported growth and native extract activity remain separate readouts. Both subunits contribute jointly. The graph integrates two primary studies without equating their stocks, structural numbering or readouts. Current alpha-reference sequence conflict and deposited-reference comparisons remain explicit. No atomic structural mechanism, purified mutant kinetics, engineered catechol range, cofactor stoichiometry, complete downstream pathway or quantitative carbon budget is asserted. Family and GO identifiers define scope; their annotations do not replace experimental evidence.",
+        "nodes": [
+          {
+            "node_id": "aromc_pcag",
+            "label": "PcaG protocatechuate 3,4-dioxygenase alpha subunit",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR012786",
+            "gene_symbols": [
+              "pcaG"
+            ],
+            "description": "Taxon-agnostic whole-subunit family, independently matched to the native InterPro family definition. Shared intradiol domains and the joint molecular function are distinct identities. Cofactor and stoichiometric claims are not inferred from database annotation.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P20371",
+                "protein_label": "Protocatechuate 3,4-dioxygenase alpha chain",
+                "gene_symbol": "pcaG",
+                "taxon_id": "NCBITaxon:62977",
+                "taxon_label": "Acinetobacter baylyi (strain ATCC 33305 / BD413 / ADP1)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 167,
+                "sequence_version": 3,
+                "role": "Alpha-subunit mutations and linked suppressors alter the aromatic-growth phenotype in the 1999 study. The current 209-residue reference has Gly64, whereas deposited AAC37154.1 has Ser64; complete equal-length comparison finds only that difference. The paper's Gly60/Ser60 structural numbering is not equated with linear coordinates or exact stock identity. Use as a strain-matched current reference, not an exact experimental variant.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.181.20.6478-6487.1999",
+                    "snippet": "PcaG amino acid residues",
+                    "notes": "Alpha-subunit mutations and linked suppressors alter the aromatic-growth phenotype in the 1999 study. The current 209-residue reference has Gly64, whereas deposited AAC37154.1 has Ser64; complete equal-length comparison finds only that difference. The paper's Gly60/Ser60 structural numbering is not equated with linear coordinates or exact stock identity. Native UniProt, the deposited sequence and NCBI taxonomy establish reference identity; the primary genetic study establishes conditional function. Both subunits act jointly, not individually sufficiently."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "aromc_pcah",
+            "label": "PcaH protocatechuate 3,4-dioxygenase beta subunit",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR012785",
+            "gene_symbols": [
+              "pcaH"
+            ],
+            "description": "Taxon-agnostic whole-subunit family, independently matched to the native InterPro family definition. Shared intradiol domains and the joint molecular function are distinct identities. Cofactor and stoichiometric claims are not inferred from database annotation.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P20372",
+                "protein_label": "Protocatechuate 3,4-dioxygenase beta chain",
+                "gene_symbol": "pcaH",
+                "taxon_id": "NCBITaxon:62977",
+                "taxon_label": "Acinetobacter baylyi (strain ATCC 33305 / BD413 / ADP1)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 172,
+                "sequence_version": 2,
+                "role": "Beta-subunit deletion and suppressor combinations alter the aromatic-growth phenotype in the 1999 study. Current 241-residue P20372 matches the full deposited AAC37153.1 translation. That reference match does not make the selected deletion/suppressor constructs or every assay stock identical to the reference; historical beta coordinates begin around 300. Use as a strain-matched current reference, not an exact experimental variant.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.181.20.6478-6487.1999",
+                    "snippet": "an L465V substitution in PcaH",
+                    "notes": "Beta-subunit deletion and suppressor combinations alter the aromatic-growth phenotype in the 1999 study. Current 241-residue P20372 matches the full deposited AAC37153.1 translation. That reference match does not make the selected deletion/suppressor constructs or every assay stock identical to the reference; historical beta coordinates begin around 300. Native UniProt, the deposited sequence and NCBI taxonomy establish reference identity; the primary genetic study establishes conditional function. Both subunits act jointly, not individually sufficiently."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "aromc_pcado_activity",
+            "label": "protocatechuate 3,4-dioxygenase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0018578",
+            "description": "Joint PcaG/PcaH activity assayed in native ADP1 cell extracts and conditionally implicated by the separate genetic perturbations. GO identifies the oxidative ring-cleavage function; the selected studies do not newly identify all products, determine a full reaction balance or provide purified-subunit reconstitution."
+          },
+          {
+            "node_id": "aromc_pca_catabolism",
+            "label": "protocatechuate catabolism supporting growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0019619",
+            "description": "Representative nutritional breakdown of protocatechuate in ADP1; its aromatic carboxylated substrate is not a hydrocarbon. The process is broader than a single enzyme assay, and no quantitative carbon balance is inferred."
+          },
+          {
+            "node_id": "aromc_trait",
+            "label": "aromatic compound degradation",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000130",
+            "description": "The umbrella microbial trait realized here by catabolism of a non-hydrocarbon aromatic substrate. Other ring-cleavage routes and substrate classes are outside the selected mechanism."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "aromc_pcag",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aromc_pcado_activity",
+            "description": "The pcag subunit contributes jointly to the functional protocatechuate dioxygenase system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.181.20.6478-6487.1999",
+                "snippet": "second-site suppressors",
+                "notes": "D'Argenio et al. 1999, Methods, Results and Table 2: sequence-defined alpha pcaG lesions and linked suppressors change aromatic-substrate-supported growth after the downstream pcaBDK deletion is restored. Marker rescue and donor-DNA transfer strengthen causal localization. Initial resistance selection on succinate plus aromatic substrate is a different phenotype. This supports a conditional contribution to joint enzyme function, not purified kinetic measurement or direct thermal-denaturation assays for every mutant. Trautwein and Gerischer 2001 independently measures native pcaHG enzyme activity. Structural models, the Q(88a)H/N(88a)H table discrepancy and current-reference sequence differences are not silently resolved."
+              }
+            ]
+          },
+          {
+            "subject": "aromc_pcah",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aromc_pcado_activity",
+            "description": "The pcah subunit contributes jointly to the functional protocatechuate dioxygenase system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.181.20.6478-6487.1999",
+                "snippet": "second-site suppressors",
+                "notes": "D'Argenio et al. 1999, Methods, Results and Table 2: sequence-defined beta pcaH lesions and linked suppressors change aromatic-substrate-supported growth after the downstream pcaBDK deletion is restored. Marker rescue and donor-DNA transfer strengthen causal localization. Initial resistance selection on succinate plus aromatic substrate is a different phenotype. This supports a conditional contribution to joint enzyme function, not purified kinetic measurement or direct thermal-denaturation assays for every mutant. Trautwein and Gerischer 2001 independently measures native pcaHG enzyme activity. Structural models, the Q(88a)H/N(88a)H table discrepancy and current-reference sequence differences are not silently resolved."
+              }
+            ]
+          },
+          {
+            "subject": "aromc_pcado_activity",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "aromc_pca_catabolism",
+            "description": "The ring-cleavage activity contributes to nutritional aromatic catabolism in the representative ADP1 pathway.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.181.20.6478-6487.1999",
+                "snippet": "sole carbon and energy source",
+                "notes": "D'Argenio et al. 1999, Methods and Results: pcaG/pcaH mutations and suppressors affect growth on p-hydroxybenzoate after restoration of pcaBDK, providing genetic support for the protocatechuate branch. This precursor-growth assay is not mislabeled direct protocatechuate growth. Trautwein and Gerischer 2001 separately measures enzyme activity during growth on protocatechuate itself and p-hydroxybenzoate. The edge integrates these conditional genetic and physiological observations; it does not assert that either subunit or the entry reaction alone suffices for complete catabolism. The engineered R133H catechol gain-of-function experiment is excluded from the wild-type substrate scope."
+              }
+            ]
+          },
+          {
+            "subject": "aromc_pca_catabolism",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "aromc_trait",
+            "description": "Demonstrated nutritional protocatechuate breakdown realizes the broader aromatic-compound trait.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.183.3.873-881.2001",
+                "snippet": "substrates that support growth",
+                "notes": "Trautwein and Gerischer 2001, Methods, Results and Figure 5 caption: wild-type ADP1 grows on mineral medium with 5 mM protocatechuate at 30 \u00b0C and its extracts show the pathway enzyme activity. Reporter activity in recA-negative derivatives is a separate assay. Technical extract repetitions are not a biological sample count; between-culture variation is reported without a fixed n for every comparison. Native original files and figure pixels were unavailable, so support is limited to the complete primary scientific text, table and captions. No complete mineralization, carbon/energy balance or uniform regulatory behavior is claimed."
+              }
+            ]
           }
         ]
       }

@@ -9379,15 +9379,17 @@ window.searchData = [
  },
  {
   "discussion_id": "aromatic-compound-degradation-causal-graph-source-gap",
-  "prompt": "Add multi-step ring-cleavage pathway evidence (e.g. catechol or protocatechuate dioxygenase enzymes, substrates, and products) and a strain-matched canonical example before constructing causal_graphs.",
+  "prompt": "Extend the supported PcaG/PcaH activity and nutritional-catabolism route with directly verified product chemistry, downstream assimilation and other aromatic pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "aromatic compound degradation",
   "source_id": "traitmech:000130",
   "source_file": "aromatic_compound_degradation.yaml",
-  "attaches_to": [],
-  "rationale": "The current record carries a single broad FAPROTAX review snippet (DOI:10.3390/ijerph6010278) naming bacterial degradation pathways of aromatic compounds without specific enzyme or intermediate claims; constructing a multi-edge causal graph from that single 60-character phrase would require clause-splitting or unsupported edges.",
+  "attaches_to": [
+   "causal_graphs#aromatic_compound_degradation_pcagh"
+  ],
+  "rationale": "Primary genetic perturbation and suppression, native extract enzyme activity and aromatic-substrate growth support one representative protocatechuate route. Complete ring-cleavage product identification, downstream enzymes, transport/regulation and carbon fate require further primary sources. The selected genetic article does not provide purified kinetics for every mutant, and modeled structural consequences are not direct measurements. The current alpha reference differs from deposited AAC37154.1 at linear position 64; historical structural residue numbering and exact assay stocks remain separate. Current family descriptions contain an erroneous protocatechuate chemical gloss and inconsistent electronic alpha iron-binding annotation; these are not imported as chemical or cofactor claims. Historical broad-review excerpts below remain unchanged and are not freshly full-text verified.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
