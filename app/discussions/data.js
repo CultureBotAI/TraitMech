@@ -12134,15 +12134,17 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-arbuscule-formation-and-function",
-  "prompt": "Separate formation, timing and nutrient-exchange mechanisms.",
+  "prompt": "Resolve arbuscule initiation, maintenance and downstream signaling separately.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal arbuscule formation",
   "source_id": "traitmech:000664",
   "source_file": "fungal_arbuscule_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Do not infer nutrient flux, obligatory benefit, universal onset or lifespan from these morphology observations. Keep the 2019 main-text/supplement timing discrepancy open. The 2009 host membrane markers do not identify a fungal formation pathway. A protein-resolved causal graph needs direct perturbation evidence and authority-verified protein examples; it is deferred, not claimed absent. Extraradical branching alone does not satisfy this intracellular morphology definition.",
+  "attaches_to": [
+   "causal_graphs#fungal_arbuscule_formation_hog1"
+  ],
+  "rationale": "The Wang et al. (2023) fungal RNAi study now supports a conditional protein-resolved graph for normal arbuscule development/maintenance, with exact strain-reference examples. Endpoint morphology does not separate failed initiation from later collapse; missing native rescue, unseparated silencing-region phenotypes and secondary host responses remain limitations. Direct Ste11-to-Pbs2-to-Hog1 phosphorylation, fungal transcription-factor targets, nutrient flux and mediation of host drought tolerance remain open. The historical 2019 onset discrepancy and the 2009 host-marker scope are unchanged. This graph does not generalize the Rhizophagus mechanism to the existing Entrophospora canonical example or to liverwort-associated fungi.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
