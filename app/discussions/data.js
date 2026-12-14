@@ -18243,13 +18243,34 @@ window.searchData = [
   "source_name": "macropinocytosis",
   "source_id": "traitmech:000634",
   "source_file": "macropinocytosis.yaml",
-  "attaches_to": [],
-  "rationale": "The papers share a research group and organism; they are not independent taxon replication. NF1 loss enhances uptake but is not required for the phenotype. Do not equate a drug response, localization or sequence similarity with a universal causal dependency. Protein accessions, native functional scope and remaining figures require review before adding protein examples or a causal graph.",
+  "attaches_to": [
+   "causal_graphs#macropinocytosis_forg_contribution"
+  ],
+  "rationale": "The representative ForG branch adds source-qualified biochemical and fluid-uptake contributions in an axenic laboratory background. The retained DdB evidence still establishes uptake without requiring NF1 loss, ForG dependence or axenic growth. Purified-fragment activity, reporter localization, drug effects, growth rescue and uptake remain separate endpoints. Exclusive actin-elongation mediation, other native machinery and natural prevalence remain unresolved.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/macropinocytosis.html#macropinocytosis-native-mechanism"
+ },
+ {
+  "discussion_id": "macropinocytosis-forg-mediation",
+  "prompt": "Resolve how ForG assembly activity contributes to fluid uptake.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "macropinocytosis",
+  "source_id": "traitmech:000634",
+  "source_file": "macropinocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#macropinocytosis_forg_contribution"
+  ],
+  "rationale": "The graph separates purified-fragment actin assembly from the cellular contribution to uptake. Detailed cup-actin quantification concerns yeast-particle phagocytosis, and RasB loss has little fluid-uptake effect. Neither purified ForG\u2013Ras binding nor direct release of full-length autoinhibition was measured. Arp2/3 cooperation and lipid targeting remain qualified models. Registry annotations are not independent replication; exact comparison to deposited cDNA LN901451 is unresolved after a native request timed out.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/macropinocytosis.html#macropinocytosis-forg-mediation"
  },
  {
   "discussion_id": "magnetotaxis-native-tethers-and-sensory-coupling",
@@ -20937,8 +20958,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1049,
- "total_knowledge_gaps": 702,
+ "total_discussions": 1050,
+ "total_knowledge_gaps": 703,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",

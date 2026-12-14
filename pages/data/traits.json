@@ -261123,6 +261123,11 @@
         "reference": "DOI:10.7554/eLife.04940",
         "snippet": "These cells can also internalise bulk fluid without the guidance of a particle using a closely related process, macropinocytosis",
         "notes": "PMID:25815683, PMC4374526. Contiguous Introduction quote, not the scientific Abstract or eLife digest. Relevant Results, confocal Methods, Discussion, Table 2 and actual Figure 3 were read at https://pmc.ncbi.nlm.nih.gov/articles/PMC4374526/. Figure 3C measures formation events; Figure 3B single sections cannot quantify cumulative uptake. Other figures and movies were not visually audited."
+      },
+      {
+        "reference": "DOI:10.1073/pnas.1611024113",
+        "snippet": "efficiently elongates actin filaments",
+        "notes": "PMID:27821733, PMC5127317. Native main scientific text, all SI Methods, seven main and eight supplementary captions and Tables S1\u2013S2 read; original Figures 3 and 5 visually inspected. AX2-derived ForG-null cells retain reduced relative fluid uptake. Purified C-terminal fragments support profilin-dependent filament elongation. Growth rescue, fluid uptake and particle-cup actin measurements are distinct. Full-length autoinhibition release and exclusive actin-mediated causality for uptake were not isolated. Original PDF acquisition returned HTML, and movies/raw data were not reviewed."
       }
     ],
     "canonical_examples": [
@@ -261131,6 +261136,12 @@
         "taxon_label": "Dictyostelium discoideum",
         "reference": "DOI:10.7554/eLife.04940",
         "note": "Wild-type parental DdB cells freshly harvested from bacterial growth, observed by dextran imaging in Figure 3C; not Ax2, AX4, NF1 knockouts or reporter transformants. Table 2 links DdB to DdB(Wel). Strain genealogy at https://link.springer.com/article/10.1186/gb-2008-9-4-r75 identifies a laboratory-selected NC4 clone with copy-number differences, not an unchanged original wild isolate. NCBI EFetch verified the name and species rank on 2026-10-06; this ID does not identify the strain."
+      },
+      {
+        "taxon_id": "NCBITaxon:44689",
+        "taxon_label": "Dictyostelium discoideum",
+        "reference": "DOI:10.1073/pnas.1611024113",
+        "note": "Qualified laboratory example: AX2-214 WT cells internalize TRITC-dextran in Figure 3E\u2013F. Cells were maintained at 21 C in glucose-containing HL5-C. Quantitative uptake used 2 mg/mL dextran of molecular mass 65\u201385 kDa after 1 h shaking at 150 rpm, with quenching, cold washes and protein normalization; microscopy used 1 mg/mL tracer and a different density. Figure 3F reports four independent experiments. The AX2 axenic/NF1-defective background is distinct from the retained DdB example and the AX4 genome reference. No universal uptake rate, absolute fluid volume or exact assay-stock sequence identity is asserted."
       }
     ],
     "discussions": [
@@ -261150,9 +261161,24 @@
         "prompt": "Separate native capability from mutant and reporter mechanisms.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The papers share a research group and organism; they are not independent taxon replication. NF1 loss enhances uptake but is not required for the phenotype. Do not equate a drug response, localization or sequence similarity with a universal causal dependency. Protein accessions, native functional scope and remaining figures require review before adding protein examples or a causal graph.",
+        "rationale": "The representative ForG branch adds source-qualified biochemical and fluid-uptake contributions in an axenic laboratory background. The retained DdB evidence still establishes uptake without requiring NF1 loss, ForG dependence or axenic growth. Purified-fragment activity, reporter localization, drug effects, growth rescue and uptake remain separate endpoints. Exclusive actin-elongation mediation, other native machinery and natural prevalence remain unresolved.",
         "posed_by": "codex",
-        "posed_date": "2026-10-06"
+        "posed_date": "2026-10-06",
+        "attaches_to": [
+          "causal_graphs#macropinocytosis_forg_contribution"
+        ]
+      },
+      {
+        "discussion_id": "macropinocytosis-forg-mediation",
+        "prompt": "Resolve how ForG assembly activity contributes to fluid uptake.",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "posed_by": "codex",
+        "posed_date": "2026-12-14",
+        "attaches_to": [
+          "causal_graphs#macropinocytosis_forg_contribution"
+        ],
+        "rationale": "The graph separates purified-fragment actin assembly from the cellular contribution to uptake. Detailed cup-actin quantification concerns yeast-particle phagocytosis, and RasB loss has little fluid-uptake effect. Neither purified ForG\u2013Ras binding nor direct release of full-length autoinhibition was measured. Arp2/3 cooperation and lipid targeting remain qualified models. Registry annotations are not independent replication; exact comparison to deposited cDNA LN901451 is unresolved after a native request timed out."
       }
     ],
     "curation_history": [
@@ -261169,6 +261195,129 @@
         "action": "REFINE_PINOCYTOSIS_PARENT",
         "changes": "Refined the direct parent to pinocytosis traitmech:000635 and resolved the temporary hierarchy discussion by definition-based inference. Preserved identity, definition, evidence, canonical example, mechanism gap, earlier history and the true broader historical proposal axiom.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-14T09:00:43Z",
+        "curator": "codex",
+        "action": "ADD_FORG_MACROPINOCYTOSIS_MECHANISM",
+        "changes": "Add a representative four-node/three-edge Dictyostelium ForG graph with separate actin-assembly and fluid-uptake branches. Purified C-terminal fragments promote profilin-dependent filament elongation; whole-protein loss supports a positive contribution to macropinocytosis. Do not assert an actin-polymerization-to-uptake edge or direct release of full-length autoinhibition. Preserve weak nucleation, residual uptake, dose and construct distinctions, technical filament/cup sampling and the separation of growth rescue from direct uptake rescue. Detailed cup-actin measurements concern yeast-particle phagocytosis rather than fluid cups. Retain the original DdB example and add a condition-qualified AX2-214 laboratory WT example. Add reviewed Q1ZXK2, entry 102/sequence 1, with native UP000002195 membership as a genome reference; exact correspondence to the deposited cDNA and assay stocks remains unverified after an ENA timeout. Use reviewed label-only whole-ForG identity and active biological-process GO:0030041 rather than a molecular-function misclassification. Eleven native objects include four verified reused sources; five new and two retained literal excerpts document source support. The native definition-source abstract is freshly verified, while historical full-text, authority and stock-genealogy notes keep their original scope. Original Figures 3, 5 and 7 were inspected with native scientific text, SI Methods, captions and tables; failed PDF/challenge responses are not accepted evidence. Preserve definition, source, hierarchy, identifier, PROPOSED status and earlier history. No universal machinery, exact stock sequence, paid research, natural prevalence or independent sign-off is claimed.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-14T09:10:44Z",
+        "curator": "codex",
+        "action": "CORRECT_FORG_UPTAKE_REPLICATES",
+        "changes": "Correct the ForG Figure 3F/G uptake replicate count from three to four independent experiments after reinspection of the unchanged original image. Change only the added AX2-214 example and fluid-uptake edge notes; retain graph topology, identity, definitions, source snippets, previous curation events and source objects. Preserve first-pass private findings and regeneration receipts, and supersede their mistaken count in final provenance. Revalidate the corrected candidate and regenerate all affected maintained products.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "macropinocytosis_forg_contribution",
+        "title": "ForG contributions to actin assembly and microbial fluid uptake",
+        "description": "Separate biochemical and cellular branches capture the tested ForG assembly region and the protein contribution to a representative macropinocytic phenotype.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Restricted to AX2-derived laboratory cells and specified purified-fragment assays. No actin-polymerization-to-uptake edge claims isolated mediation. Full-length protein, fragments, tagged localization probes, growth rescue, fluid uptake and phagocytic cup measurements remain distinct. Residual uptake, dosage, technical sampling, unavailable exact stock-sequence comparison and unreviewed movies/raw data remain explicit. Other organisms, universal pathways and natural prevalence are outside this representative branch.",
+        "nodes": [
+          {
+            "node_id": "mpino_forg",
+            "label": "ForG protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Checked InterPro/Pfam references identify FH2, FH3 and broader folds, rather than an accepted exact whole-ForG family. The organism-specific UniProt reference remains an example; GO process terms describe separate nodes.",
+            "gene_symbols": [
+              "forG"
+            ],
+            "description": "The representative formin tested in Dictyostelium laboratory cells and as purified C-terminal fragments; these preparations are not interchangeable.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q1ZXK2",
+                "protein_label": "Formin-G",
+                "gene_symbol": "forG",
+                "taxon_id": "NCBITaxon:44689",
+                "taxon_label": "Dictyostelium discoideum",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002195",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 102,
+                "sequence_version": 1,
+                "role": "Locus-matched 1074-residue genome reference for forG, distinct from AX2-214/JFL110 stocks, cDNA LN901451 and engineered fragments.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.1611024113",
+                    "snippet": "ForG",
+                    "notes": "Native Q1ZXK2/FORG_DICDI maps forG to DDB_G0277175 and UP000002195 chromosome 2, with entry/sequence versions 102/1 and protein-level existence. The 2016 experiments identify the named protein. Reference length agrees with the paper, but exact reference-to-assay sequence identity is unverified. Generic registry Rho/developmental annotations are not substituted for the source-qualified 2016 findings."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "mpino_actin_polymerization",
+            "label": "actin filament polymerization",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0030041",
+            "description": "Actin monomer addition to filaments, instantiated here by purified ForG-fragment assays with specified profilin and actin preparations; this is a process, not a molecular-function term."
+          },
+          {
+            "node_id": "mpino_bulk_uptake",
+            "label": "macropinocytosis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0044351",
+            "description": "Ruffle-mediated bulk-fluid internalization under the tested laboratory conditions."
+          },
+          {
+            "node_id": "mpino_trait",
+            "label": "macropinocytosis",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000634",
+            "description": "The microbial physiological capability, without a universal protein, uptake rate or vesicle-diameter requirement."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "mpino_forg",
+            "predicate": "acts upstream of or within, positive effect",
+            "predicate_id": "RO:0004032",
+            "object": "mpino_actin_polymerization",
+            "description": "The tested ForG assembly region promotes filament elongation in profilin-containing biochemical assays.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1611024113",
+                "snippet": "filament elongation",
+                "notes": "Figure 5 and SI TIRFM/Protein Purification use purified C-terminal 3P residues 562\u20131074 or 1P residues 599\u20131074, rabbit actin and Dictyostelium profilin I. Both fragments enhance elongation with profilin; without it the 3P fragment slightly reduces elongation. Weak nucleation is not absence of nucleation. Tracked filaments from three movies are technical observations, and full-length intracellular activity is not directly measured."
+              }
+            ]
+          },
+          {
+            "subject": "mpino_forg",
+            "predicate": "acts upstream of or within, positive effect",
+            "predicate_id": "RO:0004032",
+            "object": "mpino_bulk_uptake",
+            "description": "ForG contributes positively to efficient fluid uptake in the tested axenic background.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1611024113",
+                "snippet": "fluid-phase uptake",
+                "notes": "Figure 3E\u2013F and SI Macropinocytosis Assays compare AX2 WT with forG-null clone 10/JFL110. Four independent uptake experiments show reduced, nonzero relative tracer accumulation in the null. Growth re-expression controls occur in separate panels, not direct uptake-rescue curves. Quenching, washes and protein normalization support internalized tracer; accumulation and plateau do not establish absolute fluid volume or exclusive catalytic mediation."
+              }
+            ]
+          },
+          {
+            "subject": "mpino_bulk_uptake",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "mpino_trait",
+            "description": "Observed bulk-fluid internalization realizes the physiological phenotype.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1611024113",
+                "snippet": "macropinosomes",
+                "notes": "Figures 1 and 3, their native captions and the uptake Methods support ruffle-associated internalization and intracellular dextran accumulation. Figure 1 uses tagged localization constructs, while Figure 3 includes WT/null tracer assays. Reporter localization alone is not an uptake dependency. Phagocytic cup-actin measurements in Figure 7 are a separate particle-ingestion endpoint, and the graph does not assign them directly to fluid cups."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
