@@ -16262,15 +16262,17 @@ window.searchData = [
  },
  {
   "discussion_id": "chemotropism-strain-and-mechanism-grounding",
-  "prompt": "Resolve natural strain provenance and accession-level mechanism evidence.",
+  "prompt": "Resolve native signaling and strain boundaries beyond the Ste2 contribution.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "chemotropism",
   "source_id": "traitmech:000597",
   "source_file": "chemotropism.yaml",
-  "attaches_to": [],
-  "rationale": "Keep laboratory-strain observations as qualified evidence. Verify natural provenance and NCBI identities before adding canonical examples; wild-type labels and no-auxotrophy controls do not establish an unengineered strain. The Aspergillus PmaA perturbation also affects growth and acid tolerance, so it does not isolate a dedicated chemical sensor. Inspect remaining figures and supplements and resolve taxon-paired protein accessions before adding a causal graph. Do not generalize stimulus-specific perturbations into a universal pathway or use a NONMECHANISTIC graph to bypass missing molecular evidence.",
+  "attaches_to": [
+   "causal_graphs#chemotropism_ste2_contribution"
+  ],
+  "rationale": "The source-backed Ste2 graph now includes original deletion/complementation figures, a sequence- and primer-linked PH-1 reference, and explicit GZ-3639 experimental scope. The peroxidase-generated signal, direct ligand interaction and ordered native signaling cascade remain unresolved. Primer, genotype, unit and replication descriptions differ within the source and are not silently repaired. A qualified canonical example is now supported by the measured wild-type response, the separate Kansas wheat-isolate provenance and species-level taxonomy. These do not prove stock identity or phenotype equivalence with PH-1. The Aspergillus PmaA lead also affects growth and acid tolerance and remains a separate unresolved mechanism. Retain both directional polarities at the class level and do not generalize this conditional contribution to every stimulus or fungus.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

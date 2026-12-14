@@ -23,17 +23,19 @@ evidence:
     lists engineered backgrounds including TH122; no natural canonical strain is inferred.
     Other supplements and movies were not inspected.'
 - reference: DOI:10.1038/s41598-020-67597-z
-  snippet: They respond to changes in their environment by directing hyphal growth
-    towards or away from a range of chemical stimuli.
-  notes: Introduction, first paragraph; They refers to filamentous fungi. Exact span
-    in Europe PMC full text PMC7329813 (PMID:32612109). This supports the polarity-neutral
-    growth definition. The first Results subsection reports directional growth of
-    Fusarium graminearum towards methionine, while rapid growth with other tested
-    nitrogen compounds was not significantly directional. Table 1 identifies GZ-3639
-    as wild type, but natural provenance and an exact NCBI identity were not independently
-    verified. Figures and supplements were not visually inspected. The paper's receptor
-    and infection findings are not transferred into a universal chemotropism mechanism
-    or canonical example.
+  snippet: directing hyphal growth towards or away
+  notes: Introduction, first paragraph; They refers to filamentous fungi. The six-word
+    directional-growth span was reverified and replaces the longer earlier excerpt
+    in native Europe PMC JATS PMC7329813 (PMID:32612109). The polarity-neutral definition
+    is preserved. In this curation, all seven main figures, all six supplementary
+    figures and the original primer-table pages were inspected. Directional responses
+    are distinct from growth rate and biomass; Table 1 identifies GZ-3639 as experimental
+    wild type. Rhoades2024 Table 1 independently identifies GZ3639 as a Kansas wheat
+    isolate, while native NCBI taxonomy verifies the species name and ID. The added
+    graph records a qualified Ste2 contribution and a PH-1 reference bridge, with
+    strain, stimulus, scoring and source-discrepancy limits. The canonical example
+    is qualified to the observed GZ-3639 assays; no universal pathway or infection-mediation
+    claim is inferred.
 discussions:
 - discussion_id: chemotropism-growth-and-source-boundaries
   prompt: Preserve direction, growth-rate and source-summary distinctions.
@@ -50,19 +52,24 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-04'
 - discussion_id: chemotropism-strain-and-mechanism-grounding
-  prompt: Resolve natural strain provenance and accession-level mechanism evidence.
+  prompt: Resolve native signaling and strain boundaries beyond the Ste2 contribution.
   kind: CURATION_TODO
   status: OPEN
-  rationale: Keep laboratory-strain observations as qualified evidence. Verify natural
-    provenance and NCBI identities before adding canonical examples; wild-type labels
-    and no-auxotrophy controls do not establish an unengineered strain. The Aspergillus
-    PmaA perturbation also affects growth and acid tolerance, so it does not isolate
-    a dedicated chemical sensor. Inspect remaining figures and supplements and resolve
-    taxon-paired protein accessions before adding a causal graph. Do not generalize
-    stimulus-specific perturbations into a universal pathway or use a NONMECHANISTIC
-    graph to bypass missing molecular evidence.
+  rationale: The source-backed Ste2 graph now includes original deletion/complementation
+    figures, a sequence- and primer-linked PH-1 reference, and explicit GZ-3639 experimental
+    scope. The peroxidase-generated signal, direct ligand interaction and ordered
+    native signaling cascade remain unresolved. Primer, genotype, unit and replication
+    descriptions differ within the source and are not silently repaired. A qualified
+    canonical example is now supported by the measured wild-type response, the separate
+    Kansas wheat-isolate provenance and species-level taxonomy. These do not prove
+    stock identity or phenotype equivalence with PH-1. The Aspergillus PmaA lead also
+    affects growth and acid tolerance and remains a separate unresolved mechanism.
+    Retain both directional polarities at the class level and do not generalize this
+    conditional contribution to every stimulus or fungus.
   posed_by: codex
   posed_date: '2026-10-04'
+  attaches_to:
+  - causal_graphs#chemotropism_ste2_contribution
 curation_history:
 - timestamp: '2026-10-04T13:41:09Z'
   curator: codex
@@ -81,3 +88,140 @@ curation_history:
     draft quote. Restored (Fig 3B) before the sentence-ending period to preserve the
     contiguous source span.
   llm_assisted: true
+- timestamp: '2026-12-14T23:22:29Z'
+  curator: codex
+  action: ADD_STE2_CHEMOTROPISM_CONTRIBUTION
+  changes: Add a stimulus-specific Ste2 contribution to directional fungal hyphal
+    growth, supported by three deletion isolates and complementation in GZ-3639. Link
+    the PH-1 I1RG07 genomic reference through identical RefSeq translation and exact
+    internal primer matches, while preserving the experimental strain distinction.
+    Inspect all primary figures, supplemental figures and primer tables; retain genotype,
+    primer, dimensional-unit and replication discrepancies. Shorten and reverify the
+    existing 2020 excerpt and update its inspection notes. Add a species-level GZ-3639
+    exemplar using the measured wild-type response, independent Kansas wheat-isolate
+    provenance and native NCBI taxonomy. Preserve the polarity-neutral definition,
+    hierarchy and PROPOSED status. No direct ligand, complete MAPK cascade, virulence
+    mediation or universal chemotropism requirement is asserted.
+  llm_assisted: true
+causal_graphs:
+- graph_id: chemotropism_ste2_contribution
+  title: Ste2 contribution to stimulus-specific fungal chemotropism
+  description: Deletion and add-back evidence supports a bounded receptor contribution
+    to directional hyphal growth.
+  scope_status: MECHANISTIC
+  scope_notes: Representative positive chemotropism in Fusarium graminearum GZ-3639.
+    Macroconidia in 0.5% water agar were scored after about 14 h at 22 C for responses
+    to fungal alpha-pheromone, Roblin wheat-head exudate or commercial HRP. Three
+    STE2 deletion lines lose those directional responses and reintroduction restores
+    them, while methionine attraction remains detectable. The assay counts selected
+    single germ tubes and approximate <=45-degree orientations, with at least 500
+    macroconidia per plate and at least three repeats; scored cells are not all independent
+    replicates. Deletion conidia are shorter, and nonsignificant growth comparisons
+    do not establish equivalence. All main figures, supplementary figures and primer-table
+    pages were inspected. Primer/genotype labels and dimensional units have unresolved
+    inconsistencies. PH-1 protein I1RG07 is a sequence- and primer-linked genomic
+    reference, not the phenotyped strain or a sequenced GZ-3639 allele. The graph
+    does not establish direct ligand binding, the peroxidase-generated signal, a complete
+    MAPK cascade, mediation of virulence, negative chemotropism, or a universal fungal
+    mechanism.
+  nodes:
+  - node_id: chemotropism_ste2
+    label: Ste2 pheromone receptor
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - STE2
+    grounding: InterPro:IPR000366
+    grounding_notes: The native InterPro object identifies the whole Ste2 receptor
+      family. IPR027458 represents only a transmembrane-region superfamily; a receptor
+      activity or a single UniProt accession is not the identity of this generic protein
+      node. Family membership does not establish the ligand or native signaling order.
+    description: A fungal Ste2-family receptor with a stimulus-specific contribution
+      to directional hyphal growth in the represented experiment.
+    protein_examples:
+    - uniprot_id: UniProtKB:I1RG07
+      protein_label: Ste2-family PH-1 genomic reference
+      gene_symbol: STE2
+      taxon_id: NCBITaxon:229533
+      taxon_label: Fusarium graminearum PH-1
+      entry_status: UNREVIEWED
+      proteome_id: UP000070720
+      retrieved_on: '2026-12-14'
+      entry_version: 62
+      sequence_version: 1
+      role: Unreviewed 386-residue PH-1 reference, locus FGRAMPH1_01T06371. Native
+        RefSeq XM_011320304.1 names FGSG_02655 and translates to XP_011318606.1, identical
+        to I1RG07. Original Table S1 internal STE2 primers P11/P12 uniquely match
+        that transcript and predict the reported 657-bp product. This provides a reference
+        bridge without asserting full GZ-3639 allele identity, PH-1 phenotyping or
+        strain equivalence.
+      evidence:
+      - reference: DOI:10.1038/s41598-020-67597-z
+        snippet: STE2
+        notes: 'Sridhar et al. (2020), Methods and original Supplementary Table 1,
+          page 2: the internal P11/P12 primer sequences and 657-bp product identify
+          the targeted gene. Compared with the native PH-1 transcript and its complete
+          translation; the genomic protein is a qualified reference. Primary deletion/complementation
+          assays supply function, while genome-derived registry annotations do not
+          provide independent functional replication.'
+  - node_id: chemotropism_directed_hyphal_growth
+    label: directional hyphal growth in response to a chemical gradient
+    node_type: BIOLOGICAL_PROCESS
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The measured process is a bias in polarized growth direction.
+      Whole-cell chemotaxis, general hyphal extension and mating-pathway signaling
+      are not exact substitutes. This label retains the experimentally measured process
+      without asserting exhaustive ontology absence.
+    description: Selected germ tubes grow preferentially toward a tested chemical
+      source, rather than merely extending faster or producing more biomass.
+  - node_id: chemotropism_trait
+    label: chemotropism
+    node_type: TRAIT
+    grounding: traitmech:000597
+    description: A chemical-gradient response of polarized growth. This representative
+      graph describes positive attraction without narrowing the polarity-neutral class.
+  edges:
+  - subject: chemotropism_ste2
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: chemotropism_directed_hyphal_growth
+    description: Ste2 contributes to the tested pheromone-, wheat-exudate- and HRP-directed
+      growth responses.
+    evidence:
+    - reference: DOI:10.1038/s41598-020-67597-z
+      snippet: deletion of STE2 in F. graminearum leading to loss of the observed
+        response
+      notes: 'Sridhar et al. (2020), Results on STE2 deletion, original Figure 4A
+        and Supplementary Figure S5: three deletion lines lose the tested responses
+        and complementation restores them; methionine attraction remains detectable.
+        Original S4 and Table S1 support targeted genetic manipulation but contain
+        differing primer/cassette labels. Retain the qualitative contribution without
+        claiming full cassette reconstruction, universal necessity, direct ligand
+        binding or exclusion of all pleiotropic effects.'
+  - subject: chemotropism_directed_hyphal_growth
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: chemotropism_trait
+    description: Chemical-gradient-dependent direction of polarized hyphal growth
+      realizes chemotropism.
+    evidence:
+    - reference: DOI:10.1038/s41598-020-67597-z
+      snippet: Directed hyphal growth
+      notes: Sridhar et al. (2020), original Figure 4A caption, Figure 3 and Supplementary
+        Figure S1, with the chemotropism assay Methods. The directional index compares
+        hyphae pointing toward test and control sources after approximately 14 h.
+        This edge states phenotype realization, not an extra genetic experiment, a
+        speed-only response or whole-cell locomotion. Sampling and angle restrictions
+        remain explicit; the broad trait also includes negative directional responses.
+canonical_examples:
+- taxon_id: NCBITaxon:5518
+  taxon_label: Fusarium graminearum
+  reference: DOI:10.1038/s41598-020-67597-z
+  note: Positive chemotropism was measured for wild-type GZ-3639 macroconidia in 0.5%
+    water agar after approximately 14 h at 22 C, toward tested pheromone, Roblin wheat-head
+    exudate and commercial HRP; methionine also elicits directional growth. The source
+    uses selected single germ tubes and an angle restriction, so this is not a universal
+    species-wide response magnitude. Rhoades et al. 2024, DOI:10.3390/toxins16090408,
+    Table 1 independently identifies GZ3639 as a wheat isolate from Kansas, USA; it
+    does not measure chemotropism. Native NCBI taxonomy confirms 5518 as the species
+    identifier. GZ-3639 remains distinct from the PH-1 protein reference, the deletion/add-back
+    strains and any asserted current stock-genome identity.
