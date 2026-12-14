@@ -620,13 +620,34 @@ window.searchData = [
   "source_name": "ixotrophy",
   "source_id": "traitmech:000698",
   "source_file": "ixotrophy.yaml",
-  "attaches_to": [],
-  "rationale": "The 2024 CCB-QB1 study provides a mechanism lead, but a protein-resolved graph and protein examples are deferred, not claimed absent. Verify exact accession identities, taxon pairing and all relevant figures/supplements before curating those edges. Do not infer this feeding phenotype from secretion-system genes, profile matches or an insertion sequence alone, or generalize the CCB-QB1 machinery to every ixotrophic lineage. Environmental sequence covariation is not direct field predation.",
+  "attaches_to": [
+   "causal_graphs#ixotrophy_ghpa_capture_and_feeding"
+  ],
+  "rationale": "The CCB-QB1 graph now represents source-backed GhpA-assisted capture and the measured feeding stages. The exact native GhpA sequence is paired with a structure-qualified UniProt example. The T6SS-dependent killing process is supported by microscopy and insertion-bearing derivatives, but a protein-component-resolved T6SS branch remains open. Bounded accession and exact-strain queries did not supply Cis11/Cis14 examples; this is not proof of global accession or genome absence. Direct GhpA genetic perturbation, exact other protein/construct identities, antenna triggering, Gh18 function, nutrient transport and assimilation chemistry remain unresolved. Do not infer predation from gene presence or transfer this mechanism to all ixotrophic lineages. Environmental covariation remains observational.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/ecology/ixotrophy.html#ixotrophy-mechanism-grounding"
+ },
+ {
+  "discussion_id": "ixotrophy-nutrient-response-and-assay-limits",
+  "prompt": "Keep the two strain systems and their measured endpoints separate.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ixotrophy",
+  "source_id": "traitmech:000698",
+  "source_file": "ixotrophy.yaml",
+  "attaches_to": [
+   "causal_graphs#ixotrophy_ghpa_capture_and_feeding"
+  ],
+  "rationale": "In CCB-QB1, cis11/cis14 insertion derivatives lose assembled T6SS and efficient killing while retaining contact; these are not clean allele-specific knockouts, and the thesis records other insertion-copy differences. Raman label transfer supports uptake but not a named transporter, carbon mass balance or predator reproduction. The thesis boiled-prey comparison is a nonsignificant difference, not proof of zero transfer under every condition. In CCB-QB6, nutrient-dependent plaques and cis8 transcripts do not identify a direct sensing regulator or prove T6SS function. Crude secretome activity cannot be assigned to a single candidate hydrolase without further experiments. Retain paper/thesis/accepted-manuscript versions and their figure or construct discrepancies.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/ecology/ixotrophy.html#ixotrophy-nutrient-response-and-assay-limits"
  },
  {
   "discussion_id": "kin-discrimination-scope-and-hierarchy",
@@ -21055,8 +21076,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1055,
- "total_knowledge_gaps": 706,
+ "total_discussions": 1056,
+ "total_knowledge_gaps": 707,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
