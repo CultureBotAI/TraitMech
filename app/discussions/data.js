@@ -14330,13 +14330,34 @@ window.searchData = [
   "source_name": "aggrephagy",
   "source_id": "traitmech:000646",
   "source_file": "aggrephagy.yaml",
-  "attaches_to": [],
-  "rationale": "Do not make Cue5, Cct2, Atg11, ubiquitination, heat shock or one aggregate reporter universal requirements. The 2026 autophagy-independent turnover result does not negate the 2024 nutrient-rich solid-aggrephagy assay. Keep experimental cargo, conditions and readouts distinct. Resolve the 2024 Synopsis/Results residue discrepancy and inspect actual panels before accession-level mechanism curation. Canonical examples remain unset pending independent natural-strain provenance; engineered cargo and reporter/deletion assays are not natural exemplars. A protein graph requires native taxon-paired accessions and functional evidence. Recombinant E. coli protein production is not an aggrephagy observation, and human disease outcomes are not microbial trait evidence.",
+  "attaches_to": [
+   "causal_graphs#aggrephagy_cct2_nutrient_rich_yeast"
+  ],
+  "rationale": "One conditional mechanism is now supported by inspected 2024 main figures, yeast expanded-view figures, strain table, peptide dataset and current taxon-paired references. Do not universalize Cct2, Atg1, Atg11, ubiquitination, heat shock or one reporter. An explicitly engineered CT31 laboratory phenotype example is now recorded. Unmodified natural-isolate examples remain unresolved. The S142/S412 mismatch is resolved for the native S288c sequence, but the ambiguous peptide-localization evidence prevents asserting complete loss of S470 phosphorylation. Supplementary strain names do not resolve every construct-to-panel mapping. Source Appendix, raw archives and experimental stock sequencing remain uninspected. The separate Cue5, heat-stress and IBophagy questions require additional primary evidence.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/aggrephagy.html#aggrephagy-context-exemplars-and-mechanisms"
+ },
+ {
+  "discussion_id": "aggrephagy-cct2-assay-and-mediation-limits",
+  "prompt": "Resolve cargo-specific mediation and the remaining biochemical and source inconsistencies.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "aggrephagy",
+  "source_id": "traitmech:000646",
+  "source_file": "aggrephagy.yaml",
+  "attaches_to": [
+   "causal_graphs#aggrephagy_cct2_nutrient_rich_yeast"
+  ],
+  "rationale": "Do not equate Ape1 maturation with complete destruction, receptor localization with cargo flux, low FRAP recovery with a universal phase boundary, PSM counts with site occupancy, or pulldown band intensity with affinity. Figure EV2 panel letters differ from some prose; Figure 5D caption comparison wording differs from the displayed cargo groups. Table EV1 uses the opposite GFP/polyQ tag order from figure text and omits a Cct2 construct in the ATG11-deletion strain row. Protein concentration units in Methods conflict; no inferred correction or quantitative affinity is adopted. Main Figures 1-5 and EV1-4 were visually inspected, but mammalian panels, Appendix, source-data archives, peer-review files and Dataset EV2 were not. No exhaustive literature or correction/retraction clearance, independent scientific sign-off or generalization to human disease is claimed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/aggrephagy.html#aggrephagy-cct2-assay-and-mediation-limits"
  },
  {
   "discussion_id": "alanine-arylamidase-activity-xref-gap",
@@ -20708,8 +20729,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1038,
- "total_knowledge_gaps": 691,
+ "total_discussions": 1039,
+ "total_knowledge_gaps": 692,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
