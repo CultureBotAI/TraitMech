@@ -15340,7 +15340,7 @@ window.searchData = [
  },
  {
   "discussion_id": "bacterial-flagellar-internalization-mechanism",
-  "prompt": "Separate observed internalization from universal molecular mechanisms.",
+  "prompt": "Resolve the causal steps for physical withdrawal while keeping later motor signaling and flagellin proteolysis distinct.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -15348,10 +15348,12 @@ window.searchData = [
   "source_id": "traitmech:000735",
   "source_file": "bacterial_flagellar_filament_internalization.yaml",
   "attaches_to": [],
-  "rationale": "Motor displacement and P/L-ring separation are structural observations, not universal requirements. Sheath/outer-membrane zippering and lipid effects are hypotheses. A missing motor can reflect the cryo-ET missing wedge; vesicles may reflect sample preparation. No universal force, protease, complete digestion, recycling, rate or order of events is asserted. A sequence feature or flagellin expression alone does not establish this phenotype. A protein-resolved causal graph requires edge-specific evidence and authority-checked, taxon-paired accessions; mechanism curation is deferred, not claimed absent.",
+  "rationale": "Motor displacement, P/L-ring separation and periplasmic filament configurations are structural observations across frozen cells. Sheath/outer-membrane zippering, lipid effects and the source of inward force remain hypotheses in the inspected 2023 material. The 2024 stator study measures motility, host-independent growth, biofilms and cyclic-di-GMP-related phenotypes; its conceptual motor-breakdown-to-growth-phase model does not demonstrate a reverse FliL/MotA-to-withdrawal dependency. The 2026 Bd0967 preprint provides biochemical flagellin-turnover evidence and developmental perturbations, but its Discussion places substrate access after filament disruption. A causal graph for extracellular-to-cell-body-periplasm withdrawal remains unresolved in this bounded review. This does not deny the measured downstream protease activity or establish absence of evidence elsewhere. Do not substitute static localization, decreased prey optical density, a proposed force, complete digestion, recycling or a sequence feature for the defining withdrawal endpoint.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1128/mbio.00715-24"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/bacterial_flagellar_filament_internalization.html#bacterial-flagellar-internalization-mechanism"
  },
@@ -15365,12 +15367,31 @@ window.searchData = [
   "source_id": "traitmech:000735",
   "source_file": "bacterial_flagellar_filament_internalization.yaml",
   "attaches_to": [],
-  "rationale": "HD100 is a qualified experimental observation, not an unqualified archetypal taxon assertion. Canonical examples remain omitted pending strain-provenance and representative-state review. The 2024 perspective and 2023 study satisfy two distinct supporting citations, not two independent experiments; supplements are part of the same study. Crossref and qualified MED identities and returned notice fields were checked, not comprehensive correction/retraction clearance. The 2023 linked post-publication review remains unread; unsuccessful publisher/PubMed access does not prove that no notice exists. Source scale-bar and preparation discrepancies are retained rather than silently harmonized. No raw-data reanalysis, exact synonym, equivalent external mapping, paid research or human scientific approval is implied.",
+  "rationale": "HD100 is a qualified experimental observation, not an unqualified archetypal taxon assertion. Canonical examples remain omitted pending strain-provenance and representative-state review. The 2024 perspective and 2023 study satisfy two distinct supporting citations, not two independent experiments; supplements are part of the same study. Crossref and qualified MED identities and returned notice fields were checked, not comprehensive correction/retraction clearance. The 2023 linked post-publication review remains unread; unsuccessful publisher/PubMed access does not prove that no notice exists. Source scale-bar and preparation discrepancies are retained rather than silently harmonized. No raw-data reanalysis, exact synonym, equivalent external mapping, paid research or human scientific approval is implied. The 2026-12-15 review newly inspected selected 2023 structural material, the 2024 stator study and a 2026 protease preprint. The 2024 perspective and 2006 comparison keep their explicitly historical verification scope. Main-paper biochemical results do not authenticate an exact native protein accession or every experimental stock; no protein example or canonical taxon is added.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/bacterial_flagellar_filament_internalization.html#bacterial-flagellar-internalization-provenance"
+ },
+ {
+  "discussion_id": "bacterial-flagellar-internalization-bd0967-boundary",
+  "prompt": "Distinguish downstream flagellin turnover from the mechanism that internalizes an assembled filament.",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "bacterial flagellar filament internalization",
+  "source_id": "traitmech:000735",
+  "source_file": "bacterial_flagellar_filament_internalization.yaml",
+  "attaches_to": [],
+  "rationale": "The June 2026 bioRxiv preprint reports cleavage of purified soluble flagellins by Bd0967 and morphology/prey-lysis defects after bd0967 deletion. Its tested soluble substrates and signal-peptide-deleted recombinant enzyme do not reproduce withdrawal of an assembled external filament. The authors place protease access after motor/hook disassembly and exposure of flagellin termini; the initiating disruption remains unresolved. The fusion microscopy cannot definitively assign a compartment and is not proof of location within the predator cell-body periplasm. Deletion-associated prey-OD decline measures predation/development, not withdrawal frequency or kinetics. Complementation construction is described, but supplementary observations and a demonstrated rescue were not obtained in this review. The study therefore informs a downstream mechanism without supplying a supported edge from Bd0967 to the defining physical withdrawal event.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.64898/2026.06.08.730854"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/bacterial_flagellar_filament_internalization.html#bacterial-flagellar-internalization-bd0967-boundary"
  },
  {
   "discussion_id": "bacterial-polar-flagellar-ejection-scope",
@@ -21148,8 +21169,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1057,
- "total_knowledge_gaps": 708,
+ "total_discussions": 1058,
+ "total_knowledge_gaps": 709,
  "total_source_entries": 703,
  "kinds": [
   "CONTROVERSY",
