@@ -19977,15 +19977,17 @@ window.searchData = [
  },
  {
   "discussion_id": "pseudobipolar-mating-evidence-and-mechanism",
-  "prompt": "Resolve strain provenance and native dependencies before adding examples or graphs.",
+  "prompt": "Resolve HD-protein experiments, short receptor models and remaining mating-system limits.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "pseudobipolar mating system",
   "source_id": "traitmech:000617",
   "source_file": "pseudobipolar_mating_system.yaml",
-  "attaches_to": [],
-  "rationale": "Resolve the CBS 6832 allele-designation discrepancy and ML 2241's original isolation context before canonical examples, and verify current taxon authority. Laboratory recombinant T7.1 is not an independently sampled natural isolate. Distinguish crossovers from gene conversion and retain the eight-teliospore sampling limitation. Finish unread source sections, actual figures and supplements before more detailed claims. Never transfer the confirmed sexual cycle of one species to another species with a predicted MAT configuration. Resolve native protein accessions and experimentally tested dependencies before causal edges; no NONMECHANISTIC graph bypasses grounding. Manual source checks remain distinct from actual resolver verdicts.",
+  "attaches_to": [
+   "causal_graphs#pseudobipolar_mating_recombination_compatibility"
+  ],
+  "rationale": "The graph captures the experimentally scored regional compatibility and meiotic reassortment mechanism, with HD products represented jointly. Current JCM1841 HD references exactly match the published CBS490 N-terminal fragments and have a qualifying native proteome, but unsequenced historical portions and every stock remain unauthenticated. No individual HD knockout, native dimer binding, DNA occupancy or receptor-ligand assay is claimed. The current175-residue receptor prediction matches only the beginning of the published359-residue receptor and is excluded as a complete protein example. The CBS6832 proteome metadata and empty FASTA response are inconsistent; neither proves gene absence. Preserve A2-15/A2-6 labels, incomplete ML2241 isolation metadata, clonal/asynchronous progeny sampling and partial synteny assumptions. K. europaea remains genomic inference without observed sex. More native protein-level and chromosome-resolved evidence would refine the mechanism; no NONMECHANISTIC scope or proxy ortholog bypasses the checks.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
