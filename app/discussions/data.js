@@ -19810,15 +19810,17 @@ window.searchData = [
  },
  {
   "discussion_id": "positive-autotropism-provenance-and-mechanism",
-  "prompt": "Verify strain origins, supplements and native signaling mechanisms.",
+  "prompt": "Resolve the signals, downstream ordering and exact stock identities underlying positive autotropism.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "positive autotropism",
   "source_id": "traitmech:000604",
   "source_file": "positive_autotropism.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples await original strain-provenance and NCBI identity checks. The 2024 culture method uses transformed chicory roots; this does not establish engineering of the fungi. Inspect the original supplements and the 1968 full paper before quantitative or strain-level enrichment. No universal ligand/receptor chain is established by these observations. A causal graph requires directly supported native perturbations and taxon-paired protein accessions; NONMECHANISTIC is not a grounding bypass.",
+  "attaches_to": [
+   "causal_graphs#positive_autotropism_eop1_contribution"
+  ],
+  "rationale": "The graph now records a qualified EOP-1 deletion/complementation contribution in Neurospora crassa, with a checked AIM24 family identity, native Q1K6G9 reference and taxonomy bridge. Broader growth defects preclude a selective sensing claim. C-terminal GFP variants retain partial interaction without detectable tip recruitment, so visible oscillation is not established as essential. SO association and phospho-MAK-1 changes do not establish direct biochemical activation, secretion pulses, a ligand/receptor chain or precontact ordering. Preserve the Figure1 SIP-1 caption discrepancy, article-S3/native-S6 table labels, differing growth-assay replication descriptions and imaging-incubation descriptions. The canonical example stays at species level because the wild-type panels do not all resolve to one stock; exact tagged-stock sequences remain unverified. The 1968 full paper and 2024 supplements/movies remain unresolved, and transformed chicory roots do not imply engineered fungi. A 2009 MAK-2 lead remains unselected after failed native retrieval and a PMC access-check response; web discovery is not a new native Methods/figure inspection.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
