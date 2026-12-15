@@ -20687,15 +20687,17 @@ window.searchData = [
  },
  {
   "discussion_id": "thigmotropism-strain-and-mechanism-grounding",
-  "prompt": "Resolve natural strain provenance and protein-level mechanism evidence.",
+  "prompt": "Resolve local contact signaling and additional polarity mechanisms.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "thigmotropism",
   "source_id": "traitmech:000594",
   "source_file": "thigmotropism.yaml",
-  "attaches_to": [],
-  "rationale": "Retain the reported Candida albicans observations as qualified evidence. The inspected strain table includes engineered backgrounds and fluorescent reporters; verify direct measurements in naturally occurring strains and NCBI identities before adding canonical examples. Resolve taxon-paired protein accessions and distinguish channel deletion evidence from inhibitor specificity and proposed localized calcium signals before adding a causal graph. Keep calcineurin's galvanotropic role separate from the reported thigmotropic response. Rsr1-dependent polarity positioning does not make Spitzenkorper position an absolute predictor of growth direction. Inspect remaining full texts and supplements before strengthening these claims; no NONMECHANISTIC graph should bypass missing protein or taxon grounding.",
+  "attaches_to": [
+   "causal_graphs#thigmotropism_channel_regulator_contributions"
+  ],
+  "rationale": "The bounded graph now represents four source-backed genetic contributions, separate Cch1/Mid1 uptake evidence and an explicitly inferred transport-to-turning connection. Current taxon-paired references and a qualified species-level laboratory control example are recorded without inventing natural-isolate status or exact historical alleles. Local mechanical gating, calcium microdomains, Crz1 targets and their order relative to influx remain unresolved. Fig1 uptake is not required by the low-calcium experiment, and calcineurin dependence is not transferred from electrical emergence. Rsr1-associated polarity behavior is source-backed qualitative context, but no ordered channel-to-Rsr1 pathway or absolute Spitzenkorper direction rule is established. Fresh Thomson original figures/supplemental tables and the older papers' full methods remain follow-up; preserve force-unit and sample-count discrepancies.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
