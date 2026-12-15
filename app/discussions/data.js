@@ -20625,15 +20625,17 @@ window.searchData = [
  },
  {
   "discussion_id": "tetrapolar-mating-mechanism-and-readouts",
-  "prompt": "Resolve native mechanisms and unread experiments before extending the graph.",
+  "prompt": "Resolve Sxi1 sequence models, fertility modifiers and remaining source gaps.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "tetrapolar mating system",
   "source_id": "traitmech:000615",
   "source_file": "tetrapolar_mating_system.yaml",
-  "attaches_to": [],
-  "rationale": "Complete the unread Maia full text and Findley tables and supplements before finer mechanistic or strain claims. Distinguish MAT-locus separation, genetic segregation, compatibility, filamentation and fertile sexual progeny. An unsuccessful cross alone does not establish trait absence; source-specific sterility can be relative to particular partners. Resolve native protein accessions and experimentally tested dependencies before causal edges. No NONMECHANISTIC graph is used to bypass protein grounding. Manual full-text matches do not replace the abstract resolver's actual verdict.",
+  "attaches_to": [
+   "causal_graphs#tetrapolar_mating_unlinked_mat_hd_development"
+  ],
+  "rationale": "The new graph connects independently segregating MAT factors to HD-dependent post-fusion development using bounded2012 and2026 primary experiments. Original Findley Figures2/8/9, Tables1-2 and complete TextS1 were checked; the published Xiong main and supplemental figures and strain rows are reused with exact-object verification. Preserve parent-versus-sibling fertility distinctions and the inconsistent F1S2#16 sterile wording; proposed gene conversion, aneuploidy and silencing are not demonstrated causes. The101-residue Sxi1-associated UniProt/RefSeq predictions do not reconcile with the study model labeled residues1-270 and are excluded as functional examples. The660-residue Sxi2 entry is a qualified CBS6039 reference, not an exact sequence for all mutants or descendants. Direct native binding, DNA occupancy and a complete downstream mechanism remain untested here. Maia remains abstract-only; other Findley figures/supplementary tables and raw genotype/FACS/omics analyses remain outside this inspection. No NONMECHANISTIC scope is used to bypass protein grounding.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
