@@ -19276,15 +19276,17 @@ window.searchData = [
  },
  {
   "discussion_id": "ph-tropism-strain-provenance-and-spatial-mechanism",
-  "prompt": "Resolve strain identity and the spatial-sensing mechanism before enrichment.",
+  "prompt": "Resolve local pH sensing, Mpk1 isoform identity and growth-independent PmaA effects.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "pH tropism",
   "source_id": "traitmech:000602",
   "source_file": "ph_tropism.yaml",
-  "attaches_to": [],
-  "rationale": "Fernandes Methods identify Fol4287 (FGSC 9935), whereas Table S1 labels its wild type FGSC 4287. Reconcile the collection label and verify natural provenance and NCBI identity before canonical examples. Yamamoto Table S1 lists engineered backgrounds including TH122. Keep spatial-gradient orientation separate from uniform pH shifts, cytosolic-pH regulation and invasion assays. Kinase perturbations support context-specific contributions, not a universal receptor or a complete spatial-sensing chain. Resolve native, taxon-paired protein accessions and direct causal links before adding a mechanism graph; NONMECHANISTIC is not a grounding bypass.",
+  "attaches_to": [
+   "causal_graphs#ph_tropism_fungal_genetic_contributions"
+  ],
+  "rationale": "The graph now records Mpk1 deletion/complementation and a qualified PmaA repression/derepression contribution in separate fungal branches. The current PmaA reference is supported by reciprocal native gene/product links, complete reference-sequence equality, family identity and taxon metadata; exact SNT128/RH6 construct sequences are not assigned. The native X0BN28 candidate belongs to a different Fusarium strain/form despite an identical 418-residue Fol4287 RefSeq translation, and the locus also has a 312-residue product. No assayed Mpk1 isoform or cross-strain phenotype transfer is inferred. The original Fernandes collection-label discrepancy and Yamamoto summary-abstract conflict remain unresolved. Spatial pH sensing and the local signaling order need direct tests. Uniform-shift MAPK/pHc/lipid results do not establish the spatial mechanism; Fusarium Ypk1 functionality was not successfully tested by the engineered alleles. PmaA growth and acid-intolerance effects require separation from orientation. Microtubule and growth-machinery correlations do not establish the proposed transporter-to-tip causal chain.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
