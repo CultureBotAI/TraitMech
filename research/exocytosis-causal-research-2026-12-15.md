@@ -1,0 +1,11 @@
+# Yeast SNARE assembly, membrane fusion and exocytosis
+
+The six-node graph adds one supported yeast route while retaining the broader microbial phenotype. [Yue et al. (2017)](https://doi.org/10.1038/ncomms14236) connect Sec3-assisted Sso2-Sec9 assembly to reconstituted fusion and separate cellular secretion experiments. The graph labels this cross-assay synthesis and keeps membrane fusion distinct from completed cargo release. Sec9 displaces Sec3 in the tested assembly reaction; a stable Sec3-Sso2-Sec9 complex is not implied.
+
+[Peer et al. (2022)](https://doi.org/10.7554/eLife.82041) provide complementary binding and cellular NPY-mutant evidence. All nine main figures and both strain tables were inspected. The M7 cellular strains have a different mating type and construction history from the controls, M5/M7 also mutate a flanking glutamate, and the authors did not perform an M7 liposome-fusion experiment. Recruitment timing and exclusive mediation through Sec3 remain hypotheses. Supplementary figure pixels and raw gel archives were outside the inspected scope.
+
+The current Sso2 reference P39926 matches all 295 residues displayed in the primary 2017 alignment. It is a qualified molecular reference, not authentication of every experimental stock as S288c. The laboratory canonical example comes separately from the SEC3-positive secretion control and its original strain/plasmid tables. Sec3 stays label-only because compatible interface residues and domain annotations do not establish the required whole-protein identity or exact assay stock.
+
+The three historical definition and boundary excerpts were freshly checked in native PubMed XML. The retained [Paramecium tnd1 study](https://doi.org/10.1016/s0143-4160(98)90030-6) supplies a counterexample to fusion sufficiency; detailed older figure reading remains historical. Native registry checks distinguish fusion from a process definition that already includes release.
+
+The companion manifest records seventeen native source captures, including one reused taxonomy object, eleven exact excerpts, actual library publication states and separate live-check outcomes. Assay, strain, construct, statistical and source-access limits are explicit. This is author self-review.

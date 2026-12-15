@@ -17192,15 +17192,17 @@ window.searchData = [
  },
  {
   "discussion_id": "exocytosis-exemplar-and-mechanism",
-  "prompt": "Resolve natural strain provenance and route-specific mechanisms.",
+  "prompt": "Extend route coverage and resolve remaining experimental and natural-strain scope.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "exocytosis",
   "source_id": "traitmech:000637",
   "source_file": "exocytosis.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples remain unset: the historical Tetrahymena strain needs modern taxonomy and provenance review, the yeast experiment uses conditional sec mutants, and the origin of the Paramecium tnd1 mutant has not been independently checked. Do not infer natural or engineered provenance from a mutant label. The fusion-only mutant is boundary evidence, not a positive secretion exemplar. These studies support phenotype scope across experimental systems, not one conserved protein mechanism. Obtain taxon-paired functional evidence and verified accessions before adding protein examples or a causal graph.",
+  "attaches_to": [
+   "causal_graphs#exocy_yeast_snare_secretion"
+  ],
+  "rationale": "A source-qualified yeast Sec3/Sso2 mechanism and a laboratory secretion reference now support one causal branch. Full 2017 main and supplemental sources, the 2022 follow-up and a current Sso2 sequence reference were assessed. Natural strain provenance for the historical ciliates remains unresolved; the fusion-only tnd1 mutant is still boundary evidence. Other microbial mechanisms and regulated release routes are not inferred from yeast. The graph preserves cross-assay inference, construct/protocol and statistical inconsistencies, partial structural models and distinct experimental backgrounds. The 2022 NPY recruitment model and exclusive Sec3 mediation remain unproven, and no M7 liposome-fusion assay was performed. Sec3 lacks an accepted exact experimental protein example. The historical CBORG budget failures and bounded notice searches are access limitations, not independent scientific sign-off or exhaustive notice clearance. The 2022 table places the M7 cellular strains in MATalpha backgrounds while WT/M5/M6 controls are MATa; these comparisons are not asserted to be otherwise-identical genotypes. Co-IP strain names are HY3447/HY3448 in the table versus NY3447/NY3448 in the caption. The initial text extractor omitted alpha symbols; raw OOXML and rendered tables resolve that extraction defect. M5/M7 include a flanking E8 substitution. All nine follow-up main figures and both strain tables were inspected, but supplemental figure pixels and raw gels were not. Reported binding uncertainties and malformed statistical/normalization descriptions are not converted into exact quantitative graph parameters.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
