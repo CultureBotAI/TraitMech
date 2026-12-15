@@ -15854,15 +15854,17 @@ window.searchData = [
  },
  {
   "discussion_id": "bipolar-mating-mechanism-and-examples",
-  "prompt": "Resolve native mechanisms and taxon authority before adding graphs or examples.",
+  "prompt": "Resolve native alternative mechanisms, Sxi1 sequence models and fertility modifiers.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "bipolar mating system",
   "source_id": "traitmech:000616",
   "source_file": "bipolar_mating_system.yaml",
-  "attaches_to": [],
-  "rationale": "Complete unread source sections and inspect actual figures and supplements before extending mechanistic claims. Loss of mating-type specificity is not absence of receptor genes or loss of every cellular function. Keep native compatibility assays, genetic segregation, heterologous responses and completed fertile reproduction distinct. Resolve NCBI taxon authority and strain scope before canonical examples, and native protein accessions plus tested dependencies before causal edges. No NONMECHANISTIC graph bypasses grounding. Manual full-text checks do not replace the abstract resolver's actual verdict.",
+  "attaches_to": [
+   "causal_graphs#bipolar_mating_engineered_mat_linkage"
+  ],
+  "rationale": "The new graph records a bounded engineered linkage route and separately supported Sxi1/Sxi2 developmental contributions. It explicitly distinguishes parental gene perturbations from relocated intact-pair experiments, marker-only controls, unilateral tripolar crosses, bilateral fusion defects and selected selfing diploids. All six main and seven supplemental figures plus native strain rows were checked. The current CBS6039 Sxi2 reference is qualified; the 101-residue UniProt/RefSeq Sxi1-associated predictions conflict with the study model labeled residues 1-270 and are not accepted as functional Sxi1 examples. Preserve the Table 2 difference between 284 germinated and 279 genotype-column assignments, Figure S5 caption counts of 15/20 versus 15/25 displayed panels, Methods germination-time descriptions, and Results/Methods significance-threshold wording. Direct Sxi binding, DNA occupancy, chromatin causation and raw omics reanalysis remain unresolved or unperformed. The 1994 source remains abstract-only; the 2006 source has bounded current text extraction and historical pixel scope. A source-qualified natural C. disseminatus example is now supported by the 2006 crosses and current NCBI identity, with the Japanese group excluded and exact historical-voucher reassignment under the 2024 taxonomic study unresolved. This phenotype example is independent of the engineered Cryptococcus mechanism. Alternative specificity-loss mechanisms still require their own source checks; no canonical bipolar C. amylolentus example is added.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
