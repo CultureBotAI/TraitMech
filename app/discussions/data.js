@@ -17695,15 +17695,17 @@ window.searchData = [
  },
  {
   "discussion_id": "heterokaryon-incompatibility-mechanism-provenance",
-  "prompt": "Read experimental details and resolve strain and protein anchors before enrichment.",
+  "prompt": "Resolve additional incompatibility systems and the native membrane-to-death bridge.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "heterokaryon incompatibility",
   "source_id": "traitmech:000606",
   "source_file": "heterokaryon_incompatibility.yaml",
-  "attaches_to": [],
-  "rationale": "Three primary abstracts support the phenotype and its boundary; full texts, figures and supplements remain unread. Separate natural pairing observations from transformants, forced heterokaryons and partial-diploid models when assessing canonical examples. Verify original strain provenance and current NCBI identities before adding taxon rows. Protein accessions, taxon pairing and native perturbation/rescue details must be checked before a causal graph is added. Transcript changes and TUNEL-positive nuclei are readouts, not proof of ROS necessity or canonical apoptosis. Do not use NONMECHANISTIC to hide unresolved protein mechanisms.",
+  "attaches_to": [
+   "causal_graphs#heterokaryon_incompatibility_het_s_membrane"
+  ],
+  "rationale": "A bounded Podospora HET-s/HET-S graph now combines original reconstituted-membrane and structural experiments, selected native fungal images, engineered-yeast comparisons, current sequence references and qualified natural-isolate provenance. The membrane-to-death edge is an explicit mechanistic inference; native pore structure, selective membrane rescue, oligomer stoichiometry and all other fungal incompatibility systems remain unresolved. Greenwald2010 supplemental mutant tables were inaccessible. The three earlier root citations remain abstract-only historical evidence and were not freshly reassessed. Preserve the distinction between barrage, postfusion restriction, sexual spore killing and nonspecific death; no universal ROS or canonical-apoptosis dependency is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

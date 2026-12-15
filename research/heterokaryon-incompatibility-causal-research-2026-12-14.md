@@ -1,0 +1,13 @@
+# Prion-triggered HET-S incompatibility
+
+[Seuring et al. (2012)](https://doi.org/10.1371/journal.pbio.1001451) support a conditional mechanism in which the HET-s amyloid template activates HET-S membrane activity. Original NMR, lipid-vesicle and variant experiments distinguish membrane binding from permeabilization. All eight main figures and seven supplemental pages were inspected, including the complete protein alignment.
+
+[Mathur et al. (2012)](https://doi.org/10.1128/MCB.06125-11) link peripheral HET-S to vital-dye uptake in fungal fusion compartments and test prion-state and mutant dependence in engineered yeast. Original Figures 7 and 9 were viewed. The five-node graph marks the membrane-to-death step as a mechanistic inference joining these complementary experiments. It does not assert selective membrane-rescue evidence, an established native pore structure or stoichiometry, or toxicity of visible mixed aggregates. Compartment counts are not treated as independent biological replicates.
+
+[Greenwald et al. (2010)](https://doi.org/10.1016/j.molcel.2010.05.019) provide additional fungal PFD and domain-overlap perturbation context. All native author-manuscript text and original Figure 5 were read. The supplemental mutation tables were inaccessible, so their counts and detailed scoring are not imported. The overlap-uncoupling construct duplicates overlap residues and adds a linker; it is not a simple deletion. Dimer-function evidence remains indirect.
+
+Reviewed B2ACC7 matches all 289 residues of the published HET-S alignment. Reviewed Q03689 matches the tested HET-s 218–289 prion segment but differs at residue 70 outside that segment. These references, natural isolates, transformed fungi and heterologous expression hosts remain distinct. Generic protein nodes use explicit reviewed labels; domain annotations and instance accessions are not substituted for whole protein/conformation identities.
+
+[Debets et al. (2012)](https://doi.org/10.1073/pnas.1205333109) supply qualified natural-isolate provenance and conditional phenotype context through selected official PMC text. Native NCBI taxonomy resolves the current species identifier 2587412 and the older 5145 alias. No uniform phenotype or frequency is assigned to every field isolate; an allele-count discrepancy is retained.
+
+The companion manifest records thirteen selected objects, twelve native and one derived, with hashes, inspection limits and actual library publication states. Failed download gates and non-OA error responses were rejected as evidence. The definition, hierarchy, PROPOSED status and three historical abstract-based root citations remain unchanged. The graph is a representative Podospora mechanism and this review is author self-review.
