@@ -16101,15 +16101,17 @@ window.searchData = [
  },
  {
   "discussion_id": "cell-body-contraction-mechanism-and-provenance",
-  "prompt": "Resolve study-isolate and protein identities before adding canonical examples or a mechanistic graph.",
+  "prompt": "Resolve native force generation, exact assay-stock sequences and remaining body-contraction routes.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "cell-body contraction",
   "source_id": "traitmech:000728",
   "source_file": "cell_body_contraction.yaml",
-  "attaches_to": [],
-  "rationale": "Keep study-named cultures as qualified evidence pending exact isolate/current-taxonomy correspondence. No canonical taxa, protein accessions or causal graph are asserted. Zhang's localization, RNAi and structural models support source-bounded mechanistic hypotheses, not a common protein mechanism inferred from sequence features. Category-E twisted cells were rare; other abnormal forms also occurred in controls. Figure 9's calcium-storage and energy-coupling scheme is not wholly demonstrated. A protein graph needs authority-checked taxon-paired accessions and edge-specific perturbation evidence; its omission does not claim that mechanisms are unknown. Do not generalize ATP independence or calcium concentrations to the whole class. Floyd's five traces have unresolved organism-level replication. Katoh's full Methods were not accessed. The verification sidecar retains actual sections, hashes, source-status checks and native verdicts; bounded notice checks are not comprehensive clearance.",
+  "attaches_to": [
+   "causal_graphs#bodycon_stentor_protein_contributions"
+  ],
+  "rationale": "A bounded Stentor graph now records Sfi1 and centrin3 genetic contributions with current taxon-paired reference proteins and a qualified laboratory example. Reference sequences belong to WM001, not an authenticated sequence of Carolina stock 131598. Original final-paper figure pixels and supplemental controls were unavailable; cross-RNAi and antibody limitations remain as reported in the manuscript. No mediation from cortical redistribution to contraction, direct calcium-to-protein force mechanism, protein sufficiency or recovery pathway is asserted. The Spirostomum studies retain their distinct stocks, rare selected RNAi phenotype, engineered constructs, nested sampling, prediction-versus-experiment boundaries and panel/vector/epitope inconsistencies. The bounded UniProt queries did not establish exact Spirostomum centrin/Sfi1 examples; tubulin fragments are not substitutes. Floyd event-level replication and Katoh full-method/strain provenance remain unresolved. Additional source-specific mechanisms can be added without narrowing the broad phenotype.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
