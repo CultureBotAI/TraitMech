@@ -14406,7 +14406,7 @@ window.searchData = [
  },
  {
   "discussion_id": "aerotropism-controls-and-native-mechanism",
-  "prompt": "Resolve gradient controls, strain provenance and native causal mechanisms.",
+  "prompt": "Resolve oxygen-gradient controls and a directly supported native molecular mechanism.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -14414,10 +14414,13 @@ window.searchData = [
   "source_id": "traitmech:000601",
   "source_file": "aerotropism.yaml",
   "attaches_to": [],
-  "rationale": "Unverified research leads: Aoki et al. (1998), DOI:10.1007/BF02464003, and Carlile and Tew (1988), DOI:10.1016/S0007-1536(88)80071-8. Crossref and Elsevier API retrievals confirmed metadata only; publisher retrieval returned 403. Search-index-limited summaries suggest positive Candida hyphal reorientation and negative aerotropism in Phytophthora germ tubes, respectively. Original wording, full text, figures and controls remain unverified. These are research leads, not definition authority or counted trait evidence (#1680, #1681). Inspect the older full texts and orientation readouts, and discriminate tip reorientation from preferential growth or survival in oxygen-rich regions. Resolve natural strain provenance and NCBI identity before canonical examples. The current evidence does not establish a universal oxygen sensor or a taxon-independent protein mechanism. Do not transfer pheromone chemotropism or aerotaxis mechanisms without direct evidence. Defer causal graphs until native causal evidence and taxon-paired protein accessions support them; NONMECHANISTIC is not a grounding bypass.",
+  "rationale": "Current original-PDF inspection resolves the Aoki1998 access gap and adds Robinson1973 primary observations. They support oxygen-associated directed hyphal or germ-tube growth with the stated controls and limitations. The unequal-respiration/apical-vesicle explanation remains a hypothesis; neither paper establishes a selective oxygen-sensing protein, measured vesicle asymmetry or a causal protein-to-direction chain. Growth dependence, germination, initial emergence and later tip turning must remain distinct. Brand2012 review wording about Rsr1 cannot substitute for an oxygen-specific primary assay; the cited Brand2008 full-text routes failed, so its complete experimental scope remains unchecked. Carlile and Tew1988 DOI10.1016/S0007-1536(88)80071-8 and the Tayagui2023 microfluidic-conference report DOI10.1109/MEMS49605.2023.10052442 remain unread leads, not counted trait or mechanism evidence. Negative aerotropism is not newly verified. No exact organism/protein accession is assigned to K or the unaccessioned Geotrichum preparation. Identify selective directional perturbations with growth controls and taxon-paired protein evidence before adding a mechanistic graph; do not import aerotaxis, touch, electric-field or pheromone pathways. This is an unresolved evidence gap, not proof that a molecular mechanism cannot be found.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1007/BF02464003",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/aerotropism.html#aerotropism-controls-and-native-mechanism"
  },
