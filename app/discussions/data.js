@@ -15405,15 +15405,17 @@ window.searchData = [
  },
  {
   "discussion_id": "bacterial-polar-flagellar-ejection-mechanism",
-  "prompt": "Keep organismal ejection separate from universal molecular and sequence claims.",
+  "prompt": "Resolve the downstream developmental release machinery and other ejection pathways.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "bacterial polar flagellar ejection",
   "source_id": "traitmech:000732",
   "source_file": "bacterial_polar_flagellar_ejection.yaml",
-  "attaches_to": [],
-  "rationale": "The 2026 structures assign closure to FlgI conformational changes in V. cholerae; the 2019 interpretation of an unidentified added plug is not imposed as a universal mechanism. Assembly defects in gate-deletion mutants do not by themselves demonstrate failure of ejection. Cryo-ET states are not a longitudinal trajectory of the same motor. A protein-resolved causal graph needs taxon-paired authority-checked accessions and edge-specific evidence. Gene, motif and domain presence alone do not establish this organism-level phenotype. Mechanisms are deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#polar_flagellar_ejection_pled_development"
+  ],
+  "rationale": "The bounded PleD graph now separates direct protein perturbation, purified cyclase output, an explicit inferred c-di-GMP-to-release bridge and phenotype realization. The downstream receptor and basal release machinery remain unresolved. FliF turnover is not a demonstrated prerequisite, and FlgI closure is downstream with assembly-confounded mutants. Nutrient-induced pathways in other taxa are not generalized from this developmental system. Static cryo-ET, motility, daughter-cell dilution and stalk percentages remain distinct from measured release. No native exact construct sequence, universal cleavage site or exhaustive literature coverage is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -15422,7 +15424,7 @@ window.searchData = [
  },
  {
   "discussion_id": "bacterial-polar-flagellar-ejection-provenance",
-  "prompt": "Resolve assay-specific strain provenance before asserting canonical taxa.",
+  "prompt": "Retain assay-specific provenance limits for additional taxa and structures.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -15430,7 +15432,7 @@ window.searchData = [
   "source_id": "traitmech:000732",
   "source_file": "bacterial_polar_flagellar_ejection.yaml",
   "attaches_to": [],
-  "rationale": "Source organism names remain qualified observations, not independently resolved canonical taxon assertions. Engineered structural samples and source-designated wild-type nutrient assays must not be conflated. MED metadata and accessible publisher text were checked; unavailable publisher or PubMed pages are access limits, not evidence that no notice exists. This is not comprehensive correction/retraction clearance, raw-data reanalysis, independent replication, paid research or human sign-off.",
+  "rationale": "NA1000 is now a qualified, independently taxon-checked laboratory exemplar from Aldridge1999, with B8GZM2 as a current primary-source-backed PleD reference. The exemplar is a laboratory developmental phenotype, not a claim about an unmodified field isolate. CB15, NA1000, engineered strains and tagged recombinant proteins remain distinct. Current B8GZM2/Q9A5I5 sequence equality does not identify the original cloning template. Kaplan2021 supplementary Methods were inaccessible via PMC, Europe PMC and Caltech; wild-type/CapF sample composition is unresolved. Other papers retain assay-specific strain/assembly confounds. Bounded notice searches do not establish absence of corrections or retractions. This is author self-review, not independent replication or human sign-off.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
