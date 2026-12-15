@@ -18442,15 +18442,17 @@ window.searchData = [
  },
  {
   "discussion_id": "mating-type-switching-examples-and-mechanism",
-  "prompt": "Ground native switching mechanisms and natural strain examples before expanding the record.",
+  "prompt": "Resolve active HO identity, precise Rad52 action and additional native switching routes.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "mating-type switching",
   "source_id": "traitmech:000611",
   "source_file": "mating_type_switching.yaml",
-  "attaches_to": [],
-  "rationale": "Complete uninspected primary experiments and supplements, verify natural strain provenance and resolve active taxonomy before adding canonical examples. Distinguish sequence rearrangement, expressed mating identity, compatibility and completed sexual reproduction; no one readout establishes all the others. An engineered perturbation supports its specific experimental dependency, not a universal native mechanism. Resolve native protein accessions and source-bounded causal claims before adding a graph; do not use NONMECHANISTIC to bypass unresolved grounding. Keep actual abstract-verifier outcomes distinct from manual full-text checks. Source figure/Results evidence takes precedence over the conflicting repeat label noted in the evidence.",
+  "attaches_to": [
+   "causal_graphs#matswitch_ho_rad52_donor_repair"
+  ],
+  "rationale": "The new graph represents a qualified yeast MAT-repair mechanism with a natural-lineage ANE example. The source experiments have distinct strains and readouts: physical DNA intermediates, gene disruption, spore-clone viability, colony MAT PCR and sporulation. Current Rad52 is a strain-lineage reference; historical sequences and expressed isoforms remain unauthenticated. Inactive S288c P09932 is excluded as functional HO. The 1990 experiment cannot distinguish Rad52-mediated strand invasion from initiation of synthesis, and final repair resolution remains incompletely observed. ANE phenotype does not establish its exact active HO allele. Preserve the filamentous-fungal repeat-label conflict and incomplete S. pombe full-text access. Additional protein-specific and native-lineage work can refine this graph and add genuinely distinct fungal routes.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
