@@ -17322,15 +17322,17 @@ window.searchData = [
  },
  {
   "discussion_id": "galvanotropism-stage-and-mechanism-grounding",
-  "prompt": "Resolve natural-strain evidence and distinguish emergence from maintenance.",
+  "prompt": "Resolve downstream electrical-polarity ordering and additional strain-specific mechanisms.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "galvanotropism",
   "source_id": "traitmech:000595",
   "source_file": "galvanotropism.yaml",
-  "attaches_to": [],
-  "rationale": "The full fungal study distinguishes establishment of cathodal growth from maintenance of tip orientation. Do not turn its aggregate abstract claim into a requirement for calcium influx at every stage. Its supplemental Table S1 and methods identify an engineered CAI4/CIp10 control and mutant or complemented derivatives; a wild-type label alone does not establish natural provenance. Inspect the older studies' full methods and resolve natural strains with NCBI identities before adding canonical examples. Resolve taxon-paired protein accessions and stage-specific causal claims before adding a mechanism graph. Do not transfer fungal channel dependence to bacteria or adopt the 1994 paper's historical actin-absence premise. A NONMECHANISTIC graph must not bypass missing protein grounding.",
+  "attaches_to": [
+   "causal_graphs#galvanotropism_cch1_polarity_establishment"
+  ],
+  "rationale": "The bounded Cch1 graph now separates direct emergence perturbation, bulk calcium-uptake evidence, an explicit inferred transport-to-polarity connection and phenotype realization. The study does not directly measure local channel opening or calcium microdomains. Calcineurin and Crz1 have source-backed perturbation effects, but the paper leaves their ordering relative to transport unresolved; these additional branches are not assigned speculative edges. Later cathodal orientation can recover despite CCH1 loss. MID1/FIG1 touch-response requirements do not transfer to electrical emergence, and fungal Cch1 is not generalized to bacterial anodal growth. CAI4/CIp10 and its engineered derivatives are qualified laboratory backgrounds; a current SC5314 protein reference does not identify every experimental stock sequence. No exact NCBI strain identity was established for the control stock, so it is not silently relabeled as a canonical SC5314 exemplar. Additional source-backed qualitative laboratory examples need appropriate taxon identity, rather than an unconditional natural-isolate requirement. A species-level Candida albicans example now records the documented laboratory control without assigning an unverified strain identifier.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
