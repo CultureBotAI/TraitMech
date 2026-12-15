@@ -1,0 +1,9 @@
+# Tripolar mating: supported crosses and an unresolved example requirement
+
+[Hsueh et al. (2008)](https://doi.org/10.1128/EC.00271-08) and [Xiong et al. (2026)](https://doi.org/10.1128/mbio.00059-26) support engineered tripolar crosses. A partner carrying a fused mating-type region crosses with a compatible partner retaining separate P/R and HD regions. The experiments support a bounded mechanism, while the natural parental organisms retain different mating-system identities.
+
+The remaining acceptance gap concerns how to represent an archetypal example for this cross-level phenotype. The current canonical-example contract describes an organism, and the graph audit requires a cited canonical taxon. Adding a parental species as a background proxy would conceal the difference. A suitable exemplar or an explicit maintained model for engineered crosses is needed before accepting the graph. Bounded searches did not establish a natural example; they do not establish that none exists.
+
+The current 2008 source is a partial derived article-text extraction. Failed native endpoints, abstract-only XML and a browser challenge are retained as access limitations, not article evidence. Earlier original-figure checks remain historical. The 2026 native article and archive are exact reused objects; original Figures 2 and 4 were viewed again alongside relevant result, method and strain context. Selected descendants, basidium grouping, variable self-fertility and differences between unilateral crosses, bilateral fusion defects and diploid selfing remain explicit.
+
+Both existing excerpts match retained source text. The live abstract check returned NOT_IN_ABSTRACT for both, which does not replace the separate full-text matches. The companion manifest records the exact source objects and actual publication states. No graph or natural-example proxy is added, and this partial author review does not count as completed graph coverage.

@@ -20801,7 +20801,7 @@ window.searchData = [
  },
  {
   "discussion_id": "tripolar-mating-evidence-and-mechanism",
-  "prompt": "Resolve natural examples and source-bounded mechanisms before extension.",
+  "prompt": "Resolve an archetypal example for a cross-level phenotype before graph acceptance.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -20809,7 +20809,7 @@ window.searchData = [
   "source_id": "traitmech:000618",
   "source_file": "tripolar_mating_system.yaml",
   "attaches_to": [],
-  "rationale": "Both primary studies use engineered partners, so no natural canonical taxon is inferred. Keep genotype, filamentation, spore germination, meiotic segregation and subsequent mating ability separate. The two studies report different self-fertility outcomes for progeny carrying compatible homeodomain determinants; retain strain background and copy-number context rather than generalize sterility. Inspect unread figures, supplements and source sections before more detailed claims or quantitative rates. Resolve native protein accessions and experimentally tested dependencies before causal edges; no NONMECHANISTIC graph bypasses grounding. Manual full-text snippet matches remain distinct from the abstract resolver's actual verdicts.",
+  "rationale": "The inspected studies support engineered tripolar crosses and a bounded MAT-organization/HD-development mechanism. Their natural parental organisms do not archetypally exhibit the tripolar state. No natural archetypal example has been established by the bounded searches; this does not prove absence in nature. The current CanonicalExample schema describes an archetypal organism, and mechanistic graph coverage requires a cited canonical taxon. Adding a parental species merely as a background taxon would conceal this cross-level distinction. Resolve eligible exemplar evidence or an explicit maintained model for engineered cross examples before accepting the graph; do not weaken coverage checks or use NONMECHANISTIC to bypass them. This is an unresolved exemplar/modeling requirement, not a claim that the experimentally supported mechanism is unknown. Native2026 genotype controls, strains and figures have now been inspected;2008 current access remains derived partial text, with earlier image checks explicitly historical. Preserve strain/copy-number context, different progeny self-fertility outcomes, selected basidium sampling and distinct fusion, filamentation, spore germination and meiotic readouts. Physical HD binding and chromatin explanations are not established by prediction or expression changes.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
