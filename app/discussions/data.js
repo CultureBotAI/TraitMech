@@ -16182,15 +16182,17 @@ window.searchData = [
  },
  {
   "discussion_id": "cellular-rejuvenation-mechanism-and-example-limits",
-  "prompt": "Resolve strain provenance and endpoint-specific mechanisms before adding examples or causal edges.",
+  "prompt": "Resolve exact experimental proteins, ER cargo and additional functional rejuvenation routes.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "functional cellular rejuvenation",
   "source_id": "traitmech:000710",
   "source_file": "cellular_rejuvenation.yaml",
-  "attaches_to": [],
-  "rationale": "This is a reusable physiological outcome, not a gene, protein, sequence feature or intervention. No canonical example or protein-resolved graph is asserted pending strain provenance and mechanistic review. Bacterial model-derived damage and fluorescent aggregates are not direct proof of a universal rejuvenation chemistry. Studies need not share a mechanism. The 2011 PDF/metadata byte mismatch is retained, not explained away by its added cover. MED/Crossref notice fields and accessible primary pages were checked on 2026-10-12; incomplete publisher access prevents an exhaustive notice-absence claim. Ignored/hidden local and pending-source searches plus pinned and current released METPO found no exact term in the inspected scope. No ontology upgrade or discovery-exhaustion claim follows.",
+  "attaches_to": [
+   "causal_graphs#rejuv_er_phagy_gamete_reset"
+  ],
+  "rationale": "The new graph represents a source-qualified yeast ER-phagy contribution to gamete division-potential resetting. The complete assayed SK1 receptor sequences and specific ER damage responsible for the lifespan effect remain unresolved. Q99325 is a qualified S288c molecular-role reference, not the assayed rescue allele. The 2026 strain table duplicates yUB49061 for ER-reporter control and mutant, its PMA2 plasmid marker differs from the strain table, and its mean/median summary wording is inconsistent; these discrepancies are retained. No canonical natural-isolate example is added from engineered assay controls. Other bacterial, ciliate and same-cell recovery routes remain distinct. Four earlier root sources are preserved without fresh reacquisition, while the 2011 manuscript and 2026 sources receive the stated checks. The 2011 PDF/metadata discrepancy and unavailable supplement remain unresolved. Bounded notice searches and historical CBORG budget failures are not exhaustive clearance or independent sign-off. The complete 2021 strain workbook does not list strain 14554, which the 2026 supplement attributes to that study; this bounded cross-source discrepancy remains unresolved. Original 2021 Figures 5-7/S5-S7 and all 80 strain rows were checked, while movies, source-blot PDFs and Tables S2-S4 were not inspected. A separately cited reference-model example is limited to the source-designated wild-type A702/W303 gamete-reset assay in Unal 2011. It does not claim natural-isolate provenance, exact genotype or the same mechanistic perturbation in that background.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
