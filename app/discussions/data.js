@@ -18695,15 +18695,17 @@ window.searchData = [
  },
  {
   "discussion_id": "negative-autotropism-provenance-and-mechanism",
-  "prompt": "Resolve natural strain provenance and causal signals before enrichment.",
+  "prompt": "Resolve the avoidance signal, Tmk1 identity and growth-independent regulatory order.",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "negative autotropism",
   "source_id": "traitmech:000603",
   "source_file": "negative_autotropism.yaml",
-  "attaches_to": [],
-  "rationale": "Canonical examples are deferred until the original strain sources and NCBI identities are verified. The 1968 full paper remains unread; the 2025 Methods refer strain culture details to earlier studies and include a ro-1 mutant whose origin has not been verified here. Mutation alone does not establish genetic engineering or natural provenance. Inspect the original imaging datasets and movies before quantitative prevalence claims. Spatial constraints, directional memory and local resource gradients remain competing contributors. Neither paper establishes a universal signal/receptor chain. Resolve direct native perturbation evidence and taxon-paired protein accessions before a causal graph; NONMECHANISTIC is not a grounding bypass.",
+  "attaches_to": [
+   "causal_graphs#negative_autotropism_ste12_tmk1_contributions"
+  ],
+  "rationale": "The graph now records separate Ste12 and Tmk1 contributions from the primary Trichoderma study, with original avoidance images and Ste12 genotype controls. The Ste12 family/current IMI 206040 reference and species lineage are checked, while the experimental P1/ATCC 74058 stock remains distinct. Tmk1 retains a reviewed protein label without an exact accession or newly inspected knockout-construction source. Shared mutant phenotypes and Figure 9 are a regulatory model, not direct phosphorylation or epistasis evidence. Altered branching, reduced fusion/network connectivity and nutrient transport remain possible mediators; Tmk1 also has broader growth defects. Preserve the source 5141-kb prose versus5141-bp genotype-label discrepancy and the differing GABA Results/Discussion statements. The InterPro family description is AI-generated and unchecked, so it does not supply mechanism evidence. Legacy ro-1 origins, original prior microfluidic datasets, current movies and the 1968 full paper remain unresolved. Neither inhibitory cues nor local oxygen depletion establishes a universal receptor mechanism.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
