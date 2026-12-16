@@ -15841,15 +15841,17 @@ window.searchData = [
  },
  {
   "discussion_id": "biomineralization-exemplars-and-mechanisms",
-  "prompt": "Resolve assay-specific exemplars and distinct mineral-forming mechanisms.",
+  "prompt": "Resolve additional mineral-specific mechanisms and Sin1 molecular partners.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "biomineralization",
   "source_id": "traitmech:000690",
   "source_file": "biomineralization.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical examples are assigned before strain provenance and current taxonomy are reconciled with the original assays. A community precipitation assay cannot be assigned wholesale to each community member. Substrate, medium, mineral phase, location and life stage qualify observations. No universal benefit, growth dependence, genetic control, obligatory enzyme or shared protein pathway follows from this umbrella. Separate controlled deposition from metabolically induced precipitation and organic-matrix effects when adding mechanisms. Functional evidence and taxon-paired accessions are required for protein edges; sequence features or mineral co-localization alone are insufficient. Mechanism is deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#biomineral_sin1_silica_deposition"
+  ],
+  "rationale": "One representative Sin1 contribution to silica deposition now has an assay-qualified diatom example and a source-paired protein reference. Substantial mineral formation persists in the three knockout lines, and the cell-free Sin1/polyamine mixture does not establish an obligatory intracellular intermediate. Native partners, cross-link chemistry, exact proteolysis, release route and compensatory pathways remain unresolved. Other controlled, induced and organic-matrix-mediated mineral-forming modes need their own primary evidence. A community precipitation result cannot be assigned wholesale to every member. Substrate, medium, mineral phase, location and life stage qualify each observation. No universal benefit, growth dependence, obligatory enzyme or common pathway follows from the umbrella. Broader coverage and the scope of any transferable mechanism remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
