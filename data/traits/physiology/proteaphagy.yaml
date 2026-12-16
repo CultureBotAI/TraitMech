@@ -10,43 +10,34 @@ parent_traits:
 - traitmech:000638
 evidence:
 - reference: DOI:10.1074/jbc.M115.699124
-  snippet: Here we show that in yeast, upon nitrogen starvation, proteasomes are targeted
-    for vacuolar degradation through autophagy.
-  notes: PMID:26670610, PMC4751371. Scientific abstract directly read in DOI-matched
-    Europe PMC metadata and XML. Yeast-strain and immunoblot Methods, autophagy-dependence
-    and core/regulatory-particle Results, Table 1 and relevant captions were read.
-    Saccharomyces cerevisiae reporter processing and vacuolar localization support
-    degradation; native gels address incorporation into complexes. The core and regulatory
-    particles can be targeted separately, with different Ubp3 dependence; intact 26S
-    uptake is not required by the definition. Figure 6D's caption conflicts with its
-    title and body concerning Rpn10, so no Rpn10 requirement is curated. Actual figures,
-    supplements and independent natural-strain provenance were not inspected.
+  snippet: removal of proteasomes upon nitrogen starvation
+  notes: Waite et al., PMID 26670610, PMC4751371. Scientific abstract, strain table
+    and selected Results and Methods checked against the original JATS. Original Figures
+    1–3 and 6D were inspected. Free GFP remains visible in the RPN10 deletion lanes,
+    despite a conflicting caption sentence. The 2020 follow-up revises the strong
+    inference about Ubp3 and shows reporter sensitivity. No dependency on those proteins
+    is asserted. The graph follows the Rpn1 regulatory-particle reporter, with separate
+    evidence of localization and cleavage.
 - reference: DOI:10.1016/j.celrep.2016.07.015
   snippet: Here, we define two proteaphagy routes in yeast that respond to either
     nitrogen starvation or particle inactivation.
-  notes: 'PMID:27477278. Scientific abstract directly read in Europe PMC with matching
-    DOI. The yeast study distinguishes starvation from quality-control turnover of
-    inactive proteasomes; Cue5 and Hsp42 support the latter route, not a universal
-    microbial gene inventory. Correction DOI:10.1016/j.celrep.2022.110552 (PMID:35294886)
-    is linked by the source metadata. Its text was directly read at https://profiles.wustl.edu/en/publications/erratum-autophagic-turnover-of-inactive-26s-proteasomes-in-yeast-/:
-    a duplicated anti-histone H3 control blot in Figure S3 was replaced; the authors
-    state their conclusions are unchanged. The corrected figure, original full Methods,
-    actual figures and strain provenance were not inspected. The correction is not
-    independent trait evidence.'
+  notes: PMID 27477278. The PubMed abstract distinguishes nitrogen starvation and
+    particle inactivation. Cue5 and Hsp42 are discussed for inactive particles. The
+    PubMed records link the original article and the erratum in both directions (PMID
+    35294886, DOI 10.1016/j.celrep.2022.110552). The published correction notice describes
+    replacement of a duplicated anti-histone H3 control in Figure S3. The PubMed erratum
+    entry contains metadata only. This review did not inspect the corrected panel
+    or original full study. No graph edge relies on that panel or assigns either protein
+    to the starvation route.
 - reference: DOI:10.1016/j.jbc.2021.101494
-  snippet: Indeed, we found that several conditions that activated general autophagy
-    did not induce proteaphagy, further distinguishing proteaphagy from general autophagy.
-  notes: PMID:34919962, PMC8732087. Scientific abstract directly read in DOI-matched
-    Europe PMC metadata and XML; Results sec1.1-sec1.3, Discussion sec2 and Methods
-    sec3.1-sec3.4 were read. Proteasome GFP processing, native gels and vacuolar microscopy
-    distinguish cargo turnover from general autophagy. In sec1.3, ATG11 deletion abolishes
-    residual nitrogen-starvation turnover in an ATG17 deletion background, not all
-    proteaphagy in every condition. Rapamycin yields no detected difference in the
-    ATG11 single deletion, with a stated detection-limit caveat. Thus the later result
-    does not establish a blanket contradiction of the 2016 single-deletion result.
-    Methods identify W303-derived SUB61/SUB62 reporter and deletion strains. Captions
-    were read; actual figures, supplements and independent strain provenance were
-    not inspected.
+  snippet: several conditions that activated general autophagy did not induce proteaphagy
+  notes: PMID 34919962, PMC8732087. The original abstract, Methods and selected body
+    sections including Figure 4 text distinguish specific cargo turnover from general
+    autophagy. Under nitrogen starvation a second deletion of ATG11 removed residual
+    Rpn1 processing in the ATG17 deletion. Single deletions and rapamycin give different
+    comparisons. The authors discuss a scaffold role and leave receptor recognition
+    open. No universal ATG11 requirement is inferred. Figure pixels and supplements
+    were outside this reading.
 discussions:
 - discussion_id: proteaphagy-cargo-scope-and-go
   prompt: Review proteasome-cargo scope and qualified GO alignment.
@@ -66,23 +57,22 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-06'
 - discussion_id: proteaphagy-context-exemplars-and-mechanisms
-  prompt: Resolve route-specific mechanisms, figures and natural exemplars.
+  prompt: Resolve cargo recognition, tag effects, alternative triggers and experimental
+    strain provenance.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: Keep starvation and inactive-particle quality-control routes distinct.
-    The later ATG11 result concerns residual turnover in an ATG17 deletion background;
-    neither an abstract's general wording nor a single deletion establishes universal
-    necessity. Do not turn reduced efficiency, a detection limit or partial turnover
-    into complete absence. Resolve the 2016 Figure 6D Rpn10 caption/body discrepancy
-    and inspect the corrected Figure S3 associated with DOI:10.1016/j.celrep.2022.110552
-    before relying on those panels. Canonical examples remain unset pending independent
-    natural-strain provenance. The microbial cell performing degradation carries the
-    phenotype, not a bacterium eliciting an animal host response. Native taxon-paired
-    protein accessions and functional evidence are required before a causal graph
-    is added; ATG presence, puncta or loss of total proteasome abundance alone is
-    not proof of autophagic flux.
+  rationale: The representative graph addresses one nitrogen-starvation route using
+    a regulatory-particle reporter. The exact status of untagged complexes during
+    transit and their recognition mechanism remain unresolved. The 2020 follow-up
+    documents beta5-tag effects. Figure 1c lane labels and legend disagree about time.
+    The 2016 Rpn10 caption and the corrected Figure S3 from the separate inactive-particle
+    study remain outside the supported pathway. Further evidence is needed for quality-control
+    turnover, additional lineages and natural exemplars. The S288c protein example
+    does not identify the assayed stock.
   posed_by: codex
   posed_date: '2026-10-06'
+  attaches_to:
+  - causal_graphs#atg7_regulatory_particle_turnover
 curation_history:
 - timestamp: '2026-10-06T15:30:25Z'
   curator: codex
@@ -94,3 +84,144 @@ curation_history:
     corrected parent context from v520. Deferred unverified exemplars, mappings and
     protein graphs.
   llm_assisted: true
+- timestamp: '2026-12-16T11:21:14Z'
+  curator: codex
+  action: ADD_ATG7_PROTEAPHAGY_GRAPH
+  changes: Connect Atg7 to delivery of regulatory-particle cargo and distinguish reporter
+    turnover from direct receptor recognition. Preserve the nutritional and strain
+    context. Include the correction record and verify eight excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: atg7_regulatory_particle_turnover
+  title: Atg7 participates in starvation-induced turnover of proteasome regulatory
+    particles
+  description: Yeast genetic and reporter measurements distinguish vacuolar delivery
+    from degradation of proteasome cargo.
+  scope_status: MECHANISTIC
+  scope_notes: The graph describes Saccharomyces cerevisiae regulatory-particle turnover
+    under nitrogen starvation in the reported metabolic context. Concurrent glucose
+    deprivation gave a different outcome. Cargo delivery and degradation are distinguished
+    using microscopy and reporter processing. Neither assay alone identifies every
+    step. Atg7 is a shared autophagy factor. Its genetic involvement does not demonstrate
+    a cargo receptor, exclusive route, or direct action on the proteasome. The studies
+    distinguish reporter context, core particles and inactive-particle turnover. This
+    route does not require the beta5-GFP interpretation, a specific Ubp3 or Rpn10
+    requirement, or the corrected Figure S3 of the separate Cell Reports article.
+  nodes:
+  - node_id: atg7_protein
+    label: ubiquitin-like modifier-activating enzyme Atg7
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR006285
+    gene_symbols:
+    - ATG7
+    description: Atg7 family protein involved in autophagy. The experiment tests its
+      participation in a particular starvation response. It does not identify a proteasome
+      receptor.
+    protein_examples:
+    - uniprot_id: UniProtKB:P38862
+      protein_label: Ubiquitin-like modifier-activating enzyme ATG7
+      gene_symbol: ATG7
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 203
+      sequence_version: 1
+      proteome_id: UP000002311
+      role: S288c reference protein (assembly GCA_000146045.2) for ATG7 (YHR171W).
+        The genetic test concerns the corresponding locus in a SUB61-derived reporter
+        background. The reference represents the gene product without asserting an
+        identical allele in the experimental stocks.
+      evidence:
+      - reference: DOI:10.1074/jbc.M115.699124
+        snippet: deleted the ATG7 gene
+        notes: Waite et al., Results, Table 1 and Figure 3A–B, identify the disruption
+          and Rpn1 reporter comparisons. Native UniProtKB P38862 identifies the 630-residue
+          S288c protein and InterPro IPR006285 family. The paper supplies cargo-specific
+          genetic evidence. General ubiquitin-like conjugation activity cannot establish
+          cargo recognition.
+  - node_id: rp_vacuolar_delivery
+    label: autophagic delivery of proteasome regulatory particles to the vacuole
+    node_type: BIOLOGICAL_PROCESS
+    description: Delivery of regulatory-particle cargo tracked through the Rpn1 reporter
+      during nitrogen starvation in yeast. The experiment does not resolve the assembly
+      state of every transported particle.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0061816 covers selective macroautophagic degradation of proteasomes.
+      This node isolates delivery of regulatory-particle cargo before hydrolysis.
+      Neither the entire degradation process nor generic vesicle transport identifies
+      that step.
+  - node_id: rp_vacuolar_breakdown
+    label: vacuolar degradation of proteasome regulatory-particle cargo
+    node_type: BIOLOGICAL_PROCESS
+    description: Hydrolase-dependent breakdown of delivered cargo, inferred from processing
+      of a tagged regulatory subunit together with its vacuolar localization.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The measured breakdown step is narrower than overall proteaphagy
+      in GO:0061816. It also differs from degradation of other proteins by the proteasome.
+  - node_id: proteaphagy_trait
+    label: proteaphagy
+    node_type: TRAIT
+    grounding: traitmech:000645
+    description: A microbial phenotype of degrading proteasome cargo through autophagic
+      delivery. The studied regulatory-particle route is one example.
+  edges:
+  - subject: atg7_protein
+    predicate: involved in
+    predicate_id: RO:0002331
+    object: rp_vacuolar_delivery
+    description: Atg7 participates in the delivery of regulatory-particle cargo to
+      the vacuole under the nitrogen-starvation conditions tested.
+    evidence:
+    - reference: DOI:10.1074/jbc.M115.699124
+      snippet: No free GFP was detected
+      notes: Figure 3A–B and Table 1 compare SUB61-derived sJR861 and sJR786. In the
+        ATG7 deletion the Rpn1 fusion persisted, with no detectable free GFP and no
+        vacuolar accumulation. Control cells showed reporter processing and redistribution.
+        The caption reports more than 100 cells scored and three independent experiments.
+        A detection limit bounds the negative result.
+    - reference: DOI:10.1038/s41598-020-75126-1
+      snippet: Rpn1-mCherry signal remains nuclear in atg7Δ cells
+      notes: The follow-up Figure 1a–b shows this pattern under nitrogen starvation
+        with the tested alpha-subunit GFP tags. A beta5-GFP tag redistributed Rpn1-mCherry
+        into puncta. The comparison is specific to the double-tagged strains and cannot
+        establish the behavior of untagged complexes.
+  - subject: rp_vacuolar_delivery
+    predicate: causally upstream of or within
+    predicate_id: RO:0002418
+    object: rp_vacuolar_breakdown
+    description: Vacuolar delivery supplies cargo for hydrolysis. Localization can
+      persist when reporter processing is strongly curtailed.
+    evidence:
+    - reference: DOI:10.1074/jbc.M115.699124
+      snippet: vacuolar acidic hydrolases
+      notes: Figures 1 and 2A,C. Native gels support reporter incorporation into complexes.
+        In the protease-inhibited comparison, PEP4 deletion reduced free GFP despite
+        vacuolar localization. The interpretation concerns hydrolase activity in aggregate.
+        It does not assign direct Rpn1 cleavage to Pep4. The Figure 2 percentage description
+        uses the intact fusion as numerator. The qualitative lanes and microscopy
+        support this edge without using those percentages.
+  - subject: rp_vacuolar_breakdown
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: proteaphagy_trait
+    description: Degradation of regulatory-particle cargo after autophagic delivery
+      constitutes a subcomplex example of proteaphagy.
+    evidence:
+    - reference: DOI:10.1074/jbc.M115.699124
+      snippet: targeted for vacuolar degradation through autophagy
+      notes: The yeast study combines Rpn1 reporter localization and cleavage with
+        perturbation of autophagy and vacuolar proteolysis. The definition permits
+        subcomplex turnover. The data do not quantify loss of all subunits, complete
+        destruction of every particle, or intact 26S uptake.
+canonical_examples:
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.1074/jbc.M115.699124
+  note: Laboratory reporter example in Saccharomyces cerevisiae. Waite et al., Table
+    1 and Figures 1–3, report Rpn1-GFP incorporation into complexes, vacuolar signal
+    and reporter cleavage after nitrogen withdrawal in the ATG7-positive comparator
+    sJR861. The Methods name SUB61 and Table 1 describes the DF5 background genotype.
+    The tagged control supports the species phenotype under these conditions. It cannot
+    establish the behavior of every untagged particle, a natural isolate or an allele
+    shared with the S288c reference.

@@ -119,17 +119,18 @@ discussions:
   prompt: Resolve canonical strain provenance while preserving source-access limits.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The named laboratory strains remain qualified life-stage observations,
-    not authority-verified canonical taxa or proof of natural provenance. Two distinct
-    supporting publications are not a claim of independent-lab replication. The 2025
-    follow-up shares authors with earlier work and is scope context, not a third definition
-    citation. Qualified MED/Crossref identities and available notice fields were checked,
-    not comprehensive correction/retraction clearance. The linked 2017 Comment/Editorial,
-    DOI:10.1080/15384101.2017.1360655, PMID:28820330, PMC5628642, has no returned
-    abstract and its content remains unread; it is not counted evidence. Publisher/PMC
-    access failures remain failures. The 2020 supplement endpoint returned an API
-    error with HTTP 200, not a ZIP; no actual supplement contents are inferred. No
-    raw-data reanalysis, paid research or human scientific sign-off is implied.
+  rationale: The DAOM BR117 designation now matches the strain taxon and reference
+    proteome. This check does not establish natural provenance or authenticate the
+    other named strains. Two distinct supporting publications are not a claim of independent-lab
+    replication. The 2025 follow-up shares authors with earlier work and is scope
+    context, not a third definition citation. Qualified MED/Crossref identities and
+    available notice fields were checked, not comprehensive correction/retraction
+    clearance. The linked 2017 Comment/Editorial, DOI:10.1080/15384101.2017.1360655,
+    PMID:28820330, PMC5628642, has no returned abstract and its content remains unread;
+    it is not counted evidence. Publisher/PMC access failures remain failures. The
+    2020 supplement endpoint returned an API error with HTTP 200, not a ZIP; no actual
+    supplement contents are inferred. No raw-data reanalysis, paid research or human
+    scientific sign-off is implied.
   posed_by: codex
   posed_date: '2026-10-15'
 curation_history:
@@ -154,3 +155,111 @@ curation_history:
     Preserved values, discrepancy, definition, source roles, snippets and previous
     history.'
   llm_assisted: true
+- timestamp: '2026-12-16T11:21:13Z'
+  curator: codex
+  action: ADD_ACTIN_AXONEME_INTERNALIZATION_GRAPH
+  changes: Distinguish intact axoneme withdrawal from shedding and degradation. Qualify
+    the actin contribution by the ten-minute endpoint, the pharmacological evidence
+    and the unresolved comparison in a second chytrid. Add the strain example and
+    verify six excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: actin_and_intact_axoneme_withdrawal
+  title: Actin contributes to axoneme withdrawal in a chytrid zoospore
+  scope_status: MECHANISTIC
+  description: In Spizellomyces punctatus DAOM BR117, disrupting the actin network
+    reduces the fraction of zoospores that have brought the axoneme inside by ten
+    minutes.
+  scope_notes: The pharmacological comparison supports a partial contribution by actin.
+    It leaves open whether actin affects initiation, movement or another aspect of
+    zoospore physiology. It does not establish a pulling force, an essential isoform
+    or a role in later breakdown. In Rhizoclosmatium globosum JEL800 the corresponding
+    comparison did not resolve a significant change. Separate significance tests cannot
+    establish a species difference.
+  nodes:
+  - node_id: cytoplasmic_actin_filament_subunit
+    label: cytoplasmic actin
+    node_type: GENE_OR_PROTEIN
+    description: Conventional actin forms the filaments of the cytoplasmic network
+      visible in zoospores.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR004000 also covers actin-related proteins such as Arp2. IPR004001
+      and IPR020902 identify conserved sites, and IPR043129 denotes a broader ATPase
+      domain. These annotations do not isolate the filament subunit represented here.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0L0HD30
+      protein_label: Actin-A3b, cytoplasmic
+      taxon_id: NCBITaxon:645134
+      taxon_label: Spizellomyces punctatus (strain DAOM BR117)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 45
+      sequence_version: 1
+      proteome_id: UP000053201
+      role: Sequence example of cytoplasmic actin from the strain in the retraction
+        study. UniProt maps this 375-residue sequence to SPPG_05993 and SPPG_07715.
+        The study examined actin networks and did not identify individual gene products
+        in them.
+      evidence:
+      - reference: DOI:10.1002/cm.21637
+        snippet: actin networks in both species
+        notes: Venard et al. (2020), Results on actin and Figure 3A–H. Phalloidin
+          staining and the response to latrunculin establish the network-level context.
+          The sequence assignment rests on the reference proteome and homology. The
+          study provides no isoform-specific localization or perturbation.
+  - node_id: intact_axoneme_withdrawal
+    label: withdrawal of the intact axoneme into the cell body
+    node_type: BIOLOGICAL_PROCESS
+    description: The assembled axoneme moves inside the zoospore as the external cilium
+      disappears. Internal cross-sections retain the characteristic arrangement of
+      nine outer doublets and a central pair.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0061523 denotes breakdown of a cilium and does not distinguish
+      intact withdrawal from other modes of disassembly. GO:0030041 denotes actin
+      filament polymerization, a different process.
+  - node_id: axoneme_internalization_trait
+    label: eukaryotic flagellar axoneme internalization
+    node_type: TRAIT
+    grounding: traitmech:000734
+    description: A zoospore brings its own assembled axoneme inside the cell. The
+      phenotype does not require subsequent tubulin degradation.
+  edges:
+  - subject: cytoplasmic_actin_filament_subunit
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: intact_axoneme_withdrawal
+    description: An intact actin network helps Spizellomyces punctatus zoospores retract
+      their axonemes within the observed interval.
+    evidence:
+    - reference: DOI:10.1002/cm.21637
+      snippet: retraction was significantly decreased
+      notes: Venard et al. (2020), Figure 3A–J and Results on actin. At ten minutes
+        a smaller fraction of treated S. punctatus cells had retracted axonemes and
+        a larger fraction retained external cilia than in vehicle controls. Figure
+        3 reports six experiments for this species. The treatment disrupted actin
+        networks and also blocked crawling. The comparison cannot distinguish a delay
+        from a lasting block or identify which step depends on actin. Tables 3 and
+        4 describe selected completed events, so they cannot estimate how often withdrawal
+        occurred.
+  - subject: intact_axoneme_withdrawal
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: axoneme_internalization_trait
+    description: Withdrawal preserves the assembled axoneme inside the cell, producing
+      the observed internalization phenotype.
+    evidence:
+    - reference: DOI:10.1002/cm.21637
+      snippet: reel in its axoneme into the cell body
+      notes: Venard et al. (2020), abstract, Results 2.2 and Figures 1–2. Live imaging
+        shows withdrawal. Separate sections through S. punctatus zoospores show internal
+        axonemes with 9 + 2 architecture and no surrounding ciliary membrane. These
+        complementary observations do not follow ultrastructure continuously in a
+        single cell. Reeling is one reported mode.
+canonical_examples:
+- taxon_id: NCBITaxon:645134
+  taxon_label: Spizellomyces punctatus (strain DAOM BR117)
+  reference: DOI:10.1002/cm.21637
+  note: Venard et al. (2020) name DAOM BR117 in Methods and report withdrawal in zoospores.
+    The observed internal cross-sections retain 9 + 2 architecture. The taxon matches
+    the stated culture designation. It does not authenticate the genotype of the individual
+    cells imaged.
