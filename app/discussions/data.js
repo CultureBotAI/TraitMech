@@ -20311,6 +20311,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/replicative_aging.html#replicative-aging-mechanism-and-example-limits"
  },
  {
+  "discussion_id": "whi5-timing-and-lifespan",
+  "prompt": "Separate the effect of Whi5 on the G1 interval from its effect on replicative lifespan.",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "replicative aging with functional decline",
+  "source_id": "traitmech:000709",
+  "source_file": "replicative_aging.yaml",
+  "attaches_to": [],
+  "rationale": "Whi5 localization marks G1 in the imaging study. The depletion experiment changes that marker as well as the regulator. A comparison with an independent phase marker would help establish how much of the reported change reflects faster progression. The separate BY deletion study addresses lifespan. The W303 and BY studies differ in background, intervention and endpoint. Neither justifies treating all finite lifespans as functional decline.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1016/j.tma.2019.10.002"
+  ],
+  "posed_by": "",
+  "page_url": "../../pages/traits/physiology/replicative_aging.html#whi5-timing-and-lifespan"
+ },
+ {
   "discussion_id": "reversible-nematode-paralysis-scope-and-hierarchy",
   "prompt": "Refine the hierarchy without losing the microbial actor and recovery requirement.",
   "kind": "CURATION_TODO",
@@ -21049,15 +21068,17 @@ window.searchData = [
  },
  {
   "discussion_id": "unequal-aggregate-inheritance-mechanism-and-source-limits",
-  "prompt": "Resolve assay discrepancies, strain provenance and mechanisms before extending this first-pass record.",
+  "prompt": "Which mechanisms account for unequal inheritance at matched aggregate load and across other systems?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "unequal protein aggregate inheritance at cell division",
   "source_id": "traitmech:000711",
   "source_file": "unequal_protein_aggregate_inheritance.yaml",
-  "attaches_to": [],
-  "rationale": "This phenotype does not imply active transport, toxic damage, functional decline or rejuvenation. An aggregate-free descendant alone establishes none of those mechanisms or outcomes. The engineered reporter and deletion contexts remain qualified evidence, not natural canonical examples. No shared protein mechanism, graph or external equivalence is asserted. Coelho Figure 4 panel-label and Figure 3C versus Methods temperature discrepancies remain open; actual plotted endpoints are distinguished from text pointers. Primary source/metadata notice checks on 2026-10-12 were bounded by access; they do not prove exhaustive notice absence. Reporter-focus inheritance must be separated from endogenous aggregation: the later Govers study identifies IbpA-YFP label-induced clustering, while its separate post-heat-shock IbpA-msfGFP lineages support inheritance. Monomeric labels also require validation of expression level and assay conditions; no reporter is declared universally artifact-free.",
+  "attaches_to": [
+   "causal_graphs#hsp16_aggregate_fusion_and_inheritance"
+  ],
+  "rationale": "The fission yeast experiments support an Hsp16 contribution. The post-heat comparison varies in both total amount and absolute sister difference. The Figure 4B\u2013C caption reverses the axis labels, and a Results pointer to 4C differs from the plotted endpoint. Figure 3C and Methods give different continuous-heat histories. The original Text S1 table lists hsp16 disruption and tagged Hsp104 for MC135, yet the comment repeats the opposite assignment from MC267. Keep the stock assignment open. A separate E. coli comparison shows IbpA-YFP clustering induced by the label. Post-stress IbpA-msfGFP inheritance needs its own controls. Reporter behavior, cell type and timing limit transfer between systems. The earlier source-notice searches were bounded.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -21189,7 +21210,7 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1058,
+ "total_discussions": 1059,
  "total_knowledge_gaps": 709,
  "total_source_entries": 703,
  "kinds": [

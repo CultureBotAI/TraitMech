@@ -20,7 +20,8 @@ evidence:
     separate brightfield aging measurements from fluorescent uptake/aggregation assays.
     Methods name BW25113, but the Introduction says BW21113; that discrepancy is unresolved.
     Starting-condition effects remain a limitation. No universal protein mechanism
-    is established.'
+    is established. The direct JATS recheck confirms the caption and the distinction
+    between early slowing and a later plateau.'
 - reference: DOI:10.1186/1471-2148-7-126
   snippet: Aging refers to a decline in reproduction and survival with increasing
     age.
@@ -30,7 +31,8 @@ evidence:
     slower aging among evolved clones. This endpoint combines survival and reproduction
     and cannot separate them. UJ590 is a pilA-deletion derivative, not an unmodified
     natural exemplar. Its elapsed-time assay complements, rather than replaces, the
-    division-indexed evidence above.
+    division-indexed evidence above. The JATS recheck confirms the scientific abstract
+    and the combined endpoint in the stalked-cell cohorts.
 - reference: DOI:10.7554/eLife.20340
   snippet: Surprisingly, cells die without the classic hallmarks of cellular aging,
     such as progressive changes in size, doubling time, or sibling health.
@@ -39,7 +41,9 @@ evidence:
     evidence: finite replicative lifespan and its extension do not alone demonstrate
     age-dependent deterioration. The reported age-independent mortality applies to
     the measured fission-yeast conditions, not all strains and environments. The abstract
-    and Discussion were assessed, not all experiments or figure images.'
+    and Discussion were assessed, not all experiments or figure images. The scientific
+    abstract and survival analysis were rechecked separately from the digest. The
+    authors report no right censoring in that analysis.'
 - reference: DOI:10.1371/journal.pbio.3002245
   snippet: This occurs without an increase in lifespan, proving that at least in yeast,
     lifespan is distinct from senescence and loss of fitness.
@@ -49,7 +53,9 @@ evidence:
     mother-enrichment system and its platform-dependent results are not universal
     natural-taxon claims. The authors also use replicative ageing for passage through
     divisions without senescent decline; that broader usage is not the operational
-    phenotype defined here.
+    phenotype defined here. Figure 1D compares population viability over time. The
+    Results attribute a specific estimate of shorter lifespan to an earlier report.
+    The competition assay and the viability comparison have different endpoints.
 discussions:
 - discussion_id: replicative-aging-operational-scope
   prompt: Assess remaining upstream terminology for the explicitly decline-qualified
@@ -92,6 +98,30 @@ discussions:
     unchanged.
   posed_by: codex
   posed_date: '2026-10-12'
+- discussion_id: whi5-timing-and-lifespan
+  prompt: Separate the effect of Whi5 on the G1 interval from its effect on replicative
+    lifespan.
+  kind: CURATION_TODO
+  status: OPEN
+  rationale: Whi5 localization marks G1 in the imaging study. The depletion experiment
+    changes that marker as well as the regulator. A comparison with an independent
+    phase marker would help establish how much of the reported change reflects faster
+    progression. The separate BY deletion study addresses lifespan. The W303 and BY
+    studies differ in background, intervention and endpoint. Neither justifies treating
+    all finite lifespans as functional decline.
+  evidence:
+  - reference: DOI:10.1016/j.tma.2019.10.002
+    reference_title: Rb analog Whi5 regulates G1 to S transition and cell size but
+      not replicative lifespan in budding yeast
+    supports: SUPPORT
+    evidence_source: full_text
+    snippet: we find no effect on lifespan
+    explanation: The deletion study found no significant lifespan increase in its
+      own comparisons. It limits extrapolation from a G1 timing result to longevity.
+    notes: Crane et al., PMID:32190787, abstract, Figures 1D and 2C–H and Table 1.
+      The authors compared homozygous diploids with BY4743 and independently derived
+      haploid lines with matched controls. A nonsignificant result does not establish
+      equivalence. The proposed repair benefit remains a hypothesis.
 curation_history:
 - timestamp: '2026-10-12T10:13:30Z'
   curator: codex
@@ -110,3 +140,114 @@ curation_history:
     and original provenance; retained the broader healthy-aging usage as an attributed
     distinction, not an exact synonym. Timestamp is the observed UTC correction decision.'
   llm_assisted: true
+- timestamp: '2026-12-16T09:33:22Z'
+  curator: codex
+  action: ADD_WHI5_REPLICATIVE_AGING_MECHANISM
+  changes: Record the contribution of Whi5 to the G1 delay in aging mothers and distinguish
+    the timing result from lifespan and final arrest. Separate W303 experiments from
+    the S288c sequence reference. Add a laboratory example and verify eight excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: whi5_and_replicative_g1_delay
+  title: Whi5 and late-life slowing of division in budding yeast
+  scope_status: MECHANISTIC
+  description: In aging Saccharomyces cerevisiae mothers, higher Whi5 levels contribute
+    to a longer G1 phase. The delay accounts for part of the decline in division rate.
+  scope_notes: The evidence combines division-resolved imaging in W303 derivatives
+    with depletion of a tagged protein expressed from a strong promoter. The intervention
+    alters a phase marker. Different strains supply the timing, accumulation and depletion
+    measurements. This branch does not explain every delayed phase, terminal arrest
+    or lifespan. It makes no claim about the molecular basis of decline in bacteria
+    or fission yeast.
+  nodes:
+  - node_id: whi5_cell_cycle_repressor
+    label: G1 transcriptional repressor Whi5
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - WHI5
+    description: Whi5 represses transcription of genes involved in entry into S phase.
+      Its abundance rises in aging mother cells in the reported time series.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR039198 includes Srl3 and Whi5. IPR013734 includes Nrm1 and
+      Whi5. Both are broader than the particular repressor tested here. A reference
+      sequence is recorded separately.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q12416
+      protein_label: G1-specific transcriptional repressor WHI5
+      gene_symbol: WHI5
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 159
+      sequence_version: 1
+      proteome_id: UP000002311
+      role: The 295-residue product of WHI5 (YOR083W) in S288c provides a sequence
+        reference for the regulator. The aging study used tagged and engineered W303
+        derivatives. The reference cannot authenticate their sequences or establish
+        the effect of the tags.
+      evidence:
+      - reference: DOI:10.1101/gad.312140.118
+        snippet: G1/S-phase inhibitor Whi5
+        notes: Neurohr et al. (2018), scientific abstract, Results on Whi5 accumulation
+          and Supplemental Table S1. The paper identifies the regulator and the constructs.
+          The reviewed entry supplies the reference identity and sequence.
+  - node_id: replicative_age_g1_delay
+    label: age-associated prolongation of G1
+    node_type: BIOLOGICAL_PROCESS
+    description: A mother cell spends longer in G1 during late completed divisions
+      than during early divisions. This delay is one component of the longer cell
+      cycle.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0000080 denotes mitotic G1 itself. GO:2000134 specifies a
+      signaling pathway that inhibits cyclin-dependent kinase activity at the mitotic
+      G1/S transition. The measured delay does not identify that pathway. Terminal
+      arrest and prolonged but completed G1 also differ.
+  - node_id: replicative_decline_trait
+    label: replicative aging with functional decline
+    node_type: TRAIT
+    grounding: traitmech:000709
+    description: Here the decline is slower production of daughters across a mother
+      cell’s replicative life. Mortality risk and the number of divisions before death
+      are separate outcomes.
+  edges:
+  - subject: whi5_cell_cycle_repressor
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: replicative_age_g1_delay
+    description: Elevated Whi5 contributes to the reported G1 delay in old budding
+      yeast mothers. Slower cycles may themselves allow more Whi5 to accumulate.
+    evidence:
+    - reference: DOI:10.1101/gad.312140.118
+      snippet: Depletion of Whi5 from old cells shortened the duration of G1
+      notes: Neurohr et al. (2018), Results on Whi5 accumulation, Figures 5 and 6F–H,
+        Supplemental Figures S6–S7 and Table S1. The old-cell comparison uses an ADH1-driven
+        degron fusion in A39867. Auxin was added 22 hours after loading, which does
+        not fix division count. Depletion also reduces the Whi5 signal used to identify
+        G1. An independent post-depletion phase timer remains unverified. The CLN2
+        promoter defect and longer S/G2/M interval persisted. These limits preclude
+        a quantitative attribution or a claim that the whole cycle recovered.
+  - subject: replicative_age_g1_delay
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: replicative_decline_trait
+    description: A longer G1 contributes to the longer interval between divisions
+      in aging mothers, reducing the rate at which they produce daughters.
+    evidence:
+    - reference: DOI:10.1101/gad.312140.118
+      snippet: age-induced proliferation decline
+      notes: Neurohr et al. (2018), scientific abstract, opening Results, Figure 1
+        and Supplemental Figure S1A–C. In A35242 the authors compared divisions 2–5
+        with the last completed division. Both G1 and the combined S/G2/M interval
+        lengthened. Among 40 cells, 22 ended in G1 and 18 ended at other stages. The
+        duration comparison concerns completed cycles. The phase at death is a separate
+        observation. The graph uses the decline in division rate and leaves causes
+        of death open.
+canonical_examples:
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.1101/gad.312140.118
+  note: In the W303-derived reporter background A35242, mothers had longer G1 and
+    S/G2/M intervals in their final completed division than in divisions 2–5. Supplemental
+    Figure S1 distinguishes this slowing from the phase of terminal arrest. The comparison
+    is specific to the imaged mother cells.
