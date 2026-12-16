@@ -16330,15 +16330,17 @@ window.searchData = [
  },
  {
   "discussion_id": "coccolith-production-exemplars-and-mechanism",
-  "prompt": "Reconcile assay strains, life stages and production-specific mechanisms.",
+  "prompt": "Resolve native Hv1 isoform roles and the vesicle-to-cytoplasm proton route without conflating calcification and covering integrity.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "coccolith production",
   "source_id": "traitmech:000689",
   "source_file": "coccolith_production.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical examples are assigned pending joint strain-provenance and current-taxonomy verification. Skeffington et al., DOI:10.1111/jpy.12942, p. 239, explicitly derives calcifying AWI1516 from CCMP1516; this does not make all descendants equivalent. The current collection https://ncma.bigelow.org/CCMP1516, read 2026-10-10, labels it Gephyrocapsa huxleyi and reports lost coccolith production. Keep historical assay observations separate from this current catalog state; loss alone does not establish engineering. PLY182g provenance remains unresolved here. No universal silicon requirement, ploidy restriction, growth dependence or protective function is inferred. Separate mineral deposition, transport, secretion and covering integrity before adding causal edges. A protein mechanism needs direct functional evidence and taxon-paired accessions; sequence features alone are insufficient. Mechanism is deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#coccolith_hv1_ph_calcification"
+  ],
+  "rationale": "A bounded family-level channel mechanism and a qualified C. braarudii PLY182g laboratory example are now represented. The current EhHv1 reference is linked to the exact reported JGI locus and a live reference proteome; its primary role is heterologous channel function, not all downstream C. braarudii experiments. The exact CpHv1 sequence maps to unreviewed E2IJ90, but that entry lacks the proteome or experimental-structure route required for a maintained example. Native isoform-specific perturbation/rescue, the route across the coccolith-vesicle membrane, channel regulation during low-pH acclimation and exclusive causal mediation remain unresolved. The earlier October note about current CCMP1516 culture loss remains historical and was not freshly rechecked; AWI1516 and all CCMP1516 descendants are not equated. No universal silicon dependence, ploidy restriction, growth dependence or protective function is inferred. Source discrepancies and sampling limits are retained in the research assessment.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
