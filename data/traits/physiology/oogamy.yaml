@@ -12,15 +12,12 @@ evidence:
 - reference: DOI:10.5194/essd-15-2711-2023
   snippet: smaller motile male gametes with flagella (oogamous), except for red algae
     in which the male gamete is also non-motile.
-  notes: 'Vranken et al. (2023), Figure 2 caption, directly checked in publisher HTML
-    and the actual figure. The full caption defines oogamy with a larger nonmotile
-    female gamete and explicitly allows nonmotile red-algal male gametes. Thus male
-    motility is not a universal requirement. This seaweed trait compilation supports
-    terminology, not an independent microbial experiment or a canonical macroalgal
-    example. The gamete-type paragraph and inheritance policy were also read: some
-    species fields inherit genus data. Other actual figures, the data release and
-    survey sheets remain uninspected. The figure is a life-cycle diagram, not measured
-    gamete sizes; no numerical ratio is inferred.'
+  notes: Vranken et al. (2023), Figure 2 caption on page 2715 and Table A1 on page
+    2733. The published PDF from Ghent University confirms the larger immotile female
+    gamete and the exception for nonmotile male gametes of red algae. The life cycle
+    diagram is schematic. The seaweed database includes inherited genus-level assignments.
+    It supports terminology here and supplies no measured gamete size ratio or independent
+    Volvox experiment.
 - reference: DOI:10.1186/s12915-024-01878-1
   snippet: Oogamy constitutes a specialized form of anisogamy wherein small male gametes
     are motile and large female gametes are not
@@ -56,10 +53,20 @@ evidence:
     Panel E shows a mature zygote from an Eve::VcMID-BH x Eve cross, not the engineered
     parent. Table S3 distinguishes Eve (UTEX 1885) and AichiM (NIES-398) from nitA-
     derivatives E15 and A18 used to generate transgenics. Table S3 was text-extracted,
-    not visually rendered; remaining source material was not fully audited. MID gain/loss
-    supports gamete-development causality in the tested backgrounds, not a universal
-    oogamy mechanism or a natural canonical exemplar for the engineered strains. Resolve
-    native protein accessions before a protein-grounded causal graph.
+    not visually rendered; Tables S1 and S2 were also checked from the original document
+    cells. Other source material remains outside this review. MID gain/loss supports
+    gamete-development causality in the tested backgrounds, not a universal oogamy
+    mechanism or a natural canonical exemplar for the engineered strains. Table S1
+    reports total viability of 70% for the wild-type cross and 22% for the strong
+    knockdown cross. These percentages combine germination and survival. They do not
+    measure sperm function in the separate gain-of-function cross.
+- reference: DOI:10.1073/pnas.2305099120
+  snippet: but no zygotes
+  notes: Geng et al. (2023), Figure 3J–M, Results and Figure S9. Large egg-like cells
+    persisted in female mutants. Sperm entered the spheroid and adhered, but the authors
+    saw no maturing zygotes in the mutant comparison. Figure S9G shows a zygote after
+    rescue. A block after fertilization remains possible, so these observations do
+    not locate the female defect at fusion.
 canonical_examples:
 - taxon_id: NCBITaxon:3068
   taxon_label: Volvox carteri f. nagariensis
@@ -94,18 +101,17 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-05'
 - discussion_id: oogamy-mechanism-and-provenance
-  prompt: Resolve protein groundings and strain metadata before mechanism expansion.
+  prompt: Reconcile the VSR1 sequence models and distinguish gamete differentiation
+    from gamete size control.
   kind: CURATION_TODO
   status: OPEN
-  rationale: Oogamy is a gamete phenotype, not a MID/MAT sequence feature. The 2014
-    MID perturbations support sex-development causality in particular engineered backgrounds;
-    they do not by themselves supply a universal mechanism for size asymmetry and
-    female immotility. Resolve accessions and remaining source material before graph
-    construction; no NONMECHANISTIC graph bypasses this gap. Do not turn 2018 PCR
-    absence into demonstrated deletion or transfer the separate strain's failed crosses
-    to all reference crosses. Preserve the collection-date discrepancy and later axenic
-    status explicitly. Retain actual abstract-resolver verdicts separately from manual
-    full-text source checks.
+  rationale: The male differentiation experiments support a route to a fertile cross.
+    They leave the basis of egg immotility, the quantitative size difference and the
+    stage of the female defect unresolved. Compare the full VcRWP2 translation with
+    the Eve reference and verify the MID allele of the experimental background before
+    assigning an exact experimental sequence. Keep the Taiwanese collection dates
+    unresolved. Failure of a PCR assay in another isolate cannot establish deletion.
+    Preserve the distinction between abstract searches and full-text verification.
   posed_by: codex
   posed_date: '2026-10-05'
 curation_history:
@@ -125,3 +131,155 @@ curation_history:
     the directly inspected caption and actual figure. Definition, verbatim snippet,
     natural canonical example and proposal hierarchy remain unchanged.'
   llm_assisted: true
+- timestamp: '2026-12-16T14:54:14Z'
+  curator: codex
+  action: ADD_VOLVOX_OOGAMOUS_FERTILIZATION_MECHANISM
+  changes: Connect VSR1 and MID to sperm differentiation and subsequent fertilization.
+    Distinguish egg immotility from size dimorphism, qualify the sequence evidence
+    and verify twelve excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: sperm_differentiation_in_oogamy
+  title: Sperm differentiation and fertilization in Volvox
+  scope_status: MECHANISTIC
+  description: In sexually induced Volvox carteri f. nagariensis, VSR1 and MID contribute
+    to sperm development. Individual sperm from the packets can fertilize large immotile
+    eggs.
+  scope_notes: This graph follows the male contribution to a fertile cross in laboratory
+    lines. The perturbations separate gamete differentiation from early spheroid patterning.
+    They leave open how egg immotility and the size difference arise. Association
+    of tagged proteins in engineered pseudomales does not establish direct regulation
+    of particular genes. Other oogamous species can use different regulators or nonmotile
+    male gametes.
+  nodes:
+  - node_id: oogamy_vsr1
+    label: VSR1 gamete differentiation factor
+    node_type: GENE_OR_PROTEIN
+    description: The RWP-RK transcription factor VSR1 contributes to the differentiation
+      of reproductive cells in sexually induced spheroids.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR003035 and IPR044607 cover multiple RWP-RK proteins. Neither
+      identifies VSR1 specifically. The protein example records the sequence comparison
+      separately.
+    protein_examples:
+    - uniprot_id: UniProtKB:D8U7F8
+      protein_label: RWP-RK domain-containing transcription factor
+      taxon_id: NCBITaxon:3068
+      taxon_label: Volvox carteri f. nagariensis
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 41
+      sequence_version: 1
+      proteome_id: UP000001058
+      role: Predicted Eve reference protein for the VSR1 locus. Three regions totaling
+        1,695 residues match the published VcRWP2 sequence and occur only in D8U7F8
+        among the 14,335 reference proteins checked. The 1,881-residue entry differs
+        from the 1,884-residue paper model. The comparison does not identify the exact
+        product of the rescue construct.
+      evidence:
+      - reference: DOI:10.1073/pnas.2305099120
+        snippet: originally RWP2, Vocar.0014s0106
+        notes: Geng et al. (2023), Results on Volvox and Dataset S1. Ungapped VcRWP2
+          residues 190–484, 485–1314 and 1315–1884 match residues 1–295, 336–1165
+          and 1312–1881 of D8U7F8. Gene 9625037 links the reference product to VOLCADRAFT_118787
+          and XP_002954587.1. The paper supplies the name and experimental evidence.
+          The sequence comparison links the two gene models.
+  - node_id: oogamy_mid
+    label: MID male differentiation factor
+    node_type: GENE_OR_PROTEIN
+    description: The mating locus factor MID promotes sperm development in induced
+      reproductive precursors.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The RWP-RK domain occurs in both MID and VSR1. The male locus
+      GU784916.1 from Adam encodes MID1m (ADI46915.1). The sequence matches UPI0001DAEEF6
+      over all 163 residues. UniProtKB deleted D9CJ55 because it was outside a reference
+      proteome. That archive entry cannot supply a current protein example or establish
+      the allele in AichiM.
+  - node_id: oogamy_packet_development
+    label: differentiation of sperm in packets
+    node_type: BIOLOGICAL_PROCESS
+    description: Reproductive precursors divide further to form packets of sperm.
+      The released packets dissociate into individual gametes near the female.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0048232 describes production of haploid gametes by meiosis.
+      These precursors are already haploid. GO:0007283 describes a male germ line
+      stem cell program. Neither captures the repeated cleavage that produces a packet
+      in this alga.
+  - node_id: oogamy_fertilization
+    label: single fertilization
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0007338
+    description: In this cross a small motile sperm fertilizes a large immotile egg
+      to produce a zygote. The unit of comparison is an individual sperm and an egg.
+  - node_id: oogamy_trait
+    label: oogamy
+    node_type: TRAIT
+    grounding: traitmech:000621
+    description: The fusing gametes differ in size and the larger female gamete is
+      immotile.
+  edges:
+  - subject: oogamy_vsr1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: oogamy_packet_development
+    description: VSR1 helps male reproductive precursors follow the sperm developmental
+      program after the early spheroid pattern has formed.
+    evidence:
+    - reference: DOI:10.1073/pnas.2305099120
+      snippet: did not cleave into sperm packets
+      notes: Geng et al. (2023), Results and Figure 3B–G. Early male patterning persisted
+        in the mutants. Their reproductive precursors subsequently produced vegetative
+        juveniles in place of sperm packets.
+    - reference: DOI:10.1073/pnas.2305099120
+      snippet: restoration of sperm packets
+      notes: Geng et al. (2023), Figure 3H–I and supplementary Table S4. Tagged VSR1
+        restored packet development. In one cross, 11 unrescued male mutant progeny
+        scored negative and eight rescued male mutants scored positive on the combined
+        gametogenesis and fertility measure. This score cannot isolate fusion efficiency.
+  - subject: oogamy_mid
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: oogamy_packet_development
+    description: MID promotes the extra divisions that form sperm packets, even in
+      precursors with a female pattern of early development.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001904
+      snippet: additional cleavage divisions
+      notes: Geng et al. (2014), Results, Figures 2B–D and 4 and Tables S2–S3. Sperm
+        packets formed in 205 of 205 spheroids in the tagged VcMID line derived from
+        E15, compared with none of 283 Eve spheroids and 216 of 216 AichiM spheroids.
+        The counts refer to spheroids. Strong knockdown in male-locus progeny permitted
+        egg development and the weaker knockdown yielded both gamete types.
+  - subject: oogamy_packet_development
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: oogamy_fertilization
+    description: Sperm from differentiated packets can fertilize eggs and give rise
+      to viable offspring.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001904
+      snippet: fertilize wild-type eggs
+      notes: Geng et al. (2014), Results and Figure 2D–I. Panel E shows a mature zygote
+        from a cross with an engineered sperm donor. Of 41 offspring genotyped in
+        one cross, 19 inherited the transgene and 22 lacked it. This establishes function
+        in some sperm and gives no per-sperm success rate. The viability data in Table
+        S1 concern a different cross.
+  - subject: oogamy_fertilization
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: oogamy_trait
+    description: Fertilization of a larger immotile egg by a smaller sperm realizes
+      oogamy in this alga.
+    evidence:
+    - reference: DOI:10.1073/pnas.2305099120
+      snippet: fertilize the large immotile egg cells
+      notes: Geng et al. (2023), Introduction on the Volvox life cycle and Figure
+        3J–M. The life cycle description identifies the female gamete. The wild-type
+        female panel shows maturing zygotes. The images do not follow individual fusion
+        events.
+    - reference: DOI:10.1371/journal.pbio.1001904
+      snippet: small motile sperm
+      notes: Geng et al. (2014), Introduction and Figure 2B–I. The authors describe
+        the contrasting gamete types. Panels F and G show packets and H and I show
+        individual sperm. The study supplies no size ratio for a tracked fertilizing
+        pair.

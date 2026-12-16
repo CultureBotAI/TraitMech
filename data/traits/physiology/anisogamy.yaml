@@ -19,9 +19,11 @@ evidence:
     provide independent phenotype observations. Comparative MT architecture and RT-PCR
     expression do not demonstrate a gamete-size causal pathway. Results associate
     genomes with NIES-4100/4018, whereas Methods name NIES-3985/3984 for sequencing
-    and the former sibling strains for other experiments. This unresolved discrepancy
-    prevents strain-to-assembly inference here. Other actual figures and supplements
-    remain unread.'
+    and the former sibling strains for other experiments. The first deposited scaffolds
+    BDSI01000001.1 (SAMD00022973, E4) and BDSJ01000001.1 (SAMD00022974, E2) in PRJDB3310
+    support the sequencing assignments in Methods. The Results text still conflicts.
+    These two scaffold records cannot identify the cells in Figure 3. Other figures
+    and supplements were outside this check.'
 - reference: DOI:10.1186/1471-2148-14-37
   snippet: Obligately anisogamous conjugation between male and female motile gametes
     occurred outside the female colony (external fertilization during anisogamy).
@@ -95,20 +97,18 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-05'
 - discussion_id: anisogamy-mechanism-and-provenance
-  prompt: Resolve size-control mechanisms and strain discrepancies before extension.
+  prompt: Identify what controls final gamete size and resolve the remaining strain
+    and sequence discrepancies.
   kind: CURATION_TODO
   status: OPEN
-  rationale: The observed gamete phenotype is not a literal MID locus, a sequence
-    profile, an expanded mating-type region, or an expression signature. Comparative
-    genomic associations and the proposed evolutionary role of MID do not justify
-    causal edges for size dimorphism. Resolve native protein accessions and perturbation
-    evidence before a causal graph; no NONMECHANISTIC graph bypasses this gap. Keep
-    the 2018 Results/Methods strain mismatch unresolved until primary metadata reconciles
-    it. Collection date conflicts do not invalidate the directly observed 2014 phenotype,
-    but constrain strain-history claims. A collection's blank mutation field is not
-    proof of an unmutated genome. Read remaining source material before quantitative
-    or evolutionary extensions; preserve actual abstract-resolver verdicts separately
-    from manual full-text checks.
+  rationale: The male differentiation experiments establish a contribution to sperm
+    production. They do not isolate quantitative size control. Keep mating-region
+    architecture, expression and the frequency of colonies bearing sperm packets separate
+    from gamete dimensions. In Eudorina the checked scaffold metadata support the
+    Methods assignment, while the Results name other siblings. Preserve the collection-date
+    uncertainty for Colemanosphaera. Resolve the Volvox VSR1 sequence differences
+    before identifying an exact experimental product. The data do not establish an
+    evolutionary sequence among these algae.
   posed_by: codex
   posed_date: '2026-10-05'
 curation_history:
@@ -137,3 +137,172 @@ curation_history:
     motility scope. Preserved the broad size-based definition, evidence, canonical
     example, parent and remaining open mapping questions.
   llm_assisted: true
+- timestamp: '2026-12-16T14:54:13Z'
+  curator: codex
+  action: ADD_ALGAL_GAMETE_DIMORPHISM_MECHANISM
+  changes: Separate male cleavage, sperm release and development of a larger partner.
+    Limit the genetic evidence for VSR1 to Volvox and verify fourteen excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: volvocine_gamete_differentiation
+  title: Development and fusion of differently sized gametes in volvocine algae
+  description: Repeated divisions produce packets of small male gametes. Released
+    sperm can fertilize a larger partner. In Colemanosphaera the female gamete develops
+    without the repeated divisions seen in the male.
+  scope_status: MECHANISTIC
+  scope_notes: The genetic evidence for VSR1 comes from Volvox carteri f. nagariensis,
+    an oogamous example within the broad size-based definition. The developmental
+    comparison in Colemanosphaera and packet release in Eudorina do not establish
+    VSR1 function in either genus. Each fertilization involves partners of the same
+    species. These experiments leave open how final gamete sizes are set and whether
+    a given difference is sufficient for successful fusion.
+  nodes:
+  - node_id: anisogamy_vsr1
+    label: VSR1 gamete differentiation factor
+    node_type: GENE_OR_PROTEIN
+    description: This RWP-RK transcription factor contributes to the differentiation
+      of sexual reproductive cells in Volvox.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR003035 and IPR044607 identify shared features of RWP-RK proteins.
+      They cannot distinguish VSR1 from other family members.
+    protein_examples:
+    - uniprot_id: UniProtKB:D8U7F8
+      protein_label: RWP-RK domain-containing transcription factor
+      taxon_id: NCBITaxon:3068
+      taxon_label: Volvox carteri f. nagariensis
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 41
+      sequence_version: 1
+      proteome_id: UP000001058
+      role: Predicted Eve reference protein for the VSR1 locus. Three regions totaling
+        1,695 residues match the published VcRWP2 sequence and occur only in D8U7F8
+        among the 14,335 reference proteins checked. The 1,881-residue entry differs
+        from the 1,884-residue paper model. The comparison does not identify the exact
+        product of the rescue construct.
+      evidence:
+      - reference: DOI:10.1073/pnas.2305099120
+        snippet: originally RWP2, Vocar.0014s0106
+        notes: Geng et al. (2023), Results on Volvox and Dataset S1. Ungapped VcRWP2
+          residues 190–484, 485–1314 and 1315–1884 match residues 1–295, 336–1165
+          and 1312–1881 of D8U7F8. Gene 9625037 links the reference product to VOLCADRAFT_118787
+          and XP_002954587.1. The paper supplies the name and experimental evidence.
+          The sequence comparison links the two gene models.
+  - node_id: anisogamy_packet
+    label: cleavage of male precursors into sperm packets
+    node_type: BIOLOGICAL_PROCESS
+    description: A reproductive cell divides repeatedly to produce a group of smaller
+      male gametes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0048232 requires meiosis. These haploid precursors undergo
+      further mitotic divisions. GO:0007283 describes differentiation from a male
+      germ line stem cell.
+  - node_id: anisogamy_release
+    label: dissociation of sperm packets
+    node_type: BIOLOGICAL_PROCESS
+    description: A packet breaks apart, freeing individual sperm that can reach female
+      gametes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The cells have already formed. Generic gamete production would
+      obscure their release from a multicellular packet.
+  - node_id: anisogamy_female
+    label: development of larger female gametes
+    node_type: BIOLOGICAL_PROCESS
+    description: In the motile female example, reproductive cells become female gametes
+      without the repeated divisions that subdivide male precursors. In the oogamous
+      example the large female gametes are eggs.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: An egg-specific term would exclude the development of flagellated
+      female gametes in Colemanosphaera.
+  - node_id: anisogamy_fertilization
+    label: single fertilization
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0007338
+    description: One sperm fuses with one larger female gamete. The location of fusion
+      and motility of the larger partner vary among the algae examined.
+  - node_id: anisogamy_trait
+    label: anisogamy
+    node_type: TRAIT
+    grounding: traitmech:000620
+    description: The gamete types that unite differ in size. The comparison is between
+      individual gametes.
+  edges:
+  - subject: anisogamy_vsr1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anisogamy_packet
+    description: VSR1 contributes to the switch from male reproductive precursors
+      to sperm packets in sexually induced Volvox.
+    evidence:
+    - reference: DOI:10.1073/pnas.2305099120
+      snippet: did not cleave into sperm packets
+      notes: Geng et al. (2023), Results and Figure 3B–G. Male mutants retained the
+        early pattern of reproductive precursors. Those cells subsequently developed
+        as vegetative juveniles.
+    - reference: DOI:10.1073/pnas.2305099120
+      snippet: restoration of sperm packets
+      notes: Figure 3H–I shows recovery of packet development with tagged VSR1. Supplementary
+        Table S4 scores gametogenesis and fertility together. It cannot localize the
+        effect to gamete fusion or quantify a change in cell size.
+  - subject: anisogamy_packet
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: anisogamy_release
+    description: Repeated male divisions supply the sperm that separate from the packet.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001904
+      snippet: break apart into individual sperm
+      notes: Geng et al. (2014), description of Figure 1C and Results with Figure
+        2F–I. Additional divisions of a Volvox male precursor produce 64 or 128 cells
+        in a packet. The whole packet travels before it dissociates.
+    - reference: DOI:10.1038/s42003-018-0019-5
+      snippet: packet dissociated into individual sperm
+      notes: Hamaji et al. (2018), Figure 3b caption. In Eudorina individual sperm
+        entered a female colony. Entry alone does not demonstrate fertilization.
+  - subject: anisogamy_release
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: anisogamy_fertilization
+    description: Individual sperm released from the packets can fertilize female gametes.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001904
+      snippet: fertilize wild-type eggs
+      notes: Geng et al. (2014), Results and Figure 2D–I. Sperm from a sex-reversed
+        Volvox donor produced zygotes and surviving progeny in a cross with wild-type
+        females. Some sperm were defective. A separate viability comparison in Table
+        S1 gives no success rate for these individual sperm.
+  - subject: anisogamy_female
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: anisogamy_fertilization
+    description: Female development supplies the larger partner for fertilization,
+      which can be motile or immotile.
+    evidence:
+    - reference: DOI:10.1186/1471-2148-14-37
+      snippet: female gametes formed without successive cell divisions
+      notes: Nozaki et al. (2014), comparison of gamete development and Figure 3.
+        In Colemanosphaera charkowiensis the two motile gametes fuse outside the colony.
+        Male cells undergo repeated divisions. The size comparison concerns individual
+        sperm, since an entire packet can be as wide as a female gamete.
+    - reference: DOI:10.1073/pnas.2305099120
+      snippet: fertilize the large immotile egg cells
+      notes: Geng et al. (2023), Introduction and Figure 3J–M. Volvox supplies the
+        oogamous example. Large egg-like cells in female mutants did not yield visible
+        mature zygotes in the comparison. A postfertilization defect remains possible.
+  - subject: anisogamy_fertilization
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anisogamy_trait
+    description: Fertilization between the smaller male gamete and the larger female
+      gamete realizes size-based anisogamy.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0326066
+      snippet: smaller male gametes fuse with larger female gametes
+      notes: Kawai-Toyooka et al. (2025), Introduction. This is the criterion for
+        anisogamy. The male colony experiments in Figures 3–6 measure sperm packet
+        production and do not compare the sizes of partners.
+    - reference: DOI:10.1371/journal.pbio.1001904
+      snippet: small motile sperm
+      notes: Geng et al. (2014), Introduction and Figure 2. Volvox sperm and eggs
+        differ in size. The functional cross supports fertilization without establishing
+        a numerical ratio for the two gametes that fused.

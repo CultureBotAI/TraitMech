@@ -24,14 +24,11 @@ evidence:
 - reference: DOI:10.1186/s13059-021-02521-w
   snippet: Mating of gametes from the same meiotic event represents a particular type
     of inbreeding referred to as intratetrad mating or automixis
-  notes: Papaioannou et al. (2021), PMID:34732243, PMC8567612, Background clause checked
-    in publisher HTML and Europe PMC full-text XML. Scientific abstract, Results,
-    Discussion and main Methods read; actual Figure 1 and all Table S1 pages visually
-    inspected. Figure 1C depicts the automictic life cycle with NBRC 1722 and its
-    diploid progenitor NBRC 1721. It is not a measured automixis rate. This fusion-based
-    usage is narrower than Mogie's scope. Recombination experiments do not establish
-    universal homozygosity or zero recombination. Other figures and detailed supplementary
-    methods remain unread.
+  notes: Papaioannou et al. (2021), PMID:34732243, PMC8567612, Background. Figure
+    1C illustrates the life cycle and Table S1 identifies the diploid NBRC 1721 and
+    its haploid descendants. This usage describes the fusion route. The SPO11 comparison
+    in Figure 4A concerns meiosis and spore viability. It does not measure sibling
+    mating preference or establish a universal recombination outcome.
 canonical_examples:
 - taxon_id: NCBITaxon:36035
   taxon_label: Saccharomycodes ludwigii
@@ -43,6 +40,14 @@ canonical_examples:
     https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs13059-021-02521-w/MediaObjects/13059_2021_2521_MOESM1_ESM.pdf.
     NCBI taxonomy EFetch on 2026-10-05 confirmed the species name at https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=36035;
     no genome accession is authenticated.'
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.1091/mbc.E18-08-0528
+  note: McClure et al. (2018), Figure 2B and E. Time-lapse microscopy followed siblings
+    mating in YJM1418 tetrads after germination. The study used homothallic diploids
+    derived from isolates. This species example carries no inference about the frequency
+    of mating in the original environment or the precise sequence of MPC54 in the
+    cells imaged.
 discussions:
 - discussion_id: automixis-scope-and-hierarchy
   prompt: Preserve source-specific meanings of self-fertilization terms.
@@ -62,15 +67,16 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-05'
 - discussion_id: automixis-mechanism-and-coverage
-  prompt: Resolve route-specific mechanisms without universal genetic claims.
+  prompt: Resolve the other routes to ploidy restoration and the determinants of sibling
+    mating.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: A reproductive phenotype, not a literal mating locus or sequence feature.
-    No single protein pathway is established for all fusion and non-fusion routes,
-    so no causal graph or protein accessions are asserted. Do not infer universal
-    homozygosity, central fusion, absence of outcrossing, or disjoint taxa from event-level
-    distinctions. Retain actual snippet-resolver outcomes separately from direct source
-    checks.
+  rationale: The budding yeast graph covers one fusion route. The spore production
+    and sibling mating studies use different strains and endpoints. The pheromone
+    reporter association cannot establish a unique cause of the strain differences
+    in mating. Seek direct tests of the transition from spore availability to partner
+    choice, and independent evidence for microbial routes without fusion. The existing
+    record does not require a particular recombination pattern or genetic outcome.
   posed_by: codex
   posed_date: '2026-10-05'
 curation_history:
@@ -82,3 +88,160 @@ curation_history:
     no exact record or collision. Reserved METPO:1057800 in v501; broadened beyond
     fusion-only terminology and deferred universal molecular mechanisms.
   llm_assisted: true
+- timestamp: '2026-12-16T14:54:15Z'
+  curator: codex
+  action: ADD_YEAST_SIBLING_MATING_MECHANISM
+  changes: Distinguish the role of Mpc54p in spore formation from observations of
+    compatible siblings mating after germination. Limit the graph to one route of
+    automixis and verify eleven excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: budding_yeast_mating_between_sibling_spores
+  title: Restoration of diploidy by sibling mating in budding yeast
+  description: The meiotic plaque helps partition haploid products into spores. Two
+    siblings of compatible mating types can mate after germination and restore diploidy
+    within one meiotic lineage.
+  scope_status: MECHANISTIC
+  scope_notes: This Saccharomyces cerevisiae route joins membrane assembly, spore
+    production and observations of sibling mating from separate experiments. Mpc54p
+    helps produce the spores. There is no evidence here that it directs partner choice.
+    The graph concerns successful mating between products of one meiosis. Proximity
+    and germination alone do not establish that outcome. Other forms of automixis
+    can compensate for reduction without fusion. The Saccharomycodes stock example
+    supplies independent life-cycle context.
+  nodes:
+  - node_id: automixis_mpc54
+    label: meiotic plaque component Mpc54p
+    node_type: GENE_OR_PROTEIN
+    description: A structural component of the meiotic outer plaque on a spindle pole
+      body in budding yeast.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The reviewed entry for Mpc54p identifies a particular yeast protein.
+      Its domain annotations do not supply an exact family identifier for this plaque
+      component. A GO process for membrane assembly would describe its role.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q08550
+      protein_label: Meiotic plaque component protein 54
+      gene_symbol: MPC54
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 157
+      sequence_version: 1
+      proteome_id: UP000002311
+      role: The S288c product of MPC54 (YOR177C) is a reference for the protein that
+        helps assemble the membrane around a meiotic product. The reference sequence
+        does not establish the alleles in the sporulation or mating experiments.
+      evidence:
+      - reference: DOI:10.1093/emboj/19.14.3657
+        snippet: Mpc54p and Mpc70p
+        notes: Knop and Strasser (2000), scientific abstract. Both proteins localize
+          to the modified spindle pole body during meiosis II. This example identifies
+          Mpc54p. The second protein is the distinct SPO21 product.
+  - node_id: automixis_prospore_membrane
+    label: ascospore-type prospore membrane formation
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0032120
+    description: A membrane grows from the spindle pole body around a haploid product
+      and closes.
+  - node_id: automixis_ascospores
+    label: ascospore formation
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0030437
+    description: Wall deposition and maturation produce sibling spores within one
+      ascus. The route shown requires at least two compatible spores.
+  - node_id: automixis_germination
+    label: spore germination
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0009847
+    description: Neighboring spores from the same meiosis resume growth when nutrients
+      return.
+  - node_id: automixis_sibling_mating
+    label: conjugation with cellular fusion
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0000747
+    description: In this route compatible siblings from one ascus mate. Their cells
+      and nuclei fuse to produce a diploid.
+  - node_id: automixis_trait
+    label: automixis
+    node_type: TRAIT
+    grounding: traitmech:000625
+    description: Both nuclear contributions to the restored diploid come from one
+      meiosis.
+  edges:
+  - subject: automixis_mpc54
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: automixis_prospore_membrane
+    description: Mpc54p helps the plaque organize membrane precursors into a continuous
+      prospore membrane.
+    evidence:
+    - reference: DOI:10.1093/emboj/19.14.3657
+      snippet: the assembly of the precursors to a continuous membrane system is affected
+      notes: Knop and Strasser (2000), scientific abstract. Mutants lacking Mpc54p
+        or Mpc70p progress through the meiotic divisions and retain detectable precursors,
+        but membrane assembly is impaired.
+    - reference: DOI:10.1083/jcb.200507168
+      snippet: Mpc54p, Mpc70p, and Spo74p
+      notes: Taxis et al. (2005), Introduction and Figures 1–3. They tracked Mpc54p
+        at spindle poles and changed the dosage of the three components together.
+        The separate mutant study establishes the requirement for Mpc54p.
+  - subject: automixis_prospore_membrane
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: automixis_ascospores
+    description: Membrane enclosure separates haploid products into compartments where
+      spore walls can form. The number of completed spores constrains the availability
+      of siblings.
+    evidence:
+    - reference: DOI:10.1083/jcb.200507168
+      snippet: grows around a nuclear lobe
+      notes: Taxis et al. (2005), Introduction. Closure partitions the meiotic products
+        before spore wall deposition. The same mother cell retains the spores.
+    - reference: DOI:10.1083/jcb.200507168
+      snippet: strict correlation of the amounts of spores
+      notes: Taxis et al. (2005), Results and Figure 2A. The weighted spore yield
+        increased with joint plaque gene dosage. The experiment did not measure mate
+        choice.
+  - subject: automixis_ascospores
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: automixis_germination
+    description: A tetrad supplies neighboring haploid siblings that can germinate
+      together after transfer to nutrient-rich medium.
+    evidence:
+    - reference: DOI:10.1091/mbc.E18-08-0528
+      snippet: a tetrad with four haploid spores in an ascus
+      notes: McClure et al. (2018), Introduction and Figure 2. The authors followed
+        tetrads by time-lapse microscopy. Spore number and germination synchrony can
+        vary.
+  - subject: automixis_germination
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: automixis_sibling_mating
+    description: After germination a spore can mate with a compatible sibling. Some
+      spores bud first, even in the presence of a partner.
+    evidence:
+    - reference: DOI:10.1091/mbc.E18-08-0528
+      snippet: mated with a sibling
+      notes: McClure et al. (2018), Results and Figure 2B–E. The illustrated YJM1418
+        tetrad showed mating, the YJM1338 tetrad showed budding and a separate YJM1418
+        example included delayed sibling mating.
+  - subject: automixis_sibling_mating
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: automixis_trait
+    description: When the two partners are products of the same meiosis, fusion restores
+      diploidy with both nuclear contributions from one parent cell.
+    evidence:
+    - reference: DOI:10.1091/mbc.E18-08-0528
+      snippet: mate to regenerate a diploid
+      notes: McClure et al. (2018), Introduction and Figure 2. Time-lapse observations
+        identify sibling partners. The life-cycle account explains restoration of
+        ploidy.
+    - reference: DOI:10.1083/jcb.200507168
+      snippet: 75–80% contained all three markers
+      notes: Taxis et al. (2005), Results and Figure 7C. Diploids retaining the markers
+        support nonsister mating in a separate assay. Marker retention in a population
+        cannot identify the ascus of origin of every mating pair. Panel B is a calculation.

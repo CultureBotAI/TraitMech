@@ -36,17 +36,11 @@ evidence:
 - reference: DOI:10.1093/genetics/91.4.657
   snippet: cytogamy generates exconjugant clones that derive their entire genetic
     information from a single meiotic product of their cytoplasmic parent.
-  notes: 'Orias and Hamilton (1979), PMID:17248904, PMC1216858, scientific abstract
-    clause after By analogy to Paramecium, directly checked in Europe PMC core metadata
-    and NCBI PMC EFetch front-matter XML. The abstract reports hyperosmotic-shock-induced
-    cytogamy in tested Tetrahymena thermophila strains and high fertility in most
-    progeny. Its whole-genome-homozygote interpretation is source-specific, not a
-    universal definition requirement or a genome-sequencing result established here.
-    Other rare transmission abnormalities were not characterized in that abstract.
-    The full text, Methods, actual figures and tables remain unread: PMC EFetch withholds
-    body XML, and attempted public PDF retrieval did not yield a readable PDF. Strain
-    provenance is unresolved; no natural canonical example or protein-level causal
-    mechanism is inferred from this abstract.'
+  notes: Orias and Hamilton (1979), PMID:17248904, scientific abstract, clause following
+    the comparison to Paramecium. Most progeny were fertile. The authors also report
+    other rare abnormalities. Their genetic interpretation is specific to this system.
+    The Science report with Flacks and the later syntheses distinguish the nuclear
+    events. The full Genetics article and strain provenance remain unverified.
 discussions:
 - discussion_id: cytogamy-scope-and-hierarchy
   prompt: Distinguish paired-cell self-fertilization from unpaired autogamy.
@@ -66,18 +60,16 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-05'
 - discussion_id: cytogamy-mechanism-and-provenance
-  prompt: Resolve original cytology, strain provenance and molecular mechanisms.
+  prompt: Resolve the molecular switch between exchange, self-fertilization and persistence
+    of separate pronuclei.
   kind: CURATION_TODO
   status: OPEN
-  rationale: The 1967 definitional passage is not a direct cytogamy experiment, the
-    1958 observation is tentative, and the 1979 evidence here is limited to its scientific
-    abstract. Retrieve the original primary study DOI:10.1002/jmor.1050660303 (Wichterman,
-    1940) and the remaining experimental material before stronger cytological or natural-strain
-    claims. That 1940 DOI is a metadata-verified research lead, not counted trait
-    evidence. No canonical example is assigned from unresolved provenance or tentative
-    marker explanations. Induced transmission outcomes do not identify a molecular
-    causal pathway; graphs and protein accessions remain deferred. Retain actual snippet-resolver
-    outcomes separately from direct source checks.
+  rationale: Rad5 and germline Iswi contribute to forming gametic nuclei in ordinary
+    conjugation. The induced cytogamy reports do not identify a protein that redirects
+    the sisters toward each other. Seek direct tests of that transition, strain provenance
+    and the original Wichterman (1940) cytology, DOI:10.1002/jmor.1050660303. The
+    1958 account remains tentative. Hamilton et al. (1988), DOI:10.1093/genetics/118.4.627,
+    show that even progeny homozygosity does not by itself establish this route.
   posed_by: codex
   posed_date: '2026-10-05'
 curation_history:
@@ -106,3 +98,214 @@ curation_history:
     definition, evidence, examples and prior history. v501 carries the existing proposed
     METPO ID with this hierarchy; earlier standalone templates remain historical.
   llm_assisted: true
+- timestamp: '2026-12-16T14:54:15Z'
+  curator: codex
+  action: ADD_TETRAHYMENA_CYTOGAMY_MECHANISM
+  changes: Connect selection of a meiotic product to gametic mitosis, retention and
+    fusion of the two sister nuclei. Distinguish the roles of Rad5 and germline Iswi
+    from the separate evidence for blocked exchange and paired self-fertilization.
+    Verify fourteen excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: tetrahymena_paired_sister_nuclear_fusion
+  title: Paired self-fertilization in Tetrahymena
+  description: A selected meiotic product divides. In the experimentally induced cytogamous
+    route, the sisters remain in their parent cell and fuse there.
+  scope_status: MECHANISTIC
+  scope_notes: This Tetrahymena thermophila graph connects the production of gametic
+    nuclei in ordinary conjugation to an alternative fate in paired cells. The protein
+    experiments address the shared production step. They do not test a switch to cytogamy
+    or a direct role in fusion. Separate reports describe self-fertilization after
+    exchange is blocked. Other abnormalities can leave two separate nuclei or produce
+    homozygous descendants without sister fusion. The phenotype is assigned to the
+    self-fertilizing cell and does not require the same outcome in both partners.
+  nodes:
+  - node_id: cytogamy_rad5
+    label: Rad5 chromatin remodeler
+    node_type: GENE_OR_PROTEIN
+    description: A Snf2 family protein associated with the selected germline nucleus
+      in a conjugating cell.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The HIRAN and RING domains support the assignment but do not
+      identify the whole protein. A general DNA repair term would imply a biochemical
+      mechanism that this study leaves open.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q22M98
+      protein_label: SNF2 family amine-terminal protein
+      taxon_id: NCBITaxon:312017
+      taxon_label: Tetrahymena thermophila (strain SB210)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 113
+      sequence_version: 2
+      proteome_id: UP000009168
+      role: The SB210 reference at TTHERM_00037210 corresponds to the protein that
+        Fukuda et al. call Rad5. The submitted protein name is generic. The reference
+        is not an allele determination for the strains in the mating experiments.
+      evidence:
+      - reference: DOI:10.3390/microorganisms10122426
+        snippet: TTHERM_00037210 encodes Rad5Tt
+        notes: Fukuda et al. (2022), sections 2.7 and 3.1 and Figure S9. The methods,
+          HIRAN motif discussion and experimental diagram agree on the full locus.
+          An earlier list shortens the number. UniProt classifies this product as
+          predicted.
+  - node_id: cytogamy_iswig
+    label: germline Iswi chromatin remodeler
+    node_type: GENE_OR_PROTEIN
+    description: The germline member of the Iswi family localizes to the selected
+      haploid micronucleus.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The SANT domain and the broad Iswi family do not distinguish
+      the germline protein from the somatic paralog. The locus-specific example records
+      the assignment.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q23RG4
+      protein_label: SNF2 family amine-terminal protein
+      taxon_id: NCBITaxon:312017
+      taxon_label: Tetrahymena thermophila (strain SB210)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 105
+      sequence_version: 3
+      proteome_id: UP000009168
+      role: The SB210 reference at TTHERM_00388250 corresponds to the protein that
+        Fukuda et al. call IswiG. The submitted protein name is generic. The reference
+        is not an allele determination for the strains in the mating experiments.
+      evidence:
+      - reference: DOI:10.3390/microorganisms10122426
+        snippet: TTHERM_00388250
+        notes: Fukuda et al. (2022), section 3.1, Figure S9 and supplementary tables
+          on pages 12 and 13. The diagram of the tested locus and both tables support
+          this number. The conflicting TTHERM_00585520 in the prose identifies a different
+          entry. UniProt infers protein existence by homology.
+  - node_id: cytogamy_selection
+    label: selection of a haploid micronucleus
+    node_type: BIOLOGICAL_PROCESS
+    description: One meiotic product persists and acquires the ability to divide.
+      The other haploid micronuclei degenerate.
+  - node_id: cytogamy_prezygotic_mitosis
+    label: mitotic nuclear division
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0140014
+    description: The selected haploid nucleus divides to form two sister gametic pronuclei
+      in the paired cell.
+  - node_id: cytogamy_sister_retention
+    label: retention of both gametic nuclei during pairing
+    node_type: BIOLOGICAL_PROCESS
+    description: The paired cell keeps both sister pronuclei through the stage when
+      an exchange would normally occur.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This step concerns retention of both products of a gametogenic
+      division in their original cell. General nuclear localization and nuclear division
+      terms do not capture the missing reciprocal transfer.
+  - node_id: cytogamy_sister_fusion
+    label: karyogamy
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0000741
+    description: In the cytogamous outcome the two resident sister pronuclei fuse
+      within their cell of origin while it is paired.
+  - node_id: cytogamy_trait
+    label: cytogamy
+    node_type: TRAIT
+    grounding: traitmech:000623
+    description: A paired cell completes self-fertilization without gametic nuclear
+      exchange.
+  edges:
+  - subject: cytogamy_rad5
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: cytogamy_selection
+    description: Rad5 helps one haploid micronucleus survive the selection step that
+      normally precedes gamete formation.
+    evidence:
+    - reference: DOI:10.3390/microorganisms10122426
+      snippet: involved in the hMIC selection
+      notes: Fukuda et al. (2022), section 3.3 and Figure 3D–E. At ten hours 65.97%
+        of the Rad5-deficient pairs lacked micronuclei, while 20.69% showed progeny
+        nuclear development. These categories do not account for all pairs. The authors
+        discuss residual function or compensation.
+  - subject: cytogamy_iswig
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: cytogamy_selection
+    description: Germline Iswi supports selection after meiosis. Affected pairs first
+      form haploid micronuclei and then lose them.
+    evidence:
+    - reference: DOI:10.3390/microorganisms10122426
+      snippet: four normal hMICs were generated
+      notes: Fukuda et al. (2022), section 3.3 and Figure 3C and E. The IswiG comparison
+        yielded 42.89% of pairs without micronuclei at ten hours. The authors describe
+        this as a selection defect. The printed significance inequality in the caption
+        conflicts with the accompanying text.
+  - subject: cytogamy_selection
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: cytogamy_prezygotic_mitosis
+    description: The selected nucleus undergoes prezygotic mitosis and supplies both
+      gametic pronuclei.
+    evidence:
+    - reference: DOI:10.3390/microorganisms10122426
+      snippet: none of the hMIC underwent gametogenic mitosis
+      notes: Fukuda et al. (2022), section 3.3. The description concerns the affected
+        pairs in ordinary conjugation. Some pairs still progressed in each comparison.
+    - reference: DOI:10.1091/mbc.E24-11-0503
+      snippet: gametogenic mitosis to produce gametic pronuclei
+      notes: Akematsu et al. (2025), Introduction and Figure 1. The authors distinguish
+        formation of the sister nuclei from their positioning and subsequent transfer.
+  - subject: cytogamy_prezygotic_mitosis
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: cytogamy_sister_retention
+    description: Mitosis supplies the two sisters that stay together in their parent
+      cell in the cytogamous route.
+    evidence:
+    - reference: DOI:10.1128/EC.00161-08
+      snippet: two sister gametic nuclei derived from the same product
+      notes: Frankel (2008), paragraph before Table 1. The account identifies a single
+        product of meiosis II as the origin of both sisters and cites the primary
+        Science report.
+    - reference: DOI:10.1534/genetics.114.169748
+      snippet: the two sister gamete pronuclei in each conjugant instead fuse to one
+        another
+      notes: Ruehle et al. (2016), Table 1, cytogamy. The review distinguishes this
+        double self-fertilization route from genomic exclusion and the uniparental
+        variant.
+  - subject: cytogamy_sister_retention
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: cytogamy_sister_fusion
+    description: Keeping both sisters in the same cell makes their fusion possible.
+      Failure to exchange alone does not ensure fertilization.
+    evidence:
+    - reference: DOI:10.1126/science.760210
+      snippet: blocks the exchange of gametic nuclei and produces self-fertilized
+        exconjugants
+      notes: Orias, Hamilton and Flacks (1979), scientific abstract. Postmeiotic osmotic
+        shock during pairing inhibited exchange and yielded self-fertilized exconjugants.
+        This induction is specific to the experiment.
+    - reference: DOI:10.1091/mbc.E24-11-0503
+      snippet: two MICs and the parental MAC
+      notes: Akematsu et al. (2025), Results and Figure 3A. A separate positioning
+        defect allowed division but prevented exchange. The separated cells retained
+        two micronuclei and the old macronucleus. This counterexample limits the inference
+        from an exchange defect.
+  - subject: cytogamy_sister_fusion
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: cytogamy_trait
+    description: Union of a paired cell’s own two gametic nuclei without exchange
+      constitutes cytogamy in that cell.
+    evidence:
+    - reference: DOI:10.1128/EC.00161-08
+      snippet: are induced to fuse with each other during conjugation
+      notes: Frankel (2008), paragraph before Table 1. Pairing persists in this account
+        of internal fertilization. The marker results from Orias and Hamilton support
+        a single parental meiotic origin.
+canonical_examples:
+- taxon_id: NCBITaxon:5911
+  taxon_label: Tetrahymena thermophila
+  reference: DOI:10.1093/genetics/91.4.657
+  note: Orias and Hamilton (1979), scientific abstract. The authors report induced
+    cytogamy in laboratory material and transmission from a single meiotic product
+    of the cytoplasmic parent. The species assignment makes no claim of a spontaneous
+    event, a natural isolate or membership in the SB210 reference strain.

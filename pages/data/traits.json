@@ -239431,7 +239431,7 @@
       {
         "reference": "DOI:10.1038/s42003-018-0019-5",
         "snippet": "Male and female gametes differing in size\u2014anisogamy\u2014emerged independently from isogamous ancestors in various eukaryotic lineages",
-        "notes": "Hamaji et al. (2018), PMID:30271904, PMC6123790. Exact opening scientific-abstract clause checked in raw XML, not the separate editorial summary. Size dimorphism defines the phenotype; evolutionary origin is not part of this definition. Main text, Methods and captions were read and actual Figure 3 inspected: Eudorina gametes provide independent phenotype observations. Comparative MT architecture and RT-PCR expression do not demonstrate a gamete-size causal pathway. Results associate genomes with NIES-4100/4018, whereas Methods name NIES-3985/3984 for sequencing and the former sibling strains for other experiments. This unresolved discrepancy prevents strain-to-assembly inference here. Other actual figures and supplements remain unread."
+        "notes": "Hamaji et al. (2018), PMID:30271904, PMC6123790. Exact opening scientific-abstract clause checked in raw XML, not the separate editorial summary. Size dimorphism defines the phenotype; evolutionary origin is not part of this definition. Main text, Methods and captions were read and actual Figure 3 inspected: Eudorina gametes provide independent phenotype observations. Comparative MT architecture and RT-PCR expression do not demonstrate a gamete-size causal pathway. Results associate genomes with NIES-4100/4018, whereas Methods name NIES-3985/3984 for sequencing and the former sibling strains for other experiments. The first deposited scaffolds BDSI01000001.1 (SAMD00022973, E4) and BDSJ01000001.1 (SAMD00022974, E2) in PRJDB3310 support the sequencing assignments in Methods. The Results text still conflicts. These two scaffold records cannot identify the cells in Figure 3. Other figures and supplements were outside this check."
       },
       {
         "reference": "DOI:10.1186/1471-2148-14-37",
@@ -239469,10 +239469,10 @@
       },
       {
         "discussion_id": "anisogamy-mechanism-and-provenance",
-        "prompt": "Resolve size-control mechanisms and strain discrepancies before extension.",
+        "prompt": "Identify what controls final gamete size and resolve the remaining strain and sequence discrepancies.",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "The observed gamete phenotype is not a literal MID locus, a sequence profile, an expanded mating-type region, or an expression signature. Comparative genomic associations and the proposed evolutionary role of MID do not justify causal edges for size dimorphism. Resolve native protein accessions and perturbation evidence before a causal graph; no NONMECHANISTIC graph bypasses this gap. Keep the 2018 Results/Methods strain mismatch unresolved until primary metadata reconciles it. Collection date conflicts do not invalidate the directly observed 2014 phenotype, but constrain strain-history claims. A collection's blank mutation field is not proof of an unmutated genome. Read remaining source material before quantitative or evolutionary extensions; preserve actual abstract-resolver verdicts separately from manual full-text checks.",
+        "rationale": "The male differentiation experiments establish a contribution to sperm production. They do not isolate quantitative size control. Keep mating-region architecture, expression and the frequency of colonies bearing sperm packets separate from gamete dimensions. In Eudorina the checked scaffold metadata support the Methods assignment, while the Results name other siblings. Preserve the collection-date uncertainty for Colemanosphaera. Resolve the Volvox VSR1 sequence differences before identifying an exact experimental product. The data do not establish an evolutionary sequence among these algae.",
         "posed_by": "codex",
         "posed_date": "2026-10-05"
       }
@@ -239498,6 +239498,183 @@
         "action": "LINKED_NARROWER_TRAIT",
         "changes": "Replaced the future oogamy-child TODO with traitmech:000621 and its qualified motility scope. Preserved the broad size-based definition, evidence, canonical example, parent and remaining open mapping questions.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T14:54:13Z",
+        "curator": "codex",
+        "action": "ADD_ALGAL_GAMETE_DIMORPHISM_MECHANISM",
+        "changes": "Separate male cleavage, sperm release and development of a larger partner. Limit the genetic evidence for VSR1 to Volvox and verify fourteen excerpts.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "volvocine_gamete_differentiation",
+        "title": "Development and fusion of differently sized gametes in volvocine algae",
+        "description": "Repeated divisions produce packets of small male gametes. Released sperm can fertilize a larger partner. In Colemanosphaera the female gamete develops without the repeated divisions seen in the male.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The genetic evidence for VSR1 comes from Volvox carteri f. nagariensis, an oogamous example within the broad size-based definition. The developmental comparison in Colemanosphaera and packet release in Eudorina do not establish VSR1 function in either genus. Each fertilization involves partners of the same species. These experiments leave open how final gamete sizes are set and whether a given difference is sufficient for successful fusion.",
+        "nodes": [
+          {
+            "node_id": "anisogamy_vsr1",
+            "label": "VSR1 gamete differentiation factor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "This RWP-RK transcription factor contributes to the differentiation of sexual reproductive cells in Volvox.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR003035 and IPR044607 identify shared features of RWP-RK proteins. They cannot distinguish VSR1 from other family members.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:D8U7F8",
+                "protein_label": "RWP-RK domain-containing transcription factor",
+                "taxon_id": "NCBITaxon:3068",
+                "taxon_label": "Volvox carteri f. nagariensis",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 41,
+                "sequence_version": 1,
+                "proteome_id": "UP000001058",
+                "role": "Predicted Eve reference protein for the VSR1 locus. Three regions totaling 1,695 residues match the published VcRWP2 sequence and occur only in D8U7F8 among the 14,335 reference proteins checked. The 1,881-residue entry differs from the 1,884-residue paper model. The comparison does not identify the exact product of the rescue construct.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.2305099120",
+                    "snippet": "originally RWP2, Vocar.0014s0106",
+                    "notes": "Geng et al. (2023), Results on Volvox and Dataset S1. Ungapped VcRWP2 residues 190\u2013484, 485\u20131314 and 1315\u20131884 match residues 1\u2013295, 336\u20131165 and 1312\u20131881 of D8U7F8. Gene 9625037 links the reference product to VOLCADRAFT_118787 and XP_002954587.1. The paper supplies the name and experimental evidence. The sequence comparison links the two gene models."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "anisogamy_packet",
+            "label": "cleavage of male precursors into sperm packets",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A reproductive cell divides repeatedly to produce a group of smaller male gametes.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0048232 requires meiosis. These haploid precursors undergo further mitotic divisions. GO:0007283 describes differentiation from a male germ line stem cell."
+          },
+          {
+            "node_id": "anisogamy_release",
+            "label": "dissociation of sperm packets",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A packet breaks apart, freeing individual sperm that can reach female gametes.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The cells have already formed. Generic gamete production would obscure their release from a multicellular packet."
+          },
+          {
+            "node_id": "anisogamy_female",
+            "label": "development of larger female gametes",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "In the motile female example, reproductive cells become female gametes without the repeated divisions that subdivide male precursors. In the oogamous example the large female gametes are eggs.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "An egg-specific term would exclude the development of flagellated female gametes in Colemanosphaera."
+          },
+          {
+            "node_id": "anisogamy_fertilization",
+            "label": "single fertilization",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0007338",
+            "description": "One sperm fuses with one larger female gamete. The location of fusion and motility of the larger partner vary among the algae examined."
+          },
+          {
+            "node_id": "anisogamy_trait",
+            "label": "anisogamy",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000620",
+            "description": "The gamete types that unite differ in size. The comparison is between individual gametes."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "anisogamy_vsr1",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "anisogamy_packet",
+            "description": "VSR1 contributes to the switch from male reproductive precursors to sperm packets in sexually induced Volvox.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2305099120",
+                "snippet": "did not cleave into sperm packets",
+                "notes": "Geng et al. (2023), Results and Figure 3B\u2013G. Male mutants retained the early pattern of reproductive precursors. Those cells subsequently developed as vegetative juveniles."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.2305099120",
+                "snippet": "restoration of sperm packets",
+                "notes": "Figure 3H\u2013I shows recovery of packet development with tagged VSR1. Supplementary Table S4 scores gametogenesis and fertility together. It cannot localize the effect to gamete fusion or quantify a change in cell size."
+              }
+            ]
+          },
+          {
+            "subject": "anisogamy_packet",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "anisogamy_release",
+            "description": "Repeated male divisions supply the sperm that separate from the packet.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pbio.1001904",
+                "snippet": "break apart into individual sperm",
+                "notes": "Geng et al. (2014), description of Figure 1C and Results with Figure 2F\u2013I. Additional divisions of a Volvox male precursor produce 64 or 128 cells in a packet. The whole packet travels before it dissociates."
+              },
+              {
+                "reference": "DOI:10.1038/s42003-018-0019-5",
+                "snippet": "packet dissociated into individual sperm",
+                "notes": "Hamaji et al. (2018), Figure 3b caption. In Eudorina individual sperm entered a female colony. Entry alone does not demonstrate fertilization."
+              }
+            ]
+          },
+          {
+            "subject": "anisogamy_release",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "anisogamy_fertilization",
+            "description": "Individual sperm released from the packets can fertilize female gametes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pbio.1001904",
+                "snippet": "fertilize wild-type eggs",
+                "notes": "Geng et al. (2014), Results and Figure 2D\u2013I. Sperm from a sex-reversed Volvox donor produced zygotes and surviving progeny in a cross with wild-type females. Some sperm were defective. A separate viability comparison in Table S1 gives no success rate for these individual sperm."
+              }
+            ]
+          },
+          {
+            "subject": "anisogamy_female",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "anisogamy_fertilization",
+            "description": "Female development supplies the larger partner for fertilization, which can be motile or immotile.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/1471-2148-14-37",
+                "snippet": "female gametes formed without successive cell divisions",
+                "notes": "Nozaki et al. (2014), comparison of gamete development and Figure 3. In Colemanosphaera charkowiensis the two motile gametes fuse outside the colony. Male cells undergo repeated divisions. The size comparison concerns individual sperm, since an entire packet can be as wide as a female gamete."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.2305099120",
+                "snippet": "fertilize the large immotile egg cells",
+                "notes": "Geng et al. (2023), Introduction and Figure 3J\u2013M. Volvox supplies the oogamous example. Large egg-like cells in female mutants did not yield visible mature zygotes in the comparison. A postfertilization defect remains possible."
+              }
+            ]
+          },
+          {
+            "subject": "anisogamy_fertilization",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "anisogamy_trait",
+            "description": "Fertilization between the smaller male gamete and the larger female gamete realizes size-based anisogamy.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0326066",
+                "snippet": "smaller male gametes fuse with larger female gametes",
+                "notes": "Kawai-Toyooka et al. (2025), Introduction. This is the criterion for anisogamy. The male colony experiments in Figures 3\u20136 measure sperm packet production and do not compare the sizes of partners."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pbio.1001904",
+                "snippet": "small motile sperm",
+                "notes": "Geng et al. (2014), Introduction and Figure 2. Volvox sperm and eggs differ in size. The functional cross supports fertilization without establishing a numerical ratio for the two gametes that fused."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -240562,7 +240739,7 @@
       {
         "reference": "DOI:10.1017/S0016672300010740",
         "snippet": "the synkaryon, or fertilization nucleus, is formed by the union of two pronuclei from the same individual.",
-        "notes": "Nobili and Luporini (1967), Introduction p.35, contiguous clause after Thus, checked against the typeset publisher PDF. Main text and Summary were read; pp.35-39 and Tables 1-2 were visually inspected. Results 3(i) use serially fixed cells, not live fusion tracking. Genetic identity of fusing nuclei was inferred, not resolved cytologically. Results 3(ii) and Summary support retention of mt-locus heterozygosity in A-25; complete homozygosity therefore does not define autogamy. This is marker evidence, not whole-genome heterozygosity measurement or an identified molecular mechanism. Table 3 was not visually audited; no quantitative reanalysis is claimed."
+        "notes": "Nobili and Luporini (1967), Introduction p.35, clause following Thus. Serially fixed cells show nuclear stages. The authors inferred nuclear relatedness from markers. Tables 1 and 2 support retention of mt heterozygosity in the twelve tested A-25 clones. In Table 3 the three counts sum to 105 whereas the text reports 104. Low hybrid survival and possible macronuclear regeneration limit interpretation. The marker data do not establish genome-wide heterozygosity."
       },
       {
         "reference": "DOI:10.1016/0014-4827(86)90492-1",
@@ -240586,6 +240763,12 @@
         "taxon_label": "Moneuplotes minuta",
         "reference": "DOI:10.1017/S0016672300010740",
         "note": "Qualified A-25 example, named Euplotes minuta in the paper. Material and Methods p.36 traces it to coastal sand near Pisa, subsequently laboratory-maintained; no exact collection year is inferred from the relative date. Serial fixed-cell cytology supports the phenotype. Nonautogamic controls 5G/20 and hybrid offspring are not this example; A-25 also conjugates. NCBI https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=74792 and EFetch taxonomy XML checked on 2026-10-05 resolve Moneuplotes minuta with Euplotes minuta as a synonym. This species-name mapping does not authenticate a modern strain accession or reference genome."
+      },
+      {
+        "taxon_id": "NCBITaxon:5888",
+        "taxon_label": "Paramecium tetraurelia",
+        "reference": "DOI:10.1007/s42995-026-00378-1",
+        "note": "Zuo et al. (2026), strain 51, Figures 2A and 4. The life-cycle account describes fusion of two nuclei within a single cell. Control cells illustrate progression through the nuclear stages of autogamy. The taxon is at species rank and the example describes laboratory material."
       }
     ],
     "discussions": [
@@ -240600,10 +240783,10 @@
       },
       {
         "discussion_id": "autogamy-mechanism-and-coverage",
-        "prompt": "Resolve molecular mechanisms and broader taxon coverage before extension.",
+        "prompt": "Resolve how the gametic nuclei are selected and fuse in different ciliates.",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "This is an organismal reproductive phenotype, not the literal mt marker locus or a heat-shock expression signature. Nuclear-selection inference, nutritional commitment and survival associations do not supply a universal protein-resolved mechanism. No causal graph bypasses missing accession-level and perturbation evidence. Keep macronuclear-fragmentation scoring separate from directly observed fusion. The earlier metadata-only lead DOI:10.1080/0269249X.2013.791344 is now resolved by direct reading of sections 5.2.1-5.2.2: paedogamy traitmech:000624 is distinct and automixis broader. Molecular mechanisms, wider taxon coverage and external equivalences remain open; the terminology source alone does not establish them. Preserve actual abstract-resolver verdicts separately from direct full-text checks.",
+        "rationale": "The strain 51 study supports Tfdp-dependent meiotic progression in Paramecium. Separate the contributions of the two paralogs and seek direct tests of downstream selection and fusion. The mt marker study in Moneuplotes suggests another route to gametic nuclei. The mechanism of preferential union in A-25 remains unresolved. Preserve the distinction from paired cytogamy and from fusion of separate gametes.",
         "posed_by": "codex",
         "posed_date": "2026-10-05"
       }
@@ -240643,6 +240826,187 @@
         "action": "RESOLVED_PARENT_GAP",
         "changes": "Reparented below automixis traitmech:000625 and documented the resolved parent gap while retaining other open terminology and mapping questions. Preserved definition, evidence, examples and prior history. v501 carries the existing proposed METPO ID with this hierarchy; earlier standalone templates remain historical.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T14:54:15Z",
+        "curator": "codex",
+        "action": "ADD_PARAMECIUM_AUTOGAMY_MECHANISM",
+        "changes": "Distinguish the two Tfdp1 paralogs, the impaired progression through meiosis and the subsequent division and union of resident nuclei. Check the evidence for another nuclear route in Moneuplotes. Verify twelve excerpts.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "paramecium_autogamy_by_sister_nuclear_fusion",
+        "title": "Self-fertilization by fusion of sister nuclei in Paramecium",
+        "description": "Micronuclear meiosis supplies a single retained haploid product. Its mitotic daughters fuse within the unpaired cell.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This route concerns Paramecium tetraurelia. The Tfdp1a and Tfdp1b perturbations support a contribution to meiosis. They do not isolate each paralog completely. The later steps come from the described life cycle. Neither old macronuclear fragmentation nor a single visible micronucleus establishes successful fertilization. A role in choosing or fusing the nuclei remains untested. The Moneuplotes example illustrates that genetic identity of the fusing nuclei is not required for the broader trait.",
+        "nodes": [
+          {
+            "node_id": "autogamy_tfdp1a",
+            "label": "transcription factor DP paralog Tfdp1a",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A member of the DP family expressed during sexual development. The study distinguishes this paralog from Tfdp1b.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "InterPro IPR015648 covers the DP family and the shared winged-helix domain occurs in multiple proteins. Neither specifies the Tfdp1a paralog tested here. The example identifies its translation.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0EC67",
+                "protein_label": "E2F/DP family winged-helix DNA-binding domain-containing protein",
+                "taxon_id": "NCBITaxon:5888",
+                "taxon_label": "Paramecium tetraurelia",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 87,
+                "sequence_version": 1,
+                "proteome_id": "UP000000600",
+                "role": "The strain 51 Tfdp1a translation matches all 229 residues of A0EC67. The UniProt entry uses the locus GSPATT00025620001 and infers protein existence by homology. The reference proteome lists stock d4-2. The strains remain distinct.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1007/s42995-026-00378-1",
+                    "snippet": "Tfdp1a",
+                    "notes": "Zuo et al. (2026), Figure 1A. The Tfdp1a row identifies PTET.51.1.P0890123. The corresponding ParameciumDB stock 51 translation matches A0EC67 exactly. PTET.51.1.P1190091 encodes the other paralog, Tfdp1b."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "autogamy_tfdp1b",
+            "label": "transcription factor DP paralog Tfdp1b",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A second DP family member studied alongside Tfdp1a in developing Paramecium.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "InterPro IPR015648 covers both paralogs. The paper and the stock 51 gene model distinguish Tfdp1b. The related gene identifier and sequence support the shorter reference example.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0BNU0",
+                "protein_label": "E2F/DP family winged-helix DNA-binding domain-containing protein",
+                "taxon_id": "NCBITaxon:5888",
+                "taxon_label": "Paramecium tetraurelia",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 85,
+                "sequence_version": 1,
+                "proteome_id": "UP000000600",
+                "role": "This homology-based reference represents Tfdp1b. Its 231 residues match positions 3 to 233 of the stock 51 translation. The reference proteome lists stock d4-2. The two additional residues in the stock 51 model leave the exact N terminus open.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1007/s42995-026-00378-1",
+                    "snippet": "Tfdp1b",
+                    "notes": "Zuo et al. (2026), Figure 1A. The Tfdp1b row names PTET.51.1.P1190091. ParameciumDB links its gene to GSPATG00030846001. The matching numeric stem of GSPATT00030846001 and the unique full-length alignment of A0BNU0 support this correspondence."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "autogamy_meiosis",
+            "label": "meiotic cell cycle",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0051321",
+            "description": "In Paramecium tetraurelia the two germline micronuclei undergo meiosis to form eight haploid nuclei."
+          },
+          {
+            "node_id": "autogamy_gametic_mitosis",
+            "label": "mitotic nuclear division",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0140014",
+            "description": "One retained haploid nucleus divides within the unpaired cell. The other meiotic products degenerate."
+          },
+          {
+            "node_id": "autogamy_fusion",
+            "label": "karyogamy",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0000741",
+            "description": "The two daughter nuclei fuse to form a diploid fertilization nucleus while the cell remains undivided."
+          },
+          {
+            "node_id": "autogamy_trait",
+            "label": "autogamy",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000622",
+            "description": "An unpaired cell produces and unites its own gametic nuclei."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "autogamy_tfdp1a",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "autogamy_meiosis",
+            "description": "Tfdp1a contributes to progression through micronuclear meiosis. Depletion increases the fraction of cells with spindle-shaped micronuclei.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s42995-026-00378-1",
+                "snippet": "depletion arrests MICs at metaphase",
+                "notes": "Zuo et al. (2026), Results, Figure 4F and Supplementary Table S4. The authors report 21.2% in controls and 65.74% after targeting Tfdp1a, with the largest fraction after dual depletion. Single knockdowns leave uncertainty about effects on the other transcript. The study does not establish a unique direct transcriptional target."
+              }
+            ]
+          },
+          {
+            "subject": "autogamy_tfdp1b",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "autogamy_meiosis",
+            "description": "Targeting Tfdp1b also impairs progression through micronuclear meiosis. The effect is stronger when both paralogs are targeted.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s42995-026-00378-1",
+                "snippet": "spindle-shaped phase",
+                "notes": "Zuo et al. (2026), Results and Figure 4F. Spindle-shaped micronuclei were reported in 54.75% of cells after targeting Tfdp1b and 88.51% after targeting both paralogs. The control value was 21.2%. Supplementary Table S4 leaves uncertainty about effects on the other transcript."
+              }
+            ]
+          },
+          {
+            "subject": "autogamy_meiosis",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "autogamy_gametic_mitosis",
+            "description": "Completion of meiosis supplies the haploid nucleus that divides to produce both gametic nuclei.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s42995-026-00378-1",
+                "snippet": "One of the haploid nuclei divides mitotically",
+                "notes": "Zuo et al. (2026), Figure 2A and caption. The life-cycle diagram shows retention of one of eight meiotic products. The stage counts in Figure 4 do not follow an individual nucleus through every division."
+              }
+            ]
+          },
+          {
+            "subject": "autogamy_gametic_mitosis",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "autogamy_fusion",
+            "description": "The retained nucleus produces two sister nuclei that can fuse inside the same cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s42995-026-00378-1",
+                "snippet": "the products fuse to form the zygotic nucleus",
+                "notes": "Zuo et al. (2026), Figure 2A. This is the normal postmeiotic sequence in the illustrated route. The depletion data concern an earlier step."
+              },
+              {
+                "reference": "DOI:10.1128/EC.00258-10",
+                "snippet": "meiosis, karyogamy",
+                "notes": "Nowak et al. (2011), scientific abstract. The authors place karyogamy in the nuclear cycle before assembly of the new somatic genome."
+              }
+            ]
+          },
+          {
+            "subject": "autogamy_fusion",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "autogamy_trait",
+            "description": "Fusion of the two resident gametic nuclei in the unpaired cell completes self-fertilization without the union of separate gametes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/EC.00258-10",
+                "snippet": "during autogamy, a self-fertilization process",
+                "notes": "Nowak et al. (2011), scientific abstract. In Paramecium tetraurelia the sexual cycle can proceed by self-fertilization. Thind et al. (2020), Introduction, describe the unpaired state and the origin of both gametic nuclei."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -240666,7 +241030,7 @@
       {
         "reference": "DOI:10.1186/s13059-021-02521-w",
         "snippet": "Mating of gametes from the same meiotic event represents a particular type of inbreeding referred to as intratetrad mating or automixis",
-        "notes": "Papaioannou et al. (2021), PMID:34732243, PMC8567612, Background clause checked in publisher HTML and Europe PMC full-text XML. Scientific abstract, Results, Discussion and main Methods read; actual Figure 1 and all Table S1 pages visually inspected. Figure 1C depicts the automictic life cycle with NBRC 1722 and its diploid progenitor NBRC 1721. It is not a measured automixis rate. This fusion-based usage is narrower than Mogie's scope. Recombination experiments do not establish universal homozygosity or zero recombination. Other figures and detailed supplementary methods remain unread."
+        "notes": "Papaioannou et al. (2021), PMID:34732243, PMC8567612, Background. Figure 1C illustrates the life cycle and Table S1 identifies the diploid NBRC 1721 and its haploid descendants. This usage describes the fusion route. The SPO11 comparison in Figure 4A concerns meiosis and spore viability. It does not measure sibling mating preference or establish a universal recombination outcome."
       }
     ],
     "canonical_examples": [
@@ -240675,6 +241039,12 @@
         "taxon_label": "Saccharomycodes ludwigii",
         "reference": "DOI:10.1186/s13059-021-02521-w",
         "note": "Qualified NBRC 1721 strain-family example in Figure 1C; not a strain-specific automixis-frequency measurement. Table S1 p.1 and p.3 footnote 2 identify NBRC 1721 as a wild diploid isolate from grape must, Japan, 1964. NBRC 1722 is a single-spore descendant, not that wild parent or an engineered deletion strain. Provenance: https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs13059-021-02521-w/MediaObjects/13059_2021_2521_MOESM1_ESM.pdf. NCBI taxonomy EFetch on 2026-10-05 confirmed the species name at https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=36035; no genome accession is authenticated."
+      },
+      {
+        "taxon_id": "NCBITaxon:4932",
+        "taxon_label": "Saccharomyces cerevisiae",
+        "reference": "DOI:10.1091/mbc.E18-08-0528",
+        "note": "McClure et al. (2018), Figure 2B and E. Time-lapse microscopy followed siblings mating in YJM1418 tetrads after germination. The study used homothallic diploids derived from isolates. This species example carries no inference about the frequency of mating in the original environment or the precise sequence of MPC54 in the cells imaged."
       }
     ],
     "discussions": [
@@ -240689,10 +241059,10 @@
       },
       {
         "discussion_id": "automixis-mechanism-and-coverage",
-        "prompt": "Resolve route-specific mechanisms without universal genetic claims.",
+        "prompt": "Resolve the other routes to ploidy restoration and the determinants of sibling mating.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "A reproductive phenotype, not a literal mating locus or sequence feature. No single protein pathway is established for all fusion and non-fusion routes, so no causal graph or protein accessions are asserted. Do not infer universal homozygosity, central fusion, absence of outcrossing, or disjoint taxa from event-level distinctions. Retain actual snippet-resolver outcomes separately from direct source checks.",
+        "rationale": "The budding yeast graph covers one fusion route. The spore production and sibling mating studies use different strains and endpoints. The pheromone reporter association cannot establish a unique cause of the strain differences in mating. Seek direct tests of the transition from spore availability to partner choice, and independent evidence for microbial routes without fusion. The existing record does not require a particular recombination pattern or genetic outcome.",
         "posed_by": "codex",
         "posed_date": "2026-10-05"
       }
@@ -240704,6 +241074,176 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added automixis with two DOI-backed snippets and a qualified natural yeast strain-family example. Ignored-and-hidden novelty and allocation searches found no exact record or collision. Reserved METPO:1057800 in v501; broadened beyond fusion-only terminology and deferred universal molecular mechanisms.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T14:54:15Z",
+        "curator": "codex",
+        "action": "ADD_YEAST_SIBLING_MATING_MECHANISM",
+        "changes": "Distinguish the role of Mpc54p in spore formation from observations of compatible siblings mating after germination. Limit the graph to one route of automixis and verify eleven excerpts.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "budding_yeast_mating_between_sibling_spores",
+        "title": "Restoration of diploidy by sibling mating in budding yeast",
+        "description": "The meiotic plaque helps partition haploid products into spores. Two siblings of compatible mating types can mate after germination and restore diploidy within one meiotic lineage.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This Saccharomyces cerevisiae route joins membrane assembly, spore production and observations of sibling mating from separate experiments. Mpc54p helps produce the spores. There is no evidence here that it directs partner choice. The graph concerns successful mating between products of one meiosis. Proximity and germination alone do not establish that outcome. Other forms of automixis can compensate for reduction without fusion. The Saccharomycodes stock example supplies independent life-cycle context.",
+        "nodes": [
+          {
+            "node_id": "automixis_mpc54",
+            "label": "meiotic plaque component Mpc54p",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A structural component of the meiotic outer plaque on a spindle pole body in budding yeast.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The reviewed entry for Mpc54p identifies a particular yeast protein. Its domain annotations do not supply an exact family identifier for this plaque component. A GO process for membrane assembly would describe its role.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q08550",
+                "protein_label": "Meiotic plaque component protein 54",
+                "gene_symbol": "MPC54",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 157,
+                "sequence_version": 1,
+                "proteome_id": "UP000002311",
+                "role": "The S288c product of MPC54 (YOR177C) is a reference for the protein that helps assemble the membrane around a meiotic product. The reference sequence does not establish the alleles in the sporulation or mating experiments.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1093/emboj/19.14.3657",
+                    "snippet": "Mpc54p and Mpc70p",
+                    "notes": "Knop and Strasser (2000), scientific abstract. Both proteins localize to the modified spindle pole body during meiosis II. This example identifies Mpc54p. The second protein is the distinct SPO21 product."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "automixis_prospore_membrane",
+            "label": "ascospore-type prospore membrane formation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0032120",
+            "description": "A membrane grows from the spindle pole body around a haploid product and closes."
+          },
+          {
+            "node_id": "automixis_ascospores",
+            "label": "ascospore formation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0030437",
+            "description": "Wall deposition and maturation produce sibling spores within one ascus. The route shown requires at least two compatible spores."
+          },
+          {
+            "node_id": "automixis_germination",
+            "label": "spore germination",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0009847",
+            "description": "Neighboring spores from the same meiosis resume growth when nutrients return."
+          },
+          {
+            "node_id": "automixis_sibling_mating",
+            "label": "conjugation with cellular fusion",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0000747",
+            "description": "In this route compatible siblings from one ascus mate. Their cells and nuclei fuse to produce a diploid."
+          },
+          {
+            "node_id": "automixis_trait",
+            "label": "automixis",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000625",
+            "description": "Both nuclear contributions to the restored diploid come from one meiosis."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "automixis_mpc54",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "automixis_prospore_membrane",
+            "description": "Mpc54p helps the plaque organize membrane precursors into a continuous prospore membrane.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1093/emboj/19.14.3657",
+                "snippet": "the assembly of the precursors to a continuous membrane system is affected",
+                "notes": "Knop and Strasser (2000), scientific abstract. Mutants lacking Mpc54p or Mpc70p progress through the meiotic divisions and retain detectable precursors, but membrane assembly is impaired."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.200507168",
+                "snippet": "Mpc54p, Mpc70p, and Spo74p",
+                "notes": "Taxis et al. (2005), Introduction and Figures 1\u20133. They tracked Mpc54p at spindle poles and changed the dosage of the three components together. The separate mutant study establishes the requirement for Mpc54p."
+              }
+            ]
+          },
+          {
+            "subject": "automixis_prospore_membrane",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "automixis_ascospores",
+            "description": "Membrane enclosure separates haploid products into compartments where spore walls can form. The number of completed spores constrains the availability of siblings.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1083/jcb.200507168",
+                "snippet": "grows around a nuclear lobe",
+                "notes": "Taxis et al. (2005), Introduction. Closure partitions the meiotic products before spore wall deposition. The same mother cell retains the spores."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.200507168",
+                "snippet": "strict correlation of the amounts of spores",
+                "notes": "Taxis et al. (2005), Results and Figure 2A. The weighted spore yield increased with joint plaque gene dosage. The experiment did not measure mate choice."
+              }
+            ]
+          },
+          {
+            "subject": "automixis_ascospores",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "automixis_germination",
+            "description": "A tetrad supplies neighboring haploid siblings that can germinate together after transfer to nutrient-rich medium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1091/mbc.E18-08-0528",
+                "snippet": "a tetrad with four haploid spores in an ascus",
+                "notes": "McClure et al. (2018), Introduction and Figure 2. The authors followed tetrads by time-lapse microscopy. Spore number and germination synchrony can vary."
+              }
+            ]
+          },
+          {
+            "subject": "automixis_germination",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "automixis_sibling_mating",
+            "description": "After germination a spore can mate with a compatible sibling. Some spores bud first, even in the presence of a partner.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1091/mbc.E18-08-0528",
+                "snippet": "mated with a sibling",
+                "notes": "McClure et al. (2018), Results and Figure 2B\u2013E. The illustrated YJM1418 tetrad showed mating, the YJM1338 tetrad showed budding and a separate YJM1418 example included delayed sibling mating."
+              }
+            ]
+          },
+          {
+            "subject": "automixis_sibling_mating",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "automixis_trait",
+            "description": "When the two partners are products of the same meiosis, fusion restores diploidy with both nuclear contributions from one parent cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1091/mbc.E18-08-0528",
+                "snippet": "mate to regenerate a diploid",
+                "notes": "McClure et al. (2018), Introduction and Figure 2. Time-lapse observations identify sibling partners. The life-cycle account explains restoration of ploidy."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.200507168",
+                "snippet": "75\u201380% contained all three markers",
+                "notes": "Taxis et al. (2005), Results and Figure 7C. Diploids retaining the markers support nonsister mating in a separate assay. Marker retention in a population cannot identify the ascus of origin of every mating pair. Panel B is a calculation."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -254315,7 +254855,7 @@
       {
         "reference": "DOI:10.1093/genetics/91.4.657",
         "snippet": "cytogamy generates exconjugant clones that derive their entire genetic information from a single meiotic product of their cytoplasmic parent.",
-        "notes": "Orias and Hamilton (1979), PMID:17248904, PMC1216858, scientific abstract clause after By analogy to Paramecium, directly checked in Europe PMC core metadata and NCBI PMC EFetch front-matter XML. The abstract reports hyperosmotic-shock-induced cytogamy in tested Tetrahymena thermophila strains and high fertility in most progeny. Its whole-genome-homozygote interpretation is source-specific, not a universal definition requirement or a genome-sequencing result established here. Other rare transmission abnormalities were not characterized in that abstract. The full text, Methods, actual figures and tables remain unread: PMC EFetch withholds body XML, and attempted public PDF retrieval did not yield a readable PDF. Strain provenance is unresolved; no natural canonical example or protein-level causal mechanism is inferred from this abstract."
+        "notes": "Orias and Hamilton (1979), PMID:17248904, scientific abstract, clause following the comparison to Paramecium. Most progeny were fertile. The authors also report other rare abnormalities. Their genetic interpretation is specific to this system. The Science report with Flacks and the later syntheses distinguish the nuclear events. The full Genetics article and strain provenance remain unverified."
       }
     ],
     "discussions": [
@@ -254330,10 +254870,10 @@
       },
       {
         "discussion_id": "cytogamy-mechanism-and-provenance",
-        "prompt": "Resolve original cytology, strain provenance and molecular mechanisms.",
+        "prompt": "Resolve the molecular switch between exchange, self-fertilization and persistence of separate pronuclei.",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "The 1967 definitional passage is not a direct cytogamy experiment, the 1958 observation is tentative, and the 1979 evidence here is limited to its scientific abstract. Retrieve the original primary study DOI:10.1002/jmor.1050660303 (Wichterman, 1940) and the remaining experimental material before stronger cytological or natural-strain claims. That 1940 DOI is a metadata-verified research lead, not counted trait evidence. No canonical example is assigned from unresolved provenance or tentative marker explanations. Induced transmission outcomes do not identify a molecular causal pathway; graphs and protein accessions remain deferred. Retain actual snippet-resolver outcomes separately from direct source checks.",
+        "rationale": "Rad5 and germline Iswi contribute to forming gametic nuclei in ordinary conjugation. The induced cytogamy reports do not identify a protein that redirects the sisters toward each other. Seek direct tests of that transition, strain provenance and the original Wichterman (1940) cytology, DOI:10.1002/jmor.1050660303. The 1958 account remains tentative. Hamilton et al. (1988), DOI:10.1093/genetics/118.4.627, show that even progeny homozygosity does not by itself establish this route.",
         "posed_by": "codex",
         "posed_date": "2026-10-05"
       }
@@ -254359,6 +254899,226 @@
         "action": "RESOLVED_PARENT_GAP",
         "changes": "Reparented below automixis traitmech:000625 and documented the resolved parent gap while retaining other open terminology and mapping questions. Preserved definition, evidence, examples and prior history. v501 carries the existing proposed METPO ID with this hierarchy; earlier standalone templates remain historical.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T14:54:15Z",
+        "curator": "codex",
+        "action": "ADD_TETRAHYMENA_CYTOGAMY_MECHANISM",
+        "changes": "Connect selection of a meiotic product to gametic mitosis, retention and fusion of the two sister nuclei. Distinguish the roles of Rad5 and germline Iswi from the separate evidence for blocked exchange and paired self-fertilization. Verify fourteen excerpts.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "tetrahymena_paired_sister_nuclear_fusion",
+        "title": "Paired self-fertilization in Tetrahymena",
+        "description": "A selected meiotic product divides. In the experimentally induced cytogamous route, the sisters remain in their parent cell and fuse there.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This Tetrahymena thermophila graph connects the production of gametic nuclei in ordinary conjugation to an alternative fate in paired cells. The protein experiments address the shared production step. They do not test a switch to cytogamy or a direct role in fusion. Separate reports describe self-fertilization after exchange is blocked. Other abnormalities can leave two separate nuclei or produce homozygous descendants without sister fusion. The phenotype is assigned to the self-fertilizing cell and does not require the same outcome in both partners.",
+        "nodes": [
+          {
+            "node_id": "cytogamy_rad5",
+            "label": "Rad5 chromatin remodeler",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A Snf2 family protein associated with the selected germline nucleus in a conjugating cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The HIRAN and RING domains support the assignment but do not identify the whole protein. A general DNA repair term would imply a biochemical mechanism that this study leaves open.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q22M98",
+                "protein_label": "SNF2 family amine-terminal protein",
+                "taxon_id": "NCBITaxon:312017",
+                "taxon_label": "Tetrahymena thermophila (strain SB210)",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 113,
+                "sequence_version": 2,
+                "proteome_id": "UP000009168",
+                "role": "The SB210 reference at TTHERM_00037210 corresponds to the protein that Fukuda et al. call Rad5. The submitted protein name is generic. The reference is not an allele determination for the strains in the mating experiments.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.3390/microorganisms10122426",
+                    "snippet": "TTHERM_00037210 encodes Rad5Tt",
+                    "notes": "Fukuda et al. (2022), sections 2.7 and 3.1 and Figure S9. The methods, HIRAN motif discussion and experimental diagram agree on the full locus. An earlier list shortens the number. UniProt classifies this product as predicted."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "cytogamy_iswig",
+            "label": "germline Iswi chromatin remodeler",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The germline member of the Iswi family localizes to the selected haploid micronucleus.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The SANT domain and the broad Iswi family do not distinguish the germline protein from the somatic paralog. The locus-specific example records the assignment.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q23RG4",
+                "protein_label": "SNF2 family amine-terminal protein",
+                "taxon_id": "NCBITaxon:312017",
+                "taxon_label": "Tetrahymena thermophila (strain SB210)",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 105,
+                "sequence_version": 3,
+                "proteome_id": "UP000009168",
+                "role": "The SB210 reference at TTHERM_00388250 corresponds to the protein that Fukuda et al. call IswiG. The submitted protein name is generic. The reference is not an allele determination for the strains in the mating experiments.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.3390/microorganisms10122426",
+                    "snippet": "TTHERM_00388250",
+                    "notes": "Fukuda et al. (2022), section 3.1, Figure S9 and supplementary tables on pages 12 and 13. The diagram of the tested locus and both tables support this number. The conflicting TTHERM_00585520 in the prose identifies a different entry. UniProt infers protein existence by homology."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "cytogamy_selection",
+            "label": "selection of a haploid micronucleus",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "One meiotic product persists and acquires the ability to divide. The other haploid micronuclei degenerate."
+          },
+          {
+            "node_id": "cytogamy_prezygotic_mitosis",
+            "label": "mitotic nuclear division",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0140014",
+            "description": "The selected haploid nucleus divides to form two sister gametic pronuclei in the paired cell."
+          },
+          {
+            "node_id": "cytogamy_sister_retention",
+            "label": "retention of both gametic nuclei during pairing",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The paired cell keeps both sister pronuclei through the stage when an exchange would normally occur.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This step concerns retention of both products of a gametogenic division in their original cell. General nuclear localization and nuclear division terms do not capture the missing reciprocal transfer."
+          },
+          {
+            "node_id": "cytogamy_sister_fusion",
+            "label": "karyogamy",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0000741",
+            "description": "In the cytogamous outcome the two resident sister pronuclei fuse within their cell of origin while it is paired."
+          },
+          {
+            "node_id": "cytogamy_trait",
+            "label": "cytogamy",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000623",
+            "description": "A paired cell completes self-fertilization without gametic nuclear exchange."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "cytogamy_rad5",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "cytogamy_selection",
+            "description": "Rad5 helps one haploid micronucleus survive the selection step that normally precedes gamete formation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/microorganisms10122426",
+                "snippet": "involved in the hMIC selection",
+                "notes": "Fukuda et al. (2022), section 3.3 and Figure 3D\u2013E. At ten hours 65.97% of the Rad5-deficient pairs lacked micronuclei, while 20.69% showed progeny nuclear development. These categories do not account for all pairs. The authors discuss residual function or compensation."
+              }
+            ]
+          },
+          {
+            "subject": "cytogamy_iswig",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "cytogamy_selection",
+            "description": "Germline Iswi supports selection after meiosis. Affected pairs first form haploid micronuclei and then lose them.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/microorganisms10122426",
+                "snippet": "four normal hMICs were generated",
+                "notes": "Fukuda et al. (2022), section 3.3 and Figure 3C and E. The IswiG comparison yielded 42.89% of pairs without micronuclei at ten hours. The authors describe this as a selection defect. The printed significance inequality in the caption conflicts with the accompanying text."
+              }
+            ]
+          },
+          {
+            "subject": "cytogamy_selection",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "cytogamy_prezygotic_mitosis",
+            "description": "The selected nucleus undergoes prezygotic mitosis and supplies both gametic pronuclei.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/microorganisms10122426",
+                "snippet": "none of the hMIC underwent gametogenic mitosis",
+                "notes": "Fukuda et al. (2022), section 3.3. The description concerns the affected pairs in ordinary conjugation. Some pairs still progressed in each comparison."
+              },
+              {
+                "reference": "DOI:10.1091/mbc.E24-11-0503",
+                "snippet": "gametogenic mitosis to produce gametic pronuclei",
+                "notes": "Akematsu et al. (2025), Introduction and Figure 1. The authors distinguish formation of the sister nuclei from their positioning and subsequent transfer."
+              }
+            ]
+          },
+          {
+            "subject": "cytogamy_prezygotic_mitosis",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "cytogamy_sister_retention",
+            "description": "Mitosis supplies the two sisters that stay together in their parent cell in the cytogamous route.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/EC.00161-08",
+                "snippet": "two sister gametic nuclei derived from the same product",
+                "notes": "Frankel (2008), paragraph before Table 1. The account identifies a single product of meiosis II as the origin of both sisters and cites the primary Science report."
+              },
+              {
+                "reference": "DOI:10.1534/genetics.114.169748",
+                "snippet": "the two sister gamete pronuclei in each conjugant instead fuse to one another",
+                "notes": "Ruehle et al. (2016), Table 1, cytogamy. The review distinguishes this double self-fertilization route from genomic exclusion and the uniparental variant."
+              }
+            ]
+          },
+          {
+            "subject": "cytogamy_sister_retention",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "cytogamy_sister_fusion",
+            "description": "Keeping both sisters in the same cell makes their fusion possible. Failure to exchange alone does not ensure fertilization.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.760210",
+                "snippet": "blocks the exchange of gametic nuclei and produces self-fertilized exconjugants",
+                "notes": "Orias, Hamilton and Flacks (1979), scientific abstract. Postmeiotic osmotic shock during pairing inhibited exchange and yielded self-fertilized exconjugants. This induction is specific to the experiment."
+              },
+              {
+                "reference": "DOI:10.1091/mbc.E24-11-0503",
+                "snippet": "two MICs and the parental MAC",
+                "notes": "Akematsu et al. (2025), Results and Figure 3A. A separate positioning defect allowed division but prevented exchange. The separated cells retained two micronuclei and the old macronucleus. This counterexample limits the inference from an exchange defect."
+              }
+            ]
+          },
+          {
+            "subject": "cytogamy_sister_fusion",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "cytogamy_trait",
+            "description": "Union of a paired cell\u2019s own two gametic nuclei without exchange constitutes cytogamy in that cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/EC.00161-08",
+                "snippet": "are induced to fuse with each other during conjugation",
+                "notes": "Frankel (2008), paragraph before Table 1. Pairing persists in this account of internal fertilization. The marker results from Orias and Hamilton support a single parental meiotic origin."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:5911",
+        "taxon_label": "Tetrahymena thermophila",
+        "reference": "DOI:10.1093/genetics/91.4.657",
+        "note": "Orias and Hamilton (1979), scientific abstract. The authors report induced cytogamy in laboratory material and transmission from a single meiotic product of the cytoplasmic parent. The species assignment makes no claim of a spontaneous event, a natural isolate or membership in the SB210 reference strain."
       }
     ]
   },
@@ -260446,13 +261206,13 @@
       },
       {
         "reference": "DOI:10.1534/genetics.111.136358",
-        "snippet": "Coexpression of pre-2 and ccg-4 in the mat A background leads to self-attraction and development of barren perithecia without ascospores.",
-        "notes": "Kim et al. (2012), PMID:22298702. Exact scientific-abstract sentence directly retrieved from Europe PMC core metadata. Neurospora crassa experiments distinguish receptor/pheromone identity from completion of sexual reproduction. The quoted engineered coexpression phenotype is not self-fertility; attraction and fruiting-body initiation alone are insufficient readouts. Forced heterokaryon experiments require mating-type genes in different nuclei for meiosis and sexual sporulation in this study, not a universal fungal architecture. Full text, figures, strain provenance and supplements remain uninspected after PMC access challenges and a full-text API error. This citation supports readout limits, not an independent natural canonical example or a protein-resolved causal graph."
+        "snippet": "self-attraction and development of barren perithecia without ascospores.",
+        "notes": "Kim et al. (2012), PMID:22298702, abstract. Coexpression of pre-2 and ccg-4 in a mat A strain induced this response. The forced heterokaryon experiments separate receptor and pheromone compatibility from the later requirement for different nuclear mating types. Only the indexed abstract was available for this assessment. The exact experimental alleles and strain histories remain unresolved."
       },
       {
         "reference": "DOI:10.1371/journal.pgen.1006981",
         "snippet": "Heterothallic progeny can mate only with homothallic strains, and progeny also segregate 50% homothallic, 50% heterothallic.",
-        "notes": "Yun et al. (2017), PMID:28892488. Exact sentence of scientific abstract abstract1 in PMC5608430 full-text XML, distinct from the author summary. Chromocrea spinulosa includes self-fertile and partner-dependent strains: self-sterile here does not mean unable to reproduce sexually with a compatible partner. The stated compatibility and segregation are source-specific, not requirements for all heterothallic fungi. Strain/culture Methods and Conclusions were also read. Cs23 and Cs27 natural provenance, most experiments, actual figures and supplements remain unverified. Nuclear-level heterothallic recognition within a self-fertile organism is not organism-level partner dependence. No canonical example is inferred from unstable Cs27-derived MAT transformants or from reference-strain labels."
+        "notes": "Yun et al. (2017), PMID:28892488, scientific abstract in PMC5608430. This compatibility pattern concerns the progeny described there. Figures 4 and 6 also document progeny from a cross between self-sterile Cs27 and the engineered T10 strain. That comparison illustrates the distinction between inability to self and infertility. It does not establish the same compatibility rule for the transformants or resolve the inconsistent repeat names in the paper. Natural provenance and long-term stability require separate checks."
       }
     ],
     "discussions": [
@@ -260467,10 +261227,10 @@
       },
       {
         "discussion_id": "heterothallism-examples-and-mechanism",
-        "prompt": "Verify natural isolates and complete-cycle evidence before expanding the record.",
+        "prompt": "Verify natural strain provenance and the later stages of the sexual cycle.",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "Read the uninspected methods, figures and supplements and resolve natural strain provenance and active taxonomy before adding canonical examples. Separate completed meiosis and sexual progeny from attraction, hyphal fusion, fruiting-body initiation and MAT sequence content. Resolve native protein accessions and experimental dependencies before adding mechanistic edges; do not use a NONMECHANISTIC graph to bypass unresolved grounding. Preserve actual abstract-resolver verdicts separately from manual source-section checks.",
+        "rationale": "The N. crassa graph links reciprocal receptor phenotypes to nuclear delivery and the genetic requirement for sexual progeny. Reconcile the two OR74A reference proteins with the precise experimental backgrounds before making allele-specific claims. Check the full genetic studies and strain histories before extending this species example to individual isolates. Test any proposed block to additional nuclear entry separately from the requirement for complementary mating types. Retain the distinction between reproductive dependence of an individual and nuclear recognition inside a self-fertile organism.",
         "posed_by": "codex",
         "posed_date": "2026-10-04"
       }
@@ -260482,6 +261242,239 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added heterothallism with three primary DOI-backed sources and exact scientific-abstract snippets. Separated partner dependence from general infertility, MAT content and incomplete sexual readouts. Ignored-and-hidden novelty searches and structured METPO review found no exact record. Reserved METPO:1056400 in v487 under released phenotype. Deferred natural canonical examples, lexical mappings and protein-resolved graphs.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T14:54:14Z",
+        "curator": "codex",
+        "action": "ADD_NEUROSPORA_PARTNER_RECOGNITION_MECHANISM",
+        "changes": "Distinguish the two pheromone receptors in Neurospora crassa. Connect directional growth, fusion and nuclear migration to compatible mating and document where the reproductive evidence comes from separate crosses. Verify sixteen excerpts.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "neurospora_partner_recognition_and_nuclear_delivery",
+        "title": "Mate recognition and delivery of a complementary nucleus in Neurospora crassa",
+        "description": "Depending on which partner forms the receptive hypha, PRE-1 or PRE-2 guides its growth toward the other mating type. After cell fusion a donor nucleus can reach the developing fruiting body, where both mating types are needed for sexual development.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This route concerns crosses between self-sterile Neurospora crassa strains. The two receptor edges describe reciprocal crosses. They do not imply a requirement for both receptors in one cell. Either mating type can supply the receptive hypha. Attraction, nuclear entry and initiation of a fruiting body are each insufficient evidence of completed sexual reproduction. The mating-type requirement in separate nuclei comes from genetic experiments. It need not imply separate individuals in other fungi.",
+        "nodes": [
+          {
+            "node_id": "heterothallism_pre1",
+            "label": "PRE-1 mating pheromone receptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A receptor used by the female structure in one direction of an opposite mating-type cross.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR001499 describes the wider STE3 family. Membership alone does not identify the PRE-1 receptor or establish its role in the mat A partner.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q7RWV5",
+                "protein_label": "Pheromone receptor PRE-1",
+                "gene_symbol": "pre-1",
+                "taxon_id": "NCBITaxon:367110",
+                "taxon_label": "Neurospora crassa OR74A",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 85,
+                "sequence_version": 2,
+                "proteome_id": "UP000001805",
+                "role": "PRE-1 mediates the response of mat A female structures to a mat a partner. In the OR74A reference, Gene 3872329 links pre-1 to NCU00138 on chromosome III. UniProt infers the 724-residue protein by homology. The reference sequence does not establish the exact allele in the experimental strains.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/j.1365-2958.2004.04096.x",
+                    "snippet": "PRE-1 is a pheromone receptor",
+                    "notes": "Kim and Borkovich (2004), abstract. The authors propose this role from sequence and female fertility phenotypes. Coupling to a particular G protein remains an interpretation."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "heterothallism_pre2",
+            "label": "PRE-2 mating pheromone receptor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A receptor used by the female structure in the reciprocal cross.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR000366 covers the STE2 family. It cannot specify the PRE-2 receptor or establish the mating-type dependence of its function.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q1K6I3",
+                "protein_label": "Pheromone receptor PRE-2",
+                "gene_symbol": "pre-2",
+                "taxon_id": "NCBITaxon:367110",
+                "taxon_label": "Neurospora crassa OR74A",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 55,
+                "sequence_version": 1,
+                "proteome_id": "UP000001805",
+                "role": "PRE-2 mediates the response of mat a female structures to a mat A partner. In the OR74A reference, Gene 3875871 links pre-2 to NCU05758 on chromosome VII. UniProt infers the 566-residue protein by homology. The reference sequence does not establish the exact allele in the experimental strains.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1534/genetics.111.136358",
+                    "snippet": "PRE-2 pheromone receptor",
+                    "notes": "Kim et al. (2012), abstract. The authors report expression in reproductive structures and a mating-type-specific defect in female function."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "heterothallism_attraction",
+            "label": "chemotropism",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0043577",
+            "description": "The trichogyne, a receptive hypha, grows toward a conidium that supplies a compatible pheromone signal."
+          },
+          {
+            "node_id": "heterothallism_fusion",
+            "label": "cell-cell fusion",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0140253",
+            "description": "The trichogyne and conidium connect their cytoplasms. The parental nuclei remain separate during entry."
+          },
+          {
+            "node_id": "heterothallism_migration",
+            "label": "nuclear migration",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0007097",
+            "description": "A donor nucleus travels inside the trichogyne to the developing fruiting body, the protoperithecium."
+          },
+          {
+            "node_id": "heterothallism_completion",
+            "label": "completion of sexual reproduction with complementary mating types in separate nuclei",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The partners supply distinct nuclei carrying mat A and mat a. Their presence in the developing sexual tissue permits progression to meiosis and ascospore formation.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0019953 covers sexual reproduction generally. The requirement for distinct nuclei carrying complementary mating types is central to this step and is absent from the broader process."
+          },
+          {
+            "node_id": "heterothallism_trait",
+            "label": "heterothallism",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000610",
+            "description": "A self-sterile individual can complete its sexual cycle with a compatible partner."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "heterothallism_pre1",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "heterothallism_attraction",
+            "description": "In a mat A female, PRE-1 promotes directed trichogyne growth toward mat a cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.2004.04096.x",
+                "snippet": "Protoperithecia from Deltapre-1 mat A mutants do not undergo fertilization",
+                "notes": "Kim and Borkovich (2004), abstract. The authors trace most of the defect to failed recognition and fusion and describe defects in growth toward males. Male fertility, vegetative growth and heterokaryon formation were largely preserved."
+              },
+              {
+                "reference": "DOI:10.1128/EC.5.3.544-554.2006",
+                "snippet": "unable to attract mat a and mat A trichogynes",
+                "notes": "Kim and Borkovich (2006), abstract. The second comparison concerns mat a males lacking mfa-1 and mat A female structures. The reciprocal combination with the same deletion retained attraction and fertility. Direct ligand binding was not measured here."
+              }
+            ]
+          },
+          {
+            "subject": "heterothallism_pre2",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "heterothallism_attraction",
+            "description": "In a mat a female, PRE-2 promotes directed trichogyne growth toward mat A cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1534/genetics.111.136358",
+                "snippet": "\u0394pre-2 mat a females do not respond chemotropically",
+                "notes": "Kim et al. (2012), abstract. The deletion disrupted attraction to mat A males and prevented mature fruiting bodies and ascospores in this comparison."
+              },
+              {
+                "reference": "DOI:10.1128/EC.5.3.544-554.2006",
+                "snippet": "enabled mat a males to attract mat a trichogynes",
+                "notes": "Kim and Borkovich (2006), abstract. Changing the male pheromone changed which partner it attracted. Further perithecial differentiation failed in this same-type pairing."
+              }
+            ]
+          },
+          {
+            "subject": "heterothallism_attraction",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "heterothallism_fusion",
+            "description": "Directed growth brings the receptive hypha into contact with a compatible conidium for fusion. Attraction alone cannot ensure successful fusion.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.2004.04096.x",
+                "snippet": "recognize and fuse with mat a cells",
+                "notes": "Kim and Borkovich (2004), abstract. The pre-1 mutant lost these linked abilities. The experiment does not isolate a separate role in membrane merger."
+              },
+              {
+                "reference": "DOI:10.1128/Spectrum.00335-21",
+                "snippet": "fuse with conidia",
+                "notes": "Brun et al. (2021), Results and Figures 1 and 2. The images follow growth toward a conidium, coiling and subsequent nuclear entry. The authors could not time membrane merger directly."
+              }
+            ]
+          },
+          {
+            "subject": "heterothallism_fusion",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "heterothallism_migration",
+            "description": "Cytoplasmic continuity lets donor nuclei enter the receptive hypha and move along it.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/Spectrum.00335-21",
+                "snippet": "Entry of male nuclei into trichogynes",
+                "notes": "Brun et al. (2021), Results and Figure 2A. Two red donor nuclei passed into a filament containing green resident nuclei. The labels remained distinct during migration."
+              }
+            ]
+          },
+          {
+            "subject": "heterothallism_migration",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "heterothallism_completion",
+            "description": "In a cross between separate individuals, migration delivers a nucleus of the complementary mating type to the developing sexual tissue.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/Spectrum.00335-21",
+                "snippet": "the conidial nuclei travel to the protoperithecium",
+                "notes": "Brun et al. (2021), Results and Figure 6. Of six tracked donor nuclei, the authors followed number 4 from conidium B into the protoperithecium. Only two recordings followed multiple nuclei through entry. A block to further entry remains hypothetical."
+              },
+              {
+                "reference": "DOI:10.1534/genetics.111.136358",
+                "snippet": "in two different nuclei",
+                "notes": "Kim et al. (2012), abstract. The authors distinguish the nuclear requirement for meiosis and sexual sporulation from the pheromone signal. Forced heterokaryons bypass the normal encounter and help separate the two requirements."
+              }
+            ]
+          },
+          {
+            "subject": "heterothallism_completion",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "heterothallism_trait",
+            "description": "A self-sterile strain needs the other partner to supply the complementary nuclear mating type for sexual reproduction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/Spectrum.00335-21",
+                "snippet": "only occurs with opposite mating-type partners",
+                "notes": "Brun et al. (2021), Introduction. The authors state the organism-level requirement in N. crassa. The imaging experiments resolve delivery of the donor nucleus."
+              },
+              {
+                "reference": "DOI:10.1128/EC.5.3.544-554.2006",
+                "snippet": "self-sterile filamentous fungus",
+                "notes": "Kim and Borkovich (2006), abstract. The study connects mating-type-specific defects in attraction to the loss of sexual progeny. An engineered signal that stimulated the same strain produced barren fruiting bodies."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:5141",
+        "taxon_label": "Neurospora crassa",
+        "reference": "DOI:10.1128/Spectrum.00335-21",
+        "note": "Species-level example. Brun et al. describe the opposite mating-type requirement and show wild-type 74a and 74A partners in Figure 1C. The micrograph shows contact and coiling. The labeled nuclear trajectories come from separate crosses. Kim and Borkovich (2006) report self-sterility and mating-type-dependent fertility, and Kim et al. (2012) test sexual sporulation. The NCBI lineage of OR74A confirms the species identity. These sources do not establish a complete cycle for each named wild stock or its provenance in nature."
       }
     ]
   },
@@ -271097,7 +272090,7 @@
       {
         "reference": "DOI:10.5194/essd-15-2711-2023",
         "snippet": "smaller motile male gametes with flagella (oogamous), except for red algae in which the male gamete is also non-motile.",
-        "notes": "Vranken et al. (2023), Figure 2 caption, directly checked in publisher HTML and the actual figure. The full caption defines oogamy with a larger nonmotile female gamete and explicitly allows nonmotile red-algal male gametes. Thus male motility is not a universal requirement. This seaweed trait compilation supports terminology, not an independent microbial experiment or a canonical macroalgal example. The gamete-type paragraph and inheritance policy were also read: some species fields inherit genus data. Other actual figures, the data release and survey sheets remain uninspected. The figure is a life-cycle diagram, not measured gamete sizes; no numerical ratio is inferred."
+        "notes": "Vranken et al. (2023), Figure 2 caption on page 2715 and Table A1 on page 2733. The published PDF from Ghent University confirms the larger immotile female gamete and the exception for nonmotile male gametes of red algae. The life cycle diagram is schematic. The seaweed database includes inherited genus-level assignments. It supports terminology here and supplies no measured gamete size ratio or independent Volvox experiment."
       },
       {
         "reference": "DOI:10.1186/s12915-024-01878-1",
@@ -271112,7 +272105,12 @@
       {
         "reference": "DOI:10.1371/journal.pbio.1001904",
         "snippet": "Transgenic female V. carteri expressing male MID produced functional sperm packets during sexual development.",
-        "notes": "Geng et al. (2014), PMID:25003332, PMC4086717, scientific-abstract sentence checked in raw XML. The scientific abstract, selected Introduction/Results/Methods passages, actual Figure 2 with its caption and all extracted Table S3 text were inspected. Figure 2B/C/F/H show wild-type egg/sperm controls; D/G/I show the engineered pseudo-male spheroid, its sperm packet and an aberrant sperm cell, respectively. Panel E shows a mature zygote from an Eve::VcMID-BH x Eve cross, not the engineered parent. Table S3 distinguishes Eve (UTEX 1885) and AichiM (NIES-398) from nitA- derivatives E15 and A18 used to generate transgenics. Table S3 was text-extracted, not visually rendered; remaining source material was not fully audited. MID gain/loss supports gamete-development causality in the tested backgrounds, not a universal oogamy mechanism or a natural canonical exemplar for the engineered strains. Resolve native protein accessions before a protein-grounded causal graph."
+        "notes": "Geng et al. (2014), PMID:25003332, PMC4086717, scientific-abstract sentence checked in raw XML. The scientific abstract, selected Introduction/Results/Methods passages, actual Figure 2 with its caption and all extracted Table S3 text were inspected. Figure 2B/C/F/H show wild-type egg/sperm controls; D/G/I show the engineered pseudo-male spheroid, its sperm packet and an aberrant sperm cell, respectively. Panel E shows a mature zygote from an Eve::VcMID-BH x Eve cross, not the engineered parent. Table S3 distinguishes Eve (UTEX 1885) and AichiM (NIES-398) from nitA- derivatives E15 and A18 used to generate transgenics. Table S3 was text-extracted, not visually rendered; Tables S1 and S2 were also checked from the original document cells. Other source material remains outside this review. MID gain/loss supports gamete-development causality in the tested backgrounds, not a universal oogamy mechanism or a natural canonical exemplar for the engineered strains. Table S1 reports total viability of 70% for the wild-type cross and 22% for the strong knockdown cross. These percentages combine germination and survival. They do not measure sperm function in the separate gain-of-function cross."
+      },
+      {
+        "reference": "DOI:10.1073/pnas.2305099120",
+        "snippet": "but no zygotes",
+        "notes": "Geng et al. (2023), Figure 3J\u2013M, Results and Figure S9. Large egg-like cells persisted in female mutants. Sperm entered the spheroid and adhered, but the authors saw no maturing zygotes in the mutant comparison. Figure S9G shows a zygote after rescue. A block after fertilization remains possible, so these observations do not locate the female defect at fusion."
       }
     ],
     "canonical_examples": [
@@ -271135,10 +272133,10 @@
       },
       {
         "discussion_id": "oogamy-mechanism-and-provenance",
-        "prompt": "Resolve protein groundings and strain metadata before mechanism expansion.",
+        "prompt": "Reconcile the VSR1 sequence models and distinguish gamete differentiation from gamete size control.",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "Oogamy is a gamete phenotype, not a MID/MAT sequence feature. The 2014 MID perturbations support sex-development causality in particular engineered backgrounds; they do not by themselves supply a universal mechanism for size asymmetry and female immotility. Resolve accessions and remaining source material before graph construction; no NONMECHANISTIC graph bypasses this gap. Do not turn 2018 PCR absence into demonstrated deletion or transfer the separate strain's failed crosses to all reference crosses. Preserve the collection-date discrepancy and later axenic status explicitly. Retain actual abstract-resolver verdicts separately from manual full-text source checks.",
+        "rationale": "The male differentiation experiments support a route to a fertile cross. They leave the basis of egg immotility, the quantitative size difference and the stage of the female defect unresolved. Compare the full VcRWP2 translation with the Eve reference and verify the MID allele of the experimental background before assigning an exact experimental sequence. Keep the Taiwanese collection dates unresolved. Failure of a PCR assay in another isolate cannot establish deletion. Preserve the distinction between abstract searches and full-text verification.",
         "posed_by": "codex",
         "posed_date": "2026-10-05"
       }
@@ -271157,6 +272155,151 @@
         "action": "CORRECTED_EVIDENCE_PANEL",
         "changes": "Addressed #1713: Figure 2E in Geng et al. (2014) is a cross-derived mature zygote, not an engineered pseudo-male. Distinguished its role from D/G/I using the directly inspected caption and actual figure. Definition, verbatim snippet, natural canonical example and proposal hierarchy remain unchanged.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T14:54:14Z",
+        "curator": "codex",
+        "action": "ADD_VOLVOX_OOGAMOUS_FERTILIZATION_MECHANISM",
+        "changes": "Connect VSR1 and MID to sperm differentiation and subsequent fertilization. Distinguish egg immotility from size dimorphism, qualify the sequence evidence and verify twelve excerpts.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "sperm_differentiation_in_oogamy",
+        "title": "Sperm differentiation and fertilization in Volvox",
+        "scope_status": "MECHANISTIC",
+        "description": "In sexually induced Volvox carteri f. nagariensis, VSR1 and MID contribute to sperm development. Individual sperm from the packets can fertilize large immotile eggs.",
+        "scope_notes": "This graph follows the male contribution to a fertile cross in laboratory lines. The perturbations separate gamete differentiation from early spheroid patterning. They leave open how egg immotility and the size difference arise. Association of tagged proteins in engineered pseudomales does not establish direct regulation of particular genes. Other oogamous species can use different regulators or nonmotile male gametes.",
+        "nodes": [
+          {
+            "node_id": "oogamy_vsr1",
+            "label": "VSR1 gamete differentiation factor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The RWP-RK transcription factor VSR1 contributes to the differentiation of reproductive cells in sexually induced spheroids.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR003035 and IPR044607 cover multiple RWP-RK proteins. Neither identifies VSR1 specifically. The protein example records the sequence comparison separately.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:D8U7F8",
+                "protein_label": "RWP-RK domain-containing transcription factor",
+                "taxon_id": "NCBITaxon:3068",
+                "taxon_label": "Volvox carteri f. nagariensis",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 41,
+                "sequence_version": 1,
+                "proteome_id": "UP000001058",
+                "role": "Predicted Eve reference protein for the VSR1 locus. Three regions totaling 1,695 residues match the published VcRWP2 sequence and occur only in D8U7F8 among the 14,335 reference proteins checked. The 1,881-residue entry differs from the 1,884-residue paper model. The comparison does not identify the exact product of the rescue construct.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.2305099120",
+                    "snippet": "originally RWP2, Vocar.0014s0106",
+                    "notes": "Geng et al. (2023), Results on Volvox and Dataset S1. Ungapped VcRWP2 residues 190\u2013484, 485\u20131314 and 1315\u20131884 match residues 1\u2013295, 336\u20131165 and 1312\u20131881 of D8U7F8. Gene 9625037 links the reference product to VOLCADRAFT_118787 and XP_002954587.1. The paper supplies the name and experimental evidence. The sequence comparison links the two gene models."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "oogamy_mid",
+            "label": "MID male differentiation factor",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The mating locus factor MID promotes sperm development in induced reproductive precursors.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The RWP-RK domain occurs in both MID and VSR1. The male locus GU784916.1 from Adam encodes MID1m (ADI46915.1). The sequence matches UPI0001DAEEF6 over all 163 residues. UniProtKB deleted D9CJ55 because it was outside a reference proteome. That archive entry cannot supply a current protein example or establish the allele in AichiM."
+          },
+          {
+            "node_id": "oogamy_packet_development",
+            "label": "differentiation of sperm in packets",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Reproductive precursors divide further to form packets of sperm. The released packets dissociate into individual gametes near the female.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0048232 describes production of haploid gametes by meiosis. These precursors are already haploid. GO:0007283 describes a male germ line stem cell program. Neither captures the repeated cleavage that produces a packet in this alga."
+          },
+          {
+            "node_id": "oogamy_fertilization",
+            "label": "single fertilization",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0007338",
+            "description": "In this cross a small motile sperm fertilizes a large immotile egg to produce a zygote. The unit of comparison is an individual sperm and an egg."
+          },
+          {
+            "node_id": "oogamy_trait",
+            "label": "oogamy",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000621",
+            "description": "The fusing gametes differ in size and the larger female gamete is immotile."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "oogamy_vsr1",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "oogamy_packet_development",
+            "description": "VSR1 helps male reproductive precursors follow the sperm developmental program after the early spheroid pattern has formed.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2305099120",
+                "snippet": "did not cleave into sperm packets",
+                "notes": "Geng et al. (2023), Results and Figure 3B\u2013G. Early male patterning persisted in the mutants. Their reproductive precursors subsequently produced vegetative juveniles in place of sperm packets."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.2305099120",
+                "snippet": "restoration of sperm packets",
+                "notes": "Geng et al. (2023), Figure 3H\u2013I and supplementary Table S4. Tagged VSR1 restored packet development. In one cross, 11 unrescued male mutant progeny scored negative and eight rescued male mutants scored positive on the combined gametogenesis and fertility measure. This score cannot isolate fusion efficiency."
+              }
+            ]
+          },
+          {
+            "subject": "oogamy_mid",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "oogamy_packet_development",
+            "description": "MID promotes the extra divisions that form sperm packets, even in precursors with a female pattern of early development.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pbio.1001904",
+                "snippet": "additional cleavage divisions",
+                "notes": "Geng et al. (2014), Results, Figures 2B\u2013D and 4 and Tables S2\u2013S3. Sperm packets formed in 205 of 205 spheroids in the tagged VcMID line derived from E15, compared with none of 283 Eve spheroids and 216 of 216 AichiM spheroids. The counts refer to spheroids. Strong knockdown in male-locus progeny permitted egg development and the weaker knockdown yielded both gamete types."
+              }
+            ]
+          },
+          {
+            "subject": "oogamy_packet_development",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "oogamy_fertilization",
+            "description": "Sperm from differentiated packets can fertilize eggs and give rise to viable offspring.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pbio.1001904",
+                "snippet": "fertilize wild-type eggs",
+                "notes": "Geng et al. (2014), Results and Figure 2D\u2013I. Panel E shows a mature zygote from a cross with an engineered sperm donor. Of 41 offspring genotyped in one cross, 19 inherited the transgene and 22 lacked it. This establishes function in some sperm and gives no per-sperm success rate. The viability data in Table S1 concern a different cross."
+              }
+            ]
+          },
+          {
+            "subject": "oogamy_fertilization",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "oogamy_trait",
+            "description": "Fertilization of a larger immotile egg by a smaller sperm realizes oogamy in this alga.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2305099120",
+                "snippet": "fertilize the large immotile egg cells",
+                "notes": "Geng et al. (2023), Introduction on the Volvox life cycle and Figure 3J\u2013M. The life cycle description identifies the female gamete. The wild-type female panel shows maturing zygotes. The images do not follow individual fusion events."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pbio.1001904",
+                "snippet": "small motile sperm",
+                "notes": "Geng et al. (2014), Introduction and Figure 2B\u2013I. The authors describe the contrasting gamete types. Panels F and G show packets and H and I show individual sperm. The study supplies no size ratio for a tracked fertilizing pair."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
