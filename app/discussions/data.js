@@ -18572,15 +18572,17 @@ window.searchData = [
  },
  {
   "discussion_id": "mucocyst-discharge-provenance-and-mechanism",
-  "prompt": "Resolve natural culture provenance and taxon-specific release mechanisms.",
+  "prompt": "Resolve strain provenance, docking versus fusion activity, and independent maturation routes.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "mucocyst discharge",
   "source_id": "traitmech:000684",
   "source_file": "mucocyst_discharge.yaml",
-  "attaches_to": [],
-  "rationale": "These experiments support a secretion phenotype in source-named Tetrahymena systems, not every protist bearing an extrusome. Natural culture provenance and strain-level taxonomy remain unchecked, so no canonical examples are assigned. A wildtype designation alone does not establish natural provenance; a mutant designation alone does not establish engineering. The MDL1 and CTH4 experiments motivate a future protein-resolved graph, but require taxon-paired accessions and separation of maturation, docking, fusion and cargo extrusion. Mechanism is deferred, not claimed absent; sequence features alone do not establish discharge. Do not infer a universal ecological role from induced secretion.",
+  "attaches_to": [
+   "causal_graphs#mdl1_docking_and_release"
+  ],
+  "rationale": "The representative Mdl1p graph addresses one induced route. Direct fusion measurements, cargo-normalized release, genotype reconciliation for the mapped lines, and the precise contribution of the associated proteins remain open. The SB210 locus example does not authenticate experimental stocks. The wild-type release example supports the species phenotype. The specific isolate remains unresolved. The CTH4 abstract supports a distinction between maturation and extrusion. A separate protein-resolved Cth4 pathway needs full primary evidence. No ecological or lineage-wide requirement is inferred.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -20810,15 +20812,17 @@ window.searchData = [
  },
  {
   "discussion_id": "trichocyst-discharge-provenance-and-mechanism",
-  "prompt": "Resolve natural culture provenance and taxon-specific release mechanisms.",
+  "prompt": "Extend protein-resolved release routes and resolve remaining assembly, cargo and strain questions.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "trichocyst discharge",
   "source_id": "traitmech:000683",
   "source_file": "trichocyst_discharge.yaml",
-  "attaches_to": [],
-  "rationale": "These experiments support a secretion phenotype in source-named Paramecium systems, not every protist bearing an extrusome. Natural culture provenance and strain-level taxonomy remain unchecked, so no canonical examples are assigned. A wildtype designation alone does not establish natural provenance; a mutant designation alone does not establish engineering. Keep assay-specific calcium observations separate and obtain direct functional evidence with taxon-paired accessions before adding a protein-resolved graph. Mechanism is deferred, not claimed absent; sequence features alone do not establish discharge.",
+  "attaches_to": [
+   "causal_graphs#tricho_calmodulin_site_and_release"
+  ],
+  "rationale": "The calmodulin branch now has an original-paper assessment, a current reviewed reference and a qualified laboratory discharge example. Its assembly-to-release interpretation is explicit and does not prove sole mediation, direct tether chemistry, an identified fusion calcium sensor or isolated-protein sufficiency. Historical wildtype rosette controls, site-versus-cell sampling, allele specificity and assay differences remain qualified. Natural culture provenance and exact sequences of every experimental clone remain unverified. The separately assessed Nd6 accession Q7Z102 is inactive; its exact UniParc record has no active UniProt cross-reference. Active Nd7 P90641 is unreviewed and lacks an accepted proteome or experimental-structure route in the inspected native record. These bounded reference failures do not mean the proteins or mechanisms are absent. No exact substitute is inferred from paralogs or generic domains. The Aquilini supplement supplies historical identity leads, not a new Paramecium rescue experiment or demonstrated GEF/clamping chemistry.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
