@@ -223,6 +223,8 @@ def load_traits() -> list[tuple[Path, dict]]:
         except Exception:
             continue
         if isinstance(doc, dict):
+            if not doc.get("trait_category"):
+                doc["trait_category"] = "OTHER"
             out.append((path, doc))
     return out
 
@@ -764,7 +766,7 @@ def render_pages(args: argparse.Namespace) -> int:
     tree_rows = [
         {"id": curie, "label": doc["label"],
          "group": doc.get("term_kind") or "Unassigned term kind",
-         "categories": [doc.get("trait_category") or "Unassigned category"],
+         "categories": [doc["trait_category"]],
          "url": page_path[curie],
          "relations": [
              {"predicate": "parent_traits", "target": parent,

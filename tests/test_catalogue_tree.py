@@ -6,14 +6,13 @@ from pathlib import Path
 
 import yaml
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_tree_agrees_with_the_catalogue():
     site = ROOT / "pages"
     html = (site / "tree.html").read_text(encoding="utf-8")
-    match = re.search(r'<script id="tree-records" type="application/json">(.*?)</script>', html, re.S)
+    match = re.search(r'<script id="tree-records" type="application/json">(.*?)</script>', html, re.DOTALL)
     assert match
     rows = json.loads(match[1])
     indexed = {row["id"]: row for row in rows}
@@ -26,7 +25,7 @@ def test_tree_agrees_with_the_catalogue():
         sources.add(identifier)
         row = indexed[identifier]
         assert row["label"] == record["label"]
-        assert row["categories"] == [record.get("trait_category") or "Unassigned category"]
+        assert row["categories"] == [record.get("trait_category") or "OTHER"]
         assert (site / row["url"]).is_file()
         assert [(edge["predicate"], edge["target"]) for edge in row["relations"]] == [
             ("parent_traits", target) for target in (record.get("parent_traits") or [])
