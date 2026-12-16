@@ -13318,7 +13318,7 @@ window.searchData = [
  },
  {
   "discussion_id": "catalase-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the genetic or biochemical basis of catalase absence and alternative H2O2 scavenging (e.g. NADH peroxidase Npx) before constructing causal_graphs.",
+  "prompt": "Which negative results reflect reduced catalase activity, and which reflect the detection limit?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13326,9 +13326,9 @@ window.searchData = [
   "source_id": "METPO:1007084",
   "source_file": "catalase_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#catalase_below_visual_detection"
   ],
-  "rationale": "This record represents a negative catalase-test outcome phenotype; its evidence pairs an assay-foam snippet (DOI:10.1038/srep03081) with a single sentence noting that Enterococcus faecium is catalase negative (DOI:10.1128/iai.72.8.4512-4520.2004), which does not ground a multi-edge causal graph for the negative test state.",
+  "rationale": "The katA comparison and the cofactor response support two routes to a low signal in a particular food isolate. The study supplies no image of the mutant bubble test. A negative observation does not establish gene loss. A remaining isozyme can also preserve activity. The causes of other negative observations and the contribution of other peroxide-consuming reactions remain open.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -13341,19 +13341,19 @@ window.searchData = [
   "discussion_id": "catalase-test-causal-graph-source-gap",
   "prompt": "Add multi-step mechanistic evidence or keep causal mechanism curation on the corresponding enzyme-activity record (catalase_positive / catalase activity) rather than the diagnostic assay class.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "catalase test",
   "source_id": "METPO:1007080",
   "source_file": "catalase_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#catalase_bubble_detection"
   ],
   "rationale": "METPO:1007080 represents a diagnostic biochemical test protocol (ASM catalase test protocol; DOI:10.1038/srep03081) rather than a cellular physiological pathway; the underlying H2O2 disproportionation mechanism is curated on catalase_positive.yaml.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/protocols/catalase-test-protocol"
+   "https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/catalase_test.html#catalase-test-causal-graph-source-gap"
@@ -13612,19 +13612,19 @@ window.searchData = [
   "discussion_id": "indole-test-causal-graph-source-gap",
   "prompt": "Keep causal mechanism curation on the positive phenotype record (indole_test_positive) or add primary literature evidence for tryptophanase (TnaA) catalysis alongside Kovac's/Ehrlich's reagent detection.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "indole test",
   "source_id": "METPO:1005010",
   "source_file": "indole_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#indole_color_detection"
   ],
   "rationale": "METPO:1005010 represents the diagnostic indole test assay protocol (ASM indole test protocol) rather than the organismal tryptophan-to-indole catabolic phenotype curated on indole_test_positive.yaml.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/protocols/indole-test-protocol"
+   "https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/indole_test.html#indole-test-causal-graph-source-gap"
@@ -13648,7 +13648,7 @@ window.searchData = [
  },
  {
   "discussion_id": "indole-test-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the absence or inactivation of tryptophanase (tnaA) in indole-negative Klebsiella pneumoniae isolates before considering a mechanism representation.",
+  "prompt": "Which observations distinguish reduced indole production from a result limited by assay sensitivity or specificity?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13656,9 +13656,9 @@ window.searchData = [
   "source_id": "METPO:1005012",
   "source_file": "indole_test_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#tryptophanase_and_negative_indole_test"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype (DOI:10.1128/AEM.02787-15; DOI:10.1128/JCM.00940-06) defined by the absence of indole production from tryptophan.",
+  "rationale": "The E. coli evidence explains one route to a negative score. The earlier survey describes biochemical phenotypes without establishing why individual samples scored negative. The test can also respond to related compounds. Molecular explanations for the earlier observations remain open.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -13903,7 +13903,7 @@ window.searchData = [
  },
  {
   "discussion_id": "oxidase-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for cytochrome c oxidase absence and alternative terminal oxidases (e.g. cytochrome bd or bo3 quinol oxidases) in oxidase-negative taxa before considering a mechanism representation.",
+  "prompt": "Which negative scores reflect defective oxidase assembly, and which have other causes?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13911,13 +13911,13 @@ window.searchData = [
   "source_id": "METPO:1007086",
   "source_file": "oxidase_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#heme_a_and_oxidase_response"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype (ASM oxidase test protocol; DOI:10.5812/chbs-160199) defined by the absence of cytochrome c oxidase indicator oxidation.",
+  "rationale": "The CtaA comparison connects cofactor supply to one oxidase and to the negative reaction. Membrane spectra indicate that another terminal oxidase remained. A negative score alone cannot identify the affected step, exclude residual cytochrome c oxidase activity or establish how other taxa respire.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/protocols/oxidase-test-protocol"
+   "DOI:10.1128/JB.187.24.8361-8369.2005"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/oxidase_negative.html#oxidase-negative-causal-graph-source-gap"
@@ -13926,19 +13926,19 @@ window.searchData = [
   "discussion_id": "oxidase-test-causal-graph-source-gap",
   "prompt": "Keep causal mechanism curation on the positive enzyme-activity record (oxidase_positive) rather than the diagnostic redox-indicator assay class.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "oxidase test",
   "source_id": "METPO:1007081",
   "source_file": "oxidase_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#oxidase_reporter_oxidation"
   ],
   "rationale": "METPO:1007081 represents the diagnostic oxidase test protocol (ASM oxidase test protocol; DOI:10.5812/chbs-160199), whereas the cytochrome c oxidase respiratory mechanism is curated on oxidase_positive.yaml.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/protocols/oxidase-test-protocol"
+   "DOI:10.5812/chbs-160199"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/oxidase_test.html#oxidase-test-causal-graph-source-gap"
@@ -14008,7 +14008,7 @@ window.searchData = [
  },
  {
   "discussion_id": "urease-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the absence of urease structural/accessory genes (ureABC/ureDEFG) in urease-negative taxa before considering a mechanism representation.",
+  "prompt": "Which negative scores reflect failed enzyme activation, and which reflect other causes of a weak pH response?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -14016,13 +14016,13 @@ window.searchData = [
   "source_id": "METPO:1007088",
   "source_file": "urease_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#urease_activation_and_negative_indicator"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype supported by phenol-red urease medium indicator snippets (DOI:10.5812/chbs-160199) without a canonical example or active enzymatic pathway.",
+  "rationale": "The yeast studies support an accessory requirement and a dependence on nickel supply. They do not directly compare mutant activity with the color threshold of the phenol red test. Keep any organism-level absence claim separate from an assay score.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.5812/chbs-160199"
+   "DOI:10.1007/s00438-002-0769-z"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/urease_negative.html#urease-negative-causal-graph-source-gap"
@@ -14031,19 +14031,19 @@ window.searchData = [
   "discussion_id": "urease-test-causal-graph-source-gap",
   "prompt": "Keep causal mechanism curation on the positive enzyme-activity record (urease_positive) rather than the diagnostic urea-broth/agar assay class.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "urease test",
   "source_id": "METPO:1007082",
   "source_file": "urease_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#urease_indicator_response"
   ],
   "rationale": "METPO:1007082 represents the diagnostic urease test protocol (DOI:10.5812/chbs-160199), whereas the nickel-metalloenzyme urea hydrolysis mechanism is curated on urease_positive.yaml.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.5812/chbs-160199"
+   "DOI:10.1111/1751-7915.13630"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/urease_test.html#urease-test-causal-graph-source-gap"

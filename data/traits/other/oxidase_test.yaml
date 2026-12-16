@@ -34,36 +34,163 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (oxidase-test-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T21:45:31Z'
+  curator: codex
+  action: DESCRIBE_OXIDASE_REPORTER_REACTION
+  changes: Link cytochrome c oxidation to the visible radical cation. Distinguish
+    the enzyme-dependent route from atmospheric oxidation and separate the color test
+    from the electrochemical adaptation.
+  llm_assisted: true
 definition_source: http://purl.obolibrary.org/obo/OMP_0000220
 evidence:
 - reference: https://asm.org/protocols/oxidase-test-protocol
-  snippet: The oxidase test is a biochemical reaction that assays for the presence
-    of cytochrome oxidase
-  notes: The American Society for Microbiology oxidase-test protocol describes the
-    assay as a biochemical reaction that reads cytochrome oxidase.
+  snippet: presence of cytochrome oxidase
+  notes: ASM overview. The goal is to detect an activity using a redox indicator.
 - reference: DOI:10.5812/chbs-160199
-  snippet: The ability of bacteria to produce the enzyme cytochrome oxidase can be
-    determined by performing an oxidase test
-  notes: Hafezi and Khamar review oxidase-test use for determining bacterial cytochrome
-    oxidase production.
+  snippet: enzyme cytochrome oxidase
+  notes: Page 3. The review identifies the target of the test and describes more than
+    one format.
 discussions:
 - discussion_id: oxidase-test-causal-graph-source-gap
   prompt: Keep causal mechanism curation on the positive enzyme-activity record (oxidase_positive)
     rather than the diagnostic redox-indicator assay class.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
+  - causal_graphs#oxidase_reporter_oxidation
   rationale: METPO:1007081 represents the diagnostic oxidase test protocol (ASM oxidase
     test protocol; DOI:10.5812/chbs-160199), whereas the cytochrome c oxidase respiratory
     mechanism is curated on oxidase_positive.yaml.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: https://asm.org/protocols/oxidase-test-protocol
+  - reference: DOI:10.5812/chbs-160199
     supports: PARTIAL
-    snippet: The oxidase test is a biochemical reaction that assays for the presence
-      of cytochrome oxidase
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: delayed positive
+    explanation: Page 5. The review distinguishes the time course of the indicator
+      from presence of a particular enzyme.
+  resolved_date: '2026-12-16'
+  resolution_note: The graph follows the reporter reaction for one test format. The
+    oxidase activity record explains the enzyme. A score alone does not establish
+    respiratory capacity or identify a protein.
+causal_graphs:
+- graph_id: oxidase_reporter_oxidation
+  title: How electron transfer produces the oxidase test signal
+  description: The oxidase draws electrons from cytochrome c, which can then accept
+    an electron from the reduced indicator. Oxidized indicator supplies the color.
+  scope_status: NONMECHANISTIC
+  scope_notes: This graph describes the analytical response of one reporter system.
+    It includes both the intended electron transfer and background oxidation by air.
+    A negative score cannot establish that the organism lacks all terminal oxidases
+    or cannot respire. The record does not identify a gene or assign either result
+    to a taxon.
+  nodes:
+  - node_id: oxread_activity
+    label: cytochrome-c oxidase activity
+    node_type: MOLECULAR_FUNCTION
+    description: The oxidase transfers electrons from reduced cytochrome c to oxygen.
+    grounding: GO:0004129
+  - node_id: oxread_oxygen
+    label: dioxygen
+    node_type: CHEMICAL
+    description: Molecular oxygen accepts electrons in respiration and can also oxidize
+      the indicator directly.
+    grounding: CHEBI:15379
+  - node_id: oxread_carrier
+    label: ferricytochrome c
+    node_type: CHEMICAL
+    description: Oxidized cytochrome c can accept electrons from the reduced indicator.
+    grounding: CHEBI:15991
+  - node_id: oxread_reagent
+    label: reduced tetramethyl-p-phenylenediamine
+    node_type: CHEMICAL
+    description: The colorless form of the artificial donor TMPD in this test.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The source distinguishes reduced TMPD from the radical cation
+      and its salt. The locked vocabulary did not resolve the reduced donor by its
+      names or abbreviation.
+  - node_id: oxread_color
+    label: colored TMPD radical cation
+    node_type: CHEMICAL
+    description: The one-electron oxidation product of the dye in this readout.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The radical cation differs in redox state from the starting compound.
+      A chromogen class or a salt form would not distinguish the observed species.
+  - node_id: oxread_assay
+    label: oxidase test
+    node_type: TRAIT
+    description: A test for cytochrome c oxidase activity using a redox indicator.
+    grounding: METPO:1007081
+  edges:
+  - subject: oxread_activity
+    predicate: has input
+    object: oxread_oxygen
+    description: The oxidase transfers electrons to oxygen.
+    evidence:
+    - reference: https://asm.org/ASM/media/protocol-images/Oxidase-Test-Protocol.pdf?ext=.pdf
+      snippet: electrons to molecular oxygen
+      notes: Figure 1d. Oxygen receives the electrons in the terminal reaction.
+    predicate_id: RO:0002233
+  - subject: oxread_activity
+    predicate: has output
+    object: oxread_carrier
+    description: Electron transfer to the oxidase leaves cytochrome c in its oxidized
+      form.
+    evidence:
+    - reference: https://asm.org/ASM/media/protocol-images/Oxidase-Test-Protocol.pdf?ext=.pdf
+      snippet: electron-poor cytochrome c molecules
+      notes: Figure 1b–c. The oxidase draws electrons from cytochrome c.
+    predicate_id: RO:0002234
+  - subject: oxread_carrier
+    predicate: contributes to
+    object: oxread_color
+    description: The oxidized carrier accepts an electron from TMPD, generating a
+      colored radical.
+    evidence:
+    - reference: https://asm.org/ASM/media/protocol-images/Oxidase-Test-Protocol.pdf?ext=.pdf
+      snippet: TMPD molecule passes an electron
+      notes: Figure 1e. The carrier returns to its reduced state as the donor is oxidized.
+    predicate_id: RO:0002326
+  - subject: oxread_reagent
+    predicate: oxidized to
+    object: oxread_color
+    description: One-electron oxidation converts the colorless donor to the colored
+      radical.
+    evidence:
+    - reference: DOI:10.1039/c7sc03498a
+      snippet: chemical oxidation of TMPD
+      notes: Results on Figure 3a. The article specifies the radical cation in its
+        account of the visual test.
+    - reference: https://asm.org/ASM/media/protocol-images/Oxidase-Test-Protocol.pdf?ext=.pdf
+      snippet: TMPD radical has a dark blue color
+      notes: Figure 1e. This diagram describes the reduced reporter and its colored
+        oxidation product.
+    predicate_id: METPO:2007405
+  - subject: oxread_oxygen
+    predicate: contributes to
+    object: oxread_color
+    description: Atmospheric oxidation can also produce a background response.
+    evidence:
+    - reference: DOI:10.1039/c7sc03498a
+      snippet: rapidly oxidized by atmospheric oxygen
+      notes: Discussion of the mediator. This route can oxidize the dye independently
+        of the intended biological reaction.
+    predicate_id: RO:0002326
+  - subject: oxread_color
+    predicate: provides the signal for
+    object: oxread_assay
+    description: The visible response is the appearance of color in the reporter.
+    evidence:
+    - reference: DOI:10.5812/chbs-160199
+      snippet: appearance of a dark purple color
+      notes: Page 5, dry paper interpretation. The authors also discuss delayed color
+        and a negative response.
+  - subject: oxread_activity
+    predicate: is detected by
+    object: oxread_assay
+    description: This test uses a colorimetric indicator of cytochrome c oxidase activity.
+    evidence:
+    - reference: DOI:10.1039/c7sc03498a
+      snippet: bacterial cytochrome c oxidases
+      notes: Abstract. The authors distinguish the conventional color reaction from
+        their quantitative electrical detection method.

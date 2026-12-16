@@ -35,36 +35,162 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (urease-test-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T21:45:31Z'
+  curator: codex
+  action: DESCRIBE_UREASE_INDICATOR_RESPONSE
+  changes: Trace the ammonia and pH contributions to phenol red color. Distinguish
+    two detector environments and the limits of interpreting a negative result.
+  llm_assisted: true
 definition_source: http://purl.obolibrary.org/obo/OMP_0000222
 evidence:
 - reference: DOI:10.5812/chbs-160199
-  snippet: Urea is classified as a diamide, and certain bacteria possessing the enzyme
-    urease are capable of utilizing urea to generate ammonia, carbon dioxide, and
-    water
-  notes: Hafezi and Khamar describe the urease-test chemistry linking bacterial urease
-    to urea conversion into alkaline products.
+  snippet: possessing the enzyme urease
+  notes: Hafezi and Khamar, page 5, section 2.3.1. The review describes testing microbial
+    use of urea through a change in the surrounding medium.
 - reference: DOI:10.5812/chbs-160199
-  snippet: Both types contain a phenol red reagent that changes color with pH variations
-  notes: The review describes phenol red as the pH indicator for both liquid and solid
-    urease-test media.
+  snippet: phenol red reagent
+  notes: Page 6, continuation of section 2.3.1. Both formulations described in the
+    review include a pH indicator.
 discussions:
 - discussion_id: urease-test-causal-graph-source-gap
   prompt: Keep causal mechanism curation on the positive enzyme-activity record (urease_positive)
     rather than the diagnostic urea-broth/agar assay class.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   attaches_to:
-  - causal_graphs
+  - causal_graphs#urease_indicator_response
   rationale: METPO:1007082 represents the diagnostic urease test protocol (DOI:10.5812/chbs-160199),
     whereas the nickel-metalloenzyme urea hydrolysis mechanism is curated on urease_positive.yaml.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.5812/chbs-160199
+  - reference: DOI:10.1111/1751-7915.13630
     supports: PARTIAL
-    snippet: Urea is classified as a diamide, and certain bacteria possessing the
-      enzyme urease are capable of utilizing urea to generate ammonia, carbon dioxide,
-      and water
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: urease activity by a colour change
+    explanation: The field study illustrates a measurement of activity and compares
+      the signal with controls.
+  resolved_date: '2026-12-16'
+  resolution_note: The graph describes the signal reported by a pH indicator. The
+    separate urease activity record addresses the enzyme. A negative result alone
+    cannot identify a missing enzyme or gene.
+causal_graphs:
+- graph_id: urease_indicator_response
+  title: How urea hydrolysis changes the color of a pH indicator
+  description: Ammonia released from urea can raise pH. A change in the color of phenol
+    red makes this shift visible.
+  scope_status: NONMECHANISTIC
+  scope_notes: This graph explains what the test measures. It describes a phenol red
+    readout in two formats and leaves both outcomes open. The signal depends on the
+    sample and the indicator environment. The comparison does not establish a common
+    detection threshold or a genetic cause for a negative score.
+  nodes:
+  - node_id: urread_urea
+    label: urea
+    node_type: CHEMICAL
+    description: The substrate whose hydrolysis the test detects.
+    grounding: CHEBI:16199
+  - node_id: urread_activity
+    label: urease activity
+    node_type: MOLECULAR_FUNCTION
+    description: The catalytic activity that supplies ammonia from urea.
+    grounding: GO:0009039
+  - node_id: urread_ammonia
+    label: ammonia
+    node_type: CHEMICAL
+    description: The product that can raise the pH in the indicator environment.
+    grounding: CHEBI:16134
+  - node_id: urread_alkaline
+    label: increase in pH at the indicator
+    node_type: EXPERIMENTAL_FACTOR
+    description: The indicator environment becomes more alkaline when sufficient ammonia
+      accumulates.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is a directional change in an assay environment. A pH value
+      alone omits the change and the measurement context.
+  - node_id: urread_indicator
+    label: phenol red
+    node_type: CHEMICAL
+    description: The pH indicator used in the two compared methods.
+    grounding: CHEBI:31991
+  - node_id: urread_color
+    label: color change in the phenol red indicator
+    node_type: EXPERIMENTAL_FACTOR
+    description: An alkaline shift changes the observed color of the indicator. The
+      precise endpoint depends on the assay format.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observed color transition depends on the state of the indicator
+      and the matrix. A dye identifier alone would omit this response.
+  - node_id: urread_assay
+    label: urease test
+    node_type: TRAIT
+    description: An assay of urease activity through the products of urea hydrolysis.
+    grounding: METPO:1007082
+  edges:
+  - subject: urread_activity
+    predicate: has input
+    object: urread_urea
+    description: The activity acts on urea.
+    evidence:
+    - reference: DOI:10.5812/chbs-160199
+      snippet: utilizing urea
+      notes: Page 5, section 2.3.1. The authors describe the substrate of the microbial
+        reaction.
+    predicate_id: RO:0002233
+  - subject: urread_activity
+    predicate: has output
+    object: urread_ammonia
+    description: Hydrolysis of urea supplies ammonia.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.13630
+      snippet: Urease generates ammonia
+      notes: Introduction, equation 1. The graph follows the product relevant to this
+        readout and omits the rest of the reaction.
+    predicate_id: RO:0002234
+  - subject: urread_ammonia
+    predicate: contributes to
+    object: urread_alkaline
+    description: Ammonia can raise the pH of the solution contacting the indicator.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.13630
+      snippet: ammonia‐mediated pH increase
+      notes: Results on Figure 1. The field detector responds to an alkaline shift.
+        The carbonic anhydrase comparison uses the opposite direction of pH change.
+    - reference: DOI:10.5812/chbs-160199
+      snippet: rendering it alkaline
+      notes: Page 5, section 2.3.1. The review describes alkalinization in the medium
+        itself.
+    predicate_id: RO:0002326
+  - subject: urread_indicator
+    predicate: contributes to
+    object: urread_color
+    description: Phenol red supplies the visible response to the change in pH.
+    evidence:
+    - reference: DOI:10.1111/1751-7915.13630
+      snippet: phenol red indicator
+      notes: Results and Figure 1C caption. In the field format the indicator is separate
+        from the sample.
+    predicate_id: RO:0002326
+  - subject: urread_alkaline
+    predicate: contributes to
+    object: urread_color
+    description: An alkaline shift can move the indicator toward its pink or red appearance.
+    evidence:
+    - reference: DOI:10.5812/chbs-160199
+      snippet: changes color with pH variations
+      notes: Page 6, continuation below Figure 4. The color reflects the acid–base
+        environment.
+    predicate_id: RO:0002326
+  - subject: urread_color
+    predicate: provides the signal for
+    object: urread_assay
+    description: The qualitative test reports a response of the indicator. Comparisons
+      with controls help distinguish activity from background.
+    evidence:
+    - reference: DOI:10.5812/chbs-160199
+      snippet: medium turning pink
+      notes: Page 5 and Figure 4. The photograph on page 6 shows the two outcomes.
+        The interpretation follows the text.
+    - reference: DOI:10.1111/1751-7915.13630
+      snippet: respective negative controls
+      notes: Figure 2B caption and Results on Figure 3. The authors compared hues
+        and noted that background reactions can affect some samples.

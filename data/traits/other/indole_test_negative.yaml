@@ -56,26 +56,40 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (indole-test-negative-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T21:45:31Z'
+  curator: codex
+  action: EXPLAIN_NEGATIVE_INDOLE_RESPONSE
+  changes: Trace the contribution of TnaA to a visible indole response. Identify the
+    joint sample, distinguish production from detection and leave the mechanism in
+    other isolates open.
+  llm_assisted: true
 definition_source: DOI:10.1128/AEM.02787-15
 evidence:
 - reference: DOI:10.1128/AEM.02787-15
   snippet: Indole, a bacterial product of tryptophan degradation
-  notes: Darkoh et al. support indole as a microbial tryptophan-degradation product.
+  notes: Darkoh et al., abstract. Bacteria can produce indole by degrading tryptophan.
+    The authors also examined assay specificity.
 - reference: DOI:10.1128/JCM.00940-06
-  snippet: However, K. variicola, R. planticola, and R. terrigena, in addition to
-    K. pneumoniae, can show a negative-indole reaction
-  notes: Alves et al. describe Klebsiella pneumoniae as an indole-negative Klebsiella
-    species in a clinical-isolate biochemical typing context.
+  snippet: can show a negative-indole reaction
+  notes: Alves et al. list several taxa with this possible reaction. Their biochemical
+    classification supplies no genetic explanation for the observation.
 - reference: DOI:10.1128/JCM.00940-06
   snippet: A total of 102 (84%) of the 122 isolates were negative for indole production
-  notes: Alves et al. reported negative indole-production phenotypes among Klebsiella
-    clinical isolates tested biochemically.
+  notes: Alves et al. report observations across a collection of isolates. The fraction
+    describes the collection as tested.
 canonical_examples:
 - taxon_id: NCBITaxon:573
   taxon_label: Klebsiella pneumoniae
   note: Alves et al. describe K. pneumoniae as an indole-negative Klebsiella species
     in a clinical-isolate biochemical typing context.
   reference: DOI:10.1128/JCM.00940-06
+- taxon_id: NCBITaxon:83333
+  taxon_label: Escherichia coli (strain K12)
+  reference: DOI:10.1002/elsc.202100158
+  note: Müller et al. report a negative Kovács test on a mixture of two derivatives
+    of the K-12 strain LJ110. The result applies to the joint sample only. Section
+    3.2 gives the observation in text. Figure 3 shows growth. The test data are not
+    shown.
 discussions:
 - discussion_id: indole-test-negative-assay-parent-gap
   prompt: Resolve a non-assay parent for negative indole-test phenotypes before narrowing
@@ -93,21 +107,163 @@ discussions:
     of a temporary direct phenotype parent; this resolves the exact METPO assay-parent
     gap, not the broader non-assay parent question for assay-outcome phenotypes.
 - discussion_id: indole-test-negative-causal-graph-source-gap
-  prompt: Add primary literature evidence for the absence or inactivation of tryptophanase
-    (tnaA) in indole-negative Klebsiella pneumoniae isolates before considering a
-    mechanism representation.
+  prompt: Which observations distinguish reduced indole production from a result limited
+    by assay sensitivity or specificity?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: This record represents a negative diagnostic test-outcome phenotype (DOI:10.1128/AEM.02787-15;
-    DOI:10.1128/JCM.00940-06) defined by the absence of indole production from tryptophan.
+  - causal_graphs#tryptophanase_and_negative_indole_test
+  rationale: The E. coli evidence explains one route to a negative score. The earlier
+    survey describes biochemical phenotypes without establishing why individual samples
+    scored negative. The test can also respond to related compounds. Molecular explanations
+    for the earlier observations remain open.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
   - reference: DOI:10.1128/AEM.02787-15
     supports: PARTIAL
-    snippet: Indole, a bacterial product of tryptophan degradation
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: The Kovács assay detected each of the three compounds
+    explanation: Darkoh et al. tested three indole analogs. A response to other compounds
+      limits what a visual score can establish about TnaA activity.
+causal_graphs:
+- graph_id: tryptophanase_and_negative_indole_test
+  title: Loss of tryptophanase can leave too little indole for a visible reaction
+  description: Laboratory comparisons in Escherichia coli connect loss of TnaA function
+    to low indole production. A sample with too little indole and no interfering color
+    reaction lacks the red layer used to score the Kovács test.
+  scope_status: MECHANISTIC
+  scope_notes: The studies measure different steps. One reports a negative test on
+    a mixed sample without displaying the test data. Others address indole production
+    or test chemistry. The model assumes no appreciable alternative source of signal
+    and no interference that masks the reaction. A single score cannot establish gene
+    absence, zero production or a shared explanation across isolates.
+  nodes:
+  - node_id: indneg_enzyme
+    label: tryptophanase
+    node_type: GENE_OR_PROTEIN
+    description: TnaA is a bacterial enzyme that releases indole from tryptophan.
+    protein_examples:
+    - uniprot_id: UniProtKB:P0A853
+      protein_label: Tryptophanase
+      taxon_id: NCBITaxon:83333
+      taxon_label: Escherichia coli (strain K12)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-13'
+      entry_version: 164
+      sequence_version: 1
+      proteome_id: UP000000625
+      role: The reviewed K-12 tryptophanase illustrates the active enzyme. The negative
+        joint sample lacked this source of activity. The accession does not represent
+        an inactive variant.
+      evidence:
+      - reference: DOI:10.1371/journal.pone.0093168
+        snippet: enzyme tryptophanase (TnaA)
+        notes: Gaimster et al., Introduction. The protein name and function agree
+          with the reviewed K-12 entry. The article compares a separate laboratory
+          strain with a strain lacking this activity.
+    grounding: InterPro:IPR013440
+  - node_id: indneg_activity
+    label: tryptophanase activity
+    node_type: MOLECULAR_FUNCTION
+    description: The hydrolytic reaction yields indole, pyruvate and ammonia.
+    grounding: GO:0009034
+  - node_id: indneg_loss
+    label: loss of functional TnaA
+    node_type: EXPERIMENTAL_FACTOR
+    description: A comparison with a strain lacking functional tryptophanase separates
+      the contribution of the enzyme from the score.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Loss of function in a particular comparison differs from the
+      protein family and the catalytic activity.
+  - node_id: indneg_low
+    label: indole below the visible test threshold
+    node_type: STATE
+    description: Too little indole is available from all sources in the sample to
+      give a visible response.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A chemical identifier for indole does not specify its abundance
+      relative to a particular visual test.
+  - node_id: indneg_uncolored
+    label: absence of a red reagent layer
+    node_type: STATE
+    description: The reagent layer lacks the characteristic red color in the Kovács
+      test.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This visual observation refers to a particular layer and test
+      chemistry. A generic color term cannot express it.
+  - node_id: indneg_trait
+    label: indole test negative
+    node_type: TRAIT
+    description: The observer records a negative result in an interpretable test.
+    grounding: METPO:1005012
+  edges:
+  - subject: indneg_enzyme
+    predicate: enables
+    object: indneg_activity
+    description: Functional TnaA can release indole from tryptophan.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0093168
+      snippet: converts tryptophan into indole
+      notes: Introduction. The authors identify TnaA and the reaction products.
+    - reference: https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf
+      snippet: bacteria that express tryptophanase
+      notes: ASM protocol, page 1. The reaction principle identifies the intended
+        microbial source of indole.
+    predicate_id: RO:0002327
+  - subject: indneg_loss
+    predicate: inhibits
+    object: indneg_activity
+    description: Loss of a functional enzyme prevents the TnaA reaction in the laboratory
+      comparisons.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0093168
+      snippet: a tryptophanase knock-out that produces no indole
+      notes: Results. The authors describe the BW25113 comparator in their study of
+        stationary phase.
+    - reference: DOI:10.1186/s12866-015-0346-3
+      snippet: it had no enzymatic activity
+      notes: Results and Table 3. Localization of a TnaA variant persisted despite
+        loss of activity.
+    predicate_id: RO:0002212
+  - subject: indneg_activity
+    predicate: inhibits
+    object: indneg_low
+    description: Sufficient turnover can raise sample indole above the detection threshold.
+      With little or no activity, indole can remain near background if other sources
+      are negligible.
+    evidence:
+    - reference: DOI:10.1186/s12866-015-0346-3
+      snippet: indole was produced at background levels
+      notes: Results and Table 3. The observation concerns indole production. It does
+        not define a visual cutoff.
+    - reference: DOI:10.1002/elsc.202100158
+      snippet: tryptophanase coding gene tnaA has been deleted in both strains
+      notes: Section 3.2. Both partners lacked this source of indole. This comparison
+        alone does not establish a unique cause.
+    predicate_id: RO:0002212
+  - subject: indneg_low
+    predicate: contributes to
+    object: indneg_uncolored
+    description: Too little indole yields too little red product to see, provided
+      other compounds do not produce an interfering signal.
+    evidence:
+    - reference: https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf
+      snippet: red dye rosindole
+      notes: Page 1. Reaction with indole accounts for the intended visible product.
+    - reference: DOI:10.1002/elsc.202100158
+      snippet: no indole was detected by Kovac test (data not shown)
+      notes: Page 8, section 3.2. The authors report the negative observation for
+        the mixed sample. They give neither a concentration nor a photograph.
+    predicate_id: RO:0002326
+  - subject: indneg_uncolored
+    predicate: contributes to
+    object: indneg_trait
+    description: An unchanged layer in a valid comparison is read as a negative result.
+    evidence:
+    - reference: https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf
+      snippet: no color change occurs
+      notes: Page 3, Figure 1. The caption describes the negative response.
+    - reference: https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf
+      snippet: thin yellow layer
+      notes: Page 3, Figure 1. The reagent can retain its original color.
+    predicate_id: RO:0002326

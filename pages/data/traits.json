@@ -232060,6 +232060,13 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (catalase-negative-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T21:45:32Z",
+        "curator": "codex",
+        "action": "EXPLAIN_NEGATIVE_CATALASE_RESPONSE",
+        "changes": "Separate the food-isolate observations from the active K-12 reference enzyme. Distinguish the illustrated cofactor response from the text-only mutant observation and document residual activity of other catalases.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "DOI:10.1038/srep03081",
@@ -232067,12 +232074,12 @@
       {
         "reference": "DOI:10.1038/srep03081",
         "snippet": "The enzyme-generated oxygen bubbles trapped by Triton X-100 were visualized as foam",
-        "notes": "Iwase et al. tie the catalase assay signal to oxygen bubbles from hydrogen-peroxide decomposition, supporting no visible bubbling as a negative test outcome."
+        "notes": "Iwase et al., abstract. This foam assay shows how oxygen becomes visible. The qualitative negative criterion comes from the ASM slide test."
       },
       {
         "reference": "DOI:10.1128/iai.72.8.4512-4520.2004",
         "snippet": "E. faecium is catalase negative, and the major mechanism to scavenge hydrogen peroxide is NADH peroxidase",
-        "notes": "Moy et al. identify E. faecium as catalase-negative and contrast its NADH-peroxidase scavenging with catalase-bearing E. faecalis under heme-supplemented conditions."
+        "notes": "Moy et al., PMC article, paragraph following Figure 2. This source reports a phenotype in its own context. The quotation was rechecked in a cached text extract. It does not identify the cause of the negative result in the independent food isolate study."
       }
     ],
     "canonical_examples": [
@@ -232081,6 +232088,12 @@
         "taxon_label": "Enterococcus faecium",
         "note": "Moy et al. describe E. faecium as catalase-negative in the context of hydrogen-peroxide accumulation and scavenging.",
         "reference": "DOI:10.1128/iai.72.8.4512-4520.2004"
+      },
+      {
+        "taxon_id": "NCBITaxon:1590",
+        "taxon_label": "Lactiplantibacillus plantarum",
+        "reference": "DOI:10.1038/s41598-019-49688-8",
+        "note": "The authors use the earlier name Lactobacillus plantarum. Figure 3 shows the context-dependent response of SDMCC050204. In the Results for Figure 5 they also report no detectable bubbles for its katA mutant. They did not present the bubble data for the mutant. This example applies to those observations only."
       }
     ],
     "discussions": [
@@ -232095,21 +232108,190 @@
       },
       {
         "discussion_id": "catalase-negative-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for the genetic or biochemical basis of catalase absence and alternative H2O2 scavenging (e.g. NADH peroxidase Npx) before constructing causal_graphs.",
+        "prompt": "Which negative results reflect reduced catalase activity, and which reflect the detection limit?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#catalase_below_visual_detection"
         ],
-        "rationale": "This record represents a negative catalase-test outcome phenotype; its evidence pairs an assay-foam snippet (DOI:10.1038/srep03081) with a single sentence noting that Enterococcus faecium is catalase negative (DOI:10.1128/iai.72.8.4512-4520.2004), which does not ground a multi-edge causal graph for the negative test state.",
+        "rationale": "The katA comparison and the cofactor response support two routes to a low signal in a particular food isolate. The study supplies no image of the mutant bubble test. A negative observation does not establish gene loss. A remaining isozyme can also preserve activity. The causes of other negative observations and the contribution of other peroxide-consuming reactions remain open.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
             "reference": "DOI:10.1038/srep03081",
             "supports": "PARTIAL",
-            "snippet": "The enzyme-generated oxygen bubbles trapped by Triton X-100 were visualized as foam",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "Only HPI or HPII activity",
+            "explanation": "Figure 2A shows that loss of one catalase can leave the other active. Total activity and the detection limit matter when interpreting a test score."
+          }
+        ]
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "catalase_below_visual_detection",
+        "title": "Loss of catalase activity can leave too little oxygen to see bubbles",
+        "description": "In a food isolate, loss of enzyme function or limited access to heme can reduce catalase activity. When too little oxygen is released to form visible bubbles, the test scores negative.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The L. plantarum study separates an effect of the cofactor from a genetic effect. The mutant observation appears in the text only. The K12 protein illustrates active catalase. The graph leaves other routes to negative scores open. A negative test alone cannot establish gene absence or exclude other peroxide-consuming reactions.",
+        "nodes": [
+          {
+            "node_id": "catneg_enzyme",
+            "label": "heme catalase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Heme-containing catalases can generate the oxygen detected in the assay. Individual organisms can have more than one source of activity.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P21179",
+                "protein_label": "Catalase HPII",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 213,
+                "sequence_version": 1,
+                "proteome_id": "UP000000625",
+                "role": "Active KatE illustrates catalase activity in Escherichia coli K12. This reference does not assign KatE to the L. plantarum strain or classify K12 as catalase negative.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1139/o86-088",
+                    "snippet": "Catalase (hydroperoxidase II or HPII) of Escherichia coli K12",
+                    "notes": "Loewen and Switala, abstract. The authors distinguished the active HPII enzyme from the other K12 catalase. The reviewed entry identifies HPII as the katE product."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR018028"
+          },
+          {
+            "node_id": "catneg_activity",
+            "label": "catalase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Catalase decomposes hydrogen peroxide to water and oxygen.",
+            "grounding": "GO:0004096"
+          },
+          {
+            "node_id": "catneg_loss",
+            "label": "loss of functional KatA in a food isolate",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The comparison concerns the katA mutant and its parent in the L. plantarum study.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A perturbation in a particular comparison differs from the catalase protein or activity it affects."
+          },
+          {
+            "node_id": "catneg_cofactor",
+            "label": "limited heme availability for catalase",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "In some bacteria the availability of the cofactor limits activity of the enzyme.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A chemical identifier for heme would not express whether enough is available for catalase to function."
+          },
+          {
+            "node_id": "catneg_signal",
+            "label": "oxygen release below the visible bubble threshold",
+            "node_type": "STATE",
+            "description": "Net oxygen release attributable to catalase is too small to generate a visible response under the conditions of observation.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Dioxygen and oxygen production do not specify the visual detection limit of this qualitative test."
+          },
+          {
+            "node_id": "catneg_trait",
+            "label": "catalase negative",
+            "node_type": "TRAIT",
+            "description": "The test yields a negative score because visible bubbles are absent.",
+            "grounding": "METPO:1007084"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "catneg_enzyme",
+            "predicate": "enables",
+            "object": "catneg_activity",
+            "description": "The heme enzyme can decompose peroxide and release oxygen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1139/o86-088",
+                "snippet": "The heme cofactor associated with HPII",
+                "notes": "Abstract. The authors measured activity in the purified enzyme and characterized its cofactor."
+              },
+              {
+                "reference": "DOI:10.1128/aem.70.1.603-606.2004",
+                "snippet": "katL encodes a functional catalase",
+                "notes": "Abstract. CNRZ 1228 provides an independent L. plantarum example. The authors name the gene katL. AY375759.1 names it catL. This separate strain is distinct from the katA comparison."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "catneg_loss",
+            "predicate": "inhibits",
+            "object": "catneg_activity",
+            "description": "Loss of functional KatA reduced detectable peroxide decomposition in the strain comparison.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41598-019-49688-8",
+                "snippet": "could not degrade H2O2 to yield detectable air bubbles",
+                "notes": "Results on Figure 5. This is a textual observation. The plotted peroxide and viability data do not themselves score the test."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "catneg_cofactor",
+            "predicate": "inhibits",
+            "object": "catneg_activity",
+            "description": "In the represented L. plantarum systems, catalase activity depends on heme availability.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.70.1.603-606.2004",
+                "snippet": "CNRZ 1228 exhibited heme-dependent catalase activity",
+                "notes": "The abstract describes a heme-dependent enzyme in a separate food isolate."
+              },
+              {
+                "reference": "DOI:10.1038/s41598-019-49688-8",
+                "snippet": "without supplementation",
+                "notes": "Figure 3. The same parental strain gives different bubble responses across conditions. This comparison cannot establish an absolute absence of enzyme."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "catneg_activity",
+            "predicate": "inhibits",
+            "object": "catneg_signal",
+            "description": "Enough activity produces visible oxygen bubbles and prevents this low-signal state. Residual activity from another isozyme can preserve the response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/srep03081",
+                "snippet": "decomposition of hydrogen peroxide by catalase",
+                "notes": "Reaction principle and Figure 2A. The qualitative signal depends on oxygen release. In the quantitative assay, individual mutants retained the activity of another isozyme."
+              },
+              {
+                "reference": "DOI:10.1038/s41598-019-49688-8",
+                "snippet": "bubble formation due to liberation of O2",
+                "notes": "Figure 3 caption. The authors interpret the visible response as evidence of catalase activity."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "catneg_signal",
+            "predicate": "contributes to",
+            "object": "catneg_trait",
+            "description": "When no bubbles are visible in a valid comparison, the observer scores the test as negative.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "No bubble formation",
+                "notes": "ASM protocol, page 3. The text defines the negative reaction and the lower image in Figure 1 illustrates it."
+              },
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "a catalase-negative reaction",
+                "notes": "ASM protocol, page 3. The score does not resolve the molecular cause."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -232158,6 +232340,13 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (catalase-test-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T21:45:31Z",
+        "curator": "codex",
+        "action": "DESCRIBE_CATALASE_GAS_READOUT",
+        "changes": "Relate peroxide decomposition to oxygen bubbles. Distinguish qualitative scoring from calibrated measurement of foam and from enzyme identity.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "http://purl.obolibrary.org/obo/OMP_0000218",
@@ -232165,12 +232354,12 @@
       {
         "reference": "https://asm.org/protocols/catalase-test-protocol",
         "snippet": "The catalase test facilitates the detection of this enzyme in bacteria",
-        "notes": "The American Society for Microbiology catalase-test protocol describes the bacterial assay context for detecting catalase."
+        "notes": "ASM overview. The text identifies the enzyme being assayed. The PDF linked from that page uses slightly different wording."
       },
       {
         "reference": "DOI:10.1038/srep03081",
-        "snippet": "The enzyme-generated oxygen bubbles trapped by Triton X-100 were visualized as foam",
-        "notes": "Iwase et al. support the visible oxygen-bubble readout produced by catalase-mediated hydrogen-peroxide decomposition."
+        "snippet": "oxygen bubbles trapped by Triton X-100",
+        "notes": "Iwase et al., abstract. In the quantitative adaptation a surfactant holds the released gas as foam. The ordinary qualitative test reports visible bubbles."
       }
     ],
     "discussions": [
@@ -232178,19 +232367,143 @@
         "discussion_id": "catalase-test-causal-graph-source-gap",
         "prompt": "Add multi-step mechanistic evidence or keep causal mechanism curation on the corresponding enzyme-activity record (catalase_positive / catalase activity) rather than the diagnostic assay class.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#catalase_bubble_detection"
         ],
         "rationale": "METPO:1007080 represents a diagnostic biochemical test protocol (ASM catalase test protocol; DOI:10.1038/srep03081) rather than a cellular physiological pathway; the underlying H2O2 disproportionation mechanism is curated on catalase_positive.yaml.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "https://asm.org/protocols/catalase-test-protocol",
+            "reference": "https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf",
             "supports": "PARTIAL",
-            "snippet": "The catalase test facilitates the detection of this enzyme in bacteria",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "No bubble formation",
+            "explanation": "Page 3, Figure 1 distinguishes the negative visual result from the enzyme responsible for a positive reaction."
+          }
+        ],
+        "resolved_date": "2026-12-16",
+        "resolution_note": "The measurement graph links peroxide breakdown to visible gas. The molecular basis of catalysis belongs to the catalase activity record. The assay does not identify an isozyme."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "catalase_bubble_detection",
+        "title": "Oxygen bubbles make catalase activity visible",
+        "description": "Catalase releases oxygen as it decomposes hydrogen peroxide. The test uses visible bubbles as its readout.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "This class represents an assay with either outcome. The graph links a measured activity to a physical readout. The separate activity record explains enzyme function. Foam height in a calibrated method and presence of bubbles in a qualitative test are distinct observations.",
+        "nodes": [
+          {
+            "node_id": "catread_peroxide",
+            "label": "hydrogen peroxide",
+            "node_type": "CHEMICAL",
+            "description": "Substrate for the reaction assessed in the catalase test.",
+            "grounding": "CHEBI:16240"
+          },
+          {
+            "node_id": "catread_activity",
+            "label": "catalase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The activity being assayed can release oxygen from hydrogen peroxide.",
+            "grounding": "GO:0004096"
+          },
+          {
+            "node_id": "catread_oxygen",
+            "label": "dioxygen",
+            "node_type": "CHEMICAL",
+            "description": "The gaseous product that can become visible during the test.",
+            "grounding": "CHEBI:15379"
+          },
+          {
+            "node_id": "catread_bubbles",
+            "label": "visible oxygen bubbles in the test sample",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "Gas released during testing becomes visible as bubbles. Foam height is a related readout in a quantitative adaptation.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Dioxygen identifies the molecule. This observation also depends on gas accumulation and its visual detection in a test sample."
+          },
+          {
+            "node_id": "catread_assay",
+            "label": "catalase test",
+            "node_type": "TRAIT",
+            "description": "A biochemical assay that uses visible gas release to indicate catalase activity.",
+            "grounding": "METPO:1007080"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "catread_activity",
+            "predicate": "has input",
+            "object": "catread_peroxide",
+            "description": "Catalase acts on hydrogen peroxide in the test sample.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/srep03081",
+                "snippet": "decomposition of hydrogen peroxide by catalase",
+                "notes": "Reaction principle. Catalase decomposes the supplied peroxide."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "catread_activity",
+            "predicate": "has output",
+            "object": "catread_oxygen",
+            "description": "The reaction produces oxygen as well as water.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "into water and oxygen",
+                "notes": "Page 2. The displayed reaction identifies both products."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "catread_oxygen",
+            "predicate": "contributes to",
+            "object": "catread_bubbles",
+            "description": "Released oxygen accumulates in bubbles.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/srep03081",
+                "snippet": "trapped oxygen gas",
+                "notes": "Results on Figure 1. In the quantitative adaptation the released gas is trapped as foam."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "catread_bubbles",
+            "predicate": "provides the signal for",
+            "object": "catread_assay",
+            "description": "Visible bubbles are the qualitative signal of a reaction.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Catalase-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "rapid formation of bubbles",
+                "notes": "Page 2 and Figure 1 on page 3. The top slide shows the positive reaction. The lower slide lacks visible bubbling."
+              },
+              {
+                "reference": "DOI:10.1038/srep03081",
+                "snippet": "height of foam",
+                "notes": "Figure 1 reports a separate calibrated adaptation."
+              }
+            ]
+          },
+          {
+            "subject": "catread_activity",
+            "predicate": "is detected by",
+            "object": "catread_assay",
+            "description": "The test reports activity without distinguishing catalase isozymes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/srep03081",
+                "snippet": "Only HPI or HPII",
+                "notes": "Results on Figure 2A. Individual mutants could retain activity of one isozyme."
+              }
+            ]
           }
         ]
       }
@@ -233433,19 +233746,26 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (indole-test-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T21:45:28Z",
+        "curator": "codex",
+        "action": "DESCRIBE_INDOLE_DETECTION_CHEMISTRY",
+        "changes": "Distinguish indole production from color formation, cite the PDF for the substrate requirement and document responses to related compounds.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "https://asm.org/protocols/indole-test-protocol",
     "evidence": [
       {
         "reference": "https://asm.org/protocols/indole-test-protocol",
-        "snippet": "The indole test screens for the ability of an organism to degrade the amino acid tryptophan and produce indole.",
-        "notes": "The ASM protocol defines the indole test as an assay for organism-level tryptophan degradation to indole."
+        "snippet": "tryptophan and produce indole",
+        "notes": "ASM overview. The test asks whether an organism can produce indole from tryptophan. The readout concerns the indole available in the sample."
       },
       {
-        "reference": "https://asm.org/protocols/indole-test-protocol",
-        "snippet": "The chief requirement for culturing an organism prior to performing the indole test is that the medium contains a sufficient quantity of tryptophan (5).",
-        "notes": "The protocol explains that the indole-test medium needs tryptophan so production of indole can report tryptophan degradation."
+        "reference": "https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf",
+        "snippet": "sufficient quantity of tryptophan",
+        "notes": "MacWilliams, page 1. The substrate requirement is explicit in the PDF linked from the overview. The second passage originally attributed to the overview occurs in that document."
       }
     ],
     "discussions": [
@@ -233453,19 +233773,148 @@
         "discussion_id": "indole-test-causal-graph-source-gap",
         "prompt": "Keep causal mechanism curation on the positive phenotype record (indole_test_positive) or add primary literature evidence for tryptophanase (TnaA) catalysis alongside Kovac's/Ehrlich's reagent detection.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#indole_color_detection"
         ],
         "rationale": "METPO:1005010 represents the diagnostic indole test assay protocol (ASM indole test protocol) rather than the organismal tryptophan-to-indole catabolic phenotype curated on indole_test_positive.yaml.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "https://asm.org/protocols/indole-test-protocol",
+            "reference": "https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf",
             "supports": "PARTIAL",
-            "snippet": "The indole test screens for the ability of an organism to degrade the amino acid tryptophan and produce indole.",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "red reagent layer",
+            "explanation": "The photograph and caption in Figure 1 distinguish the visible result from its proposed microbial source."
+          }
+        ],
+        "resolved_date": "2026-12-16",
+        "resolution_note": "The graph explains the red signal in the Kov\u00e1cs assay. The positive phenotype record covers the microbial enzyme. Color alone cannot identify the enzyme or distinguish every responsive compound."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "indole_color_detection",
+        "title": "How the indole test produces a red signal",
+        "description": "Indole from tryptophan reacts with an aromatic aldehyde. The red dye in the reagent layer supplies the visible signal.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "The class identifies a test. The graph explains the analytical response in the Kov\u00e1cs format. The positive phenotype record addresses tryptophanase. A signal can also arise from related compounds, and the absence of visible color does not specify a genetic cause.",
+        "nodes": [
+          {
+            "node_id": "indread_precursor",
+            "label": "L-tryptophan",
+            "node_type": "CHEMICAL",
+            "description": "The amino acid that supplies indole in the bacterial reaction assessed here.",
+            "grounding": "CHEBI:16828"
+          },
+          {
+            "node_id": "indread_analyte",
+            "label": "1H-indole",
+            "node_type": "CHEMICAL",
+            "description": "Indole available for reaction in the sample.",
+            "grounding": "CHEBI:16881"
+          },
+          {
+            "node_id": "indread_aldehyde",
+            "label": "4-(dimethylamino)benzaldehyde",
+            "node_type": "CHEMICAL",
+            "description": "The aromatic aldehyde in the Kov\u00e1cs reagent.",
+            "grounding": "CHEBI:91114"
+          },
+          {
+            "node_id": "indread_color",
+            "label": "red dye in the indole reaction",
+            "node_type": "CHEMICAL",
+            "description": "The colored reaction product called rosindole in the assay description.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The test identifies the colored product by appearance and a common name. A particular molecular or protonation state has not been established here."
+          },
+          {
+            "node_id": "indread_assay",
+            "label": "indole test",
+            "node_type": "TRAIT",
+            "description": "A test for the ability to produce indole from tryptophan.",
+            "grounding": "METPO:1005010"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "indread_precursor",
+            "predicate": "contributes to",
+            "object": "indread_analyte",
+            "description": "Microbial tryptophan breakdown can supply the analyte.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0093168",
+                "snippet": "converts tryptophan into indole",
+                "notes": "Introduction. The authors describe the tryptophanase reaction and its additional products. This step identifies the intended source of the analyte."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "indread_analyte",
+            "predicate": "contributes to",
+            "object": "indread_color",
+            "description": "Indole in the sample reacts with the aldehyde to produce a red dye.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "red dye rosindole",
+                "notes": "Page 1, reaction principle. The red product forms during testing."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "indread_aldehyde",
+            "predicate": "contributes to",
+            "object": "indread_color",
+            "description": "The aromatic aldehyde is the reaction partner that develops the color.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "p-dimethylaminobenzaldehyde (DMAB)",
+                "notes": "Page 1. The manual names the aldehyde in the color reaction."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "indread_color",
+            "predicate": "provides the signal for",
+            "object": "indread_assay",
+            "description": "A colored reagent layer supplies the visible signal.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "pink to red color",
+                "notes": "Page 2 and Figure 1 on page 3. The illustrated negative comparison lacks the red layer."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.02787-15",
+                "snippet": "The Kov\u00e1cs assay detected each of the three compounds",
+                "notes": "Results on Figure 1. Three related compounds also elicited signals. A response alone cannot identify indole uniquely."
+              }
+            ]
+          },
+          {
+            "subject": "indread_analyte",
+            "predicate": "is detected by",
+            "object": "indread_assay",
+            "description": "The color test is used to report indole in microbial samples.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0093168",
+                "snippet": "measured using the Kovacs assay",
+                "notes": "Results, Figure 1. The authors measured indole in supernatant from E. coli BW25113. The measurements concern extracellular product."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.02787-15",
+                "snippet": "Indole, a bacterial product of tryptophan degradation",
+                "notes": "Abstract. The analytical comparison concerns indole and the specificity of its measurement."
+              }
+            ]
           }
         ]
       }
@@ -233536,6 +233985,13 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (indole-test-negative-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T21:45:31Z",
+        "curator": "codex",
+        "action": "EXPLAIN_NEGATIVE_INDOLE_RESPONSE",
+        "changes": "Trace the contribution of TnaA to a visible indole response. Identify the joint sample, distinguish production from detection and leave the mechanism in other isolates open.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "DOI:10.1128/AEM.02787-15",
@@ -233543,17 +233999,17 @@
       {
         "reference": "DOI:10.1128/AEM.02787-15",
         "snippet": "Indole, a bacterial product of tryptophan degradation",
-        "notes": "Darkoh et al. support indole as a microbial tryptophan-degradation product."
+        "notes": "Darkoh et al., abstract. Bacteria can produce indole by degrading tryptophan. The authors also examined assay specificity."
       },
       {
         "reference": "DOI:10.1128/JCM.00940-06",
-        "snippet": "However, K. variicola, R. planticola, and R. terrigena, in addition to K. pneumoniae, can show a negative-indole reaction",
-        "notes": "Alves et al. describe Klebsiella pneumoniae as an indole-negative Klebsiella species in a clinical-isolate biochemical typing context."
+        "snippet": "can show a negative-indole reaction",
+        "notes": "Alves et al. list several taxa with this possible reaction. Their biochemical classification supplies no genetic explanation for the observation."
       },
       {
         "reference": "DOI:10.1128/JCM.00940-06",
         "snippet": "A total of 102 (84%) of the 122 isolates were negative for indole production",
-        "notes": "Alves et al. reported negative indole-production phenotypes among Klebsiella clinical isolates tested biochemically."
+        "notes": "Alves et al. report observations across a collection of isolates. The fraction describes the collection as tested."
       }
     ],
     "canonical_examples": [
@@ -233562,6 +234018,12 @@
         "taxon_label": "Klebsiella pneumoniae",
         "note": "Alves et al. describe K. pneumoniae as an indole-negative Klebsiella species in a clinical-isolate biochemical typing context.",
         "reference": "DOI:10.1128/JCM.00940-06"
+      },
+      {
+        "taxon_id": "NCBITaxon:83333",
+        "taxon_label": "Escherichia coli (strain K12)",
+        "reference": "DOI:10.1002/elsc.202100158",
+        "note": "M\u00fcller et al. report a negative Kov\u00e1cs test on a mixture of two derivatives of the K-12 strain LJ110. The result applies to the joint sample only. Section 3.2 gives the observation in text. Figure 3 shows growth. The test data are not shown."
       }
     ],
     "discussions": [
@@ -233578,21 +234040,195 @@
       },
       {
         "discussion_id": "indole-test-negative-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for the absence or inactivation of tryptophanase (tnaA) in indole-negative Klebsiella pneumoniae isolates before considering a mechanism representation.",
+        "prompt": "Which observations distinguish reduced indole production from a result limited by assay sensitivity or specificity?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#tryptophanase_and_negative_indole_test"
         ],
-        "rationale": "This record represents a negative diagnostic test-outcome phenotype (DOI:10.1128/AEM.02787-15; DOI:10.1128/JCM.00940-06) defined by the absence of indole production from tryptophan.",
+        "rationale": "The E. coli evidence explains one route to a negative score. The earlier survey describes biochemical phenotypes without establishing why individual samples scored negative. The test can also respond to related compounds. Molecular explanations for the earlier observations remain open.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
             "reference": "DOI:10.1128/AEM.02787-15",
             "supports": "PARTIAL",
-            "snippet": "Indole, a bacterial product of tryptophan degradation",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "The Kov\u00e1cs assay detected each of the three compounds",
+            "explanation": "Darkoh et al. tested three indole analogs. A response to other compounds limits what a visual score can establish about TnaA activity."
+          }
+        ]
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "tryptophanase_and_negative_indole_test",
+        "title": "Loss of tryptophanase can leave too little indole for a visible reaction",
+        "description": "Laboratory comparisons in Escherichia coli connect loss of TnaA function to low indole production. A sample with too little indole and no interfering color reaction lacks the red layer used to score the Kov\u00e1cs test.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The studies measure different steps. One reports a negative test on a mixed sample without displaying the test data. Others address indole production or test chemistry. The model assumes no appreciable alternative source of signal and no interference that masks the reaction. A single score cannot establish gene absence, zero production or a shared explanation across isolates.",
+        "nodes": [
+          {
+            "node_id": "indneg_enzyme",
+            "label": "tryptophanase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "TnaA is a bacterial enzyme that releases indole from tryptophan.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P0A853",
+                "protein_label": "Tryptophanase",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-13",
+                "entry_version": 164,
+                "sequence_version": 1,
+                "proteome_id": "UP000000625",
+                "role": "The reviewed K-12 tryptophanase illustrates the active enzyme. The negative joint sample lacked this source of activity. The accession does not represent an inactive variant.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1371/journal.pone.0093168",
+                    "snippet": "enzyme tryptophanase (TnaA)",
+                    "notes": "Gaimster et al., Introduction. The protein name and function agree with the reviewed K-12 entry. The article compares a separate laboratory strain with a strain lacking this activity."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR013440"
+          },
+          {
+            "node_id": "indneg_activity",
+            "label": "tryptophanase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The hydrolytic reaction yields indole, pyruvate and ammonia.",
+            "grounding": "GO:0009034"
+          },
+          {
+            "node_id": "indneg_loss",
+            "label": "loss of functional TnaA",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "A comparison with a strain lacking functional tryptophanase separates the contribution of the enzyme from the score.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Loss of function in a particular comparison differs from the protein family and the catalytic activity."
+          },
+          {
+            "node_id": "indneg_low",
+            "label": "indole below the visible test threshold",
+            "node_type": "STATE",
+            "description": "Too little indole is available from all sources in the sample to give a visible response.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A chemical identifier for indole does not specify its abundance relative to a particular visual test."
+          },
+          {
+            "node_id": "indneg_uncolored",
+            "label": "absence of a red reagent layer",
+            "node_type": "STATE",
+            "description": "The reagent layer lacks the characteristic red color in the Kov\u00e1cs test.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This visual observation refers to a particular layer and test chemistry. A generic color term cannot express it."
+          },
+          {
+            "node_id": "indneg_trait",
+            "label": "indole test negative",
+            "node_type": "TRAIT",
+            "description": "The observer records a negative result in an interpretable test.",
+            "grounding": "METPO:1005012"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "indneg_enzyme",
+            "predicate": "enables",
+            "object": "indneg_activity",
+            "description": "Functional TnaA can release indole from tryptophan.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0093168",
+                "snippet": "converts tryptophan into indole",
+                "notes": "Introduction. The authors identify TnaA and the reaction products."
+              },
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "bacteria that express tryptophanase",
+                "notes": "ASM protocol, page 1. The reaction principle identifies the intended microbial source of indole."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "indneg_loss",
+            "predicate": "inhibits",
+            "object": "indneg_activity",
+            "description": "Loss of a functional enzyme prevents the TnaA reaction in the laboratory comparisons.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0093168",
+                "snippet": "a tryptophanase knock-out that produces no indole",
+                "notes": "Results. The authors describe the BW25113 comparator in their study of stationary phase."
+              },
+              {
+                "reference": "DOI:10.1186/s12866-015-0346-3",
+                "snippet": "it had no enzymatic activity",
+                "notes": "Results and Table 3. Localization of a TnaA variant persisted despite loss of activity."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "indneg_activity",
+            "predicate": "inhibits",
+            "object": "indneg_low",
+            "description": "Sufficient turnover can raise sample indole above the detection threshold. With little or no activity, indole can remain near background if other sources are negligible.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s12866-015-0346-3",
+                "snippet": "indole was produced at background levels",
+                "notes": "Results and Table 3. The observation concerns indole production. It does not define a visual cutoff."
+              },
+              {
+                "reference": "DOI:10.1002/elsc.202100158",
+                "snippet": "tryptophanase coding gene tnaA has been deleted in both strains",
+                "notes": "Section 3.2. Both partners lacked this source of indole. This comparison alone does not establish a unique cause."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "indneg_low",
+            "predicate": "contributes to",
+            "object": "indneg_uncolored",
+            "description": "Too little indole yields too little red product to see, provided other compounds do not produce an interfering signal.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "red dye rosindole",
+                "notes": "Page 1. Reaction with indole accounts for the intended visible product."
+              },
+              {
+                "reference": "DOI:10.1002/elsc.202100158",
+                "snippet": "no indole was detected by Kovac test (data not shown)",
+                "notes": "Page 8, section 3.2. The authors report the negative observation for the mixed sample. They give neither a concentration nor a photograph."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "indneg_uncolored",
+            "predicate": "contributes to",
+            "object": "indneg_trait",
+            "description": "An unchanged layer in a valid comparison is read as a negative result.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "no color change occurs",
+                "notes": "Page 3, Figure 1. The caption describes the negative response."
+              },
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Indole-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "thin yellow layer",
+                "notes": "Page 3, Figure 1. The reagent can retain its original color."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -235208,44 +235844,249 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (oxidase-negative-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T21:45:32Z",
+        "curator": "codex",
+        "action": "EXPLAIN_NEGATIVE_OXIDASE_RESPONSE",
+        "changes": "Distinguish colony TMPD oxidation from membrane activity and other respiratory oxidases. Document recovery with functional CtaA, the identity of the reference enzyme and the scope of the strain comparison.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "http://purl.obolibrary.org/obo/OMP_0006084",
     "evidence": [
       {
         "reference": "https://asm.org/protocols/oxidase-test-protocol",
-        "snippet": "The test can be used to distinguish Neisseria gonorrhoeae (oxidase positive) from Staphylococcus spp. and Streptococcus spp. (oxidase negative)",
-        "notes": "The American Society for Microbiology protocol gives oxidase-negative Staphylococcus and Streptococcus spp. as contrasts to an oxidase-positive Neisseria gonorrhoeae result."
+        "snippet": "Streptococcus spp. (oxidase negative)",
+        "notes": "The ASM overview lists examples of contrasting results. A score in that comparison does not determine the cause of a negative observation."
       },
       {
         "reference": "DOI:10.5812/chbs-160199",
-        "snippet": "A positive result from the dry filter paper method is indicated by the appearance of a dark purple color within 5 to 10 seconds. A 'delayed positive' result is recognized when a color change occurs between 10 and 60 seconds, whereas a negative result is indicated by the paper remaining colorless or changing color after more than 60 seconds",
-        "notes": "Hafezi and Khamar review the oxidase-test polarity and interpret a colorless dry filter paper, or a color change only after the cutoff, as a negative result."
+        "snippet": "appearance of a dark purple color",
+        "notes": "Hafezi and Khamar, page 5. The review distinguishes a prompt response from a delayed response and a negative score."
       },
       {
         "reference": "DOI:10.5812/chbs-160199",
-        "snippet": "Bacteria that are classified as oxidase-negative can be anaerobic, aerobic, or facultative. A negative oxidase result indicates merely the absence of cytochrome c oxidase, which is responsible for oxidizing the reactant, while these organisms may utilize alternative oxidases for electron transfer during respiration",
-        "notes": "The review constrains interpretation of the negative assay outcome to cytochrome c oxidase under the oxidase-test readout, rather than absence of every terminal oxidase."
+        "snippet": "may utilize alternative oxidases for electron transfer during respiration",
+        "notes": "Hafezi and Khamar, page 4. Other respiratory routes can remain active in an oxidase-negative organism."
       }
     ],
     "discussions": [
       {
         "discussion_id": "oxidase-negative-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for cytochrome c oxidase absence and alternative terminal oxidases (e.g. cytochrome bd or bo3 quinol oxidases) in oxidase-negative taxa before considering a mechanism representation.",
+        "prompt": "Which negative scores reflect defective oxidase assembly, and which have other causes?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#heme_a_and_oxidase_response"
         ],
-        "rationale": "This record represents a negative diagnostic test-outcome phenotype (ASM oxidase test protocol; DOI:10.5812/chbs-160199) defined by the absence of cytochrome c oxidase indicator oxidation.",
+        "rationale": "The CtaA comparison connects cofactor supply to one oxidase and to the negative reaction. Membrane spectra indicate that another terminal oxidase remained. A negative score alone cannot identify the affected step, exclude residual cytochrome c oxidase activity or establish how other taxa respire.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "https://asm.org/protocols/oxidase-test-protocol",
+            "reference": "DOI:10.1128/JB.187.24.8361-8369.2005",
             "supports": "PARTIAL",
-            "snippet": "The test can be used to distinguish Neisseria gonorrhoeae (oxidase positive) from Staphylococcus spp. and Streptococcus spp. (oxidase negative)",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "to contain cytochrome bd",
+            "explanation": "The authors detected cytochrome bd in membranes of the strain that lacked the visible TMPD response. They did not quantify the respiratory contribution of this alternative route from the color test."
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:1423",
+        "taxon_label": "Bacillus subtilis",
+        "reference": "DOI:10.1128/JB.187.24.8361-8369.2005",
+        "note": "The CtaA-deficient derivative LMT20R of strain 1A1 lacked detectable colony TMPD oxidation. The comparison concerns this derivative. It does not classify the species or the reference strain 168 as oxidase negative."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "heme_a_and_oxidase_response",
+        "title": "Loss of heme A synthesis can prevent an oxidase color reaction",
+        "description": "In a Bacillus subtilis comparison, loss of CtaA function impaired a heme A-dependent cytochrome c oxidase. The strain failed to oxidize the indicator even though it retained a different terminal oxidase.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The test concerns TMPD oxidation in the published comparison. The colony score and the membrane activity measurement have different detection limits. The result does not imply zero enzyme activity, inability to respire or the same defect in other oxidase-negative organisms. The definition\u2019s enzyme relation requires independent evidence for the organism and conditions being asserted.",
+        "nodes": [
+          {
+            "node_id": "oxneg_enzyme",
+            "label": "heme A synthase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "CtaA supplies heme A for respiratory oxidases that require this cofactor.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P12946",
+                "protein_label": "Heme A synthase",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 154,
+                "sequence_version": 1,
+                "proteome_id": "UP000001570",
+                "role": "The strain 168 enzyme illustrates heme A synthesis. The negative comparison involved a different strain background. This protein supplies a cofactor for the oxidase.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.187.24.8361-8369.2005",
+                    "snippet": "Bacillus subtilis CtaA",
+                    "notes": "Abstract. The reviewed BSU14870 entry cites the same study. The reference establishes the enzyme identity without assigning the active sequence to the deficient derivative."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR003780"
+          },
+          {
+            "node_id": "oxneg_synthesis",
+            "label": "heme A synthase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The enzyme converts heme O to heme A.",
+            "grounding": "GO:0120547"
+          },
+          {
+            "node_id": "oxneg_loss",
+            "label": "loss of CtaA function",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The CtaA-deficient strain and its functional comparator differ in their ability to supply heme A.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is the loss of an enzyme function in a particular comparison. A protein identifier alone would identify the enzyme."
+          },
+          {
+            "node_id": "oxneg_mature",
+            "label": "functional heme A-containing cytochrome caa3",
+            "node_type": "STATE",
+            "description": "The cytochrome c oxidase in this Bacillus example requires heme A and other assembly steps.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The state specifies cofactor incorporation and function of one terminal complex. The activity term by itself would omit the assembly requirement."
+          },
+          {
+            "node_id": "oxneg_activity",
+            "label": "cytochrome-c oxidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The terminal reaction transfers electrons from reduced cytochrome c to oxygen.",
+            "grounding": "GO:0004129"
+          },
+          {
+            "node_id": "oxneg_signal",
+            "label": "insufficient oxidation of the TMPD indicator",
+            "node_type": "STATE",
+            "description": "Too little colored product accumulates to give a visible response during the reading interval.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The score depends on a threshold and an observation interval. A chemical identifier for either form of the indicator would omit these conditions."
+          },
+          {
+            "node_id": "oxneg_trait",
+            "label": "oxidase negative",
+            "node_type": "TRAIT",
+            "description": "An interpretable oxidase test lacks the expected color change.",
+            "grounding": "METPO:1007086"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "oxneg_enzyme",
+            "predicate": "enables",
+            "object": "oxneg_synthesis",
+            "description": "CtaA catalyzes the final conversion to heme A.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.24.8361-8369.2005",
+                "snippet": "heme O into heme A",
+                "notes": "Results. The authors specify the substrate and product of the enzyme."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "oxneg_loss",
+            "predicate": "inhibits",
+            "object": "oxneg_synthesis",
+            "description": "The deficient strain lost the normal supply of heme A.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.24.8361-8369.2005",
+                "snippet": "lack of a functional CtaA",
+                "notes": "Results, characterization of LMT20R. The authors report the absence of type a cytochromes and recovery of cytochrome a with functional CtaA."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "oxneg_synthesis",
+            "predicate": "contributes to",
+            "object": "oxneg_mature",
+            "description": "The heme A supply helps make functional cytochrome caa3 possible. Other assembly factors are also needed.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.14701",
+                "snippet": "two heme A-containing heme-copper oxidases",
+                "notes": "Abstract. Of the two oxidases named in this study, caa3 is the cytochrome c oxidase."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "oxneg_mature",
+            "predicate": "contributes to",
+            "object": "oxneg_activity",
+            "description": "Recovery of the functional complex restores the terminal activity measured in isolated membranes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.24.8361-8369.2005",
+                "snippet": "normal TMPD oxidation activity",
+                "notes": "Results. The authors report recovery of both the colony response and cytochrome c oxidase activity with functional CtaA. These were separate observations."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.14701",
+                "snippet": "CtaM is required for the activity of both",
+                "notes": "Abstract. Dependence on another assembly factor shows why availability of the cofactor alone cannot establish activity."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "oxneg_activity",
+            "predicate": "inhibits",
+            "object": "oxneg_signal",
+            "description": "Sufficient electron transfer through cytochrome c promotes indicator oxidation. The deficient strain retained less than 0.5 percent of parental membrane activity and lacked a detectable colony response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.187.24.8361-8369.2005",
+                "snippet": "unable to oxidize TMPD",
+                "notes": "Results. The authors distinguish the negative colony phenotype from the small upper bound on membrane activity."
+              },
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Oxidase-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "TMPD radical has a dark blue color",
+                "notes": "Page 2, Figure 1e. The oxidized reporter supplies the visible signal."
+              },
+              {
+                "reference": "DOI:10.1039/c7sc03498a",
+                "snippet": "can be observed in a test tube as a colour change",
+                "notes": "Results on the oxidase test and Figure 3a. The authors distinguish the visible change from electrochemical detection."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "oxneg_signal",
+            "predicate": "contributes to",
+            "object": "oxneg_trait",
+            "description": "A lack of the expected color change within the specified interval supports a negative score when the controls are interpretable.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Oxidase-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "oxidase negative if the color does not change",
+                "notes": "ASM protocol, pages 3\u20135. The interpretation depends on the particular test format."
+              },
+              {
+                "reference": "DOI:10.1039/c7sc03498a",
+                "snippet": "rapidly oxidized by atmospheric oxygen",
+                "notes": "Discussion of the mediator. Background oxidation can complicate interpretation of a late color change."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -235294,19 +236135,26 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (oxidase-test-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T21:45:31Z",
+        "curator": "codex",
+        "action": "DESCRIBE_OXIDASE_REPORTER_REACTION",
+        "changes": "Link cytochrome c oxidation to the visible radical cation. Distinguish the enzyme-dependent route from atmospheric oxidation and separate the color test from the electrochemical adaptation.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "http://purl.obolibrary.org/obo/OMP_0000220",
     "evidence": [
       {
         "reference": "https://asm.org/protocols/oxidase-test-protocol",
-        "snippet": "The oxidase test is a biochemical reaction that assays for the presence of cytochrome oxidase",
-        "notes": "The American Society for Microbiology oxidase-test protocol describes the assay as a biochemical reaction that reads cytochrome oxidase."
+        "snippet": "presence of cytochrome oxidase",
+        "notes": "ASM overview. The goal is to detect an activity using a redox indicator."
       },
       {
         "reference": "DOI:10.5812/chbs-160199",
-        "snippet": "The ability of bacteria to produce the enzyme cytochrome oxidase can be determined by performing an oxidase test",
-        "notes": "Hafezi and Khamar review oxidase-test use for determining bacterial cytochrome oxidase production."
+        "snippet": "enzyme cytochrome oxidase",
+        "notes": "Page 3. The review identifies the target of the test and describes more than one format."
       }
     ],
     "discussions": [
@@ -235314,19 +236162,179 @@
         "discussion_id": "oxidase-test-causal-graph-source-gap",
         "prompt": "Keep causal mechanism curation on the positive enzyme-activity record (oxidase_positive) rather than the diagnostic redox-indicator assay class.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#oxidase_reporter_oxidation"
         ],
         "rationale": "METPO:1007081 represents the diagnostic oxidase test protocol (ASM oxidase test protocol; DOI:10.5812/chbs-160199), whereas the cytochrome c oxidase respiratory mechanism is curated on oxidase_positive.yaml.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "https://asm.org/protocols/oxidase-test-protocol",
+            "reference": "DOI:10.5812/chbs-160199",
             "supports": "PARTIAL",
-            "snippet": "The oxidase test is a biochemical reaction that assays for the presence of cytochrome oxidase",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "delayed positive",
+            "explanation": "Page 5. The review distinguishes the time course of the indicator from presence of a particular enzyme."
+          }
+        ],
+        "resolved_date": "2026-12-16",
+        "resolution_note": "The graph follows the reporter reaction for one test format. The oxidase activity record explains the enzyme. A score alone does not establish respiratory capacity or identify a protein."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "oxidase_reporter_oxidation",
+        "title": "How electron transfer produces the oxidase test signal",
+        "description": "The oxidase draws electrons from cytochrome c, which can then accept an electron from the reduced indicator. Oxidized indicator supplies the color.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "This graph describes the analytical response of one reporter system. It includes both the intended electron transfer and background oxidation by air. A negative score cannot establish that the organism lacks all terminal oxidases or cannot respire. The record does not identify a gene or assign either result to a taxon.",
+        "nodes": [
+          {
+            "node_id": "oxread_activity",
+            "label": "cytochrome-c oxidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The oxidase transfers electrons from reduced cytochrome c to oxygen.",
+            "grounding": "GO:0004129"
+          },
+          {
+            "node_id": "oxread_oxygen",
+            "label": "dioxygen",
+            "node_type": "CHEMICAL",
+            "description": "Molecular oxygen accepts electrons in respiration and can also oxidize the indicator directly.",
+            "grounding": "CHEBI:15379"
+          },
+          {
+            "node_id": "oxread_carrier",
+            "label": "ferricytochrome c",
+            "node_type": "CHEMICAL",
+            "description": "Oxidized cytochrome c can accept electrons from the reduced indicator.",
+            "grounding": "CHEBI:15991"
+          },
+          {
+            "node_id": "oxread_reagent",
+            "label": "reduced tetramethyl-p-phenylenediamine",
+            "node_type": "CHEMICAL",
+            "description": "The colorless form of the artificial donor TMPD in this test.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The source distinguishes reduced TMPD from the radical cation and its salt. The locked vocabulary did not resolve the reduced donor by its names or abbreviation."
+          },
+          {
+            "node_id": "oxread_color",
+            "label": "colored TMPD radical cation",
+            "node_type": "CHEMICAL",
+            "description": "The one-electron oxidation product of the dye in this readout.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The radical cation differs in redox state from the starting compound. A chromogen class or a salt form would not distinguish the observed species."
+          },
+          {
+            "node_id": "oxread_assay",
+            "label": "oxidase test",
+            "node_type": "TRAIT",
+            "description": "A test for cytochrome c oxidase activity using a redox indicator.",
+            "grounding": "METPO:1007081"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "oxread_activity",
+            "predicate": "has input",
+            "object": "oxread_oxygen",
+            "description": "The oxidase transfers electrons to oxygen.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Oxidase-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "electrons to molecular oxygen",
+                "notes": "Figure 1d. Oxygen receives the electrons in the terminal reaction."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "oxread_activity",
+            "predicate": "has output",
+            "object": "oxread_carrier",
+            "description": "Electron transfer to the oxidase leaves cytochrome c in its oxidized form.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Oxidase-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "electron-poor cytochrome c molecules",
+                "notes": "Figure 1b\u2013c. The oxidase draws electrons from cytochrome c."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "oxread_carrier",
+            "predicate": "contributes to",
+            "object": "oxread_color",
+            "description": "The oxidized carrier accepts an electron from TMPD, generating a colored radical.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Oxidase-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "TMPD molecule passes an electron",
+                "notes": "Figure 1e. The carrier returns to its reduced state as the donor is oxidized."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "oxread_reagent",
+            "predicate": "oxidized to",
+            "object": "oxread_color",
+            "description": "One-electron oxidation converts the colorless donor to the colored radical.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1039/c7sc03498a",
+                "snippet": "chemical oxidation of TMPD",
+                "notes": "Results on Figure 3a. The article specifies the radical cation in its account of the visual test."
+              },
+              {
+                "reference": "https://asm.org/ASM/media/protocol-images/Oxidase-Test-Protocol.pdf?ext=.pdf",
+                "snippet": "TMPD radical has a dark blue color",
+                "notes": "Figure 1e. This diagram describes the reduced reporter and its colored oxidation product."
+              }
+            ],
+            "predicate_id": "METPO:2007405"
+          },
+          {
+            "subject": "oxread_oxygen",
+            "predicate": "contributes to",
+            "object": "oxread_color",
+            "description": "Atmospheric oxidation can also produce a background response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1039/c7sc03498a",
+                "snippet": "rapidly oxidized by atmospheric oxygen",
+                "notes": "Discussion of the mediator. This route can oxidize the dye independently of the intended biological reaction."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "oxread_color",
+            "predicate": "provides the signal for",
+            "object": "oxread_assay",
+            "description": "The visible response is the appearance of color in the reporter.",
+            "evidence": [
+              {
+                "reference": "DOI:10.5812/chbs-160199",
+                "snippet": "appearance of a dark purple color",
+                "notes": "Page 5, dry paper interpretation. The authors also discuss delayed color and a negative response."
+              }
+            ]
+          },
+          {
+            "subject": "oxread_activity",
+            "predicate": "is detected by",
+            "object": "oxread_assay",
+            "description": "This test uses a colorimetric indicator of cytochrome c oxidase activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1039/c7sc03498a",
+                "snippet": "bacterial cytochrome c oxidases",
+                "notes": "Abstract. The authors distinguish the conventional color reaction from their quantitative electrical detection method."
+              }
+            ]
           }
         ]
       }
@@ -235565,39 +236573,260 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (urease-negative-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T21:45:32Z",
+        "curator": "codex",
+        "action": "EXPLAIN_NEGATIVE_UREASE_RESPONSE",
+        "changes": "Distinguish fission yeast activation defects from structural enzyme identity. Link low activity to the pH-dependent readout as an inference across studies and reconcile the reference gene aliases.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "http://purl.obolibrary.org/obo/OMP_0006090",
     "evidence": [
       {
         "reference": "DOI:10.5812/chbs-160199",
-        "snippet": "A positive reaction is indicated by the entire liquid medium and the surface of the solid medium turning pink, whereas a negative reaction is characterized by the medium remaining yellow",
-        "notes": "Hafezi and Khamar review the urease-test polarity and interpret an unchanged yellow medium as a negative assay result."
+        "snippet": "a negative reaction is characterized by the medium remaining yellow",
+        "notes": "Hafezi and Khamar, section 2.3, page 5. The authors describe a colorimetric test whose negative result lacks the alkaline color shift."
       },
       {
         "reference": "DOI:10.5812/chbs-160199",
-        "snippet": "Both types contain a phenol red reagent that changes color with pH variations",
-        "notes": "The review describes the pH-indicator readout shared by liquid and solid urease-test media."
+        "snippet": "phenol red reagent that changes color with pH variations",
+        "notes": "Page 6, continuation of the paragraph across Figure 4. The indicator responds to pH."
       }
     ],
     "discussions": [
       {
         "discussion_id": "urease-negative-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for the absence of urease structural/accessory genes (ureABC/ureDEFG) in urease-negative taxa before considering a mechanism representation.",
+        "prompt": "Which negative scores reflect failed enzyme activation, and which reflect other causes of a weak pH response?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#urease_activation_and_negative_indicator"
         ],
-        "rationale": "This record represents a negative diagnostic test-outcome phenotype supported by phenol-red urease medium indicator snippets (DOI:10.5812/chbs-160199) without a canonical example or active enzymatic pathway.",
+        "rationale": "The yeast studies support an accessory requirement and a dependence on nickel supply. They do not directly compare mutant activity with the color threshold of the phenol red test. Keep any organism-level absence claim separate from an assay score.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "DOI:10.5812/chbs-160199",
+            "reference": "DOI:10.1007/s00438-002-0769-z",
             "supports": "PARTIAL",
-            "snippet": "A positive reaction is indicated by the entire liquid medium and the surface of the solid medium turning pink, whereas a negative reaction is characterized by the medium remaining yellow",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "the UreF cDNA from soybean",
+            "explanation": "The complementation result supports accessory function in the yeast comparison. It does not specify the test chemistry or establish absence of the structural gene."
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:4896",
+        "taxon_label": "Schizosaccharomyces pombe",
+        "reference": "DOI:10.1007/s00438-002-0769-z",
+        "note": "Bacanamwo et al. describe urease-negative mutants of fission yeast. They report complementation of ure3 by a UreF cDNA. The phenotype concerns the tested mutants only. Their abstract does not specify a phenol red readout."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "urease_activation_and_negative_indicator",
+        "title": "Impaired urease activation can leave a pH indicator unchanged",
+        "description": "In fission yeast, impaired accessory function or limited nickel uptake can reduce urease activity. In a phenol red test, too little ammonia to raise the pH can leave the indicator without a pink response.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The yeast studies establish biological routes to low activity. The assay studies establish how the indicator responds. The connection is an inference across studies. The yeast abstracts do not specify this indicator or document a color for each strain. A negative test alone cannot establish gene absence or distinguish an activation defect from low expression or a weak signal.",
+        "nodes": [
+          {
+            "node_id": "urneg_enzyme",
+            "label": "urease",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A nickel-dependent urease can hydrolyze urea after activation.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:O00084",
+                "protein_label": "Urease",
+                "taxon_id": "NCBITaxon:284812",
+                "taxon_label": "Schizosaccharomyces pombe (strain 972 / ATCC 24843)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 168,
+                "sequence_version": 1,
+                "proteome_id": "UP000002485",
+                "role": "The strain 972 urease is the reference for the structural enzyme. UniProt calls the gene ure1. NCBI Gene 2542563 calls it ure2 and lists ure1 as an alias. Both records identify SPAC1952.11c. The accession does not identify the accessory mutant.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1007/s002940050273",
+                    "snippet": "it encodes the urease",
+                    "notes": "Tange and Niwa, abstract. Their ure1+ designation agrees with the name in O00084. The enzyme sequence matches RefSeq NP_594813.1."
+                  },
+                  {
+                    "reference": "DOI:10.1139/m96-021",
+                    "snippet": "The enzyme was intracellular",
+                    "notes": "Lubbers et al., abstract. The reviewed entry cites the biochemical characterization of the native yeast enzyme."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR008221"
+          },
+          {
+            "node_id": "urneg_activation",
+            "label": "impaired urease activation",
+            "node_type": "STATE",
+            "description": "An accessory defect can leave too little mature enzyme to support normal activity.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Neither the activation process nor the structural protein identifies the specific failure of maturation in this comparison."
+          },
+          {
+            "node_id": "urneg_nickel",
+            "label": "limited nickel delivery to urease",
+            "node_type": "STATE",
+            "description": "The available nickel supply can constrain urease function in the tested fission yeast background.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The chemical identity of nickel does not capture limited delivery of the cofactor."
+          },
+          {
+            "node_id": "urneg_activity",
+            "label": "urease activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Hydrolysis of urea supplies ammonia.",
+            "grounding": "GO:0009039"
+          },
+          {
+            "node_id": "urneg_shift",
+            "label": "insufficient alkalinization of the indicator",
+            "node_type": "STATE",
+            "description": "Net ammonia production does not raise the indicator pH enough to show the positive response.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The relevant state is defined relative to the indicator response and the sample background. It does not specify an absolute pH."
+          },
+          {
+            "node_id": "urneg_color",
+            "label": "absence of a pink phenol red response",
+            "node_type": "STATE",
+            "description": "The indicator retains its negative color under the stated test conditions.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A chemical identifier for the indicator omits the observed acid\u2013base response."
+          },
+          {
+            "node_id": "urneg_trait",
+            "label": "urease negative",
+            "node_type": "TRAIT",
+            "description": "The observer records a negative result in an interpretable urease test.",
+            "grounding": "METPO:1007088"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "urneg_enzyme",
+            "predicate": "enables",
+            "object": "urneg_activity",
+            "description": "The active enzyme catalyzes urea hydrolysis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1139/m96-021",
+                "snippet": "The specific activity was 700-800 micromols urea.min-1.mg protein-1",
+                "notes": "Abstract. The authors report a rate of urea turnover for the purified yeast enzyme."
+              },
+              {
+                "reference": "DOI:10.1007/s002940050273",
+                "snippet": "gene product is actually involved in urea metabolism",
+                "notes": "Abstract. The genetic comparison supports the biochemical assignment."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "urneg_activation",
+            "predicate": "inhibits",
+            "object": "urneg_activity",
+            "description": "Impaired accessory function can leave cells urease negative despite the distinct role of the structural enzyme.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s00438-002-0769-z",
+                "snippet": "urease-negative mutants of Schizosaccharomyces pombe",
+                "notes": "The abstract describes the starting phenotypes of the yeast comparisons."
+              },
+              {
+                "reference": "DOI:10.1007/s00438-002-0769-z",
+                "snippet": "an S. pombe ure3 mutation was complemented",
+                "notes": "The reported rescue by UreF supports an activation defect. The ure4 comparison had a different outcome."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "urneg_nickel",
+            "predicate": "inhibits",
+            "object": "urneg_activity",
+            "description": "In a separate yeast comparison, reduced nickel uptake left only background urease activity under the reported conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M001978200",
+                "snippet": "only background activities of the nickel-dependent cytoplasmic enzyme urease",
+                "notes": "Abstract. The authors report impaired nickel uptake and compare activity under the same conditions."
+              },
+              {
+                "reference": "DOI:10.1074/jbc.M001978200",
+                "snippet": "could not catabolize urea",
+                "notes": "The metabolic phenotype is distinct from a direct observation of indicator color."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "urneg_activity",
+            "predicate": "inhibits",
+            "object": "urneg_shift",
+            "description": "Enough activity can produce sufficient ammonia to raise pH. Little activity can leave the response below the indicator threshold.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1751-7915.13630",
+                "snippet": "Urease generates ammonia and CO2 from urea",
+                "notes": "Introduction, equation 1. This edge follows the alkaline response attributable to ammonia."
+              },
+              {
+                "reference": "DOI:10.1111/1751-7915.13630",
+                "snippet": "ammonia\u2010mediated pH increase",
+                "notes": "Results on Figure 1. The separate field detector illustrates the chemical link. Its geometry differs from an indicator in the medium."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "urneg_shift",
+            "predicate": "contributes to",
+            "object": "urneg_color",
+            "description": "Without sufficient alkalinization the indicator fails to develop the positive pink response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.5812/chbs-160199",
+                "snippet": "medium turning pink",
+                "notes": "Page 5 and Figure 4. The positive response requires a sufficient pH change."
+              },
+              {
+                "reference": "DOI:10.1111/1751-7915.13630",
+                "snippet": "phenol red indicator",
+                "notes": "Figure 1. The independent method also uses a pH-sensitive detector."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "urneg_color",
+            "predicate": "contributes to",
+            "object": "urneg_trait",
+            "description": "A valid comparison without the positive color change is scored negative.",
+            "evidence": [
+              {
+                "reference": "DOI:10.5812/chbs-160199",
+                "snippet": "remaining yellow",
+                "notes": "Page 5. This criterion applies to the test described in the review."
+              },
+              {
+                "reference": "DOI:10.1111/1751-7915.13630",
+                "snippet": "respective negative controls",
+                "notes": "Figure 2B caption. Comparison with controls helps establish whether the indicator changed above background."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -235646,19 +236875,26 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (urease-test-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T21:45:31Z",
+        "curator": "codex",
+        "action": "DESCRIBE_UREASE_INDICATOR_RESPONSE",
+        "changes": "Trace the ammonia and pH contributions to phenol red color. Distinguish two detector environments and the limits of interpreting a negative result.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "http://purl.obolibrary.org/obo/OMP_0000222",
     "evidence": [
       {
         "reference": "DOI:10.5812/chbs-160199",
-        "snippet": "Urea is classified as a diamide, and certain bacteria possessing the enzyme urease are capable of utilizing urea to generate ammonia, carbon dioxide, and water",
-        "notes": "Hafezi and Khamar describe the urease-test chemistry linking bacterial urease to urea conversion into alkaline products."
+        "snippet": "possessing the enzyme urease",
+        "notes": "Hafezi and Khamar, page 5, section 2.3.1. The review describes testing microbial use of urea through a change in the surrounding medium."
       },
       {
         "reference": "DOI:10.5812/chbs-160199",
-        "snippet": "Both types contain a phenol red reagent that changes color with pH variations",
-        "notes": "The review describes phenol red as the pH indicator for both liquid and solid urease-test media."
+        "snippet": "phenol red reagent",
+        "notes": "Page 6, continuation of section 2.3.1. Both formulations described in the review include a pH indicator."
       }
     ],
     "discussions": [
@@ -235666,19 +236902,178 @@
         "discussion_id": "urease-test-causal-graph-source-gap",
         "prompt": "Keep causal mechanism curation on the positive enzyme-activity record (urease_positive) rather than the diagnostic urea-broth/agar assay class.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#urease_indicator_response"
         ],
         "rationale": "METPO:1007082 represents the diagnostic urease test protocol (DOI:10.5812/chbs-160199), whereas the nickel-metalloenzyme urea hydrolysis mechanism is curated on urease_positive.yaml.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "DOI:10.5812/chbs-160199",
+            "reference": "DOI:10.1111/1751-7915.13630",
             "supports": "PARTIAL",
-            "snippet": "Urea is classified as a diamide, and certain bacteria possessing the enzyme urease are capable of utilizing urea to generate ammonia, carbon dioxide, and water",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "urease activity by a colour change",
+            "explanation": "The field study illustrates a measurement of activity and compares the signal with controls."
+          }
+        ],
+        "resolved_date": "2026-12-16",
+        "resolution_note": "The graph describes the signal reported by a pH indicator. The separate urease activity record addresses the enzyme. A negative result alone cannot identify a missing enzyme or gene."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "urease_indicator_response",
+        "title": "How urea hydrolysis changes the color of a pH indicator",
+        "description": "Ammonia released from urea can raise pH. A change in the color of phenol red makes this shift visible.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "This graph explains what the test measures. It describes a phenol red readout in two formats and leaves both outcomes open. The signal depends on the sample and the indicator environment. The comparison does not establish a common detection threshold or a genetic cause for a negative score.",
+        "nodes": [
+          {
+            "node_id": "urread_urea",
+            "label": "urea",
+            "node_type": "CHEMICAL",
+            "description": "The substrate whose hydrolysis the test detects.",
+            "grounding": "CHEBI:16199"
+          },
+          {
+            "node_id": "urread_activity",
+            "label": "urease activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The catalytic activity that supplies ammonia from urea.",
+            "grounding": "GO:0009039"
+          },
+          {
+            "node_id": "urread_ammonia",
+            "label": "ammonia",
+            "node_type": "CHEMICAL",
+            "description": "The product that can raise the pH in the indicator environment.",
+            "grounding": "CHEBI:16134"
+          },
+          {
+            "node_id": "urread_alkaline",
+            "label": "increase in pH at the indicator",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The indicator environment becomes more alkaline when sufficient ammonia accumulates.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a directional change in an assay environment. A pH value alone omits the change and the measurement context."
+          },
+          {
+            "node_id": "urread_indicator",
+            "label": "phenol red",
+            "node_type": "CHEMICAL",
+            "description": "The pH indicator used in the two compared methods.",
+            "grounding": "CHEBI:31991"
+          },
+          {
+            "node_id": "urread_color",
+            "label": "color change in the phenol red indicator",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "An alkaline shift changes the observed color of the indicator. The precise endpoint depends on the assay format.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observed color transition depends on the state of the indicator and the matrix. A dye identifier alone would omit this response."
+          },
+          {
+            "node_id": "urread_assay",
+            "label": "urease test",
+            "node_type": "TRAIT",
+            "description": "An assay of urease activity through the products of urea hydrolysis.",
+            "grounding": "METPO:1007082"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "urread_activity",
+            "predicate": "has input",
+            "object": "urread_urea",
+            "description": "The activity acts on urea.",
+            "evidence": [
+              {
+                "reference": "DOI:10.5812/chbs-160199",
+                "snippet": "utilizing urea",
+                "notes": "Page 5, section 2.3.1. The authors describe the substrate of the microbial reaction."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "urread_activity",
+            "predicate": "has output",
+            "object": "urread_ammonia",
+            "description": "Hydrolysis of urea supplies ammonia.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1751-7915.13630",
+                "snippet": "Urease generates ammonia",
+                "notes": "Introduction, equation 1. The graph follows the product relevant to this readout and omits the rest of the reaction."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "urread_ammonia",
+            "predicate": "contributes to",
+            "object": "urread_alkaline",
+            "description": "Ammonia can raise the pH of the solution contacting the indicator.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1751-7915.13630",
+                "snippet": "ammonia\u2010mediated pH increase",
+                "notes": "Results on Figure 1. The field detector responds to an alkaline shift. The carbonic anhydrase comparison uses the opposite direction of pH change."
+              },
+              {
+                "reference": "DOI:10.5812/chbs-160199",
+                "snippet": "rendering it alkaline",
+                "notes": "Page 5, section 2.3.1. The review describes alkalinization in the medium itself."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "urread_indicator",
+            "predicate": "contributes to",
+            "object": "urread_color",
+            "description": "Phenol red supplies the visible response to the change in pH.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1751-7915.13630",
+                "snippet": "phenol red indicator",
+                "notes": "Results and Figure 1C caption. In the field format the indicator is separate from the sample."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "urread_alkaline",
+            "predicate": "contributes to",
+            "object": "urread_color",
+            "description": "An alkaline shift can move the indicator toward its pink or red appearance.",
+            "evidence": [
+              {
+                "reference": "DOI:10.5812/chbs-160199",
+                "snippet": "changes color with pH variations",
+                "notes": "Page 6, continuation below Figure 4. The color reflects the acid\u2013base environment."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "urread_color",
+            "predicate": "provides the signal for",
+            "object": "urread_assay",
+            "description": "The qualitative test reports a response of the indicator. Comparisons with controls help distinguish activity from background.",
+            "evidence": [
+              {
+                "reference": "DOI:10.5812/chbs-160199",
+                "snippet": "medium turning pink",
+                "notes": "Page 5 and Figure 4. The photograph on page 6 shows the two outcomes. The interpretation follows the text."
+              },
+              {
+                "reference": "DOI:10.1111/1751-7915.13630",
+                "snippet": "respective negative controls",
+                "notes": "Figure 2B caption and Results on Figure 3. The authors compared hues and noted that background reactions can affect some samples."
+              }
+            ]
           }
         ]
       }
