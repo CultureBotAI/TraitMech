@@ -16742,15 +16742,17 @@ window.searchData = [
  },
  {
   "discussion_id": "durotaxis-strain-and-mechanism-grounding",
-  "prompt": "Resolve experimental strains and microbial protein evidence before graphing.",
+  "prompt": "Does the myosin II heavy chain affect directional bias independently of crawling speed?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "durotaxis",
   "source_id": "traitmech:000596",
   "source_file": "durotaxis.yaml",
-  "attaches_to": [],
-  "rationale": "Kang's methods cite Li et al. (DOI:10.3389/fcell.2022.835185), whose cell-culture methods describe Ax2-derived cells and expression constructs. That citation does not uniquely identify the cells used for Kang's Figure 4 or establish natural-strain provenance. Resolve that identity and inspect the Physarum full methods before adding NCBI-grounded canonical examples. Dictyostelium inhibitor/activator responses support a contractility-related interpretation, not a resolved protein-level sensing pathway. Do not transfer mammalian NMIIA polarization or knockdown effects to an unverified microbial accession, or treat the active gel model as a biological perturbation. Mechanistic graphs are deferred pending taxon-paired proteins and bounded causal evidence; NONMECHANISTIC is not a workaround.",
+  "attaches_to": [
+   "causal_graphs#amoeboid_migration_stiffness_bias"
+  ],
+  "rationale": "The deletion evidence concerns confined chemotaxis in D. discoideum. The stiffness study identifies its cells to genus. A culture-method citation alone does not establish which strain or construct was imaged in Figure 4. The inhibitor affects both speed and directional bias and has other targets. Direct genetic evidence for gradient sensing in identified cells is still needed. Keep the mammalian NMIIA localization data separate. For Physarum, inspect the full methods to distinguish node migration from local growth before adding an example.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17573,15 +17575,17 @@ window.searchData = [
  },
  {
   "discussion_id": "gravikinesis-mechanism-grounding",
-  "prompt": "Resolve exact protein and taxon anchors for a mechanistic graph.",
+  "prompt": "Which conductances couple orientation to voltage, and does LC1 affect the resulting propulsion response?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "gravikinesis",
   "source_id": "traitmech:000585",
   "source_file": "gravikinesis.yaml",
-  "attaches_to": [],
-  "rationale": "Mechanism evidence exists: Gebauer's abstract links orientation to membrane potential and propulsion, while Takeda discusses mechanosensitive conductances and ciliary control. The inspected sources do not identify a sequence-resolved gravity receptor. Takeda treats hydraulic pressure as a candidate stimulus needing amplification, not a demonstrated complete molecular pathway. A graph is deferred pending eligible taxon-paired protein examples and source-bounded causal edges. Do not substitute an unrelated channel or classify this physiological mechanism as NONMECHANISTIC to avoid the protein-coverage gate.",
+  "attaches_to": [
+   "causal_graphs#paramecium_orientation_propulsion"
+  ],
+  "rationale": "The voltage and ciliary motor studies support successive steps under different conditions. The LC1 perturbation may include related copies. The gravity comparison of wild type and mutant cells does not isolate an LC1 effect. An identified receptor or a specific requirement for LC1 would need direct evidence in a gravity response. Keep those claims open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17658,15 +17662,17 @@ window.searchData = [
  },
  {
   "discussion_id": "gyrotaxis-physical-mechanism-representation",
-  "prompt": "Represent physical torque-mediated orientation without inventing a protein sensor.",
+  "prompt": "How does flagellar geometry affect the turning of a motile cell in measured shear?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "gyrotaxis",
   "source_id": "traitmech:000583",
   "source_file": "gyrotaxis.yaml",
-  "attaches_to": [],
-  "rationale": "The primary papers describe a physical mechanism, so the absence of a protein accession is not absence of mechanistic evidence. This identity/evidence pass omits a graph: the current MECHANISTIC coverage audit requires a protein node and protein example, whereas NONMECHANISTIC is reserved for measurement or classification contexts. Resolve a faithful representation separately instead of relabeling the physical mechanism or inventing a sensor. Keep gravity-viscous orientation distinct from wall-contact responses and high-shear trapping. Gyrotaxis is not an exact synonym of gravitaxis, rheotaxis, bioconvection or thin-layer formation. QuickGO returned no gyrotaxis term on 2026-10-04; no exact external xref is asserted.",
+  "attaches_to": [
+   "causal_graphs#gyrotactic_bias_in_downflow"
+  ],
+  "rationale": "Loss of swimming removes the opportunity for directional swimming. This comparison cannot distinguish a steering defect from loss of propulsion. Direct angular trajectories, flow fields and matched swimming speeds would help resolve the contribution of the stroke to torque. Neither RSP3 nor inner arm dynein is established as a sensor. Keep wall interactions and high-shear trapping separate from the orientation bias.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

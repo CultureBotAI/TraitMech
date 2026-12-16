@@ -258524,12 +258524,15 @@
       },
       {
         "discussion_id": "durotaxis-strain-and-mechanism-grounding",
-        "prompt": "Resolve experimental strains and microbial protein evidence before graphing.",
+        "prompt": "Does the myosin II heavy chain affect directional bias independently of crawling speed?",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "Kang's methods cite Li et al. (DOI:10.3389/fcell.2022.835185), whose cell-culture methods describe Ax2-derived cells and expression constructs. That citation does not uniquely identify the cells used for Kang's Figure 4 or establish natural-strain provenance. Resolve that identity and inspect the Physarum full methods before adding NCBI-grounded canonical examples. Dictyostelium inhibitor/activator responses support a contractility-related interpretation, not a resolved protein-level sensing pathway. Do not transfer mammalian NMIIA polarization or knockdown effects to an unverified microbial accession, or treat the active gel model as a biological perturbation. Mechanistic graphs are deferred pending taxon-paired proteins and bounded causal evidence; NONMECHANISTIC is not a workaround.",
+        "rationale": "The deletion evidence concerns confined chemotaxis in D. discoideum. The stiffness study identifies its cells to genus. A culture-method citation alone does not establish which strain or construct was imaged in Figure 4. The inhibitor affects both speed and directional bias and has other targets. Direct genetic evidence for gradient sensing in identified cells is still needed. Keep the mammalian NMIIA localization data separate. For Physarum, inspect the full methods to distinguish node migration from local growth before adding an example.",
         "posed_by": "codex",
-        "posed_date": "2026-10-04"
+        "posed_date": "2026-10-04",
+        "attaches_to": [
+          "causal_graphs#amoeboid_migration_stiffness_bias"
+        ]
       }
     ],
     "curation_history": [
@@ -258546,6 +258549,214 @@
         "action": "CORRECTED_DEFINITION_SCOPE",
         "changes": "Addressed review issue #1669: made the unqualified durotaxis class and METPO proposal polarity-neutral. Kept the observed stiff-side microbial responses in evidence notes and added Isomursu et al. only for positive/negative terminology, without transferring mammalian mechanisms or claiming negative microbial observations.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T19:52:54Z",
+        "curator": "codex",
+        "action": "ADD_STIFFNESS_BIASED_MIGRATION_MECHANISM",
+        "changes": "Link contractile movement to migration under confinement. Describe the positive directional response of Dictyostelium and distinguish motor activity from the unresolved mechanism of stiffness sensing.",
+        "llm_assisted": true
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:5782",
+        "taxon_label": "Dictyostelium",
+        "reference": "DOI:10.7554/eLife.96821",
+        "note": "Kang et al., Figure 4A\u2013D and Video 17. The tracked amoebae migrated preferentially toward the stiffer side under confinement. The paper identifies them to genus. The example covers these cells only. Their strain, species and any construct remain unresolved."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "amoeboid_migration_stiffness_bias",
+        "title": "Confined amoebae migrate toward the stiffer side of a substrate",
+        "description": "A stiffness gradient biases the direction of crawling in Dictyostelium. Myosin II supports contractile movement under confinement. Its specific role in detecting a gradient remains open.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The graph distinguishes a motor contribution to locomotion from the directional response to stiffness. The genetic and force studies used chemical guidance. The stiffness assay tested a drug with additional effects. Its result cannot establish that the heavy chain is required for the bias. Neither the mammalian polarization model nor the identity of the cells used in other studies is assigned to this culture.",
+        "nodes": [
+          {
+            "node_id": "duro_motor",
+            "label": "myosin II heavy chain",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The motor-bearing heavy chain of conventional myosin II in crawling amoebae.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P08799",
+                "protein_label": "Myosin-2 heavy chain",
+                "gene_symbol": "mhcA",
+                "taxon_id": "NCBITaxon:44689",
+                "taxon_label": "Dictyostelium discoideum",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 211,
+                "sequence_version": 3,
+                "role": "The heavy chain supports myosin II activity during confined migration in Dictyostelium discoideum. This reference identifies the product lost in the deletion study. Its contribution to directional sensing on the gradient remains untested.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1080/19420889.2021.1872917",
+                    "snippet": "myosin-II heavy chain knockout cells (mhcA-)",
+                    "notes": "Results, Figure 1. The coding region was deleted. The study identifies the knockout stock as DBS0238693 and compares it with Ax2. The direction of migration was set by a chemical gradient."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The myosin II complex includes light chains. The motor domain also occurs in other classes of myosin. Neither identifies this heavy chain specifically."
+          },
+          {
+            "node_id": "duro_tension",
+            "label": "axial actomyosin contraction during crawling",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Forces along the cell axis help reshape a migrating amoeba.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This concerns axial force generation during locomotion. Contractile ring constriction during cytokinesis has a different role."
+          },
+          {
+            "node_id": "duro_crawl",
+            "label": "amoeboid migration under confinement",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "An amoeba advances within a restricted space by changing its shape.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "General cell migration omits the amoeboid mode of movement and its dependence on spatial confinement."
+          },
+          {
+            "node_id": "duro_gradient",
+            "label": "spatial gradient in substrate stiffness",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The stiffness of the surface supporting migration varies with position.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A stiffness gradient differs from a uniform elastic modulus, a force applied at a single site or a chemical gradient."
+          },
+          {
+            "node_id": "duro_exposure",
+            "label": "blebbistatin exposure during confined migration",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "Pharmacological intervention in the directional migration comparison.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The exposure denotes an intervention in a specific motility experiment. A compound identifier alone would omit the exposure."
+          },
+          {
+            "node_id": "duro_direction",
+            "label": "preferential migration toward stiffer substrate",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "During active migration the displacement tends toward the stiffer side of the substrate.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "General directional migration omits the mechanical cue and the sign of the bias."
+          },
+          {
+            "node_id": "duro_trait",
+            "label": "durotaxis",
+            "node_type": "TRAIT",
+            "description": "A spatial change in substrate stiffness biases the direction of active migration.",
+            "grounding": "traitmech:000596"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "duro_motor",
+            "predicate": "contributes to",
+            "object": "duro_tension",
+            "description": "Myosin II contributes to the contractile forces of a crawling amoeba.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1080/19420889.2021.1872917",
+                "snippet": "display deficient contraction",
+                "notes": "Results on the heavy-chain knockout, referring to earlier characterization. The authors also observed defective confined movement."
+              },
+              {
+                "reference": "DOI:10.1016/j.bpj.2014.11.3478",
+                "snippet": "axial actomyosin contractility and cortical tension",
+                "notes": "Scientific abstract, three-dimensional force microscopy in chemotaxing Dictyostelium. The authors distinguish these two contributions to traction."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "duro_tension",
+            "predicate": "contributes to",
+            "object": "duro_crawl",
+            "description": "Contractile shape changes support locomotion through narrow spaces.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bpj.2014.11.3478",
+                "snippet": "the cell shape changes needed for locomotion",
+                "notes": "Scientific abstract. The balance between axial contraction and cortical tension affected migration speed."
+              },
+              {
+                "reference": "DOI:10.1080/19420889.2021.1872917",
+                "snippet": "cells did not manage to fully penetrate",
+                "notes": "Figure 1D\u2013E. The nucleus of a heavy-chain mutant remained outside a narrow channel. The mutant and control speed estimates used different channel heights."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "duro_crawl",
+            "predicate": "contributes to",
+            "object": "duro_direction",
+            "description": "Crawling supplies the movement whose direction is biased on the gradient.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.96821",
+                "snippet": "alternated sideways for gliding",
+                "notes": "Results and Video 17. The authors observed alternating protrusions and followed the direction of movement. The separate myosin deletion study addresses the ability to move under confinement."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "duro_gradient",
+            "predicate": "contributes to",
+            "object": "duro_direction",
+            "description": "Compared with uniform gels, the stiffness gradient favored displacement toward the stiff side.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.96821",
+                "snippet": "stiff-side directed motility",
+                "notes": "Figure 4A\u2013D. The forward migration index changed. The velocity and persistence comparisons were nonsignificant. The figure distinguishes replicate experiments from tracks."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "duro_exposure",
+            "predicate": "inhibits",
+            "object": "duro_direction",
+            "description": "The treatment reduced the measured directional bias and also slowed the cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.96821",
+                "snippet": "dropped the durotactic FMI",
+                "notes": "Figure 4E. The forward migration index approached zero. Rho activator II increased directionality and speed in a separate comparison."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.0409528102",
+                "snippet": "inhibits other activities in the absence of myosin II",
+                "notes": "Scientific abstract. The drug also affected other endpoints in myosin II-null cells. Its effect here cannot identify the stiffness sensor."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "duro_direction",
+            "predicate": "confers",
+            "object": "duro_trait",
+            "description": "Migration toward the stiff side realizes the positive direction of durotaxis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.96821",
+                "snippet": "Dictyostelium durotaxis",
+                "notes": "Results on Figure 4. This microbial example supports the positive direction."
+              },
+              {
+                "reference": "DOI:10.1038/s41563-022-01294-2",
+                "snippet": "positive or negative durotaxis",
+                "notes": "Scientific abstract. The sign convention also accommodates motion toward softer regions. The study concerns mammalian cells."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          }
+        ]
       }
     ]
   },
@@ -262413,7 +262624,7 @@
       },
       {
         "reference": "DOI:10.1007/s001140050634",
-        "snippet": "The resulting potential-induced modulation of the speed of propulsion is called gravikinesis because it acts to neutralize, fully or in part, sedimentation.",
+        "snippet": "The resulting potential-induced modulation of the speed of propulsion is called gravikinesis",
         "notes": "Publisher abstract and Europe PMC PMID:11536922 checked. Orientation-dependent membrane-potential changes support a physiological component of propulsion control in Paramecium. The sedimentation-opposing response described here is not a universal sign convention or proof of one receptor in all taxa. The subscription full text was not inspected; no strain, channel accession or full-text-only measurement is inferred."
       }
     ],
@@ -262423,6 +262634,12 @@
         "taxon_label": "Paramecium caudatum",
         "reference": "DOI:10.2187/bss.20.44",
         "note": "Curved-swimming cells from 14-20-day early-stationary hay-infusion cultures at 24 C, adapted to KCM (pH 7.2) and selected beneath the water surface. Table 1 supports gravity-dependent active propulsion in the control hypo-density medium. Swimming was recorded before nickel immobilization, which supplied only the passive-drift correction. This is not a universal cell-state claim. NCBI identifier is species-level; no strain accession is supplied."
+      },
+      {
+        "taxon_id": "NCBITaxon:5888",
+        "taxon_label": "Paramecium tetraurelia",
+        "reference": "DOI:10.1242/jeb.203.6.1059",
+        "note": "The reported wild type partly compensated for sedimentation through opposing changes in propulsion during upward and downward swimming. The mutant retained orientation sensitivity but showed only increases in propulsion. This comparison does not identify a gravity receptor."
       }
     ],
     "discussions": [
@@ -262437,12 +262654,15 @@
       },
       {
         "discussion_id": "gravikinesis-mechanism-grounding",
-        "prompt": "Resolve exact protein and taxon anchors for a mechanistic graph.",
+        "prompt": "Which conductances couple orientation to voltage, and does LC1 affect the resulting propulsion response?",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "Mechanism evidence exists: Gebauer's abstract links orientation to membrane potential and propulsion, while Takeda discusses mechanosensitive conductances and ciliary control. The inspected sources do not identify a sequence-resolved gravity receptor. Takeda treats hydraulic pressure as a candidate stimulus needing amplification, not a demonstrated complete molecular pathway. A graph is deferred pending eligible taxon-paired protein examples and source-bounded causal edges. Do not substitute an unrelated channel or classify this physiological mechanism as NONMECHANISTIC to avoid the protein-coverage gate.",
+        "rationale": "The voltage and ciliary motor studies support successive steps under different conditions. The LC1 perturbation may include related copies. The gravity comparison of wild type and mutant cells does not isolate an LC1 effect. An identified receptor or a specific requirement for LC1 would need direct evidence in a gravity response. Keep those claims open.",
         "posed_by": "codex",
-        "posed_date": "2026-10-04"
+        "posed_date": "2026-10-04",
+        "attaches_to": [
+          "causal_graphs#paramecium_orientation_propulsion"
+        ]
       }
     ],
     "curation_history": [
@@ -262452,6 +262672,200 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added gravikinesis with two primary DOI sources, contiguous snippets and a drift-corrected Paramecium caudatum example at verified species taxon 5885. Ignored-and-hidden searches found only gravitaxis boundary mentions, not an exact trait or METPO term. Reserved METPO:1053900 in proposal v462; kept direction, passive drift, source sample counts and unresolved protein-level mechanism separate.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T19:52:54Z",
+        "curator": "codex",
+        "action": "ADD_PARAMECIUM_PROPULSION_MECHANISM",
+        "changes": "Model modulation of active propulsion separately from physical drift and directional preference. Add the species example of Paramecium tetraurelia and the LC1 motor contribution with explicit limits on paralog specificity.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "paramecium_orientation_propulsion",
+        "title": "Paramecium adjusts active propulsion with its orientation to gravity",
+        "description": "The angle to gravity affects membrane potential. Voltage influences ciliary beating, which helps set active swimming speed. Changes in buoyancy can reverse the direction of the propulsive response.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This physiological model combines gravity experiments in Paramecium with independent tests of voltage and ciliary motors. The light chain example supports the downstream motor contribution in P. tetraurelia. The gravity studies do not test its necessity. The model leaves the sensor and ion conductances unresolved and allows the response to vary by swimming pattern, load and genotype.",
+        "nodes": [
+          {
+            "node_id": "gkin_orientation",
+            "label": "cell orientation relative to gravity",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The long axis of a swimming cell can point upward, downward or across the gravity vector.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The angle between the cell axis and gravity is a state of the cell. Gravitaxis describes a directional response."
+          },
+          {
+            "node_id": "gkin_potential",
+            "label": "orientation-dependent shift in membrane potential",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A cell changes its membrane potential as its orientation to gravity changes. The shift can have either sign.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Depolarization and hyperpolarization each specify only one direction. General voltage regulation omits the orientation dependence."
+          },
+          {
+            "node_id": "gkin_light_chain",
+            "label": "axonemal outer dynein arm light chain 1",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "An LC1 subunit of the ciliary outer dynein arm contributes to beat control.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0D7D2",
+                "protein_label": "Dynein axonemal light chain 1",
+                "taxon_id": "NCBITaxon:5888",
+                "taxon_label": "Paramecium tetraurelia",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 68,
+                "sequence_version": 1,
+                "proteome_id": "UP000000600",
+                "role": "Reference translation for the ODAL1 target in a ciliary motor study. UniProt infers existence by homology. The perturbation may affect related copies. Neither the individual protein nor the silenced cells were tested for gravity sensing in this study.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/EC.05279-11",
+                    "snippet": "outer dynein arm light chain 1",
+                    "notes": "Abstract and Results, Figure 1. Kutomi et al. specify XM_001446309. Its version 2 translation XP_001446346.1 matches A0D7D2 and ParameciumDB stock 51 protein PTET.51.1.P0040383 at all 201 positions. A0DJL2 differs at six. The sequence comparison does not equate the stocks."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The outer dynein arm contains multiple subunits. The repeat and structural families linked to the reference entry do not specify LC1."
+          },
+          {
+            "node_id": "gkin_beat",
+            "label": "regulation of cilium movement",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Here the cell modulates the frequency of forward beating. Ciliary reversal is a distinct response.",
+            "grounding": "GO:0003352"
+          },
+          {
+            "node_id": "gkin_load",
+            "label": "net buoyant force on the swimmer",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The effective load on a cell depends on its weight and the forces opposing it.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Medium density and gravity alone each omit part of the net load. The cited studies varied effective buoyancy in different ways."
+          },
+          {
+            "node_id": "gkin_speed",
+            "label": "orientation-dependent change in active propulsion",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The cell changes its propulsive speed according to orientation. The active component excludes sedimentation and flotation.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "General swimming includes motion at constant propulsive speed. The present response requires a change in active propulsion linked to orientation."
+          },
+          {
+            "node_id": "gkin_trait",
+            "label": "gravikinesis",
+            "node_type": "TRAIT",
+            "description": "Orientation to gravity modulates active propulsive speed.",
+            "grounding": "traitmech:000585"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "gkin_orientation",
+            "predicate": "contributes to",
+            "object": "gkin_potential",
+            "description": "The membrane potential of Paramecium shifts with the angle of the cell relative to gravity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s001140050634",
+                "snippet": "persistent shifts of the membrane potential",
+                "notes": "Abstract. The reported voltage depends on cellular orientation with respect to gravity. The paper does not identify a channel in the accessible abstract."
+              },
+              {
+                "reference": "DOI:10.1016/S0273-1177(99)00164-7",
+                "snippet": "estimated the gravity-dependent membrane potential shift",
+                "notes": "Abstract. This separate study estimated the shift using propulsion measurements and voltage calibration. Its estimate is indirect."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gkin_potential",
+            "predicate": "contributes to",
+            "object": "gkin_beat",
+            "description": "A change in voltage can alter ciliary beat frequency. This provides a plausible link from the orientation response to motor output.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1242/jeb.65.2.427",
+                "snippet": "hyperpolarization-induced augmentation of ciliary frequency",
+                "notes": "Abstract. Voltage clamp and cinematography linked hyperpolarization to faster normal beating in Paramecium. The experiment varied voltage independently of gravity."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gkin_light_chain",
+            "predicate": "contributes to",
+            "object": "gkin_beat",
+            "description": "Reducing LC1 expression impaired the ability of cilia to beat at the control frequency.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/EC.05279-11",
+                "snippet": "the ciliary beat frequency was significantly lower",
+                "notes": "Abstract and cortical sheet results. The authors discuss potential silencing of two related copies alongside the target. The phenotype may reflect their combined contribution."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gkin_beat",
+            "predicate": "contributes to",
+            "object": "gkin_speed",
+            "description": "Control of ciliary frequency provides a way to vary forward speed in response to voltage. Its use during gravikinesis is inferred from separate studies.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/EC.05279-11",
+                "snippet": "swimming velocity did not increase",
+                "notes": "Figure 3A\u2013B and Discussion. The hyperpolarizing stimulus increased forward speed in controls. The silenced cells swam more slowly and lacked a significant increase."
+              },
+              {
+                "reference": "DOI:10.1016/S0273-1177(99)00164-7",
+                "snippet": "measurements of gravity-induced changes in active propulsion",
+                "notes": "Abstract. Propulsion varied with stimulation. Calibration related velocity to membrane potential. The study did not perturb LC1."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gkin_load",
+            "predicate": "contributes to",
+            "object": "gkin_speed",
+            "description": "Reversing the effective load can reverse the sign of the propulsive response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0601839103",
+                "snippet": "inverting the buoyant force inverts their graviresponse",
+                "notes": "Discussion of Figures 2 and 3. Magnetic buoyancy changed the direction of the response in P. caudatum. The authors leave the transduction mechanism open."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gkin_speed",
+            "predicate": "confers",
+            "object": "gkin_trait",
+            "description": "The difference in active propulsion between swimming orientations realizes gravikinesis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.2187/bss.20.44",
+                "snippet": "increase the propulsive thrust in upward swimming",
+                "notes": "Printed page 46, Table 1 and discussion. The authors compare active propulsion after accounting for passive drift. Curved swimmers changed the sign of their response in denser medium. The difference in straight swimmers was nonsignificant."
+              },
+              {
+                "reference": "DOI:10.1242/jeb.203.6.1059",
+                "snippet": "Gravity bimodally altered propulsion rates of wild-type P. tetraurelia",
+                "notes": "Abstract. The propulsion response differed between the wild type and mutant even though orientation sensitivity persisted. Directional preference was assessed separately."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          }
+        ]
       }
     ]
   },
@@ -262923,7 +263337,7 @@
       {
         "reference": "DOI:10.1073/pnas.2206738119",
         "snippet": "The orientational response to the gravity-viscous torque balance is known as gyrotaxis",
-        "notes": "Introduction, page 1; definition checked against the publisher-formatted article deposited by the authors at https://api.repository.cam.ac.uk/server/api/core/bitstreams/ac9ccafe-f229-477c-9d59-b7a56cd506a0/content (PMID:36219692; PMC9586295). The second of the introduction's three accumulation mechanisms starts 'The second is response to an external field': it describes swimming in still water and gravitational restoration resisted hydrodynamically, then names this response gyrotaxis. This record follows Zeng's broader usage, not a universal requirement or exclusion of imposed shear. Results, Figures 5-7, and Materials and Methods distinguish gravitational reorientation from wall-contact effects in Heterosigma akashiwo GY-H24. Shape asymmetry and density asymmetry are alternatives; bottom-heaviness is not universal. The full main article was read; supplementary material and movies were not inspected. No gravity-sensing receptor is asserted."
+        "notes": "Introduction, page 1; definition checked against the publisher-formatted article deposited by the authors at https://api.repository.cam.ac.uk/server/api/core/bitstreams/ac9ccafe-f229-477c-9d59-b7a56cd506a0/content (PMID:36219692; PMC9586295). The second of the introduction's three accumulation mechanisms starts 'The second is response to an external field': it describes swimming in still water and gravitational restoration resisted hydrodynamically, then names this response gyrotaxis. This record follows Zeng's broader usage, not a universal requirement or exclusion of imposed shear. Results, Figures 5-7, and Materials and Methods distinguish gravitational reorientation from wall-contact effects in Heterosigma akashiwo GY-H24. Shape asymmetry and density asymmetry are alternatives; bottom-heaviness is not universal. The main article and supplementary Figures S9 and S10 were examined. The fitted bulk reorientation is separate from the sharp turns near a wall. The movies remain unchecked. No gravity-sensing receptor is asserted."
       },
       {
         "reference": "DOI:10.1126/science.1167334",
@@ -262937,17 +263351,26 @@
         "taxon_label": "Heterosigma akashiwo",
         "reference": "DOI:10.1073/pnas.2206738119",
         "note": "GY-H24 culture, examined 3-9 hours into the light phase of a 12-hour light/12-hour dark cycle. Figures 5-7 show gravitational reorientation and wall-modified swimming in a sealed, still-fluid microchannel; upward bias is not asserted for every cell or diurnal phase. This example follows Zeng's explicit still-water usage of gyrotaxis; it is not an imposed-shear experiment. The NCBI identifier is species-level, not a resolved GY-H24 strain accession."
+      },
+      {
+        "taxon_id": "NCBITaxon:3055",
+        "taxon_label": "Chlamydomonas reinhardtii",
+        "reference": "DOI:10.1242/bio.015669",
+        "note": "The authors attribute the focusing of swimming 137c cells in downflow to gyrotaxis. Figures 1 and 5 compare motile and nonmotile populations and relate lateral concentrations to the independently measured flow. This is a population-level inference. The surface vortex also depends on illumination."
       }
     ],
     "discussions": [
       {
         "discussion_id": "gyrotaxis-physical-mechanism-representation",
-        "prompt": "Represent physical torque-mediated orientation without inventing a protein sensor.",
+        "prompt": "How does flagellar geometry affect the turning of a motile cell in measured shear?",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "The primary papers describe a physical mechanism, so the absence of a protein accession is not absence of mechanistic evidence. This identity/evidence pass omits a graph: the current MECHANISTIC coverage audit requires a protein node and protein example, whereas NONMECHANISTIC is reserved for measurement or classification contexts. Resolve a faithful representation separately instead of relabeling the physical mechanism or inventing a sensor. Keep gravity-viscous orientation distinct from wall-contact responses and high-shear trapping. Gyrotaxis is not an exact synonym of gravitaxis, rheotaxis, bioconvection or thin-layer formation. QuickGO returned no gyrotaxis term on 2026-10-04; no exact external xref is asserted.",
+        "rationale": "Loss of swimming removes the opportunity for directional swimming. This comparison cannot distinguish a steering defect from loss of propulsion. Direct angular trajectories, flow fields and matched swimming speeds would help resolve the contribution of the stroke to torque. Neither RSP3 nor inner arm dynein is established as a sensor. Keep wall interactions and high-shear trapping separate from the orientation bias.",
         "posed_by": "codex",
-        "posed_date": "2026-10-04"
+        "posed_date": "2026-10-04",
+        "attaches_to": [
+          "causal_graphs#gyrotactic_bias_in_downflow"
+        ]
       }
     ],
     "curation_history": [
@@ -262964,6 +263387,252 @@
         "action": "ADDRESS_REVIEW_FINDINGS",
         "changes": "Addressed PR 1646 issues 1647 and 1648: replaced the Durham population outcome snippet with its typeset torque-balance statement; anchored Zeng's broader still-water usage to the specific introduction passage and qualified the canonical example. Definition and hierarchy unchanged.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T19:52:51Z",
+        "curator": "codex",
+        "action": "ADD_GYROTACTIC_REORIENTATION_MECHANISM",
+        "changes": "Separate the flagellar contribution to propulsion from changes in swimming direction under flow. Keep the shear-layer example distinct from wall effects, settling and passive trapping.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "gyrotactic_bias_in_downflow",
+        "title": "Gravity and fluid rotation steer swimming algae toward downflow",
+        "description": "Radial spokes help the flagella propel the cell. The balance of gravitational and viscous torques biases the direction of travel. This can concentrate swimmers near a descending stream.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The protein evidence concerns propulsion. The flow study compared motile and immotile cells. It inferred hydrodynamic focusing from cell distributions and background velocity. It did not measure torque on individual mutants. The RSP3 rescue study measured swimming without a shear comparison. The Heterosigma observations in still water concern the restoring term. The surface vortex, wall turns and formation of dense layers are separate outcomes.",
+        "nodes": [
+          {
+            "node_id": "gyro_component",
+            "label": "Radial spoke 3",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A protein family whose members contribute to assembly of the radial spokes in motile axonemes.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P12759",
+                "protein_label": "Flagellar radial spoke protein 3",
+                "gene_symbol": "RSP3",
+                "taxon_id": "NCBITaxon:3055",
+                "taxon_label": "Chlamydomonas reinhardtii",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 104,
+                "sequence_version": 1,
+                "role": "A component of the radial spoke required for normal assembly and swimming in the studied Chlamydomonas background. The reference represents the functional product. A sensory role has not been demonstrated.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1083/jcb.109.1.235",
+                    "snippet": "the pf-14 mutation was identified",
+                    "notes": "Scientific abstract. The authors localized the mutation in the structural gene for radial spoke protein 3 and detected much less mutant protein. The reviewed reference cites this study."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR009290"
+          },
+          {
+            "node_id": "gyro_assembly",
+            "label": "radial spoke assembly",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Spoke components associate with the axoneme of the flagellum.",
+            "grounding": "GO:0062177"
+          },
+          {
+            "node_id": "gyro_movement",
+            "label": "cilium movement involved in cell motility",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Coordinated beating of the two flagella propels the swimming alga.",
+            "grounding": "GO:0060294"
+          },
+          {
+            "node_id": "gyro_asymmetry",
+            "label": "asymmetry of the flagellated cell",
+            "node_type": "STATE",
+            "description": "The fore and aft ends differ in shape and in how they interact with fluid during settling.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This physical asymmetry includes flagellar drag and is distinct from a distribution of cell mass alone."
+          },
+          {
+            "node_id": "gyro_restore",
+            "label": "gravity-dependent restoring torque",
+            "node_type": "STATE",
+            "description": "A tilted cell tends to turn back toward vertical. Asymmetric drag during sedimentation and an offset in cell mass can each contribute.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is the restoring moment on a swimming cell, distinct from the acceleration of gravity or a cell signaling process."
+          },
+          {
+            "node_id": "gyro_shear",
+            "label": "vorticity around a downwelling region",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "Local fluid rotation accompanies the spatial variation in flow velocity across the plume.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A downward current alone does not specify the local rotation of the fluid."
+          },
+          {
+            "node_id": "gyro_turn",
+            "label": "viscous torque from background flow",
+            "node_type": "STATE",
+            "description": "Fluid rotation exerts a turning moment on the alga.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The turning moment depends on the cell and flow. It is distinct from the viscosity of the medium itself."
+          },
+          {
+            "node_id": "gyro_bias",
+            "label": "biased swimming toward downwelling fluid",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The swimming direction is biased toward the center of a descending stream when the opposing torques allow a stable tilt.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Downflow-directed swimming in shear specifies both an orientation and a physical context. It differs from mean upward swimming or simple transport with the fluid."
+          },
+          {
+            "node_id": "gyro_trait",
+            "label": "gyrotaxis",
+            "node_type": "TRAIT",
+            "description": "Gravitational and viscous torques jointly bias the orientation of a swimmer.",
+            "grounding": "traitmech:000583"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "gyro_component",
+            "predicate": "contributes to",
+            "object": "gyro_assembly",
+            "description": "Functional RSP3 helps assemble radial spokes on the axoneme.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1083/jcb.109.1.235",
+                "snippet": "fails to assemble radial spokes",
+                "notes": "Scientific abstract. The authors describe the assembly defect reported for pf-14 and identify a lesion in the corresponding structural gene."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.123.1.183",
+                "snippet": "pivotal to the assembly of the entire spoke",
+                "notes": "Scientific abstract. RSP3 bound isolated axonemes from pf14. The authors also tested assembly and motility in transformed cells."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gyro_assembly",
+            "predicate": "contributes to",
+            "object": "gyro_movement",
+            "description": "An intact spoke system supports beating that produces swimming.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/1471-2229-11-22",
+                "snippet": "the RSP3-HA fusion protein is able to rescue the pf14 mutant",
+                "notes": "Results and Table 1. The investigators recovered swimming after complementation. Transformants differed in the fraction of cells that swam. Visible flagella alone did not establish motility."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gyro_movement",
+            "predicate": "contributes to",
+            "object": "gyro_bias",
+            "description": "Flagellar propulsion lets the alga swim across streamlines as its orientation changes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1242/bio.015669",
+                "snippet": "inhomogeneous distributions were only created by motile cells",
+                "notes": "Figure 1 caption. The pf14 cells remained dispersed. The panel labels and caption identify D as the motile comparison with bubbles, despite a conflicting panel callout in the text."
+              },
+              {
+                "reference": "DOI:10.1007/s11538-011-9673-1",
+                "snippet": "swimming behavior of and fluid flow around gyrotactic prolate spheroidal biflagellates",
+                "notes": "Scientific abstract. The calculations distinguish a swimming cell from the inactive body. The participation of RSP3 in a directional response was not tested."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gyro_asymmetry",
+            "predicate": "contributes to",
+            "object": "gyro_restore",
+            "description": "Flagella alter viscous drag during settling and can thereby favor upward alignment.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1242/jeb.205989",
+                "snippet": "a considerable contribution from shape asymmetry to the upward orientation",
+                "notes": "Scientific abstract. Measurements and models address passive reorientation in Chlamydomonas. The role of mass asymmetry varies between swimmers."
+              },
+              {
+                "reference": "DOI:10.1007/s11538-011-9673-1",
+                "snippet": "reorientation mechanisms associated with bottom-heaviness and sedimentation",
+                "notes": "Scientific abstract and manuscript discussion. Computed moments can reinforce each other."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gyro_shear",
+            "predicate": "contributes to",
+            "object": "gyro_turn",
+            "description": "The gradient in fluid velocity rotates the cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1242/bio.015669",
+                "snippet": "hydrodynamic torque, due to the background vorticity",
+                "notes": "Interpretation of Figure 5B. The velocity comparison was made separately in pure water."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gyro_restore",
+            "predicate": "contributes to",
+            "object": "gyro_bias",
+            "description": "A tendency to reorient vertically opposes flow-driven rotation and affects the tilt of a swimming cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1242/bio.015669",
+                "snippet": "counter torque due to bottom-heaviness and fore-aft body asymmetry",
+                "notes": "Interpretation of the vertical layers. The paper does not measure the relative contributions of the two sources of torque."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.2206738119",
+                "snippet": "gravitational torque against the viscous resistance",
+                "notes": "Figure 6 and supplementary Figure S9. The Heterosigma observations constrain the restoring contribution in still water, separately from the downflow experiment."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gyro_turn",
+            "predicate": "contributes to",
+            "object": "gyro_bias",
+            "description": "The flow turns swimming cells toward the downward stream while gravity tends to restore vertical alignment.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s11538-011-9673-1",
+                "snippet": "toward downwelling fluid (gyrotaxis)",
+                "notes": "Scientific abstract. This is the imposed-flow use of the term. The calculations include flagellar beats based on microscopy."
+              },
+              {
+                "reference": "DOI:10.1126/science.1167334",
+                "snippet": "viscous and gravitactic torques",
+                "notes": "Page 1068. The shear experiment distinguishes conditions permitting stable swimming angles from stronger shear that disrupts upward progress."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "gyro_bias",
+            "predicate": "confers",
+            "object": "gyro_trait",
+            "description": "Swimming biased by the balance of the two torques expresses gyrotaxis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2206738119",
+                "snippet": "gravity-viscous torque balance",
+                "notes": "Introduction. The term also covers the limit in which viscosity resists reorientation without imposed shear."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          }
+        ]
       }
     ]
   },
