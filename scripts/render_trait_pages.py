@@ -223,6 +223,8 @@ def load_traits() -> list[tuple[Path, dict]]:
         except Exception:
             continue
         if isinstance(doc, dict):
+            if not doc.get("trait_category"):
+                doc["trait_category"] = "OTHER"
             out.append((path, doc))
     return out
 
@@ -761,6 +763,21 @@ def render_pages(args: argparse.Namespace) -> int:
     write_html(pages_dir / "index.html", landing)
 
     # Render the searchable catalogue and retain category navigation.
+    tree_rows = [
+        {"id": curie, "label": doc["label"],
+         "group": doc.get("term_kind") or "Unassigned term kind",
+         "categories": [doc["trait_category"]],
+         "url": page_path[curie],
+         "relations": [
+             {"predicate": "parent_traits", "target": parent,
+              "label": parent_labels.get(parent, parent),
+              "url": None if parent in page_path else curie_url(parent)}
+             for parent in doc.get("parent_traits") or []
+         ]}
+        for curie, doc in by_curie.items()
+    ]
+    write_html(pages_dir / "tree.html", env.get_template("tree.html").render(tree_rows=tree_rows))
+
     browse = env.get_template("browse.html").render(
         title="Record browser",
         root="",

@@ -20,10 +20,19 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from render_trait_pages import (  # noqa: E402
     corpus_timestamp,
+    load_traits,
     reciprocal_neighbor_edges,
     template_environment,
     write_html,
 )
+
+
+@pytest.mark.parametrize("category", ["trait_category: null\n", ""])
+def test_missing_categories_use_the_native_other_route(tmp_path, monkeypatch, category):
+    monkeypatch.setattr("render_trait_pages.TRAITS_DIR", tmp_path)
+    (tmp_path / "example.yaml").write_text("identifier: TEST:1\n" + category)
+    [(_, record)] = load_traits()
+    assert record["trait_category"] == "OTHER"
 
 
 @pytest.mark.parametrize(("source", "expected"), [
