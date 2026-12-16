@@ -18,17 +18,13 @@ evidence:
     response. The historical name has not been reconciled to a modern species or strain
     taxon; no modern Leptospira identity or pathogenicity is inferred.
 - reference: DOI:10.1038/s41598-020-79887-7
-  snippet: they concentrate in the region of low viscosity or maintain a uniform concentration
-    profile, depending on the viscosity ratio between the two regions.
-  notes: Abstract, exact-matched at Europe PMC (PMID:33432106). PMC7801662 full text,
-    Fig. 5 and supplement Figs. S1-S3 were inspected. Wild-type Chlamydomonas reinhardtii
-    showed net redistribution toward lower viscosity in some tested conditions but
-    not others. Short-flagella results are not substituted for the wild type. Measurements
-    followed pump stoppage; optical filtering limited phototactic bias. Interface
-    reorientation, speed and angular diffusion jointly affect transport; a uniform
-    profile is not positive evidence of net migration. The confined sharp-interface
-    experiment does not directly validate an unconfined slowly varying gradient model.
-    Strain accession provenance remains unresolved.
+  snippet: they concentrate in the region of low viscosity
+  notes: Coppola and Kantsler (2021), abstract and full text, Figure 5 and supplementary
+    Figures S1 to S3. Wild-type cells accumulated on the less viscous side at some
+    ratios and remained uniformly distributed at others. The measurements followed
+    pump stoppage with optical filtering to limit phototaxis. The study separates
+    wild type from short-flagella cells. It does not identify a strain accession or
+    validate a slowly varying, unconfined gradient model.
 - reference: DOI:10.1103/physrevlett.120.208002
   snippet: suitable body shapes create viscotaxis based on a systematic asymmetry
     of viscous forces acting on a microswimmer.
@@ -54,19 +50,17 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-04'
 - discussion_id: viscotaxis-canonical-provenance-and-mechanisms
-  prompt: Resolve natural strain identities and distinguish models from mechanisms.
+  prompt: Identify the experimental strains and test how stroke changes affect turning
+    and migration.
   kind: CURATION_TODO
   status: OPEN
-  rationale: Reconcile the historical Leptospira B16 designation with current taxonomy
-    before adding a canonical example; do not infer modern L. interrogans membership
-    from the article title. The algae study distinguishes wild-type and short-flagella
-    cells, but strain accessions and natural provenance have not been established
-    in this curation. Keep their observations separate and resolve NCBI identity before
-    adding examples. Inspect remaining full texts and separate proposed shape-dependent
-    hydrodynamics from measured reorientation or redistribution. No universal receptor
-    or protein-resolved causal pathway follows from these sources; taxon-paired accessions
-    and direct evidence are needed before adding molecular edges. A NONMECHANISTIC
-    graph must not bypass those requirements.
+  rationale: Reconcile the historical Leptospira B16 designation before making a modern
+    taxon assignment. For Chlamydomonas, the species is resolved but the exact wild-type
+    and short-flagella cultures remain open. Seek matched measurements of waveform,
+    incidence, turning, diffusion and net flux in genetically defined cells. The current
+    studies establish a contribution of the flagellar apparatus to propulsion and
+    suggest that scattering contributes to redistribution. They leave the effect of
+    a specific dynein perturbation on viscotaxis untested.
   posed_by: codex
   posed_date: '2026-10-04'
 curation_history:
@@ -81,3 +75,184 @@ curation_history:
     deferred historical strain taxonomy, canonical examples, external equivalents
     and protein-resolved mechanisms.
   llm_assisted: true
+- timestamp: '2026-12-16T16:23:18Z'
+  curator: codex
+  action: ADD_CHLAMYDOMONAS_VISCOTAXIS_MECHANISM
+  changes: Connect a flagellar contribution to propulsion with separate measurements
+    of scattering and population flux. Retain the biphasic force response without
+    I1, both signs of viscotaxis and uniform controls. Shorten one algal excerpt after
+    rechecking the original. Verify thirteen excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: chlamydomonas_swimming_at_a_viscosity_boundary
+  title: Swimming and turning at a viscosity boundary in Chlamydomonas
+  description: The I1 dynein complex helps shape the propulsive stroke. At a sharp
+    viscosity boundary, cells approaching from opposite sides follow different trajectories.
+    This asymmetry can favor migration toward the less viscous side.
+  scope_status: MECHANISTIC
+  scope_notes: The dynein studies explain a contribution to propulsion in Chlamydomonas
+    reinhardtii. A separate study measured turning and net transport in a confined
+    chamber. It did not test a DHC1 mutant or identify a viscosity receptor. The short-flagella
+    comparison cannot be assigned to ida1. The contribution of turning is an interpretation
+    of the measured trajectories and flux. The graph excludes the positive response
+    of strain B16 and does not assume the model for a slowly varying unconfined gradient
+    applies here.
+  nodes:
+  - node_id: viscotaxis_inner_arm_alpha
+    label: dynein I1 alpha heavy chain
+    node_type: GENE_OR_PROTEIN
+    description: One of the two heavy chains of the I1 inner arm of a motile flagellum.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The dynein heavy chain family and its motor domains also occur
+      in other axonemal proteins. They do not distinguish the I1 alpha subunit from
+      its beta partner. The example identifies the specific chain.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9SMH3
+      protein_label: Dynein-1-alpha heavy chain, flagellar inner arm I1 complex
+      gene_symbol: DHC1
+      taxon_id: NCBITaxon:3055
+      taxon_label: Chlamydomonas reinhardtii
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 129
+      sequence_version: 1
+      role: The DHC1 product is the alpha heavy chain of flagellar inner arm I1. The
+        locus also has the names PF9 and IDA1. This reference represents the intact
+        protein. The studies used different strains. The short-flagella phenotype
+        in the gradient study does not identify a mutation in this locus.
+      evidence:
+      - reference: DOI:10.1091/mbc.8.4.607
+        snippet: the Dhc1 gene encodes the 1 alpha Dhc subunit
+        notes: Myster et al. (1997), scientific abstract. Immunoblotting identified
+          the alpha heavy chain of I1. The pf9-3 strain lacks a functional copy.
+      - reference: DOI:10.1083/jcb.146.4.801
+        snippet: Mutations at the PF9/IDA1 locus
+        notes: Myster et al. (1999), Results on rescue of pf9 motility. The locus
+          names connect the flagellar studies. The reviewed record identifies the
+          reference sequence.
+  - node_id: viscotaxis_i1_assembly
+    label: inner dynein arm assembly
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0036159
+    description: Assembly of the I1 complex places dynein motors on the axoneme. This
+      example concerns one type of inner arm.
+  - node_id: viscotaxis_flagellar_beat
+    label: cilium movement involved in cell motility
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0060294
+    description: The flagella propel the cell. The shape of their stroke can change
+      even when beat frequency remains close to normal.
+  - node_id: viscotaxis_boundary_turning
+    label: turning at a sharp viscosity boundary
+    node_type: BIOLOGICAL_PROCESS
+    description: Cells approaching at a shallow angle from the less viscous side tend
+      to turn back. Cells approaching from the more viscous side tend to cross.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observed change in swimming direction depends on the angle
+      and side of approach. A general taxis term would lose these features and imply
+      a population response from individual turns.
+  - node_id: viscotaxis_net_transport
+    label: net migration toward lower fluid viscosity
+    node_type: BIOLOGICAL_PROCESS
+    description: Over time, more swimmers move toward the less viscous region than
+      toward the more viscous region. A reduction in swimming speed alone cannot establish
+      this direction.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The direction relative to fluid viscosity distinguishes this
+      process from movement relative to flow, chemical concentration or substrate
+      stiffness. The broader trait includes movement in either direction.
+  - node_id: viscotaxis_trait
+    label: viscotaxis
+    node_type: TRAIT
+    grounding: traitmech:000593
+    description: The capacity for net migration in response to a fluid viscosity gradient.
+      This example covers movement toward lower viscosity.
+  edges:
+  - subject: viscotaxis_inner_arm_alpha
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: viscotaxis_i1_assembly
+    description: The alpha heavy chain contributes to I1 assembly. Losing the chain
+      disrupts the complex. Removing just the motor domain can leave other subunits
+      in place.
+    evidence:
+    - reference: DOI:10.1091/mbc.8.4.607
+      snippet: the pf9-3 mutant fails to assemble the I1 inner arm complex
+      notes: Myster et al. (1997), scientific abstract. The authors identify a null
+        mutation and examine the assembled complex.
+    - reference: DOI:10.1091/mbc.E10-10-0806
+      snippet: yet still assemble the remaining I1 dynein subunits
+      notes: Toba et al. (2011), Results on purification, Table 1 and Figure 2A. The
+        name I1β identifies the intact beta chain in a strain with a truncated alpha
+        chain.
+  - subject: viscotaxis_i1_assembly
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: viscotaxis_flagellar_beat
+    description: I1 helps shape the flagellar stroke that propels the cell. Defects
+      in the stroke persist under viscous load.
+    evidence:
+    - reference: DOI:10.1083/jcb.146.4.801
+      snippet: an altered flagellar waveform
+      notes: Myster et al. (1999), Discussion and Table II. With outer arms present,
+        pf9-3 and wild type swam at 72.3 and 150.3 micrometres per second, respectively,
+        with similar beat frequencies.
+    - reference: DOI:10.1002/cm.21252
+      snippet: the shortened recovery stroke of ida1 flagella
+      notes: Wilson et al. (2015), Discussion and Figures 7 and 13. The uni1 ida1
+        double mutant had a narrower stroke than the uni1 control. These cells rotated
+        in place in media of different uniform viscosities. The comparison tests waveform
+        under load.
+    - reference: DOI:10.1002/cm.970310205
+      snippet: also observed in the mutant ida1
+      notes: Minoura and Kamiya (1995), scientific abstract. Propulsive force estimated
+        from swimming speed first rose and then fell as viscosity increased in wild
+        type. The biphasic response persisted without I1. The study did not test migration
+        across a gradient.
+  - subject: viscotaxis_flagellar_beat
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: viscotaxis_boundary_turning
+    description: Swimming brings the cell to the interface. At shallow angles the
+      trajectory often turns back toward the less viscous side.
+    evidence:
+    - reference: DOI:10.1038/s41598-020-79887-7
+      snippet: scatter off the interface
+      notes: Coppola and Kantsler (2021), single-cell analysis, Figure 4 and Figure
+        S1. For a low-to-high approach the most probable outgoing direction depends
+        on the incoming angle measured from the interface. Scattering predominated
+        below about 30 degrees. The authors also examined reverse approaches and equal
+        media.
+  - subject: viscotaxis_boundary_turning
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: viscotaxis_net_transport
+    description: Preferential turning back on one side can bias transport toward lower
+      viscosity. Swimming speed and angular diffusion also vary across the boundary
+      and can offset the bias.
+    evidence:
+    - reference: DOI:10.1038/s41598-020-79887-7
+      snippet: a flux imbalance
+      notes: Coppola and Kantsler (2021), discussion of Figure 5 and supplementary
+        Figures S2 and S3. The authors infer a contribution of turning from trajectories
+        and population redistribution. They did not isolate its magnitude from the
+        effects of speed and angular diffusion.
+  - subject: viscotaxis_net_transport
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: viscotaxis_trait
+    description: The bias toward lower viscosity during active swimming gives the
+      negative direction of viscotaxis.
+    evidence:
+    - reference: DOI:10.1038/s41598-020-79887-7
+      snippet: wt CR concentrate in the low viscosity region
+      notes: Coppola and Kantsler (2021), Figure 5 and supplementary Figure S3. After
+        flow stopped, wild type showed net movement toward lower viscosity at viscosity
+        ratios of 2 and 6. Ratios of 19 and 62 gave uniform profiles with no net flux.
+canonical_examples:
+- taxon_id: NCBITaxon:3055
+  taxon_label: Chlamydomonas reinhardtii
+  reference: DOI:10.1038/s41598-020-79887-7
+  note: Coppola and Kantsler (2021), wild-type measurements in Figure 5 and supplementary
+    Figure S3. Net movement favored lower viscosity at ratios of 2 and 6. The species
+    assignment leaves the strain accession and natural provenance open.

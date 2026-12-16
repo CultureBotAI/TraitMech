@@ -62,16 +62,17 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-04'
 - discussion_id: gravitropism-native-mechanism-grounding
-  prompt: Discriminate gravity signaling from touch and coincident development.
+  prompt: How does crystal displacement influence growth on opposite sides of the
+    sporangiophore?
   kind: CURATION_TODO
   status: OPEN
-  rationale: Bending observations do not resolve a complete molecular mechanism. Vacuolization
-    can coincide with development; touch-induced ion fluxes do not establish gravity-triggered
-    channel activity. The 2004 abstract compares strains with and without crystals
-    but does not identify a universal sole gravity sensor. Inspect its full text and
-    resolve eligible taxon-paired protein accessions before adding a mechanistic graph.
-    Do not use NONMECHANISTIC to bypass grounding requirements or transfer Chara signaling
-    to fungi.
+  rationale: The sequence match and peptide evidence identify the crystal matrix.
+    The stage 4 mutant phenotype supports its contribution to bending. The signal
+    connecting crystal movement to asymmetric growth remains unresolved. The threshold
+    comparison in DOI:10.1078/0176-1617-01082 was checked at abstract level. Check
+    the strain backgrounds and full angle curves before assigning a threshold to a
+    particular allele. Keep touch responses, stage 1 lipid globules and coincident
+    vacuolization distinct from the crystal evidence.
   posed_by: codex
   posed_date: '2026-10-04'
 curation_history:
@@ -85,3 +86,152 @@ curation_history:
     text and figures. Added a natural NRRL1555 exemplar tied only to the 2004 assay,
     and deferred unresolved mechanisms.
   llm_assisted: true
+- timestamp: '2026-12-16T16:23:18Z'
+  curator: codex
+  action: ADD_FUNGAL_GRAVITROPISM_MECHANISM
+  changes: Connect OCTIN to crystal formation and test the contribution of crystal
+    settling to the gravitropic response. Preserve residual bending, stage differences
+    and alternative explanations. Verify eleven excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: phycomyces_crystal_sedimentation_and_bending
+  title: Vacuolar protein crystals and upward growth in Phycomyces
+  description: After the sporangiophore tilts, crystals containing OCTIN products
+    settle within the vacuole. Their presence contributes to the speed and extent
+    of the upward bend.
+  scope_status: MECHANISTIC
+  scope_notes: This is one contribution to negative gravitropism in Phycomyces blakesleeanus.
+    The link from settling to curvature is inferred from timing and crystal-deficient
+    mutants that retain some bending. The two reports by Schimek and colleagues may
+    overlap. The experiment does not establish how crystal position changes growth
+    or exclude a contribution from buoyant lipid globules. The directional response
+    of Chara rhizoids is a separate example of the trait.
+  nodes:
+  - node_id: octin_matrix_subunits
+    label: OCTIN-derived crystal matrix proteins
+    node_type: GENE_OR_PROTEIN
+    description: The major p14 and p55 proteins map to different parts of one octahedral
+      crystal matrix protein precursor.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The shared sulfatase-modifying factor domain cannot identify
+      the complete OCTIN precursor or its mature products. An electronic oxidase annotation
+      would assert an untested catalytic role in the crystal.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A167P1Q1
+      protein_label: Sulfatase-modifying factor enzyme-like domain-containing protein
+      taxon_id: NCBITaxon:763407
+      taxon_label: Phycomyces blakesleeanus (strain ATCC 8743b / DSM 1359 / FGSC 10004
+        / NBRC 33097 / NRRL 1555)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 30
+      sequence_version: 1
+      proteome_id: UP000077315
+      role: Reference precursor of the p14 and p55 matrix proteins. The predicted
+        entry for PHYBLDRAFT_68111 links to XP_018295118.1, the protein identified
+        by peptides. Figure 1D places the mature N termini at W62 and T261. These
+        positions and W326 agree with the reference sequence. The paper prints NRRL155
+        in Methods. The database lists NRRL 1555. The sequence represents the intact
+        precursor and does not identify the sequenced strain as the experimental culture.
+      evidence:
+      - reference: DOI:10.1371/journal.pbio.2004920
+        snippet: Peptides p14, p46, and p55 identified the same P. blakesleeanus protein
+        notes: Nguyen et al. (2018), Methods, OCTIN identification and phylogenetic
+          analyses, page 8. The next parenthesis gives the RefSeq accession. The authors
+          also mapped mature N termini by Edman degradation.
+  - node_id: octahedral_vacuolar_crystal
+    label: vacuolar octahedral protein crystal
+    node_type: ORGANELLE
+    description: A protein inclusion in the sporangiophore vacuole. Crystals can occur
+      singly or in clusters.
+  - node_id: sporangiophore_tilt
+    label: tilt of the growing sporangiophore
+    node_type: EXPERIMENTAL_FACTOR
+    description: Reorientation changes which side of the vacuole lies below the other
+      in the gravitational field.
+  - node_id: vacuolar_crystal_settling
+    label: sedimentation of vacuolar protein crystals
+    node_type: BIOLOGICAL_PROCESS
+    description: Gravity moves the crystals toward the lower side of the vacuole after
+      a tilt.
+  - node_id: sporangiophore_gravity_response
+    label: cellular response to gravity
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0071258
+    description: In this single growing cell the response is upward curvature of the
+      sporangiophore after displacement from vertical.
+  - node_id: gravitropism_trait
+    label: gravitropism
+    node_type: TRAIT
+    grounding: traitmech:000599
+    description: Growth reorients relative to gravity. Phycomyces exemplifies the
+      negative direction.
+  edges:
+  - subject: octin_matrix_subunits
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: octahedral_vacuolar_crystal
+    description: The processed OCTIN products form part of the crystal matrix.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.2004920
+      snippet: two OCTIN-derived proteins as primary components
+      notes: Nguyen et al. (2018), Results and Figure 1A–D. Mass spectrometry and
+        mature termini support processing. The crystal-deficient C2 strain carries
+        a premature stop at W326. Figure 3 shows loss of crystal integrity under reducing
+        conditions.
+  - subject: octahedral_vacuolar_crystal
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: vacuolar_crystal_settling
+    description: Clusters move within the vacuole over the first minutes after reorientation.
+    evidence:
+    - reference: DOI:10.1007/s004250050662
+      snippet: crystal clusters sedimented in approximately 50-200 s
+      notes: Schimek et al. (1999), Planta abstract. The authors report movement from
+        the upper to the lower side after a right-angle change.
+  - subject: sporangiophore_tilt
+    predicate: causes
+    predicate_id: biolink:causes
+    object: vacuolar_crystal_settling
+    description: Tilting the sporangiophore causes the crystals to settle toward the
+      new lower face of its vacuole.
+    evidence:
+    - reference: DOI:10.1016/s0273-1177(99)00400-7
+      snippet: In tilted or horizontally placed sporangiophores, the crystals sediment
+      notes: Schimek et al. (1999), Advances in Space Research abstract. Sedimentation
+        finishes within the delay preceding curvature.
+  - subject: vacuolar_crystal_settling
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: sporangiophore_gravity_response
+    description: The timing of settling and the impaired bending of crystal-deficient
+      strains support a contribution of crystal displacement to the upward growth
+      response.
+    evidence:
+    - reference: DOI:10.1016/s0273-1177(99)00400-7
+      snippet: a smaller maximal bending angle and a reduced gravitropic bending rate
+      notes: Schimek et al. (1999), Advances in Space Research abstract. The comparison
+        removes crystals as well as their motion. It cannot resolve the intervening
+        signal.
+    - reference: DOI:10.1078/0176-1617-01082
+      snippet: C2 carAgeo-3 (without crystals)
+      notes: Clinostat centrifuge study (2004), scientific abstract. The polar-angle
+        threshold was higher in C2 than in either C171 or wild type. These strains
+        differ in background. The aiming-error angle is a separate readout.
+  - subject: sporangiophore_gravity_response
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: gravitropism_trait
+    description: The upward bend of the growing sporangiophore restores a more vertical
+      direction of growth.
+    evidence:
+    - reference: DOI:10.1007/s004250050662
+      snippet: the crystal-lacking mutants bent maximally 40 degrees-50 degrees upward
+      notes: Schimek et al. (1999), Planta abstract. Horizontal wild-type sporangiophores
+        reached vertical. Three stage 4 mutants retained a partial response. The paper
+        discusses buoyant lipid globules separately in stage 1.
+    - reference: DOI:10.4161/cib.22291
+      snippet: sporangiophore displayed bending growth in tilted position
+      notes: Figure 1 caption. The apex of an intact stage I sporangiophore bent after
+        a 45-degree tilt. The wild-type strain was unnamed. The observation links
+        reorientation to growth in a distinct developmental stage.

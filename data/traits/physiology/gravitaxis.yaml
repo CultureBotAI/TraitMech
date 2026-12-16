@@ -45,6 +45,13 @@ canonical_examples:
     hours in the observation chamber, rotation of the chamber revealed upward-curving
     swimming tracks (Results, Figure 2). NCBI identifier is species-level; the paper
     does not supply a resolved strain accession.
+- taxon_id: NCBITaxon:3055
+  taxon_label: Chlamydomonas reinhardtii
+  reference: DOI:10.2108/zs150015
+  note: Kage and Mogami (2015), wild-type comparison in the scientific abstract. The
+    authors distinguish the upward bias of swimming cells from population patterning
+    and compare two flagellar mutants. This species example makes no assignment of
+    a culture collection strain or natural provenance.
 discussions:
 - discussion_id: gravitaxis-direction-and-process-boundaries
   prompt: Keep gravity-relative swimming distinct from settling and neighboring traits.
@@ -63,18 +70,18 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-04'
 - discussion_id: gravitaxis-mechanism-grounding
-  prompt: Resolve exact protein anchors and a faithful physical-mechanism graph.
+  prompt: Distinguish passive turning from active responses and resolve the Euglena
+    proteins.
   kind: CURATION_TODO
   status: OPEN
-  rationale: The sources provide mechanism evidence, but this first record does not
-    yet include a graph. Nasir's CaM2 accession EU935858 resolves to UniProtKB:B5THA2,
-    an unreviewed entry without a Proteomes cross-reference in the 2026-10-04 REST
-    response. An exact EgPCDUF4201 name query returned no hit; this does not establish
-    sequence absence. Resolve eligible exact examples before adding the molecular
-    branch; a DUF4201 match alone does not demonstrate gravitaxis. For the physical
-    branch, the current MECHANISTIC coverage audit requires a protein node and example.
-    Do not invent a receptor or misclassify physical causation as NONMECHANISTIC to
-    satisfy that audit.
+  rationale: The Chlamydomonas graph covers the contribution of the swimming stroke.
+    Seek matched measurements of flagellar geometry, viscous torque and gravity-relative
+    turning in the same genetic backgrounds. The gtx mutants described in DOI:10.1093/pcp/pcg134
+    retain motility despite directional defects. A role for physiological signaling
+    remains open. The Euglena CaM2 entry B5THA2 remains unreviewed without a Proteomes
+    or PDB link in the current check. An exact EgPCDUF4201 protein match and a causal
+    connection to the motor remain unresolved. Keep the Paramecium body-shape model
+    separate.
   posed_by: codex
   posed_date: '2026-10-04'
 curation_history:
@@ -87,3 +94,144 @@ curation_history:
     term. Reserved METPO:1053800 in proposal v461; documented process-grain and mechanism-grounding
     gaps without substituting a protein or asserting a universal receptor.
   llm_assisted: true
+- timestamp: '2026-12-16T16:23:17Z'
+  curator: codex
+  action: ADD_CHLAMYDOMONAS_GRAVITAXIS_MECHANISM
+  changes: Connect the I1 alpha heavy chain to inner arm assembly, waveform and directional
+    swimming. Distinguish the stronger upward bias of slow ida1 cells from pattern
+    formation and from proof of a gravity sensor. Verify eleven excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: chlamydomonas_flagellar_waveform_and_gravitaxis
+  title: Flagellar stroke and upward swimming in Chlamydomonas
+  description: The I1 dynein complex shapes the flagellar stroke. In Chlamydomonas
+    reinhardtii, changes in that stroke can alter the strength of upward swimming.
+  scope_status: MECHANISTIC
+  scope_notes: The graph links studies of I1 assembly and motility to separate comparisons
+    of gravity-relative swimming. Intact I1 is dispensable for upward bias, which
+    was stronger in ida1. Neither DHC1 nor I1 is established as a gravity sensor.
+    Physical reorientation and physiological responses can both contribute. This example
+    does not assign the same mechanism to Euglena or Paramecium, or explain downward
+    swimming.
+  nodes:
+  - node_id: gravitaxis_inner_arm_alpha
+    label: dynein I1 alpha heavy chain
+    node_type: GENE_OR_PROTEIN
+    description: One of the two heavy chains of the I1 inner arm of a motile flagellum.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The dynein heavy chain family and its motor domains also occur
+      in other axonemal proteins. They do not distinguish the I1 alpha subunit from
+      its beta partner. The example identifies the specific chain.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9SMH3
+      protein_label: Dynein-1-alpha heavy chain, flagellar inner arm I1 complex
+      gene_symbol: DHC1
+      taxon_id: NCBITaxon:3055
+      taxon_label: Chlamydomonas reinhardtii
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 129
+      sequence_version: 1
+      role: The DHC1 product is the alpha heavy chain of flagellar inner arm I1. The
+        locus also has the names PF9 and IDA1. This reference represents the intact
+        protein. The studies do not establish that the different mutants carry the
+        same lesion.
+      evidence:
+      - reference: DOI:10.1091/mbc.8.4.607
+        snippet: the Dhc1 gene encodes the 1 alpha Dhc subunit
+        notes: Myster et al. (1997), scientific abstract. Immunoblotting identified
+          the alpha heavy chain of I1. The pf9-3 strain lacks a functional copy.
+      - reference: DOI:10.1083/jcb.146.4.801
+        snippet: Mutations at the PF9/IDA1 locus
+        notes: Myster et al. (1999), Results on rescue of pf9 motility. The locus
+          names connect the flagellar studies. The reviewed record identifies the
+          reference sequence.
+  - node_id: gravitaxis_i1_assembly
+    label: inner dynein arm assembly
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0036159
+    description: Assembly of the I1 complex places dynein motors on the axoneme. This
+      example concerns one type of inner arm.
+  - node_id: gravitaxis_flagellar_beat
+    label: cilium movement involved in cell motility
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0060294
+    description: The flagella propel the cell. The shape of their stroke can change
+      even when beat frequency remains close to normal.
+  - node_id: gravitaxis_upward_swimming
+    label: negative gravitaxis
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0048060
+    description: Swimming trajectories show an upward bias relative to gravity. The
+      degree of bias varies with flagellar behavior.
+  - node_id: gravitaxis_trait
+    label: gravitaxis
+    node_type: TRAIT
+    grounding: traitmech:000584
+    description: A cell can swim preferentially in a direction relative to gravity.
+      This example covers the upward response.
+  edges:
+  - subject: gravitaxis_inner_arm_alpha
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: gravitaxis_i1_assembly
+    description: The alpha heavy chain contributes to assembly of inner arm I1. Loss
+      of the chain disrupts the complex.
+    evidence:
+    - reference: DOI:10.1091/mbc.8.4.607
+      snippet: the pf9-3 mutant fails to assemble the I1 inner arm complex
+      notes: Myster et al. (1997), scientific abstract. The authors report a null
+        mutation and an assembly defect in isolated axonemes.
+    - reference: DOI:10.1083/jcb.146.4.801
+      snippet: the other components of the I1 complex
+      notes: Myster et al. (1999), Figures 7 and 8 and Discussion. The pf9-3 comparison
+        lacks all three lobes. G4+OA and E2+OA retain two lobes with truncated alpha
+        chains.
+  - subject: gravitaxis_i1_assembly
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: gravitaxis_flagellar_beat
+    description: I1 helps shape the motile stroke. Losing the complex alters the waveform
+      and reduces forward speed.
+    evidence:
+    - reference: DOI:10.1083/jcb.146.4.801
+      snippet: an altered flagellar waveform
+      notes: Myster et al. (1999), Discussion and Table II. In an outer-arm background
+        pf9-3 swam at 72.3 compared with 150.3 micrometres per second for wild type.
+        Beat frequencies were 60.8 and 61.1 Hz. The table tests phototaxis separately.
+  - subject: gravitaxis_flagellar_beat
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: gravitaxis_upward_swimming
+    description: The flagellar stroke influences the strength of upward swimming.
+      In the ida1 comparison, the abnormal waveform accompanied a stronger upward
+      bias despite slower swimming.
+    evidence:
+    - reference: DOI:10.2108/zs150015
+      snippet: ida1 showed stronger negative gravitaxis than did wild type
+      notes: Kage and Mogami (2015), scientific abstract. Both ida1 and oda2 swam
+        at less than half the wild-type speed. The oda2 cells had a normal waveform,
+        lower beat frequency and a weak response to gravity. The experiment does not
+        isolate waveform from every other effect of the mutations.
+    - reference: DOI:10.1242/jeb.205989
+      snippet: viscous drag of the flagella
+      notes: Kage et al. (2020), scientific abstract. Experiments and simulations
+        implicate flagellar shape in passive upward reorientation. This supports a
+        mechanical contribution without assigning the entire mutant difference to
+        drag.
+  - subject: gravitaxis_upward_swimming
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: gravitaxis_trait
+    description: An upward preference during active swimming is the negative direction
+      of gravitaxis.
+    evidence:
+    - reference: DOI:10.1242/jeb.205989
+      snippet: upward orientation, and thus negative gravitaxis
+      notes: Kage et al. (2020), scientific abstract. This study addresses the mechanical
+        contribution to orientation. The swimming comparisons in Kage and Mogami establish
+        the directional response in motile cells.
+    - reference: DOI:10.2108/zs150015
+      snippet: oda2 showed relatively weak gravitaxis
+      notes: Kage and Mogami (2015), scientific abstract. The directional comparison
+        is distinct from the reported spacing of collective bioconvection patterns.

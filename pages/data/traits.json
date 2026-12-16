@@ -148558,36 +148558,41 @@
     "evidence": [
       {
         "reference": "DOI:10.1073/pnas.1800367115",
-        "snippet": "Long-distance electron transport in individual, living cable bacteria",
-        "notes": "Study directly demonstrates long-distance electron transport in cable bacteria."
+        "snippet": "electron transport in living multicellular bacteria",
+        "notes": "Bjerg et al. 2018, abstract and Figures 1\u20134. Redox gradients in living filaments depend on continuity and access to oxygen. The individual-filament observations span millimeters. The centimeter scale also draws on sediment evidence and measurements of electrical conduction in isolated material."
       },
       {
         "reference": "DOI:10.3389/fmars.2017.00028",
         "snippet": "oxidize sulfide in deeper sediments",
-        "notes": "Study supports electrogenic sulfur oxidation with sulfide oxidation and oxygen reduction zones."
+        "notes": "The 2017 field study describes the spatial coupling and measures porewater profiles and cable bacterium abundance at bivalve reefs. Net rates depend on transport assumptions, location and sampling date."
+      },
+      {
+        "reference": "DOI:10.1038/s41467-019-12115-7",
+        "snippet": "conduct electrons over centimetre distances",
+        "notes": "Meysman et al. 2019, abstract and Results. Washed and dried filaments conducted current under external bias over distances reaching 10.1 mm. These measurements establish a conductive path without testing respiration in living cells."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1859128",
         "taxon_label": "Candidatus Electrothrix",
-        "note": "Marine cable bacteria conducting electrons over centimetre distances along filaments (long-distance electron transport).",
+        "note": "The 2016 phylogeny places mostly marine cable bacteria in this candidate genus. The paper describes centimeter-scale conduction as a feature of the group. It does not report an individual electrical test of each proposed species.",
         "reference": "DOI:10.1016/j.syapm.2016.05.006"
       },
       {
         "taxon_id": "NCBITaxon:2005002",
         "taxon_label": "Candidatus Electronema aureum",
-        "note": "Freshwater cable bacterium strain GS with a closed genome, electrogenic sulfur oxidation physiology, and expressed dissimilatory sulfur-metabolism machinery.",
+        "note": "The 2021 description reports long-distance electron transport in a freshwater sediment community containing a single cable bacterium strain, GS. Its metagenome-assembled genome was estimated to be 93% complete. Later closed genomes and the separate expression studies have their own provenance.",
         "reference": "DOI:10.1016/j.syapm.2021.126236"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cable_bacteria_long_distance_electron_transport",
-        "title": "Cable bacteria long-distance electron transport",
-        "description": "DOI-backed graph linking sulfide oxidation, conductive multicellular filaments, centimeter-scale electron transport, and oxygen reduction.",
+        "title": "Long-distance electron transport in cable bacteria",
+        "description": "Cell-envelope fibers conduct electrons along multicellular filaments. This permits spatially separated sulfur oxidation and oxygen reduction in the represented sediment system.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The long-distance electron-transport mechanism is experimentally established. DsrAB is included as an expressed E. aureum sulfur-metabolism complex, but its precise reaction direction and causal position in electrogenic sulfur oxidation remain genomic/transcriptomic inferences. No protein identity is assigned to the conductive fibers.",
+        "scope_notes": "The oxygen-coupled route is one documented case. Electron acceptors can differ. The living-filament experiments monitor redox changes across millimeters. Separate measurements on dried filaments establish conduction over a centimeter, and sediment studies support longer ecological connections. Fiber composition, whole-filament current and cytochrome redox state are distinct observations. The Dsr branch records protein detection, gene expression and association with sulfur metabolism. The direction of DsrAB catalysis in vivo remains open. The graph does not identify an individual protein as the conductor, assign a terminal oxidase or treat the sulfate budget of a microbial community as a direct assay of a single cell.",
         "nodes": [
           {
             "node_id": "cable_bacteria_trait",
@@ -148600,91 +148605,109 @@
             "node_id": "sulfidic_sediment_zone",
             "label": "sulfidic sediment zone",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Anoxic sediment layer containing sulfide."
+            "description": "Deeper sediment supplying reduced sulfur to the anodic part of the filament.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The source defines the zone through a local chemical profile and its position relative to the filament. A general sediment or anoxia term would lose these criteria."
           },
           {
             "node_id": "oxic_sediment_zone",
             "label": "oxic sediment zone",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Surface sediment layer containing oxygen."
+            "description": "Oxygenated surface region contacting the cathodic part of the filament.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The boundary is defined by the measured oxygen profile at a sediment interface. A bulk sediment class would lose the local redox boundary."
           },
           {
-            "node_id": "sulfide",
-            "label": "sulfide",
+            "node_id": "hydrogen_sulfide",
+            "label": "hydrogen sulfide",
             "node_type": "CHEMICAL",
-            "description": "Electron donor oxidized by anodic cable bacteria cells.",
-            "grounding": "CHEBI:15138"
+            "description": "H\u2082S, the donor named in the chamber study and the formal anodic half-reaction. Dissolved sulfide includes interconverting species. This node leaves enzyme-level specificity for H\u2082S versus HS\u207b open.",
+            "grounding": "CHEBI:16136"
           },
           {
             "node_id": "molecular_oxygen",
             "label": "molecular oxygen",
             "node_type": "CHEMICAL",
             "grounding": "CHEBI:15379",
-            "description": "Electron acceptor reduced by cathodic cable bacteria cells."
+            "description": "O\u2082 serves as the terminal electron acceptor in the represented oxic surface zone."
           },
           {
             "node_id": "multicellular_filament",
             "label": "multicellular filament",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Chain of cable bacteria cells spanning redox-separated zones."
+            "description": "A continuous chain of cells connecting regions of different redox potential.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This node represents the complete multicellular filament, including its junctions. An intracellular filament, a single cell or an extracted sheath has a different scope."
           },
           {
             "node_id": "conductive_fiber_network",
             "label": "conductive fiber network",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Conductive cell-envelope structure supporting long-distance electron transport."
+            "description": "Longitudinal, electrically conductive periplasmic fibers in the common cell envelope.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The anatomical network includes the conducting fibers and their continuity along a filament. Neither a generic pilus nor a specific candidate protein identifies that network."
           },
           {
             "node_id": "long_distance_electron_transport",
             "label": "long-distance electron transport",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Electron transport across millimeter-to-centimeter distances."
+            "description": "Movement of electrons along a continuous cable across physically separated redox zones.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This step specifically concerns transport along a multicellular cable. Generic transmembrane electron transfer and transport across an individual cell boundary have different scopes."
           },
           {
             "node_id": "electrogenic_sulfur_oxidation",
             "label": "electrogenic sulfur oxidation",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Spatially separated sulfide oxidation and oxygen reduction connected by electrical current."
+            "description": "Net sulfide oxidation electrically coupled to reduction of a spatially separated terminal acceptor.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0019418 covers sulfide oxidation more broadly. The observed process requires longitudinal electrical coupling between spatially separated half-reactions."
           },
           {
             "node_id": "sulfate",
             "label": "sulfate",
             "node_type": "CHEMICAL",
             "grounding": "CHEBI:16189",
-            "description": "Oxidized sulfur product."
+            "description": "SO\u2084\u00b2\u207b is a product in the net oxidation model. Porewater accumulation also reflects transport, retention and consumption."
           },
           {
             "node_id": "cell_envelope",
             "label": "cell envelope",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Outer cell-envelope structure in which conductive fibers are embedded.",
+            "description": "The envelope includes the periplasmic compartment housing longitudinal conductive fibers.",
             "grounding": "GO:0030313"
           },
           {
             "node_id": "nickel_cofactor",
             "label": "sulfur-ligated nickel cofactor",
             "node_type": "CHEMICAL",
-            "description": "Novel nickel-containing cofactor (NiBiD) associated with the conductive fibers."
+            "description": "Sulfur-coordinated nickel centers in the fiber nanoribbons. Structural evidence supports a nickel bis(dithiolene) framework. Exact ligand composition and packing remain model dependent.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Free nickel, a simple nickel sulfide salt and individual synthetic comparison compounds do not identify this fiber-associated coordination environment."
           },
           {
             "node_id": "cytochrome_redox_gradient",
             "label": "cytochrome redox gradient",
             "node_type": "STATE",
-            "description": "Redox state gradient of cytochromes maintained along the conductive filament."
+            "description": "Variation in the oxidation state of cytochromes along an intact filament between electron source and sink.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This spatial redox state is inferred from Raman bands. A named cytochrome, a molecular activity or a membrane potential would describe a different entity."
           },
           {
             "node_id": "sulfur_oxidation_pathway",
-            "label": "Dsr-Apr-Qmo-Sqr-Psr/Phs sulfur oxidation pathway",
+            "label": "Dsr-associated sulfur metabolism module",
             "node_type": "PATHWAY",
-            "description": "Genomically predicted dissimilatory sulfur oxidation pathway supporting sulfide oxidation."
+            "description": "A Dsr-associated sulfur metabolism module represented in competing models of net sulfide oxidation.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A reductive-type gene repertoire is compatible with more than one model. Neither a complete reverse Dsr route nor a specific disproportionation cycle is established by these observations."
           },
           {
             "node_id": "dsrab_complex",
             "label": "DsrAB dissimilatory sulfite reductase complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Expressed alpha/beta dissimilatory sulfite-reductase complex implicated in the cable-bacterium sulfur-metabolism repertoire.",
+            "description": "Dissimilatory sulfite reductase contains DsrA and DsrB subunits. Peptide assignments support the presence of both subunits in the GS enrichment. They leave physical assembly and catalytic direction unresolved.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This node denotes the DsrA-DsrB heteromeric complex and its unresolved direction in cable bacteria; no one verified family or activity term captures that complete, direction-neutral entity.",
+            "grounding_notes": "This node describes the DsrA\u2013DsrB heteromer. Neither an individual subunit family nor an activity term that assigns a particular reaction direction describes the complete entity at this specificity.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:A0A521G5H7",
@@ -148694,15 +148717,15 @@
                 "taxon_label": "Candidatus Electronema aureum",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000316238",
-                "retrieved_on": "2026-10-22",
+                "retrieved_on": "2026-12-16",
                 "entry_version": 25,
                 "sequence_version": 1,
-                "role": "DsrA alpha component of the E. aureum DsrAB complex; this accession is not the complete complex and does not by itself establish pathway direction.",
+                "role": "The 426-residue GS reference for DsrA (CDV28_10159, assembly GCA_004284765.1) matches the complete sequence of G_00174 in the deposited search database. Peptide coverage is partial. The assignments do not determine the allele in every filament or the direction of catalysis.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1186/s12864-026-12675-1",
-                    "snippet": "They encode a complete reductive-type Dsr pathway",
-                    "notes": "Comparative genomics plus transcriptomic/proteomic reanalysis supports expression of the Dsr repertoire in cable bacteria; UniProtKB maps this reference-proteome entry to the E. aureum DsrA locus."
+                    "reference": "DOI:10.1073/pnas.1903514116",
+                    "snippet": "Top 50 most abundant proteins detected",
+                    "notes": "Kjeldsen et al. (2019), Figure 2 and Proteome Analysis. The plot identifies DsrA in the GS enrichment. In PRIDE PXD012775, the deposited MaxQuant proteinGroups row with id 40 assigns 11 unique peptides to G_00174, covering 142 of 426 residues (33.3%). The peptides and msms tables support these sequences. Uniqueness refers to the submitted GS database. Experiment 4 uses matching for this group. Other runs have direct MS/MS assignments. The later transcript comparison uses a different assembly, GCA_942492785.1."
                   }
                 ]
               },
@@ -148714,15 +148737,15 @@
                 "taxon_label": "Candidatus Electronema aureum",
                 "entry_status": "UNREVIEWED",
                 "proteome_id": "UP000316238",
-                "retrieved_on": "2026-10-22",
+                "retrieved_on": "2026-12-16",
                 "entry_version": 25,
                 "sequence_version": 1,
-                "role": "DsrB beta component of the E. aureum DsrAB complex; this accession is not the complete complex and does not by itself establish pathway direction.",
+                "role": "The 380-residue GS reference for DsrB (CDV28_10160, assembly GCA_004284765.1) matches the complete sequence of G_00173 in the deposited search database. Peptide coverage is partial. The assignments do not determine the allele in every filament or the direction of catalysis.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1186/s12864-026-12675-1",
-                    "snippet": "They encode a complete reductive-type Dsr pathway",
-                    "notes": "Comparative genomics plus transcriptomic/proteomic reanalysis supports expression of the Dsr repertoire in cable bacteria; UniProtKB maps this reference-proteome entry to the E. aureum DsrB locus."
+                    "reference": "DOI:10.1073/pnas.1903514116",
+                    "snippet": "detected in the proteome of Ca. Electronema sp. GS",
+                    "notes": "Kjeldsen et al. (2019), Figure 2 and Proteome Analysis. The plot identifies DsrB in the GS enrichment. In PRIDE PXD012775, the deposited MaxQuant proteinGroups row with id 39 assigns 9 unique peptides to G_00173, covering 104 of 380 residues (27.4%). The peptides and msms tables support these sequences. Uniqueness refers to the submitted GS database. The later transcript comparison uses a different assembly, GCA_942492785.1."
                   }
                 ]
               }
@@ -148734,12 +148757,12 @@
             "subject": "cable_bacteria_trait",
             "predicate": "occurs in",
             "object": "multicellular_filament",
-            "description": "Cable bacteria metabolism is performed by long multicellular filaments.",
+            "description": "The metabolism spans multiple cells of one filament.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.1800367115",
-                "snippet": "centimeter-long, multicellular filamentous bacteria",
-                "notes": "Supports multicellular filament organization."
+                "reference": "DOI:10.1016/j.syapm.2016.05.006",
+                "snippet": "long, multicellular filaments",
+                "notes": "The 2016 taxonomic study describes the cable organization and evaluates the phylogeny of individual filaments. The abstract supplies group-level context."
               }
             ],
             "predicate_id": "biolink:occurs_in"
@@ -148747,13 +148770,13 @@
           {
             "subject": "sulfidic_sediment_zone",
             "predicate": "provides electron donor",
-            "object": "sulfide",
-            "description": "Deeper sulfidic sediment provides sulfide for oxidation.",
+            "object": "hydrogen_sulfide",
+            "description": "Sulfidic sediment supplies the reduced sulfur pool at the electron-donating end.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmars.2017.00028",
-                "snippet": "oxidize sulfide in deeper sediments",
-                "notes": "Supports sulfide oxidation in deeper sediment."
+                "reference": "DOI:10.1073/pnas.1800367115",
+                "snippet": "sulfide source (sediment)",
+                "notes": "Methods and Figure 1 identify the sediment source and the opposing concentration profiles. The introduction names H\u2082S. The measured pool does not specify which protonation state an enzyme binds."
               }
             ]
           },
@@ -148761,12 +148784,12 @@
             "subject": "oxic_sediment_zone",
             "predicate": "provides electron acceptor",
             "object": "molecular_oxygen",
-            "description": "The oxic sediment zone provides oxygen for electron acceptance.",
+            "description": "The oxic end of the filament has access to oxygen near the sediment surface.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmars.2017.00028",
-                "snippet": "oxic zone",
-                "notes": "Supports electron transfer from deeper sediments to oxic zones."
+                "reference": "DOI:10.1186/s12864-026-12675-1",
+                "snippet": "oxygen reduction near the surface",
+                "notes": "This is the environmental context in the 2026 study. The living-filament manipulations independently test dependence on access to oxygen."
               }
             ]
           },
@@ -148774,26 +148797,31 @@
             "subject": "conductive_fiber_network",
             "predicate": "located in",
             "object": "multicellular_filament",
-            "description": "Conductive fibers run along the cable bacteria filament.",
+            "description": "The conductive network extends along the multicellular cable.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.1800367115",
-                "snippet": "conductive fibers",
-                "notes": "Supports conductive filament structures."
+                "reference": "DOI:10.1038/s41467-021-24312-4",
+                "snippet": "run along the whole length of the filament",
+                "notes": "The paper describes longitudinal fibers and their continuity through the common periplasm. Its sheath experiments test conductance separately."
               }
             ],
             "predicate_id": "biolink:located_in"
           },
           {
-            "subject": "sulfide",
+            "subject": "hydrogen_sulfide",
             "predicate": "oxidized during",
             "object": "electrogenic_sulfur_oxidation",
-            "description": "Sulfide oxidation supplies electrons to the cable.",
+            "description": "The formal anodic reaction releases electrons during oxidation of reduced sulfur.",
             "evidence": [
               {
+                "reference": "DOI:10.1073/pnas.1800367115",
+                "snippet": "electron donor H2S",
+                "notes": "The introduction identifies the donor in the chamber system. Alternative sulfur intermediates and HS\u207b in proposed enzymatic models remain distinct."
+              },
+              {
                 "reference": "DOI:10.3389/fmars.2017.00028",
-                "snippet": "Electrogenic Sulfur Oxidation",
-                "notes": "Supports sulfide oxidation as the anodic process."
+                "snippet": "electrons from sulfide by anodic half-reactions",
+                "notes": "The field paper writes an H\u2082S half-reaction yielding sulfate. It gives the net reaction without a specific catalytic pathway."
               }
             ]
           },
@@ -148801,12 +148829,17 @@
             "subject": "electrogenic_sulfur_oxidation",
             "predicate": "has output",
             "object": "sulfate",
-            "description": "Sulfide oxidation can yield sulfate.",
+            "description": "Net electrogenic sulfur oxidation can yield sulfate in the anodic zone.",
             "evidence": [
               {
                 "reference": "DOI:10.3389/fmars.2017.00028",
-                "snippet": "sulfide",
-                "notes": "Source supports electrogenic sulfide oxidation; sulfate is the oxidized sulfur end product in the modeled sulfur oxidation route."
+                "snippet": "net sulfate production in the anodic zone",
+                "notes": "The September signal at the oyster reef edge was inferred from profiles and fluxes. It differed among sites and was absent in the June comparison. The calculation accounts for ionic drift and does not trace an individual filament."
+              },
+              {
+                "reference": "DOI:10.1038/s41396-020-0607-5",
+                "snippet": "enhanced retention of sulfate",
+                "notes": "The freshwater comparison also attributes sulfate accumulation to electric-field retention. A concentration difference alone cannot quantify production."
               }
             ],
             "predicate_id": "RO:0002234"
@@ -148815,12 +148848,17 @@
             "subject": "conductive_fiber_network",
             "predicate": "mediates",
             "object": "long_distance_electron_transport",
-            "description": "Conductive fibers mediate long-distance electron transport.",
+            "description": "The continuous periplasmic network provides a conductive path along the cable.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.1800367115",
-                "snippet": "long-distance electron transport",
-                "notes": "Supports electron transport over millimeter-to-centimeter distances."
+                "reference": "DOI:10.1038/s41467-019-12115-7",
+                "snippet": "periplasmic fibres displays a high conductivity",
+                "notes": "Isolated sheaths retained electrical conductance. The comparison supports the network as a conduit and does not resolve current through one fiber."
+              },
+              {
+                "reference": "DOI:10.1038/s41467-019-12115-7",
+                "snippet": "the current ceased immediately",
+                "notes": "Cutting an externally biased, dried filament interrupted current. These are electrical measurements on isolated material."
               }
             ]
           },
@@ -148828,12 +148866,12 @@
             "subject": "long_distance_electron_transport",
             "predicate": "transfers electrons to",
             "object": "molecular_oxygen",
-            "description": "Long-distance electron transport connects sulfide oxidation to oxygen reduction.",
+            "description": "In the represented system long-distance transfer delivers electrons for terminal oxygen reduction.",
             "evidence": [
               {
                 "reference": "DOI:10.1073/pnas.1800367115",
-                "snippet": "sulfide as an electron source at one end and oxygen as an electron acceptor at the other",
-                "notes": "Supports redox-separated sulfide-to-oxygen electron flow."
+                "snippet": "electron acceptor O2",
+                "notes": "The chamber connected a sulfide source to oxygen. Removal and restoration altered distant redox states. The terminal enzyme was not identified."
               }
             ],
             "predicate_id": "METPO:2007403"
@@ -148842,12 +148880,12 @@
             "subject": "molecular_oxygen",
             "predicate": "reduced during",
             "object": "electrogenic_sulfur_oxidation",
-            "description": "Oxygen reduction is the cathodic half reaction in many cable bacteria systems.",
+            "description": "Oxygen reduction supplies the cathodic half of the represented coupling.",
             "evidence": [
               {
                 "reference": "DOI:10.3389/fmars.2017.00028",
-                "snippet": "reduction of oxygen",
-                "notes": "Supports oxygen reduction coupled to sulfide oxidation."
+                "snippet": "cathodic oxygen reduction consumes protons",
+                "notes": "The surface pH maximum and oxygen profiles inform the field estimates. The oxygen-coupled case leaves alternative electron acceptors open."
               }
             ]
           },
@@ -148855,11 +148893,12 @@
             "subject": "conductive_fiber_network",
             "predicate": "part of",
             "object": "cell_envelope",
-            "description": "Conductive fibers are embedded in and run along the cell envelope.",
+            "description": "The network is embedded in the envelope of the multicellular filament.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s12864-024-10594-7",
-                "notes": "Fibers are \"embedded in the cell envelope\" and run along filament length."
+                "reference": "DOI:10.1038/s41467-019-12115-7",
+                "snippet": "highly conductive fibres embedded in the cell envelope",
+                "notes": "The article locates the fibers in the envelope and tests conductivity after extraction of the sheath."
               }
             ],
             "predicate_id": "biolink:part_of"
@@ -148868,35 +148907,39 @@
             "subject": "nickel_cofactor",
             "predicate": "component of",
             "object": "conductive_fiber_network",
-            "description": "A sulfur-ligated nickel cofactor is a component of the conductive fibers.",
+            "description": "Fiber nanoribbons contain nickel coordinated by sulfur.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s12864-024-10594-7",
-                "notes": "Conductive fibers \"harbour a novel nickel-containing cofactor\"; Raman/extraction data show Ni-cofactor-associated modes."
+                "reference": "DOI:10.1038/s41467-026-76989-0",
+                "snippet": "ribbons are strongly enriched in Ni and S",
+                "notes": "Figure 2 combines microscopy with elemental mapping. Further spectroscopy supports a bis(dithiolene) environment. The proposed precise molecular arrangement is less certain than the localization."
               }
             ]
           },
           {
             "subject": "nickel_cofactor",
-            "predicate": "mediates",
+            "predicate": "participates in",
             "object": "long_distance_electron_transport",
-            "description": "The nickel cofactor supports/mediates long-range electron transport.",
+            "description": "The state of the nickel\u2013sulfur material influences conductance through the fiber sheath.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2024.1208033",
-                "notes": "Authors link a \"Ni-based, long-range electron transport pathway\" to the cofactor; orientation-dependent Raman aligns cofactor with electron path."
+                "reference": "DOI:10.1038/s41467-021-24312-4",
+                "snippet": "reversibly affected by the redox state of the Ni/S group",
+                "notes": "Figure 4B reports reversible changes in isolated sheaths. The chelator comparison cannot exclude perturbations of other metals or protein structure. The contribution to living transport is inferred across assays."
               }
-            ]
+            ],
+            "predicate_id": "biolink:participates_in"
           },
           {
             "subject": "long_distance_electron_transport",
             "predicate": "maintains",
             "object": "cytochrome_redox_gradient",
-            "description": "An intact electrical connection along the filament maintains the cytochrome redox gradient.",
+            "description": "Longitudinal transfer between accessible source and sink helps maintain a spatial redox gradient.",
             "evidence": [
               {
                 "reference": "DOI:10.1073/pnas.1800367115",
-                "notes": "A redox gradient along filaments immediately broke down upon removal of oxygen or laser cutting, showing dependence on intact long-distance transport."
+                "snippet": "broke down upon removal of oxygen or laser cutting",
+                "notes": "Figures 2\u20134 show the Raman gradient and the responses to oxygen withdrawal, reintroduction and cutting. Cytochrome reduction reports an interrupted connection. It does not establish a cytochrome wire."
               }
             ]
           },
@@ -148904,27 +148947,67 @@
             "subject": "dsrab_complex",
             "predicate": "part of",
             "object": "sulfur_oxidation_pathway",
-            "description": "DsrAB is an expressed component of the predicted sulfur-metabolism repertoire associated with electrogenic sulfur oxidation in cable bacteria.",
+            "description": "DsrA and DsrB belong to the proposed sulfur metabolism module.",
             "evidence": [
               {
                 "reference": "DOI:10.1186/s12864-026-12675-1",
-                "snippet": "Transcriptomic and proteomic reanalyses confirm expression of this full repertoire",
-                "notes": "This edge records complex membership and expression, not a proven reaction direction; the source explicitly leaves central aspects of cable-bacterium sulfur metabolism unresolved."
+                "snippet": "The Dsr pathway genes dsrAB, dsrTMK, dsrN were expressed",
+                "notes": "Figure 5A reports transcripts mapped to the E. aureum reference used in that analysis. The proteomics comparison in Figure 5C concerns a different organism. The GS protein evidence comes from a separate study."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.1903514116",
+                "snippet": "bisulfite reductase DsrAB",
+                "notes": "The 2019 study labels the two detected subunits in Figure 2 and depicts the complex in the model in Figure 3. Neither detection nor transcript abundance determines reaction direction."
               }
             ],
             "predicate_id": "biolink:part_of"
           },
           {
             "subject": "sulfur_oxidation_pathway",
-            "predicate": "supports",
+            "predicate": "associated with",
             "object": "electrogenic_sulfur_oxidation",
-            "description": "The Dsr-Apr-Qmo-Sqr-Psr/Phs pathway supports sulfide oxidation metabolism.",
+            "description": "The gene repertoire is associated with electrogenic sulfide oxidation. Its precise contribution remains under investigation.",
             "evidence": [
               {
                 "reference": "DOI:10.1186/s12864-024-10594-7",
-                "notes": "Comparative genomics predicts sulfur oxidation through a Dsr-Apr-Qmo-Sqr-Psr/Phs pathway with DsrMKJOPG across closed genomes."
+                "snippet": "suggests that sulphur oxidation is based on a Dsr-Apr-Qmo-Sqr-Psr/Phs pathway",
+                "notes": "The 2024 genome comparison proposes a pathway from gene content. The authors did not measure reaction direction."
+              },
+              {
+                "reference": "DOI:10.1186/s12864-026-12675-1",
+                "snippet": "disproportionation through the Dsr pathway",
+                "notes": "Figures 6 and 7 contrast the earlier reversal model with a cycle in which DsrAB acts reductively. The proposals share the net sulfide oxidation endpoint but differ in the role of DsrAB."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "long_distance_electron_transport",
+            "predicate": "confers",
+            "object": "cable_bacteria_trait",
+            "description": "Electron transfer between distant cells supplies the defining capacity of cable bacteria metabolism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.syapm.2016.05.006",
+                "snippet": "conduct electric currents over centimeter-scale distances",
+                "notes": "The group-level description gives the scale of the phenotype. Measurements on living filaments establish continuity dependence, and separate electrode experiments establish centimeter-scale conduction."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          },
+          {
+            "subject": "long_distance_electron_transport",
+            "predicate": "part of",
+            "object": "electrogenic_sulfur_oxidation",
+            "description": "Longitudinal electron transfer couples the two spatially separated half-reactions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41396-020-0607-5",
+                "snippet": "oxidize sulfide with oxygen or nitrate by transferring electrons",
+                "notes": "The freshwater sediment study describes coupling through long-distance electron transport. Its experimental sulfate budget concerns a microbial community."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
           }
         ]
       }
@@ -149019,6 +149102,13 @@
         "curator": "claude",
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:A0A521G566 (24 -> 25 on dsrab_complex), UniProtKB:A0A521G5H7 (24 -> 25 on dsrab_complex).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T16:23:19Z",
+        "curator": "codex",
+        "action": "REVISE_CABLE_BACTERIA_ELECTRON_TRANSPORT",
+        "changes": "Correct the sulfur donor, reassess the evidence for the fibers and distinguish living filaments from isolated material. Trace two sulfur enzyme subunits to the freshwater strain. Recheck both examples and verify twenty-seven excerpt occurrences.",
         "llm_assisted": true
       }
     ]
@@ -199571,10 +199661,12 @@
         "discussion_id": "coenobium-formation-development-and-mechanism",
         "prompt": "Resolve organism-specific colony development before graphing.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "rationale": "Fixed cell complement describes an individual colony, not one invariant count across taxa or conditions. Reproduction can form new daughter colonies. Harvey's extant comparisons include motile forms and Volvox germ-soma differentiation; Chung's introductory little-or-no-specialization formulation is not imposed universally. Neither a sheet shape, common wall, power-of-two count, lack of flagella nor grazer induction defines the class. Defer a causal graph pending perturbation and accession-level evidence: Cardon's observed Golgi localization and cell rotation do not demonstrate causal necessity for coenobium formation. Gene possession alone does not establish this phenotype.",
         "posed_by": "codex",
-        "posed_date": "2026-10-07"
+        "posed_date": "2026-10-07",
+        "resolved_date": "2026-12-16",
+        "resolution_note": "The Volvox graph links an early perturbation to contact and cleavage phenotypes and separates their contribution to colony organization from subsequent growth. The active splice form and the basis of the precise division count remain open. The sheet-forming example retains its original scope."
       }
     ],
     "curation_history": [
@@ -199584,6 +199676,178 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added coenobium formation with three DOI-backed snippets, a qualified Enallax costatus example and developmental scope boundaries. Ignored-and-hidden searches and structured METPO review found no exact record. Reserved METPO:1060800 in v531; existing records unchanged.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T16:23:18Z",
+        "curator": "codex",
+        "action": "ADD_VOLVOX_COENOBIUM_MECHANISM",
+        "changes": "Connect Algal-CAM perturbation to embryonic cell contacts and division. Separate the initial cell complement from later expansion of the extracellular matrix. Verify eleven excerpt occurrences and the boundary of the reference protein match.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "volvocine_cleavage_and_growth",
+        "title": "How cleavage sets the cell complement of a Volvox spheroid",
+        "description": "Early cell contacts and divisions organize a clonal spheroid in asexual Volvox carteri. Somatic cells and the surrounding matrix enlarge after cleavage establishes the adult complement.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The antibody perturbed contacts and division together. The two contributions from Algal-CAM reflect that single experiment. The results leave open how contact affects cell number and whether another effect of antibody binding altered cleavage. Treated embryos could still form smaller colonies. Later interference with inversion is a separate phenotype. The cell complement belongs to one generation and can vary across colonies. The Enallax example illustrates a different form of the trait.",
+        "nodes": [
+          {
+            "node_id": "algal_contact_protein",
+            "label": "algal cell adhesion molecule Algal-CAM",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The early embryo displays this antigen at contacts between dividing cells. Several transcripts arise from the same locus.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This node represents the Algal-CAM products collectively. A general adhesion function would describe an activity. The organism-specific protein example identifies the locus and leaves the relevant splice form open.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:D8UI59",
+                "protein_label": "Cell adhesion molecule, algal-CAM, splicing variant 1",
+                "taxon_id": "NCBITaxon:3068",
+                "taxon_label": "Volvox carteri f. nagariensis",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 31,
+                "sequence_version": 1,
+                "proteome_id": "UP000001058",
+                "role": "This predicted product of cam1 in the Eve reference proteome illustrates the locus. Its sequence matches the first 217 residues of the HK10 translation CAA56621.1, the extent reported for variant 1. The antibody experiment does not identify the active splice form.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1002/j.1460-2075.1994.tb06741.x",
+                    "snippet": "the antigen (Algal-CAM) at cell contact sites",
+                    "notes": "Huber and Sumper (1994), abstract, Figures 3, 5, 6, 8 and 9A and page 4217. The paper links the antigen to X80416, describes the early transcript and gives its coding boundary. The two longer reference products differ from the published translation at the C terminus."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "embryonic_cell_contacts",
+            "label": "cell-cell adhesion",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0098609",
+            "description": "Contact between the four early daughter cells helps keep them together as a developing unit."
+          },
+          {
+            "node_id": "gonidial_cleavage",
+            "label": "cell division",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0051301",
+            "description": "Repeated cleavage of one asexual reproductive cell, the gonidium, produces the cells of one offspring spheroid."
+          },
+          {
+            "node_id": "somatic_cell_enlargement",
+            "label": "cell growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0016049",
+            "description": "Somatic cells enlarge during maturation. The extracellular matrix around them expands as well."
+          },
+          {
+            "node_id": "established_spheroid_complement",
+            "label": "clonal spheroid growing with its original set of cells",
+            "node_type": "STATE",
+            "description": "Cleavage establishes the somatic and reproductive cells of one spheroid. Later growth enlarges its cells and matrix. Subsequent reproductive divisions build new spheroids."
+          },
+          {
+            "node_id": "coenobium_formation_trait",
+            "label": "coenobium formation",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000655",
+            "description": "A developing colony establishes its own cell complement before subsequent enlargement."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "algal_contact_protein",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "embryonic_cell_contacts",
+            "description": "Algal-CAM contributes to maintaining contacts during early cleavage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/j.1460-2075.1994.tb06741.x",
+                "snippet": "interfere with cell-cell contacts",
+                "notes": "Huber and Sumper (1994), Figure 1A to C and Figure 6. The monoclonal antibody disrupted early contacts. Its Fab fragments failed to do so. Antigen localization at contact sites supports the assignment."
+              }
+            ]
+          },
+          {
+            "subject": "algal_contact_protein",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "gonidial_cleavage",
+            "description": "The early perturbation implicates Algal-CAM in the normal progression of cleavage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/j.1460-2075.1994.tb06741.x",
+                "snippet": "number of following cell divisions is reduced",
+                "notes": "Huber and Sumper (1994), Figure 1D to F and accompanying text on pages 4213 and 4214. Division continued, but the offspring had fewer somatic and reproductive cells. The experiment cannot isolate the effect of altered adhesion from other effects of antibody binding."
+              }
+            ]
+          },
+          {
+            "subject": "embryonic_cell_contacts",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "established_spheroid_complement",
+            "description": "Contacts hold the early clone together as a coherent group.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/j.1460-2075.1994.tb06741.x",
+                "snippet": "a hole between the cells",
+                "notes": "Huber and Sumper (1994), abstract and Figure 1A to C. The gap in the perturbed embryo supports a local role in early organization. This observation does not establish attachment by the same molecule in the mature colony."
+              }
+            ]
+          },
+          {
+            "subject": "gonidial_cleavage",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "established_spheroid_complement",
+            "description": "Cleavage generates the somatic and reproductive cells that the spheroid will have as an adult.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s12915-017-0450-y",
+                "snippet": "The fully cleaved embryo contains all of the cells of both types that will be present in an adult",
+                "notes": "Klein et al. (2017), Figure 1a caption. The life-cycle account places specification of the adult complement before inversion and expansion. The expression profiling experiment itself did not test cell number."
+              }
+            ]
+          },
+          {
+            "subject": "somatic_cell_enlargement",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "established_spheroid_complement",
+            "description": "The existing somatic cells enlarge as the spheroid matures.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2425759122",
+                "snippet": "Somatic cell areas double from I to II",
+                "notes": "von der Heyde et al. (2025), Figure 8A2 and supplementary Table S3. The authors round this change. The means of 26.37 and 47.85 square micrometres imply about 81 percent growth. The comparison uses different spheroids. Table S2 assumes a fixed count in a volume model."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.2425759122",
+                "snippet": "after all cell divisions and the process of embryonic inversion are completed",
+                "notes": "von der Heyde et al. (2025), Introduction. Matrix deposition begins after cleavage and inversion. The matrix accounts for much of the increase in spheroid size."
+              }
+            ]
+          },
+          {
+            "subject": "established_spheroid_complement",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "coenobium_formation_trait",
+            "description": "Growth of a clonal colony after its own cell complement is established satisfies the coenobium criterion.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1098/rspb.2023.1882",
+                "snippet": "constituent cells can grow by expansion or change shape, but they cannot multiply further",
+                "notes": "Harvey (2023), comparison with extant taxa. This criterion applies to a single colony. The next reproductive cycle can generate daughter colonies."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -217619,10 +217883,12 @@
         "discussion_id": "palmelloid-formation-mechanism-scope",
         "prompt": "Resolve organism-specific cell-release mechanisms before graphing.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "rationale": "A causal graph is deferred pending organism-specific perturbation and protein accession review. The 2023 proteome associations and proposed photoprotection do not establish that particular proteins cause palmelloid formation or that palmelloids are necessary for all high-light tolerance. Gene possession alone does not establish the phenotype. Do not transfer a cell-release mechanism to the extracellular-adhesion form. Four-to-sixteen cells, stress induction, loss of flagella, photoprotection and a particular cytokinesis or wall-remodelling defect are not universal requirements. For the wall-retained form, distinguish sustained enclosure from an ordinary division stage using organism-specific time courses; no universal persistence cutoff is asserted.",
         "posed_by": "codex",
-        "posed_date": "2026-10-07"
+        "posed_date": "2026-10-07",
+        "resolved_date": "2026-12-16",
+        "resolution_note": "The IFT88 example now connects impaired flagellar development to persistent daughter retention in Chlamydomonas reinhardtii. The time course distinguishes failed hatching from ordinary enclosure. The adhesive form and the provenance of CC-4414 remain separate questions."
       },
       {
         "discussion_id": "palmelloid-formation-cc4414-provenance",
@@ -217648,6 +217914,174 @@
         "action": "CORRECTED_DEFINITION_SCOPE",
         "changes": "Addressed issue #1767: the unqualified palmelloid label was narrower than documented usage. Added DOI:10.1038/s41598-019-39558-8 and its verified snippet, broadened the definition to include extracellular-material adhesion, and retained source-specific scope and mechanism distinctions. Canonical example unchanged.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T16:23:18Z",
+        "curator": "codex",
+        "action": "ADD_ALGAL_DAUGHTER_RELEASE_MECHANISM",
+        "changes": "Connect flagellar assembly to protease delivery, mother wall breakdown and daughter release in Chlamydomonas reinhardtii. Keep adhesion and high-light protection separate. Verify twelve excerpt occurrences.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "flagellar_release_and_palmelloid_retention",
+        "title": "How impaired daughter release produces wall-retained palmelloids",
+        "description": "In Chlamydomonas reinhardtii, IFT88 supports flagellar assembly and the release of protease-bearing vesicles. When daughters fail to digest the mother wall, they can remain enclosed in a nonmotile group.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The graph follows the normal release pathway through its inhibitory effect on retention. Loss of IFT88 interrupts this pathway. Separate experiments tested flagellar assembly and extracellular rescue of hatching. A normal pre-release sporangium is transient. This route does not explain adhesion by extracellular material, require loss of flagella in all palmelloids or establish a protective function under stress. The Antarctic example illustrates the morphology in another species.",
+        "nodes": [
+          {
+            "node_id": "algal_ift88_subunit",
+            "label": "intraflagellar transport subunit IFT88",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "IFT88 is a component of the transport particles needed to build eukaryotic flagella.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The whole transport complex and its activity are different entities from this individual subunit. The protein example supplies the organism-specific accession. PDB 8BD7 entity 1 names the subunit and its sequence matches A8JCJ2.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A8JCJ2",
+                "protein_label": "Uncharacterized protein",
+                "taxon_id": "NCBITaxon:3055",
+                "taxon_label": "Chlamydomonas reinhardtii",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 98,
+                "sequence_version": 1,
+                "role": "IFT88 is a particle subunit needed for normal flagellar assembly. Its loss leaves daughters unable to use the usual flagellar route of wall digestion. The reference protein matches 781 of 782 residues in the historical sequence Q9FPW0. A8JCJ2 has proline at position 325 where the clone has serine. The hatching experiment concerns loss of function.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1083/jcb.151.3.709",
+                    "snippet": "the IFT88 subunit of the IFT particle",
+                    "notes": "Pazour et al. (2000), abstract, cloning Results and Figure 1. The investigators linked two peptides to the algal coding sequence AF298884. Both peptides match only A8JCJ2 in the reference proteome. Cheng et al. (2017), DOI:10.1186/s13007-017-0183-5, Table 1 identifies Cre07.g335750 as IFT88. The independent flagellar proteomics assignment appears in Reck et al. (2016), DOI:10.1091/mbc.E16-03-0191, Table 2."
+                  }
+                ],
+                "proteome_id": "UP000006906"
+              }
+            ]
+          },
+          {
+            "node_id": "daughter_cilium_assembly",
+            "label": "cilium assembly",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0060271",
+            "description": "The flagella of Chlamydomonas are cilia. Daughter cells normally assemble them before escaping the mother wall."
+          },
+          {
+            "node_id": "ciliary_ectosome_budding",
+            "label": "vesicle budding from membrane",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0006900",
+            "description": "Vesicles called ectosomes bud from the flagellar membrane into the space enclosed by the mother wall. They carry a wall-digesting protease."
+          },
+          {
+            "node_id": "mother_wall_disassembly",
+            "label": "cell wall disassembly",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0044277",
+            "description": "Breakdown of the maternal wall allows the daughter cells to emerge."
+          },
+          {
+            "node_id": "persistent_daughter_enclosure",
+            "label": "persistent retention of daughter cells within the mother wall",
+            "node_type": "STATE",
+            "description": "The daughter cells remain enclosed together beyond the usual time of release. In the flagella-deficient mutant the group is nonmotile."
+          },
+          {
+            "node_id": "palmelloid_formation_trait",
+            "label": "palmelloid formation",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000654",
+            "description": "The wall-retained form consists of a nonmotile group of daughter cells."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "algal_ift88_subunit",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "daughter_cilium_assembly",
+            "description": "IFT88 supports assembly of full-length flagella in this alga.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1083/jcb.151.3.709",
+                "snippet": "the IFT88 protein is required for flagellar assembly",
+                "notes": "Pazour et al. (2000), algal Results, Figures 2 to 5 and Discussion. In V79, three independent genomic clones restored flagella and swimming. In the segregants, normal assembly tracked the presence of a wild-type copy."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.151.3.709",
+                "snippet": "the flagella did not extend beyond the transition zone",
+                "notes": "Pazour et al. (2000), Results around Figure 3. Electron microscopy resolved short stubs in ift88-1. The authors observed similar growth rates in mutant and wild type."
+              }
+            ]
+          },
+          {
+            "subject": "daughter_cilium_assembly",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "ciliary_ectosome_budding",
+            "description": "A developed flagellum provides the membrane from which the daughter cell sheds protease-bearing ectosomes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2013.04.019",
+                "snippet": "ectosomes that bud directly from the flagellar membrane",
+                "notes": "Wood et al. (2013), Discussion and Figures 2 and 3. The authors localized vesicles and vegetative lytic enzyme in the sporangium. This step concerns a specific route for releasing cargo."
+              },
+              {
+                "reference": "DOI:10.1093/pcp/pcp016",
+                "snippet": "localized to the flagella of the daughter cells",
+                "notes": "Kubo et al. (2009), abstract. Localization of sporangin before hatching supports the site of release. The localization experiment alone does not establish vesicle transport."
+              }
+            ]
+          },
+          {
+            "subject": "ciliary_ectosome_budding",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "mother_wall_disassembly",
+            "description": "Ectosomes deliver active protease to the mother wall, promoting its breakdown.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2013.04.019",
+                "snippet": "the ectosome-associated protease digests the mother cell wall",
+                "notes": "Wood et al. (2013), Figure 1 caption, imaging and activity results. The investigators tested intact ectosomes carrying enzyme. The experiment does not distinguish the effects of all cargo components."
+              }
+            ]
+          },
+          {
+            "subject": "mother_wall_disassembly",
+            "predicate": "negatively regulates",
+            "predicate_id": "RO:0002212",
+            "object": "persistent_daughter_enclosure",
+            "description": "Digestion of the mother wall normally prevents persistent enclosure after division.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2013.04.019",
+                "snippet": "cells accumulated as sporangia that could not hatch",
+                "notes": "Wood et al. (2013), experimental procedures and Figure 4D. In the flagella-deficient ift88 recipient, isolated ectosomes induced hatching within about 30 minutes. The matched supernatant failed to release daughters during two hours. This rescue supplied extracellular material and did not repair the flagella."
+              }
+            ]
+          },
+          {
+            "subject": "persistent_daughter_enclosure",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "palmelloid_formation_trait",
+            "description": "Persistent enclosure of nonmotile daughters produces the wall-retained form of a palmelloid.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41598-019-39558-8",
+                "snippet": "daughter cells to escape the mother cell wall",
+                "notes": "Herron et al. (2019), Discussion. The authors identify failure of this escape as one use of the term palmelloid. This comparison supplies terminology only."
+              },
+              {
+                "reference": "DOI:10.3390/cells7070079",
+                "snippet": "remain enclosed in the mother cell wall, resulting in palmelloid growth",
+                "notes": "Wingfield and Lechtreck (2018), review of Chlamydomonas basal bodies, passage on daughter release. This establishes the usage for flagellar mutants. The genetic and rescue observations come from the primary papers."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -233916,6 +234350,13 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (osmotic-tolerance-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T16:23:18Z",
+        "curator": "codex",
+        "action": "ADD_YEAST_OSMOTIC_TOLERANCE_MECHANISM",
+        "changes": "Separate sustained growth from acute recovery in yeast. Document the NCYC 87 inhibitory endpoint and identify 110spc4 as the bacterial comparator in the independent sorbitol experiment. Verify twelve excerpt occurrences.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "DOI:10.1128/mBio.00390-21",
@@ -233923,7 +234364,7 @@
       {
         "reference": "DOI:10.1128/mBio.00390-21",
         "snippet": "tolerance against hyperosmotic conditions (400\u2009mM sorbitol)",
-        "notes": "Ledermann et al. assayed Bradyrhizobium diazoefficiens USDA 110 against 400 mM sorbitol as the hyperosmotic nonionic condition and contrasted it with NaCl, MgCl2, and MgSO4 ionic stresses."
+        "notes": "Ledermann et al. (2021), Results and Figure 2. The wild-type comparator in this spot assay was Bradyrhizobium diazoefficiens 110spc4. The authors compared growth under sorbitol stress with growth under ionic stress. On sorbitol, the strain with a combined deletion of otsC, otsB and otsA showed less growth than the wild type. This assay does not identify the effect of any one of those genes in isolation."
       }
     ],
     "discussions": [
@@ -233931,9 +234372,9 @@
         "discussion_id": "osmotic-tolerance-causal-graph-source-gap",
         "prompt": "Add a second independent primary literature snippet covering compatible-solute uptake/synthesis (e.g. glycine betaine, trehalose, proline) and osmosensory regulation plus a canonical example before constructing causal_graphs.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#yeast_glycerol_and_glucose_stress"
         ],
         "rationale": "The current record carries a single 49-character snippet ('tolerance against hyperosmotic conditions (400 mM sorbitol)' in DOI:10.1128/mBio.00390-21) without a second mechanistic quote or canonical example.",
         "posed_by": "claude",
@@ -233944,6 +234385,197 @@
             "supports": "PARTIAL",
             "snippet": "tolerance against hyperosmotic conditions (400\u2009mM sorbitol)",
             "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+          }
+        ],
+        "resolved_date": "2026-12-16",
+        "resolution_note": "The yeast studies now connect osmotic regulation and glycerol synthesis to growth under nonionic stress. The individual glucose result for NCYC 87 provides a separate example. The bacterial assays remain evidence for the trait, with the comparator corrected to 110spc4."
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:4932",
+        "taxon_label": "Saccharomyces cerevisiae",
+        "reference": "DOI:10.3389/fmicb.2018.03238",
+        "note": "Stratford et al. (2019), supplementary Table S1, pages 1 and 9. The NCYC 87 distillery strain was tested in YEPD at pH 4 and 25 \u00b0C. Glucose prevented detectable growth at 3.2 M, where water activity was 0.897. This was the lowest inhibitory concentration tested. Table S1 gives two weeks and the main MIC Methods give 28 days. The NCYC catalogue identifies the strain at https://www.ncyc.co.uk/catalogue/saccharomyces-cerevisiae-87. Figure 6 tests GPD1 in a separate laboratory background."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "yeast_glycerol_and_glucose_stress",
+        "title": "Glycerol synthesis and growth under sustained glucose stress",
+        "description": "In Saccharomyces cerevisiae, osmotic stress increases Gpd1 activity. The enzyme contributes to glycerol synthesis and helps cells form colonies under high glucose.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The graph links enzyme and regulatory experiments to a separate growth comparison in BY4741. Intracellular glycerol was not measured in the high-glucose plates. Acute viability, ionic toxicity and other targets of osmotic signaling can differ. The bacterial sorbitol assay supplies independent evidence for the trait and does not test this yeast pathway.",
+        "nodes": [
+          {
+            "node_id": "high_external_glucose",
+            "label": "high extracellular glucose concentration",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "In yeast medium, concentrated glucose lowers water activity while also supplying a metabolizable carbon source."
+          },
+          {
+            "node_id": "osmotic_response",
+            "label": "hyperosmotic response",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0006972",
+            "description": "Yeast adjusts enzyme expression and activity when external solute concentration rises."
+          },
+          {
+            "node_id": "gpd1_enzyme",
+            "label": "cytosolic NAD-dependent glycerol-3-phosphate dehydrogenase 1",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The stress-responsive isoenzyme contributes to the supply of glycerol 3-phosphate.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A shared dehydrogenase domain would not distinguish the osmotic role of Gpd1 from the distinct regulation of Gpd2. The molecular activity and taxon-specific sequence are represented separately.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q00055",
+                "protein_label": "Glycerol-3-phosphate dehydrogenase [NAD(+)] 1",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 229,
+                "sequence_version": 4,
+                "proteome_id": "UP000002311",
+                "role": "S288c reference for the GPD1 product. The same locus identifier, YDL022W, appears in the BY4741 deletion study. The accession identifies the enzyme and does not establish the exact sequence in BY4741 or NCYC 87.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                    "snippet": "the NADH-dependent cytosolic glycerol-3-phosphate dehydrogenase",
+                    "notes": "Albertyn et al. (1994), abstract. The authors identify the cloned gene as GPD1. UniProt cites this paper for the reaction and induction."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "gpd_activity",
+            "label": "glycerol-3-phosphate dehydrogenase (NAD+) activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0141152",
+            "description": "In the biosynthetic direction the enzyme uses NADH to reduce dihydroxyacetone phosphate to glycerol 3-phosphate."
+          },
+          {
+            "node_id": "glycerol_synthesis",
+            "label": "glycerol biosynthetic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0006114",
+            "description": "Further processing of glycerol 3-phosphate yields glycerol, which can accumulate inside yeast cells as a compatible solute."
+          },
+          {
+            "node_id": "growth_high_glucose",
+            "label": "colony growth under sustained glucose stress",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Individual yeast cells give rise to visible colonies during prolonged exposure to high glucose on agar. The fraction doing so varies with concentration."
+          },
+          {
+            "node_id": "osmotic_tolerance_trait",
+            "label": "osmotic tolerance",
+            "node_type": "TRAIT",
+            "grounding": "METPO:1007073",
+            "description": "The ability to grow under elevated osmotic pressure from a solute other than NaCl."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "high_external_glucose",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "osmotic_response",
+            "description": "Increasing glucose lowers water availability and challenges the osmotic balance of yeast cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2018.03238",
+                "snippet": "3 M glucose gave Aw 0.906",
+                "notes": "Stratford et al. (2019), salt and sugar comparison. This water activity measurement describes the medium. The investigators also observed cross-protection after prior exposure."
+              },
+              {
+                "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                "snippet": "an increase in osmolarity of the growth medium",
+                "notes": "Albertyn et al. (1994), abstract. The stress response includes increased production and intracellular retention of glycerol."
+              }
+            ]
+          },
+          {
+            "subject": "osmotic_response",
+            "predicate": "positively regulates",
+            "predicate_id": "RO:0002213",
+            "object": "gpd_activity",
+            "description": "Osmotic stress increases dehydrogenase activity through rapid activation of Gpd1 and increased expression.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/MCB.00897-12",
+                "snippet": "dephosphorylation and activation of Gpd1",
+                "notes": "Lee et al. (2012), abstract. Dephosphorylation works together with transcriptional induction. The authors link the combined effects to sustained growth."
+              },
+              {
+                "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                "snippet": "regulated through the HOG pathway",
+                "notes": "Albertyn et al. (1994), abstract. Loss of Hog1 impaired the increase in activity and transcript abundance. The mutant retained some capacity to raise glycerol levels."
+              }
+            ]
+          },
+          {
+            "subject": "gpd1_enzyme",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "gpd_activity",
+            "description": "Gpd1 supplies this dehydrogenase activity during osmotic stress.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/MCB.00897-12",
+                "snippet": "two homologous glycerol-3-phosphate dehydrogenases, Gpd1 and Gpd2",
+                "notes": "Lee et al. (2012), abstract. The authors distinguish the activation of Gpd1 during osmotic shock from regulation of Gpd2 under nutrient limitation."
+              }
+            ]
+          },
+          {
+            "subject": "gpd_activity",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "glycerol_synthesis",
+            "description": "The dehydrogenase reaction supplies a phosphorylated intermediate in glycerol synthesis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                "snippet": "gpd1 delta mutants produced very little glycerol",
+                "notes": "Albertyn et al. (1994), abstract. The mutants were osmosensitive. A subsequent phosphatase step releases free glycerol."
+              }
+            ]
+          },
+          {
+            "subject": "glycerol_synthesis",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "growth_high_glucose",
+            "description": "Gpd1-dependent glycerol production helps a fraction of yeast cells continue growing under sustained glucose stress.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2018.03238",
+                "snippet": "heteroresistance to salt or glucose was largely eliminated by deletion of GPD1",
+                "notes": "Stratford et al. (2019), Figure 6A, right. At high glucose the fraction forming colonies over 28 days fell sharply in the deletion strain. Figure 7B measures recovery after three hours in broth. Table S2 measured glycerol in a salt series, leaving the concentration inside glucose-exposed cells unresolved."
+              },
+              {
+                "reference": "DOI:10.1128/MCB.00897-12",
+                "snippet": "enabling long-term growth at high osmolarity",
+                "notes": "Lee et al. (2012), abstract. This is supporting evidence for osmotic adaptation. The glucose-specific comparison comes from Figure 6A of Stratford et al."
+              }
+            ]
+          },
+          {
+            "subject": "growth_high_glucose",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "osmotic_tolerance_trait",
+            "description": "Forming colonies while water availability remains low demonstrates nonionic osmotic tolerance in the growing subpopulation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2018.03238",
+                "snippet": "growth of rare yeast subpopulations",
+                "notes": "Stratford et al. (2019), abstract and Figure 6A. The upper glucose range reveals growth by a minority of cells. The assay distinguishes growth on the stress medium from viability after transfer."
+              }
+            ]
           }
         ]
       }
@@ -249493,7 +250125,7 @@
       {
         "reference": "DOI:10.7717/peerj.17126",
         "snippet": "two strains showing defects in the lateral flagellum (VIO5 and YM4)",
-        "notes": "Abstract, PMID:38515459. This primary genomic study identifies YM4 as a laboratory strain with defective lateral flagellation. It supplies strain provenance, not a chemokinesis measurement. The Son observation must not be generalized to unperturbed Vibrio alginolyticus. Canonical examples are deferred pending separate verification of a natural exemplar (issue #1653)."
+        "notes": "Abstract, PMID:38515459. This primary genomic study identifies YM4 as a laboratory strain with defective lateral flagellation. It supplies strain provenance, not a chemokinesis measurement. The Son observation must not be generalized to unperturbed Vibrio alginolyticus. The separate Sp7 example rests on a different study and strain collection record."
       }
     ],
     "discussions": [
@@ -249510,10 +250142,12 @@
         "discussion_id": "chemokinesis-mechanism-grounding",
         "prompt": "Distinguish observed behavior from model ablations and molecular hypotheses.",
         "kind": "CURATION_TODO",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "rationale": "Son's computational removal of functional blocks is not a gene-knockout experiment. Gao's Na+-NQR explanation is explicitly hypothetical, with further experimental work requested. A mechanistic graph is deferred pending source-backed causal edges and eligible taxon-paired protein examples. Do not borrow the enterobacterial Che pathway from chemotaxis, infer causality from transcript changes, or use NONMECHANISTIC to bypass the protein-coverage requirement. No universal receptor is asserted.",
         "posed_by": "codex",
-        "posed_date": "2026-10-04"
+        "posed_date": "2026-10-04",
+        "resolved_date": "2026-12-16",
+        "resolution_note": "The Sp7 study now supports a bounded speed-control mechanism through genetic perturbation and restoration of the response. The sequence is tied to the source strain. The model comparisons and the separate metabolic hypothesis remain outside the graph."
       }
     ],
     "curation_history": [
@@ -249530,6 +250164,186 @@
         "action": "QUALIFY_EXPERIMENTAL_STRAIN",
         "changes": "Addressed adversarial review #1653: added primary YM4 strain provenance, removed the laboratory-mutant canonical example, and retained its uniform-serine speed response in qualified evidence. Natural canonical exemplars remain deferred.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T16:23:18Z",
+        "curator": "codex",
+        "action": "ADD_SP7_CHEMOKINESIS_MECHANISM",
+        "changes": "Distinguish speed from reversals and cell contacts. Connect the experimental response regulator with a matching reference protein. Add the strain-qualified example, clarify one earlier evidence note and verify fourteen excerpt occurrences.",
+        "llm_assisted": true
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:192",
+        "taxon_label": "Azospirillum brasilense",
+        "reference": "DOI:10.1128/JB.00310-12",
+        "note": "Bible et al. (2012), Table 1, Results and Figure 3. Free-swimming wild-type Sp7 cells accelerated transiently after an aeration change. This observation concerns speed within the suspension. It can accompany a directional response. DSMZ identifies Sp 7 as DSM 1690 and ATCC 29145, isolated from Digitaria decumbens roots in Brazil (https://www.dsmz.de/collection/catalogue/details/culture/DSM-1690). The taxon identifier denotes the species."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "sp7_swimming_speed_response",
+        "title": "Che1 control of swimming speed during a change in aeration",
+        "description": "In Azospirillum brasilense Sp7, signaling through the Che1 pathway helps free-swimming cells accelerate transiently when oxygen availability changes.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The graph explains the acceleration seen in wild-type Sp7. Some signaling mutants slow down after air removal, so the pathway influences the sign of the response and is not required for every change in speed. The measurements do not establish the intervening motor mechanism. Changes in reversal probability, clumping and directional accumulation are distinct readouts. The use of chemokinesis follows the speed-based definition in this record.",
+        "nodes": [
+          {
+            "node_id": "aeration_change",
+            "label": "change in oxygen availability",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The gas above the swimming cells changes from air to nitrogen or back to air. These are changes over time."
+          },
+          {
+            "node_id": "swimming_oxygen_response",
+            "label": "response to oxygen levels",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0070482",
+            "description": "A change in oxygen availability elicits a transient behavioral response in motile Sp7 cells."
+          },
+          {
+            "node_id": "che1_response_regulator",
+            "label": "Che1 response regulator CheY1",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "This regulator belongs to the Che1 signaling system that affects swimming speed.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The CheY-like fold and receiver domain occur in several response regulators. Neither term distinguishes the Che1 pathway member. Its sequence is identified separately in the protein example.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q8VL09",
+                "protein_label": "Response regulator",
+                "taxon_id": "NCBITaxon:192",
+                "taxon_label": "Azospirillum brasilense",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 97,
+                "sequence_version": 1,
+                "proteome_id": "UP001277471",
+                "role": "The predicted ATCC 29145 reference protein at SIM66_13410 matches all 121 residues of AAL47023.1, the cheY product in the Sp7 cluster AF450326.1. It was the only exact match among 6,410 proteins. The CheY1 assignment comes from the cluster and experimental literature. Other response regulators in this species affect different aspects of swimming.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.00310-12",
+                    "snippet": "mutant strains lacking cheA1, cheY1",
+                    "notes": "Bible et al. (2012), abstract, Table 1 and swimming assays. The study distinguishes CheY1 in Sp7 from other response regulators. The protein accession identifies the matching reference sequence."
+                  },
+                  {
+                    "reference": "DOI:10.3389/fmicb.2021.664826",
+                    "snippet": "the response regulator CheY1, both encoded within the che1 cluster",
+                    "notes": "Ganusova et al. (2021), Introduction and Figure 1A caption. The authors distinguish the Che1 and Che4 clusters and two additional regulators. The original five-gene cluster in PMID:11934495 is linked to GenBank AF450326.1. The strain is also named ATCC 29145 in Table 1 of Bible et al."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "che1_flagellar_regulation",
+            "label": "regulation of bacterial-type flagellum-dependent cell motility",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:1902021",
+            "description": "The Che1 system modulates how fast cells swim using their polar flagellum. The molecular link from CheY1 to propulsion remains uncertain."
+          },
+          {
+            "node_id": "transient_swimming_acceleration",
+            "label": "transient increase in swimming speed",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Free-swimming cells briefly move faster. This change can be measured independently of their reversal frequency or the fraction of cells in clumps."
+          },
+          {
+            "node_id": "chemokinesis_speed_trait",
+            "label": "chemokinesis",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000586",
+            "description": "Cells change their swimming speed in response to a chemical change."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "aeration_change",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "swimming_oxygen_response",
+            "description": "A change in aeration elicits a short-lived swimming response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00310-12",
+                "snippet": "upon air removal and air addition",
+                "notes": "Bible et al. (2012), Results around Figure 4. The authors observed the transient increase following either switch. The perturbation identifies an aeration response without specifying a direct oxygen sensor."
+              }
+            ]
+          },
+          {
+            "subject": "swimming_oxygen_response",
+            "predicate": "causally upstream of or within",
+            "predicate_id": "RO:0002418",
+            "object": "che1_flagellar_regulation",
+            "description": "The response to oxygen includes modulation of swimming through Che1.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00020-16",
+                "snippet": "The effect of Che1 on swimming speed",
+                "notes": "Mukherjee et al. (2016), abstract. Speed modulation enhances aerotaxis. The authors distinguish the role of Che4 in changes of direction."
+              },
+              {
+                "reference": "DOI:10.1128/JB.00310-12",
+                "snippet": "changes in the flagellar swimming velocity",
+                "notes": "Bible et al. (2012), abstract and Figure 3. The experiment measured the mean velocity of free-swimming cells separately from counts of clumps."
+              }
+            ]
+          },
+          {
+            "subject": "che1_response_regulator",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "che1_flagellar_regulation",
+            "description": "Functional CheY1 helps the Che1 system produce the normal speed response to a change in aeration.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00310-12",
+                "snippet": "CheA1 and CheY1, but not CheA1H252Q or CheY1D52N",
+                "notes": "Bible et al. (2012), Results around Figure 4. Wild-type complementation restored transient acceleration. The corresponding phosphorylation-site variants failed to restore it despite comparable expression. A relay is proposed. The assay does not measure phosphate transfer or binding to the motor."
+              }
+            ]
+          },
+          {
+            "subject": "che1_flagellar_regulation",
+            "predicate": "positively regulates",
+            "predicate_id": "RO:0002213",
+            "object": "transient_swimming_acceleration",
+            "description": "Che1 promotes a transient increase in the swimming speed of the wild type under the tested conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00189-17",
+                "snippet": "Che1 controls transient increases in swimming speed during chemotaxis",
+                "notes": "Gullett et al. (2017), abstract. The effects on cell length are distinct from changes in swimming speed."
+              },
+              {
+                "reference": "DOI:10.3389/fmicb.2021.664826",
+                "snippet": "CheY1 affects the transient increase in swimming speed",
+                "notes": "Ganusova et al. (2021), Results on motility. This passage summarizes prior swimming measurements. A smaller impact on reversals is compatible with a principal role in speed control."
+              }
+            ]
+          },
+          {
+            "subject": "transient_swimming_acceleration",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "chemokinesis_speed_trait",
+            "description": "A stimulus-dependent change in speed demonstrates the chemokinetic component of swimming, even if direction also changes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00020-16",
+                "snippet": "transiently increase swimming speed and suppress reversals",
+                "notes": "Mukherjee et al. (2016), abstract. Both responses can occur together. The speed change is the component used here."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.1602307113",
+                "snippet": "the chemokinetic speed increase was rapid",
+                "notes": "Son et al. (2016), SI Text on chemokinesis and Figure S5. This independent example illustrates the speed criterion in another bacterium. It does not identify the Che1 pathway in that organism."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -260464,6 +261278,12 @@
         "taxon_label": "Paramecium caudatum",
         "reference": "DOI:10.1242/jeb.050666",
         "note": "Wild-type cells from one-week-old boiled-hay-infusion cultures. After several hours in the observation chamber, rotation of the chamber revealed upward-curving swimming tracks (Results, Figure 2). NCBI identifier is species-level; the paper does not supply a resolved strain accession."
+      },
+      {
+        "taxon_id": "NCBITaxon:3055",
+        "taxon_label": "Chlamydomonas reinhardtii",
+        "reference": "DOI:10.2108/zs150015",
+        "note": "Kage and Mogami (2015), wild-type comparison in the scientific abstract. The authors distinguish the upward bias of swimming cells from population patterning and compare two flagellar mutants. This species example makes no assignment of a culture collection strain or natural provenance."
       }
     ],
     "discussions": [
@@ -260478,10 +261298,10 @@
       },
       {
         "discussion_id": "gravitaxis-mechanism-grounding",
-        "prompt": "Resolve exact protein anchors and a faithful physical-mechanism graph.",
+        "prompt": "Distinguish passive turning from active responses and resolve the Euglena proteins.",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "The sources provide mechanism evidence, but this first record does not yet include a graph. Nasir's CaM2 accession EU935858 resolves to UniProtKB:B5THA2, an unreviewed entry without a Proteomes cross-reference in the 2026-10-04 REST response. An exact EgPCDUF4201 name query returned no hit; this does not establish sequence absence. Resolve eligible exact examples before adding the molecular branch; a DUF4201 match alone does not demonstrate gravitaxis. For the physical branch, the current MECHANISTIC coverage audit requires a protein node and example. Do not invent a receptor or misclassify physical causation as NONMECHANISTIC to satisfy that audit.",
+        "rationale": "The Chlamydomonas graph covers the contribution of the swimming stroke. Seek matched measurements of flagellar geometry, viscous torque and gravity-relative turning in the same genetic backgrounds. The gtx mutants described in DOI:10.1093/pcp/pcg134 retain motility despite directional defects. A role for physiological signaling remains open. The Euglena CaM2 entry B5THA2 remains unreviewed without a Proteomes or PDB link in the current check. An exact EgPCDUF4201 protein match and a causal connection to the motor remain unresolved. Keep the Paramecium body-shape model separate.",
         "posed_by": "codex",
         "posed_date": "2026-10-04"
       }
@@ -260493,6 +261313,159 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added gravitaxis with two primary DOI sources, contiguous snippets and source-qualified examples at verified species taxa 3039 and 5885. Ignored-and-hidden searches found only gyrotaxis boundary mentions, not an exact record or METPO term. Reserved METPO:1053800 in proposal v461; documented process-grain and mechanism-grounding gaps without substituting a protein or asserting a universal receptor.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T16:23:17Z",
+        "curator": "codex",
+        "action": "ADD_CHLAMYDOMONAS_GRAVITAXIS_MECHANISM",
+        "changes": "Connect the I1 alpha heavy chain to inner arm assembly, waveform and directional swimming. Distinguish the stronger upward bias of slow ida1 cells from pattern formation and from proof of a gravity sensor. Verify eleven excerpts.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "chlamydomonas_flagellar_waveform_and_gravitaxis",
+        "title": "Flagellar stroke and upward swimming in Chlamydomonas",
+        "description": "The I1 dynein complex shapes the flagellar stroke. In Chlamydomonas reinhardtii, changes in that stroke can alter the strength of upward swimming.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The graph links studies of I1 assembly and motility to separate comparisons of gravity-relative swimming. Intact I1 is dispensable for upward bias, which was stronger in ida1. Neither DHC1 nor I1 is established as a gravity sensor. Physical reorientation and physiological responses can both contribute. This example does not assign the same mechanism to Euglena or Paramecium, or explain downward swimming.",
+        "nodes": [
+          {
+            "node_id": "gravitaxis_inner_arm_alpha",
+            "label": "dynein I1 alpha heavy chain",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "One of the two heavy chains of the I1 inner arm of a motile flagellum.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The dynein heavy chain family and its motor domains also occur in other axonemal proteins. They do not distinguish the I1 alpha subunit from its beta partner. The example identifies the specific chain.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q9SMH3",
+                "protein_label": "Dynein-1-alpha heavy chain, flagellar inner arm I1 complex",
+                "gene_symbol": "DHC1",
+                "taxon_id": "NCBITaxon:3055",
+                "taxon_label": "Chlamydomonas reinhardtii",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 129,
+                "sequence_version": 1,
+                "role": "The DHC1 product is the alpha heavy chain of flagellar inner arm I1. The locus also has the names PF9 and IDA1. This reference represents the intact protein. The studies do not establish that the different mutants carry the same lesion.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1091/mbc.8.4.607",
+                    "snippet": "the Dhc1 gene encodes the 1 alpha Dhc subunit",
+                    "notes": "Myster et al. (1997), scientific abstract. Immunoblotting identified the alpha heavy chain of I1. The pf9-3 strain lacks a functional copy."
+                  },
+                  {
+                    "reference": "DOI:10.1083/jcb.146.4.801",
+                    "snippet": "Mutations at the PF9/IDA1 locus",
+                    "notes": "Myster et al. (1999), Results on rescue of pf9 motility. The locus names connect the flagellar studies. The reviewed record identifies the reference sequence."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "gravitaxis_i1_assembly",
+            "label": "inner dynein arm assembly",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0036159",
+            "description": "Assembly of the I1 complex places dynein motors on the axoneme. This example concerns one type of inner arm."
+          },
+          {
+            "node_id": "gravitaxis_flagellar_beat",
+            "label": "cilium movement involved in cell motility",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0060294",
+            "description": "The flagella propel the cell. The shape of their stroke can change even when beat frequency remains close to normal."
+          },
+          {
+            "node_id": "gravitaxis_upward_swimming",
+            "label": "negative gravitaxis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0048060",
+            "description": "Swimming trajectories show an upward bias relative to gravity. The degree of bias varies with flagellar behavior."
+          },
+          {
+            "node_id": "gravitaxis_trait",
+            "label": "gravitaxis",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000584",
+            "description": "A cell can swim preferentially in a direction relative to gravity. This example covers the upward response."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "gravitaxis_inner_arm_alpha",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "gravitaxis_i1_assembly",
+            "description": "The alpha heavy chain contributes to assembly of inner arm I1. Loss of the chain disrupts the complex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1091/mbc.8.4.607",
+                "snippet": "the pf9-3 mutant fails to assemble the I1 inner arm complex",
+                "notes": "Myster et al. (1997), scientific abstract. The authors report a null mutation and an assembly defect in isolated axonemes."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.146.4.801",
+                "snippet": "the other components of the I1 complex",
+                "notes": "Myster et al. (1999), Figures 7 and 8 and Discussion. The pf9-3 comparison lacks all three lobes. G4+OA and E2+OA retain two lobes with truncated alpha chains."
+              }
+            ]
+          },
+          {
+            "subject": "gravitaxis_i1_assembly",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "gravitaxis_flagellar_beat",
+            "description": "I1 helps shape the motile stroke. Losing the complex alters the waveform and reduces forward speed.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1083/jcb.146.4.801",
+                "snippet": "an altered flagellar waveform",
+                "notes": "Myster et al. (1999), Discussion and Table II. In an outer-arm background pf9-3 swam at 72.3 compared with 150.3 micrometres per second for wild type. Beat frequencies were 60.8 and 61.1 Hz. The table tests phototaxis separately."
+              }
+            ]
+          },
+          {
+            "subject": "gravitaxis_flagellar_beat",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "gravitaxis_upward_swimming",
+            "description": "The flagellar stroke influences the strength of upward swimming. In the ida1 comparison, the abnormal waveform accompanied a stronger upward bias despite slower swimming.",
+            "evidence": [
+              {
+                "reference": "DOI:10.2108/zs150015",
+                "snippet": "ida1 showed stronger negative gravitaxis than did wild type",
+                "notes": "Kage and Mogami (2015), scientific abstract. Both ida1 and oda2 swam at less than half the wild-type speed. The oda2 cells had a normal waveform, lower beat frequency and a weak response to gravity. The experiment does not isolate waveform from every other effect of the mutations."
+              },
+              {
+                "reference": "DOI:10.1242/jeb.205989",
+                "snippet": "viscous drag of the flagella",
+                "notes": "Kage et al. (2020), scientific abstract. Experiments and simulations implicate flagellar shape in passive upward reorientation. This supports a mechanical contribution without assigning the entire mutant difference to drag."
+              }
+            ]
+          },
+          {
+            "subject": "gravitaxis_upward_swimming",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "gravitaxis_trait",
+            "description": "An upward preference during active swimming is the negative direction of gravitaxis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1242/jeb.205989",
+                "snippet": "upward orientation, and thus negative gravitaxis",
+                "notes": "Kage et al. (2020), scientific abstract. This study addresses the mechanical contribution to orientation. The swimming comparisons in Kage and Mogami establish the directional response in motile cells."
+              },
+              {
+                "reference": "DOI:10.2108/zs150015",
+                "snippet": "oda2 showed relatively weak gravitaxis",
+                "notes": "Kage and Mogami (2015), scientific abstract. The directional comparison is distinct from the reported spacing of collective bioconvection patterns."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -260544,10 +261517,10 @@
       },
       {
         "discussion_id": "gravitropism-native-mechanism-grounding",
-        "prompt": "Discriminate gravity signaling from touch and coincident development.",
+        "prompt": "How does crystal displacement influence growth on opposite sides of the sporangiophore?",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "Bending observations do not resolve a complete molecular mechanism. Vacuolization can coincide with development; touch-induced ion fluxes do not establish gravity-triggered channel activity. The 2004 abstract compares strains with and without crystals but does not identify a universal sole gravity sensor. Inspect its full text and resolve eligible taxon-paired protein accessions before adding a mechanistic graph. Do not use NONMECHANISTIC to bypass grounding requirements or transfer Chara signaling to fungi.",
+        "rationale": "The sequence match and peptide evidence identify the crystal matrix. The stage 4 mutant phenotype supports its contribution to bending. The signal connecting crystal movement to asymmetric growth remains unresolved. The threshold comparison in DOI:10.1078/0176-1617-01082 was checked at abstract level. Check the strain backgrounds and full angle curves before assigning a threshold to a particular allele. Keep touch responses, stage 1 lipid globules and coincident vacuolization distinct from the crystal evidence.",
         "posed_by": "codex",
         "posed_date": "2026-10-04"
       }
@@ -260559,6 +261532,167 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added gravitropism with two primary fungal studies, a primary direction-terminology source and exact snippets. Ignored-and-hidden novelty searches and structured OWL review found no exact record or METPO term. Reserved METPO:1055300 in v476. Kept growth distinct from locomotion and passive motion; inspected the 2013 full text and figures. Added a natural NRRL1555 exemplar tied only to the 2004 assay, and deferred unresolved mechanisms.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T16:23:18Z",
+        "curator": "codex",
+        "action": "ADD_FUNGAL_GRAVITROPISM_MECHANISM",
+        "changes": "Connect OCTIN to crystal formation and test the contribution of crystal settling to the gravitropic response. Preserve residual bending, stage differences and alternative explanations. Verify eleven excerpts.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "phycomyces_crystal_sedimentation_and_bending",
+        "title": "Vacuolar protein crystals and upward growth in Phycomyces",
+        "description": "After the sporangiophore tilts, crystals containing OCTIN products settle within the vacuole. Their presence contributes to the speed and extent of the upward bend.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This is one contribution to negative gravitropism in Phycomyces blakesleeanus. The link from settling to curvature is inferred from timing and crystal-deficient mutants that retain some bending. The two reports by Schimek and colleagues may overlap. The experiment does not establish how crystal position changes growth or exclude a contribution from buoyant lipid globules. The directional response of Chara rhizoids is a separate example of the trait.",
+        "nodes": [
+          {
+            "node_id": "octin_matrix_subunits",
+            "label": "OCTIN-derived crystal matrix proteins",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The major p14 and p55 proteins map to different parts of one octahedral crystal matrix protein precursor.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The shared sulfatase-modifying factor domain cannot identify the complete OCTIN precursor or its mature products. An electronic oxidase annotation would assert an untested catalytic role in the crystal.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A167P1Q1",
+                "protein_label": "Sulfatase-modifying factor enzyme-like domain-containing protein",
+                "taxon_id": "NCBITaxon:763407",
+                "taxon_label": "Phycomyces blakesleeanus (strain ATCC 8743b / DSM 1359 / FGSC 10004 / NBRC 33097 / NRRL 1555)",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 30,
+                "sequence_version": 1,
+                "proteome_id": "UP000077315",
+                "role": "Reference precursor of the p14 and p55 matrix proteins. The predicted entry for PHYBLDRAFT_68111 links to XP_018295118.1, the protein identified by peptides. Figure 1D places the mature N termini at W62 and T261. These positions and W326 agree with the reference sequence. The paper prints NRRL155 in Methods. The database lists NRRL 1555. The sequence represents the intact precursor and does not identify the sequenced strain as the experimental culture.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1371/journal.pbio.2004920",
+                    "snippet": "Peptides p14, p46, and p55 identified the same P. blakesleeanus protein",
+                    "notes": "Nguyen et al. (2018), Methods, OCTIN identification and phylogenetic analyses, page 8. The next parenthesis gives the RefSeq accession. The authors also mapped mature N termini by Edman degradation."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "octahedral_vacuolar_crystal",
+            "label": "vacuolar octahedral protein crystal",
+            "node_type": "ORGANELLE",
+            "description": "A protein inclusion in the sporangiophore vacuole. Crystals can occur singly or in clusters."
+          },
+          {
+            "node_id": "sporangiophore_tilt",
+            "label": "tilt of the growing sporangiophore",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "Reorientation changes which side of the vacuole lies below the other in the gravitational field."
+          },
+          {
+            "node_id": "vacuolar_crystal_settling",
+            "label": "sedimentation of vacuolar protein crystals",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Gravity moves the crystals toward the lower side of the vacuole after a tilt."
+          },
+          {
+            "node_id": "sporangiophore_gravity_response",
+            "label": "cellular response to gravity",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0071258",
+            "description": "In this single growing cell the response is upward curvature of the sporangiophore after displacement from vertical."
+          },
+          {
+            "node_id": "gravitropism_trait",
+            "label": "gravitropism",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000599",
+            "description": "Growth reorients relative to gravity. Phycomyces exemplifies the negative direction."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "octin_matrix_subunits",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "octahedral_vacuolar_crystal",
+            "description": "The processed OCTIN products form part of the crystal matrix.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pbio.2004920",
+                "snippet": "two OCTIN-derived proteins as primary components",
+                "notes": "Nguyen et al. (2018), Results and Figure 1A\u2013D. Mass spectrometry and mature termini support processing. The crystal-deficient C2 strain carries a premature stop at W326. Figure 3 shows loss of crystal integrity under reducing conditions."
+              }
+            ]
+          },
+          {
+            "subject": "octahedral_vacuolar_crystal",
+            "predicate": "participates in",
+            "predicate_id": "biolink:participates_in",
+            "object": "vacuolar_crystal_settling",
+            "description": "Clusters move within the vacuole over the first minutes after reorientation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s004250050662",
+                "snippet": "crystal clusters sedimented in approximately 50-200 s",
+                "notes": "Schimek et al. (1999), Planta abstract. The authors report movement from the upper to the lower side after a right-angle change."
+              }
+            ]
+          },
+          {
+            "subject": "sporangiophore_tilt",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "vacuolar_crystal_settling",
+            "description": "Tilting the sporangiophore causes the crystals to settle toward the new lower face of its vacuole.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/s0273-1177(99)00400-7",
+                "snippet": "In tilted or horizontally placed sporangiophores, the crystals sediment",
+                "notes": "Schimek et al. (1999), Advances in Space Research abstract. Sedimentation finishes within the delay preceding curvature."
+              }
+            ]
+          },
+          {
+            "subject": "vacuolar_crystal_settling",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "sporangiophore_gravity_response",
+            "description": "The timing of settling and the impaired bending of crystal-deficient strains support a contribution of crystal displacement to the upward growth response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/s0273-1177(99)00400-7",
+                "snippet": "a smaller maximal bending angle and a reduced gravitropic bending rate",
+                "notes": "Schimek et al. (1999), Advances in Space Research abstract. The comparison removes crystals as well as their motion. It cannot resolve the intervening signal."
+              },
+              {
+                "reference": "DOI:10.1078/0176-1617-01082",
+                "snippet": "C2 carAgeo-3 (without crystals)",
+                "notes": "Clinostat centrifuge study (2004), scientific abstract. The polar-angle threshold was higher in C2 than in either C171 or wild type. These strains differ in background. The aiming-error angle is a separate readout."
+              }
+            ]
+          },
+          {
+            "subject": "sporangiophore_gravity_response",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "gravitropism_trait",
+            "description": "The upward bend of the growing sporangiophore restores a more vertical direction of growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s004250050662",
+                "snippet": "the crystal-lacking mutants bent maximally 40 degrees-50 degrees upward",
+                "notes": "Schimek et al. (1999), Planta abstract. Horizontal wild-type sporangiophores reached vertical. Three stage 4 mutants retained a partial response. The paper discusses buoyant lipid globules separately in stage 1."
+              },
+              {
+                "reference": "DOI:10.4161/cib.22291",
+                "snippet": "sporangiophore displayed bending growth in tilted position",
+                "notes": "Figure 1 caption. The apex of an intact stage I sporangiophore bent after a 45-degree tilt. The wild-type strain was unnamed. The observation links reorientation to growth in a distinct developmental stage."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -292163,8 +293297,8 @@
       },
       {
         "reference": "DOI:10.1038/s41598-020-79887-7",
-        "snippet": "they concentrate in the region of low viscosity or maintain a uniform concentration profile, depending on the viscosity ratio between the two regions.",
-        "notes": "Abstract, exact-matched at Europe PMC (PMID:33432106). PMC7801662 full text, Fig. 5 and supplement Figs. S1-S3 were inspected. Wild-type Chlamydomonas reinhardtii showed net redistribution toward lower viscosity in some tested conditions but not others. Short-flagella results are not substituted for the wild type. Measurements followed pump stoppage; optical filtering limited phototactic bias. Interface reorientation, speed and angular diffusion jointly affect transport; a uniform profile is not positive evidence of net migration. The confined sharp-interface experiment does not directly validate an unconfined slowly varying gradient model. Strain accession provenance remains unresolved."
+        "snippet": "they concentrate in the region of low viscosity",
+        "notes": "Coppola and Kantsler (2021), abstract and full text, Figure 5 and supplementary Figures S1 to S3. Wild-type cells accumulated on the less viscous side at some ratios and remained uniformly distributed at others. The measurements followed pump stoppage with optical filtering to limit phototaxis. The study separates wild type from short-flagella cells. It does not identify a strain accession or validate a slowly varying, unconfined gradient model."
       },
       {
         "reference": "DOI:10.1103/physrevlett.120.208002",
@@ -292184,10 +293318,10 @@
       },
       {
         "discussion_id": "viscotaxis-canonical-provenance-and-mechanisms",
-        "prompt": "Resolve natural strain identities and distinguish models from mechanisms.",
+        "prompt": "Identify the experimental strains and test how stroke changes affect turning and migration.",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "Reconcile the historical Leptospira B16 designation with current taxonomy before adding a canonical example; do not infer modern L. interrogans membership from the article title. The algae study distinguishes wild-type and short-flagella cells, but strain accessions and natural provenance have not been established in this curation. Keep their observations separate and resolve NCBI identity before adding examples. Inspect remaining full texts and separate proposed shape-dependent hydrodynamics from measured reorientation or redistribution. No universal receptor or protein-resolved causal pathway follows from these sources; taxon-paired accessions and direct evidence are needed before adding molecular edges. A NONMECHANISTIC graph must not bypass those requirements.",
+        "rationale": "Reconcile the historical Leptospira B16 designation before making a modern taxon assignment. For Chlamydomonas, the species is resolved but the exact wild-type and short-flagella cultures remain open. Seek matched measurements of waveform, incidence, turning, diffusion and net flux in genetically defined cells. The current studies establish a contribution of the flagellar apparatus to propulsion and suggest that scattering contributes to redistribution. They leave the effect of a specific dynein perturbation on viscotaxis untested.",
         "posed_by": "codex",
         "posed_date": "2026-10-04"
       }
@@ -292199,6 +293333,190 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added viscotaxis with three primary DOI citations and exact abstract snippets. Ignored-and-hidden novelty searches and structured OWL review found no exact record or METPO term. Reserved METPO:1054700 in v470. Inspected the algae full text and supplementary figures to separate conditional spatial redistribution from speed changes and model interpretations. Kept positive and negative response scope, deferred historical strain taxonomy, canonical examples, external equivalents and protein-resolved mechanisms.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T16:23:18Z",
+        "curator": "codex",
+        "action": "ADD_CHLAMYDOMONAS_VISCOTAXIS_MECHANISM",
+        "changes": "Connect a flagellar contribution to propulsion with separate measurements of scattering and population flux. Retain the biphasic force response without I1, both signs of viscotaxis and uniform controls. Shorten one algal excerpt after rechecking the original. Verify thirteen excerpts.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "chlamydomonas_swimming_at_a_viscosity_boundary",
+        "title": "Swimming and turning at a viscosity boundary in Chlamydomonas",
+        "description": "The I1 dynein complex helps shape the propulsive stroke. At a sharp viscosity boundary, cells approaching from opposite sides follow different trajectories. This asymmetry can favor migration toward the less viscous side.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The dynein studies explain a contribution to propulsion in Chlamydomonas reinhardtii. A separate study measured turning and net transport in a confined chamber. It did not test a DHC1 mutant or identify a viscosity receptor. The short-flagella comparison cannot be assigned to ida1. The contribution of turning is an interpretation of the measured trajectories and flux. The graph excludes the positive response of strain B16 and does not assume the model for a slowly varying unconfined gradient applies here.",
+        "nodes": [
+          {
+            "node_id": "viscotaxis_inner_arm_alpha",
+            "label": "dynein I1 alpha heavy chain",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "One of the two heavy chains of the I1 inner arm of a motile flagellum.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The dynein heavy chain family and its motor domains also occur in other axonemal proteins. They do not distinguish the I1 alpha subunit from its beta partner. The example identifies the specific chain.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q9SMH3",
+                "protein_label": "Dynein-1-alpha heavy chain, flagellar inner arm I1 complex",
+                "gene_symbol": "DHC1",
+                "taxon_id": "NCBITaxon:3055",
+                "taxon_label": "Chlamydomonas reinhardtii",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 129,
+                "sequence_version": 1,
+                "role": "The DHC1 product is the alpha heavy chain of flagellar inner arm I1. The locus also has the names PF9 and IDA1. This reference represents the intact protein. The studies used different strains. The short-flagella phenotype in the gradient study does not identify a mutation in this locus.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1091/mbc.8.4.607",
+                    "snippet": "the Dhc1 gene encodes the 1 alpha Dhc subunit",
+                    "notes": "Myster et al. (1997), scientific abstract. Immunoblotting identified the alpha heavy chain of I1. The pf9-3 strain lacks a functional copy."
+                  },
+                  {
+                    "reference": "DOI:10.1083/jcb.146.4.801",
+                    "snippet": "Mutations at the PF9/IDA1 locus",
+                    "notes": "Myster et al. (1999), Results on rescue of pf9 motility. The locus names connect the flagellar studies. The reviewed record identifies the reference sequence."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "viscotaxis_i1_assembly",
+            "label": "inner dynein arm assembly",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0036159",
+            "description": "Assembly of the I1 complex places dynein motors on the axoneme. This example concerns one type of inner arm."
+          },
+          {
+            "node_id": "viscotaxis_flagellar_beat",
+            "label": "cilium movement involved in cell motility",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0060294",
+            "description": "The flagella propel the cell. The shape of their stroke can change even when beat frequency remains close to normal."
+          },
+          {
+            "node_id": "viscotaxis_boundary_turning",
+            "label": "turning at a sharp viscosity boundary",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Cells approaching at a shallow angle from the less viscous side tend to turn back. Cells approaching from the more viscous side tend to cross.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observed change in swimming direction depends on the angle and side of approach. A general taxis term would lose these features and imply a population response from individual turns."
+          },
+          {
+            "node_id": "viscotaxis_net_transport",
+            "label": "net migration toward lower fluid viscosity",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Over time, more swimmers move toward the less viscous region than toward the more viscous region. A reduction in swimming speed alone cannot establish this direction.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The direction relative to fluid viscosity distinguishes this process from movement relative to flow, chemical concentration or substrate stiffness. The broader trait includes movement in either direction."
+          },
+          {
+            "node_id": "viscotaxis_trait",
+            "label": "viscotaxis",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000593",
+            "description": "The capacity for net migration in response to a fluid viscosity gradient. This example covers movement toward lower viscosity."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "viscotaxis_inner_arm_alpha",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "viscotaxis_i1_assembly",
+            "description": "The alpha heavy chain contributes to I1 assembly. Losing the chain disrupts the complex. Removing just the motor domain can leave other subunits in place.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1091/mbc.8.4.607",
+                "snippet": "the pf9-3 mutant fails to assemble the I1 inner arm complex",
+                "notes": "Myster et al. (1997), scientific abstract. The authors identify a null mutation and examine the assembled complex."
+              },
+              {
+                "reference": "DOI:10.1091/mbc.E10-10-0806",
+                "snippet": "yet still assemble the remaining I1 dynein subunits",
+                "notes": "Toba et al. (2011), Results on purification, Table 1 and Figure 2A. The name I1\u03b2 identifies the intact beta chain in a strain with a truncated alpha chain."
+              }
+            ]
+          },
+          {
+            "subject": "viscotaxis_i1_assembly",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "viscotaxis_flagellar_beat",
+            "description": "I1 helps shape the flagellar stroke that propels the cell. Defects in the stroke persist under viscous load.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1083/jcb.146.4.801",
+                "snippet": "an altered flagellar waveform",
+                "notes": "Myster et al. (1999), Discussion and Table II. With outer arms present, pf9-3 and wild type swam at 72.3 and 150.3 micrometres per second, respectively, with similar beat frequencies."
+              },
+              {
+                "reference": "DOI:10.1002/cm.21252",
+                "snippet": "the shortened recovery stroke of ida1 flagella",
+                "notes": "Wilson et al. (2015), Discussion and Figures 7 and 13. The uni1 ida1 double mutant had a narrower stroke than the uni1 control. These cells rotated in place in media of different uniform viscosities. The comparison tests waveform under load."
+              },
+              {
+                "reference": "DOI:10.1002/cm.970310205",
+                "snippet": "also observed in the mutant ida1",
+                "notes": "Minoura and Kamiya (1995), scientific abstract. Propulsive force estimated from swimming speed first rose and then fell as viscosity increased in wild type. The biphasic response persisted without I1. The study did not test migration across a gradient."
+              }
+            ]
+          },
+          {
+            "subject": "viscotaxis_flagellar_beat",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "viscotaxis_boundary_turning",
+            "description": "Swimming brings the cell to the interface. At shallow angles the trajectory often turns back toward the less viscous side.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41598-020-79887-7",
+                "snippet": "scatter off the interface",
+                "notes": "Coppola and Kantsler (2021), single-cell analysis, Figure 4 and Figure S1. For a low-to-high approach the most probable outgoing direction depends on the incoming angle measured from the interface. Scattering predominated below about 30 degrees. The authors also examined reverse approaches and equal media."
+              }
+            ]
+          },
+          {
+            "subject": "viscotaxis_boundary_turning",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "viscotaxis_net_transport",
+            "description": "Preferential turning back on one side can bias transport toward lower viscosity. Swimming speed and angular diffusion also vary across the boundary and can offset the bias.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41598-020-79887-7",
+                "snippet": "a flux imbalance",
+                "notes": "Coppola and Kantsler (2021), discussion of Figure 5 and supplementary Figures S2 and S3. The authors infer a contribution of turning from trajectories and population redistribution. They did not isolate its magnitude from the effects of speed and angular diffusion."
+              }
+            ]
+          },
+          {
+            "subject": "viscotaxis_net_transport",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "viscotaxis_trait",
+            "description": "The bias toward lower viscosity during active swimming gives the negative direction of viscotaxis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41598-020-79887-7",
+                "snippet": "wt CR concentrate in the low viscosity region",
+                "notes": "Coppola and Kantsler (2021), Figure 5 and supplementary Figure S3. After flow stopped, wild type showed net movement toward lower viscosity at viscosity ratios of 2 and 6. Ratios of 19 and 62 gave uniform profiles with no net flux."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:3055",
+        "taxon_label": "Chlamydomonas reinhardtii",
+        "reference": "DOI:10.1038/s41598-020-79887-7",
+        "note": "Coppola and Kantsler (2021), wild-type measurements in Figure 5 and supplementary Figure S3. Net movement favored lower viscosity at ratios of 2 and 6. The species assignment leaves the strain accession and natural provenance open."
       }
     ]
   },

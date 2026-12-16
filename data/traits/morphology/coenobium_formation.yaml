@@ -63,7 +63,7 @@ discussions:
 - discussion_id: coenobium-formation-development-and-mechanism
   prompt: Resolve organism-specific colony development before graphing.
   kind: KNOWLEDGE_GAP
-  status: OPEN
+  status: RESOLVED
   rationale: 'Fixed cell complement describes an individual colony, not one invariant
     count across taxa or conditions. Reproduction can form new daughter colonies.
     Harvey''s extant comparisons include motile forms and Volvox germ-soma differentiation;
@@ -75,6 +75,11 @@ discussions:
     this phenotype.'
   posed_by: codex
   posed_date: '2026-10-07'
+  resolved_date: '2026-12-16'
+  resolution_note: The Volvox graph links an early perturbation to contact and cleavage
+    phenotypes and separates their contribution to colony organization from subsequent
+    growth. The active splice form and the basis of the precise division count remain
+    open. The sheet-forming example retains its original scope.
 curation_history:
 - timestamp: '2026-10-07T01:56:55Z'
   curator: codex
@@ -84,3 +89,165 @@ curation_history:
     and structured METPO review found no exact record. Reserved METPO:1060800 in v531;
     existing records unchanged.
   llm_assisted: true
+- timestamp: '2026-12-16T16:23:18Z'
+  curator: codex
+  action: ADD_VOLVOX_COENOBIUM_MECHANISM
+  changes: Connect Algal-CAM perturbation to embryonic cell contacts and division.
+    Separate the initial cell complement from later expansion of the extracellular
+    matrix. Verify eleven excerpt occurrences and the boundary of the reference protein
+    match.
+  llm_assisted: true
+causal_graphs:
+- graph_id: volvocine_cleavage_and_growth
+  title: How cleavage sets the cell complement of a Volvox spheroid
+  description: Early cell contacts and divisions organize a clonal spheroid in asexual
+    Volvox carteri. Somatic cells and the surrounding matrix enlarge after cleavage
+    establishes the adult complement.
+  scope_status: MECHANISTIC
+  scope_notes: The antibody perturbed contacts and division together. The two contributions
+    from Algal-CAM reflect that single experiment. The results leave open how contact
+    affects cell number and whether another effect of antibody binding altered cleavage.
+    Treated embryos could still form smaller colonies. Later interference with inversion
+    is a separate phenotype. The cell complement belongs to one generation and can
+    vary across colonies. The Enallax example illustrates a different form of the
+    trait.
+  nodes:
+  - node_id: algal_contact_protein
+    label: algal cell adhesion molecule Algal-CAM
+    node_type: GENE_OR_PROTEIN
+    description: The early embryo displays this antigen at contacts between dividing
+      cells. Several transcripts arise from the same locus.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This node represents the Algal-CAM products collectively. A general
+      adhesion function would describe an activity. The organism-specific protein
+      example identifies the locus and leaves the relevant splice form open.
+    protein_examples:
+    - uniprot_id: UniProtKB:D8UI59
+      protein_label: Cell adhesion molecule, algal-CAM, splicing variant 1
+      taxon_id: NCBITaxon:3068
+      taxon_label: Volvox carteri f. nagariensis
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 31
+      sequence_version: 1
+      proteome_id: UP000001058
+      role: This predicted product of cam1 in the Eve reference proteome illustrates
+        the locus. Its sequence matches the first 217 residues of the HK10 translation
+        CAA56621.1, the extent reported for variant 1. The antibody experiment does
+        not identify the active splice form.
+      evidence:
+      - reference: DOI:10.1002/j.1460-2075.1994.tb06741.x
+        snippet: the antigen (Algal-CAM) at cell contact sites
+        notes: Huber and Sumper (1994), abstract, Figures 3, 5, 6, 8 and 9A and page
+          4217. The paper links the antigen to X80416, describes the early transcript
+          and gives its coding boundary. The two longer reference products differ
+          from the published translation at the C terminus.
+  - node_id: embryonic_cell_contacts
+    label: cell-cell adhesion
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0098609
+    description: Contact between the four early daughter cells helps keep them together
+      as a developing unit.
+  - node_id: gonidial_cleavage
+    label: cell division
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0051301
+    description: Repeated cleavage of one asexual reproductive cell, the gonidium,
+      produces the cells of one offspring spheroid.
+  - node_id: somatic_cell_enlargement
+    label: cell growth
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0016049
+    description: Somatic cells enlarge during maturation. The extracellular matrix
+      around them expands as well.
+  - node_id: established_spheroid_complement
+    label: clonal spheroid growing with its original set of cells
+    node_type: STATE
+    description: Cleavage establishes the somatic and reproductive cells of one spheroid.
+      Later growth enlarges its cells and matrix. Subsequent reproductive divisions
+      build new spheroids.
+  - node_id: coenobium_formation_trait
+    label: coenobium formation
+    node_type: TRAIT
+    grounding: traitmech:000655
+    description: A developing colony establishes its own cell complement before subsequent
+      enlargement.
+  edges:
+  - subject: algal_contact_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: embryonic_cell_contacts
+    description: Algal-CAM contributes to maintaining contacts during early cleavage.
+    evidence:
+    - reference: DOI:10.1002/j.1460-2075.1994.tb06741.x
+      snippet: interfere with cell-cell contacts
+      notes: Huber and Sumper (1994), Figure 1A to C and Figure 6. The monoclonal
+        antibody disrupted early contacts. Its Fab fragments failed to do so. Antigen
+        localization at contact sites supports the assignment.
+  - subject: algal_contact_protein
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: gonidial_cleavage
+    description: The early perturbation implicates Algal-CAM in the normal progression
+      of cleavage.
+    evidence:
+    - reference: DOI:10.1002/j.1460-2075.1994.tb06741.x
+      snippet: number of following cell divisions is reduced
+      notes: Huber and Sumper (1994), Figure 1D to F and accompanying text on pages
+        4213 and 4214. Division continued, but the offspring had fewer somatic and
+        reproductive cells. The experiment cannot isolate the effect of altered adhesion
+        from other effects of antibody binding.
+  - subject: embryonic_cell_contacts
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: established_spheroid_complement
+    description: Contacts hold the early clone together as a coherent group.
+    evidence:
+    - reference: DOI:10.1002/j.1460-2075.1994.tb06741.x
+      snippet: a hole between the cells
+      notes: Huber and Sumper (1994), abstract and Figure 1A to C. The gap in the
+        perturbed embryo supports a local role in early organization. This observation
+        does not establish attachment by the same molecule in the mature colony.
+  - subject: gonidial_cleavage
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: established_spheroid_complement
+    description: Cleavage generates the somatic and reproductive cells that the spheroid
+      will have as an adult.
+    evidence:
+    - reference: DOI:10.1186/s12915-017-0450-y
+      snippet: The fully cleaved embryo contains all of the cells of both types that
+        will be present in an adult
+      notes: Klein et al. (2017), Figure 1a caption. The life-cycle account places
+        specification of the adult complement before inversion and expansion. The
+        expression profiling experiment itself did not test cell number.
+  - subject: somatic_cell_enlargement
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: established_spheroid_complement
+    description: The existing somatic cells enlarge as the spheroid matures.
+    evidence:
+    - reference: DOI:10.1073/pnas.2425759122
+      snippet: Somatic cell areas double from I to II
+      notes: von der Heyde et al. (2025), Figure 8A2 and supplementary Table S3. The
+        authors round this change. The means of 26.37 and 47.85 square micrometres
+        imply about 81 percent growth. The comparison uses different spheroids. Table
+        S2 assumes a fixed count in a volume model.
+    - reference: DOI:10.1073/pnas.2425759122
+      snippet: after all cell divisions and the process of embryonic inversion are
+        completed
+      notes: von der Heyde et al. (2025), Introduction. Matrix deposition begins after
+        cleavage and inversion. The matrix accounts for much of the increase in spheroid
+        size.
+  - subject: established_spheroid_complement
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: coenobium_formation_trait
+    description: Growth of a clonal colony after its own cell complement is established
+      satisfies the coenobium criterion.
+    evidence:
+    - reference: DOI:10.1098/rspb.2023.1882
+      snippet: constituent cells can grow by expansion or change shape, but they cannot
+        multiply further
+      notes: Harvey (2023), comparison with extant taxa. This criterion applies to
+        a single colony. The next reproductive cycle can generate daughter colonies.
