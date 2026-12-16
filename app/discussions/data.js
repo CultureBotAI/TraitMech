@@ -16173,15 +16173,17 @@ window.searchData = [
  },
  {
   "discussion_id": "cellular-contraction-provenance-and-mechanism",
-  "prompt": "Resolve isolate identities and endpoint-specific mechanisms before adding exemplars or causal proteins.",
+  "prompt": "Resolve additional contraction systems, native force generation and exact assay-stock sequences.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "cell body or cytoplasmic projection contraction",
   "source_id": "traitmech:000729",
   "source_file": "cellular_contraction.yaml",
-  "attaches_to": [],
-  "rationale": "Keep source-named organisms as qualified observations, not species-wide canonical exemplars. Verify culture provenance and current taxonomic identity before adding canonical_examples. Calcium dependence, microtubule breakdown, contractile fibers and fitted calcium-wave models must not be combined into one universal mechanism. Protein sequence features alone cannot establish this phenotype. A protein-resolved graph requires authority-checked taxon-paired accessions and edge-specific perturbation evidence. No graph is asserted; mechanisms are deferred, not claimed absent. Source checks covered identified metadata fields and selected text/figures, not comprehensive correction or retraction clearance.",
+  "attaches_to": [
+   "causal_graphs#cellcon_stentor_protein_contributions"
+  ],
+  "rationale": "The Stentor example links Sfi1 and centrin 3 to active body shortening. The WM001 reference sequences do not establish the complete sequences in Carolina stock 131598. The author manuscript provides the experimental comparisons. Figures 1 and 3 show localization and antibody bands. The original contraction panels in Figure 6 and supplementary controls still need inspection. The Figure 6J control conflicts with the direction stated in its caption. Sfi1 cross-depletion and antibody specificity complicate attribution. How these proteins generate force, whether centrin redistribution mediates the phenotype and how the cell recovers remain open. Heliozoan projections and vorticellid stalks require separate mechanistic evidence. Some historical reports give only abstract-level support for the present assessment.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
