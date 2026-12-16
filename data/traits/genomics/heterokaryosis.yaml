@@ -14,18 +14,23 @@ evidence:
     within the same cytoplasm.
   notes: 2022 primary study, PMID:35946150. Exact span of the directly retrieved Europe
     PMC abstract. Introduction, Methods, Results and Discussion were read in the PMC9363985
-    full-text XML; actual figures and supplements were not inspected. Neurospora tetrasperma
-    lineages L1, L6 and L10 were reconstituted from homokaryotic components, with
-    DNA-ratio validation. Developmental stage and lineage affect expression; global
-    transcription does not diagnose heterokaryosis by itself. L10 heterokaryons can
-    remain largely sterile despite containing both mating types. Expression correlations
-    do not establish a protein-resolved regulatory mechanism.
+    full-text XML. Figures 1–3 were checked against the PDF. The schematic depicts
+    starting mixtures. Figure 2 groups a sterile heterokaryon with homokaryons in
+    the sexual samples, and Figure 3 compares DNA with RNA ratios. Supplements were
+    outside this check. Neurospora tetrasperma lineages L1, L6 and L10 were reconstituted
+    from homokaryotic components, with DNA-ratio validation. Developmental stage and
+    lineage affect expression; global transcription does not diagnose heterokaryosis
+    by itself. Some strongly mat A-biased L10 heterokaryons can remain largely sterile
+    despite containing both mating types. Expression correlations do not establish
+    a protein-resolved regulatory mechanism.
 - reference: DOI:10.1098/rspb.2014.0084
   snippet: A heterokaryon is a tissue type composed of cells containing genetically
     different nuclei.
   notes: Samils et al. (2014), PMID:24850920. Exact span of the directly retrieved
-    Europe PMC abstract. Main-text Methods, Results and Discussion were read at PMC4046401;
-    actual figures and supplements were not visually inspected. The study assays natural
+    Europe PMC abstract. Main-text Methods, Results and Discussion were read at PMC4046401.
+    Table 1 and Figures 1 and 2 were checked directly. Figure 1 shows variation among
+    marker estimates and Figure 2 separates tissue DNA ratios from radial growth.
+    Further figures and supplements were outside this check. The study assays natural
     N. tetrasperma heterokaryons from lineages L1, L6 and L7 with multiple mating-type-linked
     SNPs. Bulk DNA ratios and RNA expression are different readouts; they do not count
     nuclei in every cell. The snippet names the tissue, whereas this record denotes
@@ -70,18 +75,18 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-04'
 - discussion_id: heterokaryosis-mechanism-and-readouts
-  prompt: Resolve molecular mechanisms and nuclear identity with independent readouts.
+  prompt: Distinguish the initial fusion event from long-term retention of both nuclear
+    genotypes.
   kind: CURATION_TODO
   status: OPEN
-  rationale: Complete unread figures and supplements before extending quantitative
-    or causal claims. Fluorescent protein localization, DNA genotype and RNA expression
-    are different readouts; label exchange must not be interpreted as nuclear fusion.
-    Negative allele detection does not by itself prove biological absence. Resolve
-    native protein identities and experimentally supported edges before adding a mechanistic
-    graph; do not use NONMECHANISTIC to bypass missing grounding. Keep the 2014 natural
-    P581 example separate from reconstituted 2022 cultures and engineered 2018 imaging
-    strains. Verify current taxonomic placement and strain provenance before adding
-    further taxa.
+  rationale: SO supports vegetative fusion in the tested N. crassa backgrounds. A
+    mutant may still contribute nuclei when the other partner is wild type. The causal
+    link between network connectivity and local mixing warrants comparisons with the
+    same marker backgrounds. The marker controls in Figure S7 and the small discrepancies
+    between the text, Figure 2a annotations and its worksheet limit quantitative interpretation.
+    Distinguish histone exchange from genotype, expression from DNA proportions and
+    fertility from the mere presence of different nuclei. The natural origin of P581
+    remains a separate question.
   posed_by: codex
   posed_date: '2026-10-04'
 curation_history:
@@ -96,3 +101,171 @@ curation_history:
     METPO:1056200 in v485 under released phenotype. Retained source-access and experimental-readout
     limits; external mappings and protein-resolved mechanisms remain unresolved.
   llm_assisted: true
+- timestamp: '2026-12-16T12:34:37Z'
+  curator: codex
+  action: ADD_HETEROKARYON_FORMATION_AND_MIXING
+  changes: Connect SO-dependent vegetative fusion and nuclear movement to the coexistence
+    of distinct genotypes. Distinguish experimental chimeras from a natural example
+    in another species and verify thirteen excerpts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: neurospora_fusion_and_nuclear_mixing
+  title: Vegetative fusion and nuclear mixing in Neurospora
+  description: Compatible cells with different nuclear genotypes can form a heterokaryon
+    by vegetative fusion. Nuclear movement through the connected mycelium helps maintain
+    local diversity during growth.
+  scope_status: MECHANISTIC
+  scope_notes: The mechanism concerns experimental Neurospora crassa chimeras. Fusion
+    can establish the shared cytoplasm. Redistribution of nuclei can sustain coexistence
+    as the mycelium grows. A common cytoplasm can also arise by other routes. The
+    natural N. tetrasperma example establishes identity and variation in nuclear proportions.
+    Its origin cannot be inferred from the N. crassa experiments.
+  nodes:
+  - node_id: heterokaryosis_so
+    label: SO vegetative fusion protein
+    node_type: GENE_OR_PROTEIN
+    description: SO contributes to communication and fusion between vegetative fungal
+      cells.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The WW domain IPR001202 and its superfamily IPR036020 are shared
+      by many proteins. Neither specifies the complete SO protein. Its immediate biochemical
+      action in fusion remains unclear.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q7SDK1
+      protein_label: Fso1
+      gene_symbol: so
+      taxon_id: NCBITaxon:367110
+      taxon_label: Neurospora crassa OR74A
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 94
+      sequence_version: 3
+      proteome_id: UP000001805
+      role: Predicted 1,304-residue reference product of so in N. crassa OR74A. UniProtKB
+        and Gene 3880225 link so to NCU02794. This reference does not determine the
+        precise sequence of the experimental strains.
+      evidence:
+      - reference: DOI:10.1128/EC.4.5.920-930.2005
+        snippet: The so gene encodes a protein
+        notes: Fleissner et al. (2005), abstract. The authors describe a WW domain.
+          The reference entry annotates a WW domain at residues 561–595. The shared
+          domain alone cannot identify the protein.
+      - reference: DOI:10.1038/s41467-021-21050-5
+        snippet: so, NCU02794
+        notes: Grum-Grzhimaylo et al. (2021), Results on fusion genes. The paper links
+          soft to this locus. The superscript following the locus tag is reference
+          20. The submitted UniProt name is Fso1.
+  - node_id: heterokaryosis_fusion
+    label: cell-cell fusion
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0140253
+    description: Compatible vegetative cells establish cytoplasmic continuity. In
+      this route their genetically distinct nuclei remain separate.
+  - node_id: heterokaryosis_migration
+    label: nuclear migration
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0007097
+    description: Nuclei move from a point of entry through the connected cytoplasm
+      toward growing hyphal tips.
+  - node_id: heterokaryosis_mixing
+    label: mixing of genetically distinct nuclei during mycelial growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Nuclei of different genotypes spread through the network and become
+      more evenly represented among local samples as the mycelium grows.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0007097 covers movement of a nucleus. Mixing concerns the
+      spatial distribution of several genotypes. GO:0035190 describes nuclear movement
+      in an insect embryo.
+  - node_id: heterokaryosis_trait
+    label: heterokaryosis
+    node_type: TRAIT
+    grounding: traitmech:000608
+    description: Genetically different nuclei coexist in a common cytoplasm. The two
+      genotypes need not be equally abundant.
+  edges:
+  - subject: heterokaryosis_so
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: heterokaryosis_fusion
+    description: SO helps vegetative cells complete fusion. The phenotype depends
+      on the partners.
+    evidence:
+    - reference: DOI:10.1128/EC.4.5.920-930.2005
+      snippet: defects in germling and hyphal fusion
+      notes: Fleissner et al. (2005), abstract. The mutant formed anastomosis tubes
+        but showed defects in attraction and vegetative fusion. The authors distinguished
+        this from attraction and fusion in mating.
+    - reference: DOI:10.1038/s41467-021-21050-5
+      snippet: almost no heterokaryons
+      notes: Grum-Grzhimaylo et al. (2021), Figure 2a and source data. The marked
+        pairs with one wild-type partner produced more mixed-genotype spores than
+        the pairing in which both partners lacked so. Figure S7 shows that marker
+        choice matters. This assay scores the outcome in spores and cannot assign
+        initiation to a particular cell.
+  - subject: heterokaryosis_fusion
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: heterokaryosis_migration
+    description: A new connection allows nuclei from the joining cell to enter the
+      resident mycelium and move toward its tips.
+    evidence:
+    - reference: DOI:10.1073/pnas.1220842110
+      snippet: GFP-labeled nuclei into the mature mycelium
+      notes: Roper et al. (2013), Results and Figure 2. The authors followed incoming
+        labeled nuclei after fusion. Their subsequent movement measures dispersal
+        within a connected network.
+  - subject: heterokaryosis_fusion
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: heterokaryosis_mixing
+    description: Fusion between hyphae also creates connections that promote local
+      mixing as the network expands.
+    evidence:
+    - reference: DOI:10.1073/pnas.1220842110
+      snippet: nucleotypes segregated out
+      notes: Roper et al. (2013), Figure 4A and E. In established so chimeras, samples
+        from conidial chains varied more in composition than in the wild type. Rapid
+        travel was still possible. The comparisons used different markers and ways
+        of establishing chimeras, so the contrast cannot isolate a direct effect of
+        SO on nuclear transport.
+  - subject: heterokaryosis_migration
+    predicate: causally upstream of or within
+    predicate_id: RO:0002418
+    object: heterokaryosis_mixing
+    description: Dispersal of nuclei along different paths helps redistribute both
+      genotypes among growing regions.
+    evidence:
+    - reference: DOI:10.1073/pnas.1220842110
+      snippet: became better mixed with growth
+      notes: Roper et al. (2013), Figures 1–3. Variation among local samples fell
+        with growth. The authors also compared the later conidial readout because
+        histone diffusion can blur nuclear identity. Movement alone cannot establish
+        that the two genotypes remain mixed.
+  - subject: heterokaryosis_fusion
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: heterokaryosis_trait
+    description: When compatible partners carry different nuclear genotypes, fusion
+      that retains both sets of nuclei in the common cytoplasm establishes heterokaryosis.
+    evidence:
+    - reference: DOI:10.1073/pnas.1220842110
+      snippet: single chimeric colony
+      notes: Roper et al. (2013), Figure 1A. Two differently marked homokaryons formed
+        one interconnected mycelium. This is a somatic route to coexistence.
+    - reference: DOI:10.1038/s41467-021-21050-5
+      snippet: containing both Δso and wild-type nuclei
+      notes: Grum-Grzhimaylo et al. (2021), Results and Figure 2a. The authors used
+        complementary markers to score both parental genotypes in spores. This readout
+        does not establish fusion of nuclei.
+  - subject: heterokaryosis_mixing
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: heterokaryosis_trait
+    description: Continued mixing helps growing parts of the mycelium retain nuclei
+      of both genotypes.
+    evidence:
+    - reference: DOI:10.1073/pnas.1220842110
+      snippet: genetic diversity is maintained
+      notes: Roper et al. (2013), abstract and Figures 1B and 4E. More even mixing
+        limits spatial segregation in this comparison. The definition requires neither
+        equal representation nor uniform mixing in every compartment.
