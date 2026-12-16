@@ -233969,24 +233969,36 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (methyl-red-test-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T17:59:27Z",
+        "curator": "codex",
+        "action": "DESCRIBE_METHYL_RED_INDICATOR_RESPONSE",
+        "changes": "Connect acidity at sampling to the distribution of indicator forms, color and assay interpretation. Resolve the scope discussion and record the differences between manual thresholds and published calls.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
     "evidence": [
       {
         "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
-        "snippet": "Escherichia coli and other members of the low-ratio organisms described by Clark and Lubs ferment sugars by the mixed acid pathway resulting in a low ratio of CO2 to H2 gas produced by fermentation. The mixed acid pathway gives 4 mol of acidic products (mainly lactic and acetic acid), 1 mol of neutral fermentation product (ethanol), 1 mol of CO2, and 1 mol of H2 per mol of glucose fermented (9). The large quantity of acids produced causes a significant decrease in the pH of the culture medium. In contrast, Enterobacter aerogenes and other members of the high-ratio organisms (those that produce a high ratio of CO2 to H2 from the fermentation of glucose) ferment sugars via the butanediol fermentation pathway, producing only 1 mol of acid per mol of glucose. This pathway results in a lower degree of acidification of the culture medium.",
-        "notes": "The ASM protocol contrasts mixed-acid fermentation's 4 mol acidic products per mol glucose with the butanediol pathway's 1 mol acid per mol glucose and lower medium acidification."
+        "snippet": "a significant decrease in the pH of the culture medium",
+        "notes": "McDevitt, page 3. Fermentation of glucose can acidify the medium. The test reports the acidity that persists at sampling."
       },
       {
         "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
-        "snippet": "When the culture medium turns red after addition of methyl red, because of a pH at or below 4.4 from the fermentation of glucose, the culture has a positive result for the MR test (Fig.1A).",
-        "notes": "The ASM protocol PDF defines the methyl-red-test positive readout as acidification to pH 4.4 or below after glucose fermentation."
+        "snippet": "a pH at or below 4.4",
+        "notes": "McDevitt, page 3. The manual describes a red positive endpoint at this pH. Its companion figure distinguishes yellow from intermediate orange."
       },
       {
         "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
-        "snippet": "A negative MR test is indicated by a yellow color in the culture medium (Fig. 1B), which occurs when less acid is produced (pH is higher) from the fermentation of glucose.",
-        "notes": "The same protocol defines the negative readout as a yellow culture reflecting less glucose-derived acid production."
+        "snippet": "A negative MR test is indicated by a yellow color",
+        "notes": "McDevitt, page 3. The test does not identify the products individually."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.00374-11",
+        "snippet": "Results of the MR-VP assay and pH values for supernatants",
+        "notes": "Maughan and Nicholson, Table 5. The study records the two test results and pH separately. It reports some positive methyl red calls above the cutoff in the ASM manual."
       }
     ],
     "discussions": [
@@ -233994,9 +234006,9 @@
         "discussion_id": "methyl-red-test-causal-graph-source-gap",
         "prompt": "Keep causal mechanism curation on mixed_acid_fermentation.yaml or add organism-level enzymatic evidence for mixed-acid pyruvate catabolism alongside the pH-indicator protocol.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#methyl_red_ph_indicator"
         ],
         "rationale": "METPO:1005013 represents the diagnostic methyl red pH-indicator assay protocol (ASM Methyl Red and Voges-Proskauer protocol), whereas the underlying metabolic pathway is curated on mixed_acid_fermentation.yaml.",
         "posed_by": "claude",
@@ -234005,8 +234017,148 @@
           {
             "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
             "supports": "PARTIAL",
-            "snippet": "Escherichia coli and other members of the low-ratio organisms described by Clark and Lubs ferment sugars by the mixed acid pathway resulting in a low ratio of CO2 to H2 gas produced by fermentation. The mixed acid pathway gives 4 mol of acidic products (mainly lactic and acetic acid), 1 mol of neutral fermentation product (ethanol), 1 mol of CO2, and 1 mol of H2 per mol of glucose fermented (9). The large quantity of acids produced causes a significant decrease in the pH of the culture medium. In contrast, Enterobacter aerogenes and other members of the high-ratio organisms (those that produce a high ratio of CO2 to H2 from the fermentation of glucose) ferment sugars via the butanediol fermentation pathway, producing only 1 mol of acid per mol of glucose. This pathway results in a lower degree of acidification of the culture medium.",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "a lower degree of acidification",
+            "explanation": "McDevitt, page 3. The comparison illustrates variation in net acidification. An indicator result alone cannot specify all products or their stoichiometry."
+          }
+        ],
+        "resolved_date": "2026-12-16",
+        "resolution_note": "The graph describes the indicator response. Specific pathways that produce or consume acid belong to metabolic records and to evidence for particular microbial outcomes."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "methyl_red_ph_indicator",
+        "title": "How extracellular pH determines the methyl red response",
+        "description": "Acidification changes the balance of the red and yellow forms of methyl red. The color reports the state of the sample when it is tested.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "This record describes an assay. The indicator can respond to net acidification from different sources. A test result cannot identify a specific enzyme, prove a product balance or establish the time course of pH. The graph preserves differences between the manual and a published microbial comparison.",
+        "nodes": [
+          {
+            "node_id": "mrread_acidity",
+            "label": "acidity remaining after glucose fermentation",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The acid burden that remains relative to buffering and other pH-changing processes when the sample is read.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The assay concerns a mixture at a specified endpoint. Neither an individual acid nor a general metabolic pathway captures that context."
+          },
+          {
+            "node_id": "mrread_ph",
+            "label": "culture pH at testing",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The extracellular pH at the time of the test. This can differ from the lowest pH reached during growth.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation includes the compartment and time of reading. A generic pH quality would omit both restrictions."
+          },
+          {
+            "node_id": "mrread_dye",
+            "label": "methyl red",
+            "node_type": "CHEMICAL",
+            "description": "The dye used as a pH indicator.",
+            "grounding": "CHEBI:49770"
+          },
+          {
+            "node_id": "mrread_balance",
+            "label": "relative abundance of the two indicator forms",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "In the transition region, lower pH favors the red acid form and higher pH favors the yellow base form.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This ratio concerns two forms of the same dye in solution. It is distinct from the identity of the dye."
+          },
+          {
+            "node_id": "mrread_color",
+            "label": "observed methyl red color",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "Red and yellow are the endpoint colors. An intermediate orange can be inconclusive.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This node includes the scoring context for several colors. A term for one hue cannot capture it."
+          },
+          {
+            "node_id": "mrread_assay",
+            "label": "methyl red test",
+            "node_type": "TRAIT",
+            "description": "The assay uses a pH indicator to assess sustained acidification after glucose fermentation.",
+            "grounding": "METPO:1005013"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "mrread_acidity",
+            "predicate": "contributes to",
+            "object": "mrread_ph",
+            "description": "Acid production can lower the pH, while subsequent metabolism can counter the change.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
+                "snippet": "a red coloration as a result of high acid production",
+                "notes": "McDevitt, Figure 1A. The caption links acid production, lower pH and color."
+              },
+              {
+                "reference": "DOI:10.1128/mbio.03387-23",
+                "snippet": "acetate production is a significant source of acidification",
+                "notes": "Tran et al., Results associated with Figure 2. The authors also observed a subsequent pH increase. This example concerns B. subtilis biofilms and does not calibrate the assay."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mrread_dye",
+            "predicate": "participates in",
+            "object": "mrread_balance",
+            "description": "Methyl red interconverts between the two forms shown in the indicator equilibrium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/ed035p514",
+                "snippet": "Figure 1 shows the acidic (HMR) and basic",
+                "notes": "Tobey, page 514, Figure 1 and equations 1 and 2. The figure identifies the red and yellow forms."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "mrread_ph",
+            "predicate": "contributes to",
+            "object": "mrread_balance",
+            "description": "The relative amounts of the two forms depend on pH.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/ed035p514",
+                "snippet": "as a function of pH the value of pK",
+                "notes": "Tobey, page 515, Table 2 and text. The ratio of base to acid increases from 0.62 at pH 4.85 to 6.52 at pH 5.82 in the reported solutions."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mrread_balance",
+            "predicate": "contributes to",
+            "object": "mrread_color",
+            "description": "The two forms absorb visible light differently. Their relative amounts determine the observed color.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/ed035p514",
+                "snippet": "the absorption peaks are not completely separated",
+                "notes": "Tobey, pages 514 and 515, Figures 1 and 2. The measured spectra have different maxima and overlap. The solution data explain the indicator response."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mrread_color",
+            "predicate": "provides the signal for",
+            "object": "mrread_assay",
+            "description": "The manual interprets red as positive and yellow as negative. A transitional color can leave the result uncertain.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
+                "snippet": "an inconclusive orange color",
+                "notes": "McDevitt, Figure 1 and interpretation on page 5. A borderline color is insufficient to assign a firm outcome."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "MR, methyl red assay for acid",
+                "notes": "Maughan and Nicholson, Table 5 footnote. The authors list positive reactions for WN716 at pH 4.5 and WN718 at pH 6.0. These are reported calls, separate from the manual thresholds."
+              }
+            ]
           }
         ]
       }
@@ -234063,32 +234215,50 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (methyl-red-test-negative-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T17:59:27Z",
+        "curator": "codex",
+        "action": "ADD_PH_RECOVERY_FOR_NEGATIVE_MR",
+        "changes": "Link the acetoin pathway to pH recovery and distinguish that experiment from negative methyl red results in liquid samples. Retain the mixed outcomes of the historical panel.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
     "evidence": [
       {
         "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
-        "snippet": "A negative MR test is indicated by a yellow color in the culture medium (Fig. 1B), which occurs when less acid is produced (pH is higher) from the fermentation of glucose.",
-        "notes": "The ASM protocol PDF defines the negative methyl-red-test readout as a yellow culture after methyl red is added, reflecting less acidification during glucose fermentation."
+        "snippet": "A negative MR test is indicated by a yellow color",
+        "notes": "McDevitt, page 3 and Figure 1B. A negative result reflects the acidity of the sample when the indicator is read."
       },
       {
         "reference": "DOI:10.1128/JCM.42.8.3665-3669.2004",
-        "snippet": "In the ASM Manual of Clinical Microbiology, only 6 of the 18 biochemical tests used in the present investigation are listed for Klebsiella species: indole, MR, VP, LDC, ODC, and malonate",
-        "notes": "Hansen et al. evaluated methyl red as a conventional Klebsiella biochemical test; their Table 2 reports K. pneumoniae methyl-red result percentages across CPHL, NRL, and SSI."
+        "snippet": "tests used in the present investigation",
+        "notes": "Hansen et al., text before Table 1. The grouped headings and methyl red row of Table 2 give the percentages of positive reactions for the reference panels."
       },
       {
         "reference": "DOI:10.1128/JCM.42.8.3665-3669.2004",
-        "snippet": "Variable results were of two types: (i) those in which all three laboratories found a mixture of positive and negative results among the representatives of a species for a specific test (e.g., K. pneumoniae and l-sorbose), suggesting a truly variable reaction, and (ii) those in which one center found most strains to be negative while another found most positive (e.g., K. rhinoscleromatis and MR) or vice versa, suggesting that the results were method dependent.",
-        "notes": "The same interlaboratory evaluation found that MR could be method dependent for some Klebsiella species/test combinations, so the K. pneumoniae canonical example is recorded from Table 2 results rather than treated as a species-wide invariant."
+        "snippet": "suggesting that the results were method dependent.",
+        "notes": "Hansen et al., discussion of variability. The authors cite a different species as an example of method dependence. Their data do not establish a reason for each negative reaction."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.00374-11",
+        "snippet": "did not produce significant acid by the MR test",
+        "notes": "Maughan and Nicholson, Table 5. The ancestral and earlier isolates were scored negative with pH 7.0. The test does not exclude the production of some organic acid."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:573",
         "taxon_label": "Klebsiella pneumoniae",
-        "note": "Hansen et al. Table 2 reported mostly methyl-red-negative results for K. pneumoniae across three reference laboratories: 10.7%, 3.6%, and 10.7% MR-positive strains.",
+        "note": "Hansen et al., Table 2. Most of 28 K. pneumoniae strains tested negative. The three laboratories reported 10.7%, 3.6% and 10.7% positive results, respectively.",
         "reference": "DOI:10.1128/JCM.42.8.3665-3669.2004"
+      },
+      {
+        "taxon_id": "NCBITaxon:1423",
+        "taxon_label": "Bacillus subtilis",
+        "reference": "DOI:10.1128/AEM.00374-11",
+        "note": "WN624 and WN715 were negative by the qualitative methyl red test and positive for acetoin in Table 5. Figure 6 shows that both produced some acetate as well. Other B. subtilis isolates tested positive for acid."
       }
     ],
     "discussions": [
@@ -234105,21 +234275,216 @@
       },
       {
         "discussion_id": "methyl-red-test-negative-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for neutral fermentation end-product routing (acetoin/2,3-butanediol conversion) in methyl-red-negative Klebsiella pneumoniae before constructing causal_graphs.",
+        "prompt": "What accounts for the negative reactions in the historical K. pneumoniae panel?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#mr_negative_limited_acidification"
         ],
-        "rationale": "This record represents a negative diagnostic test-outcome phenotype supported by ASM protocol color-threshold and clinical panel reproducibility snippets (DOI:10.1128/JCM.42.8.3665-3669.2004) without enzymatic pathway quotes.",
+        "rationale": "A panel frequency does not establish which substrates the strains consumed or which products they formed. The B. subtilis comparison supplies a separate example of limited net acidification.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
             "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
             "supports": "PARTIAL",
-            "snippet": "A negative MR test is indicated by a yellow color in the culture medium (Fig. 1B), which occurs when less acid is produced (pH is higher) from the fermentation of glucose.",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "when less acid is produced",
+            "explanation": "McDevitt, page 3. This is an interpretation of a color endpoint. Net acidification can depend on several processes and on the medium."
+          }
+        ]
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "mr_negative_limited_acidification",
+        "title": "Acetoin biosynthesis can counter acidification before the methyl red test",
+        "description": "The acetoin pathway can help Bacillus subtilis restore extracellular pH. Several acetoin-producing isolates had near-neutral supernatants and negative methyl red results.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The causal test of pH recovery used NCIB 3610 biofilms. The separate WN strain study measured endpoints in liquid cultures and did not establish pH recovery in them. Limited acid production or buffering could also yield a negative test. A negative result neither excludes organic acids nor requires acetoin production.",
+        "nodes": [
+          {
+            "node_id": "mrneg_synthase",
+            "label": "catabolic acetolactate synthase AlsS",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The enzyme that converts pyruvate to acetolactate in the acetoin branch.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q04789",
+                "protein_label": "Acetolactate synthase",
+                "gene_symbol": "alsS",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 158,
+                "sequence_version": 3,
+                "role": "The reviewed reference from strain 168 represents the first enzyme. The genetic pH comparison used NCIB 3610 and the test observations concern WN strains.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.175.12.3863-3875.1993",
+                    "snippet": "genes encoding these enzymes, alsS and alsD",
+                    "notes": "Renna et al., abstract. The authors identified the structural genes. The reviewed entry assigns the synthase to alsS."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0003984 identifies the catalytic activity. The protein identity here is specific to the catabolic role. The reviewed accession is a strain example."
+          },
+          {
+            "node_id": "mrneg_decarboxylase",
+            "label": "acetolactate decarboxylase AlsD",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The enzyme that releases acetoin from acetolactate.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q04777",
+                "protein_label": "Alpha-acetolactate decarboxylase",
+                "gene_symbol": "alsD",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 152,
+                "sequence_version": 1,
+                "role": "The strain 168 decarboxylase represents the second enzyme of the acetoin branch. The accession does not identify a sequence from the tested isolates.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.06425-11",
+                    "snippet": "acetolactate decarboxylase, both encoded by the alsSD operon",
+                    "notes": "Fr\u00e4drich et al., abstract. The reviewed entry links this activity to alsD."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0047605 names the activity. The protein identity is separate from that activity and from the single reference strain."
+          },
+          {
+            "node_id": "mrneg_synthesis",
+            "label": "acetoin biosynthetic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The two enzyme reactions produce acetoin from pyruvate. Both steps consume protons in the published model.",
+            "grounding": "GO:0045151"
+          },
+          {
+            "node_id": "mrneg_recovery",
+            "label": "recovery of extracellular pH after acidification",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The culture environment can return toward neutrality after an initial fall in pH.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The measured recovery concerns the extracellular environment during a particular growth phase. A term for intracellular pH homeostasis would change the compartment."
+          },
+          {
+            "node_id": "mrneg_endpoint",
+            "label": "near-neutral culture supernatant at sampling",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "A final pH of 7.0 in the negative WN examples. The endpoint alone gives no time course.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation combines compartment, time of sampling and a pH value. A generic notion of pH cannot identify it."
+          },
+          {
+            "node_id": "mrneg_negative",
+            "label": "methyl red test negative",
+            "node_type": "TRAIT",
+            "description": "The test sample scores negative for sustained acidification.",
+            "grounding": "METPO:1005015"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "mrneg_synthase",
+            "predicate": "participates in",
+            "object": "mrneg_synthesis",
+            "description": "AlsS provides the first step of the acetoin branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.03387-23",
+                "snippet": "AlsS (acetolactate synthase) converts pyruvate to acetolactate",
+                "notes": "Tran et al., Results accompanying Figure 2. The authors describe the reaction and test its role in pH recovery."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "mrneg_decarboxylase",
+            "predicate": "participates in",
+            "object": "mrneg_synthesis",
+            "description": "AlsD provides the second step.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "alsD-encoded \u03b1-acetolactate decarboxylase",
+                "notes": "Maughan and Nicholson, Results before Table 5. The paper identifies the second enzyme and the product of its reaction."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "mrneg_synthesis",
+            "predicate": "contributes to",
+            "object": "mrneg_recovery",
+            "description": "Acetoin biosynthesis can counter acidification. The authors attribute this effect to proton consumption during synthesis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.03387-23",
+                "snippet": "restoration of the alkalinization phase",
+                "notes": "Tran et al., Figure 2 and accompanying Results. Loss of either enzyme removed the pH recovery phase in NCIB 3610 biofilms. Genetic complementation restored it."
+              },
+              {
+                "reference": "DOI:10.1128/mbio.03387-23",
+                "snippet": "each step consuming a proton",
+                "notes": "Tran et al., description of Figure 2a. Adding acetoin itself did not reproduce the effect. The study distinguishes the process from its product."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mrneg_recovery",
+            "predicate": "contributes to",
+            "object": "mrneg_endpoint",
+            "description": "A rise after initial acidification can return the medium toward neutrality. This is one possible explanation for a near-neutral endpoint.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.03387-23",
+                "snippet": "the preferred neutrophile range",
+                "notes": "Tran et al., extracellular pH measurements. The time course was measured in biofilms. It was not measured for the overnight WN samples."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mrneg_synthesis",
+            "predicate": "associated with",
+            "object": "mrneg_endpoint",
+            "description": "The WN strains that produced acetoin had near-neutral supernatants at the time of testing.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "supernatants from their overnight cultures were pH 7",
+                "notes": "Maughan and Nicholson, Results and Table 5. The earlier isolates and both ancestors gave positive acetoin tests and negative acid tests. This comparison does not isolate the role of acetoin biosynthesis."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "mrneg_endpoint",
+            "predicate": "contributes to",
+            "object": "mrneg_negative",
+            "description": "At the measured endpoint the indicator does not report sustained strong acidification.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
+                "snippet": "yellow color indicating a less acidic medium",
+                "notes": "McDevitt, Figure 1B. The manual distinguishes the yellow negative endpoint from an inconclusive orange result."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "MR, methyl red assay for acid",
+                "notes": "Maughan and Nicholson, Table 5 and footnote. The investigators reported the negative calls and pH separately. The later chromatographic measurements include acetate in WN624 and WN715."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -234183,19 +234548,31 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (methyl-red-test-positive-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T17:59:27Z",
+        "curator": "codex",
+        "action": "ADD_NET_ACIDIFICATION_FOR_POSITIVE_MR",
+        "changes": "Separate the direct regulator comparison from acetate measurements and biofilm pH recovery. Preserve the reported positive calls above the manual cutoff and the open question about the historical panel.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
     "evidence": [
       {
         "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
-        "snippet": "When the culture medium turns red after addition of methyl red, because of a pH at or below 4.4 from the fermentation of glucose, the culture has a positive result for the MR test (Fig.1A).",
-        "notes": "The ASM protocol PDF defines a positive methyl-red-test readout as red culture medium after methyl red is added, reflecting glucose fermentation that acidifies the medium to pH 4.4 or lower."
+        "snippet": "the culture has a positive result for the MR test",
+        "notes": "McDevitt, page 3. The manual describes a red endpoint at pH 4.4 or below after glucose fermentation. The separate WN study used its own qualitative calls."
       },
       {
         "reference": "DOI:10.1128/JCM.42.8.3665-3669.2004",
-        "snippet": "In the ASM Manual of Clinical Microbiology, only 6 of the 18 biochemical tests used in the present investigation are listed for Klebsiella species: indole, MR, VP, LDC, ODC, and malonate",
-        "notes": "Hansen et al. evaluated methyl red as a conventional Klebsiella biochemical test listed in the ASM Manual of Clinical Microbiology."
+        "snippet": "tests used in the present investigation",
+        "notes": "Hansen et al., text before Table 1 and the methyl red row of Table 3. All three laboratories found the tested K. ornithinolytica panel positive."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.00374-11",
+        "snippet": "did acidify the culture medium as judged by the MR test",
+        "notes": "Maughan and Nicholson, Table 5. WN716 and WN700 were reported positive at pH 4.5 and WN718 at pH 6.0. These are published test calls. The manual cutoff alone would not recover them."
       }
     ],
     "canonical_examples": [
@@ -234204,6 +234581,12 @@
         "taxon_label": "Klebsiella ornithinolytica",
         "note": "Hansen et al. Table 3 reported 100.0% methyl-red-positive results for K. ornithinolytica across the CPHL, NRL, and SSI reference laboratories.",
         "reference": "DOI:10.1128/JCM.42.8.3665-3669.2004"
+      },
+      {
+        "taxon_id": "NCBITaxon:1423",
+        "taxon_label": "Bacillus subtilis",
+        "reference": "DOI:10.1128/AEM.07742-11",
+        "note": "The study reports positive methyl red reactions for WN1241 and WN716 in the comparison accompanying Figure 1. The result varies among isolates."
       }
     ],
     "discussions": [
@@ -234220,21 +234603,222 @@
       },
       {
         "discussion_id": "methyl-red-test-positive-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for mixed-acid fermentation enzymes (e.g. PflB, LdhA, AckA-Pta) producing stable organic acids in Klebsiella ornithinolytica before constructing causal_graphs.",
+        "prompt": "Which pathways account for the acid remaining in the K. ornithinolytica panel cited here?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#mr_positive_net_acidification"
         ],
-        "rationale": "The current record pairs an ASM pH-indicator color-change snippet with a clinical identification panel count snippet (DOI:10.1128/JCM.42.8.3665-3669.2004), lacking enzymatic or metabolic pathway quotes for the exemplar taxon.",
+        "rationale": "The panel study documents test reactions. The B. subtilis evidence describes an independent mechanism and does not resolve the identity of the acid-producing enzymes in the historical panel.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
             "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
             "supports": "PARTIAL",
-            "snippet": "When the culture medium turns red after addition of methyl red, because of a pH at or below 4.4 from the fermentation of glucose, the culture has a positive result for the MR test (Fig.1A).",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "because of a pH at or below 4.4",
+            "explanation": "McDevitt, page 3. The manual links the red endpoint to low pH. The reaction does not identify the acid-producing enzymes."
+          }
+        ]
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "mr_positive_net_acidification",
+        "title": "Acid production and limited pH recovery in a positive methyl red example",
+        "description": "Bacillus subtilis cultures can remain acidic when the acetoin branch is impaired. A regulator mutant gave a positive methyl red reaction. Independent studies link acetate formation to acidification and acetoin biosynthesis to pH recovery.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The genetic test, fermentation product measurements and time course of pH recovery come from distinct comparisons. No experiment here attributes the entire pH change of WN716 to acetate or establishes a unique cause for its test result. The test alone cannot establish a specific mixed-acid pathway or quantify its products.",
+        "nodes": [
+          {
+            "node_id": "mrpos_regulator",
+            "label": "AlsR transcriptional activator",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The intact transcriptional regulator activates the two genes of the acetoin branch.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q04778",
+                "protein_label": "HTH-type transcriptional regulator AlsR",
+                "gene_symbol": "alsR",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 150,
+                "sequence_version": 1,
+                "role": "The strain 168 accession identifies functional AlsR. It illustrates the activity lost in the regulator mutant. It does not identify the disrupted allele.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.06425-11",
+                    "snippet": "the LysR-type transcriptional regulator AlsR",
+                    "notes": "Fr\u00e4drich et al., abstract. The authors tested the requirement for AlsR in transcription of the acetoin operon."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A broad family term would include other LysR regulators with different targets. The reviewed entry identifies a reference strain protein."
+          },
+          {
+            "node_id": "mrpos_activation",
+            "label": "AlsR-dependent activation of alsSD transcription",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Activation supplies transcripts for the two acetoin enzymes.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "General transcriptional regulation does not specify this promoter, its regulator or the direction of the effect."
+          },
+          {
+            "node_id": "mrpos_loss",
+            "label": "loss of AlsR function",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The published comparison examined a strain with disrupted alsR alongside other isolates.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The experimental contrast specifies a particular regulator and strain context. A generic loss of function would be broader."
+          },
+          {
+            "node_id": "mrpos_reduced",
+            "label": "reduced capacity for acetoin synthesis",
+            "node_type": "CAPACITY",
+            "description": "Reduced availability of the two enzyme activities that would otherwise convert pyruvate to acetoin.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0045151 denotes synthesis. The node represents a limitation in the capacity for that process."
+          },
+          {
+            "node_id": "mrpos_acid",
+            "label": "persistence of extracellular acidification",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "Acid production and limited recovery can leave the culture acidic at the time of the test.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The endpoint concerns the extracellular environment of a particular culture after metabolism. Neither a single organic acid nor intracellular pH captures this condition."
+          },
+          {
+            "node_id": "mrpos_acetate",
+            "label": "acetate",
+            "node_type": "CHEMICAL",
+            "description": "A measured product of carbon metabolism. Its accumulation can accompany acidification.",
+            "grounding": "CHEBI:30089"
+          },
+          {
+            "node_id": "mrpos_positive",
+            "label": "methyl red test positive",
+            "node_type": "TRAIT",
+            "description": "The culture gives a positive qualitative methyl red result.",
+            "grounding": "METPO:1005014"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "mrpos_regulator",
+            "predicate": "enables",
+            "object": "mrpos_activation",
+            "description": "The intact regulator activates transcription of the biosynthetic operon.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.06425-11",
+                "snippet": "purified B. subtilis RNA polymerase required AlsR",
+                "notes": "Fr\u00e4drich et al., abstract. Transcription from the alsSD promoter required the regulator in vitro."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "mrpos_loss",
+            "predicate": "inhibits",
+            "object": "mrpos_activation",
+            "description": "Loss of functional AlsR prevents normal activation of the acetoin genes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.12.3863-3875.1993",
+                "snippet": "when alsR is disrupted the alsSD operon is not expressed",
+                "notes": "Renna et al., abstract. The genetic and transcriptional evidence identifies a requirement for AlsR."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "mrpos_loss",
+            "predicate": "contributes to",
+            "object": "mrpos_reduced",
+            "description": "Loss of activation restricts the acetoin branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.06425-11",
+                "snippet": "Acetoin formation from pyruvate requires \u03b1-acetolactate synthase and acetolactate decarboxylase",
+                "notes": "Fr\u00e4drich et al., abstract. The two enzyme genes share the regulated operon."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.07742-11",
+                "snippet": "but not acetoin (Voges-Proskauer [V-P] negative)",
+                "notes": "The authors report a negative acetoin test in the regulator comparison. This is a qualitative result and does not directly measure enzyme capacity."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mrpos_reduced",
+            "predicate": "contributes to",
+            "object": "mrpos_acid",
+            "description": "A diminished acetoin branch can limit recovery from acidification.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.03387-23",
+                "snippet": "retained the acidification phase yet completely lost the alkalinization phase",
+                "notes": "Tran et al., Figure 2 and accompanying text. Disruption of either biosynthetic enzyme eliminated pH recovery in NCIB 3610 biofilms. Complementation restored recovery. The WN cultures were a different system."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mrpos_acetate",
+            "predicate": "contributes to",
+            "object": "mrpos_acid",
+            "description": "Acetate production contributes to the acid load and can coexist with reduced pH recovery.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.03387-23",
+                "snippet": "acetate production is a significant source of acidification",
+                "notes": "Tran et al., Figure 2 and Results. The acetate pathway explained part of the decrease in pH in biofilms. Other sources remained."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "strain WN716 produced about twice as much acetate",
+                "notes": "Maughan and Nicholson, Results for Figure 6. WN716 accumulated more acetate than the comparison strains at 48 hours. This measurement took place after the overnight test."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mrpos_acid",
+            "predicate": "contributes to",
+            "object": "mrpos_positive",
+            "description": "Persistent acidification can produce a positive color reaction.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
+                "snippet": "a red coloration as a result of high acid production",
+                "notes": "McDevitt, Figure 1A. The manual illustrates a red result at pH 4.4."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "MR, methyl red assay for acid",
+                "notes": "Maughan and Nicholson, Table 5 footnote. The qualitative test is a separate observation from the reported pH."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mrpos_loss",
+            "predicate": "contributes to",
+            "object": "mrpos_positive",
+            "description": "The authors report a positive acid reaction in the alsR mutant and in WN716.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.07742-11",
+                "snippet": "its production of acid (methyl red [MR] positive)",
+                "notes": "Results and Figure 1. WN1241 is the defined regulator mutant. WN716 shared the result but differed from its comparator in other respects."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -235130,19 +235714,31 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (voges-proskauer-test-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T17:59:26Z",
+        "curator": "codex",
+        "action": "DESCRIBE_VP_DETECTION_CHEMISTRY",
+        "changes": "Link acetoin oxidation, diacetyl and guanidino groups to the colored product. Resolve the question of assay scope and separate test chemistry from the source of acetoin.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
     "evidence": [
       {
         "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
-        "snippet": "Bacteria fermenting sugars via the butanediol pathway produce acetoin (i.e., acetyl methyl carbinol or 3-hydroxybutanone) as an intermediate which can be further reduced to 2,3-butanediol.",
-        "notes": "The ASM protocol links acetoin production directly to sugar fermentation through the butanediol pathway."
+        "snippet": "Bacteria fermenting sugars via the butanediol pathway produce acetoin",
+        "notes": "McDevitt, page 3. The manual identifies the fermentation intermediate targeted by the test. A color result cannot distinguish the route that supplied it."
       },
       {
         "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
-        "snippet": "In the presence of KOH the intermediate acetoin is oxidized to diacetyl, a reaction which is catalyzed by a-naphthol (2). Diacetyl reacts with the guanidine group associated with molecules contributed by peptone in the medium, to form a pinkish-red-colored product (Fig. 2A).",
-        "notes": "The same protocol explains that the Voges-Proskauer reaction detects acetoin via Barritt chemistry that forms a pinkish-red product."
+        "snippet": "oxidation of acetoin to obtain a color reaction",
+        "notes": "McDevitt, page 5. The color forms during testing. The methyl red result in Figure 1 reports a different property."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.00374-11",
+        "snippet": "Results of the MR-VP assay and pH values for supernatants",
+        "notes": "Maughan and Nicholson, Table 5 title and footnote. The two columns report acid and acetoin separately. Figure 6 provides a chromatographic comparison of three of the strains at a later time."
       }
     ],
     "discussions": [
@@ -235150,9 +235746,9 @@
         "discussion_id": "voges-proskauer-test-causal-graph-source-gap",
         "prompt": "Keep causal mechanism curation on the metabolic pathway record (butanediol_fermentation) or add enzymatic evidence for alpha-acetolactate synthase (BudB) and decarboxylase (BudA) alongside the KOH/alpha-naphthol assay protocol.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#voges_proskauer_acetoin_detection"
         ],
         "rationale": "METPO:1005016 represents the diagnostic Voges-Proskauer assay protocol (ASM Methyl Red and Voges-Proskauer protocol) detecting acetoin oxidation to diacetyl in KOH rather than a standalone organismal gene-to-trait mechanism.",
         "posed_by": "claude",
@@ -235161,8 +235757,138 @@
           {
             "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
             "supports": "PARTIAL",
-            "snippet": "Bacteria fermenting sugars via the butanediol pathway produce acetoin (i.e., acetyl methyl carbinol or 3-hydroxybutanone) as an intermediate which can be further reduced to 2,3-butanediol.",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "further reduced to 2,3-butanediol",
+            "explanation": "The manual distinguishes further metabolism of the intermediate from the chemical reaction used to detect it."
+          }
+        ],
+        "resolved_date": "2026-12-16",
+        "resolution_note": "This graph covers the measurement. Acetoin supply and consumption belong to the microbial mechanism, as represented in the separate fermentation record and the outcome records. The color chemistry does not require a particular producer protein."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "voges_proskauer_acetoin_detection",
+        "title": "How the Voges-Proskauer test detects acetoin",
+        "description": "Acetoin oxidation supplies diacetyl, which reacts with guanidino groups to form colored material. The observed signal underlies the test.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "This record represents a measurement. The edges describe the analytical chemistry after sampling. A protein-mediated explanation belongs to the source of the analyte or to a particular microbial phenotype. The graph distinguishes qualitative color from quantitative absorbance and leaves pathway identity and the direction of the test result open.",
+        "nodes": [
+          {
+            "node_id": "vpread_acetoin",
+            "label": "acetoin",
+            "node_type": "CHEMICAL",
+            "description": "The intended analyte in the culture sample. The color test does not distinguish acetoin stereoisomers.",
+            "grounding": "CHEBI:15688"
+          },
+          {
+            "node_id": "vpread_diacetyl",
+            "label": "butane-2,3-dione",
+            "node_type": "CHEMICAL",
+            "description": "Diacetyl formed from acetoin in the color reaction. Diacetyl already present in a sample can also react.",
+            "grounding": "CHEBI:16583"
+          },
+          {
+            "node_id": "vpread_guanidino",
+            "label": "reactive guanidino groups in the assay",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "Guanidino groups supplied by the test matrix participate in color formation. The peptone formulation and the creatine adaptation differ.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This node represents the reactive groups in a mixture and in alternative formulations. A single chemical identifier would assign a specific reagent across methods."
+          },
+          {
+            "node_id": "vpread_signal",
+            "label": "colored reaction product",
+            "node_type": "CHEMICAL",
+            "description": "The colored material observed after the detection reaction. Its apparent color also depends on other components of the mixture.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The studies do not identify a single pigment structure across formulations."
+          },
+          {
+            "node_id": "vpread_assay",
+            "label": "Voges-Proskauer test",
+            "node_type": "TRAIT",
+            "description": "The assay uses a color response as an indicator of acetoin in a microbial sample. It can yield positive or negative results.",
+            "grounding": "METPO:1005016"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "vpread_acetoin",
+            "predicate": "oxidized to",
+            "object": "vpread_diacetyl",
+            "description": "Oxidation of acetoin during the test yields diacetyl.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.44.1.40-43.1982",
+                "snippet": "acetoin is oxidized to diacetyl by alpha-naphthol",
+                "notes": "Speckman and Collins, abstract. The authors infer this step in the Westerfeld adaptation from their compound comparisons. The study does not establish a general oxygen requirement."
+              }
+            ],
+            "predicate_id": "METPO:2007405"
+          },
+          {
+            "subject": "vpread_diacetyl",
+            "predicate": "contributes to",
+            "object": "vpread_signal",
+            "description": "Diacetyl participates in formation of the colored material.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
+                "snippet": "Diacetyl reacts with the guanidine group",
+                "notes": "McDevitt, page 3. The manual describes the reaction in the peptone formulation."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "vpread_guanidino",
+            "predicate": "contributes to",
+            "object": "vpread_signal",
+            "description": "The chemical structure of the guanidino reactant influences color formation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1248/cpb.17.639",
+                "snippet": "Only guanidino derivatives showed positive reaction among compounds tested above.",
+                "notes": "The 1969 chemical comparison found differing responses within this group. Its scope is the compounds tested with diacetyl."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "vpread_signal",
+            "predicate": "provides the signal for",
+            "object": "vpread_assay",
+            "description": "The test uses the appearance or intensity of color as its observable endpoint.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00881-08",
+                "snippet": "quantitative colorimetric assay for acetoin",
+                "notes": "Nicholson, Methods. A modified test compared culture supernatants with an acetoin standard. This calibration applies to that quantitative method."
+              },
+              {
+                "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
+                "snippet": "shows red coloration on top of the culture",
+                "notes": "McDevitt, Figure 2A, page 6. The illustration concerns the qualitative test. The caption has a typographical error in the organism name."
+              }
+            ]
+          },
+          {
+            "subject": "vpread_acetoin",
+            "predicate": "is detected by",
+            "object": "vpread_assay",
+            "description": "The assay can report acetoin even though a positive color is not chemically unique to it.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.44.1.40-43.1982",
+                "snippet": "2,3-Pentanedione and 2,3-heptanedione gave positive results",
+                "notes": "Speckman and Collins, abstract. These compounds also gave responses in the Westerfeld adaptation. Relative intensities cannot be transferred to a different formulation."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "V-P, Voges-Proskauer assay for acetoin",
+                "notes": "Table 5 footnote identifies the endpoint for the overnight samples. The separate chromatographic analysis concerns cultures sampled at 48 hours."
+              }
+            ]
           }
         ]
       }
@@ -235198,14 +235924,31 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (voges-proskauer-test-negative-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T17:59:27Z",
+        "curator": "codex",
+        "action": "ADD_TRANSCRIPTIONAL_ROUTE_TO_NEGATIVE_VP",
+        "changes": "Separate regulator function, enzyme expression and detectable acetoin in a Bacillus subtilis comparison. Preserve alternative explanations and keep the mechanism of the E. coli control open.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
     "evidence": [
       {
         "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
-        "snippet": "VP-positive E. areogenes (A) shows red coloration on top of the culture, whereas VP-negative E. coli (B) has a yellowish color.",
-        "notes": "The ASM protocol figure caption identifies the yellow E. coli reaction after adding Barritt's reagents as the VP-negative comparison."
+        "snippet": "VP-negative E. coli (B) has a yellowish color",
+        "notes": "McDevitt, Figure 2B. The example illustrates a negative reaction. It gives no information about gene content."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.00374-11",
+        "snippet": "WN700, WN716, and WN718 did not produce acetoin by the VP test",
+        "notes": "Maughan and Nicholson, Results and Table 5. This describes the absence of a positive test response. The authors also measured acetoin independently in WN716."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.07742-11",
+        "snippet": "but not acetoin (Voges-Proskauer [V-P] negative)",
+        "notes": "Results for Figure 1. In the comparison with WN716, the B. subtilis strain lacking functional AlsR also gave a negative acetoin test."
       }
     ],
     "canonical_examples": [
@@ -235214,26 +235957,229 @@
         "taxon_label": "Escherichia coli",
         "note": "ASM Figure 2 presents E. coli grown in MR-VP broth for 48 hours as the VP-negative control culture that remains yellowish after Barritt's reagents are added.",
         "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf"
+      },
+      {
+        "taxon_id": "NCBITaxon:1423",
+        "taxon_label": "Bacillus subtilis",
+        "reference": "DOI:10.1128/AEM.07742-11",
+        "note": "The authors reported a negative reaction in the B. subtilis alsR mutant WN1241 and in WN716 in Figure 1. These are strain observations. The WN716 comparison also involved other changes."
       }
     ],
     "discussions": [
       {
         "discussion_id": "voges-proskauer-test-negative-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for the absence of the alpha-acetolactate-to-acetoin pathway in Voges-Proskauer-negative Escherichia coli before considering a mechanism representation.",
+        "prompt": "What accounts for the negative reaction in the E. coli control shown in Figure 2B?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#vp_negative_limited_acetoin"
         ],
-        "rationale": "This record represents a negative diagnostic test-outcome phenotype supported by a single ASM protocol color-comparison snippet without enzymatic pathway quotes.",
+        "rationale": "A yellow sample does not establish that a pathway is missing. The existing control lacks strain-specific evidence on acetoin synthesis, turnover and assay sensitivity. The mechanism in B. subtilis cannot establish the cause in E. coli.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
             "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
             "supports": "PARTIAL",
-            "snippet": "VP-positive E. areogenes (A) shows red coloration on top of the culture, whereas VP-negative E. coli (B) has a yellowish color.",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "acetoin will be further reduced to 2,3-butanediol",
+            "explanation": "McDevitt, page 6. A low concentration at sampling can account for a negative reaction. Further metabolism can also reduce the amount available to the test."
+          }
+        ]
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "vp_negative_limited_acetoin",
+        "title": "Loss of transcriptional activation can leave too little acetoin for detection",
+        "description": "One route to a negative test in Bacillus subtilis starts with loss of AlsR function. The acetoin operon loses activation and insufficient acetoin may accumulate for detection.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The regulator and endpoint were tested in perturbation studies. The intervening steps also draw on transcript and metabolite comparisons between other isolates. The WN716 comparison does not establish a sole cause. A negative test cannot distinguish limited production, consumption and a sample below the detection threshold. No pathway loss is assigned to the E. coli example.",
+        "nodes": [
+          {
+            "node_id": "vpneg_regulator",
+            "label": "AlsR transcriptional activator",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Functional AlsR activates the shared promoter of the acetoin synthesis genes.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q04778",
+                "protein_label": "HTH-type transcriptional regulator AlsR",
+                "gene_symbol": "alsR",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 150,
+                "sequence_version": 1,
+                "role": "The reviewed strain 168 protein represents functional AlsR. It supplies a reference for the normal regulatory role. This accession does not identify the product of a mutant allele.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/JB.06425-11",
+                    "snippet": "the LysR-type transcriptional regulator AlsR",
+                    "notes": "Fr\u00e4drich et al., abstract. The study tested promoter binding and activation separately. The reviewed entry identifies the B. subtilis reference protein."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The LysR family includes regulators with other targets. The reviewed strain accession illustrates the specific protein without defining the general node."
+          },
+          {
+            "node_id": "vpneg_activation",
+            "label": "AlsR-dependent activation of alsSD transcription",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Productive transcriptional activation at the promoter for the acetoin biosynthetic enzymes.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "General positive regulation of bacterial transcription would omit this promoter and the requirement for AlsR."
+          },
+          {
+            "node_id": "vpneg_loss",
+            "label": "loss of AlsR function",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The perturbation studied in the B. subtilis comparison. The functional protein example is the reference for the lost activity.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The loss concerns one regulator in a defined strain comparison. It is distinct from a generic loss of gene function."
+          },
+          {
+            "node_id": "vpneg_low_expression",
+            "label": "reduced expression of the acetoin operon",
+            "node_type": "STATE",
+            "description": "The transcripts for the two acetoin enzymes are depleted or undetectable in the comparisons described here.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The node represents reduced transcript levels for specific genes relative to a reference. It does not denote the transcription process."
+          },
+          {
+            "node_id": "vpneg_limited",
+            "label": "limited acetoin synthesis from pyruvate",
+            "node_type": "STATE",
+            "description": "A proposed reduction in acetoin production through the acetolactate branch after both enzyme transcripts decline.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a relative limitation on a particular pathway. The studies did not measure an absolute intracellular flux."
+          },
+          {
+            "node_id": "vpneg_analyte",
+            "label": "insufficient acetoin at sampling",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The assay receives too little acetoin to elicit a visible positive reaction under the conditions used.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The node describes an amount below a method-dependent threshold. CHEBI:15688 identifies the compound alone."
+          },
+          {
+            "node_id": "vpneg_negative",
+            "label": "Voges-Proskauer test negative",
+            "node_type": "TRAIT",
+            "description": "The sample gives no positive Voges-Proskauer reaction.",
+            "grounding": "METPO:1005018"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "vpneg_regulator",
+            "predicate": "enables",
+            "object": "vpneg_activation",
+            "description": "The intact protein is required for transcription at the alsSD promoter.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.06425-11",
+                "snippet": "purified B. subtilis RNA polymerase required AlsR",
+                "notes": "Fr\u00e4drich et al., abstract. Transcription in vitro required AlsR. Promoter binding by itself did not ensure activation."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "vpneg_loss",
+            "predicate": "inhibits",
+            "object": "vpneg_activation",
+            "description": "Loss of the regulator prevents activation in the tested background.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.12.3863-3875.1993",
+                "snippet": "when alsR is disrupted the alsSD operon is not expressed",
+                "notes": "Renna et al., abstract. Genetic disruption and transcriptional fusions establish dependence on the regulator."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "vpneg_loss",
+            "predicate": "causes",
+            "object": "vpneg_low_expression",
+            "description": "Loss of activator function reduces expression of the two enzyme genes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.12.3863-3875.1993",
+                "snippet": "AlsR is required for the transcription of the alsSD operon",
+                "notes": "Renna et al., abstract. The two enzyme genes share the regulated operon."
+              }
+            ],
+            "predicate_id": "biolink:causes"
+          },
+          {
+            "subject": "vpneg_low_expression",
+            "predicate": "contributes to",
+            "object": "vpneg_limited",
+            "description": "Less expression is expected to limit both reactions. The strain comparison links transcript differences to the metabolic outcome.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.06425-11",
+                "snippet": "Acetoin formation from pyruvate requires \u03b1-acetolactate synthase and acetolactate decarboxylase",
+                "notes": "Fr\u00e4drich et al., abstract. The two enzymes are encoded by alsSD."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "lowest transcript levels in strain WN716 compared to strain WN715",
+                "notes": "Maughan and Nicholson, Table 4 and Results. The authors reported 122-fold lower alsS and 87-fold lower alsD transcript levels. They did not measure both enzyme activities in WN716."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "vpneg_limited",
+            "predicate": "contributes to",
+            "object": "vpneg_analyte",
+            "description": "Limited synthesis can leave little acetoin in the supernatant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "Acetoin was not detected (n.d.) for strain WN716 by HPLC",
+                "notes": "Maughan and Nicholson, Figure 6. The chromatographic result at 48 hours supports the interpretation of the separate overnight test. It cannot establish zero production or the exact concentration at the earlier time."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "vpneg_analyte",
+            "predicate": "contributes to",
+            "object": "vpneg_negative",
+            "description": "When too little analyte is present, the color reaction can fall below detection.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
+                "snippet": "the amount of acetoin accumulated is too low to be detected",
+                "notes": "McDevitt, page 6. A sample can contain insufficient analyte even if the organism can form acetoin. The interpretation depends on sampling time."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.00881-08",
+                "snippet": "declined again to low levels by 96 h",
+                "notes": "Nicholson, Results for Figure 4B. The measured concentration rose and fell. The study does not report that this decline caused the negative WN716 result."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "vpneg_loss",
+            "predicate": "contributes to",
+            "object": "vpneg_negative",
+            "description": "The comparison directly links loss of AlsR function to a negative test in the experimental background.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.07742-11",
+                "snippet": "resemble the alsR::spc knockout strain in its production of acid",
+                "notes": "Results and Figure 1. The comparison places the negative reaction in both WN1241 and WN716. The perturbed strain supports this route. The comparison does not isolate all causes in WN716."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -235283,19 +236229,31 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (voges-proskauer-test-positive-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T17:59:27Z",
+        "curator": "codex",
+        "action": "ADD_ACETOIN_SUPPLY_FOR_POSITIVE_VP",
+        "changes": "Distinguish the AlsS and AlsD proteins from their catalytic activities in Bacillus subtilis. Connect extracellular acetoin to color and retain the Klebsiella panel as phenotype evidence only.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
     "evidence": [
       {
         "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
-        "snippet": "In the presence of KOH the intermediate acetoin is oxidized to diacetyl, a reaction which is catalyzed by a-naphthol (2). Diacetyl reacts with the guanidine group associated with molecules contributed by peptone in the medium, to form a pinkish-red-colored product (Fig. 2A).",
-        "notes": "The ASM protocol PDF explains that the Voges-Proskauer reaction detects acetoin through Barritt chemistry that forms a pinkish-red product."
+        "snippet": "to form a pinkish-red-colored product",
+        "notes": "McDevitt, page 3 and Figure 2A. The test develops color through oxidation of acetoin and a subsequent reaction of diacetyl."
       },
       {
         "reference": "DOI:10.1128/JCM.42.8.3665-3669.2004",
-        "snippet": "In the ASM Manual of Clinical Microbiology, only 6 of the 18 biochemical tests used in the present investigation are listed for Klebsiella species: indole, MR, VP, LDC, ODC, and malonate",
-        "notes": "Hansen et al. evaluated Voges-Proskauer as a conventional Klebsiella biochemical test listed in the ASM Manual of Clinical Microbiology."
+        "snippet": "biochemical tests used in the present investigation",
+        "notes": "Hansen et al., text before Table 1 and the Voges-Proskauer row in Table 2. Three laboratories found the tested K. oxytoca panel positive. The paper reports phenotype frequencies."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.00374-11",
+        "snippet": "WN699, WN715, and WN717 all produced acetoin by the VP test",
+        "notes": "Maughan and Nicholson, Results and Table 5. The earlier isolates gave positive results. Table 4 compares transcript levels in WN715 and WN716."
       }
     ],
     "canonical_examples": [
@@ -235304,6 +236262,12 @@
         "taxon_label": "Klebsiella oxytoca",
         "note": "Hansen et al. Table 2 reported 100.0% Voges-Proskauer-positive results for K. oxytoca across the CPHL, NRL, and SSI reference laboratories.",
         "reference": "DOI:10.1128/JCM.42.8.3665-3669.2004"
+      },
+      {
+        "taxon_id": "NCBITaxon:1423",
+        "taxon_label": "Bacillus subtilis",
+        "reference": "DOI:10.1128/AEM.00374-11",
+        "note": "Maughan and Nicholson reported positive Voges-Proskauer results for WN624 and WN715 in Table 5. Chromatography on separate samples also detected acetoin in both strains in Figure 6. Other isolates tested negative."
       }
     ],
     "discussions": [
@@ -235320,21 +236284,269 @@
       },
       {
         "discussion_id": "voges-proskauer-test-positive-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for alpha-acetolactate synthase (BudB) and alpha-acetolactate decarboxylase (BudA) acetoin biosynthesis in Klebsiella oxytoca before constructing causal_graphs.",
+        "prompt": "Which enzymes account for acetoin production in the K. oxytoca panel cited here?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#vp_positive_acetoin_supply"
         ],
-        "rationale": "The current record pairs an ASM KOH-oxidation reagent chemistry snippet with a clinical identification panel count snippet (DOI:10.1128/JCM.42.8.3665-3669.2004), lacking organismal enzymatic catalysis quotes for acetoin biosynthesis.",
+        "rationale": "The panel study measured test outcomes. The enzyme assignments below come from B. subtilis. A mechanism for the panel organisms would need independent support.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
             "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
             "supports": "PARTIAL",
-            "snippet": "In the presence of KOH the intermediate acetoin is oxidized to diacetyl, a reaction which is catalyzed by a-naphthol (2). Diacetyl reacts with the guanidine group associated with molecules contributed by peptone in the medium, to form a pinkish-red-colored product (Fig. 2A).",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "snippet": "the intermediate acetoin is oxidized to diacetyl",
+            "explanation": "McDevitt describes the detection reaction. The protocol does not establish which enzymes operated in the panel."
+          }
+        ]
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "vp_positive_acetoin_supply",
+        "title": "Acetoin production and a positive Voges-Proskauer reaction",
+        "description": "In Bacillus subtilis, AlsS and AlsD convert pyruvate to acetoin through acetolactate. Acetoin remaining in the sample can give a positive color reaction.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The enzyme assignments, strain comparisons and color chemistry come from complementary experiments. The WN strain study did not isolate the effect of either enzyme in its positive isolates. The endpoint depends on net acetoin accumulation and can have other chemical contributors. The panel observation in K. oxytoca carries no enzyme assignment.",
+        "nodes": [
+          {
+            "node_id": "vppos_synthase",
+            "label": "catabolic acetolactate synthase AlsS",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The enzyme that supplies acetolactate to the acetoin branch in this example.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q04789",
+                "protein_label": "Acetolactate synthase",
+                "gene_symbol": "alsS",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 158,
+                "sequence_version": 3,
+                "role": "The reviewed strain 168 protein represents the catabolic acetolactate synthase. The accession does not identify a sequenced WN isolate.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.175.12.3863-3875.1993",
+                    "snippet": "genes encoding these enzymes, alsS and alsD",
+                    "notes": "Renna et al., abstract. The authors cloned and sequenced both genes. The reviewed alsS entry links the protein to this study."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0003984 names the activity. The protein node distinguishes the catabolic enzyme from other acetolactate synthases. The accession identifies a strain example."
+          },
+          {
+            "node_id": "vppos_condensation",
+            "label": "acetolactate synthase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Condensation of pyruvate to form acetolactate with release of carbon dioxide.",
+            "grounding": "GO:0003984"
+          },
+          {
+            "node_id": "vppos_pyruvate",
+            "label": "pyruvate",
+            "node_type": "CHEMICAL",
+            "description": "Carbon substrate for the first reaction.",
+            "grounding": "CHEBI:15361"
+          },
+          {
+            "node_id": "vppos_intermediate",
+            "label": "2-acetyllactate",
+            "node_type": "CHEMICAL",
+            "description": "The intermediate shared by the two reactions. The enzyme assignments specify the S form. The chemical node groups stereoisomers.",
+            "grounding": "CHEBI:57774"
+          },
+          {
+            "node_id": "vppos_decarboxylase",
+            "label": "acetolactate decarboxylase AlsD",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The second enzyme of the acetoin branch.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q04777",
+                "protein_label": "Alpha-acetolactate decarboxylase",
+                "gene_symbol": "alsD",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 152,
+                "sequence_version": 1,
+                "role": "The strain 168 reference enzyme releases acetoin from acetolactate. The reviewed reaction specifies the stereochemistry, which the color assay cannot resolve.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/AEM.00374-11",
+                    "snippet": "alsD-encoded \u03b1-acetolactate decarboxylase",
+                    "notes": "Maughan and Nicholson, pathway description before Table 5. The assignment agrees with the earlier cloning study and the reviewed strain 168 entry."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0047605 describes an activity. The reviewed protein accession represents the strain 168 example and cannot serve as a taxon-independent identifier."
+          },
+          {
+            "node_id": "vppos_decarboxylation",
+            "label": "acetolactate decarboxylase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Decarboxylation of the S intermediate releases R-acetoin and carbon dioxide.",
+            "grounding": "GO:0047605"
+          },
+          {
+            "node_id": "vppos_acetoin",
+            "label": "acetoin",
+            "node_type": "CHEMICAL",
+            "description": "The product detected in the supernatant. The assay does not distinguish its stereoisomers.",
+            "grounding": "CHEBI:15688"
+          },
+          {
+            "node_id": "vppos_signal",
+            "label": "red reaction product in the assay",
+            "node_type": "CHEMICAL",
+            "description": "Colored material that forms when diacetyl from the sample reacts with guanidino groups.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The sources describe the reaction and resulting color without assigning a single molecular structure to the colored material."
+          },
+          {
+            "node_id": "vppos_positive",
+            "label": "Voges-Proskauer test positive",
+            "node_type": "TRAIT",
+            "description": "The tested culture gives a positive Voges-Proskauer reaction.",
+            "grounding": "METPO:1005017"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "vppos_synthase",
+            "predicate": "enables",
+            "object": "vppos_condensation",
+            "description": "AlsS provides the synthase activity in the acetoin branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.12.3863-3875.1993",
+                "snippet": "acetolactate synthase, and acetolactate decarboxylase",
+                "notes": "Renna et al., abstract. The study identifies the two enzymes and the genes for their production."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "vppos_condensation",
+            "predicate": "has input",
+            "object": "vppos_pyruvate",
+            "description": "The synthase uses pyruvate as substrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.06425-11",
+                "snippet": "Acetoin formation from pyruvate requires \u03b1-acetolactate synthase",
+                "notes": "Fr\u00e4drich et al., abstract. The two enzymes act in sequence in this branch."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "vppos_condensation",
+            "predicate": "has output",
+            "object": "vppos_intermediate",
+            "description": "The first reaction supplies acetolactate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "conversion of pyruvate to \u03b1-acetolactate",
+                "notes": "Maughan and Nicholson, Results before Table 5. The authors identify the substrate and the intermediate."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "vppos_decarboxylase",
+            "predicate": "enables",
+            "object": "vppos_decarboxylation",
+            "description": "AlsD provides the decarboxylase activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.06425-11",
+                "snippet": "acetolactate decarboxylase, both encoded by the alsSD operon",
+                "notes": "Fr\u00e4drich et al., abstract. The reviewed gene assignment and the primary cloning report distinguish the two products of the operon."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "vppos_decarboxylation",
+            "predicate": "has input",
+            "object": "vppos_intermediate",
+            "description": "The second reaction consumes acetolactate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "conversion of \u03b1-acetolactate to acetoin",
+                "notes": "Maughan and Nicholson, pathway description before Table 5. The intermediate becomes the substrate for the second enzyme."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "vppos_decarboxylation",
+            "predicate": "has output",
+            "object": "vppos_acetoin",
+            "description": "The decarboxylase releases acetoin, which can accumulate outside the cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.175.12.3863-3875.1993",
+                "snippet": "Acetoin is a major extracellular product",
+                "notes": "Renna et al., abstract. The extracellular pool can reflect both synthesis and subsequent consumption."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.00881-08",
+                "snippet": "accumulated a greater concentration of acetoin than the wt",
+                "notes": "Nicholson, Results for Figure 4B. A difference early in the time course disappeared later. Sampling time affects the concentration available to the test."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "vppos_acetoin",
+            "predicate": "contributes to",
+            "object": "vppos_signal",
+            "description": "Sufficient acetoin supplies the precursor for the color reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00881-08",
+                "snippet": "acetoin standard solution",
+                "notes": "Nicholson, Methods. The study compared a standard and culture samples in a quantitative adaptation. The qualitative reaction uses the same analyte."
+              },
+              {
+                "reference": "DOI:10.1128/aem.44.1.40-43.1982",
+                "snippet": "acetoin is oxidized to diacetyl",
+                "notes": "Speckman and Collins, abstract. Their substrate comparisons support this intermediate in the Westerfeld reaction. Other compounds can also give signals."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "vppos_signal",
+            "predicate": "confers",
+            "object": "vppos_positive",
+            "description": "A visible red product defines the positive endpoint in the qualitative test.",
+            "evidence": [
+              {
+                "reference": "https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf",
+                "snippet": "shows red coloration on top of the culture",
+                "notes": "McDevitt, Figure 2A. The figure shows the positive color endpoint."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.00374-11",
+                "snippet": "Strains WN624 and WN715 produced both acetate and acetoin",
+                "notes": "Maughan and Nicholson, Figure 6 and Results. Chromatography at 48 hours corroborated acetoin production by two strains that gave positive overnight tests."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
           }
         ]
       }

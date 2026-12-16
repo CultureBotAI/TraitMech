@@ -49,27 +49,39 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (methyl-red-test-positive-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T17:59:27Z'
+  curator: codex
+  action: ADD_NET_ACIDIFICATION_FOR_POSITIVE_MR
+  changes: Separate the direct regulator comparison from acetate measurements and
+    biofilm pH recovery. Preserve the reported positive calls above the manual cutoff
+    and the open question about the historical panel.
+  llm_assisted: true
 definition_source: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
 evidence:
 - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
-  snippet: When the culture medium turns red after addition of methyl red, because
-    of a pH at or below 4.4 from the fermentation of glucose, the culture has a positive
-    result for the MR test (Fig.1A).
-  notes: The ASM protocol PDF defines a positive methyl-red-test readout as red culture
-    medium after methyl red is added, reflecting glucose fermentation that acidifies
-    the medium to pH 4.4 or lower.
+  snippet: the culture has a positive result for the MR test
+  notes: McDevitt, page 3. The manual describes a red endpoint at pH 4.4 or below
+    after glucose fermentation. The separate WN study used its own qualitative calls.
 - reference: DOI:10.1128/JCM.42.8.3665-3669.2004
-  snippet: 'In the ASM Manual of Clinical Microbiology, only 6 of the 18 biochemical
-    tests used in the present investigation are listed for Klebsiella species: indole,
-    MR, VP, LDC, ODC, and malonate'
-  notes: Hansen et al. evaluated methyl red as a conventional Klebsiella biochemical
-    test listed in the ASM Manual of Clinical Microbiology.
+  snippet: tests used in the present investigation
+  notes: Hansen et al., text before Table 1 and the methyl red row of Table 3. All
+    three laboratories found the tested K. ornithinolytica panel positive.
+- reference: DOI:10.1128/AEM.00374-11
+  snippet: did acidify the culture medium as judged by the MR test
+  notes: Maughan and Nicholson, Table 5. WN716 and WN700 were reported positive at
+    pH 4.5 and WN718 at pH 6.0. These are published test calls. The manual cutoff
+    alone would not recover them.
 canonical_examples:
 - taxon_id: NCBITaxon:54291
   taxon_label: Klebsiella ornithinolytica
   note: Hansen et al. Table 3 reported 100.0% methyl-red-positive results for K. ornithinolytica
     across the CPHL, NRL, and SSI reference laboratories.
   reference: DOI:10.1128/JCM.42.8.3665-3669.2004
+- taxon_id: NCBITaxon:1423
+  taxon_label: Bacillus subtilis
+  reference: DOI:10.1128/AEM.07742-11
+  note: The study reports positive methyl red reactions for WN1241 and WN716 in the
+    comparison accompanying Figure 1. The result varies among isolates.
 discussions:
 - discussion_id: methyl-red-test-positive-assay-parent-gap
   prompt: Resolve a non-assay parent for positive methyl-red-test phenotypes before
@@ -88,24 +100,192 @@ discussions:
     assay-parent gap, not the broader non-assay parent question for assay-outcome
     phenotypes.
 - discussion_id: methyl-red-test-positive-causal-graph-source-gap
-  prompt: Add primary literature evidence for mixed-acid fermentation enzymes (e.g.
-    PflB, LdhA, AckA-Pta) producing stable organic acids in Klebsiella ornithinolytica
-    before constructing causal_graphs.
+  prompt: Which pathways account for the acid remaining in the K. ornithinolytica
+    panel cited here?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record pairs an ASM pH-indicator color-change snippet with
-    a clinical identification panel count snippet (DOI:10.1128/JCM.42.8.3665-3669.2004),
-    lacking enzymatic or metabolic pathway quotes for the exemplar taxon.
+  - causal_graphs#mr_positive_net_acidification
+  rationale: The panel study documents test reactions. The B. subtilis evidence describes
+    an independent mechanism and does not resolve the identity of the acid-producing
+    enzymes in the historical panel.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
   - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
     supports: PARTIAL
-    snippet: When the culture medium turns red after addition of methyl red, because
-      of a pH at or below 4.4 from the fermentation of glucose, the culture has a
-      positive result for the MR test (Fig.1A).
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: because of a pH at or below 4.4
+    explanation: McDevitt, page 3. The manual links the red endpoint to low pH. The
+      reaction does not identify the acid-producing enzymes.
+causal_graphs:
+- graph_id: mr_positive_net_acidification
+  title: Acid production and limited pH recovery in a positive methyl red example
+  description: Bacillus subtilis cultures can remain acidic when the acetoin branch
+    is impaired. A regulator mutant gave a positive methyl red reaction. Independent
+    studies link acetate formation to acidification and acetoin biosynthesis to pH
+    recovery.
+  scope_status: MECHANISTIC
+  scope_notes: The genetic test, fermentation product measurements and time course
+    of pH recovery come from distinct comparisons. No experiment here attributes the
+    entire pH change of WN716 to acetate or establishes a unique cause for its test
+    result. The test alone cannot establish a specific mixed-acid pathway or quantify
+    its products.
+  nodes:
+  - node_id: mrpos_regulator
+    label: AlsR transcriptional activator
+    node_type: GENE_OR_PROTEIN
+    description: The intact transcriptional regulator activates the two genes of the
+      acetoin branch.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q04778
+      protein_label: HTH-type transcriptional regulator AlsR
+      gene_symbol: alsR
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 150
+      sequence_version: 1
+      role: The strain 168 accession identifies functional AlsR. It illustrates the
+        activity lost in the regulator mutant. It does not identify the disrupted
+        allele.
+      evidence:
+      - reference: DOI:10.1128/JB.06425-11
+        snippet: the LysR-type transcriptional regulator AlsR
+        notes: Frädrich et al., abstract. The authors tested the requirement for AlsR
+          in transcription of the acetoin operon.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A broad family term would include other LysR regulators with
+      different targets. The reviewed entry identifies a reference strain protein.
+  - node_id: mrpos_activation
+    label: AlsR-dependent activation of alsSD transcription
+    node_type: BIOLOGICAL_PROCESS
+    description: Activation supplies transcripts for the two acetoin enzymes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: General transcriptional regulation does not specify this promoter,
+      its regulator or the direction of the effect.
+  - node_id: mrpos_loss
+    label: loss of AlsR function
+    node_type: EXPERIMENTAL_FACTOR
+    description: The published comparison examined a strain with disrupted alsR alongside
+      other isolates.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The experimental contrast specifies a particular regulator and
+      strain context. A generic loss of function would be broader.
+  - node_id: mrpos_reduced
+    label: reduced capacity for acetoin synthesis
+    node_type: CAPACITY
+    description: Reduced availability of the two enzyme activities that would otherwise
+      convert pyruvate to acetoin.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0045151 denotes synthesis. The node represents a limitation
+      in the capacity for that process.
+  - node_id: mrpos_acid
+    label: persistence of extracellular acidification
+    node_type: EXPERIMENTAL_FACTOR
+    description: Acid production and limited recovery can leave the culture acidic
+      at the time of the test.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The endpoint concerns the extracellular environment of a particular
+      culture after metabolism. Neither a single organic acid nor intracellular pH
+      captures this condition.
+  - node_id: mrpos_acetate
+    label: acetate
+    node_type: CHEMICAL
+    description: A measured product of carbon metabolism. Its accumulation can accompany
+      acidification.
+    grounding: CHEBI:30089
+  - node_id: mrpos_positive
+    label: methyl red test positive
+    node_type: TRAIT
+    description: The culture gives a positive qualitative methyl red result.
+    grounding: METPO:1005014
+  edges:
+  - subject: mrpos_regulator
+    predicate: enables
+    object: mrpos_activation
+    description: The intact regulator activates transcription of the biosynthetic
+      operon.
+    evidence:
+    - reference: DOI:10.1128/JB.06425-11
+      snippet: purified B. subtilis RNA polymerase required AlsR
+      notes: Frädrich et al., abstract. Transcription from the alsSD promoter required
+        the regulator in vitro.
+    predicate_id: RO:0002327
+  - subject: mrpos_loss
+    predicate: inhibits
+    object: mrpos_activation
+    description: Loss of functional AlsR prevents normal activation of the acetoin
+      genes.
+    evidence:
+    - reference: DOI:10.1128/jb.175.12.3863-3875.1993
+      snippet: when alsR is disrupted the alsSD operon is not expressed
+      notes: Renna et al., abstract. The genetic and transcriptional evidence identifies
+        a requirement for AlsR.
+    predicate_id: RO:0002212
+  - subject: mrpos_loss
+    predicate: contributes to
+    object: mrpos_reduced
+    description: Loss of activation restricts the acetoin branch.
+    evidence:
+    - reference: DOI:10.1128/JB.06425-11
+      snippet: Acetoin formation from pyruvate requires α-acetolactate synthase and
+        acetolactate decarboxylase
+      notes: Frädrich et al., abstract. The two enzyme genes share the regulated operon.
+    - reference: DOI:10.1128/AEM.07742-11
+      snippet: but not acetoin (Voges-Proskauer [V-P] negative)
+      notes: The authors report a negative acetoin test in the regulator comparison.
+        This is a qualitative result and does not directly measure enzyme capacity.
+    predicate_id: RO:0002326
+  - subject: mrpos_reduced
+    predicate: contributes to
+    object: mrpos_acid
+    description: A diminished acetoin branch can limit recovery from acidification.
+    evidence:
+    - reference: DOI:10.1128/mbio.03387-23
+      snippet: retained the acidification phase yet completely lost the alkalinization
+        phase
+      notes: Tran et al., Figure 2 and accompanying text. Disruption of either biosynthetic
+        enzyme eliminated pH recovery in NCIB 3610 biofilms. Complementation restored
+        recovery. The WN cultures were a different system.
+    predicate_id: RO:0002326
+  - subject: mrpos_acetate
+    predicate: contributes to
+    object: mrpos_acid
+    description: Acetate production contributes to the acid load and can coexist with
+      reduced pH recovery.
+    evidence:
+    - reference: DOI:10.1128/mbio.03387-23
+      snippet: acetate production is a significant source of acidification
+      notes: Tran et al., Figure 2 and Results. The acetate pathway explained part
+        of the decrease in pH in biofilms. Other sources remained.
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: strain WN716 produced about twice as much acetate
+      notes: Maughan and Nicholson, Results for Figure 6. WN716 accumulated more acetate
+        than the comparison strains at 48 hours. This measurement took place after
+        the overnight test.
+    predicate_id: RO:0002326
+  - subject: mrpos_acid
+    predicate: contributes to
+    object: mrpos_positive
+    description: Persistent acidification can produce a positive color reaction.
+    evidence:
+    - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
+      snippet: a red coloration as a result of high acid production
+      notes: McDevitt, Figure 1A. The manual illustrates a red result at pH 4.4.
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: MR, methyl red assay for acid
+      notes: Maughan and Nicholson, Table 5 footnote. The qualitative test is a separate
+        observation from the reported pH.
+    predicate_id: RO:0002326
+  - subject: mrpos_loss
+    predicate: contributes to
+    object: mrpos_positive
+    description: The authors report a positive acid reaction in the alsR mutant and
+      in WN716.
+    evidence:
+    - reference: DOI:10.1128/AEM.07742-11
+      snippet: its production of acid (methyl red [MR] positive)
+      notes: Results and Figure 1. WN1241 is the defined regulator mutant. WN716 shared
+        the result but differed from its comparator in other respects.
+    predicate_id: RO:0002326

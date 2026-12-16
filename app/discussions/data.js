@@ -13749,13 +13749,13 @@ window.searchData = [
   "discussion_id": "methyl-red-test-causal-graph-source-gap",
   "prompt": "Keep causal mechanism curation on mixed_acid_fermentation.yaml or add organism-level enzymatic evidence for mixed-acid pyruvate catabolism alongside the pH-indicator protocol.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "methyl red test",
   "source_id": "METPO:1005013",
   "source_file": "methyl_red_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#methyl_red_ph_indicator"
   ],
   "rationale": "METPO:1005013 represents the diagnostic methyl red pH-indicator assay protocol (ASM Methyl Red and Voges-Proskauer protocol), whereas the underlying metabolic pathway is curated on mixed_acid_fermentation.yaml.",
   "num_experiments": 0,
@@ -13785,7 +13785,7 @@ window.searchData = [
  },
  {
   "discussion_id": "methyl-red-test-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for neutral fermentation end-product routing (acetoin/2,3-butanediol conversion) in methyl-red-negative Klebsiella pneumoniae before constructing causal_graphs.",
+  "prompt": "What accounts for the negative reactions in the historical K. pneumoniae panel?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13793,9 +13793,9 @@ window.searchData = [
   "source_id": "METPO:1005015",
   "source_file": "methyl_red_test_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#mr_negative_limited_acidification"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype supported by ASM protocol color-threshold and clinical panel reproducibility snippets (DOI:10.1128/JCM.42.8.3665-3669.2004) without enzymatic pathway quotes.",
+  "rationale": "A panel frequency does not establish which substrates the strains consumed or which products they formed. The B. subtilis comparison supplies a separate example of limited net acidification.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -13823,7 +13823,7 @@ window.searchData = [
  },
  {
   "discussion_id": "methyl-red-test-positive-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for mixed-acid fermentation enzymes (e.g. PflB, LdhA, AckA-Pta) producing stable organic acids in Klebsiella ornithinolytica before constructing causal_graphs.",
+  "prompt": "Which pathways account for the acid remaining in the K. ornithinolytica panel cited here?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13831,9 +13831,9 @@ window.searchData = [
   "source_id": "METPO:1005014",
   "source_file": "methyl_red_test_positive.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#mr_positive_net_acidification"
   ],
-  "rationale": "The current record pairs an ASM pH-indicator color-change snippet with a clinical identification panel count snippet (DOI:10.1128/JCM.42.8.3665-3669.2004), lacking enzymatic or metabolic pathway quotes for the exemplar taxon.",
+  "rationale": "The panel study documents test reactions. The B. subtilis evidence describes an independent mechanism and does not resolve the identity of the acid-producing enzymes in the historical panel.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -14052,13 +14052,13 @@ window.searchData = [
   "discussion_id": "voges-proskauer-test-causal-graph-source-gap",
   "prompt": "Keep causal mechanism curation on the metabolic pathway record (butanediol_fermentation) or add enzymatic evidence for alpha-acetolactate synthase (BudB) and decarboxylase (BudA) alongside the KOH/alpha-naphthol assay protocol.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "Voges-Proskauer test",
   "source_id": "METPO:1005016",
   "source_file": "voges_proskauer_test.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#voges_proskauer_acetoin_detection"
   ],
   "rationale": "METPO:1005016 represents the diagnostic Voges-Proskauer assay protocol (ASM Methyl Red and Voges-Proskauer protocol) detecting acetoin oxidation to diacetyl in KOH rather than a standalone organismal gene-to-trait mechanism.",
   "num_experiments": 0,
@@ -14071,7 +14071,7 @@ window.searchData = [
  },
  {
   "discussion_id": "voges-proskauer-test-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the absence of the alpha-acetolactate-to-acetoin pathway in Voges-Proskauer-negative Escherichia coli before considering a mechanism representation.",
+  "prompt": "What accounts for the negative reaction in the E. coli control shown in Figure 2B?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -14079,9 +14079,9 @@ window.searchData = [
   "source_id": "METPO:1005018",
   "source_file": "voges_proskauer_test_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#vp_negative_limited_acetoin"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype supported by a single ASM protocol color-comparison snippet without enzymatic pathway quotes.",
+  "rationale": "A yellow sample does not establish that a pathway is missing. The existing control lacks strain-specific evidence on acetoin synthesis, turnover and assay sensitivity. The mechanism in B. subtilis cannot establish the cause in E. coli.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -14109,7 +14109,7 @@ window.searchData = [
  },
  {
   "discussion_id": "voges-proskauer-test-positive-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for alpha-acetolactate synthase (BudB) and alpha-acetolactate decarboxylase (BudA) acetoin biosynthesis in Klebsiella oxytoca before constructing causal_graphs.",
+  "prompt": "Which enzymes account for acetoin production in the K. oxytoca panel cited here?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -14117,9 +14117,9 @@ window.searchData = [
   "source_id": "METPO:1005017",
   "source_file": "voges_proskauer_test_positive.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#vp_positive_acetoin_supply"
   ],
-  "rationale": "The current record pairs an ASM KOH-oxidation reagent chemistry snippet with a clinical identification panel count snippet (DOI:10.1128/JCM.42.8.3665-3669.2004), lacking organismal enzymatic catalysis quotes for acetoin biosynthesis.",
+  "rationale": "The panel study measured test outcomes. The enzyme assignments below come from B. subtilis. A mechanism for the panel organisms would need independent support.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [

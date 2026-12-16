@@ -36,27 +36,40 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (voges-proskauer-test-positive-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T17:59:27Z'
+  curator: codex
+  action: ADD_ACETOIN_SUPPLY_FOR_POSITIVE_VP
+  changes: Distinguish the AlsS and AlsD proteins from their catalytic activities
+    in Bacillus subtilis. Connect extracellular acetoin to color and retain the Klebsiella
+    panel as phenotype evidence only.
+  llm_assisted: true
 definition_source: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
 evidence:
 - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
-  snippet: In the presence of KOH the intermediate acetoin is oxidized to diacetyl,
-    a reaction which is catalyzed by a-naphthol (2). Diacetyl reacts with the guanidine
-    group associated with molecules contributed by peptone in the medium, to form
-    a pinkish-red-colored product (Fig. 2A).
-  notes: The ASM protocol PDF explains that the Voges-Proskauer reaction detects acetoin
-    through Barritt chemistry that forms a pinkish-red product.
+  snippet: to form a pinkish-red-colored product
+  notes: McDevitt, page 3 and Figure 2A. The test develops color through oxidation
+    of acetoin and a subsequent reaction of diacetyl.
 - reference: DOI:10.1128/JCM.42.8.3665-3669.2004
-  snippet: 'In the ASM Manual of Clinical Microbiology, only 6 of the 18 biochemical
-    tests used in the present investigation are listed for Klebsiella species: indole,
-    MR, VP, LDC, ODC, and malonate'
-  notes: Hansen et al. evaluated Voges-Proskauer as a conventional Klebsiella biochemical
-    test listed in the ASM Manual of Clinical Microbiology.
+  snippet: biochemical tests used in the present investigation
+  notes: Hansen et al., text before Table 1 and the Voges-Proskauer row in Table 2.
+    Three laboratories found the tested K. oxytoca panel positive. The paper reports
+    phenotype frequencies.
+- reference: DOI:10.1128/AEM.00374-11
+  snippet: WN699, WN715, and WN717 all produced acetoin by the VP test
+  notes: Maughan and Nicholson, Results and Table 5. The earlier isolates gave positive
+    results. Table 4 compares transcript levels in WN715 and WN716.
 canonical_examples:
 - taxon_id: NCBITaxon:571
   taxon_label: Klebsiella oxytoca
   note: Hansen et al. Table 2 reported 100.0% Voges-Proskauer-positive results for
     K. oxytoca across the CPHL, NRL, and SSI reference laboratories.
   reference: DOI:10.1128/JCM.42.8.3665-3669.2004
+- taxon_id: NCBITaxon:1423
+  taxon_label: Bacillus subtilis
+  reference: DOI:10.1128/AEM.00374-11
+  note: Maughan and Nicholson reported positive Voges-Proskauer results for WN624
+    and WN715 in Table 5. Chromatography on separate samples also detected acetoin
+    in both strains in Figure 6. Other isolates tested negative.
 discussions:
 - discussion_id: voges-proskauer-test-positive-assay-parent-gap
   prompt: Resolve a non-assay parent for positive Voges-Proskauer-test phenotypes
@@ -75,25 +88,220 @@ discussions:
     METPO assay-parent gap, not the broader non-assay parent question for assay-outcome
     phenotypes.
 - discussion_id: voges-proskauer-test-positive-causal-graph-source-gap
-  prompt: Add primary literature evidence for alpha-acetolactate synthase (BudB) and
-    alpha-acetolactate decarboxylase (BudA) acetoin biosynthesis in Klebsiella oxytoca
-    before constructing causal_graphs.
+  prompt: Which enzymes account for acetoin production in the K. oxytoca panel cited
+    here?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record pairs an ASM KOH-oxidation reagent chemistry snippet
-    with a clinical identification panel count snippet (DOI:10.1128/JCM.42.8.3665-3669.2004),
-    lacking organismal enzymatic catalysis quotes for acetoin biosynthesis.
+  - causal_graphs#vp_positive_acetoin_supply
+  rationale: The panel study measured test outcomes. The enzyme assignments below
+    come from B. subtilis. A mechanism for the panel organisms would need independent
+    support.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
   - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
     supports: PARTIAL
-    snippet: In the presence of KOH the intermediate acetoin is oxidized to diacetyl,
-      a reaction which is catalyzed by a-naphthol (2). Diacetyl reacts with the guanidine
-      group associated with molecules contributed by peptone in the medium, to form
-      a pinkish-red-colored product (Fig. 2A).
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: the intermediate acetoin is oxidized to diacetyl
+    explanation: McDevitt describes the detection reaction. The protocol does not
+      establish which enzymes operated in the panel.
+causal_graphs:
+- graph_id: vp_positive_acetoin_supply
+  title: Acetoin production and a positive Voges-Proskauer reaction
+  description: In Bacillus subtilis, AlsS and AlsD convert pyruvate to acetoin through
+    acetolactate. Acetoin remaining in the sample can give a positive color reaction.
+  scope_status: MECHANISTIC
+  scope_notes: The enzyme assignments, strain comparisons and color chemistry come
+    from complementary experiments. The WN strain study did not isolate the effect
+    of either enzyme in its positive isolates. The endpoint depends on net acetoin
+    accumulation and can have other chemical contributors. The panel observation in
+    K. oxytoca carries no enzyme assignment.
+  nodes:
+  - node_id: vppos_synthase
+    label: catabolic acetolactate synthase AlsS
+    node_type: GENE_OR_PROTEIN
+    description: The enzyme that supplies acetolactate to the acetoin branch in this
+      example.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q04789
+      protein_label: Acetolactate synthase
+      gene_symbol: alsS
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 158
+      sequence_version: 3
+      role: The reviewed strain 168 protein represents the catabolic acetolactate
+        synthase. The accession does not identify a sequenced WN isolate.
+      evidence:
+      - reference: DOI:10.1128/jb.175.12.3863-3875.1993
+        snippet: genes encoding these enzymes, alsS and alsD
+        notes: Renna et al., abstract. The authors cloned and sequenced both genes.
+          The reviewed alsS entry links the protein to this study.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0003984 names the activity. The protein node distinguishes
+      the catabolic enzyme from other acetolactate synthases. The accession identifies
+      a strain example.
+  - node_id: vppos_condensation
+    label: acetolactate synthase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Condensation of pyruvate to form acetolactate with release of carbon
+      dioxide.
+    grounding: GO:0003984
+  - node_id: vppos_pyruvate
+    label: pyruvate
+    node_type: CHEMICAL
+    description: Carbon substrate for the first reaction.
+    grounding: CHEBI:15361
+  - node_id: vppos_intermediate
+    label: 2-acetyllactate
+    node_type: CHEMICAL
+    description: The intermediate shared by the two reactions. The enzyme assignments
+      specify the S form. The chemical node groups stereoisomers.
+    grounding: CHEBI:57774
+  - node_id: vppos_decarboxylase
+    label: acetolactate decarboxylase AlsD
+    node_type: GENE_OR_PROTEIN
+    description: The second enzyme of the acetoin branch.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q04777
+      protein_label: Alpha-acetolactate decarboxylase
+      gene_symbol: alsD
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 152
+      sequence_version: 1
+      role: The strain 168 reference enzyme releases acetoin from acetolactate. The
+        reviewed reaction specifies the stereochemistry, which the color assay cannot
+        resolve.
+      evidence:
+      - reference: DOI:10.1128/AEM.00374-11
+        snippet: alsD-encoded α-acetolactate decarboxylase
+        notes: Maughan and Nicholson, pathway description before Table 5. The assignment
+          agrees with the earlier cloning study and the reviewed strain 168 entry.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0047605 describes an activity. The reviewed protein accession
+      represents the strain 168 example and cannot serve as a taxon-independent identifier.
+  - node_id: vppos_decarboxylation
+    label: acetolactate decarboxylase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Decarboxylation of the S intermediate releases R-acetoin and carbon
+      dioxide.
+    grounding: GO:0047605
+  - node_id: vppos_acetoin
+    label: acetoin
+    node_type: CHEMICAL
+    description: The product detected in the supernatant. The assay does not distinguish
+      its stereoisomers.
+    grounding: CHEBI:15688
+  - node_id: vppos_signal
+    label: red reaction product in the assay
+    node_type: CHEMICAL
+    description: Colored material that forms when diacetyl from the sample reacts
+      with guanidino groups.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The sources describe the reaction and resulting color without
+      assigning a single molecular structure to the colored material.
+  - node_id: vppos_positive
+    label: Voges-Proskauer test positive
+    node_type: TRAIT
+    description: The tested culture gives a positive Voges-Proskauer reaction.
+    grounding: METPO:1005017
+  edges:
+  - subject: vppos_synthase
+    predicate: enables
+    object: vppos_condensation
+    description: AlsS provides the synthase activity in the acetoin branch.
+    evidence:
+    - reference: DOI:10.1128/jb.175.12.3863-3875.1993
+      snippet: acetolactate synthase, and acetolactate decarboxylase
+      notes: Renna et al., abstract. The study identifies the two enzymes and the
+        genes for their production.
+    predicate_id: RO:0002327
+  - subject: vppos_condensation
+    predicate: has input
+    object: vppos_pyruvate
+    description: The synthase uses pyruvate as substrate.
+    evidence:
+    - reference: DOI:10.1128/JB.06425-11
+      snippet: Acetoin formation from pyruvate requires α-acetolactate synthase
+      notes: Frädrich et al., abstract. The two enzymes act in sequence in this branch.
+    predicate_id: RO:0002233
+  - subject: vppos_condensation
+    predicate: has output
+    object: vppos_intermediate
+    description: The first reaction supplies acetolactate.
+    evidence:
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: conversion of pyruvate to α-acetolactate
+      notes: Maughan and Nicholson, Results before Table 5. The authors identify the
+        substrate and the intermediate.
+    predicate_id: RO:0002234
+  - subject: vppos_decarboxylase
+    predicate: enables
+    object: vppos_decarboxylation
+    description: AlsD provides the decarboxylase activity.
+    evidence:
+    - reference: DOI:10.1128/JB.06425-11
+      snippet: acetolactate decarboxylase, both encoded by the alsSD operon
+      notes: Frädrich et al., abstract. The reviewed gene assignment and the primary
+        cloning report distinguish the two products of the operon.
+    predicate_id: RO:0002327
+  - subject: vppos_decarboxylation
+    predicate: has input
+    object: vppos_intermediate
+    description: The second reaction consumes acetolactate.
+    evidence:
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: conversion of α-acetolactate to acetoin
+      notes: Maughan and Nicholson, pathway description before Table 5. The intermediate
+        becomes the substrate for the second enzyme.
+    predicate_id: RO:0002233
+  - subject: vppos_decarboxylation
+    predicate: has output
+    object: vppos_acetoin
+    description: The decarboxylase releases acetoin, which can accumulate outside
+      the cell.
+    evidence:
+    - reference: DOI:10.1128/jb.175.12.3863-3875.1993
+      snippet: Acetoin is a major extracellular product
+      notes: Renna et al., abstract. The extracellular pool can reflect both synthesis
+        and subsequent consumption.
+    - reference: DOI:10.1128/AEM.00881-08
+      snippet: accumulated a greater concentration of acetoin than the wt
+      notes: Nicholson, Results for Figure 4B. A difference early in the time course
+        disappeared later. Sampling time affects the concentration available to the
+        test.
+    predicate_id: RO:0002234
+  - subject: vppos_acetoin
+    predicate: contributes to
+    object: vppos_signal
+    description: Sufficient acetoin supplies the precursor for the color reaction.
+    evidence:
+    - reference: DOI:10.1128/AEM.00881-08
+      snippet: acetoin standard solution
+      notes: Nicholson, Methods. The study compared a standard and culture samples
+        in a quantitative adaptation. The qualitative reaction uses the same analyte.
+    - reference: DOI:10.1128/aem.44.1.40-43.1982
+      snippet: acetoin is oxidized to diacetyl
+      notes: Speckman and Collins, abstract. Their substrate comparisons support this
+        intermediate in the Westerfeld reaction. Other compounds can also give signals.
+    predicate_id: RO:0002326
+  - subject: vppos_signal
+    predicate: confers
+    object: vppos_positive
+    description: A visible red product defines the positive endpoint in the qualitative
+      test.
+    evidence:
+    - reference: https://asm.org/getmedia/40946f85-9357-4563-aa8a-994427efa825/Methyl-Red-and-Voges-Proskauer-Test-Protocols.pdf
+      snippet: shows red coloration on top of the culture
+      notes: McDevitt, Figure 2A. The figure shows the positive color endpoint.
+    - reference: DOI:10.1128/AEM.00374-11
+      snippet: Strains WN624 and WN715 produced both acetate and acetoin
+      notes: Maughan and Nicholson, Figure 6 and Results. Chromatography at 48 hours
+        corroborated acetoin production by two strains that gave positive overnight
+        tests.
+    predicate_id: METPO:2007700
