@@ -16524,15 +16524,17 @@ window.searchData = [
  },
  {
   "discussion_id": "diatom-frustule-production-exemplars-and-mechanisms",
-  "prompt": "Resolve assay-strain provenance and production-specific causal evidence.",
+  "prompt": "Resolve Sin1 molecular partners and the distinct deposition, shaping and release steps.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "diatom frustule production",
   "source_id": "traitmech:000691",
   "source_file": "diatom_frustule_production.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical examples are assigned before reconciling study strains, collection provenance and current taxonomy. The two studies support wall-element formation but do not establish a conserved protein mechanism. The contact-site transport model and actin-associated expansion in Aram et al. remain proposals; unobserved vesicle fusion is not proof of its absence. Separate silica deposition, shaping, exocytosis and wall assembly when evaluating perturbation evidence. Functional evidence and taxon-paired accessions are required for protein edges; sequence features alone are insufficient. Mechanism is deferred, not claimed absent, and no universal intracellular route is imposed on all diatom silica structures.",
+  "attaches_to": [
+   "causal_graphs#frustule_sin1_silica_deposition"
+  ],
+  "rationale": "The graph now represents a source-backed, nonessential Sin1 contribution in CCMP1335, with a separately checked unreviewed reference protein and a qualified wild-type taxon example. Native polyamine binding, causal mediation through z-axis expansion, Sin2 compensation, precise proteolysis and cross-link chemistry remain unestablished. No rescue was found within the inspected 2019 main article, ten-page supplement and nine-page peer-review file; the four-site off-target check applies only to knockout-1. Morphology counts and height profiles are nested and reported as unreplicated. The 2017 construct-length and figure-locator discrepancies remain explicit. Aram contact-site transport and actin-force models are hypotheses, and Bedoshvili abstract observations do not establish a universal release route. Exact family/process grounding remains bounded rather than forced to obsolete or overly broad terms.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
