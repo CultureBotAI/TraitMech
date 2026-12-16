@@ -771,7 +771,7 @@ def render_pages(args: argparse.Namespace) -> int:
          "relations": [
              {"predicate": "parent_traits", "target": parent,
               "label": parent_labels.get(parent, parent),
-              "url": page_path.get(parent) or curie_url(parent)}
+              "url": None if parent in page_path else curie_url(parent)}
              for parent in doc.get("parent_traits") or []
          ]}
         for curie, doc in by_curie.items()
