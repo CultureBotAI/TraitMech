@@ -17009,15 +17009,17 @@ window.searchData = [
  },
  {
   "discussion_id": "eukaryotic-flagellar-autotomy-mechanism",
-  "prompt": "Keep the shedding phenotype separate from universal katanin or sequence-based mechanism claims.",
+  "prompt": "Resolve molecular ordering, the native severing catalyst and stimulus-specific protein roles.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "eukaryotic flagellar autotomy",
   "source_id": "traitmech:000731",
   "source_file": "eukaryotic_flagellar_autotomy.yaml",
-  "attaches_to": [],
-  "rationale": "A protein-resolved graph requires taxon-paired authority-checked accessions and edge-specific experiments. Domain, motif, gene or mutant names alone do not establish the organismal phenotype. The p60 study constrains a proposed universal severing mechanism; it does not establish dispensability of every katanin function. No universal FA1, FA2, TRP15, IFT or calcium requirement is asserted. Mechanisms are deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#eukauto_chlamydomonas_genetic_contributions"
+  ],
+  "rationale": "The genetic comparisons implicate Fa2, TRP15 and FAP16. Their order of action remains unknown. The K46R mutation may impair kinase activity, TRP15 may carry calcium and FAP16 may serve a docking function. None of these molecular steps was measured directly. Rescue with multigene fragments leaves the sufficiency of the individual genes unresolved. Cells still shed flagella in the tested p60 mutants and after transcript knockdown. Residual protein function remains possible. Identifying the severing enzyme, kinase substrate and calcium sensor will require separate evidence for each step, taxon and stimulus.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -17028,7 +17030,7 @@ window.searchData = [
  },
  {
   "discussion_id": "eukaryotic-flagellar-autotomy-provenance",
-  "prompt": "Resolve strain provenance and preserve source-access limits before adding canonical taxa.",
+  "prompt": "Resolve historical experimental-stock sequences and retain source-access and annotation limits.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -17036,7 +17038,7 @@ window.searchData = [
   "source_id": "traitmech:000731",
   "source_file": "eukaryotic_flagellar_autotomy.yaml",
   "attaches_to": [],
-  "rationale": "Study organism and strain names remain qualified observations, not canonical taxon assertions. Distinct papers from the Quarmby group are not independent-laboratory replication. MED/Crossref fields and available PubMed/publisher records were checked for notices; this is not comprehensive correction/retraction clearance. Publisher DOI requests failed in the follow-up, some PMC requests returned challenge pages, and the 2003 PubMed page yielded no usable text. Those failures do not negate earlier directly retrieved primary materials, but are not successful source checks. The 2016 supplementary index digest mismatch remains recorded; nine substantive assets matched supplied digests. No paid research, human sign-off or raw-data reanalysis is implied.",
+  "rationale": "The phenotype example comes from 137c/CC-125. The Fa2 reference comes from CC-503/cw92 mt+ (GCA_000002595.3). Neither identifies the sequences of S1D2/CC-2290, B214/G1 or all mutant stocks. The review covered the article text, selected original figures, the complete Hilton PDF and all three supplementary tables. The new full archive listing and selected PDF digests were checked separately from the earlier index discrepancy. Allele numbering, gene models, splice sites, predicted lengths, primer positions and variant calls still need reconciliation. Some Fa2 and Dymek panels and the Dymek supplements remain outside this review. Metadata and access challenges were excluded. The papers overlap in authorship. Independent replication, raw-data reanalysis, exhaustive notice checks and human review remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17123,7 +17125,7 @@ window.searchData = [
   "source_id": "traitmech:000733",
   "source_file": "eukaryotic_flagellar_resorption.yaml",
   "attaches_to": [],
-  "rationale": "This physiological phenotype concerns shortening of a previously assembled eukaryotic axoneme. Static short flagella, failed assembly, nonmotility, bending or coiling, passive breakage, or shedding a largely intact organelle alone do not establish it. Neither complete structural disappearance nor complete protein recycling is required. Basal severing and residual transition zones can accompany resorption; the class does not require an intact base or the absence of severing. Eukaryotic flagellar autotomy traitmech:000731 and bacterial polar flagellar ejection traitmech:000732 have different endpoints. Bacterial periplasmic resorption involves a different apparatus. No organism-level disjointness is asserted. Phenotype METPO:1000059 is the definition-based parent; locomotion is not required. Palmelloid formation traitmech:000654 does not require flagellar loss.",
+  "rationale": "This physiological phenotype concerns shortening of a previously assembled eukaryotic axoneme. Static short flagella, failed assembly, nonmotility, bending or coiling, passive breakage, or shedding a largely intact organelle alone do not establish it. Neither complete structural disappearance nor complete protein recycling is required. Basal severing and residual transition zones can accompany resorption. The class does not require an intact base or the absence of severing. Eukaryotic flagellar autotomy traitmech:000731 and bacterial polar flagellar ejection traitmech:000732 have different endpoints. Bacterial periplasmic resorption involves a different apparatus. No organism-level disjointness is asserted. Phenotype METPO:1000059 is the definition-based parent. Locomotion is not required. Palmelloid formation traitmech:000654 does not require flagellar loss.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -17151,15 +17153,17 @@ window.searchData = [
  },
  {
   "discussion_id": "eukaryotic-flagellar-resorption-mechanism",
-  "prompt": "Keep the phenotype separate from universal disassembly or sequence-based mechanisms.",
+  "prompt": "Resolve native FLS2 targets and the molecular connection from transport to axonemal shortening.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "eukaryotic flagellar resorption",
   "source_id": "traitmech:000733",
   "source_file": "eukaryotic_flagellar_resorption.yaml",
-  "attaches_to": [],
-  "rationale": "The studies discuss different models of axonemal disassembly. Do not require a universal tip-to-base direction, basal severing site, tubulin modification, IFT defect, calcium threshold, stimulus or cell-cycle transition. Induced and mutant observations support the phenotype without becoming natural canonical exemplars. A protein-resolved graph requires taxon-paired authority-checked accessions and edge-specific experiments. A gene, domain, motif or sequence profile alone does not establish organelle resorption. Mechanisms are deferred, not claimed absent. No exact synonyms or mappings are asserted.",
+  "attaches_to": [
+   "causal_graphs#eukresorp_fls2_transport_activity"
+  ],
+  "rationale": "The C-terminal deletion may impair functions beyond transport, and the IFT70 deletions also disrupt interactions within the transport complex. The timing of CrKinesin13 phosphorylation and the selected CALK and IFT blots leave the native FLS2 substrate unresolved. FLS1 knockdown in fls2 produced a stronger defect, but the experiment did not establish a double knockout. The 2009 kinesin study provides context on RNA interference, initial length and transport. The review covered its main HTML text. Access challenges prevented checks of the original figures and supplementary methods. Stimulus, direction of disassembly, basal structures and recycling may differ in other contexts.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17168,7 +17172,7 @@ window.searchData = [
  },
  {
   "discussion_id": "eukaryotic-flagellar-resorption-provenance",
-  "prompt": "Resolve strain provenance and preserve source-access limits before adding canonical taxa.",
+  "prompt": "Retain experimental-stock, source-representation and numerical-data limits.",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -17176,7 +17180,7 @@ window.searchData = [
   "source_id": "traitmech:000733",
   "source_file": "eukaryotic_flagellar_resorption.yaml",
   "attaches_to": [],
-  "rationale": "Source-designated strain names remain qualified observations; laboratory wild type is not proof of natural provenance, and a mutant label alone does not establish genetic engineering. Two distinct supporting publications are not a claim of independent-laboratory replication. The 2010 context paper shares authors with the 2003 study and is not a third definition citation. MED/Crossref identities and available publisher/PubMed notice fields were checked; this is not comprehensive correction/retraction clearance. Some publisher, PMC and PubMed attempts failed or returned challenge pages. Public PMC cloud assets and the directly retrieved 2003 PDF/XML retain their own successful provenance; failed requests are not relabeled as successful source checks. No raw-data reanalysis, paid research or human scientific sign-off is implied.",
+  "rationale": "The experimental strain was 21gr mt+ (CC-1690). The CC-503/cw92 reference assembly GCA_000002595.3 cannot authenticate that stock. The review covered all 19 pages, seven figures and 575 populated cells across five sheets of the Zhao supplement. The stored workbook values were read without rendering or recalculation. They report summary means, SD and division percentages. Individual measurements, replicate identifiers and raw blots remain unavailable from these summaries. Figure 1 counts cilia while the Methods count cells. The independent culture count, Figure 6 panel labels, overlapping construct boundaries, Figure 7 comparator labels, an untimed zero pair and offset time columns remain unresolved. Earlier visual checks of the definition sources were retained. The source manifest records the checks on each file. Independent review and exhaustive checks for subsequent notices remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
