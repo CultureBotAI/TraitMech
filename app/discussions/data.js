@@ -12391,18 +12391,22 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-internal-mycorrhizal-vesicle-readouts",
-  "prompt": "Separate vesicle formation, storage and causal mechanisms.",
+  "prompt": "Which fungal processes initiate a storage swelling independently of changes in total colonization?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal internal mycorrhizal vesicle formation",
   "source_id": "traitmech:000670",
   "source_file": "fungal_internal_mycorrhizal_vesicle_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Require a vesicle-specific morphological observation; pooled spores-and-vesicles or colonized-root-length percentages must not become vesicle counts or fungal-cell fractions. Neither these images nor the lipid-storage terminology establish universal lifespan, wall layers, infectivity, nutrient transfer, reciprocal benefit or developmental timing. Host signaling mutants and lipid-transfer assays are not fungal gene perturbations. A protein-resolved formation graph is deferred pending direct causal evidence and authority-verified fungal protein examples; it is not claimed biologically absent.",
+  "attaches_to": [
+   "causal_graphs#plant_lipid_supply_and_internal_fungal_vesicles"
+  ],
+  "rationale": "The host lipid comparison supports a contribution to vesicle development. Retain the distinction between root length bearing vesicles, individual vesicle counts and the fraction of fungal cells that form them. Host lipid supply and uptake assays leave the fungal control of local hyphal shape unresolved. Formation alone does not establish a lifespan, infectivity or later mobilization of stored lipid.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1094/MPMI-01-22-0026-R"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_internal_mycorrhizal_vesicle_formation.html#fungal-internal-mycorrhizal-vesicle-readouts"
  },
@@ -12529,18 +12533,22 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-peloton-formation-versus-function",
-  "prompt": "Separate formation from nutrient transfer and proposed regulation.",
+  "prompt": "What controls hyphal bending after the fungus enters a host cell?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "fungal peloton formation",
   "source_id": "traitmech:000666",
   "source_file": "fungal_peloton_formation.yaml",
-  "attaches_to": [],
-  "rationale": "The phenotype does not require a measured nutrient flux, exclusive mutualism, a universal lifespan, or a specific plant-driven mechanism. Transcript associations and isolated transporter complementation do not establish the native formation pathway. Nutrient transfer before or during coil degeneration is a separate question from morphogenesis. A protein-resolved causal graph is deferred pending direct formation perturbations and authority-verified protein anchors; a mechanism is not claimed biologically absent. Keep the example's MUT4182 separate from Tulasnella sp. SV6 (MUT4178) studied in DOI:10.1186/s43008-024-00165-6: that paper uses AL13/4D as a reference genome, not as its culture.",
+  "attaches_to": [
+   "causal_graphs#intracellular_coils_in_orchids_and_ericoid_roots"
+  ],
+  "rationale": "A reduction in occupied cells can reflect changes in colonization, host development or fungal fitness. In the ericoid study, Sod1 loss also affected conidiation. Direct control of bending by a fungal protein remains unresolved. In orchids, nutrient transport measurements concern established coils. Keep the Serapias microscopy strain MUT4182 distinct from HR1-1 and the separate SV6 strain MUT4178.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.3389/fpls.2026.1924430"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_peloton_formation.html#fungal-peloton-formation-versus-function"
  },
@@ -13968,7 +13976,7 @@ window.searchData = [
  },
  {
   "discussion_id": "rhizoid-colony-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for branching multicellular filamentation, surfactant production, or sliding motility underlying rhizoid colony morphology before constructing causal_graphs.",
+  "prompt": "What controls the persistence of end-to-end attachments and the direction of bundle growth in different isolates?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13976,13 +13984,13 @@ window.searchData = [
   "source_id": "METPO:1007068",
   "source_file": "rhizoid_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#rhizoid_colony_growth_of_branching_cell_chains"
   ],
-  "rationale": "The current record carries a single general colony-morphology overview snippet (DOI:10.7759/cureus.374) without specific genetic or cellular morphogenesis quotes.",
+  "rationale": "The cell and colony images show how projecting strands create a branching outline. Similar transcription patterns in DX and SIN do not explain their opposite curvature, and the compact derivative shows that bundling alone is insufficient.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.7759/cureus.374"
+   "DOI:10.1186/1471-2180-2-33"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/rhizoid_colony.html#rhizoid-colony-causal-graph-source-gap"

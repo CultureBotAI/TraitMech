@@ -18,36 +18,42 @@ synonyms:
 evidence:
 - reference: DOI:10.1128/MMBR.66.3.506-577.2002
   snippet: complexed cellulase systems
-  notes: Lynd et al. review microbial cellulose utilization, its enzymology, and cellulosome
-    systems.
+  notes: Lynd et al. describe both free enzymes and cellulosomes. The thermophilic
+    anaerobe illustrates the second arrangement. The review also distinguishes hydrolysis
+    from subsequent utilization of the soluble products.
 - reference: DOI:10.1016/j.cbpa.2015.10.018
-  notes: Cragg et al. place cellulose deconstruction within lignocellulose degradation
-    across diverse organisms.
+  notes: Cragg et al. discuss breakdown of the plant cell wall as a whole. The specific
+    process here is hydrolysis of the cellulose fraction.
+  snippet: multiple complementary enzymes
 canonical_examples:
 - taxon_id: NCBITaxon:1515
   taxon_label: Acetivibrio thermocellus
-  note: Thermophilic anaerobe secreting the paradigm cellulosome (formerly Clostridium
-    thermocellum). Ruminococcus is the mesophilic rumen model.
+  note: The structural study uses the name Clostridium thermocellum. Its CelS protein
+    exemplifies a catalytic component of an extracellular cellulose-degrading complex.
   reference: DOI:10.1016/S0022-2836(02)00497-7
 causal_graphs:
 - graph_id: cellulolysis_cellulase_systems
-  title: Cellulolysis hydrolyzes cellulose to glucose
-  description: Evidence-backed causal sketch linking cellulase systems (cellulosomes
-    / free enzymes) to cellulose hydrolysis into cellodextrins and glucose.
+  title: How cellulases release soluble sugars from cellulose
+  description: Internal cuts create new chain ends. Cellobiohydrolases release cellobiose,
+    which a beta-glucosidase can then split into glucose. In a cellulosome, a scaffold
+    brings several enzymes together.
   scope_status: MECHANISTIC
-  scope_notes: The graph combines free cellulases and cellulosome organization. The
-    A. thermocellus CelS example supports the cellobiohydrolase and cellulosome branch,
-    not every cellulase or regulatory component in the graph.
+  scope_notes: This graph distinguishes cooperating activities from their physical
+    arrangement. The CelS and scaffold observations concern Acetivibrio thermocellus.
+    The carbon repression example concerns Thermobifida fusca. Free enzymes can also
+    hydrolyze cellulose. The extent of subsequent conversion to glucose and the sugars
+    taken up by the cell depend on the organism.
   nodes:
   - node_id: cellulolysis_trait
     label: cellulolysis
     node_type: TRAIT
     grounding: traitmech:000111
-    description: Hydrolysis of cellulose to assimilable sugars.
+    description: An organism can break cellulose into shorter carbohydrates by hydrolysis.
   - node_id: cellulase
     label: cellulase systems
     node_type: GENE_OR_PROTEIN
-    description: Endoglucanases, exoglucanases, and beta-glucosidases (sometimes cellulosomal).
+    description: Enzymes that cooperate in cellulose hydrolysis. They can act separately
+      or as components of a complex.
     grounding_status: REVIEWED_LABEL_ONLY
     grounding_notes: This system-level node combines multiple catalytic families and
       free-enzyme versus cellulosomal architectures, so no single protein-family term
@@ -55,12 +61,13 @@ causal_graphs:
   - node_id: glucose
     label: glucose
     node_type: CHEMICAL
-    description: Monomeric assimilable sugar released from cellulose.
+    description: A possible product of further hydrolysis of soluble sugars.
     grounding: CHEBI:17234
   - node_id: cellulose
     label: cellulose
     node_type: CHEMICAL
-    description: Beta-1,4-linked glucose polymer substrate.
+    description: In cellulose, chains of beta-1,4-linked glucose residues associate
+      into fibers. The grounding denotes the glucan chain.
     grounding: CHEBI:18246
   - node_id: endoglucanase
     label: endoglucanase
@@ -68,9 +75,10 @@ causal_graphs:
     description: Cellulase that cleaves internal bonds of cellulose chains.
     grounding: GO:0008810
   - node_id: cellobiohydrolase
-    label: cellobiohydrolase / exoglucanase
+    label: reducing-end cellobiohydrolase
     node_type: GENE_OR_PROTEIN
-    description: Cellulase that processively releases cellobiose from chain ends.
+    description: An exoglucanase that acts from a reducing chain end and releases
+      cellobiose. Other exoglucanases can differ in direction and products.
     grounding: GO:0102252
     protein_examples:
     - uniprot_id: UniProtKB:P0C2S5
@@ -79,17 +87,18 @@ causal_graphs:
       taxon_id: NCBITaxon:1515
       taxon_label: Acetivibrio thermocellus
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 81
+      retrieved_on: '2026-12-16'
+      entry_version: 82
       sequence_version: 1
-      role: Catalytic CelS component of the A. thermocellus cellulosome; this accession
-        denotes the cellobiohydrolase component, not the complete cellulosome.
+      role: CelS, also called Cel48S, is a reducing-end cellobiohydrolase in the Acetivibrio
+        thermocellus cellulosome. The structures cover its catalytic domain. UniProt
+        attributes the N-terminal sequence of this entry to PDB 1L1Y.
       evidence:
       - reference: DOI:10.1016/S0022-2836(02)00497-7
         snippet: Cellobiohydrolase CelS plays an important role in the cellulosome
-        notes: The primary structural and catalytic study identifies CelS as the major
-          enzymatic component of the A. thermocellus cellulosome. UniProtKB P0C2S5
-          is the reviewed CelS entry from that species.
+        notes: The study identifies CelS in the complex and examines its catalytic
+          domain with an oligosaccharide substrate and a cellobiose product. UniProt
+          links the sequence to this work and to the deletion study.
   - node_id: beta_glucosidase
     label: beta-glucosidase
     node_type: GENE_OR_PROTEIN
@@ -126,166 +135,186 @@ causal_graphs:
   - node_id: ccr
     label: carbon catabolite repression
     node_type: BIOLOGICAL_PROCESS
-    description: Glucose-signal-driven repression of catabolic gene transcription.
+    description: The presence of an alternative carbon source can reduce expression
+      of enzymes that act on cellulose.
+    grounding: GO:0061985
   edges:
   - subject: cellulase
     predicate: confers
     object: cellulolysis_trait
-    description: Cellulase systems hydrolyze cellulose extracellularly.
+    description: Cooperating enzymes hydrolyze the insoluble polymer and release shorter
+      sugars.
     evidence:
     - reference: DOI:10.1128/MMBR.66.3.506-577.2002
-      notes: Lynd et al. review microbial cellulose utilization and the cellulase
-        systems involved.
+      snippet: higher collective activity
+      notes: The review describes synergy between internally acting and end-acting
+        enzymes and further processing of soluble products.
     predicate_id: METPO:2007700
-  - subject: cellulolysis_trait
-    predicate: produces
-    object: glucose
-    description: Cellulose hydrolysis yields cellodextrins and glucose.
-    evidence:
-    - reference: DOI:10.1016/j.cbpa.2015.10.018
-      notes: Cragg et al. place cellulose deconstruction within lignocellulose degradation.
-    predicate_id: METPO:2007800
   - subject: endoglucanase
-    predicate: degrades
+    predicate: hydrolyzes
     object: cellulose
-    description: Endoglucanase participates in concerted hydrolysis of cellulose.
+    description: Internal cleavage generates shorter chains and exposes additional
+      ends.
     evidence:
-    - reference: DOI:10.1093/jambio/lxac002
-      notes: Complete degradation of cellulose to glucose requires concerted action
-        of cellobiohydrolases, endoglucanases and beta-glucosidases.
-    predicate_id: METPO:2007809
+    - reference: DOI:10.1186/s13568-023-01658-0
+      snippet: randomly cleave internal bonds
+      notes: The introduction distinguishes internal cuts from removal of terminal
+        sugars.
+    predicate_id: METPO:2007808
   - subject: cellobiohydrolase
-    predicate: degrades
+    predicate: hydrolyzes
     object: cellulose
-    description: Cellobiohydrolase/exoglucanase participates in concerted hydrolysis
-      of cellulose.
+    description: CelS acts on cellulose from a chain end.
     evidence:
-    - reference: DOI:10.1093/jambio/lxac002
-      notes: Complete degradation of cellulose to glucose requires concerted action
-        of cellobiohydrolases, endoglucanases and beta-glucosidases.
-    predicate_id: METPO:2007809
+    - reference: DOI:10.1128/jb.177.6.1641-1644.1995
+      snippet: a preference for amorphous or crystalline cellulose
+      notes: Purified recombinant CelS acted on both forms of cellulose. The structural
+        study and GO:0102252 identify its direction of action.
+    predicate_id: METPO:2007808
   - subject: beta_glucosidase
     predicate: hydrolyzes
     object: cellobiose
-    description: Beta-glucosidase hydrolyzes cellobiose in the downstream saccharification
-      step.
+    description: A beta-glucosidase can split the soluble disaccharide.
     evidence:
     - reference: DOI:10.1186/s13568-023-01658-0
-      notes: Beta-glucosidase activity converting cellobiose into glucose.
+      snippet: converting cellobiose into glucose
+      notes: The introduction places this reaction after release of cellobiose.
     predicate_id: METPO:2007808
   - subject: beta_glucosidase
     predicate: produces
     object: glucose
-    description: Beta-glucosidase releases glucose from cellobiose.
+    description: Hydrolysis of cellobiose releases glucose.
     evidence:
-    - reference: DOI:10.1186/s13568-023-01658-0
-      notes: Beta-glucosidase activity converting cellobiose into glucose; product
-        edge directly stated.
+    - reference: DOI:10.1128/MMBR.66.3.506-577.2002
+      snippet: cellobiose to glucose
+      notes: The description of the three catalytic activities assigns this conversion
+        to beta-glucosidases.
     predicate_id: METPO:2007800
   - subject: cellulosome
-    predicate: has backbone component
+    predicate: includes
     object: scaffoldin
-    description: Cellulosomes are multienzyme complexes built on scaffoldins.
+    description: In the thermocellum system, the scaffoldin CipA provides a backbone
+      for enzyme docking.
     evidence:
-    - reference: DOI:10.1093/jambio/lxac002
-      notes: They are multienzyme complexes built on scaffoldins.
+    - reference: DOI:10.1073/pnas.1936124100
+      snippet: on a multifaceted molecular scaffold
+      notes: The structural paper describes the scaffold that organizes the enzymes.
+    predicate_id: biolink:has_part
   - subject: scaffoldin
-    predicate: contains
+    predicate: includes
     object: cohesin_domain
-    description: Scaffoldins bear cohesin modules.
+    description: The repeated cohesin domains provide docking sites.
     evidence:
-    - reference: DOI:10.3389/fmicb.2023.1288286
-      notes: Scaffoldins are the non-catalytic backbone and bear modules called cohesin.
+    - reference: DOI:10.1128/MMBR.66.3.506-577.2002
+      snippet: includes nine cohesins
+      notes: The number applies to CipA in the example. It is not a fixed stoichiometry
+        for every cellulosome.
+    predicate_id: biolink:has_part
   - subject: dockerin_domain
-    predicate: binds to
+    predicate: interacts with
     object: cohesin_domain
-    description: Dockerin-cohesin interaction assembles enzymes onto the scaffoldin.
+    description: A dockerin on an enzyme binds a cohesin on the scaffold.
     evidence:
-    - reference: DOI:10.1093/jambio/lxac002
-      notes: Dockerin modules interacting with scaffoldin cohesin modules; canonical
-        assembly interaction.
+    - reference: DOI:10.1073/pnas.1936124100
+      snippet: '"cohesin" domains interact with corresponding "dockerin" domains'
+      notes: The authors determined the structure of the interacting domains. This
+        pair illustrates enzyme recruitment.
+    predicate_id: biolink:interacts_with
   - subject: ccr
-    predicate: represses production of
+    predicate: negatively regulates
     object: cellulase
-    description: Carbon catabolite repression lowers production of the cellulase machinery
-      when glucose signals are high.
+    description: Glucose can reduce the production of cellulases in Thermobifida fusca.
     evidence:
-    - reference: DOI:10.1093/jambio/lxac002
-      snippet: transcription of lignocellulose-catabolic genes
-      notes: CcpA recognition of CRE sites represses transcription of the genes encoding
-        lignocellulose-catabolic proteins; the genes are metadata rather than graph
-        nodes.
+    - reference: DOI:10.1128/MMBR.66.3.506-577.2002
+      snippet: catabolite repression in the presence of glucose
+      notes: The regulatory discussion describes expression of cellulase genes in
+        T. fusca. It does not imply inhibition of a pre-existing enzyme.
+    - reference: DOI:10.1128/jb.180.14.3529-3532.1998
+      snippet: Endocellulases and exocellulases showed distinctly different regulation
+        patterns
+      notes: The study of ER1 under its earlier name Thermomonospora fusca cautions
+        against assuming identical responses for the six enzymes.
+    predicate_id: RO:0002212
   - subject: cellulose
     predicate: is hydrolyzed to
     object: cellobiose
-    description: Cellulose depolymerization yields cellobiose as the principal soluble
-      disaccharide product, completing the substrate-to-product cascade.
+    description: Hydrolysis can release cellobiose alongside other soluble products.
     evidence:
-    - reference: DOI:10.1111/j.1742-4658.2010.07585.x
-      snippet: cleave off cellobiose
-      notes: Substrate-product step of the catalytic cascade; cellobiose is the dominant
-        but not the only soluble product (cellodextrins of higher DP also occur).
+    - reference: DOI:10.1128/jb.177.6.1641-1644.1995
+      snippet: crystalline cellulose were cellobiose and cellotriose
+      notes: The assay with recombinant CelS distinguishes two products.
     predicate_id: RO:0001001
   - subject: cellobiohydrolase
     predicate: produces
     object: cellobiose
-    description: Cellobiohydrolase processively releases cellobiose from cellulose
-      chain ends.
+    description: Cellobiose was the main product recovered from crystalline cellulose
+      treated with recombinant CelS.
     evidence:
-    - reference: DOI:10.1128/aem.01742-24
-      snippet: GH48, GH6 with CBM2 domains … release glucose and cellobiose from chain
-        ends
-      notes: Enzyme-product edge that links the chain-end-acting cellulases to the
-        downstream beta-glucosidase step. Exact product ratio is enzyme-dependent.
+    - reference: DOI:10.1128/jb.177.6.1641-1644.1995
+      snippet: cellobiose and cellotriose at a ratio of 5:1
+      notes: This product ratio describes the assay in that paper.
     predicate_id: METPO:2007800
   - subject: endoglucanase
     predicate: part of
     object: cellulase
-    description: Endoglucanase is a component activity of the concerted cellulase
-      system.
+    description: Internal cleavage is one activity of the system.
     evidence:
-    - reference: DOI:10.1093/jambio/lxac002
-      snippet: Complete degradation of cellulose to glucose requires concerted action
-        of cellobiohydrolases, endoglucanases and beta-glucosidases.
-      notes: Establishes the three component activities as members of one cellulase
-        system rather than independent actors.
+    - reference: DOI:10.1186/s13568-023-01658-0
+      snippet: endoglucanases (EC 3.2.1.4)
+      notes: The introduction assigns this activity to enzymes that act within a chain.
     predicate_id: biolink:part_of
   - subject: cellobiohydrolase
     predicate: part of
     object: cellulase
-    description: Cellobiohydrolase/exoglucanase is a component activity of the concerted
-      cellulase system.
+    description: An end-acting enzyme can process chains exposed by internal cleavage.
     evidence:
-    - reference: DOI:10.1093/jambio/lxac002
-      snippet: Complete degradation of cellulose to glucose requires concerted action
-        of cellobiohydrolases, endoglucanases and beta-glucosidases.
-      notes: Establishes the three component activities as members of one cellulase
-        system rather than independent actors.
+    - reference: DOI:10.1186/s13568-023-01658-0
+      snippet: attack the ends of the cellulose chain
+      notes: The article describes the general role of exoglucanases. CelS illustrates
+        a specific direction of action.
     predicate_id: biolink:part_of
   - subject: beta_glucosidase
     predicate: part of
     object: cellulase
-    description: Beta-glucosidase is a component activity of the concerted cellulase
-      system.
+    description: Further hydrolysis of soluble products can complement the chain-cleaving
+      enzymes.
     evidence:
-    - reference: DOI:10.1093/jambio/lxac002
-      snippet: Complete degradation of cellulose to glucose requires concerted action
-        of cellobiohydrolases, endoglucanases and beta-glucosidases.
-      notes: Establishes the three component activities as members of one cellulase
-        system rather than independent actors.
+    - reference: DOI:10.1128/MMBR.66.3.506-577.2002
+      snippet: synergy between exoglucanases and β-glucosidases
+      notes: The relationship is functional. The beta-glucosidase need not be physically
+        attached to the scaffold.
     predicate_id: biolink:part_of
   - subject: cellulosome
     predicate: confers
     object: cellulolysis_trait
-    description: Cellulosomes are one of the alternative cellulase-system architectures
-      that confer cellulolysis; they are taxonomically restricted, not universal.
+    description: A cellulosome can provide several cooperating activities in one complex.
     evidence:
-    - reference: DOI:10.1128/MMBR.66.3.506-577.2002
-      snippet: complexed cellulase systems
-      notes: Lynd et al. distinguish noncomplexed (free-enzyme) from complexed (cellulosomal)
-        systems as alternative implementations of cellulose utilization. Cellulosomes
-        occur only in restricted lineages; this edge must not be read as a requirement.
+    - reference: DOI:10.1073/pnas.1003584107
+      snippet: solubilizes cellulose with the aid of a multienzyme cellulosome complex
+      notes: The study links the organism to its enzyme complex and compares soluble
+        product formation after removing one component.
     predicate_id: METPO:2007700
+  - subject: cellobiohydrolase
+    predicate: part of
+    object: cellulosome
+    description: In the thermophilic example, the cellulosome incorporates CelS.
+    evidence:
+    - reference: DOI:10.1016/S0022-2836(02)00497-7
+      snippet: in the cellulosome, an active cellulase system
+      notes: This description of the context of CelS does not generalize to every
+        cellobiohydrolase.
+    predicate_id: biolink:part_of
+  - subject: cellobiohydrolase
+    predicate: contributes to
+    object: cellulolysis_trait
+    description: Loss of Cel48S slowed hydrolysis without abolishing the capacity
+      to solubilize cellulose.
+    evidence:
+    - reference: DOI:10.1073/pnas.1003584107
+      snippet: 60% lower than the parent strain
+      notes: The rate fell in the deletion strain. The same abstract reports complete
+        solubilization of the tested amount of crystalline cellulose.
+    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -430,4 +459,11 @@ curation_history:
     (already present on causal_graphs[0].edges[15]) to record-level evidence[0] to
     match definition_source (Cycle 2 Stage 5 remediation of F-DEF-SRC-CELLULOLYSIS-014
     in group G-C2S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #1995).'
+  llm_assisted: true
+- timestamp: '2026-12-17T05:07:44Z'
+  curator: codex
+  action: TRACE_CELLULOSE_HYDROLYSIS_AND_ENZYME_ASSEMBLY
+  changes: Add primary evidence for the contribution of CelS and the interaction of
+    cohesin and dockerin domains. Distinguish an effect on rate from an absolute requirement
+    for hydrolysis and separate the regulation example in Thermobifida.
   llm_assisted: true

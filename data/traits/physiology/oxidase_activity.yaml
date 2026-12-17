@@ -15,12 +15,13 @@ synonyms:
   source: DOI:10.3390/microorganisms10050926
 evidence:
 - reference: DOI:10.3390/microorganisms10050926
-  snippet: Cytochrome c oxidases of the heme–copper oxygen reductase family A
-  notes: Hederstedt reviews bacterial cytochrome c oxidase, the terminal respiratory
-    oxidase detected by the oxidase test.
-- reference: DOI:10.1089/ars.2020.8039
-  notes: Borisov et al. review cytochrome bd-family terminal oxidases of prokaryotic
-    respiratory chains.
+  snippet: heme–copper oxygen reductase family A
+  notes: The review places an aa3 enzyme in the family A comparison. It distinguishes
+    complex assembly from catalysis.
+- reference: DOI:10.1111/j.1365-2958.1994.tb00414.x
+  snippet: Three distinct types of terminal oxidases
+  notes: The Paracoccus comparison distinguishes several routes of oxygen reduction.
+    A quinol oxidase does not use cytochrome c as its immediate donor.
 canonical_examples:
 - taxon_id: NCBITaxon:287
   taxon_label: Pseudomonas aeruginosa
@@ -32,49 +33,58 @@ canonical_examples:
   reference: PMID:20154126
 - taxon_id: NCBITaxon:266
   taxon_label: Paracoccus denitrificans
-  note: Canonical bacterial family A cytochrome-c-oxidase model paired to its reviewed
-    catalytic subunit I-alpha.
+  note: Paracoccus denitrificans has several respiratory branches. Its aa3 enzyme
+    illustrates the cytochrome c route. The gene study identifies subunit I, and the
+    complementation study shows that the bacterium has alternative isoforms.
   reference: DOI:10.1002/j.1460-2075.1987.tb02579.x
 causal_graphs:
 - graph_id: oxidase_activity_terminal_oxidase
-  title: Terminal respiratory oxidase reducing oxygen
-  description: Evidence-backed causal sketch linking a terminal respiratory oxidase
-    to reduction of molecular oxygen, the basis of the oxidase test.
+  title: How cytochrome c oxidase reduces oxygen and pumps protons
+  description: Reduced cytochrome c supplies electrons to CuA. Heme a relays them
+    to the heme a3–CuB center, where oxygen is reduced to water. Coupled proton pumping
+    contributes to the electrochemical gradient.
   scope_status: MECHANISTIC
-  scope_notes: The graph focuses on cytochrome-c-dependent heme-copper oxidase activity
-    and its family A cofactor path; other oxidase-positive taxa can use distinct terminal
-    oxidases. P08305 is one Paracoccus subunit I-alpha component, not the complete
-    multisubunit complex or every diagnostic oxidase target.
+  scope_notes: This example follows a family A aa3 oxidase in Paracoccus denitrificans.
+    The coefficients follow GO:0004129 and RHEA:11436. The proton input is cytoplasmic
+    and the proton output is periplasmic. The CuA and CuB sites contain three copper
+    atoms in total. Other branches accept electrons from quinols or use different
+    cofactors. Whether a particular assay gives a color change depends on access to
+    the electron transfer system.
   nodes:
   - node_id: oxidase_activity_trait
     label: oxidase activity
     node_type: TRAIT
+    description: The capacity to reduce oxygen through a terminal respiratory oxidase.
     grounding: traitmech:000076
-    description: Possession of a terminal respiratory oxidase.
   - node_id: cytochrome_c_oxidase
     label: cytochrome c oxidase
     node_type: GENE_OR_PROTEIN
-    description: Terminal oxidase of the respiratory chain.
+    description: The enzyme complex that accepts electrons from reduced cytochrome
+      c. Its bacterial subunit composition can differ from mitochondrial complex IV.
     grounding: GO:0045277
   - node_id: cytochrome_c_oxidase_function
     label: cytochrome-c oxidase activity
     node_type: MOLECULAR_FUNCTION
+    description: One turnover accepts four electrons from four reduced cytochrome
+      c molecules. Reduction of one O2 consumes four protons to form two water molecules.
+      The coupled pump moves another four protons across the membrane.
     grounding: GO:0004129
-    description: Reduction of molecular oxygen using ferrocytochrome c.
-  - node_id: molecular_oxygen
-    label: molecular oxygen
-    node_type: CHEMICAL
-    grounding: CHEBI:15379
-    description: Terminal electron acceptor reduced to water.
   - node_id: family_a_cytochrome_c_oxidase
     label: family A cytochrome c oxidase
     node_type: GENE_OR_PROTEIN
-    description: Canonical heme-copper terminal oxidase with heme a/a3 and CuA/CuB
-      centers, the classic oxidase-test target.
+    description: The family A aa3 enzyme illustrates electron transfer through copper
+      and heme centers.
     grounding_status: REVIEWED_LABEL_ONLY
     grounding_notes: This node denotes the complete family A multisubunit oxidase;
       available component-family terms describe individual subunits rather than the
       assembled complex represented here.
+  - node_id: oxidase_subunit_i
+    label: cytochrome c oxidase subunit I
+    node_type: GENE_OR_PROTEIN
+    description: A catalytic component that houses heme a and the heme a3–CuB center.
+      The example is the alpha isoform.
+    gene_symbols:
+    - ctaDI
     protein_examples:
     - uniprot_id: UniProtKB:P08305
       protein_label: Cytochrome c oxidase subunit 1-alpha
@@ -82,137 +92,246 @@ causal_graphs:
       taxon_id: NCBITaxon:266
       taxon_label: Paracoccus denitrificans
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 133
+      retrieved_on: '2026-12-16'
+      entry_version: 134
       sequence_version: 1
-      role: Catalytic subunit I-alpha component of the Paracoccus family A cytochrome-c
-        oxidase; it is not presented as the complete complex.
+      role: The ctaDI product is one of two versions of subunit I in Paracoccus denitrificans.
+        The assembled aa3 oxidase carries out the overall reaction.
       evidence:
       - reference: DOI:10.1002/j.1460-2075.1987.tb02579.x
-        snippet: Isolation and analysis of the genes for cytochrome c oxidase in Paracoccus
-          denitrificans
-        notes: The primary gene study identifies the Paracoccus oxidase subunits;
-          UniProtKB P08305 is the reviewed ctaDI subunit I-alpha entry.
+        snippet: The other locus codes for the subunit I.
+        notes: The original cloning study distinguishes the subunit I locus from the
+          loci for II and III. UniProt links P08305 to this study.
+      - reference: DOI:10.1111/j.1365-2958.1994.tb00414.x
+        snippet: namely ctaDI and ctaDII
+        notes: The study identifies these genes as alternatives and reports complementation
+          by each.
+    grounding: InterPro:IPR000883
   - node_id: reduced_cytochrome_c
     label: reduced cytochrome c
     node_type: CHEMICAL
-    description: Ferrocytochrome c, the physiological electron donor to cytochrome
-      c oxidase.
+    description: The ferrous electron donor. Each molecule contributes one electron.
     grounding: CHEBI:16928
+  - node_id: oxidized_cytochrome_c
+    label: oxidized cytochrome c
+    node_type: CHEMICAL
+    description: Ferricytochrome c returns to the carrier pool after electron donation.
+    grounding: CHEBI:15991
   - node_id: cua_center
     label: CuA center
     node_type: CHEMICAL
-    description: Dicopper electron-entry center in subunit II of family A cytochrome
-      c oxidase.
+    description: The two-copper electron entry site in subunit II.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A copper ion alone would omit the paired metal site and its coordination
+      in subunit II.
   - node_id: heme_a
     label: heme a
     node_type: CHEMICAL
-    description: Low-spin heme A cofactor relaying electrons within family A cytochrome
-      c oxidase.
+    description: The low-spin heme relays electrons from CuA.
     grounding: CHEBI:24479
   - node_id: heme_a3_cub_binuclear_center
     label: heme a3-CuB binuclear center
     node_type: CHEMICAL
-    description: Catalytic dioxygen-reduction site of heme-copper oxidases.
-  - node_id: cua_cub_copper_centers
-    label: CuA/CuB copper centers
+    description: The high-spin heme and one copper ion form the oxygen reduction site.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The center consists of heme a3 and CuB in the folded enzyme.
+      A term for either constituent alone would identify only part of the site.
+  - node_id: molecular_oxygen
+    label: molecular oxygen
     node_type: CHEMICAL
-    description: The three copper atoms (dicopper CuA and CuB) of family A cytochrome
-      c oxidase.
+    description: Dioxygen receives four electrons in one turnover.
+    grounding: CHEBI:15379
+  - node_id: oxidase_water
+    label: water
+    node_type: CHEMICAL
+    description: The product of oxygen reduction.
+    grounding: CHEBI:15377
+  - node_id: oxidase_protons
+    label: protons
+    node_type: CHEMICAL
+    description: The enzyme takes up eight protons from the cytoplasmic side per turnover.
+      Four enter water. Four reach the periplasmic side.
+    grounding: CHEBI:15378
   - node_id: carbon_monoxide
     label: carbon monoxide
     node_type: CHEMICAL
-    description: Gaseous ligand that potently inhibits heme-copper terminal oxidases.
+    description: A ligand that can hinder oxygen binding in susceptible enzymes.
     grounding: CHEBI:17245
   edges:
+  - subject: oxidase_subunit_i
+    predicate: part of
+    object: family_a_cytochrome_c_oxidase
+    description: Either alternative subunit I can function in the Paracoccus aa3 complex.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.1994.tb00414.x
+      snippet: isoforms of subunit I
+      notes: Separate complementation tests support the alternatives. The example
+        identifies only ctaDI.
+    predicate_id: biolink:part_of
+  - subject: family_a_cytochrome_c_oxidase
+    predicate: is a
+    object: cytochrome_c_oxidase
+    description: The aa3 enzyme discussed here accepts electrons from cytochrome c.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.1994.tb00414.x
+      snippet: aa3-type cytochrome c oxidase
+      notes: This classification concerns the cytochrome c dependent branch.
+    predicate_id: rdfs:subClassOf
   - subject: cytochrome_c_oxidase
     predicate: enables
     object: cytochrome_c_oxidase_function
-    description: Cytochrome c oxidase carries out terminal oxidase activity.
+    description: The assembled enzyme catalyzes electron transfer to oxygen.
     evidence:
-    - reference: DOI:10.3390/microorganisms10050926
-      notes: Hederstedt reviews bacterial cytochrome c oxidase.
+    - reference: DOI:10.1073/pnas.1100950108
+      snippet: catalyzes the four-electron reduction
+      notes: The introduction identifies the active complex and describes the reaction.
     predicate_id: RO:0002327
-  - subject: cytochrome_c_oxidase_function
-    predicate: consumes
-    object: molecular_oxygen
-    description: The terminal oxidase reduces molecular oxygen to water.
-    evidence:
-    - reference: DOI:10.1089/ars.2020.8039
-      notes: Borisov et al. review terminal oxidases that reduce O2.
-    predicate_id: biolink:consumes
   - subject: cytochrome_c_oxidase
     predicate: confers
     object: oxidase_activity_trait
-    description: Possession of a terminal oxidase confers the oxidase-activity phenotype.
+    description: An active cytochrome c oxidase is one way for a cell to exhibit terminal
+      oxidase activity.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.1994.tb00414.x
+      snippet: complement a double mutant
+      notes: Functional complementation demonstrates a working respiratory branch.
+        Other oxidases are present in this organism.
+    predicate_id: METPO:2007700
+  - subject: cua_center
+    predicate: part of
+    object: family_a_cytochrome_c_oxidase
+    description: The entry site is in subunit II.
     evidence:
     - reference: DOI:10.3390/microorganisms10050926
-      notes: Supports the oxidase-test basis.
-    predicate_id: METPO:2007700
+      snippet: CuA located in subunit II
+      notes: The paired copper atoms form the electron entry site.
+    predicate_id: biolink:part_of
+  - subject: heme_a
+    predicate: part of
+    object: oxidase_subunit_i
+    description: Low-spin heme a sits in the first subunit.
+    evidence:
+    - reference: DOI:10.3390/microorganisms10050926
+      snippet: low-spin heme a
+      notes: The discussion of Figure 1 places this redox center in subunit I.
+    predicate_id: biolink:part_of
+  - subject: heme_a3_cub_binuclear_center
+    predicate: part of
+    object: oxidase_subunit_i
+    description: The second heme and CuB form the oxygen reaction site in subunit
+      I.
+    evidence:
+    - reference: DOI:10.3390/microorganisms10050926
+      snippet: high-spin heme a3
+      notes: The description locates both the heme and adjacent CuB in this subunit.
+    predicate_id: biolink:part_of
   - subject: reduced_cytochrome_c
     predicate: donates electrons to
     object: cua_center
-    description: Reduced cytochrome c donates electrons to the CuA center of subunit
-      II.
+    description: Reduced cytochrome c delivers one electron to the CuA center.
     evidence:
-    - reference: DOI:10.3390/microorganisms10050926
-      notes: 'Hederstedt: "reduced cytochrome c donates electrons to the CuA center
-        in subunit II."'
+    - reference: DOI:10.1073/pnas.1100950108
+      snippet: to the bimetallic CuA center
+      notes: The introduction names cytochrome c as the donor.
     predicate_id: METPO:2007403
   - subject: cua_center
     predicate: transfers electrons to
     object: heme_a
-    description: The CuA center relays electrons to low-spin heme a.
+    description: Electrons pass first to heme a in subunit I.
     evidence:
-    - reference: DOI:10.3390/microorganisms10050926
-      notes: 'Hederstedt: electrons pass from CuA "then to low-spin heme a."'
+    - reference: DOI:10.1073/pnas.1100950108
+      snippet: transferred, via heme a
+      notes: The introduction traces electron transfer from CuA through heme a to
+        the catalytic center.
+    predicate_id: METPO:2007403
+  - subject: heme_a
+    predicate: transfers electrons to
+    object: heme_a3_cub_binuclear_center
+    description: Heme a relays electrons to the binuclear center.
+    evidence:
+    - reference: DOI:10.1073/pnas.1100950108
+      snippet: via heme a, into the binuclear
+      notes: The next site in this transfer is the heme a3–CuB center.
     predicate_id: METPO:2007403
   - subject: heme_a3_cub_binuclear_center
     predicate: reduces
     object: molecular_oxygen
-    description: The heme a3-CuB binuclear center reduces molecular oxygen to water.
+    description: Oxygen is reduced at the heme a3–CuB site.
     evidence:
-    - reference: DOI:10.3390/microorganisms10050926
-      notes: 'Hederstedt: "the dioxygen reduction site (heme a3 + CuB)."'
+    - reference: DOI:10.1073/pnas.1100950108
+      snippet: the reduction of oxygen takes place
+      notes: The article assigns this chemistry to the binuclear center.
     predicate_id: METPO:2007802
-  - subject: family_a_cytochrome_c_oxidase
-    predicate: has cofactor
-    object: heme_a
-    description: Family A cytochrome c oxidase contains two heme A prosthetic groups
-      (heme a and heme a3).
+  - subject: cytochrome_c_oxidase_function
+    predicate: has input
+    object: reduced_cytochrome_c
+    description: Four reduced cytochrome c molecules supply the four electrons.
+    evidence:
+    - reference: DOI:10.1016/0005-2728(83)90196-2
+      snippet: ferrocytochrome c:oxygen oxidoreductase
+      notes: The Paracoccus study identifies the reduced substrate. GO:0004129 and
+        RHEA:11436 give the four-electron stoichiometry.
+    predicate_id: RO:0002233
+  - subject: cytochrome_c_oxidase_function
+    predicate: has input
+    object: molecular_oxygen
+    description: One molecule of oxygen is consumed.
+    evidence:
+    - reference: DOI:10.1021/bi9910934
+      snippet: one molecule of oxygen
+      notes: The review distinguishes chemical substrates from protons pumped.
+    predicate_id: RO:0002233
+  - subject: cytochrome_c_oxidase_function
+    predicate: has input
+    object: oxidase_protons
+    description: Four of the eight protons taken up on the cytoplasmic side participate
+      in water formation. The other four cross the membrane.
+    evidence:
+    - reference: DOI:10.1021/bi9910934
+      snippet: four electrons, four protons
+      notes: The first sentence covers the chemical reaction and the next specifies
+        four additional protons.
+    predicate_id: RO:0002233
+  - subject: cytochrome_c_oxidase_function
+    predicate: has output
+    object: oxidized_cytochrome_c
+    description: Donating four electrons oxidizes four cytochrome c molecules.
     evidence:
     - reference: DOI:10.3390/microorganisms10050926
-      notes: 'Hederstedt: "contains two heme A prosthetic groups (heme a and heme
-        a3)."'
-  - subject: family_a_cytochrome_c_oxidase
-    predicate: has cofactor
-    object: cua_cub_copper_centers
-    description: Family A cytochrome c oxidase carries three copper atoms in CuA and
-      CuB centers.
+      snippet: reduced cytochrome c donates electrons
+      notes: Electron donation oxidizes the heme iron from Fe(II) to Fe(III). GO:0004129
+        and RHEA:11436 identify the four oxidized carriers as products.
+    predicate_id: RO:0002234
+  - subject: cytochrome_c_oxidase_function
+    predicate: has output
+    object: oxidase_water
+    description: Oxygen reduction yields two molecules of water.
     evidence:
-    - reference: DOI:10.3390/microorganisms10050926
-      notes: 'Hederstedt: "three copper atoms (CuA is di-copper in subunit II; CuB
-        in subunit I)."'
+    - reference: DOI:10.1021/bi9910934
+      snippet: reduction of molecular oxygen to water
+      notes: The coefficient follows the reaction definition in GO:0004129.
+    predicate_id: RO:0002234
+  - subject: cytochrome_c_oxidase_function
+    predicate: has output
+    object: oxidase_protons
+    description: Four of the eight protons taken up from the cytoplasm reach the periplasm
+      per oxygen reduced.
+    evidence:
+    - reference: DOI:10.1016/0005-2728(81)90111-0
+      snippet: translocates protons with a stoichiometry of 2H+/2e-
+      notes: The whole-cell estimate gives four pumped protons for four electrons.
+    predicate_id: RO:0002234
   - subject: carbon_monoxide
     predicate: inhibits
     object: cytochrome_c_oxidase_function
-    description: Carbon monoxide is a potent inhibitor of heme-copper cytochrome c
-      oxidase activity.
+    description: Carbon monoxide can inhibit susceptible heme–copper enzymes by competing
+      with oxygen at the reduced catalytic site.
     evidence:
     - reference: DOI:10.3390/ijms26062809
-      notes: 'Borisov & Forte 2025: "CO is a potent inhibitor of heme-copper cytochrome
-        c oxidase (Ki ~0.3 uM)."'
+      snippet: prevents the binding of O2 to the CO-bound heme
+      notes: The authors propose this explanation in the text accompanying Figure
+        9. Sensitivity varies among oxidases.
     predicate_id: RO:0002212
-  - subject: family_a_cytochrome_c_oxidase
-    predicate: example of
-    object: cytochrome_c_oxidase
-    description: Family A heme-copper oxygen reductases are a class of cytochrome
-      c oxidase.
-    evidence:
-    - reference: DOI:10.3390/microorganisms10050926
-      snippet: Cytochrome c oxidases of the heme–copper oxygen reductase family A
-      notes: Verified against the open Microorganisms review.
-    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-06-04T00:00:00Z'
   curator: claude
@@ -312,4 +431,11 @@ curation_history:
     (already present on causal_graphs[0].edges[9].evidence[0]) to record-level evidence[0]
     to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-002
     in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-17T05:07:44Z'
+  curator: codex
+  action: TRACE_ELECTRON_TRANSFER_AND_PROTON_PUMPING_IN_OXIDASE
+  changes: Distinguish the catalytic subunit from its enzyme complex and separate
+    the CuA electron entry site from the heme a3 and CuB site. Check reaction coefficients
+    and explain how membrane sidedness affects the proton count.
   llm_assisted: true

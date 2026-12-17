@@ -13,24 +13,15 @@ evidence:
 - reference: https://www.mycorrhizas.info/vam.html
   snippet: Vesicles are hyphal swellings in the root cortex that contain lipids and
     cytoplasm.
-  notes: Mark Brundrett, Mycorrhizal Associations, version 2 (2008), section C.5 and
-    glossary F, directly read. This author resource supports terminology, not independent
-    experimental replication. Its root-context definition is broadened here to plant
-    tissue using Kobae et al.'s primary thallus observations. Internal vesicles may
-    be within or between host cells. The glossary separately calls extraradical auxiliary
-    bodies external vesicles; those are outside this qualified scope. The resource
-    also notes variable similarity to spores. Its images were not inspected; historic
-    genus-level statements are not universal taxonomic absence assertions.
+  notes: Brundrett, section 5 on vesicles. The two sentences in the retained web text
+    describe the contents and allow locations inside or between host cells. This definition
+    concerns roots. Separate observations establish that vesicles also occur in a
+    liverwort thallus.
 - reference: DOI:10.1139/m75-258
-  snippet: Mature vesicles were engorged with lipid droplets, possessed a trilaminate
-    wall and were also enclosed by host wall material and cytoplasm.
-  notes: Kinden and Brown (1975), PMID:172206; directly retrieved scientific abstract
-    from Europe PMC. Electron microscopy of yellow-poplar mycorrhizal roots supports
-    intracellular vesicles and lipid accumulation. Full text and actual micrographs
-    were not inspected; the abstract does not name the fungus, so no taxon is inferred
-    from historical MeSH. Trilaminate walls are this observation, not a universal
-    definition. Nutrient release after degeneration is the authors' hypothesis, not
-    measured transfer.
+  snippet: Mature vesicles were engorged with lipid droplets
+  notes: Kinden and Brown describe electron microscopy of mycorrhizal yellow-poplar
+    roots. This observation supports lipid storage. The abstract does not identify
+    the fungus or measure subsequent transfer of stored material.
 - reference: DOI:10.3390/plants8060142
   snippet: C. etunicatum and R. intraradices formed vesicles at 25 days post-sowing
     (dps)
@@ -80,19 +71,26 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-07'
 - discussion_id: fungal-internal-mycorrhizal-vesicle-readouts
-  prompt: Separate vesicle formation, storage and causal mechanisms.
+  prompt: Which fungal processes initiate a storage swelling independently of changes
+    in total colonization?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: Require a vesicle-specific morphological observation; pooled spores-and-vesicles
-    or colonized-root-length percentages must not become vesicle counts or fungal-cell
-    fractions. Neither these images nor the lipid-storage terminology establish universal
-    lifespan, wall layers, infectivity, nutrient transfer, reciprocal benefit or developmental
-    timing. Host signaling mutants and lipid-transfer assays are not fungal gene perturbations.
-    A protein-resolved formation graph is deferred pending direct causal evidence
-    and authority-verified fungal protein examples; it is not claimed biologically
-    absent.
+  rationale: The host lipid comparison supports a contribution to vesicle development.
+    Retain the distinction between root length bearing vesicles, individual vesicle
+    counts and the fraction of fungal cells that form them. Host lipid supply and
+    uptake assays leave the fungal control of local hyphal shape unresolved. Formation
+    alone does not establish a lifespan, infectivity or later mobilization of stored
+    lipid.
   posed_by: codex
   posed_date: '2026-10-07'
+  attaches_to:
+  - causal_graphs#plant_lipid_supply_and_internal_fungal_vesicles
+  evidence:
+  - reference: DOI:10.1094/MPMI-01-22-0026-R
+    snippet: was enhanced after expression of RiFAT1 or RiFAT2
+    notes: The uptake experiments tested fungal proteins in yeast. They did not measure
+      vesicle formation in colonized roots and cannot establish a morphogenetic role
+      for either protein.
 curation_history:
 - timestamp: '2026-10-07T23:11:33Z'
   curator: codex
@@ -103,3 +101,163 @@ curation_history:
     checks support 000670 and v546 block 1062300-1062399. Kept thallus scope, storage
     versus formation readouts and mechanism limits explicit; existing records unchanged.
   llm_assisted: true
+- timestamp: '2026-12-17T05:07:45Z'
+  curator: codex
+  action: LINK_PLANT_LIPID_SUPPLY_TO_FUNGAL_STORAGE_VESICLES
+  changes: Distinguish a plant complementation experiment from fungal lipid uptake.
+    Compare root colonization measurements with microscopy of individual fungal swellings
+    and with observations in a liverwort.
+  llm_assisted: true
+causal_graphs:
+- graph_id: plant_lipid_supply_and_internal_fungal_vesicles
+  title: How plant lipid supply affects fungal storage vesicles
+  description: Fatty acid synthesis in Lotus roots contributes to the development
+    of fungal vesicles during colonization by Rhizophagus irregularis. Microscopy
+    in other associations establishes the form, location and lipid content of these
+    structures.
+  scope_status: MECHANISTIC
+  scope_notes: The protein evidence concerns the plant partner. Figures 1 and 2 measure
+    the percentage of root length with vesicles. The study does not report a count
+    per fungal cell or establish an effect independent of overall colonization. The
+    Arabidopsis enzyme is a complementation example in Lotus. The branch does not
+    explain how the fungus shapes a swelling or show that all fungi use the same developmental
+    mechanism.
+  nodes:
+  - node_id: mycves_plant_kasi
+    label: plant 3-oxoacyl-ACP synthase I
+    node_type: GENE_OR_PROTEIN
+    description: A plastid enzyme that contributes to fatty acid synthesis in the
+      plant partner. The example concerns complementation of a host defect.
+    gene_symbols:
+    - KAS1
+    - DIS
+    protein_examples:
+    - uniprot_id: UniProtKB:P52410
+      protein_label: 3-oxoacyl-[acyl-carrier-protein] synthase I, chloroplastic
+      gene_symbol: KAS1
+      taxon_id: NCBITaxon:3702
+      taxon_label: Arabidopsis thaliana
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 174
+      sequence_version: 2
+      role: Arabidopsis thaliana KASI supplied the plant enzyme in a complementation
+        comparison in Lotus roots. The reference locus matches the Arabidopsis entry
+        in the KASI worksheet. The Lotus protein DIS and the fungal proteins are distinct.
+      evidence:
+      - reference: DOI:10.7554/eLife.29107
+        snippet: AtKASI driven by the DIS promoter
+        notes: The authors report complementation of dis-1. Figure 4B includes the
+          vesicle measurement. The KASI sheet of Figure 3 source data 1 identifies
+          the reference locus. The exact sequence of the introduced construct was
+          not independently verified here.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The verified InterPro assignments include a ketoacyl synthase
+      family and catalytic domains shared with other synthases. GO:0004315 denotes
+      an activity. Neither specifies this plant enzyme class on its own.
+  - node_id: mycves_elongation
+    label: fatty acid elongation
+    node_type: BIOLOGICAL_PROCESS
+    description: Plant KASI participates in extending fatty acyl chains.
+    grounding: GO:0030497
+  - node_id: mycves_provision
+    label: supply of host lipids to the fungus
+    node_type: BIOLOGICAL_PROCESS
+    description: Plant lipid synthesis supports transfer of fatty acids to an arbuscular
+      mycorrhizal fungus.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This step combines the origin and direction of lipid transfer
+      across the interface. General lipid transport does not specify either partner.
+  - node_id: mycves_association
+    label: arbuscular mycorrhizal colonization of roots or thalli
+    node_type: BIOLOGICAL_PROCESS
+    description: Association between a fungus and a plant that can include arbuscules
+      and storage vesicles.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0036377 specifies the roots of vascular plants. The observations
+      here also include colonization of a liverwort thallus.
+  - node_id: mycves_swellings
+    label: development of lipid-containing hyphal swellings in plant tissue
+    node_type: BIOLOGICAL_PROCESS
+    description: A fungal hypha forms a localized swelling. Mature vesicles can contain
+      numerous lipid droplets.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The storage structures arise from fungal hyphae within plant
+      tissue. Terms for membrane vesicle formation describe a different process.
+  - node_id: mycves_trait
+    label: fungal internal mycorrhizal vesicle formation
+    node_type: TRAIT
+    description: The fungus forms storage vesicles within the colonized plant tissue.
+    grounding: traitmech:000670
+  edges:
+  - subject: mycves_plant_kasi
+    predicate: participates in
+    object: mycves_elongation
+    description: The plant synthase catalyzes condensation during chain elongation.
+    evidence:
+    - reference: DOI:10.1105/tpc.110.075564
+      snippet: synthase I (KASI) catalyzes the elongation
+      notes: Wu and Xue describe the plant activity and study its loss in Arabidopsis.
+        Their developmental observations concern the plant.
+    predicate_id: biolink:participates_in
+  - subject: mycves_elongation
+    predicate: contributes to
+    object: mycves_provision
+    description: The host supplies the fungus with products of its fatty acid synthesis
+      pathway.
+    evidence:
+    - reference: DOI:10.7554/eLife.29107
+      snippet: AM-specific lipid biosynthesis and cross-kingdom lipid transfer
+      notes: The authors combine the roles of DIS and RAM2 with isotope patterns measured
+        in roots and external mycelium. They do not track individual vesicles by isotope
+        labeling.
+    predicate_id: RO:0002326
+  - subject: mycves_provision
+    predicate: contributes to
+    object: mycves_swellings
+    description: Disrupting host lipid supply reduced the extent of root tissue bearing
+      fungal vesicles in the Lotus and Rhizophagus comparison.
+    evidence:
+    - reference: DOI:10.7554/eLife.29107
+      snippet: blocked the formation of lipid-containing vesicles
+      notes: Figures 1 and 2 show the root length with each fungal structure in plant
+        mutants and complemented roots. The same plants also differed in arbuscule
+        development and overall colonization. The effect on vesicles could be indirect.
+    predicate_id: RO:0002326
+  - subject: mycves_plant_kasi
+    predicate: contributes to
+    object: mycves_swellings
+    description: A plant synthase from Arabidopsis could substitute for DIS in the
+      host complementation study.
+    evidence:
+    - reference: DOI:10.7554/eLife.29107
+      snippet: vesicle formation in dis-1 roots
+      notes: This is the reported interpretation of Figure 4A–B. The group letters
+        and plotted values for vesicles suggest recovery, but the printed F value
+        of 0.0568 in the caption is difficult to reconcile with those letters. The
+        native gene comparisons in Figures 1 and 2 provide separate support.
+    predicate_id: RO:0002326
+  - subject: mycves_swellings
+    predicate: part of
+    object: mycves_association
+    description: Some associations produce vesicles as well as arbuscules. The two
+      structures can be scored separately.
+    evidence:
+    - reference: DOI:10.3390/plants8060142
+      snippet: All AMF strains formed arbuscules
+      notes: Results 2.2 then identifies two fungi forming vesicles in Marchantia
+        paleacea. The authors describe different structures at a particular observation
+        time.
+    predicate_id: biolink:part_of
+  - subject: mycves_swellings
+    predicate: confers
+    object: mycves_trait
+    description: The fungus produces hyphal swellings with storage lipids within a
+      plant.
+    evidence:
+    - reference: DOI:10.1139/m75-258
+      snippet: Intracellular hyphae and vesicles in mycorrhizal roots
+      notes: The same abstract reports lipid droplets in mature vesicles. The root
+        observations establish one location and do not exclude positions between host
+        cells.
+    predicate_id: METPO:2007700

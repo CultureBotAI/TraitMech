@@ -25,38 +25,189 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (rhizoid-colony-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-17T05:07:42Z'
+  curator: codex
+  action: TRACE_RHIZOID_COLONIES_TO_BRANCHING_CHAINS
+  changes: Distinguish emergence of branches in the SIN and DX isolates from inward
+    growth in the compact derivative. Limit the protein example to septum formation.
+  llm_assisted: true
 definition_source: http://purl.obolibrary.org/obo/OMP_0000168
 evidence:
 - reference: DOI:10.7759/cureus.374
-  snippet: Colony morphology is one among the various characters of bacteria, which
-    is also unique to a particular genus of bacteria that could be instrumental in
-    preliminary identification. Size (measured in millimetres - pinpoint (≤ 1 mm),
-    small (2-3 mm), medium (4-5 mm), and large (> 5 mm) colonies), shape (circular,
-    irregular, rhomboid, umbonate, umbonate, filamentous, or rhizoid)
-  notes: Kandi lists rhizoid as a bacterial colony shape value distinct from circular,
-    irregular, and filamentous forms.
+  snippet: filamentous, or rhizoid
+  notes: The description lists rhizoid as a distinct colony shape. OMP:0000168 specifies
+    thin branching projections.
+- reference: DOI:10.3389/fmicb.2017.01487
+  snippet: B. mycoides forms unique rhizoid colonies
+  notes: The introduction identifies this form in Bacillus mycoides and describes
+    projecting chains. The underlying microscopy appears in Di Franco et al.
 discussions:
 - discussion_id: rhizoid-colony-causal-graph-source-gap
-  prompt: Add primary literature evidence for branching multicellular filamentation,
-    surfactant production, or sliding motility underlying rhizoid colony morphology
-    before constructing causal_graphs.
+  prompt: What controls the persistence of end-to-end attachments and the direction
+    of bundle growth in different isolates?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries a single general colony-morphology overview
-    snippet (DOI:10.7759/cureus.374) without specific genetic or cellular morphogenesis
-    quotes.
+  - causal_graphs#rhizoid_colony_growth_of_branching_cell_chains
+  rationale: The cell and colony images show how projecting strands create a branching
+    outline. Similar transcription patterns in DX and SIN do not explain their opposite
+    curvature, and the compact derivative shows that bundling alone is insufficient.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.7759/cureus.374
-    supports: PARTIAL
-    snippet: Colony morphology is one among the various characters of bacteria, which
-      is also unique to a particular genus of bacteria that could be instrumental
-      in preliminary identification. Size (measured in millimetres - pinpoint (≤ 1
-      mm), small (2-3 mm), medium (4-5 mm), and large (> 5 mm) colonies), shape (circular,
-      irregular, rhomboid, umbonate, umbonate, filamentous, or rhizoid)
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+  - reference: DOI:10.1186/1471-2180-2-33
+    snippet: bundles turn towards the colony center
+    notes: Figure 12. The compact derivative SINett shows frequent separations despite
+      the presence of bundles.
+canonical_examples:
+- taxon_id: NCBITaxon:1405
+  taxon_label: Bacillus mycoides
+  reference: DOI:10.1186/1471-2180-2-33
+  note: Figures 1, 7 and 8 document the branching colonies of isolates SIN and DX.
+    Their projections curve in opposite directions. A compact derivative in Figure
+    9 shows why the shape cannot be assumed for every isolate.
+causal_graphs:
+- graph_id: rhizoid_colony_growth_of_branching_cell_chains
+  title: How cell chains form a branching colony
+  description: In Bacillus mycoides, cells can remain linked after division. New strands
+    emerge at breaks in extending chains and gather into bundles that project outward.
+  scope_status: MECHANISTIC
+  scope_notes: Time series of SIN and DX show peripheral growth and branching. The
+    compact SINett derivative also makes bundles, but they turn inward. FtsZ provides
+    an example of a component of division. The observations leave the causes of continued
+    attachment, breakage and the direction of curvature open.
+  nodes:
+  - node_id: rhizcol_ftsz
+    label: FtsZ
+    node_type: GENE_OR_PROTEIN
+    description: A protein of the cell division ring. Its role here is confined to
+      septum formation.
+    gene_symbols:
+    - ftsZ
+    protein_examples:
+    - uniprot_id: UniProtKB:Q8GLR4
+      protein_label: Cell division protein FtsZ
+      taxon_id: NCBITaxon:1405
+      taxon_label: Bacillus mycoides
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 135
+      sequence_version: 1
+      proteome_id: UP000596196
+      role: FtsZ helps assemble the division septum. The FDAARGOS_924 reference protein
+        matches the 384 residues of AAN04561.1 in the DX isolate. The SIN sequence
+        differs at three positions. Neither the comparison nor the transcription study
+        explains the direction of curvature.
+      evidence:
+      - reference: DOI:10.1186/1471-2180-13-27
+        snippet: division septum FtsZ
+        notes: The authors describe FtsZ in Bacillus mycoides and identify the DX
+          cluster as AY129555. The deposited translation provides the link to this
+          protein.
+    grounding: InterPro:IPR000158
+  - node_id: rhizcol_septum
+    label: cell septum assembly
+    node_type: BIOLOGICAL_PROCESS
+    description: Cells assemble a partition at the division site.
+    grounding: GO:0090529
+  - node_id: rhizcol_division
+    label: cell division
+    node_type: BIOLOGICAL_PROCESS
+    description: Division adds cells to the growing chains.
+    grounding: GO:0051301
+  - node_id: rhizcol_extension
+    label: outward growth of attached cell chains
+    node_type: BIOLOGICAL_PROCESS
+    description: Successive cells remain linked end to end as filaments extend away
+      from the colony center.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This observation combines retention of cell contacts with peripheral
+      expansion. Neither division nor cell adhesion alone denotes the whole process.
+  - node_id: rhizcol_branching
+    label: outgrowth at breaks in a cell chain
+    node_type: BIOLOGICAL_PROCESS
+    description: New strands run alongside the original filament or project out from
+      it.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: These are branches of multicellular chains. The observation does
+      not establish branching of an individual cell or fungal hypha.
+  - node_id: rhizcol_bundles
+    label: outward spread of branching filament bundles
+    node_type: BIOLOGICAL_PROCESS
+    description: Lateral strands gather into larger projecting bundles and can separate
+      again.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The geometry describes the extension of bacterial bundles on
+      a surface. Aggregation by itself also occurs in compact variants.
+  - node_id: rhizcol_form
+    label: rhizoid colony
+    node_type: TRAIT
+    description: Thin branching projections give the colony a root-like outline.
+    grounding: METPO:1007068
+  edges:
+  - subject: rhizcol_ftsz
+    predicate: participates in
+    object: rhizcol_septum
+    description: FtsZ and FtsA form part of the ring involved in septation.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-13-27
+      snippet: building blocks of the Z ring assembly
+      notes: The introduction describes their role. The experiment compared gene expression
+        in DX and SIN and did not test whether FtsZ determines shape.
+    predicate_id: biolink:participates_in
+  - subject: rhizcol_septum
+    predicate: part of
+    object: rhizcol_division
+    description: Septum formation partitions the dividing cell.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-13-27
+      snippet: septum formation during cell division
+      notes: The authors place septation within division in both isolates.
+    predicate_id: biolink:part_of
+  - subject: rhizcol_division
+    predicate: causally upstream of
+    object: rhizcol_extension
+    description: Division at the edges lengthens chains when neighboring cells stay
+      connected.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-2-33
+      snippet: filament grows by division
+      notes: Figure 7 follows the two ends of a SIN filament.
+    - reference: DOI:10.1007/s00203-012-0830-1
+      snippet: cells connected in filaments
+      notes: The authors describe the physical continuity of chains and compare DX
+        and SIN in the first figure.
+    predicate_id: RO:0002411
+  - subject: rhizcol_extension
+    predicate: causally upstream of
+    object: rhizcol_branching
+    description: As a filament extends, breaks create new sites from which strands
+      extend.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-2-33
+      snippet: New filaments start from rupture points
+      notes: The SIN time series in Figure 7 shows outgrowth at breaks. Figure 8 records
+        a similar sequence in DX.
+    predicate_id: RO:0002411
+  - subject: rhizcol_branching
+    predicate: causally upstream of
+    object: rhizcol_bundles
+    description: Lateral strands join into larger projections that spread away from
+      the center.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-2-33
+      snippet: ramifications converge in a few big trunks
+      notes: Figure 8, panels 7 and 8. Figure 11 also shows strands joining and separating.
+    predicate_id: RO:0002411
+  - subject: rhizcol_bundles
+    predicate: confers
+    object: rhizcol_form
+    description: The outward pattern of the bundles gives these colonies their branching
+      outline.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2017.01487
+      snippet: chains of cells forming filaments projecting radially
+      notes: The description of rhizoid growth connects the cell arrangement to the
+        shape of the colony. The inward-turning bundles of SINett provide a contrasting
+        case in Di Franco et al., Figure 12.
+    predicate_id: METPO:2007700

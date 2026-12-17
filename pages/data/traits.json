@@ -150780,41 +150780,42 @@
       {
         "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
         "snippet": "complexed cellulase systems",
-        "notes": "Lynd et al. review microbial cellulose utilization, its enzymology, and cellulosome systems."
+        "notes": "Lynd et al. describe both free enzymes and cellulosomes. The thermophilic anaerobe illustrates the second arrangement. The review also distinguishes hydrolysis from subsequent utilization of the soluble products."
       },
       {
         "reference": "DOI:10.1016/j.cbpa.2015.10.018",
-        "notes": "Cragg et al. place cellulose deconstruction within lignocellulose degradation across diverse organisms."
+        "notes": "Cragg et al. discuss breakdown of the plant cell wall as a whole. The specific process here is hydrolysis of the cellulose fraction.",
+        "snippet": "multiple complementary enzymes"
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1515",
         "taxon_label": "Acetivibrio thermocellus",
-        "note": "Thermophilic anaerobe secreting the paradigm cellulosome (formerly Clostridium thermocellum). Ruminococcus is the mesophilic rumen model.",
+        "note": "The structural study uses the name Clostridium thermocellum. Its CelS protein exemplifies a catalytic component of an extracellular cellulose-degrading complex.",
         "reference": "DOI:10.1016/S0022-2836(02)00497-7"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cellulolysis_cellulase_systems",
-        "title": "Cellulolysis hydrolyzes cellulose to glucose",
-        "description": "Evidence-backed causal sketch linking cellulase systems (cellulosomes / free enzymes) to cellulose hydrolysis into cellodextrins and glucose.",
+        "title": "How cellulases release soluble sugars from cellulose",
+        "description": "Internal cuts create new chain ends. Cellobiohydrolases release cellobiose, which a beta-glucosidase can then split into glucose. In a cellulosome, a scaffold brings several enzymes together.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph combines free cellulases and cellulosome organization. The A. thermocellus CelS example supports the cellobiohydrolase and cellulosome branch, not every cellulase or regulatory component in the graph.",
+        "scope_notes": "This graph distinguishes cooperating activities from their physical arrangement. The CelS and scaffold observations concern Acetivibrio thermocellus. The carbon repression example concerns Thermobifida fusca. Free enzymes can also hydrolyze cellulose. The extent of subsequent conversion to glucose and the sugars taken up by the cell depend on the organism.",
         "nodes": [
           {
             "node_id": "cellulolysis_trait",
             "label": "cellulolysis",
             "node_type": "TRAIT",
             "grounding": "traitmech:000111",
-            "description": "Hydrolysis of cellulose to assimilable sugars."
+            "description": "An organism can break cellulose into shorter carbohydrates by hydrolysis."
           },
           {
             "node_id": "cellulase",
             "label": "cellulase systems",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Endoglucanases, exoglucanases, and beta-glucosidases (sometimes cellulosomal).",
+            "description": "Enzymes that cooperate in cellulose hydrolysis. They can act separately or as components of a complex.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
             "grounding_notes": "This system-level node combines multiple catalytic families and free-enzyme versus cellulosomal architectures, so no single protein-family term denotes it."
           },
@@ -150822,14 +150823,14 @@
             "node_id": "glucose",
             "label": "glucose",
             "node_type": "CHEMICAL",
-            "description": "Monomeric assimilable sugar released from cellulose.",
+            "description": "A possible product of further hydrolysis of soluble sugars.",
             "grounding": "CHEBI:17234"
           },
           {
             "node_id": "cellulose",
             "label": "cellulose",
             "node_type": "CHEMICAL",
-            "description": "Beta-1,4-linked glucose polymer substrate.",
+            "description": "In cellulose, chains of beta-1,4-linked glucose residues associate into fibers. The grounding denotes the glucan chain.",
             "grounding": "CHEBI:18246"
           },
           {
@@ -150841,9 +150842,9 @@
           },
           {
             "node_id": "cellobiohydrolase",
-            "label": "cellobiohydrolase / exoglucanase",
+            "label": "reducing-end cellobiohydrolase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Cellulase that processively releases cellobiose from chain ends.",
+            "description": "An exoglucanase that acts from a reducing chain end and releases cellobiose. Other exoglucanases can differ in direction and products.",
             "grounding": "GO:0102252",
             "protein_examples": [
               {
@@ -150853,15 +150854,15 @@
                 "taxon_id": "NCBITaxon:1515",
                 "taxon_label": "Acetivibrio thermocellus",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 81,
+                "retrieved_on": "2026-12-16",
+                "entry_version": 82,
                 "sequence_version": 1,
-                "role": "Catalytic CelS component of the A. thermocellus cellulosome; this accession denotes the cellobiohydrolase component, not the complete cellulosome.",
+                "role": "CelS, also called Cel48S, is a reducing-end cellobiohydrolase in the Acetivibrio thermocellus cellulosome. The structures cover its catalytic domain. UniProt attributes the N-terminal sequence of this entry to PDB 1L1Y.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1016/S0022-2836(02)00497-7",
                     "snippet": "Cellobiohydrolase CelS plays an important role in the cellulosome",
-                    "notes": "The primary structural and catalytic study identifies CelS as the major enzymatic component of the A. thermocellus cellulosome. UniProtKB P0C2S5 is the reviewed CelS entry from that species."
+                    "notes": "The study identifies CelS in the complex and examines its catalytic domain with an oligosaccharide substrate and a cellobiose product. UniProt links the sequence to this work and to the deletion study."
                   }
                 ]
               }
@@ -150914,7 +150915,8 @@
             "node_id": "ccr",
             "label": "carbon catabolite repression",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Glucose-signal-driven repression of catabolic gene transcription."
+            "description": "The presence of an alternative carbon source can reduce expression of enzymes that act on cellulose.",
+            "grounding": "GO:0061985"
           }
         ],
         "edges": [
@@ -150922,63 +150924,54 @@
             "subject": "cellulase",
             "predicate": "confers",
             "object": "cellulolysis_trait",
-            "description": "Cellulase systems hydrolyze cellulose extracellularly.",
+            "description": "Cooperating enzymes hydrolyze the insoluble polymer and release shorter sugars.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
-                "notes": "Lynd et al. review microbial cellulose utilization and the cellulase systems involved."
+                "snippet": "higher collective activity",
+                "notes": "The review describes synergy between internally acting and end-acting enzymes and further processing of soluble products."
               }
             ],
             "predicate_id": "METPO:2007700"
           },
           {
-            "subject": "cellulolysis_trait",
-            "predicate": "produces",
-            "object": "glucose",
-            "description": "Cellulose hydrolysis yields cellodextrins and glucose.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.cbpa.2015.10.018",
-                "notes": "Cragg et al. place cellulose deconstruction within lignocellulose degradation."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
             "subject": "endoglucanase",
-            "predicate": "degrades",
+            "predicate": "hydrolyzes",
             "object": "cellulose",
-            "description": "Endoglucanase participates in concerted hydrolysis of cellulose.",
+            "description": "Internal cleavage generates shorter chains and exposes additional ends.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/jambio/lxac002",
-                "notes": "Complete degradation of cellulose to glucose requires concerted action of cellobiohydrolases, endoglucanases and beta-glucosidases."
+                "reference": "DOI:10.1186/s13568-023-01658-0",
+                "snippet": "randomly cleave internal bonds",
+                "notes": "The introduction distinguishes internal cuts from removal of terminal sugars."
               }
             ],
-            "predicate_id": "METPO:2007809"
+            "predicate_id": "METPO:2007808"
           },
           {
             "subject": "cellobiohydrolase",
-            "predicate": "degrades",
+            "predicate": "hydrolyzes",
             "object": "cellulose",
-            "description": "Cellobiohydrolase/exoglucanase participates in concerted hydrolysis of cellulose.",
+            "description": "CelS acts on cellulose from a chain end.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/jambio/lxac002",
-                "notes": "Complete degradation of cellulose to glucose requires concerted action of cellobiohydrolases, endoglucanases and beta-glucosidases."
+                "reference": "DOI:10.1128/jb.177.6.1641-1644.1995",
+                "snippet": "a preference for amorphous or crystalline cellulose",
+                "notes": "Purified recombinant CelS acted on both forms of cellulose. The structural study and GO:0102252 identify its direction of action."
               }
             ],
-            "predicate_id": "METPO:2007809"
+            "predicate_id": "METPO:2007808"
           },
           {
             "subject": "beta_glucosidase",
             "predicate": "hydrolyzes",
             "object": "cellobiose",
-            "description": "Beta-glucosidase hydrolyzes cellobiose in the downstream saccharification step.",
+            "description": "A beta-glucosidase can split the soluble disaccharide.",
             "evidence": [
               {
                 "reference": "DOI:10.1186/s13568-023-01658-0",
-                "notes": "Beta-glucosidase activity converting cellobiose into glucose."
+                "snippet": "converting cellobiose into glucose",
+                "notes": "The introduction places this reaction after release of cellobiose."
               }
             ],
             "predicate_id": "METPO:2007808"
@@ -150987,74 +150980,87 @@
             "subject": "beta_glucosidase",
             "predicate": "produces",
             "object": "glucose",
-            "description": "Beta-glucosidase releases glucose from cellobiose.",
+            "description": "Hydrolysis of cellobiose releases glucose.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s13568-023-01658-0",
-                "notes": "Beta-glucosidase activity converting cellobiose into glucose; product edge directly stated."
+                "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
+                "snippet": "cellobiose to glucose",
+                "notes": "The description of the three catalytic activities assigns this conversion to beta-glucosidases."
               }
             ],
             "predicate_id": "METPO:2007800"
           },
           {
             "subject": "cellulosome",
-            "predicate": "has backbone component",
+            "predicate": "includes",
             "object": "scaffoldin",
-            "description": "Cellulosomes are multienzyme complexes built on scaffoldins.",
+            "description": "In the thermocellum system, the scaffoldin CipA provides a backbone for enzyme docking.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/jambio/lxac002",
-                "notes": "They are multienzyme complexes built on scaffoldins."
+                "reference": "DOI:10.1073/pnas.1936124100",
+                "snippet": "on a multifaceted molecular scaffold",
+                "notes": "The structural paper describes the scaffold that organizes the enzymes."
               }
-            ]
+            ],
+            "predicate_id": "biolink:has_part"
           },
           {
             "subject": "scaffoldin",
-            "predicate": "contains",
+            "predicate": "includes",
             "object": "cohesin_domain",
-            "description": "Scaffoldins bear cohesin modules.",
+            "description": "The repeated cohesin domains provide docking sites.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2023.1288286",
-                "notes": "Scaffoldins are the non-catalytic backbone and bear modules called cohesin."
+                "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
+                "snippet": "includes nine cohesins",
+                "notes": "The number applies to CipA in the example. It is not a fixed stoichiometry for every cellulosome."
               }
-            ]
+            ],
+            "predicate_id": "biolink:has_part"
           },
           {
             "subject": "dockerin_domain",
-            "predicate": "binds to",
+            "predicate": "interacts with",
             "object": "cohesin_domain",
-            "description": "Dockerin-cohesin interaction assembles enzymes onto the scaffoldin.",
+            "description": "A dockerin on an enzyme binds a cohesin on the scaffold.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/jambio/lxac002",
-                "notes": "Dockerin modules interacting with scaffoldin cohesin modules; canonical assembly interaction."
+                "reference": "DOI:10.1073/pnas.1936124100",
+                "snippet": "\"cohesin\" domains interact with corresponding \"dockerin\" domains",
+                "notes": "The authors determined the structure of the interacting domains. This pair illustrates enzyme recruitment."
               }
-            ]
+            ],
+            "predicate_id": "biolink:interacts_with"
           },
           {
             "subject": "ccr",
-            "predicate": "represses production of",
+            "predicate": "negatively regulates",
             "object": "cellulase",
-            "description": "Carbon catabolite repression lowers production of the cellulase machinery when glucose signals are high.",
+            "description": "Glucose can reduce the production of cellulases in Thermobifida fusca.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/jambio/lxac002",
-                "snippet": "transcription of lignocellulose-catabolic genes",
-                "notes": "CcpA recognition of CRE sites represses transcription of the genes encoding lignocellulose-catabolic proteins; the genes are metadata rather than graph nodes."
+                "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
+                "snippet": "catabolite repression in the presence of glucose",
+                "notes": "The regulatory discussion describes expression of cellulase genes in T. fusca. It does not imply inhibition of a pre-existing enzyme."
+              },
+              {
+                "reference": "DOI:10.1128/jb.180.14.3529-3532.1998",
+                "snippet": "Endocellulases and exocellulases showed distinctly different regulation patterns",
+                "notes": "The study of ER1 under its earlier name Thermomonospora fusca cautions against assuming identical responses for the six enzymes."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002212"
           },
           {
             "subject": "cellulose",
             "predicate": "is hydrolyzed to",
             "object": "cellobiose",
-            "description": "Cellulose depolymerization yields cellobiose as the principal soluble disaccharide product, completing the substrate-to-product cascade.",
+            "description": "Hydrolysis can release cellobiose alongside other soluble products.",
             "evidence": [
               {
-                "reference": "DOI:10.1111/j.1742-4658.2010.07585.x",
-                "snippet": "cleave off cellobiose",
-                "notes": "Substrate-product step of the catalytic cascade; cellobiose is the dominant but not the only soluble product (cellodextrins of higher DP also occur)."
+                "reference": "DOI:10.1128/jb.177.6.1641-1644.1995",
+                "snippet": "crystalline cellulose were cellobiose and cellotriose",
+                "notes": "The assay with recombinant CelS distinguishes two products."
               }
             ],
             "predicate_id": "RO:0001001"
@@ -151063,12 +151069,12 @@
             "subject": "cellobiohydrolase",
             "predicate": "produces",
             "object": "cellobiose",
-            "description": "Cellobiohydrolase processively releases cellobiose from cellulose chain ends.",
+            "description": "Cellobiose was the main product recovered from crystalline cellulose treated with recombinant CelS.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/aem.01742-24",
-                "snippet": "GH48, GH6 with CBM2 domains \u2026 release glucose and cellobiose from chain ends",
-                "notes": "Enzyme-product edge that links the chain-end-acting cellulases to the downstream beta-glucosidase step. Exact product ratio is enzyme-dependent."
+                "reference": "DOI:10.1128/jb.177.6.1641-1644.1995",
+                "snippet": "cellobiose and cellotriose at a ratio of 5:1",
+                "notes": "This product ratio describes the assay in that paper."
               }
             ],
             "predicate_id": "METPO:2007800"
@@ -151077,12 +151083,12 @@
             "subject": "endoglucanase",
             "predicate": "part of",
             "object": "cellulase",
-            "description": "Endoglucanase is a component activity of the concerted cellulase system.",
+            "description": "Internal cleavage is one activity of the system.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/jambio/lxac002",
-                "snippet": "Complete degradation of cellulose to glucose requires concerted action of cellobiohydrolases, endoglucanases and beta-glucosidases.",
-                "notes": "Establishes the three component activities as members of one cellulase system rather than independent actors."
+                "reference": "DOI:10.1186/s13568-023-01658-0",
+                "snippet": "endoglucanases (EC 3.2.1.4)",
+                "notes": "The introduction assigns this activity to enzymes that act within a chain."
               }
             ],
             "predicate_id": "biolink:part_of"
@@ -151091,12 +151097,12 @@
             "subject": "cellobiohydrolase",
             "predicate": "part of",
             "object": "cellulase",
-            "description": "Cellobiohydrolase/exoglucanase is a component activity of the concerted cellulase system.",
+            "description": "An end-acting enzyme can process chains exposed by internal cleavage.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/jambio/lxac002",
-                "snippet": "Complete degradation of cellulose to glucose requires concerted action of cellobiohydrolases, endoglucanases and beta-glucosidases.",
-                "notes": "Establishes the three component activities as members of one cellulase system rather than independent actors."
+                "reference": "DOI:10.1186/s13568-023-01658-0",
+                "snippet": "attack the ends of the cellulose chain",
+                "notes": "The article describes the general role of exoglucanases. CelS illustrates a specific direction of action."
               }
             ],
             "predicate_id": "biolink:part_of"
@@ -151105,12 +151111,12 @@
             "subject": "beta_glucosidase",
             "predicate": "part of",
             "object": "cellulase",
-            "description": "Beta-glucosidase is a component activity of the concerted cellulase system.",
+            "description": "Further hydrolysis of soluble products can complement the chain-cleaving enzymes.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/jambio/lxac002",
-                "snippet": "Complete degradation of cellulose to glucose requires concerted action of cellobiohydrolases, endoglucanases and beta-glucosidases.",
-                "notes": "Establishes the three component activities as members of one cellulase system rather than independent actors."
+                "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
+                "snippet": "synergy between exoglucanases and \u03b2-glucosidases",
+                "notes": "The relationship is functional. The beta-glucosidase need not be physically attached to the scaffold."
               }
             ],
             "predicate_id": "biolink:part_of"
@@ -151119,15 +151125,43 @@
             "subject": "cellulosome",
             "predicate": "confers",
             "object": "cellulolysis_trait",
-            "description": "Cellulosomes are one of the alternative cellulase-system architectures that confer cellulolysis; they are taxonomically restricted, not universal.",
+            "description": "A cellulosome can provide several cooperating activities in one complex.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
-                "snippet": "complexed cellulase systems",
-                "notes": "Lynd et al. distinguish noncomplexed (free-enzyme) from complexed (cellulosomal) systems as alternative implementations of cellulose utilization. Cellulosomes occur only in restricted lineages; this edge must not be read as a requirement."
+                "reference": "DOI:10.1073/pnas.1003584107",
+                "snippet": "solubilizes cellulose with the aid of a multienzyme cellulosome complex",
+                "notes": "The study links the organism to its enzyme complex and compares soluble product formation after removing one component."
               }
             ],
             "predicate_id": "METPO:2007700"
+          },
+          {
+            "subject": "cellobiohydrolase",
+            "predicate": "part of",
+            "object": "cellulosome",
+            "description": "In the thermophilic example, the cellulosome incorporates CelS.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/S0022-2836(02)00497-7",
+                "snippet": "in the cellulosome, an active cellulase system",
+                "notes": "This description of the context of CelS does not generalize to every cellobiohydrolase."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "cellobiohydrolase",
+            "predicate": "contributes to",
+            "object": "cellulolysis_trait",
+            "description": "Loss of Cel48S slowed hydrolysis without abolishing the capacity to solubilize cellulose.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1003584107",
+                "snippet": "60% lower than the parent strain",
+                "notes": "The rate fell in the deletion strain. The same abstract reports complete solubilization of the tested amount of crystalline cellulose."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -151257,6 +151291,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1128/MMBR.66.3.506-577.2002 (already present on causal_graphs[0].edges[15]) to record-level evidence[0] to match definition_source (Cycle 2 Stage 5 remediation of F-DEF-SRC-CELLULOLYSIS-014 in group G-C2S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #1995).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T05:07:44Z",
+        "curator": "codex",
+        "action": "TRACE_CELLULOSE_HYDROLYSIS_AND_ENZYME_ASSEMBLY",
+        "changes": "Add primary evidence for the contribution of CelS and the interaction of cohesin and dockerin domains. Distinguish an effect on rate from an absolute requirement for hydrolysis and separate the regulation example in Thermobifida.",
         "llm_assisted": true
       }
     ]
@@ -207197,12 +207238,12 @@
       {
         "reference": "https://www.mycorrhizas.info/vam.html",
         "snippet": "Vesicles are hyphal swellings in the root cortex that contain lipids and cytoplasm.",
-        "notes": "Mark Brundrett, Mycorrhizal Associations, version 2 (2008), section C.5 and glossary F, directly read. This author resource supports terminology, not independent experimental replication. Its root-context definition is broadened here to plant tissue using Kobae et al.'s primary thallus observations. Internal vesicles may be within or between host cells. The glossary separately calls extraradical auxiliary bodies external vesicles; those are outside this qualified scope. The resource also notes variable similarity to spores. Its images were not inspected; historic genus-level statements are not universal taxonomic absence assertions."
+        "notes": "Brundrett, section 5 on vesicles. The two sentences in the retained web text describe the contents and allow locations inside or between host cells. This definition concerns roots. Separate observations establish that vesicles also occur in a liverwort thallus."
       },
       {
         "reference": "DOI:10.1139/m75-258",
-        "snippet": "Mature vesicles were engorged with lipid droplets, possessed a trilaminate wall and were also enclosed by host wall material and cytoplasm.",
-        "notes": "Kinden and Brown (1975), PMID:172206; directly retrieved scientific abstract from Europe PMC. Electron microscopy of yellow-poplar mycorrhizal roots supports intracellular vesicles and lipid accumulation. Full text and actual micrographs were not inspected; the abstract does not name the fungus, so no taxon is inferred from historical MeSH. Trilaminate walls are this observation, not a universal definition. Nutrient release after degeneration is the authors' hypothesis, not measured transfer."
+        "snippet": "Mature vesicles were engorged with lipid droplets",
+        "notes": "Kinden and Brown describe electron microscopy of mycorrhizal yellow-poplar roots. This observation supports lipid storage. The abstract does not identify the fungus or measure subsequent transfer of stored material."
       },
       {
         "reference": "DOI:10.3390/plants8060142",
@@ -207230,12 +207271,22 @@
       },
       {
         "discussion_id": "fungal-internal-mycorrhizal-vesicle-readouts",
-        "prompt": "Separate vesicle formation, storage and causal mechanisms.",
+        "prompt": "Which fungal processes initiate a storage swelling independently of changes in total colonization?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "Require a vesicle-specific morphological observation; pooled spores-and-vesicles or colonized-root-length percentages must not become vesicle counts or fungal-cell fractions. Neither these images nor the lipid-storage terminology establish universal lifespan, wall layers, infectivity, nutrient transfer, reciprocal benefit or developmental timing. Host signaling mutants and lipid-transfer assays are not fungal gene perturbations. A protein-resolved formation graph is deferred pending direct causal evidence and authority-verified fungal protein examples; it is not claimed biologically absent.",
+        "rationale": "The host lipid comparison supports a contribution to vesicle development. Retain the distinction between root length bearing vesicles, individual vesicle counts and the fraction of fungal cells that form them. Host lipid supply and uptake assays leave the fungal control of local hyphal shape unresolved. Formation alone does not establish a lifespan, infectivity or later mobilization of stored lipid.",
         "posed_by": "codex",
-        "posed_date": "2026-10-07"
+        "posed_date": "2026-10-07",
+        "attaches_to": [
+          "causal_graphs#plant_lipid_supply_and_internal_fungal_vesicles"
+        ],
+        "evidence": [
+          {
+            "reference": "DOI:10.1094/MPMI-01-22-0026-R",
+            "snippet": "was enhanced after expression of RiFAT1 or RiFAT2",
+            "notes": "The uptake experiments tested fungal proteins in yeast. They did not measure vesicle formation in colonized roots and cannot establish a morphogenetic role for either protein."
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -207245,6 +207296,181 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added fungal internal mycorrhizal vesicle formation with two primary DOI-backed sources, attributed terminology, three verbatim snippets and a culture-qualified example. Ignored-and-hidden novelty and main/worktree/complete-open-PR reservation checks support 000670 and v546 block 1062300-1062399. Kept thallus scope, storage versus formation readouts and mechanism limits explicit; existing records unchanged.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T05:07:45Z",
+        "curator": "codex",
+        "action": "LINK_PLANT_LIPID_SUPPLY_TO_FUNGAL_STORAGE_VESICLES",
+        "changes": "Distinguish a plant complementation experiment from fungal lipid uptake. Compare root colonization measurements with microscopy of individual fungal swellings and with observations in a liverwort.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "plant_lipid_supply_and_internal_fungal_vesicles",
+        "title": "How plant lipid supply affects fungal storage vesicles",
+        "description": "Fatty acid synthesis in Lotus roots contributes to the development of fungal vesicles during colonization by Rhizophagus irregularis. Microscopy in other associations establishes the form, location and lipid content of these structures.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The protein evidence concerns the plant partner. Figures 1 and 2 measure the percentage of root length with vesicles. The study does not report a count per fungal cell or establish an effect independent of overall colonization. The Arabidopsis enzyme is a complementation example in Lotus. The branch does not explain how the fungus shapes a swelling or show that all fungi use the same developmental mechanism.",
+        "nodes": [
+          {
+            "node_id": "mycves_plant_kasi",
+            "label": "plant 3-oxoacyl-ACP synthase I",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A plastid enzyme that contributes to fatty acid synthesis in the plant partner. The example concerns complementation of a host defect.",
+            "gene_symbols": [
+              "KAS1",
+              "DIS"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P52410",
+                "protein_label": "3-oxoacyl-[acyl-carrier-protein] synthase I, chloroplastic",
+                "gene_symbol": "KAS1",
+                "taxon_id": "NCBITaxon:3702",
+                "taxon_label": "Arabidopsis thaliana",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 174,
+                "sequence_version": 2,
+                "role": "Arabidopsis thaliana KASI supplied the plant enzyme in a complementation comparison in Lotus roots. The reference locus matches the Arabidopsis entry in the KASI worksheet. The Lotus protein DIS and the fungal proteins are distinct.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.7554/eLife.29107",
+                    "snippet": "AtKASI driven by the DIS promoter",
+                    "notes": "The authors report complementation of dis-1. Figure 4B includes the vesicle measurement. The KASI sheet of Figure 3 source data 1 identifies the reference locus. The exact sequence of the introduced construct was not independently verified here."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The verified InterPro assignments include a ketoacyl synthase family and catalytic domains shared with other synthases. GO:0004315 denotes an activity. Neither specifies this plant enzyme class on its own."
+          },
+          {
+            "node_id": "mycves_elongation",
+            "label": "fatty acid elongation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Plant KASI participates in extending fatty acyl chains.",
+            "grounding": "GO:0030497"
+          },
+          {
+            "node_id": "mycves_provision",
+            "label": "supply of host lipids to the fungus",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Plant lipid synthesis supports transfer of fatty acids to an arbuscular mycorrhizal fungus.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This step combines the origin and direction of lipid transfer across the interface. General lipid transport does not specify either partner."
+          },
+          {
+            "node_id": "mycves_association",
+            "label": "arbuscular mycorrhizal colonization of roots or thalli",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Association between a fungus and a plant that can include arbuscules and storage vesicles.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0036377 specifies the roots of vascular plants. The observations here also include colonization of a liverwort thallus."
+          },
+          {
+            "node_id": "mycves_swellings",
+            "label": "development of lipid-containing hyphal swellings in plant tissue",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A fungal hypha forms a localized swelling. Mature vesicles can contain numerous lipid droplets.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The storage structures arise from fungal hyphae within plant tissue. Terms for membrane vesicle formation describe a different process."
+          },
+          {
+            "node_id": "mycves_trait",
+            "label": "fungal internal mycorrhizal vesicle formation",
+            "node_type": "TRAIT",
+            "description": "The fungus forms storage vesicles within the colonized plant tissue.",
+            "grounding": "traitmech:000670"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "mycves_plant_kasi",
+            "predicate": "participates in",
+            "object": "mycves_elongation",
+            "description": "The plant synthase catalyzes condensation during chain elongation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1105/tpc.110.075564",
+                "snippet": "synthase I (KASI) catalyzes the elongation",
+                "notes": "Wu and Xue describe the plant activity and study its loss in Arabidopsis. Their developmental observations concern the plant."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "mycves_elongation",
+            "predicate": "contributes to",
+            "object": "mycves_provision",
+            "description": "The host supplies the fungus with products of its fatty acid synthesis pathway.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.29107",
+                "snippet": "AM-specific lipid biosynthesis and cross-kingdom lipid transfer",
+                "notes": "The authors combine the roles of DIS and RAM2 with isotope patterns measured in roots and external mycelium. They do not track individual vesicles by isotope labeling."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mycves_provision",
+            "predicate": "contributes to",
+            "object": "mycves_swellings",
+            "description": "Disrupting host lipid supply reduced the extent of root tissue bearing fungal vesicles in the Lotus and Rhizophagus comparison.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.29107",
+                "snippet": "blocked the formation of lipid-containing vesicles",
+                "notes": "Figures 1 and 2 show the root length with each fungal structure in plant mutants and complemented roots. The same plants also differed in arbuscule development and overall colonization. The effect on vesicles could be indirect."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mycves_plant_kasi",
+            "predicate": "contributes to",
+            "object": "mycves_swellings",
+            "description": "A plant synthase from Arabidopsis could substitute for DIS in the host complementation study.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.29107",
+                "snippet": "vesicle formation in dis-1 roots",
+                "notes": "This is the reported interpretation of Figure 4A\u2013B. The group letters and plotted values for vesicles suggest recovery, but the printed F value of 0.0568 in the caption is difficult to reconcile with those letters. The native gene comparisons in Figures 1 and 2 provide separate support."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mycves_swellings",
+            "predicate": "part of",
+            "object": "mycves_association",
+            "description": "Some associations produce vesicles as well as arbuscules. The two structures can be scored separately.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/plants8060142",
+                "snippet": "All AMF strains formed arbuscules",
+                "notes": "Results 2.2 then identifies two fungi forming vesicles in Marchantia paleacea. The authors describe different structures at a particular observation time."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "mycves_swellings",
+            "predicate": "confers",
+            "object": "mycves_trait",
+            "description": "The fungus produces hyphal swellings with storage lipids within a plant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1139/m75-258",
+                "snippet": "Intracellular hyphae and vesicles in mycorrhizal roots",
+                "notes": "The same abstract reports lipid droplets in mature vesicles. The root observations establish one location and do not exclude positions between host cells."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          }
+        ]
       }
     ]
   },
@@ -207589,18 +207815,18 @@
     "evidence": [
       {
         "reference": "DOI:10.1111/nph.14279",
-        "snippet": "In the colonised protocorm cells, ORM fungi form coiled hyphae, known as pelotons",
-        "notes": "Fochi et al. (2017), author final manuscript, Discussion, Nitrogen transfer inside the mycorrhizal orchid protocorm, printed p. 15 / physical p. 17, line 465: https://iris.unito.it/retrieve/e27ce429-fbc3-2581-e053-d805fe0acbaa/N_metabolism_ORM_rev10_4aperto.pdf Contiguous clause matched after removing standalone line numbers and joining PDF line wraps, and visually checked. The maintained resolver returned NOT_IN_ABSTRACT; this is a manual full-text check, not a resolver VERIFIED result. Main text through Conclusions and actual Figure 5 were inspected. Figure 5 shows intact and collapsed pelotons in Serapias vomeracea 30 days after sowing with Tulasnella calospora. The manuscript's title wording and GEO(XXXX) placeholder differ from final metadata; no dataset accession is inferred. Other figure images and supplementary contents were not inspected. Transcript patterns and heterologous yeast assays are not causal tests of native peloton formation."
+        "snippet": "form coiled hyphae, known as pelotons",
+        "notes": "Fochi et al., New Phytologist 213, p. 366. This clause occurs in both the published article and the previously quoted manuscript. The published version spells out orchid mycorrhizal fungi. Figure 5 on p. 373 shows younger and collapsing coils in Serapias vomeracea."
       },
       {
         "reference": "DOI:10.1111/1365-2745.70188",
         "snippet": "Ericoid hyphal coils (also called pelotons) are specific structures formed by ericoid fungi in root epidermal cells",
-        "notes": "Meyers et al. (2025), Table 1 continued, CCI row, Relevance column, p. 3681 / physical p. 4. The complete morphology clause was exact-matched and visually checked in the public publisher PDF deposited at https://freidok.uni-freiburg.de/data/273892; its SHA256 matches the repository checksum. This directly read usage supports ericoid scope, not an orchid-only definition. Methods 2.4 scores Vaccinium myrtillus root intersects, distinguishing coils from other intracellular hyphae; CCI is not a fungal cell fraction or measured nutrient flux. No fungal species was identified for a canonical example. Actual supplementary Figure S3 was not inspected. The resolver returned UNRESOLVED; an exact Europe PMC DOI query returned no hit and Crossref confirmed the exact DOI/title. Manual PDF verification does not change that resolver verdict."
+        "notes": "Meyers et al., Journal of Ecology, p. 3681, Table 1, CCI row. The authors also call coils inside root epidermal cells in an ericoid association pelotons. Their measure of coil colonization is distinct from the presence of intracellular hyphae alone."
       },
       {
         "reference": "DOI:10.1111/nph.19338",
         "snippet": "tightly coiled intracellular fungal hyphae (i.e. pelotons) are a constant feature of OrM",
-        "notes": "Perotto and Balestrini, Viewpoint, online 2023, institutional early-view PDF: https://iris.unito.it/retrieve/b44ea427-adb1-4f5b-a5b6-cc876e060f2f/New%20Phytologist%20-%202023%20-%20Perotto%20-%20At%20the%20core%20of%20the%20endomycorrhizal%20symbioses%20intracellular%20fungal%20structures%20in%20orchid.pdf Printed/physical p. 2, The peloton: a constant feature in orchid mycorrhiza. Main text and actual Figures 1-3 were read; the contiguous clause was visually checked. This is review terminology, not independent experimental replication. The same page describes Paris-type AM coils as resembling orchid pelotons and discusses a continuum with arbusculate coils; resemblance is not exact equivalence. Figure 2 has inconsistent panel/scale labels, so no panel-specific dimensions are adopted. Its hypothesis of plant-driven development is not an established formation mechanism. The orchid discussion does not erase the separate ericoid usage in Meyers et al."
+        "notes": "Perotto et al., New Phytologist 242, p. 1409, right column and Figure 1. Figure 2 on p. 1410 contrasts an orchid peloton with an arbuscule. A similar shape in another kind of association does not by itself settle the terminology."
       }
     ],
     "canonical_examples": [
@@ -207623,12 +207849,22 @@
       },
       {
         "discussion_id": "fungal-peloton-formation-versus-function",
-        "prompt": "Separate formation from nutrient transfer and proposed regulation.",
+        "prompt": "What controls hyphal bending after the fungus enters a host cell?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The phenotype does not require a measured nutrient flux, exclusive mutualism, a universal lifespan, or a specific plant-driven mechanism. Transcript associations and isolated transporter complementation do not establish the native formation pathway. Nutrient transfer before or during coil degeneration is a separate question from morphogenesis. A protein-resolved causal graph is deferred pending direct formation perturbations and authority-verified protein anchors; a mechanism is not claimed biologically absent. Keep the example's MUT4182 separate from Tulasnella sp. SV6 (MUT4178) studied in DOI:10.1186/s43008-024-00165-6: that paper uses AL13/4D as a reference genome, not as its culture.",
+        "rationale": "A reduction in occupied cells can reflect changes in colonization, host development or fungal fitness. In the ericoid study, Sod1 loss also affected conidiation. Direct control of bending by a fungal protein remains unresolved. In orchids, nutrient transport measurements concern established coils. Keep the Serapias microscopy strain MUT4182 distinct from HR1-1 and the separate SV6 strain MUT4178.",
         "posed_by": "codex",
-        "posed_date": "2026-10-07"
+        "posed_date": "2026-10-07",
+        "attaches_to": [
+          "causal_graphs#intracellular_coils_in_orchids_and_ericoid_roots"
+        ],
+        "evidence": [
+          {
+            "reference": "DOI:10.3389/fpls.2026.1924430",
+            "snippet": "this difference was not statistically significant",
+            "notes": "The authors found no significant effect on root colonization in three OmPKS197601 mutants. The apparent trend in coil formation for a single mutant does not support adding a causal edge for this polyketide synthase."
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -207638,6 +207874,196 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added fungal peloton formation with two primary DOI-backed sources, a separately identified review, three snippets and a culture-qualified Tulasnella calospora example. Ignored-and-hidden novelty and main/worktree/open-PR reservation checks support 000666 and v542 block 1061900-1061999, with BAS #1788 reserved separately. Kept morphology distinct from nutrient flux and unproven formation mechanisms.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T05:07:43Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_FUNGAL_ENTRY_FROM_INTRACELLULAR_COILING",
+        "changes": "Use the original supplemental panel for entry and distinguish loss of coil occupancy from loss of entry. Identify the strain-specific dismutase by its complete translation and leave the mechanism governing bending open.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "intracellular_coils_in_orchids_and_ericoid_roots",
+        "title": "How fungi form coils inside plant cells",
+        "description": "In an orchid, fungal entry can occur even when fewer cells develop coils. In bilberry roots, fungal superoxide dismutase contributes to the extent of colonization by coils. These studies address different stages and different partners.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The two branches describe independent observations. Tulasnella sp. HR1-1 in Bletilla striata supplied the hormone comparison. Tulasnella calospora in Serapias vomeracea supplied the microscopy. The protein experiment used Oidiodendron maius in Vaccinium myrtillus. The graph does not assign a shared signal to these fungi. It leaves open whether the change in ericoid colonization reflects redox physiology, overall fungal fitness or an effect on morphogenesis itself.",
+        "nodes": [
+          {
+            "node_id": "pelcoil_entry",
+            "label": "fungal entry at the orchid suspensor",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Hyphae reach the embryo at the suspensor end of the seed.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a route of entry into the seed. A general term for invasion of a single host cell would describe a different boundary."
+          },
+          {
+            "node_id": "pelcoil_growth",
+            "label": "hyphal growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A fungal filament grows inside an occupied plant cell.",
+            "grounding": "GO:0030448"
+          },
+          {
+            "node_id": "pelcoil_orchid",
+            "label": "hyphal coiling in orchid cells",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "As the fungus grows inside the protocorm, a dense mass of coiled hyphae forms within the host cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "General hyphal growth does not specify coiling in a living orchid cell."
+          },
+          {
+            "node_id": "pelcoil_ga",
+            "label": "gibberellin A3",
+            "node_type": "CHEMICAL",
+            "description": "A plant hormone tested in the Bletilla and Tulasnella association.",
+            "grounding": "CHEBI:28833"
+          },
+          {
+            "node_id": "pelcoil_sod",
+            "label": "copper and zinc superoxide dismutase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A fungal enzyme that contributes to redox homeostasis. The evidence for its influence on colonization concerns one ericoid association.",
+            "gene_symbols": [
+              "Sod1"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0C3DI71",
+                "proteome_id": "UP000054321",
+                "protein_label": "Superoxide dismutase [Cu-Zn]",
+                "taxon_id": "NCBITaxon:913774",
+                "taxon_label": "Oidiodendron maius (strain Zn)",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 41,
+                "sequence_version": 1,
+                "role": "Copper and zinc superoxide dismutase of Oidiodendron maius strain Zn. The sequence of OIDMADRAFT_18612 matches all 154 residues of the published Sod1 translation ACA63445.1. Loss of the gene lowered root colonization scored from coils. Its role in the physical bending of a hypha remains unknown.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1094/MPMI-22-11-1412",
+                    "snippet": "OmSOD1 gene (GenBank accession number EU386164",
+                    "notes": "Methods, p. 1417. The text extraction of the repository copy names the accession. Its deposited translation identifies the protein independently of the automated UniProt annotation."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR001424"
+          },
+          {
+            "node_id": "pelcoil_ericoid",
+            "label": "colonization of root epidermal cells by ericoid coils",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "In bilberry roots, the researchers assessed colonization by counting fungal coils relative to the sampled epidermal cells.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A general mycorrhizal association does not specify the presence of intracellular coils in ericoid roots."
+          },
+          {
+            "node_id": "pelcoil_trait",
+            "label": "fungal peloton formation",
+            "node_type": "TRAIT",
+            "description": "A fungus forms intracellular masses of coiled hyphae in association with a plant.",
+            "grounding": "traitmech:000666"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "pelcoil_entry",
+            "predicate": "causally upstream of",
+            "object": "pelcoil_orchid",
+            "description": "In Bletilla striata, entry at the suspensor can precede formation of coils. Entry alone does not guarantee coiling.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1093/plphys/kiad517",
+                "snippet": "still allowed the fungal entry at the suspensor end",
+                "notes": "Results. Supplemental Figure S1B measures early entry. The passage points to S1A, which measures growth area. The figure and its caption distinguish the two measurements."
+              }
+            ],
+            "predicate_id": "RO:0002411"
+          },
+          {
+            "subject": "pelcoil_growth",
+            "predicate": "contributes to",
+            "object": "pelcoil_orchid",
+            "description": "Hyphal growth inside the host cell can produce a coil that occupies much of the cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/nph.14279",
+                "snippet": "younger, well-developed pelotons occupying the whole plant cell",
+                "notes": "Figure 5a distinguishes the extensive younger coils from the older condensed structures. This is a comparison of stages in sections."
+              },
+              {
+                "reference": "DOI:10.1093/plphys/kiad517",
+                "snippet": "initiation of hyphal coiling",
+                "notes": "The authors distinguish early coiling from well-developed and degenerating structures."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "pelcoil_ga",
+            "predicate": "inhibits",
+            "object": "pelcoil_orchid",
+            "description": "Applied gibberellin reduced the number of orchid cells containing coils per protocorm.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1093/plphys/kiad517",
+                "snippet": "GA restricted peloton formation",
+                "notes": "Figure 1A\u2013B compares occupied cells two weeks after sowing. The control averaged 81.0 and the treated group 5.4. The same study also found a germination effect. Supplemental Figure S1B did not detect an effect on the fraction of seeds with early entry."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "pelcoil_orchid",
+            "predicate": "confers",
+            "object": "pelcoil_trait",
+            "description": "The hyphae form a coiled mass inside a cell of the orchid protocorm.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/nph.14279",
+                "snippet": "hyphal pelotons (coils)",
+                "notes": "Figure 5a\u2013c shows intact and collapsing coils. Collapse follows formation and is not a requirement for the phenotype."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          },
+          {
+            "subject": "pelcoil_sod",
+            "predicate": "contributes to",
+            "object": "pelcoil_ericoid",
+            "description": "In the Oidiodendron maius and bilberry association, loss of fungal Sod1 reduced colonization measured by intracellular coils.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1094/MPMI-22-11-1412",
+                "snippet": "in the percentage of mycorrhization of Vaccinium myrtillus roots",
+                "notes": "The abstract reports a reduction in root colonization as well as conidiation. The results on p. 1415 describe significant differences at both observations."
+              },
+              {
+                "reference": "DOI:10.1094/MPMI-22-11-1412",
+                "snippet": "coils counted for all the intersections",
+                "notes": "The scoring paragraph on p. 1420 identifies coils and epidermal cells in the microscopic fields. The text layer of the equation is ambiguous. No percentage has been recalculated."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "pelcoil_ericoid",
+            "predicate": "confers",
+            "object": "pelcoil_trait",
+            "description": "Coils in ericoid root epidermal cells also fall within the documented use of the term peloton.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1365-2745.70188",
+                "snippet": "Ericoid hyphal coils (also called pelotons)",
+                "notes": "Table 1, p. 3681. The separate measurements of hyphae and coils guard against treating every colonized cell as a positive observation."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          }
+        ]
       }
     ]
   },
@@ -237320,34 +237746,231 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (rhizoid-colony-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T05:07:42Z",
+        "curator": "codex",
+        "action": "TRACE_RHIZOID_COLONIES_TO_BRANCHING_CHAINS",
+        "changes": "Distinguish emergence of branches in the SIN and DX isolates from inward growth in the compact derivative. Limit the protein example to septum formation.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "http://purl.obolibrary.org/obo/OMP_0000168",
     "evidence": [
       {
         "reference": "DOI:10.7759/cureus.374",
-        "snippet": "Colony morphology is one among the various characters of bacteria, which is also unique to a particular genus of bacteria that could be instrumental in preliminary identification. Size (measured in millimetres - pinpoint (\u2264 1 mm), small (2-3 mm), medium (4-5 mm), and large (> 5 mm) colonies), shape (circular, irregular, rhomboid, umbonate, umbonate, filamentous, or rhizoid)",
-        "notes": "Kandi lists rhizoid as a bacterial colony shape value distinct from circular, irregular, and filamentous forms."
+        "snippet": "filamentous, or rhizoid",
+        "notes": "The description lists rhizoid as a distinct colony shape. OMP:0000168 specifies thin branching projections."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2017.01487",
+        "snippet": "B. mycoides forms unique rhizoid colonies",
+        "notes": "The introduction identifies this form in Bacillus mycoides and describes projecting chains. The underlying microscopy appears in Di Franco et al."
       }
     ],
     "discussions": [
       {
         "discussion_id": "rhizoid-colony-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for branching multicellular filamentation, surfactant production, or sliding motility underlying rhizoid colony morphology before constructing causal_graphs.",
+        "prompt": "What controls the persistence of end-to-end attachments and the direction of bundle growth in different isolates?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#rhizoid_colony_growth_of_branching_cell_chains"
         ],
-        "rationale": "The current record carries a single general colony-morphology overview snippet (DOI:10.7759/cureus.374) without specific genetic or cellular morphogenesis quotes.",
+        "rationale": "The cell and colony images show how projecting strands create a branching outline. Similar transcription patterns in DX and SIN do not explain their opposite curvature, and the compact derivative shows that bundling alone is insufficient.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "DOI:10.7759/cureus.374",
-            "supports": "PARTIAL",
-            "snippet": "Colony morphology is one among the various characters of bacteria, which is also unique to a particular genus of bacteria that could be instrumental in preliminary identification. Size (measured in millimetres - pinpoint (\u2264 1 mm), small (2-3 mm), medium (4-5 mm), and large (> 5 mm) colonies), shape (circular, irregular, rhomboid, umbonate, umbonate, filamentous, or rhizoid)",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "reference": "DOI:10.1186/1471-2180-2-33",
+            "snippet": "bundles turn towards the colony center",
+            "notes": "Figure 12. The compact derivative SINett shows frequent separations despite the presence of bundles."
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:1405",
+        "taxon_label": "Bacillus mycoides",
+        "reference": "DOI:10.1186/1471-2180-2-33",
+        "note": "Figures 1, 7 and 8 document the branching colonies of isolates SIN and DX. Their projections curve in opposite directions. A compact derivative in Figure 9 shows why the shape cannot be assumed for every isolate."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "rhizoid_colony_growth_of_branching_cell_chains",
+        "title": "How cell chains form a branching colony",
+        "description": "In Bacillus mycoides, cells can remain linked after division. New strands emerge at breaks in extending chains and gather into bundles that project outward.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Time series of SIN and DX show peripheral growth and branching. The compact SINett derivative also makes bundles, but they turn inward. FtsZ provides an example of a component of division. The observations leave the causes of continued attachment, breakage and the direction of curvature open.",
+        "nodes": [
+          {
+            "node_id": "rhizcol_ftsz",
+            "label": "FtsZ",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A protein of the cell division ring. Its role here is confined to septum formation.",
+            "gene_symbols": [
+              "ftsZ"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q8GLR4",
+                "protein_label": "Cell division protein FtsZ",
+                "taxon_id": "NCBITaxon:1405",
+                "taxon_label": "Bacillus mycoides",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 135,
+                "sequence_version": 1,
+                "proteome_id": "UP000596196",
+                "role": "FtsZ helps assemble the division septum. The FDAARGOS_924 reference protein matches the 384 residues of AAN04561.1 in the DX isolate. The SIN sequence differs at three positions. Neither the comparison nor the transcription study explains the direction of curvature.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1186/1471-2180-13-27",
+                    "snippet": "division septum FtsZ",
+                    "notes": "The authors describe FtsZ in Bacillus mycoides and identify the DX cluster as AY129555. The deposited translation provides the link to this protein."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR000158"
+          },
+          {
+            "node_id": "rhizcol_septum",
+            "label": "cell septum assembly",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Cells assemble a partition at the division site.",
+            "grounding": "GO:0090529"
+          },
+          {
+            "node_id": "rhizcol_division",
+            "label": "cell division",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Division adds cells to the growing chains.",
+            "grounding": "GO:0051301"
+          },
+          {
+            "node_id": "rhizcol_extension",
+            "label": "outward growth of attached cell chains",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Successive cells remain linked end to end as filaments extend away from the colony center.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This observation combines retention of cell contacts with peripheral expansion. Neither division nor cell adhesion alone denotes the whole process."
+          },
+          {
+            "node_id": "rhizcol_branching",
+            "label": "outgrowth at breaks in a cell chain",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "New strands run alongside the original filament or project out from it.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "These are branches of multicellular chains. The observation does not establish branching of an individual cell or fungal hypha."
+          },
+          {
+            "node_id": "rhizcol_bundles",
+            "label": "outward spread of branching filament bundles",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Lateral strands gather into larger projecting bundles and can separate again.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The geometry describes the extension of bacterial bundles on a surface. Aggregation by itself also occurs in compact variants."
+          },
+          {
+            "node_id": "rhizcol_form",
+            "label": "rhizoid colony",
+            "node_type": "TRAIT",
+            "description": "Thin branching projections give the colony a root-like outline.",
+            "grounding": "METPO:1007068"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "rhizcol_ftsz",
+            "predicate": "participates in",
+            "object": "rhizcol_septum",
+            "description": "FtsZ and FtsA form part of the ring involved in septation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/1471-2180-13-27",
+                "snippet": "building blocks of the Z ring assembly",
+                "notes": "The introduction describes their role. The experiment compared gene expression in DX and SIN and did not test whether FtsZ determines shape."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "rhizcol_septum",
+            "predicate": "part of",
+            "object": "rhizcol_division",
+            "description": "Septum formation partitions the dividing cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/1471-2180-13-27",
+                "snippet": "septum formation during cell division",
+                "notes": "The authors place septation within division in both isolates."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "rhizcol_division",
+            "predicate": "causally upstream of",
+            "object": "rhizcol_extension",
+            "description": "Division at the edges lengthens chains when neighboring cells stay connected.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/1471-2180-2-33",
+                "snippet": "filament grows by division",
+                "notes": "Figure 7 follows the two ends of a SIN filament."
+              },
+              {
+                "reference": "DOI:10.1007/s00203-012-0830-1",
+                "snippet": "cells connected in filaments",
+                "notes": "The authors describe the physical continuity of chains and compare DX and SIN in the first figure."
+              }
+            ],
+            "predicate_id": "RO:0002411"
+          },
+          {
+            "subject": "rhizcol_extension",
+            "predicate": "causally upstream of",
+            "object": "rhizcol_branching",
+            "description": "As a filament extends, breaks create new sites from which strands extend.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/1471-2180-2-33",
+                "snippet": "New filaments start from rupture points",
+                "notes": "The SIN time series in Figure 7 shows outgrowth at breaks. Figure 8 records a similar sequence in DX."
+              }
+            ],
+            "predicate_id": "RO:0002411"
+          },
+          {
+            "subject": "rhizcol_branching",
+            "predicate": "causally upstream of",
+            "object": "rhizcol_bundles",
+            "description": "Lateral strands join into larger projections that spread away from the center.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/1471-2180-2-33",
+                "snippet": "ramifications converge in a few big trunks",
+                "notes": "Figure 8, panels 7 and 8. Figure 11 also shows strands joining and separating."
+              }
+            ],
+            "predicate_id": "RO:0002411"
+          },
+          {
+            "subject": "rhizcol_bundles",
+            "predicate": "confers",
+            "object": "rhizcol_form",
+            "description": "The outward pattern of the bundles gives these colonies their branching outline.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2017.01487",
+                "snippet": "chains of cells forming filaments projecting radially",
+                "notes": "The description of rhizoid growth connects the cell arrangement to the shape of the colony. The inward-turning bundles of SINett provide a contrasting case in Di Franco et al., Figure 12."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -248507,12 +249130,13 @@
     "evidence": [
       {
         "reference": "DOI:10.1016/j.csbj.2018.11.003",
-        "snippet": "In bacteria, the heterodimeric luciferase catalyzes the monooxygenation of long-chain aliphatic aldehydes to the corresponding acids utilizing reduced FMN and molecular oxygen. The energy released as a photon results from an excited state flavin-4a-hydroxide, emitting light centered around 490 nm.",
-        "notes": "Brodl, Winkler & Macheroux review the molecular mechanisms of bacterial bioluminescence and the luciferase reaction."
+        "snippet": "heterodimeric luciferase catalyzes the monooxygenation",
+        "notes": "Brodl and colleagues describe bacterial light production. Scheme 1 places the aldehyde, reduced FMN and oxygen on the input side of the reaction."
       },
       {
-        "reference": "DOI:10.1146/annurev.cellbio.21.012704.131001",
-        "notes": "Waters & Bassler support quorum-sensing regulation of light production in luminous bacteria."
+        "reference": "DOI:10.1128/mbio.02446-24",
+        "snippet": "a \u2206luxI mutant produced more bioluminescence than the wild type in culture",
+        "notes": "Figure 1 compares two changes at the luxI locus with opposite effects on light output. The usual regulatory circuit alone cannot predict light intensity."
       }
     ],
     "canonical_examples": [
@@ -248526,281 +249150,560 @@
     "causal_graphs": [
       {
         "graph_id": "bioluminescence_luciferase",
-        "title": "Luciferase-catalyzed light emission",
-        "description": "Evidence-backed causal sketch linking luciferase to oxygen-dependent light emission, often under quorum-sensing control.",
+        "title": "Light production by bacterial luciferase",
+        "description": "Luciferase uses oxygen and reduced flavin to oxidize a fatty aldehyde. The reaction emits light and returns oxidized flavin. Separate enzymes supply the substrates, and a signaling circuit can increase production of luciferase.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph describes the A. fischeri Lux system. LuxAB is a heterodimer, LuxCDE is a three-component fatty-acid reductase system, and LuxI/LuxR regulation is not universal to all bioluminescent organisms. The taxon-paired example anchors the LuxI quorum-sensing branch.",
+        "scope_notes": "The subunits, aldehyde supply and regulatory examples concern Aliivibrio fischeri, called Vibrio fischeri in the cited papers. The LuxG experiments used Photobacterium leiognathi. Other reductases can supply reduced flavin. The reaction uses conventional shorthand for the flavin redox pair. Signal-dependent activation is one route to expression. The contrasting results for two changes at the luxI locus show why the presence of LuxI alone cannot predict light output.",
         "nodes": [
           {
             "node_id": "bioluminescence_trait",
             "label": "bioluminescence",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000085",
-            "description": "Capacity to emit visible light enzymatically."
-          },
-          {
-            "node_id": "luciferase",
-            "label": "luciferase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme catalyzing the light-emitting reaction.",
-            "grounding": "GO:0047646"
+            "description": "The capacity to generate visible light by an enzymatic reaction.",
+            "grounding": "traitmech:000085"
           },
           {
             "node_id": "bioluminescence_process",
             "label": "bioluminescence",
             "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0008218",
-            "description": "Enzymatic emission of visible light."
+            "description": "An enzyme-catalyzed reaction produces light in a cell.",
+            "grounding": "GO:0008218"
+          },
+          {
+            "node_id": "luciferase",
+            "label": "bacterial luciferase heterodimer",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The two chains form the light-producing enzyme.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The separate families identify the two chains. GO:0047646 describes the activity of their assembly."
+          },
+          {
+            "node_id": "luxab_activity",
+            "label": "alkanal monooxygenase (FMN-linked) activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The bacterial enzyme oxidizes a long-chain fatty aldehyde and emits light.",
+            "grounding": "GO:0047646"
+          },
+          {
+            "node_id": "luciferase_alpha",
+            "label": "bacterial luciferase alpha subunit",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The alpha chain contains the active site.",
+            "gene_symbols": [
+              "luxA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P19907",
+                "protein_label": "Alkanal monooxygenase alpha chain",
+                "taxon_id": "NCBITaxon:668",
+                "taxon_label": "Aliivibrio fischeri",
+                "gene_symbol": "luxA",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 100,
+                "sequence_version": 1,
+                "role": "Alpha chain of bacterial luciferase. It functions together with the beta chain. Both entries refer to nucleotide record X06758.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1002/bio.1170040145",
+                    "snippet": "luxA and luxB genes encode respectively",
+                    "notes": "The authors assign the alpha chain to the first gene and the beta chain to the second. The UniProt record links luxA to the shared sequence."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR064477"
+          },
+          {
+            "node_id": "luciferase_beta",
+            "label": "bacterial luciferase beta subunit",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The beta chain is the other component of the heterodimer.",
+            "gene_symbols": [
+              "luxB"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P19908",
+                "protein_label": "Alkanal monooxygenase beta chain",
+                "taxon_id": "NCBITaxon:668",
+                "taxon_label": "Aliivibrio fischeri",
+                "gene_symbol": "luxB",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 105,
+                "sequence_version": 1,
+                "role": "Beta chain of bacterial luciferase. The reaction belongs to the heterodimer.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1002/bio.1170040145",
+                    "snippet": "alpha and beta subunits of luciferase",
+                    "notes": "The order of the products in the sequence paper assigns the beta chain to luxB. The protein record links it to X06758."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR064478"
           },
           {
             "node_id": "molecular_oxygen",
-            "label": "molecular oxygen",
+            "label": "dioxygen",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:15379",
-            "description": "Co-substrate of the luciferase reaction."
+            "description": "Molecular oxygen consumed in the reaction.",
+            "grounding": "CHEBI:15379"
           },
           {
             "node_id": "long_chain_aldehyde",
-            "label": "long-chain aldehyde",
+            "label": "long-chain fatty aldehyde",
             "node_type": "CHEMICAL",
-            "description": "Aliphatic aldehyde substrate (C8-C16) of the luciferase reaction."
+            "description": "The substrate that luciferase oxidizes to the corresponding acid.",
+            "grounding": "CHEBI:17176"
           },
           {
             "node_id": "fmnh2",
-            "label": "reduced flavin mononucleotide (FMNH2)",
+            "label": "FMNH2",
             "node_type": "CHEMICAL",
-            "description": "Reduced flavin substrate consumed by luciferase."
+            "description": "Reduced flavin mononucleotide in the notation of Scheme 1. This representation does not resolve protonation in the active site.",
+            "grounding": "CHEBI:16048"
           },
           {
             "node_id": "fmn",
-            "label": "flavin mononucleotide (FMN)",
+            "label": "FMN",
             "node_type": "CHEMICAL",
-            "description": "Oxidized flavin recycled in the luciferase cycle."
+            "description": "The oxidized flavin can be reduced again.",
+            "grounding": "CHEBI:17621"
+          },
+          {
+            "node_id": "lux_fatty_acid",
+            "label": "long-chain fatty acid",
+            "node_type": "CHEMICAL",
+            "description": "The oxidation product of the aldehyde.",
+            "grounding": "CHEBI:15904"
+          },
+          {
+            "node_id": "lux_water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "description": "Water appears among the reaction products.",
+            "grounding": "CHEBI:15377"
           },
           {
             "node_id": "lux_g",
             "label": "LuxG flavin reductase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "NAD(P)H-dependent flavin reductase generating FMNH2.",
+            "description": "One bacterial source of reduced FMN. The biochemical example is from Photobacterium leiognathi.",
+            "gene_symbols": [
+              "luxG"
+            ],
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "LuxG homologs differ in pyridine-nucleotide preference, and the graph does not resolve a single exact reductase family or cofactor specificity."
+            "grounding_notes": "The enzyme name refers to a source of reducing activity in the lux system. The activity has a separate GO term. A broader reductase family would include enzymes outside this system."
+          },
+          {
+            "node_id": "luxg_activity",
+            "label": "FMN reductase (NADH) activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The NADH-dependent reaction tested with LuxG. The enzyme can also use NADPH less efficiently.",
+            "grounding": "GO:0052874"
           },
           {
             "node_id": "luxcde_complex",
-            "label": "LuxCDE fatty acid reductase complex",
+            "label": "LuxCDE fatty acid reductase system",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "LuxC/LuxD/LuxE complex supplying long-chain aldehyde substrate.",
+            "description": "The transferase, synthetase and reductase contribute successive steps.",
+            "gene_symbols": [
+              "luxC",
+              "luxD",
+              "luxE"
+            ],
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This node denotes the three distinct LuxC, LuxD, and LuxE components; no single protein-family grounding can represent the complete reductase system."
+            "grounding_notes": "The system comprises three different proteins. A family accession for one component does not represent the assembly."
+          },
+          {
+            "node_id": "lux_aldehyde_supply",
+            "label": "aldehyde synthesis by the LuxCDE system",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The system produces a long-chain aldehyde that can enter the light reaction.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This sequence spans acyl transfer, activation and reduction. No single catalytic step identifies the route."
           },
           {
             "node_id": "lux_i",
             "label": "LuxI autoinducer synthase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Synthase producing the 3-oxo-C6-HSL acyl-homoserine lactone autoinducer.",
-            "grounding": "GO:0061579",
+            "description": "A signal synthase in the LuxI family.",
+            "gene_symbols": [
+              "luxI"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P12747",
                 "protein_label": "Acyl-homoserine-lactone synthase",
-                "gene_symbol": "luxI",
                 "taxon_id": "NCBITaxon:668",
                 "taxon_label": "Aliivibrio fischeri",
+                "gene_symbol": "luxI",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 98,
+                "retrieved_on": "2026-12-16",
+                "entry_version": 99,
                 "sequence_version": 1,
-                "role": "LuxI synthesizes the 3-oxo-C6-HSL autoinducer that activates LuxR-dependent lux-locus expression in A. fischeri; it is a regulatory component, not the luciferase enzyme itself.",
+                "role": "LuxI makes a signal that binds LuxR and can stimulate expression of the light-producing machinery.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1128/JB.00035-24",
+                    "reference": "DOI:10.1128/jb.00035-24",
                     "snippet": "LuxI as the autoinducer synthase",
-                    "notes": "The A. fischeri study identifies LuxI as the synthase for the LuxR-binding 3-oxo-C6-HSL signal; reviewed UniProtKB P12747 is the species-level LuxI entry."
+                    "notes": "The authors identify the role of LuxI in the regulatory circuit. The reviewed entry retains the sequence of the earlier example."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding": "InterPro:IPR001690"
+          },
+          {
+            "node_id": "luxi_activity",
+            "label": "N-acyl homoserine lactone synthase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The activity that generates the signal from an acyl donor and S-adenosylmethionine.",
+            "grounding": "GO:0061579"
+          },
+          {
+            "node_id": "autoinducer_hsl",
+            "label": "N-(3-oxohexanoyl)-L-homoserine lactone",
+            "node_type": "CHEMICAL",
+            "description": "The signal also known as 3OC6-HSL in the Aliivibrio circuit.",
+            "grounding": "CHEBI:63789"
           },
           {
             "node_id": "lux_r",
             "label": "LuxR transcription factor",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Autoinducer-responsive activator of the lux locus.",
+            "description": "The signal-responsive regulator of the Aliivibrio fischeri light operon.",
+            "gene_symbols": [
+              "luxR"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P12746",
+                "protein_label": "Transcriptional activator protein LuxR",
+                "taxon_id": "NCBITaxon:668",
+                "taxon_label": "Aliivibrio fischeri",
+                "gene_symbol": "luxR",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 125,
+                "sequence_version": 3,
+                "role": "Transcriptional activator that responds to the acyl homoserine lactone in Aliivibrio fischeri.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.186.3.631-637.2004",
+                    "snippet": "association of 3OC6-HSL with LuxR",
+                    "notes": "The purified regulator was tested for signal-dependent activity. The accession is a species example, without an assumption about the sequence used in that assay."
+                  }
+                ]
+              }
+            ],
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "LuxR-family transcription factors include many signal specificities; the graph names the A. fischeri regulator but no exact whole-protein ontology term was verified beyond broad LuxR domains."
-          },
-          {
-            "node_id": "autoinducer_hsl",
-            "label": "3-oxo-C6-HSL autoinducer",
-            "node_type": "CHEMICAL",
-            "description": "LuxI-produced acyl-homoserine lactone quorum-sensing signal."
+            "grounding_notes": "The annotated DNA-binding and ligand-binding domains do not denote the complete signal-specific regulator. The species example identifies one such protein."
           },
           {
             "node_id": "lux_locus_expression",
-            "label": "lux locus expression",
+            "label": "expression of the lux operon",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Transcription of the lux operon producing light-production machinery."
+            "description": "Transcription and translation produce proteins that include the luciferase chains.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "General gene expression would omit the particular operon under study. Its regulation varies between luminous bacteria."
           }
         ],
         "edges": [
           {
+            "subject": "luciferase_alpha",
+            "predicate": "part of",
+            "object": "luciferase",
+            "description": "LuxA is the alpha chain of the heterodimer.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/bio.1170040145",
+                "snippet": "alpha and beta subunits",
+                "notes": "The sequence comparison assigns the chains in order to luxA and luxB."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "luciferase_beta",
+            "predicate": "part of",
+            "object": "luciferase",
+            "description": "LuxB supplies the beta chain of the same enzyme.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/bio.1170040145",
+                "snippet": "beta subunits of luciferase",
+                "notes": "The second gene in the pair encodes the beta chain."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
             "subject": "luciferase",
             "predicate": "enables",
-            "object": "bioluminescence_process",
-            "description": "Luciferase carries out the light-emitting reaction.",
+            "object": "luxab_activity",
+            "description": "The assembled enzyme carries out the light-producing monooxygenase reaction.",
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.csbj.2018.11.003",
-                "notes": "Brodl et al. review the bacterial luciferase mechanism."
+                "snippet": "enzyme luciferase (LuxAB)",
+                "notes": "Scheme 1 identifies the enzyme above the reaction arrow."
               }
             ],
             "predicate_id": "RO:0002327"
           },
           {
-            "subject": "bioluminescence_process",
-            "predicate": "consumes",
+            "subject": "luxab_activity",
+            "predicate": "has input",
             "object": "molecular_oxygen",
-            "description": "Light emission consumes molecular oxygen.",
+            "description": "Oxygen reacts with reduced flavin during catalysis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi4006545",
+                "snippet": "by molecular oxygen",
+                "notes": "The kinetic study describes oxidation by oxygen in the luciferase reaction."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "luxab_activity",
+            "predicate": "has input",
+            "object": "long_chain_aldehyde",
+            "description": "The aldehyde supplies the carbon chain that appears in the acid product.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi4006545",
+                "snippet": "a long-chain aliphatic aldehyde",
+                "notes": "The authors identify the aldehyde as a substrate of LuxAB."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "luxab_activity",
+            "predicate": "has input",
+            "object": "fmnh2",
+            "description": "The reaction consumes reduced flavin.",
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.csbj.2018.11.003",
-                "notes": "Supports O2 as a luciferase co-substrate."
+                "snippet": "reduced flavin mononucleotide (FMNH2)",
+                "notes": "Scheme 1 places the reduced form on the input side."
               }
             ],
-            "predicate_id": "biolink:consumes"
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "luxab_activity",
+            "predicate": "has output",
+            "object": "fmn",
+            "description": "The reaction returns oxidized flavin.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.csbj.2018.11.003",
+                "snippet": "oxidized flavin mononucleotide (FMN)",
+                "notes": "Scheme 1 names the product. It can reenter the reductase reaction."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "luxab_activity",
+            "predicate": "has output",
+            "object": "lux_fatty_acid",
+            "description": "Oxidation converts the aldehyde to a carboxylic acid.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi4006545",
+                "snippet": "the corresponding aliphatic carboxylic acid",
+                "notes": "The acid and aldehyde share their carbon skeleton."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "luxab_activity",
+            "predicate": "has output",
+            "object": "lux_water",
+            "description": "Water is a product of the light reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.csbj.2018.11.003",
+                "snippet": "water (H2O) and light emission",
+                "notes": "Scheme 1 places water on the product side."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "luxab_activity",
+            "predicate": "part of",
+            "object": "bioluminescence_process",
+            "description": "The enzyme reaction produces light.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi4006545",
+                "snippet": "concomitant emission of light",
+                "notes": "The kinetic study describes light emission during the coupled oxidation."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
           },
           {
             "subject": "bioluminescence_process",
             "predicate": "confers",
             "object": "bioluminescence_trait",
-            "description": "The luciferase reaction realizes the bioluminescence trait.",
+            "description": "A cell that carries out this process can emit light.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev.cellbio.21.012704.131001",
-                "notes": "Waters & Bassler support quorum-sensing control of luminescence."
+                "reference": "DOI:10.3390/ijms140816386",
+                "snippet": "luminescence produced by V. fischeri",
+                "notes": "This organism emits light in the squid symbiosis. The process realizes the capacity described by the trait."
               }
             ],
             "predicate_id": "METPO:2007700"
           },
           {
-            "subject": "luciferase",
-            "predicate": "catalyzes",
-            "object": "long_chain_aldehyde",
-            "description": "Luciferase catalyzes the monooxygenation of long-chain aliphatic aldehydes.",
+            "subject": "lux_g",
+            "predicate": "enables",
+            "object": "luxg_activity",
+            "description": "LuxG can use NADH to reduce free FMN.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.csbj.2018.11.003",
-                "notes": "The heterodimeric enzyme luciferase (LuxAB) catalyzes the monooxygenation of aliphatic aldehydes to the corresponding acids."
+                "reference": "DOI:10.1128/jb.01660-07",
+                "snippet": "function as a flavin reductase",
+                "notes": "The work on Photobacterium leiognathi TH1 distinguishes the preferred donor NADH from the less efficient NADPH."
               }
             ],
-            "predicate_id": "biolink:catalyzes"
+            "predicate_id": "RO:0002327"
           },
           {
-            "subject": "fmnh2",
-            "predicate": "is substrate for",
-            "object": "bioluminescence_process",
-            "description": "FMNH2 is a required substrate consumed in the light-emitting luciferase reaction.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.csbj.2018.11.003",
-                "notes": "Long chain aldehydes, reduced flavin mononucleotide (FMNH2) and molecular oxygen (O2) are converted by the enzyme luciferase (LuxAB)."
-              }
-            ]
-          },
-          {
-            "subject": "long_chain_aldehyde",
-            "predicate": "is substrate for",
-            "object": "bioluminescence_process",
-            "description": "Long-chain aldehyde is a required substrate of the light-emitting reaction.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.csbj.2018.11.003",
-                "notes": "Long chain aldehydes, reduced flavin mononucleotide (FMNH2) and molecular oxygen (O2) are converted by the enzyme luciferase (LuxAB)."
-              }
-            ]
-          },
-          {
-            "subject": "lux_g",
-            "predicate": "converts",
+            "subject": "luxg_activity",
+            "predicate": "has input",
             "object": "fmn",
-            "description": "LuxG flavin reductase reduces free FMN to FMNH2 supplying the luciferase reaction.",
+            "description": "Oxidized FMN is a substrate of the reductase.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.csbj.2018.11.003",
-                "notes": "LuxG converts free flavin (FMN) to reduced flavin (FMNH2); LuxG is a NAD(P)H-dependent flavin reductase."
-              }
-            ]
-          },
-          {
-            "subject": "lux_g",
-            "predicate": "produces",
-            "object": "fmnh2",
-            "description": "LuxG generates the reduced flavin substrate FMNH2.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.csbj.2018.11.003",
-                "notes": "LuxG converts free flavin (FMN) to reduced flavin (FMNH2)."
+                "reference": "DOI:10.1128/jb.01660-07",
+                "snippet": "With NADH and FMN as substrates",
+                "notes": "The kinetic experiments tested these substrates together."
               }
             ],
-            "predicate_id": "METPO:2007800"
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "luxg_activity",
+            "predicate": "has output",
+            "object": "fmnh2",
+            "description": "The reduction supplies flavin that luciferase can use.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.01660-07",
+                "snippet": "LuxG could supply FMNH-",
+                "notes": "The coupled assay used Photobacterium and Vibrio luciferases. The graph uses the notation of Scheme 1 for the reduced flavin pool and leaves the protonation state open."
+              }
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
             "subject": "luxcde_complex",
-            "predicate": "supplies",
-            "object": "long_chain_aldehyde",
-            "description": "The LuxCDE fatty acid reductase complex supplies the long-chain aldehyde substrate.",
+            "predicate": "participates in",
+            "object": "lux_aldehyde_supply",
+            "description": "LuxD transfers acyl groups, LuxE activates the acid and LuxC reduces the activated intermediate.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.csbj.2018.11.003",
-                "notes": "To supply the long-chain aldehyde substrates to the luciferase, the proteins LuxC, LuxD, and LuxE constitute a fatty acid reductase complex."
+                "reference": "DOI:10.1111/j.1751-1097.1989.tb08441.x",
+                "snippet": "lux C, D, and E genes",
+                "notes": "The acylation study distinguishes the roles of the three proteins in Vibrio fischeri. Scheme 2 of the review shows their order."
               }
-            ]
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "lux_aldehyde_supply",
+            "predicate": "has output",
+            "object": "long_chain_aldehyde",
+            "description": "The final reduction produces the aldehyde substrate of luciferase.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1751-1097.1989.tb08441.x",
+                "snippet": "synthesis of the aldehyde substrate",
+                "notes": "The authors tie the three proteins to aldehyde synthesis."
+              }
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
             "subject": "lux_i",
-            "predicate": "synthesizes",
-            "object": "autoinducer_hsl",
-            "description": "LuxI autoinducer synthase produces the 3-oxo-C6-HSL signal.",
+            "predicate": "enables",
+            "object": "luxi_activity",
+            "description": "LuxI catalyzes the synthesis of an acyl homoserine lactone.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/jb.00035-24",
-                "notes": "Identifying LuxI as the autoinducer synthase; the LuxI-produced 3-oxo-C6 HSL."
+                "reference": "DOI:10.1073/pnas.93.18.9505",
+                "snippet": "an acyl homoserine lactone synthase",
+                "notes": "Direct biochemical evidence identifies the activity of the luxI product."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "luxi_activity",
+            "predicate": "has output",
+            "object": "autoinducer_hsl",
+            "description": "In Aliivibrio fischeri, LuxI produces the signal 3OC6-HSL.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0049590",
+                "snippet": "which produces N-(3-oxohexanoyl)-L-homoserine lactone (3OC6)",
+                "notes": "The introduction gives the full name of the LuxI product."
+              }
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
             "subject": "autoinducer_hsl",
-            "predicate": "binds",
+            "predicate": "interacts with",
             "object": "lux_r",
-            "description": "The 3-oxo-C6-HSL autoinducer binds the LuxR transcription factor.",
+            "description": "The signal binds the transcription factor LuxR.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/jb.00035-24",
-                "notes": "The LuxI-produced 3-oxo-C6 was shown to bind the N-terminal domain of the transcription factor LuxR."
+                "snippet": "bind the N-terminal domain of the transcription factor LuxR",
+                "notes": "The review identifies the binding region. The reversible binding study provides the experimental basis."
               }
-            ]
+            ],
+            "predicate_id": "biolink:interacts_with"
           },
           {
             "subject": "lux_r",
-            "predicate": "activates expression of",
+            "predicate": "positively regulates",
             "object": "lux_locus_expression",
-            "description": "Autoinducer-bound LuxR activates expression of the lux locus.",
+            "description": "The signal-bound regulator stimulates transcription of the light operon.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/jb.00035-24",
-                "notes": "Bind the N-terminal domain of the transcription factor LuxR to activate the expression of the lux locus."
+                "reference": "DOI:10.1371/journal.pone.0049590",
+                "snippet": "stimulates transcription of the luxICDABEG operon",
+                "notes": "Figure 1 places this interaction at the lux box. Other signals and environmental regulators can also affect expression."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002213"
           },
           {
             "subject": "lux_locus_expression",
             "predicate": "has output",
             "object": "luciferase",
-            "description": "Expression of the lux locus produces the luciferase light-production machinery.",
+            "description": "The operon encodes both subunits. The translated chains assemble into luciferase.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/jb.00035-24",
-                "notes": "Activation of the lux locus drives expression of the light-production machinery including luciferase."
+                "reference": "DOI:10.1002/bio.1170040145",
+                "snippet": "luxICDABE (R operon)",
+                "notes": "The sequence study places both structural genes in the same operon. This edge summarizes expression and subsequent assembly."
               }
             ],
             "predicate_id": "RO:0002234"
@@ -248891,6 +249794,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1016/j.csbj.2018.11.003 (Brodl, Winkler & Macheroux 2018, PMID:30546856 / PMC6279958) to record-level evidence[0] to match definition_source (Cycle 9 Stage 5 remediation of F-C9S4-DEF-SRC-002 in group G-C9S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T05:07:44Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_BACTERIAL_LIGHT_EMISSION_FROM_SUBSTRATE_SUPPLY",
+        "changes": "Correct the direction of aldehyde use and distinguish the two luciferase subunits, a flavin reductase and signal-dependent regulation. Bound the expression model with the divergent results for two changes at the luxI locus.",
         "llm_assisted": true
       }
     ]
@@ -279905,12 +280815,13 @@
     "evidence": [
       {
         "reference": "DOI:10.3390/microorganisms10050926",
-        "snippet": "Cytochrome c oxidases of the heme\u2013copper oxygen reductase family A",
-        "notes": "Hederstedt reviews bacterial cytochrome c oxidase, the terminal respiratory oxidase detected by the oxidase test."
+        "snippet": "heme\u2013copper oxygen reductase family A",
+        "notes": "The review places an aa3 enzyme in the family A comparison. It distinguishes complex assembly from catalysis."
       },
       {
-        "reference": "DOI:10.1089/ars.2020.8039",
-        "notes": "Borisov et al. review cytochrome bd-family terminal oxidases of prokaryotic respiratory chains."
+        "reference": "DOI:10.1111/j.1365-2958.1994.tb00414.x",
+        "snippet": "Three distinct types of terminal oxidases",
+        "notes": "The Paracoccus comparison distinguishes several routes of oxygen reduction. A quinol oxidase does not use cytochrome c as its immediate donor."
       }
     ],
     "canonical_examples": [
@@ -279929,53 +280840,55 @@
       {
         "taxon_id": "NCBITaxon:266",
         "taxon_label": "Paracoccus denitrificans",
-        "note": "Canonical bacterial family A cytochrome-c-oxidase model paired to its reviewed catalytic subunit I-alpha.",
+        "note": "Paracoccus denitrificans has several respiratory branches. Its aa3 enzyme illustrates the cytochrome c route. The gene study identifies subunit I, and the complementation study shows that the bacterium has alternative isoforms.",
         "reference": "DOI:10.1002/j.1460-2075.1987.tb02579.x"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "oxidase_activity_terminal_oxidase",
-        "title": "Terminal respiratory oxidase reducing oxygen",
-        "description": "Evidence-backed causal sketch linking a terminal respiratory oxidase to reduction of molecular oxygen, the basis of the oxidase test.",
+        "title": "How cytochrome c oxidase reduces oxygen and pumps protons",
+        "description": "Reduced cytochrome c supplies electrons to CuA. Heme a relays them to the heme a3\u2013CuB center, where oxygen is reduced to water. Coupled proton pumping contributes to the electrochemical gradient.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph focuses on cytochrome-c-dependent heme-copper oxidase activity and its family A cofactor path; other oxidase-positive taxa can use distinct terminal oxidases. P08305 is one Paracoccus subunit I-alpha component, not the complete multisubunit complex or every diagnostic oxidase target.",
+        "scope_notes": "This example follows a family A aa3 oxidase in Paracoccus denitrificans. The coefficients follow GO:0004129 and RHEA:11436. The proton input is cytoplasmic and the proton output is periplasmic. The CuA and CuB sites contain three copper atoms in total. Other branches accept electrons from quinols or use different cofactors. Whether a particular assay gives a color change depends on access to the electron transfer system.",
         "nodes": [
           {
             "node_id": "oxidase_activity_trait",
             "label": "oxidase activity",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000076",
-            "description": "Possession of a terminal respiratory oxidase."
+            "description": "The capacity to reduce oxygen through a terminal respiratory oxidase.",
+            "grounding": "traitmech:000076"
           },
           {
             "node_id": "cytochrome_c_oxidase",
             "label": "cytochrome c oxidase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Terminal oxidase of the respiratory chain.",
+            "description": "The enzyme complex that accepts electrons from reduced cytochrome c. Its bacterial subunit composition can differ from mitochondrial complex IV.",
             "grounding": "GO:0045277"
           },
           {
             "node_id": "cytochrome_c_oxidase_function",
             "label": "cytochrome-c oxidase activity",
             "node_type": "MOLECULAR_FUNCTION",
-            "grounding": "GO:0004129",
-            "description": "Reduction of molecular oxygen using ferrocytochrome c."
-          },
-          {
-            "node_id": "molecular_oxygen",
-            "label": "molecular oxygen",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:15379",
-            "description": "Terminal electron acceptor reduced to water."
+            "description": "One turnover accepts four electrons from four reduced cytochrome c molecules. Reduction of one O2 consumes four protons to form two water molecules. The coupled pump moves another four protons across the membrane.",
+            "grounding": "GO:0004129"
           },
           {
             "node_id": "family_a_cytochrome_c_oxidase",
             "label": "family A cytochrome c oxidase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Canonical heme-copper terminal oxidase with heme a/a3 and CuA/CuB centers, the classic oxidase-test target.",
+            "description": "The family A aa3 enzyme illustrates electron transfer through copper and heme centers.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This node denotes the complete family A multisubunit oxidase; available component-family terms describe individual subunits rather than the assembled complex represented here.",
+            "grounding_notes": "This node denotes the complete family A multisubunit oxidase; available component-family terms describe individual subunits rather than the assembled complex represented here."
+          },
+          {
+            "node_id": "oxidase_subunit_i",
+            "label": "cytochrome c oxidase subunit I",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A catalytic component that houses heme a and the heme a3\u2013CuB center. The example is the alpha isoform.",
+            "gene_symbols": [
+              "ctaDI"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P08305",
@@ -279984,109 +280897,201 @@
                 "taxon_id": "NCBITaxon:266",
                 "taxon_label": "Paracoccus denitrificans",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 133,
+                "retrieved_on": "2026-12-16",
+                "entry_version": 134,
                 "sequence_version": 1,
-                "role": "Catalytic subunit I-alpha component of the Paracoccus family A cytochrome-c oxidase; it is not presented as the complete complex.",
+                "role": "The ctaDI product is one of two versions of subunit I in Paracoccus denitrificans. The assembled aa3 oxidase carries out the overall reaction.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1002/j.1460-2075.1987.tb02579.x",
-                    "snippet": "Isolation and analysis of the genes for cytochrome c oxidase in Paracoccus denitrificans",
-                    "notes": "The primary gene study identifies the Paracoccus oxidase subunits; UniProtKB P08305 is the reviewed ctaDI subunit I-alpha entry."
+                    "snippet": "The other locus codes for the subunit I.",
+                    "notes": "The original cloning study distinguishes the subunit I locus from the loci for II and III. UniProt links P08305 to this study."
+                  },
+                  {
+                    "reference": "DOI:10.1111/j.1365-2958.1994.tb00414.x",
+                    "snippet": "namely ctaDI and ctaDII",
+                    "notes": "The study identifies these genes as alternatives and reports complementation by each."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding": "InterPro:IPR000883"
           },
           {
             "node_id": "reduced_cytochrome_c",
             "label": "reduced cytochrome c",
             "node_type": "CHEMICAL",
-            "description": "Ferrocytochrome c, the physiological electron donor to cytochrome c oxidase.",
+            "description": "The ferrous electron donor. Each molecule contributes one electron.",
             "grounding": "CHEBI:16928"
+          },
+          {
+            "node_id": "oxidized_cytochrome_c",
+            "label": "oxidized cytochrome c",
+            "node_type": "CHEMICAL",
+            "description": "Ferricytochrome c returns to the carrier pool after electron donation.",
+            "grounding": "CHEBI:15991"
           },
           {
             "node_id": "cua_center",
             "label": "CuA center",
             "node_type": "CHEMICAL",
-            "description": "Dicopper electron-entry center in subunit II of family A cytochrome c oxidase."
+            "description": "The two-copper electron entry site in subunit II.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A copper ion alone would omit the paired metal site and its coordination in subunit II."
           },
           {
             "node_id": "heme_a",
             "label": "heme a",
             "node_type": "CHEMICAL",
-            "description": "Low-spin heme A cofactor relaying electrons within family A cytochrome c oxidase.",
+            "description": "The low-spin heme relays electrons from CuA.",
             "grounding": "CHEBI:24479"
           },
           {
             "node_id": "heme_a3_cub_binuclear_center",
             "label": "heme a3-CuB binuclear center",
             "node_type": "CHEMICAL",
-            "description": "Catalytic dioxygen-reduction site of heme-copper oxidases."
+            "description": "The high-spin heme and one copper ion form the oxygen reduction site.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The center consists of heme a3 and CuB in the folded enzyme. A term for either constituent alone would identify only part of the site."
           },
           {
-            "node_id": "cua_cub_copper_centers",
-            "label": "CuA/CuB copper centers",
+            "node_id": "molecular_oxygen",
+            "label": "molecular oxygen",
             "node_type": "CHEMICAL",
-            "description": "The three copper atoms (dicopper CuA and CuB) of family A cytochrome c oxidase."
+            "description": "Dioxygen receives four electrons in one turnover.",
+            "grounding": "CHEBI:15379"
+          },
+          {
+            "node_id": "oxidase_water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "description": "The product of oxygen reduction.",
+            "grounding": "CHEBI:15377"
+          },
+          {
+            "node_id": "oxidase_protons",
+            "label": "protons",
+            "node_type": "CHEMICAL",
+            "description": "The enzyme takes up eight protons from the cytoplasmic side per turnover. Four enter water. Four reach the periplasmic side.",
+            "grounding": "CHEBI:15378"
           },
           {
             "node_id": "carbon_monoxide",
             "label": "carbon monoxide",
             "node_type": "CHEMICAL",
-            "description": "Gaseous ligand that potently inhibits heme-copper terminal oxidases.",
+            "description": "A ligand that can hinder oxygen binding in susceptible enzymes.",
             "grounding": "CHEBI:17245"
           }
         ],
         "edges": [
           {
+            "subject": "oxidase_subunit_i",
+            "predicate": "part of",
+            "object": "family_a_cytochrome_c_oxidase",
+            "description": "Either alternative subunit I can function in the Paracoccus aa3 complex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.1994.tb00414.x",
+                "snippet": "isoforms of subunit I",
+                "notes": "Separate complementation tests support the alternatives. The example identifies only ctaDI."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "family_a_cytochrome_c_oxidase",
+            "predicate": "is a",
+            "object": "cytochrome_c_oxidase",
+            "description": "The aa3 enzyme discussed here accepts electrons from cytochrome c.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.1994.tb00414.x",
+                "snippet": "aa3-type cytochrome c oxidase",
+                "notes": "This classification concerns the cytochrome c dependent branch."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
             "subject": "cytochrome_c_oxidase",
             "predicate": "enables",
             "object": "cytochrome_c_oxidase_function",
-            "description": "Cytochrome c oxidase carries out terminal oxidase activity.",
+            "description": "The assembled enzyme catalyzes electron transfer to oxygen.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms10050926",
-                "notes": "Hederstedt reviews bacterial cytochrome c oxidase."
+                "reference": "DOI:10.1073/pnas.1100950108",
+                "snippet": "catalyzes the four-electron reduction",
+                "notes": "The introduction identifies the active complex and describes the reaction."
               }
             ],
             "predicate_id": "RO:0002327"
           },
           {
-            "subject": "cytochrome_c_oxidase_function",
-            "predicate": "consumes",
-            "object": "molecular_oxygen",
-            "description": "The terminal oxidase reduces molecular oxygen to water.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1089/ars.2020.8039",
-                "notes": "Borisov et al. review terminal oxidases that reduce O2."
-              }
-            ],
-            "predicate_id": "biolink:consumes"
-          },
-          {
             "subject": "cytochrome_c_oxidase",
             "predicate": "confers",
             "object": "oxidase_activity_trait",
-            "description": "Possession of a terminal oxidase confers the oxidase-activity phenotype.",
+            "description": "An active cytochrome c oxidase is one way for a cell to exhibit terminal oxidase activity.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms10050926",
-                "notes": "Supports the oxidase-test basis."
+                "reference": "DOI:10.1111/j.1365-2958.1994.tb00414.x",
+                "snippet": "complement a double mutant",
+                "notes": "Functional complementation demonstrates a working respiratory branch. Other oxidases are present in this organism."
               }
             ],
             "predicate_id": "METPO:2007700"
           },
           {
-            "subject": "reduced_cytochrome_c",
-            "predicate": "donates electrons to",
-            "object": "cua_center",
-            "description": "Reduced cytochrome c donates electrons to the CuA center of subunit II.",
+            "subject": "cua_center",
+            "predicate": "part of",
+            "object": "family_a_cytochrome_c_oxidase",
+            "description": "The entry site is in subunit II.",
             "evidence": [
               {
                 "reference": "DOI:10.3390/microorganisms10050926",
-                "notes": "Hederstedt: \"reduced cytochrome c donates electrons to the CuA center in subunit II.\""
+                "snippet": "CuA located in subunit II",
+                "notes": "The paired copper atoms form the electron entry site."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "heme_a",
+            "predicate": "part of",
+            "object": "oxidase_subunit_i",
+            "description": "Low-spin heme a sits in the first subunit.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/microorganisms10050926",
+                "snippet": "low-spin heme a",
+                "notes": "The discussion of Figure 1 places this redox center in subunit I."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "heme_a3_cub_binuclear_center",
+            "predicate": "part of",
+            "object": "oxidase_subunit_i",
+            "description": "The second heme and CuB form the oxygen reaction site in subunit I.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/microorganisms10050926",
+                "snippet": "high-spin heme a3",
+                "notes": "The description locates both the heme and adjacent CuB in this subunit."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "reduced_cytochrome_c",
+            "predicate": "donates electrons to",
+            "object": "cua_center",
+            "description": "Reduced cytochrome c delivers one electron to the CuA center.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1100950108",
+                "snippet": "to the bimetallic CuA center",
+                "notes": "The introduction names cytochrome c as the donor."
               }
             ],
             "predicate_id": "METPO:2007403"
@@ -280095,11 +281100,26 @@
             "subject": "cua_center",
             "predicate": "transfers electrons to",
             "object": "heme_a",
-            "description": "The CuA center relays electrons to low-spin heme a.",
+            "description": "Electrons pass first to heme a in subunit I.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms10050926",
-                "notes": "Hederstedt: electrons pass from CuA \"then to low-spin heme a.\""
+                "reference": "DOI:10.1073/pnas.1100950108",
+                "snippet": "transferred, via heme a",
+                "notes": "The introduction traces electron transfer from CuA through heme a to the catalytic center."
+              }
+            ],
+            "predicate_id": "METPO:2007403"
+          },
+          {
+            "subject": "heme_a",
+            "predicate": "transfers electrons to",
+            "object": "heme_a3_cub_binuclear_center",
+            "description": "Heme a relays electrons to the binuclear center.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1100950108",
+                "snippet": "via heme a, into the binuclear",
+                "notes": "The next site in this transfer is the heme a3\u2013CuB center."
               }
             ],
             "predicate_id": "METPO:2007403"
@@ -280108,65 +281128,113 @@
             "subject": "heme_a3_cub_binuclear_center",
             "predicate": "reduces",
             "object": "molecular_oxygen",
-            "description": "The heme a3-CuB binuclear center reduces molecular oxygen to water.",
+            "description": "Oxygen is reduced at the heme a3\u2013CuB site.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms10050926",
-                "notes": "Hederstedt: \"the dioxygen reduction site (heme a3 + CuB).\""
+                "reference": "DOI:10.1073/pnas.1100950108",
+                "snippet": "the reduction of oxygen takes place",
+                "notes": "The article assigns this chemistry to the binuclear center."
               }
             ],
             "predicate_id": "METPO:2007802"
           },
           {
-            "subject": "family_a_cytochrome_c_oxidase",
-            "predicate": "has cofactor",
-            "object": "heme_a",
-            "description": "Family A cytochrome c oxidase contains two heme A prosthetic groups (heme a and heme a3).",
+            "subject": "cytochrome_c_oxidase_function",
+            "predicate": "has input",
+            "object": "reduced_cytochrome_c",
+            "description": "Four reduced cytochrome c molecules supply the four electrons.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms10050926",
-                "notes": "Hederstedt: \"contains two heme A prosthetic groups (heme a and heme a3).\""
+                "reference": "DOI:10.1016/0005-2728(83)90196-2",
+                "snippet": "ferrocytochrome c:oxygen oxidoreductase",
+                "notes": "The Paracoccus study identifies the reduced substrate. GO:0004129 and RHEA:11436 give the four-electron stoichiometry."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "family_a_cytochrome_c_oxidase",
-            "predicate": "has cofactor",
-            "object": "cua_cub_copper_centers",
-            "description": "Family A cytochrome c oxidase carries three copper atoms in CuA and CuB centers.",
+            "subject": "cytochrome_c_oxidase_function",
+            "predicate": "has input",
+            "object": "molecular_oxygen",
+            "description": "One molecule of oxygen is consumed.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi9910934",
+                "snippet": "one molecule of oxygen",
+                "notes": "The review distinguishes chemical substrates from protons pumped."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "cytochrome_c_oxidase_function",
+            "predicate": "has input",
+            "object": "oxidase_protons",
+            "description": "Four of the eight protons taken up on the cytoplasmic side participate in water formation. The other four cross the membrane.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi9910934",
+                "snippet": "four electrons, four protons",
+                "notes": "The first sentence covers the chemical reaction and the next specifies four additional protons."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "cytochrome_c_oxidase_function",
+            "predicate": "has output",
+            "object": "oxidized_cytochrome_c",
+            "description": "Donating four electrons oxidizes four cytochrome c molecules.",
             "evidence": [
               {
                 "reference": "DOI:10.3390/microorganisms10050926",
-                "notes": "Hederstedt: \"three copper atoms (CuA is di-copper in subunit II; CuB in subunit I).\""
+                "snippet": "reduced cytochrome c donates electrons",
+                "notes": "Electron donation oxidizes the heme iron from Fe(II) to Fe(III). GO:0004129 and RHEA:11436 identify the four oxidized carriers as products."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "cytochrome_c_oxidase_function",
+            "predicate": "has output",
+            "object": "oxidase_water",
+            "description": "Oxygen reduction yields two molecules of water.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi9910934",
+                "snippet": "reduction of molecular oxygen to water",
+                "notes": "The coefficient follows the reaction definition in GO:0004129."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "cytochrome_c_oxidase_function",
+            "predicate": "has output",
+            "object": "oxidase_protons",
+            "description": "Four of the eight protons taken up from the cytoplasm reach the periplasm per oxygen reduced.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/0005-2728(81)90111-0",
+                "snippet": "translocates protons with a stoichiometry of 2H+/2e-",
+                "notes": "The whole-cell estimate gives four pumped protons for four electrons."
+              }
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
             "subject": "carbon_monoxide",
             "predicate": "inhibits",
             "object": "cytochrome_c_oxidase_function",
-            "description": "Carbon monoxide is a potent inhibitor of heme-copper cytochrome c oxidase activity.",
+            "description": "Carbon monoxide can inhibit susceptible heme\u2013copper enzymes by competing with oxygen at the reduced catalytic site.",
             "evidence": [
               {
                 "reference": "DOI:10.3390/ijms26062809",
-                "notes": "Borisov & Forte 2025: \"CO is a potent inhibitor of heme-copper cytochrome c oxidase (Ki ~0.3 uM).\""
+                "snippet": "prevents the binding of O2 to the CO-bound heme",
+                "notes": "The authors propose this explanation in the text accompanying Figure 9. Sensitivity varies among oxidases."
               }
             ],
             "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "family_a_cytochrome_c_oxidase",
-            "predicate": "example of",
-            "object": "cytochrome_c_oxidase",
-            "description": "Family A heme-copper oxygen reductases are a class of cytochrome c oxidase.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/microorganisms10050926",
-                "snippet": "Cytochrome c oxidases of the heme\u2013copper oxygen reductase family A",
-                "notes": "Verified against the open Microorganisms review."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
           }
         ]
       }
@@ -280268,6 +281336,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.3390/microorganisms10050926 (already present on causal_graphs[0].edges[9].evidence[0]) to record-level evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-002 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T05:07:44Z",
+        "curator": "codex",
+        "action": "TRACE_ELECTRON_TRANSFER_AND_PROTON_PUMPING_IN_OXIDASE",
+        "changes": "Distinguish the catalytic subunit from its enzyme complex and separate the CuA electron entry site from the heme a3 and CuB site. Check reaction coefficients and explain how membrane sidedness affects the proton count.",
         "llm_assisted": true
       }
     ]
@@ -297203,42 +298278,43 @@
     "evidence": [
       {
         "reference": "DOI:10.1128/mr.59.3.451-480.1995",
-        "snippet": "Urease (urea amidohydrolase; EC 3.5.1.5) catalyzes the hydrolysis of urea to yield ammonia and carbamate. The latter compound spontaneously decomposes to yield another molecule of ammonia and carbonic acid.",
-        "notes": "Mobley, Island & Hausinger review the molecular biology of microbial ureases that hydrolyze urea to ammonia and carbon dioxide."
+        "snippet": "yield ammonia and carbamate",
+        "notes": "The first two sentences distinguish the enzyme products from the subsequent spontaneous reaction. The carbon dioxide in the trait definition describes the overall conversion."
       },
       {
         "reference": "DOI:10.1128/mr.53.1.85-108.1989",
-        "notes": "Mobley & Hausinger review the significance and regulation of microbial ureases."
+        "notes": "This summary uses neutral forms for the overall products. Their distribution in water depends on pH.",
+        "snippet": "Microbial ureases hydrolyze urea to ammonia and carbon dioxide"
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1474",
         "taxon_label": "Sporosarcina pasteurii",
-        "note": "Most-used organism for microbially induced calcite precipitation; copious constitutive urease (formerly Bacillus pasteurii).",
+        "note": "The authors measured ammonia released from urea in extracts of Sporosarcina pasteurii BNCC 337394. The structural evidence for the subunits comes from a separate study of the species.",
         "reference": "DOI:10.1186/s12934-020-1281-z"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "urease_activity_urea_hydrolysis",
-        "title": "Urease-catalyzed urea hydrolysis",
-        "description": "Evidence-backed causal sketch linking urease to hydrolysis of urea into ammonia, the basis of the urease test.",
+        "title": "How urea hydrolysis can raise pH",
+        "description": "Urease releases ammonia and carbamate. Carbamate decomposes spontaneously, releasing more ammonia. Proton exchange with water can then raise the pH.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The core urease reaction is general, whereas the carbonic-anhydrase and calcium-carbonate branch is an application-specific extension. The S. pasteurii example is explicitly the UreA/UreB/UreC heterotrimer and no one accession denotes the complete enzyme.",
+        "scope_notes": "The inputs and outputs of GO:0009039 describe the net aqueous reaction in RHEA:20557. The chemical conversions describe intermediate steps in that same reaction. Do not add them to the net products a second time. The three subunits exemplify one bacterial assembly. Carbonic anhydrase catalyzes a separate reversible reaction, shown here in the hydration direction. Effects on mineral formation depend on the calcium and carbonate chemistry of the environment.",
         "nodes": [
           {
             "node_id": "urease_activity_trait",
             "label": "urease activity",
             "node_type": "TRAIT",
             "grounding": "traitmech:000077",
-            "description": "Possession of urease."
+            "description": "A cell exhibits urease activity when its enzyme can hydrolyze urea."
           },
           {
             "node_id": "urease",
             "label": "urease",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Nickel metalloenzyme hydrolyzing urea.",
+            "description": "The nickel-containing urease assembly. In Sporosarcina pasteurii, UreA, UreB and UreC make up the repeating unit.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
             "grounding_notes": "Bacterial urease is a multisubunit enzyme with taxon-dependent subunit fusions; the exact GO term denotes its activity rather than the protein complex and remains on urease_function.",
             "protein_examples": [
@@ -297249,15 +298325,15 @@
                 "taxon_id": "NCBITaxon:1474",
                 "taxon_label": "Sporosarcina pasteurii",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 153,
+                "retrieved_on": "2026-12-16",
+                "entry_version": 154,
                 "sequence_version": 2,
-                "role": "Catalytic alpha component of the S. pasteurii UreA/UreB/UreC urease; it binds the binuclear nickel active site but does not alone denote the complete enzyme.",
+                "role": "UreC is the alpha subunit with the nickel center. Chain C of 2UBP maps to P41020. Eight positions in the deposited canonical sequence differ from the current sequence on direct comparison.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1016/S0969-2126(99)80026-4",
-                    "snippet": "crystal structures of the native and inhibited enzyme from Bacillus pasteurii",
-                    "notes": "The structural study resolves the heteropolymeric S. pasteurii urease and its binuclear nickel catalytic center; P41020 is its reviewed UreC alpha component."
+                    "snippet": "a bimetallic nickel centre",
+                    "notes": "The structural paper uses the name Bacillus pasteurii. The 2UBP deposition links chain C to P41020. The native enzyme contains all three subunit types."
                   }
                 ]
               },
@@ -297268,15 +298344,15 @@
                 "taxon_id": "NCBITaxon:1474",
                 "taxon_label": "Sporosarcina pasteurii",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 128,
+                "retrieved_on": "2026-12-16",
+                "entry_version": 129,
                 "sequence_version": 1,
-                "role": "Beta structural component of the S. pasteurii UreA/UreB/UreC urease; it is recorded explicitly so the accession is not mistaken for the complete enzyme.",
+                "role": "UreB is the beta component of the assembly. The sequence of chain B in the structure matches residues 5 to 126 of P41021.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1016/S0969-2126(99)80026-4",
-                    "snippet": "crystal structures of the native and inhibited enzyme from Bacillus pasteurii",
-                    "notes": "The structure contains the beta component mapped to reviewed UniProtKB P41021 as part of the heteropolymeric urease assembly."
+                    "snippet": "native and inhibited urease",
+                    "notes": "The structural paper uses the name Bacillus pasteurii. The 2UBP deposition links chain B to P41021. The native enzyme contains all three subunit types."
                   }
                 ]
               },
@@ -297287,15 +298363,15 @@
                 "taxon_id": "NCBITaxon:1474",
                 "taxon_label": "Sporosarcina pasteurii",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 130,
+                "retrieved_on": "2026-12-16",
+                "entry_version": 131,
                 "sequence_version": 1,
-                "role": "Gamma structural component of the S. pasteurii UreA/UreB/UreC urease; it is recorded explicitly so the accession is not mistaken for the complete enzyme.",
+                "role": "UreA is the gamma component. Chain A agrees with P41022 after allowance for the acetyl group at the N terminus.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1016/S0969-2126(99)80026-4",
-                    "snippet": "crystal structures of the native and inhibited enzyme from Bacillus pasteurii",
-                    "notes": "The structure contains the gamma component mapped to reviewed UniProtKB P41022 as part of the heteropolymeric urease assembly."
+                    "snippet": "urease from Bacillus pasteurii",
+                    "notes": "The structural paper uses the name Bacillus pasteurii. The 2UBP deposition links chain A to P41022. The native enzyme contains all three subunit types."
                   }
                 ]
               }
@@ -297306,7 +298382,7 @@
             "label": "urease activity",
             "node_type": "MOLECULAR_FUNCTION",
             "grounding": "GO:0009039",
-            "description": "Hydrolysis of urea to ammonia and carbon dioxide."
+            "description": "Urease initiates hydrolysis. GO:0009039 gives the net aqueous reaction including carbamate breakdown and proton exchange."
           },
           {
             "node_id": "urea",
@@ -297320,20 +298396,20 @@
             "label": "ammonia",
             "node_type": "CHEMICAL",
             "grounding": "CHEBI:16134",
-            "description": "Product that raises local pH."
+            "description": "The first nitrogen product. Breakdown of carbamate releases a second equivalent."
           },
           {
             "node_id": "hydroxide",
             "label": "hydroxide",
             "node_type": "CHEMICAL",
-            "description": "Hydroxide ion produced by urea hydrolysis, raising local pH.",
+            "description": "Hydroxide can accumulate as ammonia accepts protons from water. This is a consequence of acid-base chemistry in solution.",
             "grounding": "CHEBI:16234"
           },
           {
             "node_id": "carbon_dioxide",
             "label": "carbon dioxide",
             "node_type": "CHEMICAL",
-            "description": "CO2 product of urea hydrolysis; feeds carbonate chemistry.",
+            "description": "Dissolved carbon dioxide interconverts with bicarbonate. Carbon dioxide can also come from outside the cell.",
             "grounding": "CHEBI:16526"
           },
           {
@@ -297346,21 +298422,49 @@
             "node_id": "carbonic_anhydrase_function",
             "label": "carbonic anhydrase activity",
             "node_type": "MOLECULAR_FUNCTION",
-            "description": "Hydration of CO2 to bicarbonate.",
+            "description": "Reversible interconversion of dissolved carbon dioxide and bicarbonate. The graph shows the hydration direction.",
             "grounding": "GO:0004089"
           },
           {
             "node_id": "bicarbonate",
             "label": "bicarbonate",
             "node_type": "CHEMICAL",
-            "description": "Bicarbonate produced from CO2 hydration by carbonic anhydrase.",
+            "description": "Hydrogencarbonate is a net product of ureolysis in water. A separate hydration reaction can supply it as well.",
             "grounding": "CHEBI:17544"
           },
           {
             "node_id": "calcium_carbonate_precipitation",
             "label": "calcium carbonate precipitation",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Precipitation of CaCO3 mineral, influenced by buffering chemistry."
+            "description": "Formation of solid calcium carbonate where carbonate and calcium concentrations allow precipitation."
+          },
+          {
+            "node_id": "urease_water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "description": "Solvent and reactant in hydrolysis and carbon dioxide hydration.",
+            "grounding": "CHEBI:15377"
+          },
+          {
+            "node_id": "urease_proton",
+            "label": "proton",
+            "node_type": "CHEMICAL",
+            "description": "A hydron exchanged with the aqueous environment.",
+            "grounding": "CHEBI:15378"
+          },
+          {
+            "node_id": "urease_ammonium",
+            "label": "ammonium",
+            "node_type": "CHEMICAL",
+            "description": "The protonated form of ammonia.",
+            "grounding": "CHEBI:28938"
+          },
+          {
+            "node_id": "urease_carbamate",
+            "label": "carbamate",
+            "node_type": "CHEMICAL",
+            "description": "The conjugate base of carbamic acid. This intermediate decomposes spontaneously.",
+            "grounding": "CHEBI:13941"
           }
         ],
         "edges": [
@@ -297368,129 +298472,286 @@
             "subject": "urease",
             "predicate": "enables",
             "object": "urease_function",
-            "description": "Urease carries out urea hydrolysis.",
+            "description": "A nickel-containing active site catalyzes the first hydrolysis step.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mr.59.3.451-480.1995",
-                "notes": "Mobley, Island & Hausinger review microbial ureases."
+                "reference": "DOI:10.1016/S0969-2126(99)80026-4",
+                "snippet": "Urease catalyzes the hydrolysis of urea",
+                "notes": "The structure identifies two nickel ions in the active site. A bound hydroxide there is distinct from hydroxide in the surrounding solution."
               }
             ],
             "predicate_id": "RO:0002327"
           },
           {
             "subject": "urease_function",
-            "predicate": "consumes",
-            "object": "urea",
-            "description": "The urease reaction consumes urea.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mr.59.3.451-480.1995",
-                "notes": "Supports urea as the hydrolysis substrate."
-              }
-            ],
-            "predicate_id": "biolink:consumes"
-          },
-          {
-            "subject": "urease_function",
-            "predicate": "has output",
-            "object": "ammonia",
-            "description": "Urea hydrolysis produces ammonia.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mr.53.1.85-108.1989",
-                "notes": "Mobley & Hausinger support ammonia release from urea hydrolysis."
-              }
-            ],
-            "predicate_id": "RO:0002234"
-          },
-          {
-            "subject": "urease_function",
             "predicate": "manifests as",
             "object": "urease_activity_trait",
-            "description": "Urease enzymatic activity manifests as the observable urease-activity phenotype scored by the diagnostic urease test.",
+            "description": "Release of ammonia from urea in cell extracts provides evidence of activity.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mr.59.3.451-480.1995",
-                "notes": "Urease activity (urea-to-ammonia hydrolysis raising local pH) is the assayable phenotype used to score urease-positive organisms."
+                "reference": "DOI:10.1186/s12934-020-1281-z",
+                "snippet": "ammonia released from urea",
+                "notes": "The intracellular activity measurement used this product. The measurement differs from inferring urease solely from a pH change."
               }
             ],
             "predicate_id": "METPO:2007400"
           },
           {
             "subject": "urease_function",
+            "predicate": "has input",
+            "object": "urea",
+            "description": "One urea supplies both nitrogen atoms and the carbon atom.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mr.59.3.451-480.1995",
+                "snippet": "the hydrolysis of urea",
+                "notes": "The review identifies the substrate. The stoichiometry follows GO:0009039."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "urease_function",
+            "predicate": "has input",
+            "object": "urease_water",
+            "description": "The net reaction uses two water molecules, one in each stage of the neutral representation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.r112.446526",
+                "snippet": "H2N-C(O)-NH2 + H2O",
+                "notes": "The two equations in the introduction both include water. The second reaction occurs without further enzyme catalysis."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "urease_function",
+            "predicate": "has input",
+            "object": "urease_proton",
+            "description": "The net equation for bicarbonate and ammonium consumes one proton.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.01794-22",
+                "snippet": "Ammonia collects protons from the environment",
+                "notes": "Figure 2C describes the acid-base process. The net coefficient follows RHEA:20557 after accounting for the inorganic carbon species."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "urease_function",
             "predicate": "has output",
+            "object": "urease_ammonium",
+            "description": "There are two ammonium ions per urea in the net reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s12934-020-1281-z",
+                "snippet": "rapidly converted to ammonium",
+                "notes": "The study reports ammonium accumulation. RHEA:20557 supplies the coefficient."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "urease_function",
+            "predicate": "has output",
+            "object": "bicarbonate",
+            "description": "One bicarbonate accounts for the carbon in the net reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.r112.446526",
+                "snippet": "another molecule of ammonia and bicarbonate",
+                "notes": "The article describes the decomposition step. In solution the form of inorganic carbon depends on pH."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "urea",
+            "predicate": "derives into",
+            "object": "ammonia",
+            "description": "The catalytic step releases the first ammonia molecule.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.r112.446526",
+                "snippet": "urea to ammonia and carbamic acid",
+                "notes": "The equations distinguish the immediate products from later decomposition."
+              }
+            ],
+            "predicate_id": "RO:0001001"
+          },
+          {
+            "subject": "urea",
+            "predicate": "derives into",
+            "object": "urease_carbamate",
+            "description": "The remaining carbon and nitrogen leave the catalytic step together as carbamate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mr.59.3.451-480.1995",
+                "snippet": "ammonia and carbamate",
+                "notes": "The review uses the ionized name for the intermediate."
+              }
+            ],
+            "predicate_id": "RO:0001001"
+          },
+          {
+            "subject": "urease_carbamate",
+            "predicate": "derives into",
+            "object": "ammonia",
+            "description": "Spontaneous breakdown releases the second ammonia molecule.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mr.59.3.451-480.1995",
+                "snippet": "spontaneously decomposes to yield another molecule of ammonia",
+                "notes": "The second nitrogen product arises after the enzyme reaction."
+              }
+            ],
+            "predicate_id": "RO:0001001"
+          },
+          {
+            "subject": "urease_carbamate",
+            "predicate": "derives into",
+            "object": "bicarbonate",
+            "description": "The carbon from carbamate enters the dissolved inorganic carbon pool.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.r112.446526",
+                "snippet": "subsequently decomposes",
+                "notes": "The text describes bicarbonate and the adjacent equation shows carbonic acid. They are related by proton exchange."
+              }
+            ],
+            "predicate_id": "RO:0001001"
+          },
+          {
+            "subject": "ammonia",
+            "predicate": "derives into",
+            "object": "urease_ammonium",
+            "description": "Ammonia accepts a proton to form ammonium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0212990",
+                "snippet": "formation of ammonium and hydroxide ions",
+                "notes": "Section 3.3 gives an equivalent net equation with hydroxide on the product side."
+              }
+            ],
+            "predicate_id": "RO:0001001"
+          },
+          {
+            "subject": "urease_water",
+            "predicate": "yields",
             "object": "hydroxide",
-            "description": "Urea hydrolysis produces hydroxide, mechanistically explaining alkalinization.",
+            "description": "Water can donate a proton to ammonia, leaving hydroxide in solution.",
             "evidence": [
               {
-                "reference": "DOI:10.24263/2304-974x-2024-13-2-10",
-                "notes": "(NH2)2CO + 2H2O + urease -> 2 NH4+ + 2 OH- + CO2 + urease."
+                "reference": "DOI:10.1128/aem.01794-22",
+                "snippet": "generating a basic environment",
+                "notes": "Figure 2C describes proton transfer from water to ammonia."
               }
             ],
-            "predicate_id": "RO:0002234"
+            "predicate_id": "biolink:produces"
           },
           {
-            "subject": "urease_function",
-            "predicate": "has output",
-            "object": "carbon_dioxide",
-            "description": "Urea hydrolysis produces carbon dioxide.",
-            "evidence": [
-              {
-                "reference": "DOI:10.24263/2304-974x-2024-13-2-10",
-                "notes": "(NH2)2CO + 2H2O + urease -> 2 NH4+ + 2 OH- + CO2 + urease."
-              }
-            ],
-            "predicate_id": "RO:0002234"
-          },
-          {
-            "subject": "urease_function",
+            "subject": "hydroxide",
             "predicate": "increases",
             "object": "ph_quality",
-            "description": "Urea hydrolysis (NH4+/OH- production) increases local pH, the basis of the urease test color change.",
+            "description": "The rise in alkalinity can increase local pH. Buffering affects the size of the change.",
             "evidence": [
               {
-                "reference": "DOI:10.1021/acs.est.3c06617",
-                "notes": "Urea hydrolysis produces NH4+ and OH-, causing a pH increase."
+                "reference": "DOI:10.1371/journal.pone.0212990",
+                "snippet": "hydroxide ions increases pH",
+                "notes": "The text following equation 7 identifies the chemical basis of the pH change."
+              },
+              {
+                "reference": "DOI:10.1186/s12934-020-1281-z",
+                "snippet": "increasing pH of the culture medium",
+                "notes": "The authors observed alkalinization during conversion of urea in this strain."
               }
             ],
             "predicate_id": "RO:0002213"
           },
           {
-            "subject": "carbon_dioxide",
-            "predicate": "is substrate of",
-            "object": "carbonic_anhydrase_function",
-            "description": "CO2 from urea hydrolysis is hydrated by carbonic anhydrase.",
+            "subject": "carbonic_anhydrase_function",
+            "predicate": "has input",
+            "object": "carbon_dioxide",
+            "description": "Carbonic anhydrase can hydrate dissolved carbon dioxide.",
             "evidence": [
               {
                 "reference": "DOI:10.1021/acs.est.3c06617",
-                "notes": "Hydration of CO2 to HCO3- by carbonic anhydrase."
+                "snippet": "carbonic anhydrases (CAs) remarkably accelerate its equilibration",
+                "notes": "The opening sentences name carbon dioxide as the species undergoing hydration."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002233"
           },
           {
             "subject": "carbonic_anhydrase_function",
-            "predicate": "increases",
+            "predicate": "has input",
+            "object": "urease_water",
+            "description": "In the hydration direction, carbon dioxide reacts with water.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/acs.est.3c06617",
+                "snippet": "following the hydration of CO2",
+                "notes": "The reaction in GO:0004089 is written in the opposite direction."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "carbonic_anhydrase_function",
+            "predicate": "has output",
             "object": "bicarbonate",
-            "description": "Carbonic anhydrase hydrates CO2, increasing bicarbonate.",
+            "description": "Hydration can increase bicarbonate in the presence of dissolved carbon dioxide.",
             "evidence": [
               {
                 "reference": "DOI:10.1021/acs.est.3c06617",
-                "notes": "Increase in [HCO3-] following the hydration of CO2 to HCO3- by CA."
+                "snippet": "CA physiologically promotes buffering",
+                "notes": "The authors report an increase in bicarbonate associated with carbon dioxide hydration."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "RO:0002234"
           },
           {
             "subject": "carbonic_anhydrase_function",
-            "predicate": "affects",
+            "predicate": "has output",
+            "object": "urease_proton",
+            "description": "The hydration direction also releases a proton.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.01794-22",
+                "snippet": "equilibrated to HCO3\u2212 at physiological pH",
+                "notes": "Figure 2B describes the acid-base equilibrium. GO:0004089 and RHEA:10748 specify the proton in this reversible reaction."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "bicarbonate",
+            "predicate": "contributes to",
             "object": "calcium_carbonate_precipitation",
-            "description": "CA-driven buffering enhances solubility trapping and affects the CaCO3 phase formed.",
+            "description": "In a calcium-containing system, deprotonation of bicarbonate can provide carbonate for precipitation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0212990",
+                "snippet": "induces calcium carbonate precipitation",
+                "notes": "Equation 8 gives the calcium and bicarbonate dependence in the limestone system."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "carbonic_anhydrase_function",
+            "predicate": "modulates",
+            "object": "calcium_carbonate_precipitation",
+            "description": "In the reported system, buffering influenced the mineral phase that formed.",
             "evidence": [
               {
                 "reference": "DOI:10.1021/acs.est.3c06617",
-                "notes": "CA physiologically promotes buffering, which enhances solubility trapping and affects the phase of the CaCO3 mineral formed."
+                "snippet": "affects the phase of the CaCO3 mineral formed",
+                "notes": "The study concerns the mineral phase under varying carbon dioxide exposure. It does not make carbonic anhydrase a requirement for urease activity."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002211"
           }
         ]
       }
@@ -297606,6 +298867,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1128/mr.59.3.451-480.1995 (Mobley, Island & Hausinger 1995, PMID:7565414 / PMC239369) to record-level evidence[0] to match definition_source (Cycle 9 Stage 5 remediation of F-C9S4-DEF-SRC-008 in group G-C9S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T05:07:45Z",
+        "curator": "codex",
+        "action": "SEPARATE_UREASE_CATALYSIS_FROM_SOLUTION_CHEMISTRY",
+        "changes": "Separate immediate products from spontaneous breakdown and reconcile net ureolysis with GO and Rhea. Place carbonic anhydrase on a separate branch and document the sequence differences between the historical structure and the current alpha subunit.",
         "llm_assisted": true
       }
     ]
