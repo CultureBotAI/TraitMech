@@ -2,7 +2,7 @@ identifier: METPO:1000695
 label: tailed shaped
 definition: A cell shape in which an organism has an elongated polar appendage or
   stalk extending from the cell body.
-definition_source: DOI:10.1146/annurev.micro.061705.103240
+definition_source: DOI:10.1371/journal.pgen.1007897
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,190 +13,341 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev.micro.061705.103240
-  snippet: prosthecate bacteria
-  notes: Prosthecate-bacteria review supports tailed/stalked cell morphology in Caulobacter
-    and related lineages.
-- reference: DOI:10.1146/annurev-cellbio-101011-155745
-  snippet: polar growth
-  notes: Cell-shape review supports unipolar peptidoglycan growth as the basis for
-    stalk-like polar appendages.
+- reference: DOI:10.1371/journal.pgen.1007897
+  snippet: a tubular extension (stalk)
+  notes: The authors describe a projection of the cell envelope at one pole and distinguish
+    that structure from the flagellum of a swarmer cell.
+- reference: DOI:10.1371/journal.pgen.1007897
+  snippet: three cell envelope layers
+  notes: The stalk in this example contains portions of both membranes and the wall.
+    It lacks the cytoplasm found in the main cell body.
 canonical_examples:
 - taxon_id: NCBITaxon:565050
-  taxon_label: Caulobacter vibrioides NA1000
-  note: Reference stalked-cell model paired to reviewed MreB, whose depletion causes
-    a direct stalk-elongation defect.
-  reference: DOI:10.1128/JB.187.2.544-553.2005
+  taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
+  note: The paper identifies CB15N and NA1000 as the same wild-type background. The
+    stalked stage has a narrow projection at one pole. Swarmer cells have a flagellum
+    there instead.
+  reference: DOI:10.1038/emboj.2009.358
 causal_graphs:
 - graph_id: tailed_shaped_polar_stalk_growth
-  title: Tailed-shape polar stalk extension
-  description: DOI-backed graph linking unipolar peptidoglycan growth and stalk outgrowth
-    to tailed cell morphology.
+  title: How a polar stalk gives Caulobacter a tailed outline
+  description: As the swarmer differentiates, a narrow extension of the cell envelope
+    grows at one end. Local wall growth and the organization of proteins near the
+    junction help the stalk elongate.
   scope_status: MECHANISTIC
-  scope_notes: Represents Caulobacter polar stalk morphogenesis. The NA1000 MreB example
-    anchors one protein of the elongation machinery; broad bactofilin and synthase
-    nodes remain reviewed contextual aggregates.
+  scope_notes: This graph describes the stalked stage of the CB15N lineage, also known
+    as NA1000. It distinguishes the spatial pattern of wall growth from the measured
+    length of the stalk. The role of PbpC in lengthening the stalk and its recruitment
+    to the pole were examined separately. These data do not establish which activity
+    of PbpC affects stalk length. A flagellum or an unrelated appendage would require
+    different evidence.
   nodes:
   - node_id: tailed_shaped_trait
     label: tailed shaped
     node_type: TRAIT
+    description: A cell shape in which an organism has an elongated polar appendage
+      or stalk extending from the cell body.
     grounding: METPO:1000695
-    description: Cell body bearing an elongated polar appendage or stalk.
-  - node_id: unipolar_pg_growth
-    label: unipolar peptidoglycan growth
-    node_type: BIOLOGICAL_PROCESS
-    description: Polar wall synthesis localized at a single cell pole.
-  - node_id: stalk_outgrowth
-    label: stalk outgrowth
-    node_type: BIOLOGICAL_PROCESS
-    description: Extension of a narrow cytoplasmic stalk from one pole.
-  - node_id: polar_appendage
-    label: polar appendage
-    node_type: BIOLOGICAL_PROCESS
-    description: Resulting elongated polar structure.
-  - node_id: bactofilin_polymers
-    label: bactofilin polymers
-    node_type: GENE_OR_PROTEIN
-    description: Cytoskeletal scaffold polymers that organize polar stalk synthesis.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This node aggregates Caulobacter BacA/BacB and related bactofilins,
-      so no single exact family term represents all components.
-  - node_id: stalk_base
-    label: stalk base
-    node_type: CELLULAR_LOCALIZATION
-    description: The cell-pole site where stalk synthesis is initiated and confined.
-  - node_id: pg_biosynthesis_at_stalk_base
-    label: peptidoglycan biosynthesis at stalk base
-    node_type: BIOLOGICAL_PROCESS
-    description: Cell wall synthesis spatially restricted to the stalk base.
-  - node_id: cell_wall_synthase
-    label: cell wall synthase
-    node_type: GENE_OR_PROTEIN
-    description: Peptidoglycan synthase recruited to extend the stalk.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The source uses a functional class label in this cross-study
-      graph rather than identifying one universally applicable synthase family.
   - node_id: mreb
-    label: MreB
+    label: MreB cytoskeletal protein
     node_type: GENE_OR_PROTEIN
-    description: Bacterial actin homolog directing cell-wall synthesis for stalk formation.
-    grounding: InterPro:IPR004753
+    description: MreB helps organize synthesis of the wall at the stalked pole.
+    gene_symbols:
+    - mreB
     protein_examples:
     - uniprot_id: UniProtKB:A0A0H3C7V4
-      protein_label: Rod shape-determining protein MreB
+      protein_label: Cell shape-determining protein MreB
       gene_symbol: mreB
       taxon_id: NCBITaxon:565050
-      taxon_label: Caulobacter vibrioides NA1000
+      taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
       entry_status: REVIEWED
+      proteome_id: UP000001364
       retrieved_on: '2026-12-10'
       entry_version: 44
       sequence_version: 1
-      role: Caulobacter MreB organizes elongation machinery and is required for normal
-        polar stalk elongation.
+      role: Reference MreB for the CB15N background in the polar wall comparisons.
       evidence:
       - reference: DOI:10.1128/JB.187.2.544-553.2005
         snippet: MreB depletion leads to a stalk elongation defect
-        notes: The primary Caulobacter depletion study directly establishes MreB's
-          role in stalk biogenesis; UniProt verifies the reviewed NA1000 protein.
-  - node_id: roda
-    label: RodA
+        notes: The earlier work identified the phenotype. The later comparisons of
+          labeled wall material distinguish an effect at the pole from a general defect
+          in cell elongation.
+    grounding: InterPro:IPR004753
+  - node_id: rodz
+    label: RodZ morphogenesis protein
     node_type: GENE_OR_PROTEIN
-    description: SEDS peptidoglycan polymerase required for stalk elongation.
-    grounding: InterPro:IPR001182
-  - node_id: phosphate_starvation
-    label: phosphate starvation
+    description: RodZ is a transmembrane adapter that acts with MreB.
+    gene_symbols:
+    - rodZ
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0H3C4V7
+      protein_label: Helix-turn-helix DNA-binding protein RodZ
+      gene_symbol: rodZ
+      taxon_id: NCBITaxon:565050
+      taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001364
+      retrieved_on: '2026-12-10'
+      entry_version: 34
+      sequence_version: 1
+      role: RodZ is the adapter examined alongside MreB. The reference sequence identifies
+        the gene product in the parent strain.
+      evidence:
+      - reference: DOI:10.1371/journal.pgen.1007897
+        snippet: rodZ
+        notes: The strain table and the caption to Figure 10 identify the background
+          and the gene. Localization was observed with a reporter.
+    grounding: InterPro:IPR050400
+  - node_id: roda_mrdb
+    label: RodA cell wall polymerase
+    node_type: GENE_OR_PROTEIN
+    description: RodA contributes to growth of the cell body and of the stalk.
+    gene_symbols:
+    - rodA
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0H3C9W3
+      protein_label: Peptidoglycan glycosyltransferase MrdB
+      gene_symbol: rodA
+      taxon_id: NCBITaxon:565050
+      taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001364
+      retrieved_on: '2026-12-17'
+      entry_version: 48
+      sequence_version: 1
+      role: The gene named rodA encodes the protein called MrdB in the reference entry.
+      evidence:
+      - reference: DOI:10.1128/JB.187.2.544-553.2005
+        snippet: the rodA gene
+        notes: The authors report effects on shape and extension. The NA1000 locus
+          corresponds to the RodA family.
+    grounding: InterPro:IPR011923
+  - node_id: bactofilin_ab
+    label: bactofilins A and B
+    node_type: GENE_OR_PROTEIN
+    description: Two related proteins form an assembly near the stalked pole. BacA
+      is the more abundant member in the studied cells.
+    gene_symbols:
+    - bacA
+    - bacB
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0H3C8L7
+      protein_label: Bactofilin A BacA
+      gene_symbol: bacA
+      taxon_id: NCBITaxon:565050
+      taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001364
+      retrieved_on: '2026-12-17'
+      entry_version: 30
+      sequence_version: 1
+      role: BacA is the more abundant member of the pair in the CB15N study.
+      evidence:
+      - reference: DOI:10.1038/emboj.2009.358
+        snippet: BacA
+        notes: The localization study and Figure 5G distinguish the contribution of
+          BacA from that of the second paralogue.
+    - uniprot_id: UniProtKB:A0A0H3CDZ6
+      protein_label: Bactofilin B BacB
+      gene_symbol: bacB
+      taxon_id: NCBITaxon:565050
+      taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001364
+      retrieved_on: '2026-12-17'
+      entry_version: 29
+      sequence_version: 1
+      role: BacB is the second bactofilin in the polar assembly.
+      evidence:
+      - reference: DOI:10.1038/emboj.2009.358
+        snippet: BacB
+        notes: Figure 1 compares the two proteins in derivatives of CB15N. The two
+          single mutants have different effects on stalk length.
+    grounding: InterPro:IPR007607
+  - node_id: stalk_pbpc
+    label: penicillin-binding protein PbpC
+    node_type: GENE_OR_PROTEIN
+    description: A bifunctional cell wall enzyme that accumulates at the stalked pole.
+    gene_symbols:
+    - pbpC
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0H3CES2
+      protein_label: Multimodular transpeptidase-transglycosylase PbpC
+      gene_symbol: pbpC
+      taxon_id: NCBITaxon:565050
+      taxon_label: Caulobacter vibrioides (strain NA1000 / CB15N)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001364
+      retrieved_on: '2026-12-17'
+      entry_version: 56
+      sequence_version: 1
+      role: This protein accumulates near the stalked pole. Its precise role in the
+        growth of the stalk is unresolved.
+      evidence:
+      - reference: DOI:10.1038/emboj.2009.358
+        snippet: peptidoglycan synthase PbpC
+        notes: Figure 5 compares the distribution of the tagged protein with that
+          of the bactofilin assembly. The entry identifies the native protein.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR050396 covers several bifunctional enzymes. It does not distinguish
+      the PbpC paralogue examined here.
+  - node_id: polar_pbpc_localization
+    label: recruitment of PbpC to the stalked pole
+    node_type: BIOLOGICAL_PROCESS
+    description: PbpC accumulates at one end of the cell near the stalk base.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison tracks PbpC at a particular pole and stage. A
+      general cellular location would omit this distribution.
+  - node_id: phosphate_starvation_regimen
+    label: phosphate limitation
     node_type: ENVIRONMENTAL_FACTOR
-    description: Phosphate-limited growth condition that induces stalk elongation.
+    description: A shortage of available phosphate during the growth comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The experiment compares nutrient availability. The phosphate
+      molecule would identify the substance but omit its scarcity.
+  - node_id: stalk_polar_wall_insertion
+    label: concentration of new wall synthesis at the stalked pole
+    node_type: BIOLOGICAL_PROCESS
+    description: New peptidoglycan accumulates near the junction of the stalk and
+      the cell body.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The site of wall expansion is essential to this comparison. General
+      peptidoglycan synthesis also occurs elsewhere.
+  - node_id: stalk_outgrowth
+    label: stalk elongation
+    node_type: BIOLOGICAL_PROCESS
+    description: A narrow extension of the envelope grows longer at one pole.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The process extends a bacterial stalk. General polar growth would
+      also cover elongation of the cell body.
+  - node_id: stalk_structure
+    label: cell-envelope stalk
+    node_type: CELLULAR_LOCALIZATION
+    description: The stalk includes membranes and the cell wall. Its interior lacks
+      cytoplasm in the Caulobacter example.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This physical extension of the envelope differs from a flagellum,
+      a secreted stalk and a site at the cell pole.
   edges:
-  - subject: unipolar_pg_growth
-    predicate: regulates
-    object: stalk_outgrowth
-    description: Unipolar PG growth at the same cell pole drives stalk extension.
+  - subject: mreb
+    predicate: contributes to
+    object: stalk_polar_wall_insertion
+    description: MreB helps concentrate wall growth at the stalked pole.
     evidence:
-    - reference: DOI:10.1146/annurev.micro.061705.103240
-      snippet: prosthecate bacteria
-      notes: Supports polar wall growth as the mechanism extending the stalk.
-    predicate_id: RO:0002211
+    - reference: DOI:10.1371/journal.pgen.1007897
+      snippet: polar HADA signals
+      notes: The polar wall label was less prominent after MreB depletion in Figure
+        11. Figure 13 shows a strong defect in stalk growth despite a milder change
+        in the shape of the cell body.
+    predicate_id: RO:0002326
+  - subject: rodz
+    predicate: contributes to
+    object: stalk_polar_wall_insertion
+    description: RodZ helps maintain the same spatial bias in wall growth.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1007897
+      snippet: MreB or RodZ
+      notes: In Figure 11, depletion of RodZ reduces polar enrichment. Figure 9 shows
+        a shift in stalk lengths with little change in the length distribution of
+        the cell body.
+    predicate_id: RO:0002326
+  - subject: roda_mrdb
+    predicate: contributes to
+    object: stalk_outgrowth
+    description: RodA supports elongation of a narrow stalk.
+    evidence:
+    - reference: DOI:10.1128/JB.187.2.544-553.2005
+      snippet: most failed to elongate stalks
+      notes: The synchronized comparison in Figure 2 shows fewer projections in the
+        RodA group. RodA also affects the diameter of the body, so the comparison
+        cannot isolate a stalk-specific activity.
+    predicate_id: RO:0002326
+  - subject: bactofilin_ab
+    predicate: contributes to
+    object: polar_pbpc_localization
+    description: The bactofilin assembly helps position PbpC at the stalked pole.
+    evidence:
+    - reference: DOI:10.1038/emboj.2009.358
+      snippet: no longer formed polar foci
+      notes: In Figure 5E the PbpC reporter loses its polar pattern in the double
+        mutant. The comparison does not determine the requirement for each paralogue
+        individually.
+    predicate_id: RO:0002326
+  - subject: stalk_pbpc
+    predicate: participates in
+    object: polar_pbpc_localization
+    description: PbpC accumulates near the stalk base during differentiation.
+    evidence:
+    - reference: DOI:10.1038/emboj.2009.358
+      snippet: PbpC is recruited
+      notes: Figure 5C shows colocalization with BacA. The assay follows the distribution
+        of a reporter.
+    predicate_id: biolink:participates_in
+  - subject: bactofilin_ab
+    predicate: contributes to
+    object: stalk_outgrowth
+    description: The bactofilin assembly supports extension, with a larger effect
+      for BacA than for BacB.
+    evidence:
+    - reference: DOI:10.1038/emboj.2009.358
+      snippet: stalk length was reduced
+      notes: The single and combined mutants in Figure 5G distinguish these effects.
+        The later study also found shortened stalks and retained polar wall labeling
+        in cells lacking BacA.
+    predicate_id: RO:0002326
+  - subject: stalk_pbpc
+    predicate: contributes to
+    object: stalk_outgrowth
+    description: Loss of PbpC shortens stalks to a lesser extent than loss of BacA.
+    evidence:
+    - reference: DOI:10.1038/emboj.2009.358
+      snippet: pbpC alone caused a less pronounced phenotype
+      notes: The authors discuss more than one possible function for the enzyme. Its
+        position alone does not establish a direct role in wall extension.
+    predicate_id: RO:0002326
+  - subject: phosphate_starvation_regimen
+    predicate: causes
+    object: stalk_outgrowth
+    description: Phosphate limitation increases the extent of stalk elongation in
+      this example.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1007897
+      snippet: phosphate starvation
+      notes: Figure 2B shows the shift in measured stalk lengths. Nutrient limitation
+        enhances a developmental process that also occurs in its absence.
+    predicate_id: biolink:causes
+  - subject: stalk_polar_wall_insertion
+    predicate: contributes to
+    object: stalk_outgrowth
+    description: Growth of the wall near the junction extends the stalk.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1007897
+      snippet: the polar PG biosynthetic zone
+      notes: The labeling data in Figure 2 and the comparisons in Figures 9 and 11
+        support a localized growth zone. The Discussion places much of the signal
+        on the adjoining cell body and allows remodeling of older material.
+    predicate_id: RO:0002326
   - subject: stalk_outgrowth
     predicate: has output
-    object: polar_appendage
-    description: Stalk outgrowth produces an elongated polar appendage.
+    object: stalk_structure
+    description: Extension produces a longer tube of cell envelope.
     evidence:
-    - reference: DOI:10.1146/annurev.micro.061705.103240
-      snippet: prosthecate bacteria
-      notes: Supports stalk extension as a prosthecate-cell feature.
+    - reference: DOI:10.1128/JB.187.2.544-553.2005
+      snippet: stalk-like projections
+      notes: The authors record the resulting projections separately from changes
+        in the cell body. The presence of a projection alone does not establish normal
+        length.
     predicate_id: RO:0002234
-  - subject: polar_appendage
-    predicate: manifests as
+  - subject: stalk_structure
+    predicate: confers
     object: tailed_shaped_trait
-    description: A polar appendage manifests the tailed-shaped trait.
+    description: A long projection at one pole gives the cell a tailed outline.
     evidence:
-    - reference: DOI:10.1146/annurev.micro.061705.103240
-      snippet: prosthecate bacteria
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: bactofilin_polymers
-    predicate: localizes to
-    object: stalk_base
-    description: Bactofilin polymers localize to the stalk base to direct proper stalk
-      formation.
-    evidence:
-    - reference: DOI:10.7554/eLife.86577
-      notes: In C. crescentus and A. biprosthecum bactofilin polymers localize to
-        the stalk base to direct proper stalk formation.
-    predicate_id: biolink:located_in
-  - subject: bactofilin_polymers
-    predicate: regulates
-    object: pg_biosynthesis_at_stalk_base
-    description: Bactofilins limit peptidoglycan biosynthesis to the stalk base, confining
-      wall growth spatially.
-    evidence:
-    - reference: DOI:10.7554/eLife.86577
-      notes: Required to efficiently initiate stalk formation and limit peptidoglycan
-        biosynthesis to the stalk base.
-    predicate_id: RO:0002211
-  - subject: bactofilin_polymers
-    predicate: recruits
-    object: cell_wall_synthase
-    description: Bactofilins recruit a cell wall synthase that contributes to stalk
-      elongation.
-    evidence:
-    - reference: DOI:10.7554/eLife.86577
-      notes: In C. crescentus, they recruit a cell wall synthase that contributes
-        to stalk elongation.
-  - subject: cell_wall_synthase
-    predicate: positively regulates
-    object: stalk_outgrowth
-    description: The recruited cell wall synthase contributes to stalk elongation.
-    evidence:
-    - reference: DOI:10.7554/eLife.86577
-      notes: Recruited cell wall synthase contributes to stalk elongation.
-    predicate_id: RO:0002213
-  - subject: mreb
-    predicate: required for
-    object: stalk_outgrowth
-    description: MreB is necessary for stalk formation; depletion causes a stalk elongation
-      defect.
-    evidence:
-    - reference: DOI:10.1128/jb.00384-22
-      notes: MreB and RodA are necessary for stalk formation, as depletion of either
-        protein results in a stalk elongation defect.
-  - subject: roda
-    predicate: required for
-    object: stalk_outgrowth
-    description: RodA (SEDS PG polymerase) is necessary for stalk formation; depletion
-      causes a stalk elongation defect.
-    evidence:
-    - reference: DOI:10.1128/jb.00384-22
-      notes: MreB and RodA are necessary for stalk formation, as depletion of either
-        protein results in a stalk elongation defect.
-  - subject: phosphate_starvation
-    predicate: induces
-    object: stalk_outgrowth
-    description: Phosphate starvation induces elongated stalks.
-    evidence:
-    - reference: DOI:10.1128/jb.00384-22
-      notes: Cells starved of phosphate grow elongated stalks.
+    - reference: DOI:10.1371/journal.pgen.1007897
+      snippet: previously flagellated pole
+      notes: The description of the cell cycle places the stalk at the pole that previously
+        bore the flagellum. Here the projection is the envelope itself.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.900946+00:00'
   curator: seed_from_metpo
@@ -314,4 +465,12 @@ curation_history:
     gene, NA1000/CB15N taxon565050 and family identity were verified during prosthecate
     research. All scientific graph fields and original evidence are preserved; this
     metadata refresh does not certify or complete the tailed-shape mechanism review.
+  llm_assisted: true
+- timestamp: '2026-12-17T09:33:49Z'
+  curator: codex
+  action: DISTINGUISH_POLAR_WALL_GROWTH_FROM_STALK_STRUCTURE
+  changes: Replace two unreliable references for the definition. Distinguish localized
+    growth of the envelope from a flagellum, connect six reference proteins to the
+    corresponding observations and separate the effects of bactofilins in different
+    bacteria.
   llm_assisted: true
