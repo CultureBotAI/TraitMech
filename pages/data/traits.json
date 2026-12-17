@@ -197382,7 +197382,7 @@
     "identifier": "METPO:1000882",
     "label": "cell width",
     "definition": "A phenotype that inheres in a cell by virtue of its shorter dimension when viewed on a plane.",
-    "definition_source": "DOI:10.1146/annurev-cellbio-101011-155745",
+    "definition_source": "https://w3id.org/metpo/1000882",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -197391,194 +197391,193 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-        "snippet": "MreB-directed peptidoglycan synthesis",
-        "notes": "Bacterial rod-shape review identifies MreB-directed lateral wall synthesis as the control point governing cell width."
+        "reference": "https://w3id.org/metpo/1000882",
+        "snippet": "its shorter dimension",
+        "notes": "METPO defines the dimension in a planar view. In an elongated bacterium a local width can be measured across the long axis."
       },
       {
-        "reference": "DOI:10.1038/nrmicro3088",
-        "snippet": "rod-shape is maintained",
-        "notes": "Cell-wall biosynthesis review supports lateral peptidoglycan assembly as the cellular machinery setting rod width."
+        "reference": "DOI:10.1007/s10482-024-01948-y",
+        "snippet": "0.5-0.6 \u00b5m in width",
+        "notes": "The report distinguishes width from length in NTOU-MSR1. A width of exactly 0.5 \u00b5m meets both neighboring inclusive restrictions."
+      },
+      {
+        "reference": "DOI:10.1007/s10482-026-02275-0",
+        "snippet": "0.55 \u00b1 0.17 \u00b5m wide",
+        "notes": "The paragraph describing the cells of TSM-5 supplies the dispersion missing from the abbreviated species description. The reported spread is not a minimum and maximum."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cell_width_mreb_lateral_wall",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "Cell width is a quantitative measurement descriptor rather than one conserved protein-mediated mechanism. The graph is retained only as contextual background on rod-width control.",
-        "title": "Cell-width control by MreB-directed lateral cell-wall assembly",
-        "description": "DOI-backed graph linking MreB cytoskeletal organization, Rod-complex peptidoglycan synthesis, and turgor-balanced wall mechanics to the observed cell-width phenotype.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "These experiments address different aspects of width in two bacterial models. Local uniformity can persist at different absolute widths. The strain comparisons explain changes in particular rods. They do not establish a universal mechanism or assign a molecular cause to a numerical category.",
+        "title": "Uniform elongation and the control of rod width",
+        "description": "In Caulobacter, MreB helps the growing cell maintain a similar width along its length. In Bacillus subtilis, the relative contributions of two cell wall synthesis systems influence the diameter of the rod.",
         "nodes": [
           {
             "node_id": "cell_width_trait",
             "label": "cell width",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000882",
-            "description": "Shorter dimension of the cell body, perpendicular to the long axis."
+            "description": "A phenotype that inheres in a cell by virtue of its shorter dimension when viewed on a plane.",
+            "grounding": "METPO:1000882"
           },
           {
-            "node_id": "mreb_cytoskeleton",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This contextual node denotes an assembled cytoskeletal structure, not one exact MreB protein-family entity.",
-            "label": "MreB cytoskeleton",
+            "node_id": "mreb",
+            "label": "MreB cytoskeletal protein",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Actin-like MreB filaments that pattern lateral cell-wall synthesis."
+            "description": "MreB contributes to the uniformity of cell width during elongation.",
+            "gene_symbols": [
+              "mreB"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0H3C7V4",
+                "protein_label": "Cell shape-determining protein MreB",
+                "gene_symbol": "mreB",
+                "taxon_id": "NCBITaxon:565050",
+                "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001364",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 44,
+                "sequence_version": 1,
+                "role": "Reference protein in the CB15N background used to compare the distribution of widths along growing cells.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/mmi.12811",
+                    "snippet": "wild-type C. crescentus (CB15N)",
+                    "notes": "The time series in Figure 1 identifies the parent. The sequence represents the native protein. The localization measurements in Figures 2 and 3 used tagged proteins."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR004753"
           },
           {
-            "node_id": "rod_complex_pg",
-            "label": "Rod-complex peptidoglycan synthesis",
+            "node_id": "width_uniform_elongation",
+            "label": "uniform elongation of the rod",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "MreB-organized peptidoglycan synthesis along the cylindrical wall."
-          },
-          {
-            "node_id": "peptidoglycan_cell_wall",
-            "label": "peptidoglycan cell wall",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Load-bearing peptidoglycan sacculus that constrains cell shape.",
-            "grounding": "GO:0009274"
-          },
-          {
-            "node_id": "turgor_pressure",
-            "label": "turgor pressure",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Internal hydrostatic pressure pushing against the cell wall."
-          },
-          {
-            "node_id": "apbp_system",
-            "label": "class A PBP (aPBP) cell-wall synthesis system",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Class A penicillin-binding-protein peptidoglycan synthesis system that acts oppositely to the Rod complex to set cell diameter."
-          },
-          {
-            "node_id": "roda_pbp2_synthase",
+            "description": "The cylindrical portion lengthens while retaining a similar width along its axis.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "RodA and PBP2 are distinct proteins grouped as a synthase module; one family identifier cannot represent both components.",
-            "label": "RodA-PBP2 core synthase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Essential Rod-complex peptidoglycan synthase (RodA glycosyltransferase with PBP2 transpeptidase) driving lateral elongation."
+            "grounding_notes": "Cell growth includes increases in several dimensions. This comparison specifically concerns elongation at uniform width."
           },
           {
-            "node_id": "mre_accessory_proteins",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This umbrella combines multiple accessory protein families and therefore has no single exact semantic grounding.",
-            "label": "Rod-complex accessory proteins MreC/MreD/RodZ",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Accessory components of the Rod complex that regulate RodA-PBP2 enzymatic activity."
-          },
-          {
-            "node_id": "envelope_bending_rigidity",
-            "label": "cell envelope bending rigidity",
+            "node_id": "width_axial_profile",
+            "label": "local width along the cell axis",
             "node_type": "QUALITY",
-            "description": "Mechanical bending rigidity of the cell envelope that constrains width and its homeostasis."
+            "description": "Widths across short segments of a cell outline can differ at the poles, along the body and at a division site.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This profile is a sequence of local values at different positions. One cell diameter would lose the spatial information."
+          },
+          {
+            "node_id": "width_rod_synthesis",
+            "label": "wall synthesis by the Rod complex",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The Rod complex inserts wall material as it moves around the cell circumference.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The comparison distinguishes one mode of peptidoglycan synthesis from the class A penicillin-binding protein system. A general biosynthesis term covers both."
+          },
+          {
+            "node_id": "width_apbp_synthesis",
+            "label": "wall synthesis by class A penicillin-binding proteins",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The second mode of wall synthesis uses class A penicillin-binding proteins. The study varied the abundance of PBP1.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The distinction between this system and directional Rod complex activity is essential to the diameter comparison."
+          },
+          {
+            "node_id": "width_balanced_synthesis",
+            "label": "balance of the two modes of wall synthesis",
+            "node_type": "STATE",
+            "description": "Relative contributions of the two systems can be similar even when both change in abundance.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A balance between two contributions to cell wall expansion differs from a concentration of either enzyme."
           }
         ],
         "edges": [
           {
-            "subject": "mreb_cytoskeleton",
-            "predicate": "enables",
-            "object": "rod_complex_pg",
-            "description": "MreB filaments organize Rod-complex peptidoglycan synthesis along the cylinder.",
+            "subject": "mreb",
+            "predicate": "contributes to",
+            "object": "width_uniform_elongation",
+            "description": "MreB helps the growing cell maintain a uniform width.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "MreB-directed peptidoglycan synthesis",
-                "notes": "Supports MreB as the organizer of lateral PG synthesis."
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "promotes rod-like growth at a uniform width",
+                "notes": "The comparison strain developed both wide and thin regions within individual cells. The authors distinguish uniform elongation from control of the absolute diameter."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "rod_complex_pg",
-            "predicate": "builds",
-            "object": "peptidoglycan_cell_wall",
-            "description": "Rod-complex peptidoglycan synthesis builds the lateral cylindrical wall.",
+            "subject": "width_uniform_elongation",
+            "predicate": "associated with",
+            "object": "width_axial_profile",
+            "description": "In the wild type the body retained a similar width as the cell elongated.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro3088",
-                "snippet": "rod-shape is maintained",
-                "notes": "Supports lateral PG assembly as the wall-building activity."
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "constant width of about 0.7 \u03bcm",
+                "notes": "Figure 1 tracks individual cells. Figure 3 compares distributions of short segments from tagged strains. Multiple measurements along one cell are correlated."
               }
             ],
-            "predicate_id": "biolink:produces"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "peptidoglycan_cell_wall",
+            "subject": "width_axial_profile",
+            "predicate": "confers",
+            "object": "cell_width_trait",
+            "description": "Each value in the profile estimates the shorter dimension at one position.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "area of that segment by its thickness",
+                "notes": "The methods describe division of projected segment area by segment thickness. This is a local length estimate."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          },
+          {
+            "subject": "width_rod_synthesis",
             "predicate": "regulates",
             "object": "cell_width_trait",
-            "description": "The peptidoglycan sacculus constrains cell width against turgor.",
+            "description": "A greater contribution of the Rod system favored narrower Bacillus subtilis cells.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro3088",
-                "snippet": "rod-shape is maintained",
-                "notes": "Supports the cell wall as the structural constraint on width."
+                "reference": "DOI:10.1038/s41564-019-0439-0",
+                "snippet": "The Rod complex reduces diameter",
+                "notes": "Figure 1c shows thinning over the tested range of mreBCD expression. This comparison concerns the system as a whole."
               }
             ],
             "predicate_id": "RO:0002211"
           },
           {
-            "subject": "turgor_pressure",
-            "predicate": "balances",
-            "object": "peptidoglycan_cell_wall",
-            "description": "Turgor pressure is mechanically balanced by the peptidoglycan wall, determining the steady-state radius.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "MreB-directed peptidoglycan synthesis",
-                "notes": "Supports wall mechanics as the determinant of steady-state cell width."
-              }
-            ]
-          },
-          {
-            "subject": "apbp_system",
+            "subject": "width_apbp_synthesis",
             "predicate": "regulates",
             "object": "cell_width_trait",
-            "description": "Rod and aPBP systems act oppositely to set cell diameter; MreB-directed lateral PG synthesis is the control point governing width.",
+            "description": "An increase in the contribution of the class A system favored wider cells.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/biom13050720",
-                "notes": "Review states Rod and aPBP systems \"act oppositely to set B. subtilis cell diameter\"; MreB-directed PG synthesis identified as the control point governing cell width."
+                "reference": "DOI:10.1038/s41564-019-0439-0",
+                "snippet": "while aPBPs increase it",
+                "notes": "The antecedent is diameter. The comparison in Figure 1d follows changes in PBP1 expression in Bacillus subtilis."
               }
             ],
             "predicate_id": "RO:0002211"
           },
           {
-            "subject": "roda_pbp2_synthase",
-            "predicate": "enables",
-            "object": "rod_complex_pg",
-            "description": "Activation/open state of the RodA-PBP2 core synthase couples PG polymerization and crosslinking required for elongation-based lateral wall synthesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "RodA-PBP2 undergoes dynamic exchange between closed and open states; structural opening couples activation of polymerization and crosslinking and is essential in vivo."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "mre_accessory_proteins",
-            "predicate": "regulates",
-            "object": "roda_pbp2_synthase",
-            "description": "Rod-complex accessory components MreC/MreD/RodZ regulate RodA-PBP2 activity and thereby lateral wall synthesis affecting width.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "Rod complex has accessory components MreCD and RodZ; genetic studies implicated MreC as a potential regulator of enzymatic activity."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "envelope_bending_rigidity",
-            "predicate": "regulates",
+            "subject": "width_balanced_synthesis",
+            "predicate": "associated with",
             "object": "cell_width_trait",
-            "description": "Cell envelope bending rigidity constrains cell width homeostasis; width increases and saturates primarily under the control of envelope bending rigidity.",
+            "description": "Comparable relative contributions allowed cells to retain a diameter close to the reference over a range of expression levels.",
             "evidence": [
               {
-                "reference": "DOI:10.1101/2024.11.22.624946",
-                "notes": "Width increases and saturates primarily under the control of envelope bending rigidity, which constrains width homeostasis."
+                "reference": "DOI:10.1038/s41564-019-0439-0",
+                "snippet": "Balanced expression of both PG synthetic systems yields normal width",
+                "notes": "Figure 1e compares joint changes in abundance. Supplementary Table 6a gives a separate reference mean of 754.70 nm for strain PY79 in Figure 1b, with a standard deviation of 81.19 nm across 466 measurements."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -197646,26 +197645,33 @@
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope cell_width_mreb_lateral_wall=NONMECHANISTIC with scope_notes; marked 3 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (mreb_cytoskeleton, roda_pbp2_synthase, mre_accessory_proteins).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T12:48:35Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_LOCAL_WIDTH_FROM_ROD_DIAMETER_CONTROL",
+        "changes": "Cite the METPO definition. Use the CB15N series to show how MreB contributes to uniform elongation. Distinguish that effect from the opposing contributions of two wall synthesis systems in Bacillus subtilis. Retain examples with local variation or ambiguous category boundaries.",
+        "llm_assisted": true
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:274",
-        "taxon_label": "Thermus thermophilus",
-        "reference": "DOI:10.1038/s41467-023-39037-9",
-        "note": "Model organism for the RodA/MreB width-determining machinery described in this record."
+        "taxon_id": "NCBITaxon:565050",
+        "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+        "reference": "DOI:10.1111/mmi.12811",
+        "note": "Figure 1 follows local width along the major axis of wild-type CB15N, published as Caulobacter crescentus. The elongating body stayed near 0.7 \u00b5m. The profile also includes narrower ends and a changing constriction at division."
       },
       {
-        "taxon_id": "NCBITaxon:155892",
-        "taxon_label": "Caulobacter vibrioides",
-        "reference": "DOI:10.1101/197475",
-        "note": "Model organism for MreB-dependent width control; the artifact cites it under the earlier name Caulobacter crescentus, and the reference is a preprint."
+        "taxon_id": "NCBITaxon:3028314",
+        "taxon_label": "Oceanimonas pelagia",
+        "reference": "DOI:10.1007/s10482-024-01948-y",
+        "note": "Type strain NTOU-MSR1 measured approximately 0.5\u20130.6 \u00b5m across. The lower limit coincides with the boundary shared by the very small and small categories."
       },
       {
-        "taxon_id": "NCBITaxon:562",
-        "taxon_label": "Escherichia coli",
-        "reference": "DOI:10.1002/mbo3.1385",
-        "note": "Model rod whose peptidoglycan-synthesis complex sets cell width in the mechanism this record carries."
+        "taxon_id": "NCBITaxon:3393396",
+        "taxon_label": "Allocellulophaga tsushimaensis",
+        "reference": "DOI:10.1007/s10482-026-02275-0",
+        "note": "The description of strain TSM-5 reports 0.55 \u00b1 0.17 \u00b5m for width. This variation extends across the boundaries at 0.5 and 0.65 \u00b5m. The abbreviated species description omits that variation."
       }
     ]
   },
@@ -197673,7 +197679,7 @@
     "identifier": "METPO:1000890",
     "label": "cell width large",
     "definition": "A cell-width phenotype in which the shorter cell dimension exceeds approximately 0.9 micrometers.",
-    "definition_source": "DOI:10.1146/annurev-cellbio-101011-155745",
+    "definition_source": "https://w3id.org/metpo/1000890",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -197689,14 +197695,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-        "snippet": "MreB-directed peptidoglycan synthesis",
-        "notes": "Supports MreB/Rod-complex activity as the control point governing wide rod radii."
+        "reference": "https://w3id.org/metpo/1000890",
+        "snippet": "cell width large",
+        "notes": "METPO records the width code W_>0.9. The related synonym describes a width greater than 0.9 \u00b5m. The synonym uses a strict lower bound. The formal METPO restriction includes 0.9 \u00b5m. The reported widths exceed the boundary under both readings."
       },
       {
-        "reference": "DOI:10.1126/science.aaa1313",
-        "snippet": "cell size scales with growth rate",
-        "notes": "Growth-rate-dependent size law supports widening of cells at fast growth rates or under nutrient-rich conditions."
+        "reference": "DOI:10.1007/s00203-023-03627-4",
+        "snippet": "1.0-1.5 \u00b5m wide",
+        "notes": "Type strain AK27 measured 1.0\u20131.5 \u00b5m in width and 2.0\u20133.0 \u00b5m in length. The authors report colony dimensions separately."
       }
     ],
     "canonical_examples": [
@@ -197704,246 +197710,68 @@
         "taxon_id": "NCBITaxon:1232683",
         "taxon_label": "Marinobacterium lacunae",
         "reference": "DOI:10.1007/s00203-023-03627-4",
-        "note": "Marinobacterium lacunae AK27T cells measured 1.0-1.5 micrometres wide, wholly above the approximately 0.9-micrometre threshold."
+        "note": "Type strain AK27 measured 1.0\u20131.5 \u00b5m in width and 2.0\u20133.0 \u00b5m in length. The authors report colony dimensions separately."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cell_width_large_setpoint_increase",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a numerical cell-width bin. Its graph illustrates possible rod-system perturbations but does not define a universal causal mechanism for the bin.",
-        "title": "Large cell-width by elevated wall-radius set-point",
-        "description": "DOI-backed graph linking nutrient-rich growth conditions and an elevated MreB-driven wall-radius set-point to wide rods (>0.9 \u03bcm).",
+        "scope_notes": "This graph classifies a measurement. The synonym uses a strict lower bound. The formal METPO restriction includes 0.9 \u00b5m. The reported widths exceed the boundary under both readings. The width of this isolate does not demonstrate that a particular nutrient regime produces all large cells.",
+        "title": "A cell width of 1.0\u20131.5 \u00b5m in Marinobacterium lacunae",
+        "description": "The short dimension of AK27 is 1.0\u20131.5 \u00b5m. The category covers a width greater than 0.9 \u00b5m.",
         "nodes": [
           {
             "node_id": "cell_width_large_trait",
             "label": "cell width large",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000890",
-            "description": "Cell width exceeding approximately 0.9 \u03bcm."
+            "description": "A cell-width phenotype in which the shorter cell dimension exceeds approximately 0.9 micrometers.",
+            "grounding": "METPO:1000890"
           },
           {
             "node_id": "cell_width_trait",
             "label": "cell width",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000882",
-            "description": "Regulated shorter cellular dimension."
+            "description": "A phenotype that inheres in a cell by virtue of its shorter dimension when viewed on a plane.",
+            "grounding": "METPO:1000882"
           },
           {
-            "node_id": "rich_growth_conditions",
-            "label": "rich growth conditions",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Nutrient-rich conditions promoting fast growth and larger cells."
-          },
-          {
-            "node_id": "rod_complex_pg",
-            "label": "Rod-complex peptidoglycan synthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "MreB-organized lateral peptidoglycan assembly."
-          },
-          {
-            "node_id": "roda_pbp2_complex",
+            "node_id": "widthlarge_short_dimension",
+            "label": "measured width of 1.0\u20131.5 \u00b5m",
+            "node_type": "QUALITY",
+            "description": "The reported short dimension of Marinobacterium lacunae AK27.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "RodA and PBP2 are distinct proteins grouped as a complex; one family identifier cannot represent both components.",
-            "label": "RodA-PBP2 elongasome complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "SEDS-bPBP synthase pair driving lateral (sidewall) peptidoglycan synthesis."
-          },
-          {
-            "node_id": "roda_pbp2_activation",
-            "label": "RodA-PBP2 allosteric activation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Structural opening coupling peptidoglycan polymerization and crosslinking."
-          },
-          {
-            "node_id": "pg_polymerization_crosslinking",
-            "label": "peptidoglycan polymerization and crosslinking",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Glycan-chain polymerization and transpeptidase crosslinking during elongation."
-          },
-          {
-            "node_id": "sidewall_pg_insertion",
-            "label": "lateral sidewall peptidoglycan insertion",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Insertion of new peptidoglycan at dispersed lateral cell-wall sites."
-          },
-          {
-            "node_id": "mreb_filaments",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This contextual node denotes assembled MreB filaments rather than one exact protein-family entity.",
-            "label": "MreB cytoskeletal filaments",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Actin-like filaments guiding circumferential peptidoglycan insertion."
-          },
-          {
-            "node_id": "circumferential_pg_insertion",
-            "label": "circumferential peptidoglycan insertion",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Peptidoglycan insertion oriented perpendicular to the long cell axis."
-          },
-          {
-            "node_id": "rod_complex_rotation",
-            "label": "Rod-complex circumferential rotation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Rotation of the Rod complex perpendicular to the long cell axis."
-          },
-          {
-            "node_id": "even_pg_distribution",
-            "label": "even peptidoglycan distribution",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Evenly distributed insertion of peptidoglycan in the cell-surface layer."
-          },
-          {
-            "node_id": "mrec_mred_balance",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This denotes a balance between distinct MreC and MreD proteins, not one semantically groundable protein entity.",
-            "label": "MreC-MreD balance",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Stoichiometric balance of MreC and MreD accessory regulators."
-          },
-          {
-            "node_id": "pbp2_activity",
-            "label": "PBP2 transpeptidase activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Peptidoglycan crosslinking activity of the bifunctional PBP2 synthase."
-          },
-          {
-            "node_id": "lipid_ii",
-            "label": "Lipid II",
-            "node_type": "CHEMICAL",
-            "description": "Disaccharide-pentapeptide lipid-linked peptidoglycan precursor.",
-            "grounding": "CHEBI:27692"
+            "grounding_notes": "This observation combines a numeric value, units and an isolate. A generic term for width cannot specify that measured result."
           }
         ],
         "edges": [
           {
-            "subject": "rich_growth_conditions",
-            "predicate": "shifts",
-            "object": "rod_complex_pg",
-            "description": "Rich growth conditions shift Rod-complex activity toward a larger radius set-point.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1126/science.aaa1313",
-                "snippet": "cell size scales with growth rate",
-                "notes": "Supports growth-rate-dependent enlargement of cell radius."
-              }
-            ]
-          },
-          {
-            "subject": "rod_complex_pg",
-            "predicate": "confers",
-            "object": "cell_width_large_trait",
-            "description": "Elevated Rod-complex activity yields a wide rod radius.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "MreB-directed peptidoglycan synthesis",
-                "notes": "Supports lateral PG synthesis as the producer of the wide cell radius."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
             "subject": "cell_width_large_trait",
             "predicate": "is a",
             "object": "cell_width_trait",
-            "description": "Large cell width is a quantitative bin of the cell-width phenotype.",
+            "description": "This category is a narrower class of cell width.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "MreB-directed peptidoglycan synthesis",
-                "notes": "Supports large width as a value within the regulated cell-width distribution."
+                "reference": "https://w3id.org/metpo/1000882",
+                "snippet": "shorter dimension when viewed on a plane",
+                "notes": "The direct parent is METPO:1000882. Its definition specifies the dimension to compare with the limits."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "roda_pbp2_activation",
-            "predicate": "positively regulates",
-            "object": "pg_polymerization_crosslinking",
-            "description": "Allosteric structural opening of RodA-PBP2 activates coupled PG polymerization and crosslinking.",
+            "subject": "widthlarge_short_dimension",
+            "predicate": "confers",
+            "object": "cell_width_large_trait",
+            "description": "The reported width of AK27 falls inside the category.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "\"Structural opening couples the activation of polymerization and crosslinking and is essential in vivo.\""
+                "reference": "DOI:10.1007/s00203-023-03627-4",
+                "snippet": "1.0-1.5 \u00b5m wide, and 2.0-3.0 \u00b5m long",
+                "notes": "The synonym uses a strict lower bound. The formal METPO restriction includes 0.9 \u00b5m. The reported widths exceed the boundary under both readings."
               }
             ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "roda_pbp2_complex",
-            "predicate": "mediates",
-            "object": "sidewall_pg_insertion",
-            "description": "Activated RodA-PBP2 elongasome synthesizes and inserts new PG at lateral wall sites.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.2215237120",
-                "notes": "\"The elongasome... synthesizing and inserting new PG material at dispersed sites in the lateral cell wall.\""
-              }
-            ]
-          },
-          {
-            "subject": "sidewall_pg_insertion",
-            "predicate": "contributes to",
-            "object": "rod_complex_pg",
-            "description": "Lateral sidewall PG insertion is the Rod-complex-driven wall-elongation process that sets rod radius.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "notes": "Lateral PG insertion is the MreB/Rod-complex activity governing rod radius."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "mreb_filaments",
-            "predicate": "orients",
-            "object": "circumferential_pg_insertion",
-            "description": "MreB filaments orient peptidoglycan insertion perpendicular to the long cell axis, controlling rod radius.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.2301987120",
-                "notes": "\"MreB filaments are thought to orient it orthogonally to the long cell axis\" guiding PG insertion perpendicular to the long axis."
-              }
-            ]
-          },
-          {
-            "subject": "rod_complex_rotation",
-            "predicate": "enables",
-            "object": "even_pg_distribution",
-            "description": "Rotation of the Rod complex around the circumference enables evenly distributed PG insertion.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/mbo3.1385",
-                "notes": "\"the Rod complex rotates perpendicularly to the long axis of the cell... allowing the insertion of peptidoglycan... in an evenly distributed manner.\""
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "mrec_mred_balance",
-            "predicate": "regulates",
-            "object": "pbp2_activity",
-            "description": "The balance between MreC and MreD determines PBP2 synthase activity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/mbo3.1385",
-                "notes": "\"the balance between MreC and MreD determines the activity of PBP2\""
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "lipid_ii",
-            "predicate": "required for",
-            "object": "pg_polymerization_crosslinking",
-            "description": "Lipid II is the substrate required for peptidoglycan polymerization by Rod/elongasome synthases.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/biom13050720",
-                "notes": "\"GTases and TPases utilize the disaccharide pentapeptide of Lipid-II as a substrate for PG polymerization and synthesis of the PG layer.\""
-              }
-            ]
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -198025,6 +197853,13 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Marinobacterium lacunae (NCBITaxon:1232683; DOI:10.1007/s00203-023-03627-4). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T12:48:37Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_LARGE_CELL_WIDTH_FROM_COLONY_SIZE",
+        "changes": "Verify the complete reported width under both readings of the lower limit. Remove the proposed nutrient response from the numerical category.",
+        "llm_assisted": true
       }
     ]
   },
@@ -198032,7 +197867,7 @@
     "identifier": "METPO:1000889",
     "label": "cell width medium",
     "definition": "A cell-width phenotype in which the shorter cell dimension lies approximately between 0.65 and 0.9 micrometers.",
-    "definition_source": "DOI:10.1146/annurev-cellbio-101011-155745",
+    "definition_source": "https://w3id.org/metpo/1000889",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -198048,9 +197883,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-        "snippet": "MreB-directed peptidoglycan synthesis",
-        "notes": "Supports the MreB/Rod-complex set-point producing typical rod widths in the 0.65\u20130.9 \u03bcm range."
+        "reference": "https://w3id.org/metpo/1000889",
+        "snippet": "cell width medium",
+        "notes": "METPO records the width code W_0.65_0.9. The related synonym describes a width between 0.65 and 0.9 \u00b5m. The complete width interval lies between the two limits. The classification is independent of any ambiguity at 0.65 or 0.9 \u00b5m."
+      },
+      {
+        "reference": "DOI:10.1099/ijsem.0.006350",
+        "snippet": "0.7-0.8 \u00b5m wide",
+        "notes": "The short rods of type strain LG-4 measured 0.7\u20130.8 \u00b5m across. Their length was 1.0\u20131.2 \u00b5m."
       }
     ],
     "canonical_examples": [
@@ -198058,209 +197898,68 @@
         "taxon_id": "NCBITaxon:3073604",
         "taxon_label": "Ruixingdingia sedimenti",
         "reference": "DOI:10.1099/ijsem.0.006350",
-        "note": "Ruixingdingia sedimenti LG-4T cells measured 0.7-0.8 micrometres wide, wholly within the approximately 0.65-0.9-micrometre bin."
+        "note": "The short rods of type strain LG-4 measured 0.7\u20130.8 \u00b5m across. Their length was 1.0\u20131.2 \u00b5m."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cell_width_medium_typical_rod",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a numerical cell-width bin. Its graph gives contextual rod-system examples but is not a single protein-mediated mechanism for every organism in the interval.",
-        "title": "Medium cell-width typical rod",
-        "description": "DOI-backed graph linking MreB-directed lateral wall synthesis under standard growth conditions to typical rod radii (0.65\u20130.9 \u03bcm).",
+        "scope_notes": "This graph classifies a measurement. The complete width interval lies between the two limits. The classification is independent of any ambiguity at 0.65 or 0.9 \u00b5m. Membership in this interval does not establish an ordinary growth condition or a characteristic wall synthesis rate.",
+        "title": "A cell width of 0.7\u20130.8 \u00b5m in Ruixingdingia sedimenti",
+        "description": "The short dimension of LG-4 is 0.7\u20130.8 \u00b5m. The category covers a width between 0.65 and 0.9 \u00b5m.",
         "nodes": [
           {
             "node_id": "cell_width_medium_trait",
             "label": "cell width medium",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000889",
-            "description": "Cell width approximately 0.65\u20130.9 \u03bcm."
+            "description": "A cell-width phenotype in which the shorter cell dimension lies approximately between 0.65 and 0.9 micrometers.",
+            "grounding": "METPO:1000889"
           },
           {
             "node_id": "cell_width_trait",
             "label": "cell width",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000882",
-            "description": "Regulated shorter cellular dimension."
+            "description": "A phenotype that inheres in a cell by virtue of its shorter dimension when viewed on a plane.",
+            "grounding": "METPO:1000882"
           },
           {
-            "node_id": "rod_complex_pg",
-            "label": "Rod-complex peptidoglycan synthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "MreB-organized lateral peptidoglycan assembly."
-          },
-          {
-            "node_id": "standard_growth_conditions",
-            "label": "standard growth conditions",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Routine laboratory growth conditions producing typical bacterial rod widths."
-          },
-          {
-            "node_id": "roda_pbp2_complex",
+            "node_id": "widthmid_short_dimension",
+            "label": "measured width of 0.7\u20130.8 \u00b5m",
+            "node_type": "QUALITY",
+            "description": "The reported short dimension of Ruixingdingia sedimenti LG-4.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "RodA and PBP2 are distinct proteins grouped as a complex; one family identifier cannot represent both components.",
-            "label": "RodA-PBP2 complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Elongasome SEDS-bPBP synthase pair (RodA with PBP2) driving lateral peptidoglycan synthesis."
-          },
-          {
-            "node_id": "pg_polymerization_crosslinking",
-            "label": "peptidoglycan polymerization and crosslinking",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Glycan strand polymerization and peptide crosslinking during cell-wall elongation."
-          },
-          {
-            "node_id": "mrec_protein",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The contextual source supports the MreC label, but an exact semantic family term was not verified in this review.",
-            "label": "MreC",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane-associated Rod-complex protein that activates PBP2."
-          },
-          {
-            "node_id": "pbp2_protein",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The contextual source supports the PBP2 label, but an exact semantic family term was not verified in this review.",
-            "label": "PBP2",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Bifunctional class B penicillin-binding protein (transpeptidase) of the elongasome."
-          },
-          {
-            "node_id": "mred_protein",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The contextual source supports the MreD label, but an exact semantic family term was not verified in this review.",
-            "label": "MreD",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Rod-complex membrane protein that modulates PBP2 activity in balance with MreC."
-          },
-          {
-            "node_id": "apbp_proteins",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This umbrella combines multiple class-A penicillin-binding proteins, so no one exact protein-family entity denotes the full group.",
-            "label": "class A penicillin-binding proteins (aPBPs)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Bifunctional glycosyltransferase/transpeptidase peptidoglycan synthases that influence cell diameter."
+            "grounding_notes": "This observation combines a numeric value, units and an isolate. A generic term for width cannot specify that measured result."
           }
         ],
         "edges": [
           {
-            "subject": "standard_growth_conditions",
-            "predicate": "enables",
-            "object": "rod_complex_pg",
-            "description": "Standard growth regimes support typical Rod-complex activity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "MreB-directed peptidoglycan synthesis",
-                "notes": "Supports MreB-organized PG synthesis under standard conditions."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "rod_complex_pg",
-            "predicate": "confers",
-            "object": "cell_width_medium_trait",
-            "description": "Rod-complex PG synthesis sustains a typical rod radius.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro3088",
-                "snippet": "rod-shape is maintained",
-                "notes": "Supports lateral PG assembly as the producer of typical rod radius."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
             "subject": "cell_width_medium_trait",
             "predicate": "is a",
             "object": "cell_width_trait",
-            "description": "Medium cell width is a quantitative bin of the cell-width phenotype.",
+            "description": "This category is a narrower class of cell width.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "MreB-directed peptidoglycan synthesis",
-                "notes": "Supports medium width as a value within the regulated cell-width distribution."
+                "reference": "https://w3id.org/metpo/1000882",
+                "snippet": "shorter dimension when viewed on a plane",
+                "notes": "The direct parent is METPO:1000882. Its definition specifies the dimension to compare with the limits."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "roda_pbp2_complex",
-            "predicate": "positively regulates",
-            "object": "pg_polymerization_crosslinking",
-            "description": "Structural opening of the RodA-PBP2 complex couples and activates PG polymerization and crosslinking during elongation.",
+            "subject": "widthmid_short_dimension",
+            "predicate": "confers",
+            "object": "cell_width_medium_trait",
+            "description": "The reported width of LG-4 falls inside the category.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "RodA-PBP2 undergoes dynamic exchange between closed and open states; structural opening couples activation of polymerization and crosslinking and is essential in vivo."
+                "reference": "DOI:10.1099/ijsem.0.006350",
+                "snippet": "1.0-1.2 \u00b5m long and 0.7-0.8 \u00b5m wide",
+                "notes": "The complete width interval lies between the two limits. The classification is independent of any ambiguity at 0.65 or 0.9 \u00b5m."
               }
             ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "pg_polymerization_crosslinking",
-            "predicate": "has output",
-            "object": "rod_complex_pg",
-            "description": "Elongasome polymerization/crosslinking constitutes the Rod-complex lateral peptidoglycan synthesis that sets rod radius.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "Activation of polymerization and crosslinking is the elongation activity underlying Rod-complex lateral wall synthesis."
-              }
-            ],
-            "predicate_id": "RO:0002234"
-          },
-          {
-            "subject": "mrec_protein",
-            "predicate": "activates",
-            "object": "pbp2_protein",
-            "description": "MreC interacts with PBP2 and stimulates its peptidoglycan polymerization and crosslinking activity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/mbo3.1385",
-                "notes": "MreC interacts with PBP2 and is thought to cause a structural change in PBP2 and stimulate peptidoglycan polymerization and crosslinking."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "mred_protein",
-            "predicate": "modulates activity of",
-            "object": "pbp2_protein",
-            "description": "MreD modulates PBP2 activity; the balance between MreC and MreD determines PBP2 activity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/mbo3.1385",
-                "notes": "The balance between MreC and MreD determines the activity of PBP2 (curated as modulatory)."
-              }
-            ]
-          },
-          {
-            "subject": "pbp2_protein",
-            "predicate": "enables",
-            "object": "rod_complex_pg",
-            "description": "Activated PBP2 transpeptidation supports Rod-complex lateral peptidoglycan synthesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/mbo3.1385",
-                "notes": "PBP2 activity drives peptidoglycan polymerization and crosslinking of the Rod complex."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "apbp_proteins",
-            "predicate": "regulates",
-            "object": "cell_width_trait",
-            "description": "Class A PBPs regulate cell diameter; loss of aPBPs yields shorter, wider cells.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-41082-3",
-                "notes": "aPBPs regulate cell diameter; strains lacking aPBPs were moderately but significantly shorter and wider."
-              }
-            ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -198356,6 +198055,13 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Ruixingdingia sedimenti (NCBITaxon:3073604; DOI:10.1099/ijsem.0.006350). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T12:48:37Z",
+        "curator": "codex",
+        "action": "CLASSIFY_THE_COMPLETE_WIDTH_INTERVAL_OF_LG4",
+        "changes": "Distinguish the reported width from the longer dimension. Use the complete range from the species description and remove an assumption about growth rate.",
+        "llm_assisted": true
       }
     ]
   },
@@ -198363,7 +198069,7 @@
     "identifier": "METPO:1000888",
     "label": "cell width small",
     "definition": "A cell-width phenotype in which the shorter cell dimension lies approximately between 0.5 and 0.65 micrometers.",
-    "definition_source": "DOI:10.1146/annurev-cellbio-101011-155745",
+    "definition_source": "https://w3id.org/metpo/1000888",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -198379,214 +198085,83 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-        "snippet": "MreB-directed peptidoglycan synthesis",
-        "notes": "Supports the MreB/Rod-complex set-point producing narrow rod widths in the 0.5\u20130.65 \u03bcm range."
+        "reference": "https://w3id.org/metpo/1000888",
+        "snippet": "cell width small",
+        "notes": "METPO records the width code W_0.5_0.65. The related synonym describes a width between 0.5 and 0.65 \u00b5m. The reported width is inside the interval. Both endpoints also occur in neighboring classes. A range starting at 0.5 \u00b5m needs separate consideration."
+      },
+      {
+        "reference": "DOI:10.1099/ijs.0.02276-0",
+        "snippet": "0.6 microm wide and 1-2 microm long",
+        "notes": "The species description reports a width of 0.6 \u00b5m for type strain K601. The range of 1 to 2 \u00b5m refers to length."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:3028314",
-        "taxon_label": "Oceanimonas pelagia",
-        "reference": "DOI:10.1007/s10482-024-01948-y",
-        "note": "Oceanimonas pelagia NTOU-MSR1T cells measured approximately 0.5-0.6 micrometres wide, within the approximately 0.5-0.65-micrometre bin."
+        "taxon_id": "NCBITaxon:596154",
+        "taxon_label": "Alicycliphilus denitrificans (strain DSM 14773 / CIP 107495 / K601)",
+        "reference": "DOI:10.1099/ijs.0.02276-0",
+        "note": "The species description reports a width of 0.6 \u00b5m for type strain K601. The range of 1 to 2 \u00b5m refers to length."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cell_width_small_mreb_setpoint",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a numerical cell-width bin. Its graph illustrates possible rod-system determinants but does not define a universal mechanism for the measured interval.",
-        "title": "Small cell-width MreB-Rod set-point",
-        "description": "DOI-backed graph linking MreB-organized lateral wall synthesis to a narrow rod radius set-point (0.5\u20130.65 \u03bcm).",
+        "scope_notes": "This graph classifies a measurement. The reported width is inside the interval. Both endpoints also occur in neighboring classes. A range starting at 0.5 \u00b5m needs separate consideration. The measurement does not identify a specific molecular mechanism setting the width of all small cells.",
+        "title": "A cell width of 0.6 \u00b5m in Alicycliphilus denitrificans",
+        "description": "The short dimension of K601 is 0.6 \u00b5m. The category covers a width between 0.5 and 0.65 \u00b5m.",
         "nodes": [
           {
             "node_id": "cell_width_small_trait",
             "label": "cell width small",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000888",
-            "description": "Cell width approximately 0.5\u20130.65 \u03bcm."
+            "description": "A cell-width phenotype in which the shorter cell dimension lies approximately between 0.5 and 0.65 micrometers.",
+            "grounding": "METPO:1000888"
           },
           {
             "node_id": "cell_width_trait",
             "label": "cell width",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000882",
-            "description": "Regulated shorter cellular dimension."
+            "description": "A phenotype that inheres in a cell by virtue of its shorter dimension when viewed on a plane.",
+            "grounding": "METPO:1000882"
           },
           {
-            "node_id": "mreb_cytoskeleton",
+            "node_id": "widthsmall_short_dimension",
+            "label": "measured width of 0.6 \u00b5m",
+            "node_type": "QUALITY",
+            "description": "The reported short dimension of Alicycliphilus denitrificans K601.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This contextual node denotes an assembled cytoskeletal structure, not one exact MreB protein-family entity.",
-            "label": "MreB cytoskeleton",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Actin-like MreB filaments organizing lateral cell-wall synthesis."
-          },
-          {
-            "node_id": "rod_complex_pg",
-            "label": "Rod-complex peptidoglycan synthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "MreB-organized lateral peptidoglycan assembly."
-          },
-          {
-            "node_id": "mrec_protein",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The contextual source supports the MreC label, but an exact semantic family term was not verified in this review.",
-            "label": "MreC",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Periplasmic Rod-complex protein that favors the open, active PBP2 state."
-          },
-          {
-            "node_id": "roda_pbp2_open",
-            "label": "RodA-PBP2 open conformation",
-            "node_type": "STATE",
-            "description": "Activated open conformation of the SEDS-bPBP RodA-PBP2 synthase complex."
-          },
-          {
-            "node_id": "pg_polymerization_crosslinking",
-            "label": "peptidoglycan polymerization and crosslinking",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Glycan strand polymerization and peptide crosslinking output of the Rod complex."
-          },
-          {
-            "node_id": "rod_diameter_control",
-            "label": "rod width/diameter control",
-            "node_type": "CAPACITY",
-            "description": "Maintenance of a stable steady-state rod diameter (width set-point)."
-          },
-          {
-            "node_id": "pg_hydrolase_activity",
-            "label": "peptidoglycan hydrolase activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Cell-wall hydrolase/autolysin activity that cleaves peptidoglycan."
-          },
-          {
-            "node_id": "magnesium_ion",
-            "label": "Mg2+",
-            "node_type": "CHEMICAL",
-            "description": "Magnesium ion, an environmental modifier of cell-wall hydrolase activity.",
-            "grounding": "CHEBI:18420"
+            "grounding_notes": "This observation combines a numeric value, units and an isolate. A generic term for width cannot specify that measured result."
           }
         ],
         "edges": [
           {
-            "subject": "mreb_cytoskeleton",
-            "predicate": "enables",
-            "object": "rod_complex_pg",
-            "description": "MreB organizes lateral PG synthesis along the cylinder.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "MreB-directed peptidoglycan synthesis",
-                "notes": "Supports MreB as the lateral PG organizer."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "rod_complex_pg",
-            "predicate": "confers",
-            "object": "cell_width_small_trait",
-            "description": "Rod-complex PG synthesis maintains a narrow cylinder radius.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro3088",
-                "snippet": "rod-shape is maintained",
-                "notes": "Supports lateral PG assembly as the producer of the narrow rod radius."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
             "subject": "cell_width_small_trait",
             "predicate": "is a",
             "object": "cell_width_trait",
-            "description": "Small cell width is a quantitative bin of the cell-width phenotype.",
+            "description": "This category is a narrower class of cell width.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "MreB-directed peptidoglycan synthesis",
-                "notes": "Supports small width as a value within the regulated cell-width distribution."
+                "reference": "https://w3id.org/metpo/1000882",
+                "snippet": "shorter dimension when viewed on a plane",
+                "notes": "The direct parent is METPO:1000882. Its definition specifies the dimension to compare with the limits."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "mrec_protein",
-            "predicate": "activates",
-            "object": "roda_pbp2_open",
-            "description": "MreC favors the open, active conformation of the RodA-PBP2 synthase.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "MreC favors the open, active PBP2 state; PBP2 suppressor alleles bypass defective MreC and increase polymerization activity (conserved Rod complex)."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "roda_pbp2_open",
-            "predicate": "increases",
-            "object": "pg_polymerization_crosslinking",
-            "description": "The open RodA-PBP2 state couples activation of polymerization and crosslinking.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "Structural opening couples activation of polymerization and crosslinking; open-state mutants show stronger polymerization (conserved SEDS-bPBP systems)."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "pg_polymerization_crosslinking",
-            "predicate": "contributes to",
-            "object": "rod_complex_pg",
-            "description": "PG polymerization and crosslinking constitute the Rod-complex synthetic output.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "Open-state activation links RodA-PBP2 conformation to peptidoglycan synthetic output of the Rod complex."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "mreb_cytoskeleton",
-            "predicate": "required for",
-            "object": "rod_diameter_control",
-            "description": "MreB is a key determinant of rod shape and steady-state diameter/width control.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.cell.2018.02.050",
-                "notes": "MreB is a key determinant of rod shape and diameter; perturbing MreB changes steady-state diameter and width control (broad, foundational)."
-              }
-            ]
-          },
-          {
-            "subject": "rod_diameter_control",
+            "subject": "widthsmall_short_dimension",
             "predicate": "confers",
             "object": "cell_width_small_trait",
-            "description": "Stable diameter control maintains the narrow rod radius set-point.",
+            "description": "The reported width of K601 falls inside the category.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cell.2018.02.050",
-                "notes": "Width/diameter control governs the steady-state rod radius producing the narrow width phenotype."
+                "reference": "DOI:10.1099/ijs.0.02276-0",
+                "snippet": "Cells were short rods, 0.6 microm wide",
+                "notes": "The reported width is inside the interval. Both endpoints also occur in neighboring classes. A range starting at 0.5 \u00b5m needs separate consideration."
               }
             ],
             "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "magnesium_ion",
-            "predicate": "inhibits",
-            "object": "pg_hydrolase_activity",
-            "description": "Exogenous Mg2+ inhibits autolysins/cell-wall hydrolases.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41598-021-04294-5",
-                "notes": "Exogenous Mg2+ inhibits autolysins/CW hydrolases and compensates increased DL-endopeptidase activity (clearest environmental modifier edge)."
-              }
-            ],
-            "predicate_id": "RO:0002212"
           }
         ]
       }
@@ -198682,6 +198257,13 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Oceanimonas pelagia (NCBITaxon:3028314; DOI:10.1007/s10482-024-01948-y). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T12:48:37Z",
+        "curator": "codex",
+        "action": "RESOLVE_THE_BOUNDARY_OF_SMALL_CELL_WIDTH",
+        "changes": "Place the earlier measurement at the shared endpoint on the parent. Cite a direct measurement of K601 inside the interval. Remove a general claim about the molecular origin of small widths.",
+        "llm_assisted": true
       }
     ]
   },
@@ -198689,7 +198271,7 @@
     "identifier": "METPO:1000887",
     "label": "cell width very small",
     "definition": "A cell-width phenotype in which the shorter cell dimension is at most approximately 0.5 micrometers.",
-    "definition_source": "DOI:10.1038/ismej.2014.60",
+    "definition_source": "https://w3id.org/metpo/1000887",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -198705,9 +198287,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1038/ismej.2014.60",
-        "snippet": "small cells and genomes",
-        "notes": "Streamlining review links very narrow cell widths to oligotrophic and streamlined lineages."
+        "reference": "https://w3id.org/metpo/1000887",
+        "snippet": "cell width very small",
+        "notes": "METPO records the width code W_<=0.5. The related synonym describes a width of at most 0.5 \u00b5m. The short dimension lies below the shared endpoint at 0.5 \u00b5m. A value exactly at that boundary would need separate consideration."
+      },
+      {
+        "reference": "DOI:10.1099/ijs.0.65862-0",
+        "snippet": "0.23 x 8.0-18.0 mum",
+        "notes": "The shorter dimension of ASpC2 is 0.23 \u00b5m. The range of 8 to 18 \u00b5m describes length."
       }
     ],
     "canonical_examples": [
@@ -198715,196 +198302,68 @@
         "taxon_id": "NCBITaxon:324679",
         "taxon_label": "Spirochaeta dissipatitropha",
         "reference": "DOI:10.1099/ijs.0.65862-0",
-        "note": "Spirochaeta dissipatitropha ASpC2T cells measured approximately 0.23 micrometres wide, wholly below the at-most-0.5-micrometre threshold."
+        "note": "The shorter dimension of ASpC2 is 0.23 \u00b5m. The range of 8 to 18 \u00b5m describes length."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cell_width_very_small_streamlining",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a numerical cell-width bin. Its streamlined-cell graph is contextual background rather than a universal protein-mediated mechanism.",
-        "title": "Very-narrow cell width by streamlining",
-        "description": "DOI-backed graph linking nutrient streamlining to a very-narrow rod radius (\u22640.5 \u03bcm).",
+        "scope_notes": "This graph classifies a measurement. The short dimension lies below the shared endpoint at 0.5 \u00b5m. A value exactly at that boundary would need separate consideration. The width of this spirochete does not establish genome streamlining or selection for nutrient uptake.",
+        "title": "A cell width of 0.23 \u00b5m in Spirochaeta dissipatitropha",
+        "description": "The short dimension of ASpC2 is 0.23 \u00b5m. The category covers a width of at most 0.5 \u00b5m.",
         "nodes": [
           {
             "node_id": "cell_width_very_small_trait",
             "label": "cell width very small",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000887",
-            "description": "Cell width at most ~0.5 \u03bcm."
+            "description": "A cell-width phenotype in which the shorter cell dimension is at most approximately 0.5 micrometers.",
+            "grounding": "METPO:1000887"
           },
           {
             "node_id": "cell_width_trait",
             "label": "cell width",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000882",
-            "description": "Regulated shorter cellular dimension."
+            "description": "A phenotype that inheres in a cell by virtue of its shorter dimension when viewed on a plane.",
+            "grounding": "METPO:1000882"
           },
           {
-            "node_id": "streamlining_selection",
-            "label": "streamlining selection",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Selection for reduced surface-to-volume ratio under chronic nutrient limitation."
-          },
-          {
-            "node_id": "oligotrophic_environment",
-            "label": "oligotrophic environment",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Persistent low-nutrient setting that favors miniaturized cells."
-          },
-          {
-            "node_id": "high_surface_to_volume_ratio",
-            "label": "high surface-to-volume ratio",
+            "node_id": "widthtiny_short_dimension",
+            "label": "measured width of 0.23 \u00b5m",
             "node_type": "QUALITY",
-            "description": "Elevated cell surface area relative to volume, characteristic of small/narrow cells."
-          },
-          {
-            "node_id": "nutrient_uptake_efficiency",
-            "label": "nutrient uptake efficiency",
-            "node_type": "CAPACITY",
-            "description": "Efficiency of nutrient acquisition from the environment."
-          },
-          {
-            "node_id": "small_cell_bacteria",
-            "label": "small-cell bacteria",
-            "node_type": "STATE",
-            "description": "Bacteria with very small cell size, including narrow widths."
-          },
-          {
-            "node_id": "oligotrophic_waters",
-            "label": "oligotrophic waters",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Low-nutrient aquatic environments with low organic matter concentrations."
-          },
-          {
-            "node_id": "reduced_genome_size",
-            "label": "reduced genome size",
-            "node_type": "QUALITY",
-            "description": "Streamlined small genome characteristic of oligotrophic lineages."
-          },
-          {
-            "node_id": "rod_complex",
+            "description": "The reported short dimension of Spirochaeta dissipatitropha ASpC2.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The rod complex is a variable multisubunit assembly, and no verified single complex term exactly represents this contextual node.",
-            "label": "Rod complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Elongasome directing organized circumferential peptidoglycan insertion that constrains cell width."
-          },
-          {
-            "node_id": "apbp_proteins",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This umbrella combines multiple class-A penicillin-binding proteins, so no one exact protein-family entity denotes the full group.",
-            "label": "class A penicillin-binding proteins",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "aPBPs mediating isotropic peptidoglycan insertion that enlarges the cell cylinder."
+            "grounding_notes": "This observation combines a numeric value, units and an isolate. A generic term for width cannot specify that measured result."
           }
         ],
         "edges": [
           {
-            "subject": "oligotrophic_environment",
-            "predicate": "regulates",
-            "object": "streamlining_selection",
-            "description": "Persistent oligotrophy selects for streamlined narrow cells.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/ismej.2014.60",
-                "snippet": "small cells and genomes",
-                "notes": "Supports oligotrophic regimes as drivers of cell-width reduction."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "streamlining_selection",
-            "predicate": "confers",
-            "object": "cell_width_very_small_trait",
-            "description": "Streamlining selection produces very narrow rods.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/ismej.2014.60",
-                "snippet": "small cells",
-                "notes": "Supports very narrow width as an outcome of streamlining selection."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
             "subject": "cell_width_very_small_trait",
             "predicate": "is a",
             "object": "cell_width_trait",
-            "description": "Very small cell width is a quantitative bin of the cell-width phenotype.",
+            "description": "This category is a narrower class of cell width.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "MreB-directed peptidoglycan synthesis",
-                "notes": "Supports very narrow width as a value within the regulated cell-width distribution."
+                "reference": "https://w3id.org/metpo/1000882",
+                "snippet": "shorter dimension when viewed on a plane",
+                "notes": "The direct parent is METPO:1000882. Its definition specifies the dimension to compare with the limits."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "high_surface_to_volume_ratio",
-            "predicate": "increases",
-            "object": "nutrient_uptake_efficiency",
-            "description": "High surface-to-volume ratio of narrow cells improves nutrient uptake efficiency.",
+            "subject": "widthtiny_short_dimension",
+            "predicate": "confers",
+            "object": "cell_width_very_small_trait",
+            "description": "The reported width of ASpC2 falls inside the category.",
             "evidence": [
               {
-                "reference": "DOI:10.31951/2658-3518-2024-a-4-795",
-                "notes": "Thanks to their high surface-to-volume ratio, small-cell bacteria absorb nutrients most efficiently."
+                "reference": "DOI:10.1099/ijs.0.65862-0",
+                "snippet": "helical in shape and 0.23",
+                "notes": "The short dimension lies below the shared endpoint at 0.5 \u00b5m. A value exactly at that boundary would need separate consideration."
               }
             ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "small_cell_bacteria",
-            "predicate": "adapted to",
-            "object": "oligotrophic_waters",
-            "description": "Small-cell bacteria with very narrow widths are adapted to oligotrophic waters.",
-            "evidence": [
-              {
-                "reference": "DOI:10.31951/2658-3518-2024-a-4-795",
-                "notes": "Especially important in oligotrophic water bodies with low organic matter concentrations."
-              }
-            ]
-          },
-          {
-            "subject": "reduced_genome_size",
-            "predicate": "associated with",
-            "object": "streamlining_selection",
-            "description": "Reduced genome size is associated with streamlining in oligotrophic lineages.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mmbr.00124-22",
-                "notes": "Many microbial cell lineages in nature share with oligotrophs the property of reduced genome size."
-              }
-            ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "rod_complex",
-            "predicate": "decreases",
-            "object": "cell_width_trait",
-            "description": "Rod-complex-mediated organized circumferential PG insertion reduces cell width (rod-shaped bacteria).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/msystems.01017-21",
-                "notes": "Rod complex-mediated organized circumferential insertion of PG strands reduces cell diameter; may generalize to rod-shaped bacteria."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "apbp_proteins",
-            "predicate": "increases",
-            "object": "cell_width_trait",
-            "description": "aPBP-mediated isotropic PG insertion enlarges the cell cylinder, increasing width.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/msystems.01017-21",
-                "notes": "aPBP-mediated isotropic insertion enlarges the cell cylinder; defines opposite regulation of width."
-              }
-            ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -198978,6 +198437,13 @@
         "curator": "codex",
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Spirochaeta dissipatitropha (NCBITaxon:324679; DOI:10.1099/ijs.0.65862-0). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T12:48:37Z",
+        "curator": "codex",
+        "action": "CLASSIFY_SPIROCHETE_WIDTH_SEPARATELY_FROM_LENGTH",
+        "changes": "Use the measured short dimension of ASpC2 to classify its width and remove the unsupported causal link to genome streamlining.",
         "llm_assisted": true
       }
     ]

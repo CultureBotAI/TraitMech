@@ -2,7 +2,7 @@ identifier: METPO:1000889
 label: cell width medium
 definition: A cell-width phenotype in which the shorter cell dimension lies approximately
   between 0.65 and 0.9 micrometers.
-definition_source: DOI:10.1146/annurev-cellbio-101011-155745
+definition_source: https://w3id.org/metpo/1000889
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,177 +13,72 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-cellbio-101011-155745
-  snippet: MreB-directed peptidoglycan synthesis
-  notes: Supports the MreB/Rod-complex set-point producing typical rod widths in the
-    0.65–0.9 μm range.
+- reference: https://w3id.org/metpo/1000889
+  snippet: cell width medium
+  notes: METPO records the width code W_0.65_0.9. The related synonym describes a
+    width between 0.65 and 0.9 µm. The complete width interval lies between the two
+    limits. The classification is independent of any ambiguity at 0.65 or 0.9 µm.
+- reference: DOI:10.1099/ijsem.0.006350
+  snippet: 0.7-0.8 µm wide
+  notes: The short rods of type strain LG-4 measured 0.7–0.8 µm across. Their length
+    was 1.0–1.2 µm.
 canonical_examples:
 - taxon_id: NCBITaxon:3073604
   taxon_label: Ruixingdingia sedimenti
   reference: DOI:10.1099/ijsem.0.006350
-  note: Ruixingdingia sedimenti LG-4T cells measured 0.7-0.8 micrometres wide, wholly
-    within the approximately 0.65-0.9-micrometre bin.
+  note: The short rods of type strain LG-4 measured 0.7–0.8 µm across. Their length
+    was 1.0–1.2 µm.
 causal_graphs:
 - graph_id: cell_width_medium_typical_rod
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a numerical cell-width bin. Its graph gives contextual
-    rod-system examples but is not a single protein-mediated mechanism for every organism
-    in the interval.
-  title: Medium cell-width typical rod
-  description: DOI-backed graph linking MreB-directed lateral wall synthesis under
-    standard growth conditions to typical rod radii (0.65–0.9 μm).
+  scope_notes: This graph classifies a measurement. The complete width interval lies
+    between the two limits. The classification is independent of any ambiguity at
+    0.65 or 0.9 µm. Membership in this interval does not establish an ordinary growth
+    condition or a characteristic wall synthesis rate.
+  title: A cell width of 0.7–0.8 µm in Ruixingdingia sedimenti
+  description: The short dimension of LG-4 is 0.7–0.8 µm. The category covers a width
+    between 0.65 and 0.9 µm.
   nodes:
   - node_id: cell_width_medium_trait
     label: cell width medium
     node_type: TRAIT
+    description: A cell-width phenotype in which the shorter cell dimension lies approximately
+      between 0.65 and 0.9 micrometers.
     grounding: METPO:1000889
-    description: Cell width approximately 0.65–0.9 μm.
   - node_id: cell_width_trait
     label: cell width
     node_type: TRAIT
+    description: A phenotype that inheres in a cell by virtue of its shorter dimension
+      when viewed on a plane.
     grounding: METPO:1000882
-    description: Regulated shorter cellular dimension.
-  - node_id: rod_complex_pg
-    label: Rod-complex peptidoglycan synthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: MreB-organized lateral peptidoglycan assembly.
-  - node_id: standard_growth_conditions
-    label: standard growth conditions
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Routine laboratory growth conditions producing typical bacterial
-      rod widths.
-  - node_id: roda_pbp2_complex
+  - node_id: widthmid_short_dimension
+    label: measured width of 0.7–0.8 µm
+    node_type: QUALITY
+    description: The reported short dimension of Ruixingdingia sedimenti LG-4.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: RodA and PBP2 are distinct proteins grouped as a complex; one
-      family identifier cannot represent both components.
-    label: RodA-PBP2 complex
-    node_type: GENE_OR_PROTEIN
-    description: Elongasome SEDS-bPBP synthase pair (RodA with PBP2) driving lateral
-      peptidoglycan synthesis.
-  - node_id: pg_polymerization_crosslinking
-    label: peptidoglycan polymerization and crosslinking
-    node_type: BIOLOGICAL_PROCESS
-    description: Glycan strand polymerization and peptide crosslinking during cell-wall
-      elongation.
-  - node_id: mrec_protein
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The contextual source supports the MreC label, but an exact semantic
-      family term was not verified in this review.
-    label: MreC
-    node_type: GENE_OR_PROTEIN
-    description: Membrane-associated Rod-complex protein that activates PBP2.
-  - node_id: pbp2_protein
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The contextual source supports the PBP2 label, but an exact semantic
-      family term was not verified in this review.
-    label: PBP2
-    node_type: GENE_OR_PROTEIN
-    description: Bifunctional class B penicillin-binding protein (transpeptidase)
-      of the elongasome.
-  - node_id: mred_protein
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The contextual source supports the MreD label, but an exact semantic
-      family term was not verified in this review.
-    label: MreD
-    node_type: GENE_OR_PROTEIN
-    description: Rod-complex membrane protein that modulates PBP2 activity in balance
-      with MreC.
-  - node_id: apbp_proteins
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This umbrella combines multiple class-A penicillin-binding proteins,
-      so no one exact protein-family entity denotes the full group.
-    label: class A penicillin-binding proteins (aPBPs)
-    node_type: GENE_OR_PROTEIN
-    description: Bifunctional glycosyltransferase/transpeptidase peptidoglycan synthases
-      that influence cell diameter.
+    grounding_notes: This observation combines a numeric value, units and an isolate.
+      A generic term for width cannot specify that measured result.
   edges:
-  - subject: standard_growth_conditions
-    predicate: enables
-    object: rod_complex_pg
-    description: Standard growth regimes support typical Rod-complex activity.
-    evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: MreB-directed peptidoglycan synthesis
-      notes: Supports MreB-organized PG synthesis under standard conditions.
-    predicate_id: RO:0002327
-  - subject: rod_complex_pg
-    predicate: confers
-    object: cell_width_medium_trait
-    description: Rod-complex PG synthesis sustains a typical rod radius.
-    evidence:
-    - reference: DOI:10.1038/nrmicro3088
-      snippet: rod-shape is maintained
-      notes: Supports lateral PG assembly as the producer of typical rod radius.
-    predicate_id: METPO:2007700
   - subject: cell_width_medium_trait
     predicate: is a
     object: cell_width_trait
-    description: Medium cell width is a quantitative bin of the cell-width phenotype.
+    description: This category is a narrower class of cell width.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: MreB-directed peptidoglycan synthesis
-      notes: Supports medium width as a value within the regulated cell-width distribution.
+    - reference: https://w3id.org/metpo/1000882
+      snippet: shorter dimension when viewed on a plane
+      notes: The direct parent is METPO:1000882. Its definition specifies the dimension
+        to compare with the limits.
     predicate_id: rdfs:subClassOf
-  - subject: roda_pbp2_complex
-    predicate: positively regulates
-    object: pg_polymerization_crosslinking
-    description: Structural opening of the RodA-PBP2 complex couples and activates
-      PG polymerization and crosslinking during elongation.
+  - subject: widthmid_short_dimension
+    predicate: confers
+    object: cell_width_medium_trait
+    description: The reported width of LG-4 falls inside the category.
     evidence:
-    - reference: DOI:10.1038/s41467-023-39037-9
-      notes: RodA-PBP2 undergoes dynamic exchange between closed and open states;
-        structural opening couples activation of polymerization and crosslinking and
-        is essential in vivo.
-    predicate_id: RO:0002213
-  - subject: pg_polymerization_crosslinking
-    predicate: has output
-    object: rod_complex_pg
-    description: Elongasome polymerization/crosslinking constitutes the Rod-complex
-      lateral peptidoglycan synthesis that sets rod radius.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-39037-9
-      notes: Activation of polymerization and crosslinking is the elongation activity
-        underlying Rod-complex lateral wall synthesis.
-    predicate_id: RO:0002234
-  - subject: mrec_protein
-    predicate: activates
-    object: pbp2_protein
-    description: MreC interacts with PBP2 and stimulates its peptidoglycan polymerization
-      and crosslinking activity.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1385
-      notes: MreC interacts with PBP2 and is thought to cause a structural change
-        in PBP2 and stimulate peptidoglycan polymerization and crosslinking.
-    predicate_id: RO:0002213
-  - subject: mred_protein
-    predicate: modulates activity of
-    object: pbp2_protein
-    description: MreD modulates PBP2 activity; the balance between MreC and MreD determines
-      PBP2 activity.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1385
-      notes: The balance between MreC and MreD determines the activity of PBP2 (curated
-        as modulatory).
-  - subject: pbp2_protein
-    predicate: enables
-    object: rod_complex_pg
-    description: Activated PBP2 transpeptidation supports Rod-complex lateral peptidoglycan
-      synthesis.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1385
-      notes: PBP2 activity drives peptidoglycan polymerization and crosslinking of
-        the Rod complex.
-    predicate_id: RO:0002327
-  - subject: apbp_proteins
-    predicate: regulates
-    object: cell_width_trait
-    description: Class A PBPs regulate cell diameter; loss of aPBPs yields shorter,
-      wider cells.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-41082-3
-      notes: aPBPs regulate cell diameter; strains lacking aPBPs were moderately but
-        significantly shorter and wider.
-    predicate_id: RO:0002211
+    - reference: DOI:10.1099/ijsem.0.006350
+      snippet: 1.0-1.2 µm long and 0.7-0.8 µm wide
+      notes: The complete width interval lies between the two limits. The classification
+        is independent of any ambiguity at 0.65 or 0.9 µm.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.922158+00:00'
   curator: seed_from_metpo
@@ -273,4 +168,10 @@ curation_history:
     canonical example(s): Ruixingdingia sedimenti (NCBITaxon:3073604; DOI:10.1099/ijsem.0.006350).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-17T12:48:37Z'
+  curator: codex
+  action: CLASSIFY_THE_COMPLETE_WIDTH_INTERVAL_OF_LG4
+  changes: Distinguish the reported width from the longer dimension. Use the complete
+    range from the species description and remove an assumption about growth rate.
   llm_assisted: true

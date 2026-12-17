@@ -2,7 +2,7 @@ identifier: METPO:1000888
 label: cell width small
 definition: A cell-width phenotype in which the shorter cell dimension lies approximately
   between 0.5 and 0.65 micrometers.
-definition_source: DOI:10.1146/annurev-cellbio-101011-155745
+definition_source: https://w3id.org/metpo/1000888
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,161 +13,73 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-cellbio-101011-155745
-  snippet: MreB-directed peptidoglycan synthesis
-  notes: Supports the MreB/Rod-complex set-point producing narrow rod widths in the
-    0.5–0.65 μm range.
+- reference: https://w3id.org/metpo/1000888
+  snippet: cell width small
+  notes: METPO records the width code W_0.5_0.65. The related synonym describes a
+    width between 0.5 and 0.65 µm. The reported width is inside the interval. Both
+    endpoints also occur in neighboring classes. A range starting at 0.5 µm needs
+    separate consideration.
+- reference: DOI:10.1099/ijs.0.02276-0
+  snippet: 0.6 microm wide and 1-2 microm long
+  notes: The species description reports a width of 0.6 µm for type strain K601. The
+    range of 1 to 2 µm refers to length.
 canonical_examples:
-- taxon_id: NCBITaxon:3028314
-  taxon_label: Oceanimonas pelagia
-  reference: DOI:10.1007/s10482-024-01948-y
-  note: Oceanimonas pelagia NTOU-MSR1T cells measured approximately 0.5-0.6 micrometres
-    wide, within the approximately 0.5-0.65-micrometre bin.
+- taxon_id: NCBITaxon:596154
+  taxon_label: Alicycliphilus denitrificans (strain DSM 14773 / CIP 107495 / K601)
+  reference: DOI:10.1099/ijs.0.02276-0
+  note: The species description reports a width of 0.6 µm for type strain K601. The
+    range of 1 to 2 µm refers to length.
 causal_graphs:
 - graph_id: cell_width_small_mreb_setpoint
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a numerical cell-width bin. Its graph illustrates possible
-    rod-system determinants but does not define a universal mechanism for the measured
-    interval.
-  title: Small cell-width MreB-Rod set-point
-  description: DOI-backed graph linking MreB-organized lateral wall synthesis to a
-    narrow rod radius set-point (0.5–0.65 μm).
+  scope_notes: This graph classifies a measurement. The reported width is inside the
+    interval. Both endpoints also occur in neighboring classes. A range starting at
+    0.5 µm needs separate consideration. The measurement does not identify a specific
+    molecular mechanism setting the width of all small cells.
+  title: A cell width of 0.6 µm in Alicycliphilus denitrificans
+  description: The short dimension of K601 is 0.6 µm. The category covers a width
+    between 0.5 and 0.65 µm.
   nodes:
   - node_id: cell_width_small_trait
     label: cell width small
     node_type: TRAIT
+    description: A cell-width phenotype in which the shorter cell dimension lies approximately
+      between 0.5 and 0.65 micrometers.
     grounding: METPO:1000888
-    description: Cell width approximately 0.5–0.65 μm.
   - node_id: cell_width_trait
     label: cell width
     node_type: TRAIT
+    description: A phenotype that inheres in a cell by virtue of its shorter dimension
+      when viewed on a plane.
     grounding: METPO:1000882
-    description: Regulated shorter cellular dimension.
-  - node_id: mreb_cytoskeleton
+  - node_id: widthsmall_short_dimension
+    label: measured width of 0.6 µm
+    node_type: QUALITY
+    description: The reported short dimension of Alicycliphilus denitrificans K601.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This contextual node denotes an assembled cytoskeletal structure,
-      not one exact MreB protein-family entity.
-    label: MreB cytoskeleton
-    node_type: GENE_OR_PROTEIN
-    description: Actin-like MreB filaments organizing lateral cell-wall synthesis.
-  - node_id: rod_complex_pg
-    label: Rod-complex peptidoglycan synthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: MreB-organized lateral peptidoglycan assembly.
-  - node_id: mrec_protein
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The contextual source supports the MreC label, but an exact semantic
-      family term was not verified in this review.
-    label: MreC
-    node_type: GENE_OR_PROTEIN
-    description: Periplasmic Rod-complex protein that favors the open, active PBP2
-      state.
-  - node_id: roda_pbp2_open
-    label: RodA-PBP2 open conformation
-    node_type: STATE
-    description: Activated open conformation of the SEDS-bPBP RodA-PBP2 synthase complex.
-  - node_id: pg_polymerization_crosslinking
-    label: peptidoglycan polymerization and crosslinking
-    node_type: BIOLOGICAL_PROCESS
-    description: Glycan strand polymerization and peptide crosslinking output of the
-      Rod complex.
-  - node_id: rod_diameter_control
-    label: rod width/diameter control
-    node_type: CAPACITY
-    description: Maintenance of a stable steady-state rod diameter (width set-point).
-  - node_id: pg_hydrolase_activity
-    label: peptidoglycan hydrolase activity
-    node_type: MOLECULAR_FUNCTION
-    description: Cell-wall hydrolase/autolysin activity that cleaves peptidoglycan.
-  - node_id: magnesium_ion
-    label: Mg2+
-    node_type: CHEMICAL
-    description: Magnesium ion, an environmental modifier of cell-wall hydrolase activity.
-    grounding: CHEBI:18420
+    grounding_notes: This observation combines a numeric value, units and an isolate.
+      A generic term for width cannot specify that measured result.
   edges:
-  - subject: mreb_cytoskeleton
-    predicate: enables
-    object: rod_complex_pg
-    description: MreB organizes lateral PG synthesis along the cylinder.
-    evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: MreB-directed peptidoglycan synthesis
-      notes: Supports MreB as the lateral PG organizer.
-    predicate_id: RO:0002327
-  - subject: rod_complex_pg
-    predicate: confers
-    object: cell_width_small_trait
-    description: Rod-complex PG synthesis maintains a narrow cylinder radius.
-    evidence:
-    - reference: DOI:10.1038/nrmicro3088
-      snippet: rod-shape is maintained
-      notes: Supports lateral PG assembly as the producer of the narrow rod radius.
-    predicate_id: METPO:2007700
   - subject: cell_width_small_trait
     predicate: is a
     object: cell_width_trait
-    description: Small cell width is a quantitative bin of the cell-width phenotype.
+    description: This category is a narrower class of cell width.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: MreB-directed peptidoglycan synthesis
-      notes: Supports small width as a value within the regulated cell-width distribution.
+    - reference: https://w3id.org/metpo/1000882
+      snippet: shorter dimension when viewed on a plane
+      notes: The direct parent is METPO:1000882. Its definition specifies the dimension
+        to compare with the limits.
     predicate_id: rdfs:subClassOf
-  - subject: mrec_protein
-    predicate: activates
-    object: roda_pbp2_open
-    description: MreC favors the open, active conformation of the RodA-PBP2 synthase.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-39037-9
-      notes: MreC favors the open, active PBP2 state; PBP2 suppressor alleles bypass
-        defective MreC and increase polymerization activity (conserved Rod complex).
-    predicate_id: RO:0002213
-  - subject: roda_pbp2_open
-    predicate: increases
-    object: pg_polymerization_crosslinking
-    description: The open RodA-PBP2 state couples activation of polymerization and
-      crosslinking.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-39037-9
-      notes: Structural opening couples activation of polymerization and crosslinking;
-        open-state mutants show stronger polymerization (conserved SEDS-bPBP systems).
-    predicate_id: RO:0002213
-  - subject: pg_polymerization_crosslinking
-    predicate: contributes to
-    object: rod_complex_pg
-    description: PG polymerization and crosslinking constitute the Rod-complex synthetic
-      output.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-39037-9
-      notes: Open-state activation links RodA-PBP2 conformation to peptidoglycan synthetic
-        output of the Rod complex.
-    predicate_id: RO:0002326
-  - subject: mreb_cytoskeleton
-    predicate: required for
-    object: rod_diameter_control
-    description: MreB is a key determinant of rod shape and steady-state diameter/width
-      control.
-    evidence:
-    - reference: DOI:10.1016/j.cell.2018.02.050
-      notes: MreB is a key determinant of rod shape and diameter; perturbing MreB
-        changes steady-state diameter and width control (broad, foundational).
-  - subject: rod_diameter_control
+  - subject: widthsmall_short_dimension
     predicate: confers
     object: cell_width_small_trait
-    description: Stable diameter control maintains the narrow rod radius set-point.
+    description: The reported width of K601 falls inside the category.
     evidence:
-    - reference: DOI:10.1016/j.cell.2018.02.050
-      notes: Width/diameter control governs the steady-state rod radius producing
-        the narrow width phenotype.
+    - reference: DOI:10.1099/ijs.0.02276-0
+      snippet: Cells were short rods, 0.6 microm wide
+      notes: The reported width is inside the interval. Both endpoints also occur
+        in neighboring classes. A range starting at 0.5 µm needs separate consideration.
     predicate_id: METPO:2007700
-  - subject: magnesium_ion
-    predicate: inhibits
-    object: pg_hydrolase_activity
-    description: Exogenous Mg2+ inhibits autolysins/cell-wall hydrolases.
-    evidence:
-    - reference: DOI:10.1038/s41598-021-04294-5
-      notes: Exogenous Mg2+ inhibits autolysins/CW hydrolases and compensates increased
-        DL-endopeptidase activity (clearest environmental modifier edge).
-    predicate_id: RO:0002212
 curation_history:
 - timestamp: '2026-05-05T01:35:46.921682+00:00'
   curator: seed_from_metpo
@@ -257,4 +169,11 @@ curation_history:
     canonical example(s): Oceanimonas pelagia (NCBITaxon:3028314; DOI:10.1007/s10482-024-01948-y).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-17T12:48:37Z'
+  curator: codex
+  action: RESOLVE_THE_BOUNDARY_OF_SMALL_CELL_WIDTH
+  changes: Place the earlier measurement at the shared endpoint on the parent. Cite
+    a direct measurement of K601 inside the interval. Remove a general claim about
+    the molecular origin of small widths.
   llm_assisted: true
