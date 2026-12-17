@@ -10,8 +10,7 @@ parent_traits:
 - METPO:1000059
 evidence:
 - reference: DOI:10.1093/femsec/fiaa240
-  snippet: Organisms are often categorized as generalists or specialists, corresponding
-    to broad or narrow niche requirements
+  snippet: generalists or specialists, corresponding to broad or narrow niche requirements
   notes: Bell and Bell frame specialists as organisms with narrow niche requirements,
     contrasting them with bacterial generalists.
 - reference: DOI:10.1038/s41559-023-02027-7
@@ -33,26 +32,167 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (specialist-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-17T03:17:11Z'
+  curator: codex
+  action: SEPARATE_FRUCTOSE_USE_FROM_NICHE_BREADTH
+  changes: Identify the role of ZrFsy1 at low fructose availability, distinguish parallel
+    uptake routes, and compare isolate 34863 with the survey distribution. Keep the
+    reasons for growth failures open.
+  llm_assisted: true
 discussions:
 - discussion_id: specialist-causal-graph-source-gap
-  prompt: Add primary literature evidence for genome reduction, narrow substrate-transport
-    specificity, or strict host/habitat adaptation in a cited exemplar taxon before
-    constructing causal_graphs.
+  prompt: Which steps limit growth on the other carbon sources in isolate 34863?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries two high-level ecological classification snippets
-    (DOI:10.1093/femsec/fiaa240; DOI:10.1038/s41559-023-02027-7) contrasting niche
-    breadth in generalists vs specialists without molecular mechanism quotes or a
-    canonical example.
+  - causal_graphs#fructose_use_within_a_narrow_carbon_profile
+  rationale: The uptake and growth studies help explain how this species uses fructose.
+    The survey measures the breadth of carbon use. The data leave open whether other
+    substrates fail because of transport, metabolism, regulation or the conditions
+    and duration of the assay.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
   - reference: DOI:10.1093/femsec/fiaa240
     supports: PARTIAL
-    snippet: Organisms are often categorized as generalists or specialists, corresponding
-      to broad or narrow niche requirements
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    snippet: broad or narrow niche requirements
+    explanation: The ecological definition covers more than nutrition. The yeast comparison
+      quantifies one resource axis.
+canonical_examples:
+- taxon_id: NCBITaxon:4956
+  taxon_label: Zygosaccharomyces rouxii
+  reference: DOI:10.1126/science.adj4503
+  note: Figure 3 and data S3. Isolate 34863 grew on fructose, glucose and mannose
+    in the carbon panel. Both versions of the classification table place this isolate
+    among carbon specialists and in the standard nitrogen group (DOI:10.25452/figshare.plus.22806455.v2).
+    The three carbon sources describe this assay, not an absolute limit on growth.
+causal_graphs:
+- graph_id: fructose_use_within_a_narrow_carbon_profile
+  title: How fructose uptake supports one part of a narrow diet
+  description: A transporter helps Zygosaccharomyces rouxii grow when fructose is
+    scarce. Tests with many carbon sources establish how narrow the observed diet
+    is. The transporter explains a positive growth response, leaving the failures
+    on other substrates unexplained.
+  scope_status: MECHANISTIC
+  scope_notes: The mechanism concerns a retained nutritional capability. The part-of
+    relation locates growth on fructose within a larger profile. The final association
+    describes a comparison within a yeast survey. No edge attributes the loss of other
+    carbon uses to ZrFsy1 or identifies UL4, S1 or CBS 732 with survey isolate 34863.
+    The panel does not assess host range or habitat restriction.
+  nodes:
+  - node_id: breadthspec_fsy
+    label: ZrFsy1
+    node_type: GENE_OR_PROTEIN
+    description: A fructose and proton symporter that can support uptake when fructose
+      is scarce.
+    protein_examples:
+    - uniprot_id: UniProtKB:C5DSI4
+      protein_label: ZYRO0C00374p
+      taxon_id: NCBITaxon:4956
+      taxon_label: Zygosaccharomyces rouxii
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 81
+      sequence_version: 1
+      proteome_id: UP000008536
+      role: Fructose transporter in the CBS 732 reference proteome. The published
+        locus and all 564 residues of CAR26745.1 match this entry. The native growth
+        comparison used UL4 and S1. The survey identifies its isolate as 34863.
+      evidence:
+      - reference: DOI:10.1371/journal.pone.0068165
+        snippet: The ZYRO0C00374g ORF
+        notes: The authors named the gene ZrFSY1 and give Gene ID 8202866. The sequence
+          comparison in the article lists CAR26745.1. The database entry carries the
+          submitted locus name.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The name identifies the product of ZrFSY1. The broader sugar
+      transporter family includes proteins with different substrates and modes of
+      transport.
+  - node_id: breadthspec_transport
+    label: fructose transmembrane transport
+    node_type: BIOLOGICAL_PROCESS
+    description: Fructose enters a cell through the plasma membrane. Other transporters
+      also take up this sugar.
+    grounding: GO:0015755
+  - node_id: breadthspec_growth
+    label: growth on fructose
+    node_type: BIOLOGICAL_PROCESS
+    description: Yeast cells grow with fructose as the carbon source. The importance
+      of a particular uptake system depends on sugar availability.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A positive growth response requires more than transport alone.
+      The observation specifies fructose as the carbon source.
+  - node_id: breadthspec_profile
+    label: growth on a limited set of carbon sources
+    node_type: STATE
+    description: The same isolate grows on some carbon sources and fails to grow on
+      most others under a shared set of test conditions.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The profile depends on the comparison panel and includes both
+      positive and negative observations. It is distinct from a molecular preference
+      for fructose.
+  - node_id: breadthspec_trait
+    label: specialist
+    node_type: TRAIT
+    description: An organism uses a comparatively narrow range of resources. This
+      example concerns carbon sources.
+    grounding: traitmech:000177
+  edges:
+  - subject: breadthspec_fsy
+    predicate: participates in
+    object: breadthspec_transport
+    description: ZrFsy1 transports fructose. Measurements in a yeast lacking its usual
+      hexose transporters separate this activity from other routes.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0068165
+      snippet: high-affinity low-capacity fructose transporter
+      notes: Results on uptake of labeled fructose in Saccharomyces cerevisiae expressing
+        ZrFSY1. This experiment measures transport.
+    - reference: DOI:10.1099/mic.0.044446-0
+      snippet: ZrFfz2 is a facilitator transporting glucose and fructose
+      notes: The authors tested two other Z. rouxii transporters separately. Neither
+        the broad activity of ZrFfz2 nor the fructose preference of ZrFfz1 establishes
+        a niche classification.
+    predicate_id: biolink:participates_in
+  - subject: breadthspec_transport
+    predicate: contributes to
+    object: breadthspec_growth
+    description: Fructose uptake supports growth. The contribution of ZrFsy1 was clearest
+      when little fructose was present.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0068165
+      snippet: absence of ZrFSY1 reduced the growth rate
+      notes: Figures 8 and 9 compare Z. rouxii UL4 and S1. The authors observed the
+        difference at low fructose concentrations. They also report growth at higher
+        concentrations without this transporter.
+    predicate_id: RO:0002326
+  - subject: breadthspec_growth
+    predicate: part of
+    object: breadthspec_profile
+    description: Fructose use is one positive part of the observed profile. The limited
+      range depends on the responses to the other carbon sources.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0068165
+      snippet: preference for fructose and glucose
+      notes: The discussion describes available sugars for CBS 732, including a lack
+        of growth on maltose or glycerol and slow growth on some polyols. Growth can
+        depend on the observation period.
+    - reference: DOI:10.1126/science.adj4503
+      snippet: 18 carbon sources
+      notes: Results and data S3. In the independent survey, fructose, glucose and
+        mannose are the three positive carbon entries for 34863. The same row has
+        no growth signal for maltose or glycerol. The native transporter comparison
+        did not survey this panel.
+    predicate_id: biolink:part_of
+  - subject: breadthspec_profile
+    predicate: associated with
+    object: breadthspec_trait
+    description: The authors classified a strain as a carbon specialist when its observed
+      breadth fell significantly below the expectation from randomized growth profiles.
+    evidence:
+    - reference: DOI:10.1126/science.adj4503
+      snippet: specialists had a significantly smaller carbon niche breadth
+      notes: Figure 3A and data S3. The authors randomized a matrix of growth calls.
+        The class of 34863 is unchanged in the revised table. A small count alone
+        has no fixed meaning outside this comparison.
+    predicate_id: biolink:associated_with

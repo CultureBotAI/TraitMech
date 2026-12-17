@@ -13549,7 +13549,7 @@ window.searchData = [
  },
  {
   "discussion_id": "generalist-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for metabolic versatility, regulatory network plasticity, and broad resource-utilization pathways in a cited exemplar taxon before constructing causal_graphs.",
+  "prompt": "Which other metabolic steps and regulatory responses account for the range of carbon sources used by isolate 34659?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13557,9 +13557,9 @@ window.searchData = [
   "source_id": "METPO:1005040",
   "source_file": "generalist.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#xylose_use_within_a_broad_carbon_profile"
   ],
-  "rationale": "The current record carries two high-level ecological classification snippets (DOI:10.1093/femsec/fiaa240; DOI:10.1038/s41559-023-02027-7) contrasting niche breadth in generalists vs specialists without molecular mechanism quotes or a canonical example.",
+  "rationale": "The transport and metabolism studies explain how cells of this species can use xylose. The survey supplies the broader growth phenotype. It leaves the contributions of individual pathways in this isolate and their effect on habitat breadth open.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -13989,7 +13989,7 @@ window.searchData = [
  },
  {
   "discussion_id": "specialist-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for genome reduction, narrow substrate-transport specificity, or strict host/habitat adaptation in a cited exemplar taxon before constructing causal_graphs.",
+  "prompt": "Which steps limit growth on the other carbon sources in isolate 34863?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13997,9 +13997,9 @@ window.searchData = [
   "source_id": "traitmech:000177",
   "source_file": "specialist.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#fructose_use_within_a_narrow_carbon_profile"
   ],
-  "rationale": "The current record carries two high-level ecological classification snippets (DOI:10.1093/femsec/fiaa240; DOI:10.1038/s41559-023-02027-7) contrasting niche breadth in generalists vs specialists without molecular mechanism quotes or a canonical example.",
+  "rationale": "The uptake and growth studies help explain how this species uses fructose. The survey measures the breadth of carbon use. The data leave open whether other substrates fail because of transport, metabolism, regulation or the conditions and duration of the assay.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
