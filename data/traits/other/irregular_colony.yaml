@@ -24,38 +24,170 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (irregular-colony-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T23:56:02Z'
+  curator: codex
+  action: RELATE_FLO11_TO_LOBED_COLONY_OUTLINE
+  changes: The upper-left colony in Figure 1A has broad uneven lobes. At the printed
+    scale, the edge lacks obvious fine branching projections. Its matched deletion
+    colony in Figure 1B is rounder. These observations support an irregular outline
+    in the first image under the TraitMech definition. The two boundary measurements
+    distinguish more irregular from less irregular outlines. They do not decide whether
+    a particular projection is broad or root-like. That distinction requires the image.
+    The study leaves the relative contributions of adhesion, local nutrient availability
+    and growth unresolved.
+  llm_assisted: true
 definition_source: DOI:10.7759/cureus.374
 evidence:
+- reference: https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf
+  snippet: form, elevation, and margin
+  notes: Figures 1 and 2 distinguish the overall form in plan view from side profile
+    and local margin.
 - reference: DOI:10.7759/cureus.374
-  snippet: Colony morphology is one among the various characters of bacteria, which
-    is also unique to a particular genus of bacteria that could be instrumental in
-    preliminary identification. Size (measured in millimetres - pinpoint (≤ 1 mm),
-    small (2-3 mm), medium (4-5 mm), and large (> 5 mm) colonies), shape (circular,
-    irregular, rhomboid, umbonate, umbonate, filamentous, or rhizoid)
-  notes: Kandi lists irregular as a bacterial colony shape value distinct from circular,
-    filamentous, and rhizoid forms.
+  snippet: shape (circular, irregular
+  notes: The authors list more than one overall shape and discuss size separately.
+    Their bacterial terminology does not establish a yeast mechanism.
+- reference: http://purl.obolibrary.org/obo/OMP_0000167
+  snippet: growth without a defined shape or size
+  notes: The OMP wording is broader than the local definition. Here the assessment
+    concerns overall outline and excludes a rhizoid pattern.
 discussions:
 - discussion_id: irregular-colony-causal-graph-source-gap
-  prompt: Add primary literature evidence for asymmetric edge expansion, nutrient-diffusion
-    limitation, or extracellular matrix determinants of irregular colony outline before
-    constructing causal_graphs.
+  prompt: How do local growth and nutrient availability contribute to the broad lobes
+    in this example?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries a single general colony-morphology overview
-    snippet (DOI:10.7759/cureus.374) without specific genetic or biophysical morphogenesis
-    quotes.
+  - causal_graphs#yeast_colony_irregcol
+  rationale: The authors measured variation around the circumference and proposed
+    a role for constrained expansion. The geometry cannot identify a local nutrient
+    gradient, and departures from a circle can occur in several colony forms.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: DOI:10.7759/cureus.374
-    supports: PARTIAL
-    snippet: Colony morphology is one among the various characters of bacteria, which
-      is also unique to a particular genus of bacteria that could be instrumental
-      in preliminary identification. Size (measured in millimetres - pinpoint (≤ 1
-      mm), small (2-3 mm), medium (4-5 mm), and large (> 5 mm) colonies), shape (circular,
-      irregular, rhomboid, umbonate, umbonate, filamentous, or rhizoid)
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+  - reference: DOI:10.1371/journal.pcbi.1003979
+    snippet: colony shape irregularity
+    notes: The yeast study quantifies continuous variation. Its use of a physical
+      model leaves the process connecting Flo11 to the measured geometry open to further
+      testing.
+canonical_examples:
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.1371/journal.pcbi.1003979
+  note: The upper-left TBR1 colony in Figure 1A shows broad uneven projections. Thin
+    branching projections are not apparent at this scale. This example does not classify
+    every TBR1 colony.
+causal_graphs:
+- graph_id: yeast_colony_irregcol
+  title: Lobed colony formation in a yeast adhesin comparison
+  description: Functional FLO11 favored greater variation in colony radius. Broad
+    lobes in the illustrated colony give it an irregular outline.
+  scope_status: MECHANISTIC
+  scope_notes: Chen et al. compared otherwise isogenic TBR1 and TBR5 colonies of Saccharomyces
+    cerevisiae in the Σ1278b background. The lobes of one colony support a qualitative
+    call at the printed scale. A departure from circularity alone cannot distinguish
+    this category from a rhizoid or filamentous form. The upper-left pair in Figure
+    1A–B was imaged at about day 20. The plotted time series in Figure 1D and Supplementary
+    Figure S5B concern continuous measurements of shape. Neither supplies a categorical
+    threshold.
+  nodes:
+  - node_id: irregcol_adhesin
+    label: Flo11 cell-surface protein
+    node_type: GENE_OR_PROTEIN
+    description: A yeast adhesin whose contribution to colony form depends on growth
+      conditions.
+    gene_symbols:
+    - FLO11
+    - MUC1
+    protein_examples:
+    - uniprot_id: UniProtKB:P08640
+      protein_label: Flocculation protein FLO11
+      gene_symbol: FLO11
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-13'
+      entry_version: 188
+      sequence_version: 2
+      role: S288c reference for the adhesin. In diploids derived from this background
+        with functional FLO8, loss of FLO11 suppressed peripheral filamentation. The
+        separate colony outline comparison involved haploid Σ1278b derivatives. P08640
+        does not establish the TBR1 sequence.
+      evidence:
+      - reference: DOI:10.1111/j.1365-2958.2007.06014.x
+        snippet: both copies of FLO11
+        notes: Results and Figure 1B. The authors compared the filamentous fringe
+          of diploid S288c derivatives after the restoration of FLO8. Panel A is a
+          separate washing assay.
+      - reference: DOI:10.1111/j.1365-2958.2007.06014.x
+        snippet: YIR019c
+        notes: Table 2 identifies the deleted locus in the BY4743 background. The
+          S288c UniProt record links this locus to the Flo11 protein.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR018789 describes a domain within the protein. Its
+      domain signatures do not identify the entire adhesin. The S288c protein is supplied
+      as an example.
+  - node_id: irregcol_boundary
+    label: variation in radius around the colony
+    node_type: QUALITY
+    description: Variation in distance from the colony centroid to the edge across
+      angles. Area and surface wrinkles are separate features.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The study measures fluctuations of the colony radius relative
+      to its mean. Generic size terms omit the angular component.
+  - node_id: irregcol_lobes
+    label: broad uneven lobes at the colony edge
+    node_type: QUALITY
+    description: An image-level interpretation of the broad projections in the upper-left
+      TBR1 colony of Figure 1A.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This description specifies visible broad lobes. It does not assign
+      a local margin class or infer a microscopic cell arrangement.
+  - node_id: irregcol_form
+    label: irregular colony
+    node_type: TRAIT
+    description: A colony shape that has an irregular (non-round, non-rhizoid) outline.
+    grounding: METPO:1007065
+  edges:
+  - subject: irregcol_adhesin
+    predicate: contributes to
+    object: irregcol_boundary
+    description: A matched comparison supports increased radial variation when FLO11
+      is intact. Its magnitude depends on the experimental context.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: otherwise isogenic flo11Δ cells
+      notes: Methods and Discussion. The authors compare TBR1 with TBR5. No purified
+        adhesin or allele substitution was tested in the outline assay.
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: more pronounced colony rim fluctuations
+      notes: Figure 1D and Figure S5B. Two measures of irregularity agree on the direction
+        of the comparison. The separation varies across conditions.
+    predicate_id: RO:0002326
+  - subject: irregcol_boundary
+    predicate: associated with
+    object: irregcol_lobes
+    description: The boundary profile varies across angles in a lobed colony. The
+      image distinguishes these broad protrusions from finer surface features.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: boundary fluctuation (BF)
+      notes: Results and Figure S5A. The authors extract a radial profile from the
+        segmented outline. The images illustrate that broad lobes contribute to this
+        statistic.
+    predicate_id: biolink:associated_with
+  - subject: irregcol_lobes
+    predicate: contributes to
+    object: irregcol_form
+    description: The broad lobes interrupt the round outline without visible root-like
+      branches in the upper-left example in Figure 1A.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: irregularity at the rim
+      notes: Figure 1A and Results. The plotted differences describe continuous variation.
+        The qualitative comparison uses the matched images.
+    - reference: http://purl.obolibrary.org/obo/OMP_0000168
+      snippet: growth of thin, branching projections
+      notes: The rhizoid entry supplies a comparison criterion. No such pattern is
+        apparent at the printed scale.
+    predicate_id: RO:0002326

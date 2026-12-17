@@ -29,39 +29,164 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (circular-colony-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T23:56:02Z'
+  curator: codex
+  action: DESCRIBE_ROUND_OUTLINE_IN_FLO11_DELETION
+  changes: The upper-left colony in Figure 1B has a regular round outline at the scale
+    of the photograph. Its counterpart in panel A has conspicuous broad lobes. The
+    assignment of the deletion colony to the round category is a reading of that particular
+    image. The radial profiles in Figure S5 show how small fluctuations in the distance
+    to the edge can accompany a round outline. The comparison cannot establish how
+    often this category occurs in every condition. An entire margin and a convex elevation
+    are separate observations.
+  llm_assisted: true
 definition_source: https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf
 evidence:
 - reference: https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf
-  snippet: Describe the form, elevation, and margin as indicated in Fig. 1. Also indicate
-    whether the colonies are smooth (shiny glistening surface), rough (dull, bumpy,
-    granular, or matte surface), or mucoid (slimy or gummy appearance).
-  notes: Breakwell et al. describe colony form as an observed macroscopic feature
-    separate from elevation and margin; circular colony specializes that form axis.
+  snippet: form, elevation, and margin
+  notes: Figures 1 and 2 distinguish the overall form in plan view from side profile
+    and local margin.
+- reference: DOI:10.7759/cureus.374
+  snippet: shape (circular, irregular
+  notes: The authors list more than one overall shape and discuss size separately.
+    Their bacterial terminology does not establish a yeast mechanism.
 - reference: https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf
-  snippet: Colonies are smooth and are circular in form with an entire margin.
-  notes: The ASM example records circular form separately from entire margin and convex
-    elevation, supporting circular as a colony outline state rather than a margin
-    or elevation descriptor.
+  snippet: circular in form with an entire margin
+  notes: Figure 2. The caption records circular form and margin separately for the
+    example of Sinorhizobium meliloti.
 discussions:
 - discussion_id: circular-colony-causal-graph-source-gap
-  prompt: Add primary literature evidence for the cellular growth, surface-motility,
-    and extracellular-matrix determinants of circular colony morphology before constructing
-    causal_graphs.
+  prompt: How broadly does the round outline of the illustrated deletion colony recur?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries descriptive ASM colony-morphology protocol
-    snippets defining macroscopic circular colony form without genetic, regulatory,
-    or biophysical mechanism quotes.
+  - causal_graphs#yeast_colony_roundcol
+  rationale: The study reports changes in circularity rather than counts of categorical
+    forms. Scoring individual outlines at comparable ages would establish how often
+    a nearly uniform radius corresponds to the round category. The experiment does
+    not isolate matrix or surface motility effects.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf
-    supports: PARTIAL
-    snippet: Describe the form, elevation, and margin as indicated in Fig. 1. Also
-      indicate whether the colonies are smooth (shiny glistening surface), rough (dull,
-      bumpy, granular, or matte surface), or mucoid (slimy or gummy appearance).
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+  - reference: DOI:10.1371/journal.pcbi.1003979
+    snippet: colony shape irregularity
+    notes: The yeast study quantifies continuous variation. Its use of a physical
+      model leaves the process connecting Flo11 to the measured geometry open to further
+      testing.
+canonical_examples:
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.1371/journal.pcbi.1003979
+  note: The upper-left TBR5 colony in Figure 1B has a regular round outline at the
+    scale shown. It is a deletion strain. Neither an exact geometric circle nor an
+    entire margin is required.
+causal_graphs:
+- graph_id: yeast_colony_roundcol
+  title: A round yeast colony in a FLO11 deletion comparison
+  description: In the matched colony pair, the deletion strain had smaller fluctuations
+    in radius and a visibly round outline.
+  scope_status: MECHANISTIC
+  scope_notes: Chen et al. compared otherwise isogenic TBR1 and TBR5 colonies of Saccharomyces
+    cerevisiae in the Σ1278b background. The round scoring of one printed image is
+    a curator interpretation. The experiment supports a contribution from loss of
+    Flo11 in this setting. Other routes to a round colony are possible. The upper-left
+    pair in Figure 1A–B was imaged at about day 20. The plotted time series in Figure
+    1D and Supplementary Figure S5B concern continuous measurements of shape. Neither
+    supplies a categorical threshold.
+  nodes:
+  - node_id: roundcol_deletion
+    label: loss of FLO11 in TBR5
+    node_type: GENETIC_ELEMENT
+    description: The comparison strain carries a deletion of the adhesin gene.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The specific deletion is a change in the experimental strain.
+      A reference protein accession would identify its intact product.
+  - node_id: roundcol_adhesin
+    label: Flo11 cell-surface protein
+    node_type: GENE_OR_PROTEIN
+    description: A yeast adhesin whose contribution to colony form depends on growth
+      conditions.
+    gene_symbols:
+    - FLO11
+    - MUC1
+    protein_examples:
+    - uniprot_id: UniProtKB:P08640
+      protein_label: Flocculation protein FLO11
+      gene_symbol: FLO11
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-13'
+      entry_version: 188
+      sequence_version: 2
+      role: S288c reference for the adhesin. In diploids derived from this background
+        with functional FLO8, loss of FLO11 suppressed peripheral filamentation. The
+        separate colony outline comparison involved haploid Σ1278b derivatives. P08640
+        does not establish the TBR1 sequence.
+      evidence:
+      - reference: DOI:10.1111/j.1365-2958.2007.06014.x
+        snippet: both copies of FLO11
+        notes: Results and Figure 1B. The authors compared the filamentous fringe
+          of diploid S288c derivatives after the restoration of FLO8. Panel A is a
+          separate washing assay.
+      - reference: DOI:10.1111/j.1365-2958.2007.06014.x
+        snippet: YIR019c
+        notes: Table 2 identifies the deleted locus in the BY4743 background. The
+          S288c UniProt record links this locus to the Flo11 protein.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR018789 describes a domain within the protein. Its
+      domain signatures do not identify the entire adhesin. The S288c protein is supplied
+      as an example.
+  - node_id: roundcol_boundary
+    label: variation in radius around the colony
+    node_type: QUALITY
+    description: Variation in distance from the colony centroid to the edge across
+      angles. Area and surface wrinkles are separate features.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The study measures fluctuations of the colony radius relative
+      to its mean. Generic size terms omit the angular component.
+  - node_id: roundcol_form
+    label: circular colony
+    node_type: TRAIT
+    description: A colony shape that has a regular round outline.
+    grounding: METPO:1007064
+  edges:
+  - subject: roundcol_deletion
+    predicate: inhibits
+    object: roundcol_adhesin
+    description: Deletion removes the coding sequence for Flo11 in the comparison
+      strain. Protein abundance was not quantified.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: otherwise isogenic flo11Δ cells
+      notes: Methods and Discussion. The authors compare TBR1 with TBR5. No purified
+        adhesin or allele substitution was tested in the outline assay.
+    predicate_id: RO:0002212
+  - subject: roundcol_adhesin
+    predicate: contributes to
+    object: roundcol_boundary
+    description: Functional FLO11 increased fluctuations of the colony rim relative
+      to the deletion. Loss of this contribution favors a more uniform radius in the
+      illustrated contrast.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: more pronounced colony rim fluctuations
+      notes: Figure 1D and Figure S5B. Two measures of irregularity agree on the direction
+        of the comparison. The separation varies across conditions.
+    predicate_id: RO:0002326
+  - subject: roundcol_boundary
+    predicate: associated with
+    object: roundcol_form
+    description: Small radial variation accompanies the round outline of the upper-left
+      deletion colony in Figure 1B. Classification is based on the image and the definition
+      of round form.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: more circular, with smoother edges
+      notes: Results, Figure 1B and Figure S5A. The authors report relative circularity.
+        The image supplies the additional qualitative comparison.
+    - reference: http://purl.obolibrary.org/obo/OMP_0000166
+      snippet: growth in a round shape
+      notes: The criterion refers to the whole outline as viewed from above.
+    predicate_id: biolink:associated_with

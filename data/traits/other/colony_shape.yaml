@@ -26,39 +26,175 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (colony-shape-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
+- timestamp: '2026-12-16T23:56:02Z'
+  curator: codex
+  action: CONNECT_FLO11_TO_YEAST_COLONY_OUTLINE
+  changes: In yeast, a colony can cover more area without its boundary becoming less
+    circular. The authors measured both properties and found a difference in the fluctuating
+    radius of colonies with functional FLO11. This result supports an effect on shape
+    beyond a change in size. The authors proposed that adhesion favors lateral expansion.
+    Their model explains how variations in local growth could then change the outline.
+    The comparison does not isolate that mechanical step. The graph retains a direct
+    link from Flo11 to the change in outline alongside the model.
+  llm_assisted: true
 definition_source: https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf
 evidence:
 - reference: https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf
-  snippet: Describe the form, elevation, and margin as indicated in Fig. 1. Also indicate
-    whether the colonies are smooth (shiny glistening surface), rough (dull, bumpy,
-    granular, or matte surface), or mucoid (slimy or gummy appearance).
-  notes: Breakwell et al. describe colony form as one of the primary macroscopic morphology
-    descriptors recorded for well-separated colonies on solid medium.
-- reference: https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf
-  snippet: FIG. 1. Diagram illustrating the various forms, elevations, and margins
-    of bacterial colonies (3).
-  notes: The ASM protocol separates colony forms from elevations and margins, supporting
-    this record as the colony-outline component of colony morphology.
+  snippet: form, elevation, and margin
+  notes: Figures 1 and 2 distinguish the overall form in plan view from side profile
+    and local margin.
+- reference: DOI:10.7759/cureus.374
+  snippet: shape (circular, irregular
+  notes: The authors list more than one overall shape and discuss size separately.
+    Their bacterial terminology does not establish a yeast mechanism.
+- reference: http://purl.obolibrary.org/obo/OMP_0000103
+  snippet: basic shape or form of a colony
+  notes: The OMP class distinguishes the colony outline within the broader morphology
+    phenotype.
 discussions:
 - discussion_id: colony-shape-causal-graph-source-gap
-  prompt: Add primary literature evidence for the biophysical and genetic determinants
-    of macroscopic colony outline before constructing causal_graphs on this grouping
-    class.
+  prompt: Does preferential surface growth explain how Flo11 changes the colony boundary?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries descriptive ASM protocol snippets illustrating
-    colony form diagrams without molecular, regulatory, or biomechanical mechanism
-    quotes.
+  - causal_graphs#yeast_colony_outline
+  rationale: The deletion comparison links FLO11 to the outline. The model assumes
+    a change in the balance of surface and vertical growth. Direct observation of
+    local growth in three dimensions would help distinguish that explanation from
+    other effects of adhesion.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
-  - reference: https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf
-    supports: PARTIAL
-    snippet: Describe the form, elevation, and margin as indicated in Fig. 1. Also
-      indicate whether the colonies are smooth (shiny glistening surface), rough (dull,
-      bumpy, granular, or matte surface), or mucoid (slimy or gummy appearance).
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+  - reference: DOI:10.1371/journal.pcbi.1003979
+    snippet: colony shape irregularity
+    notes: The yeast study quantifies continuous variation. Its use of a physical
+      model leaves the process connecting Flo11 to the measured geometry open to further
+      testing.
+canonical_examples:
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.1371/journal.pcbi.1003979
+  note: TBR1 and TBR5 differ in the extent to which their colony boundaries depart
+    from a circle. The time series measure overall form and area separately.
+causal_graphs:
+- graph_id: yeast_colony_outline
+  title: Flo11 and the outline of expanding yeast colonies
+  description: Colonies with functional FLO11 developed larger variations in radius
+    than a matched deletion strain. Preferential spread along the surface is a proposed
+    explanation.
+  scope_status: MECHANISTIC
+  scope_notes: Chen et al. compared otherwise isogenic TBR1 and TBR5 colonies of Saccharomyces
+    cerevisiae in the Σ1278b background. This graph distinguishes a measured contribution
+    to shape from a modeled link between adhesion and lateral spread. It does not
+    specify how every colony acquires its outline. The upper-left pair in Figure 1A–B
+    was imaged at about day 20. The plotted time series in Figure 1D and Supplementary
+    Figure S5B concern continuous measurements of shape. Neither supplies a categorical
+    threshold.
+  nodes:
+  - node_id: outline_adhesin
+    label: Flo11 cell-surface protein
+    node_type: GENE_OR_PROTEIN
+    description: A yeast adhesin whose contribution to colony form depends on growth
+      conditions.
+    gene_symbols:
+    - FLO11
+    - MUC1
+    protein_examples:
+    - uniprot_id: UniProtKB:P08640
+      protein_label: Flocculation protein FLO11
+      gene_symbol: FLO11
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-13'
+      entry_version: 188
+      sequence_version: 2
+      role: S288c reference for the adhesin. In diploids derived from this background
+        with functional FLO8, loss of FLO11 suppressed peripheral filamentation. The
+        separate colony outline comparison involved haploid Σ1278b derivatives. P08640
+        does not establish the TBR1 sequence.
+      evidence:
+      - reference: DOI:10.1111/j.1365-2958.2007.06014.x
+        snippet: both copies of FLO11
+        notes: Results and Figure 1B. The authors compared the filamentous fringe
+          of diploid S288c derivatives after the restoration of FLO8. Panel A is a
+          separate washing assay.
+      - reference: DOI:10.1111/j.1365-2958.2007.06014.x
+        snippet: YIR019c
+        notes: Table 2 identifies the deleted locus in the BY4743 background. The
+          S288c UniProt record links this locus to the Flo11 protein.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR018789 describes a domain within the protein. Its
+      domain signatures do not identify the entire adhesin. The S288c protein is supplied
+      as an example.
+  - node_id: outline_spread
+    label: expansion along the substrate
+    node_type: BIOLOGICAL_PROCESS
+    description: The authors propose that cells retained near the substrate spread
+      more laterally as the colony grows.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is a spatial constraint on growth in a model. Generic cell
+      adhesion or population growth does not specify that constraint.
+  - node_id: outline_boundary
+    label: variation in radius around the colony
+    node_type: QUALITY
+    description: Variation in distance from the colony centroid to the edge across
+      angles. Area and surface wrinkles are separate features.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The study measures fluctuations of the colony radius relative
+      to its mean. Generic size terms omit the angular component.
+  - node_id: outline_form
+    label: colony shape
+    node_type: TRAIT
+    description: A colony morphology characterized by the overall macroscopic colony
+      outline as observed on solid medium.
+    grounding: METPO:1007063
+  edges:
+  - subject: outline_adhesin
+    predicate: contributes to
+    object: outline_spread
+    description: Flo11 may retain cells near the surface and favor lateral expansion.
+      This link comes from the proposed physical model.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: 2D agar-attached mode
+      notes: Discussion. The authors present this spatial constraint as a hypothesis.
+    predicate_id: RO:0002326
+  - subject: outline_spread
+    predicate: contributes to
+    object: outline_boundary
+    description: In the model, expansion constrained to the surface can magnify local
+      deviations at the edge. The images alone do not identify the force responsible.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: two-dimensionality of expansion
+      notes: Author summary. The explanation combines observations and numerical modeling.
+    predicate_id: RO:0002326
+  - subject: outline_adhesin
+    predicate: contributes to
+    object: outline_boundary
+    description: The genotype comparison directly supports a contribution to boundary
+      variation without requiring that model.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: otherwise isogenic flo11Δ cells
+      notes: Methods and Discussion. The authors compare TBR1 with TBR5. No purified
+        adhesin or allele substitution was tested in the outline assay.
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: more pronounced colony rim fluctuations
+      notes: Figure 1D and Figure S5B. Two measures of irregularity agree on the direction
+        of the comparison. The separation varies across conditions.
+    predicate_id: RO:0002326
+  - subject: outline_boundary
+    predicate: contributes to
+    object: outline_form
+    description: Unequal radii around the centroid produce departures from the circular
+      outline. The radial profile measures that variation.
+    evidence:
+    - reference: DOI:10.1371/journal.pcbi.1003979
+      snippet: boundary fluctuation (BF)
+      notes: Results and Figure S5A. The authors extract a radial profile from the
+        segmented outline. The images illustrate that broad lobes contribute to this
+        statistic.
+    predicate_id: RO:0002326

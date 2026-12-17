@@ -11734,15 +11734,17 @@ window.searchData = [
  },
  {
   "discussion_id": "multiseriate-trichome-mechanism",
-  "prompt": "Resolve native division-plane control without conflating experimental states.",
+  "prompt": "What controls division orientation during native multiseriate growth?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "cyanobacterial multiseriate trichome formation",
   "source_id": "traitmech:000676",
   "source_file": "cyanobacterial_multiseriate_trichome_formation.yaml",
-  "attaches_to": [],
-  "rationale": "The cited studies distinguish natural developmental states, environment-associated changes and engineered protein overexpression. Do not transfer an engineered phenotype to a natural canonical example or infer a gene mechanism from transcript correlations. Neither salt exposure, a fixed row number, a persistent filament length nor a fitness benefit defines the whole class. No causal graph is proposed pending a protein-resolved native mechanism with verified accessions; mechanism is deferred, not claimed absent.",
+  "attaches_to": [
+   "causal_graphs#division_planes_and_adjacent_rows_in_fischerella"
+  ],
+  "rationale": "The expression experiment supports a contribution of FtsZ to the observed change in division planes. It leaves the relationship between abundance and orientation unresolved. The separate environmental and field comparisons do not establish an FtsZ mechanism. Chlorogloeopsis already formed multiseriate trichomes in the reference condition. Neither the transcript correlations nor the proposed interaction with MreB establishes a native switch.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -13360,7 +13362,7 @@ window.searchData = [
  },
  {
   "discussion_id": "circular-colony-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the cellular growth, surface-motility, and extracellular-matrix determinants of circular colony morphology before constructing causal_graphs.",
+  "prompt": "How broadly does the round outline of the illustrated deletion colony recur?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13368,13 +13370,13 @@ window.searchData = [
   "source_id": "METPO:1007064",
   "source_file": "circular_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#yeast_colony_roundcol"
   ],
-  "rationale": "The current record carries descriptive ASM colony-morphology protocol snippets defining macroscopic circular colony form without genetic, regulatory, or biophysical mechanism quotes.",
+  "rationale": "The study reports changes in circularity rather than counts of categorical forms. Scoring individual outlines at comparable ages would establish how often a nearly uniform radius corresponds to the round category. The experiment does not isolate matrix or surface motility effects.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf"
+   "DOI:10.1371/journal.pcbi.1003979"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/circular_colony.html#circular-colony-causal-graph-source-gap"
@@ -13444,7 +13446,7 @@ window.searchData = [
  },
  {
   "discussion_id": "colony-shape-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the biophysical and genetic determinants of macroscopic colony outline before constructing causal_graphs on this grouping class.",
+  "prompt": "Does preferential surface growth explain how Flo11 changes the colony boundary?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13452,20 +13454,20 @@ window.searchData = [
   "source_id": "METPO:1007063",
   "source_file": "colony_shape.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#yeast_colony_outline"
   ],
-  "rationale": "The current record carries descriptive ASM protocol snippets illustrating colony form diagrams without molecular, regulatory, or biomechanical mechanism quotes.",
+  "rationale": "The deletion comparison links FLO11 to the outline. The model assumes a change in the balance of surface and vertical growth. Direct observation of local growth in three dimensions would help distinguish that explanation from other effects of adhesion.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf"
+   "DOI:10.1371/journal.pcbi.1003979"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/colony_shape.html#colony-shape-causal-graph-source-gap"
  },
  {
   "discussion_id": "epibiont-phenotype-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for surface attachment adhesins, biofilm formation, and host-epibiont interactions in Epibacterium ulvae before constructing causal_graphs.",
+  "prompt": "What keeps Epibacterium ulvae attached to the surface of living Ulva?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13473,9 +13475,9 @@ window.searchData = [
   "source_id": "METPO:1007093",
   "source_file": "epibiont_phenotype.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#approach_and_attachment_to_diatoms"
   ],
-  "rationale": "The current record carries two strain-isolation habitat snippets from the surface of the marine alga Ulva australis (DOI:10.1099/ijs.0.042838-0; BacDive 24523) without molecular colonization or attachment mechanism quotes.",
+  "rationale": "Isolation from the alga locates the organism. A separate study of DSM 24752 (DOI:10.1186/s40793-019-0343-5) reports biofilm formation on plastic. Neither result identifies an adhesin that mediates binding to living Ulva. The chemotaxis evidence comes from a different bacterium and host.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
@@ -13726,7 +13728,7 @@ window.searchData = [
  },
  {
   "discussion_id": "irregular-colony-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for asymmetric edge expansion, nutrient-diffusion limitation, or extracellular matrix determinants of irregular colony outline before constructing causal_graphs.",
+  "prompt": "How do local growth and nutrient availability contribute to the broad lobes in this example?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13734,13 +13736,13 @@ window.searchData = [
   "source_id": "METPO:1007065",
   "source_file": "irregular_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#yeast_colony_irregcol"
   ],
-  "rationale": "The current record carries a single general colony-morphology overview snippet (DOI:10.7759/cureus.374) without specific genetic or biophysical morphogenesis quotes.",
+  "rationale": "The authors measured variation around the circumference and proposed a role for constrained expansion. The geometry cannot identify a local nutrient gradient, and departures from a circle can occur in several colony forms.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.7759/cureus.374"
+   "DOI:10.1371/journal.pcbi.1003979"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/irregular_colony.html#irregular-colony-causal-graph-source-gap"
@@ -16423,18 +16425,22 @@ window.searchData = [
  },
  {
   "discussion_id": "anticipation-evidence-and-mechanism-limits",
-  "prompt": "Resolve assay-specific mechanisms, natural strain provenance and broader terminology before extending the record.",
+  "prompt": "Which changes at the GAL3 locus alter preparation in natural environments?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "cue-triggered environmental anticipation",
   "source_id": "traitmech:000707",
   "source_file": "cue_triggered_environmental_anticipation.yaml",
-  "attaches_to": [],
-  "rationale": "No canonical_examples, causal_graphs, exact synonyms or xrefs are asserted. The studies do not establish a uniform species-wide phenotype or a common protein mechanism; strain provenance and authority-resolved taxa require further review. Source-qualified MED, Crossref and visible publisher notice links were checked on 2026-10-12; their commentary/review links are not corrections or independent experiments. No correction or retraction was exposed for the two retained papers in these bounded checks. The separate Tagkopoulos 2008 lead (DOI:10.1126/science.1154456) is not counted evidence: its main PMC text was readable, but the indexed 9 June 2008 supplement correction could not be directly inspected. Broad environmental anticipation and adaptive prediction are not assumed exactly equivalent to this qualified class. No exact candidate was found in the pinned/current METPO RDF and ignored/hidden novelty searches; the pinned ontology remains unchanged.",
+  "attaches_to": [
+   "causal_graphs#yeast_preparation_for_glucose_exhaustion"
+  ],
+  "rationale": "Whole-locus replacements include flanking sequences. Separate the effects of sensor abundance and protein sequence before attributing the onset of induction to an amino acid change. The Wang timing comparison, the Venturelli population measurements and the S288C induction experiment address different questions. Preserve that distinction when comparing predictive responses with metabolic memory or stochastic diversification. The other examples in the record do not establish a shared molecular pathway.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pgen.1006766"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/cue_triggered_environmental_anticipation.html#anticipation-evidence-and-mechanism-limits"
  },
@@ -17280,15 +17286,17 @@ window.searchData = [
  },
  {
   "discussion_id": "trail-memory-source-and-mechanism-limits",
-  "prompt": "Resolve source versions, assay discrepancies and culture provenance before assigning taxa or mechanisms.",
+  "prompt": "Which component of the trace affects route choice, and how does a plasmodium sense it?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "extracellular-trail-based spatial memory",
   "source_id": "traitmech:000715",
   "source_file": "extracellular_trail_based_spatial_memory.yaml",
-  "attaches_to": [],
-  "rationale": "Coated-versus-blank substrates manipulate spatial trace information along with the environment, not exclusively a memory molecule. The 2017 significance-statistic discrepancy and 2024 group-size discrepancy remain visible source gaps. The 2024 arXiv v1 was posted after journal publication; its seven-per-group wording and differing illumination details do not silently correct the publisher-formatted PDF. Supplement illustrations do not establish crossing frequencies. Bounded Crossref/MED and publisher checks do not establish exhaustive absence of notices or corrected-version equivalence. The evidence concerns cultured Physarum, not species-wide possession or all microbes. Natural culture provenance remains unverified. No canonical taxa, exact external mappings, protein examples or molecular causal graph are asserted. Unknown trail components, sensory mechanisms, unread supplements and raw-data reanalysis remain research gaps. Source hashes, access limits and actual native snippet-verifier outcomes are retained in the source-verification sidecar.",
+  "attaches_to": [
+   "causal_graphs#plasmodial_path_marking_and_route_choice"
+  ],
+  "rationale": "Coating changes the substrate as well as the contrast between a trail and its surroundings. The network that generates movement is distinct from the unresolved sensory step. The 2017 statistical discrepancy, conflicting 2024 group sizes and culture provenance still need independent resolution. Earlier preprint wording cannot correct the published article. The species example identifies the organism in the choice test. The evidence does not identify its strain or show that every isolate avoids trails. The sequence example concerns actin in the motile stage. The earlier verification record documents checks of author-hosted copies. The new readings also confirm the conflicting group sizes in the archived 2024 text. The new analysis does not reanalyse raw trajectories or supplementary recordings.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
@@ -17944,15 +17952,17 @@ window.searchData = [
  },
  {
   "discussion_id": "isogamy-examples-and-mechanism",
-  "prompt": "Resolve natural strain provenance and mechanisms before extension.",
+  "prompt": "How closely do the sizes of the two gametes correspond in individual wild-type matings?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
   "source_name": "isogamy",
   "source_id": "traitmech:000619",
   "source_file": "isogamy.yaml",
-  "attaches_to": [],
-  "rationale": "The cited microalgal studies justify the trait, but collection provenance and unperturbed gamete measurements should be checked before adding a natural canonical example. A wild-type label alone does not establish that a reference strain lacks mutations. Do not turn MID-dependent mating-structure positioning into a demonstrated cause of gamete-size similarity. Resolve native protein accessions and experimentally tested size-control dependencies before a causal graph; no NONMECHANISTIC graph bypasses grounding. Read the remaining source material before quantitative or evolutionary extensions. Keep full-text quote checks distinct from abstract-resolver verdicts.",
+  "attaches_to": [
+   "causal_graphs#chlamydomonas_gamete_size_and_fusion"
+  ],
+  "rationale": "The mat3 comparison shows how one partner class can become exceptionally small. The rescue study measures gametes of a single mating type. Neither result establishes how the two size distributions correspond in unperturbed populations or in individual fusing pairs. Check strain provenance and compare both mating types directly. Preserve the discrepancy in the CC-620 and CC-621 labels. MAT3 translation AAK68064.1 agrees with Q94FG7, but that unreviewed record lacks a linked proteome or experimental structure. The reviewed HAP2 example supports fusion. The MID study concerns the position of the mating apparatus.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

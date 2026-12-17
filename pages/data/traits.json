@@ -200717,7 +200717,7 @@
     "evidence": [
       {
         "reference": "DOI:10.1002/2211-5463.13016",
-        "snippet": "cells divide at a right angle to the longitudinal filament axis and in planes parallel or oblique to the primary trichomes.",
+        "snippet": "planes parallel or oblique to the primary trichomes.",
         "notes": "Springstein et al. (2020), Introduction; primary full-text XML https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7714070/fullTextXML and actual Figure 2E inspected. The text links multiplanar division to multiseriate Chlorogloeopsis fritschii PCC 6912 trichomes, contrasting them with lateral Fischerella branches. Figure 2E shows a mature multiseriate stage, distinct from the linear hormogonium in 2D. Methods describe stock cultures at 37 degrees C in BG11 or BG11(0), with an 18:6 light-dark cycle; Van-FL microscopy follows a one-hour stain. This morphology evidence is not the separate FtsZ-overexpression phenotype."
       },
       {
@@ -200737,6 +200737,12 @@
         "taxon_label": "Chlorogloeopsis fritschii",
         "reference": "DOI:10.3126/on.v14i1.16445",
         "note": "Restricted to the multiseriate stage described for field collection NH-1260, sampled on 18 March 2013 in a rice field at Balagarh, Hooghly, West Bengal, India. Provenance and herbarium deposition are reported in Methods/Results at https://www.nepjol.info/index.php/ON/article/view/16445/13360. The source identifies the material morphologically; it is not assigned a PCC strain identity. Live NCBI efetch https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=taxonomy&id=1124 confirms the current species name and rank species, not an NH-1260 accession or independent phenotype evidence. Not every cell, stage or condition is multiseriate."
+      },
+      {
+        "taxon_id": "NCBITaxon:306281",
+        "taxon_label": "Fischerella muscicola PCC 7414",
+        "reference": "DOI:10.1186/s12862-017-1053-5",
+        "note": "Koch et al., Results and supplementary Figure S1A, report multiple rows in main filaments in the salt comparison. Branches were also present. This observation comes from the environmental comparison, independently of the FtsZ experiment. It does not assign a permanent row pattern to this strain."
       }
     ],
     "discussions": [
@@ -200751,12 +200757,15 @@
       },
       {
         "discussion_id": "multiseriate-trichome-mechanism",
-        "prompt": "Resolve native division-plane control without conflating experimental states.",
+        "prompt": "What controls division orientation during native multiseriate growth?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The cited studies distinguish natural developmental states, environment-associated changes and engineered protein overexpression. Do not transfer an engineered phenotype to a natural canonical example or infer a gene mechanism from transcript correlations. Neither salt exposure, a fixed row number, a persistent filament length nor a fitness benefit defines the whole class. No causal graph is proposed pending a protein-resolved native mechanism with verified accessions; mechanism is deferred, not claimed absent.",
+        "rationale": "The expression experiment supports a contribution of FtsZ to the observed change in division planes. It leaves the relationship between abundance and orientation unresolved. The separate environmental and field comparisons do not establish an FtsZ mechanism. Chlorogloeopsis already formed multiseriate trichomes in the reference condition. Neither the transcript correlations nor the proposed interaction with MreB establishes a native switch.",
         "posed_by": "codex",
-        "posed_date": "2026-10-08"
+        "posed_date": "2026-10-08",
+        "attaches_to": [
+          "causal_graphs#division_planes_and_adjacent_rows_in_fischerella"
+        ]
       }
     ],
     "curation_history": [
@@ -200766,6 +200775,129 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added cyanobacterial multiseriate trichome formation with three DOI sources, source-checked snippets and a qualified field example. Ignored-and-hidden main/worktree/open-PR checks support 000676 and v552 block 1062900-1062999. Kept branching, loose clusters, bundled trichomes and engineered morphotypes distinct. Existing records unchanged; timestamp is observed UTC.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T23:56:02Z",
+        "curator": "codex",
+        "action": "CONNECT_DIVISION_ORIENTATION_TO_MULTIROW_TRICHOMES",
+        "changes": "Distinguish ordered rows from branches and clusters. Add the environmental observation in Fischerella muscicola PCC 7414 and explain the strain boundary of the FtsZ sequence example.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "division_planes_and_adjacent_rows_in_fischerella",
+        "title": "How changes in the plane of division can add rows to a filament",
+        "description": "Transverse divisions can extend a single row. A different division angle can place daughters side by side. Repeated divisions can then produce several adjacent rows in a trichome.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The FtsZ evidence comes from an experimental change in expression in Fischerella muscicola PCC 7414. The environmental comparison in the same strain independently documents multirow growth but does not identify its regulator. A field observation and a culture comparison in Chlorogloeopsis establish a similar morphology. No protein requirement is transferred between genera.",
+        "nodes": [
+          {
+            "node_id": "multiser_ftsz",
+            "label": "FtsZ",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Division protein that assembles at future septa. The experiment changed its expression and examined where divisions occurred.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A2N6JXP9",
+                "protein_label": "Cell division protein FtsZ",
+                "taxon_id": "NCBITaxon:2019572",
+                "taxon_label": "Fischerella muscicola CCMEE 5323",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 29,
+                "sequence_version": 1,
+                "proteome_id": "UP000235036",
+                "role": "FtsZ reference for Fischerella muscicola. The CCMEE 5323 sequence matches all 430 residues of the RefSeq protein assigned to PCC 7414 in File S1. The images concern PCC 7414. There is no phenotype assignment to CCMEE 5323.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1002/2211-5463.13016",
+                    "snippet": "mid\u2010cell FtsZ rings are present",
+                    "notes": "Results on immunofluorescence. The authors visualized rings in vegetative trichomes and distinguished heterocysts. In File S1, the FtsZ column lists WP_026085701.1 for PCC 7414. That RefSeq sequence is shared across Fischerella. It does not identify a particular fusion protein."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR000158"
+          },
+          {
+            "node_id": "multiser_planes",
+            "label": "cell division in multiple planes",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Within a filament, some divisions have a different orientation from the divisions that extend a single row.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Cytokinesis alone does not specify a change in the orientation of successive divisions relative to a trichome."
+          },
+          {
+            "node_id": "multiser_rows",
+            "label": "addition of adjacent cell rows within a trichome",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Daughter cells can occupy positions alongside an existing row while remaining part of the same filament.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This step describes side-by-side placement of daughters within one trichome. Neither generic cell division nor a branch junction specifies this arrangement."
+          },
+          {
+            "node_id": "multiser_trait",
+            "label": "cyanobacterial multiseriate trichome formation",
+            "node_type": "TRAIT",
+            "description": "A single trichome develops more than one adjacent row of cells.",
+            "grounding": "traitmech:000676"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "multiser_ftsz",
+            "predicate": "contributes to",
+            "object": "multiser_planes",
+            "description": "Changing FtsZ expression in Fischerella muscicola PCC 7414 altered division orientation in some trichomes. The authors could not measure comparative protein levels across all conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/2211-5463.13016",
+                "snippet": "divided at different angles",
+                "notes": "Results and Figure 6C. The authors describe a deviation from the usual division planes in some cells with tagged FtsZ. They also observed swollen cells. Swelling alone does not demonstrate a change in plane."
+              },
+              {
+                "reference": "DOI:10.1002/2211-5463.13016",
+                "snippet": "multiple divisions in all planes",
+                "notes": "Results, Figure 6C and D. This comparison concerns only some cells in the experimental populations. Other cells kept their usual form. The data do not establish the mechanism of orientation in untreated filaments."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "multiser_planes",
+            "predicate": "contributes to",
+            "object": "multiser_rows",
+            "description": "A shift in division plane can add daughter cells alongside a row. In the reported filaments the change accompanied the appearance of adjacent rows. A division in a new plane can also initiate a branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/2211-5463.13016",
+                "snippet": "forming multiseriate trichomes",
+                "notes": "Results, Figure 6C. The paired micrographs and text link divisions at new angles to multirow trichomes. The placement of daughter cells is a geometric interpretation of these observations."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "multiser_rows",
+            "predicate": "contributes to",
+            "object": "multiser_trait",
+            "description": "The new rows give the main trichome a multiseriate form. Ordered rows in a filament distinguish this outcome from a loose cell cluster.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s12862-017-1053-5",
+                "snippet": "the main filaments also turned multiseriate",
+                "notes": "Results and supplementary Figure S1. The authors report highly branched Fischerella with multiseriate main filaments. Supplementary Figure S6 shows a different comparison in Chlorogloeopsis."
+              },
+              {
+                "reference": "DOI:10.3126/on.v14i1.16445",
+                "snippet": "uniseriate to multiseriate filaments",
+                "notes": "Conclusions and Figure 1, printed page 96. Halder describes a developmental change in field material identified as Chlorogloeopsis fritschii. The panels do not trace a single filament through time."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          }
+        ]
       }
     ]
   },
@@ -232547,39 +232679,180 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (circular-colony-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T23:56:02Z",
+        "curator": "codex",
+        "action": "DESCRIBE_ROUND_OUTLINE_IN_FLO11_DELETION",
+        "changes": "The upper-left colony in Figure 1B has a regular round outline at the scale of the photograph. Its counterpart in panel A has conspicuous broad lobes. The assignment of the deletion colony to the round category is a reading of that particular image. The radial profiles in Figure S5 show how small fluctuations in the distance to the edge can accompany a round outline. The comparison cannot establish how often this category occurs in every condition. An entire margin and a convex elevation are separate observations.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf",
     "evidence": [
       {
         "reference": "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf",
-        "snippet": "Describe the form, elevation, and margin as indicated in Fig. 1. Also indicate whether the colonies are smooth (shiny glistening surface), rough (dull, bumpy, granular, or matte surface), or mucoid (slimy or gummy appearance).",
-        "notes": "Breakwell et al. describe colony form as an observed macroscopic feature separate from elevation and margin; circular colony specializes that form axis."
+        "snippet": "form, elevation, and margin",
+        "notes": "Figures 1 and 2 distinguish the overall form in plan view from side profile and local margin."
+      },
+      {
+        "reference": "DOI:10.7759/cureus.374",
+        "snippet": "shape (circular, irregular",
+        "notes": "The authors list more than one overall shape and discuss size separately. Their bacterial terminology does not establish a yeast mechanism."
       },
       {
         "reference": "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf",
-        "snippet": "Colonies are smooth and are circular in form with an entire margin.",
-        "notes": "The ASM example records circular form separately from entire margin and convex elevation, supporting circular as a colony outline state rather than a margin or elevation descriptor."
+        "snippet": "circular in form with an entire margin",
+        "notes": "Figure 2. The caption records circular form and margin separately for the example of Sinorhizobium meliloti."
       }
     ],
     "discussions": [
       {
         "discussion_id": "circular-colony-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for the cellular growth, surface-motility, and extracellular-matrix determinants of circular colony morphology before constructing causal_graphs.",
+        "prompt": "How broadly does the round outline of the illustrated deletion colony recur?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#yeast_colony_roundcol"
         ],
-        "rationale": "The current record carries descriptive ASM colony-morphology protocol snippets defining macroscopic circular colony form without genetic, regulatory, or biophysical mechanism quotes.",
+        "rationale": "The study reports changes in circularity rather than counts of categorical forms. Scoring individual outlines at comparable ages would establish how often a nearly uniform radius corresponds to the round category. The experiment does not isolate matrix or surface motility effects.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf",
-            "supports": "PARTIAL",
-            "snippet": "Describe the form, elevation, and margin as indicated in Fig. 1. Also indicate whether the colonies are smooth (shiny glistening surface), rough (dull, bumpy, granular, or matte surface), or mucoid (slimy or gummy appearance).",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "reference": "DOI:10.1371/journal.pcbi.1003979",
+            "snippet": "colony shape irregularity",
+            "notes": "The yeast study quantifies continuous variation. Its use of a physical model leaves the process connecting Flo11 to the measured geometry open to further testing."
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:4932",
+        "taxon_label": "Saccharomyces cerevisiae",
+        "reference": "DOI:10.1371/journal.pcbi.1003979",
+        "note": "The upper-left TBR5 colony in Figure 1B has a regular round outline at the scale shown. It is a deletion strain. Neither an exact geometric circle nor an entire margin is required."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "yeast_colony_roundcol",
+        "title": "A round yeast colony in a FLO11 deletion comparison",
+        "description": "In the matched colony pair, the deletion strain had smaller fluctuations in radius and a visibly round outline.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Chen et al. compared otherwise isogenic TBR1 and TBR5 colonies of Saccharomyces cerevisiae in the \u03a31278b background. The round scoring of one printed image is a curator interpretation. The experiment supports a contribution from loss of Flo11 in this setting. Other routes to a round colony are possible. The upper-left pair in Figure 1A\u2013B was imaged at about day 20. The plotted time series in Figure 1D and Supplementary Figure S5B concern continuous measurements of shape. Neither supplies a categorical threshold.",
+        "nodes": [
+          {
+            "node_id": "roundcol_deletion",
+            "label": "loss of FLO11 in TBR5",
+            "node_type": "GENETIC_ELEMENT",
+            "description": "The comparison strain carries a deletion of the adhesin gene.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The specific deletion is a change in the experimental strain. A reference protein accession would identify its intact product."
+          },
+          {
+            "node_id": "roundcol_adhesin",
+            "label": "Flo11 cell-surface protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A yeast adhesin whose contribution to colony form depends on growth conditions.",
+            "gene_symbols": [
+              "FLO11",
+              "MUC1"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P08640",
+                "protein_label": "Flocculation protein FLO11",
+                "gene_symbol": "FLO11",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002311",
+                "retrieved_on": "2026-12-13",
+                "entry_version": 188,
+                "sequence_version": 2,
+                "role": "S288c reference for the adhesin. In diploids derived from this background with functional FLO8, loss of FLO11 suppressed peripheral filamentation. The separate colony outline comparison involved haploid \u03a31278b derivatives. P08640 does not establish the TBR1 sequence.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/j.1365-2958.2007.06014.x",
+                    "snippet": "both copies of FLO11",
+                    "notes": "Results and Figure 1B. The authors compared the filamentous fringe of diploid S288c derivatives after the restoration of FLO8. Panel A is a separate washing assay."
+                  },
+                  {
+                    "reference": "DOI:10.1111/j.1365-2958.2007.06014.x",
+                    "snippet": "YIR019c",
+                    "notes": "Table 2 identifies the deleted locus in the BY4743 background. The S288c UniProt record links this locus to the Flo11 protein."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "InterPro IPR018789 describes a domain within the protein. Its domain signatures do not identify the entire adhesin. The S288c protein is supplied as an example."
+          },
+          {
+            "node_id": "roundcol_boundary",
+            "label": "variation in radius around the colony",
+            "node_type": "QUALITY",
+            "description": "Variation in distance from the colony centroid to the edge across angles. Area and surface wrinkles are separate features.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The study measures fluctuations of the colony radius relative to its mean. Generic size terms omit the angular component."
+          },
+          {
+            "node_id": "roundcol_form",
+            "label": "circular colony",
+            "node_type": "TRAIT",
+            "description": "A colony shape that has a regular round outline.",
+            "grounding": "METPO:1007064"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "roundcol_deletion",
+            "predicate": "inhibits",
+            "object": "roundcol_adhesin",
+            "description": "Deletion removes the coding sequence for Flo11 in the comparison strain. Protein abundance was not quantified.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "otherwise isogenic flo11\u0394 cells",
+                "notes": "Methods and Discussion. The authors compare TBR1 with TBR5. No purified adhesin or allele substitution was tested in the outline assay."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "roundcol_adhesin",
+            "predicate": "contributes to",
+            "object": "roundcol_boundary",
+            "description": "Functional FLO11 increased fluctuations of the colony rim relative to the deletion. Loss of this contribution favors a more uniform radius in the illustrated contrast.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "more pronounced colony rim fluctuations",
+                "notes": "Figure 1D and Figure S5B. Two measures of irregularity agree on the direction of the comparison. The separation varies across conditions."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "roundcol_boundary",
+            "predicate": "associated with",
+            "object": "roundcol_form",
+            "description": "Small radial variation accompanies the round outline of the upper-left deletion colony in Figure 1B. Classification is based on the image and the definition of round form.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "more circular, with smoother edges",
+                "notes": "Results, Figure 1B and Figure S5A. The authors report relative circularity. The image supplies the additional qualitative comparison."
+              },
+              {
+                "reference": "http://purl.obolibrary.org/obo/OMP_0000166",
+                "snippet": "growth in a round shape",
+                "notes": "The criterion refers to the whole outline as viewed from above."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -233103,39 +233376,194 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (colony-shape-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T23:56:02Z",
+        "curator": "codex",
+        "action": "CONNECT_FLO11_TO_YEAST_COLONY_OUTLINE",
+        "changes": "In yeast, a colony can cover more area without its boundary becoming less circular. The authors measured both properties and found a difference in the fluctuating radius of colonies with functional FLO11. This result supports an effect on shape beyond a change in size. The authors proposed that adhesion favors lateral expansion. Their model explains how variations in local growth could then change the outline. The comparison does not isolate that mechanical step. The graph retains a direct link from Flo11 to the change in outline alongside the model.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf",
     "evidence": [
       {
         "reference": "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf",
-        "snippet": "Describe the form, elevation, and margin as indicated in Fig. 1. Also indicate whether the colonies are smooth (shiny glistening surface), rough (dull, bumpy, granular, or matte surface), or mucoid (slimy or gummy appearance).",
-        "notes": "Breakwell et al. describe colony form as one of the primary macroscopic morphology descriptors recorded for well-separated colonies on solid medium."
+        "snippet": "form, elevation, and margin",
+        "notes": "Figures 1 and 2 distinguish the overall form in plan view from side profile and local margin."
       },
       {
-        "reference": "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf",
-        "snippet": "FIG. 1. Diagram illustrating the various forms, elevations, and margins of bacterial colonies (3).",
-        "notes": "The ASM protocol separates colony forms from elevations and margins, supporting this record as the colony-outline component of colony morphology."
+        "reference": "DOI:10.7759/cureus.374",
+        "snippet": "shape (circular, irregular",
+        "notes": "The authors list more than one overall shape and discuss size separately. Their bacterial terminology does not establish a yeast mechanism."
+      },
+      {
+        "reference": "http://purl.obolibrary.org/obo/OMP_0000103",
+        "snippet": "basic shape or form of a colony",
+        "notes": "The OMP class distinguishes the colony outline within the broader morphology phenotype."
       }
     ],
     "discussions": [
       {
         "discussion_id": "colony-shape-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for the biophysical and genetic determinants of macroscopic colony outline before constructing causal_graphs on this grouping class.",
+        "prompt": "Does preferential surface growth explain how Flo11 changes the colony boundary?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#yeast_colony_outline"
         ],
-        "rationale": "The current record carries descriptive ASM protocol snippets illustrating colony form diagrams without molecular, regulatory, or biomechanical mechanism quotes.",
+        "rationale": "The deletion comparison links FLO11 to the outline. The model assumes a change in the balance of surface and vertical growth. Direct observation of local growth in three dimensions would help distinguish that explanation from other effects of adhesion.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf",
-            "supports": "PARTIAL",
-            "snippet": "Describe the form, elevation, and margin as indicated in Fig. 1. Also indicate whether the colonies are smooth (shiny glistening surface), rough (dull, bumpy, granular, or matte surface), or mucoid (slimy or gummy appearance).",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "reference": "DOI:10.1371/journal.pcbi.1003979",
+            "snippet": "colony shape irregularity",
+            "notes": "The yeast study quantifies continuous variation. Its use of a physical model leaves the process connecting Flo11 to the measured geometry open to further testing."
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:4932",
+        "taxon_label": "Saccharomyces cerevisiae",
+        "reference": "DOI:10.1371/journal.pcbi.1003979",
+        "note": "TBR1 and TBR5 differ in the extent to which their colony boundaries depart from a circle. The time series measure overall form and area separately."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "yeast_colony_outline",
+        "title": "Flo11 and the outline of expanding yeast colonies",
+        "description": "Colonies with functional FLO11 developed larger variations in radius than a matched deletion strain. Preferential spread along the surface is a proposed explanation.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Chen et al. compared otherwise isogenic TBR1 and TBR5 colonies of Saccharomyces cerevisiae in the \u03a31278b background. This graph distinguishes a measured contribution to shape from a modeled link between adhesion and lateral spread. It does not specify how every colony acquires its outline. The upper-left pair in Figure 1A\u2013B was imaged at about day 20. The plotted time series in Figure 1D and Supplementary Figure S5B concern continuous measurements of shape. Neither supplies a categorical threshold.",
+        "nodes": [
+          {
+            "node_id": "outline_adhesin",
+            "label": "Flo11 cell-surface protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A yeast adhesin whose contribution to colony form depends on growth conditions.",
+            "gene_symbols": [
+              "FLO11",
+              "MUC1"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P08640",
+                "protein_label": "Flocculation protein FLO11",
+                "gene_symbol": "FLO11",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002311",
+                "retrieved_on": "2026-12-13",
+                "entry_version": 188,
+                "sequence_version": 2,
+                "role": "S288c reference for the adhesin. In diploids derived from this background with functional FLO8, loss of FLO11 suppressed peripheral filamentation. The separate colony outline comparison involved haploid \u03a31278b derivatives. P08640 does not establish the TBR1 sequence.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/j.1365-2958.2007.06014.x",
+                    "snippet": "both copies of FLO11",
+                    "notes": "Results and Figure 1B. The authors compared the filamentous fringe of diploid S288c derivatives after the restoration of FLO8. Panel A is a separate washing assay."
+                  },
+                  {
+                    "reference": "DOI:10.1111/j.1365-2958.2007.06014.x",
+                    "snippet": "YIR019c",
+                    "notes": "Table 2 identifies the deleted locus in the BY4743 background. The S288c UniProt record links this locus to the Flo11 protein."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "InterPro IPR018789 describes a domain within the protein. Its domain signatures do not identify the entire adhesin. The S288c protein is supplied as an example."
+          },
+          {
+            "node_id": "outline_spread",
+            "label": "expansion along the substrate",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The authors propose that cells retained near the substrate spread more laterally as the colony grows.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a spatial constraint on growth in a model. Generic cell adhesion or population growth does not specify that constraint."
+          },
+          {
+            "node_id": "outline_boundary",
+            "label": "variation in radius around the colony",
+            "node_type": "QUALITY",
+            "description": "Variation in distance from the colony centroid to the edge across angles. Area and surface wrinkles are separate features.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The study measures fluctuations of the colony radius relative to its mean. Generic size terms omit the angular component."
+          },
+          {
+            "node_id": "outline_form",
+            "label": "colony shape",
+            "node_type": "TRAIT",
+            "description": "A colony morphology characterized by the overall macroscopic colony outline as observed on solid medium.",
+            "grounding": "METPO:1007063"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "outline_adhesin",
+            "predicate": "contributes to",
+            "object": "outline_spread",
+            "description": "Flo11 may retain cells near the surface and favor lateral expansion. This link comes from the proposed physical model.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "2D agar-attached mode",
+                "notes": "Discussion. The authors present this spatial constraint as a hypothesis."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "outline_spread",
+            "predicate": "contributes to",
+            "object": "outline_boundary",
+            "description": "In the model, expansion constrained to the surface can magnify local deviations at the edge. The images alone do not identify the force responsible.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "two-dimensionality of expansion",
+                "notes": "Author summary. The explanation combines observations and numerical modeling."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "outline_adhesin",
+            "predicate": "contributes to",
+            "object": "outline_boundary",
+            "description": "The genotype comparison directly supports a contribution to boundary variation without requiring that model.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "otherwise isogenic flo11\u0394 cells",
+                "notes": "Methods and Discussion. The authors compare TBR1 with TBR5. No purified adhesin or allele substitution was tested in the outline assay."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "more pronounced colony rim fluctuations",
+                "notes": "Figure 1D and Figure S5B. Two measures of irregularity agree on the direction of the comparison. The separation varies across conditions."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "outline_boundary",
+            "predicate": "contributes to",
+            "object": "outline_form",
+            "description": "Unequal radii around the centroid produce departures from the circular outline. The radial profile measures that variation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "boundary fluctuation (BF)",
+                "notes": "Results and Figure S5A. The authors extract a radial profile from the segmented outline. The images illustrate that broad lobes contribute to this statistic."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -233184,6 +233612,13 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (epibiont-phenotype-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T23:56:02Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_SWIMMING_FROM_ATTACHMENT_TO_DIATOMS",
+        "changes": "Add the documented HP15 example, separate diatom surfaces from free particles and retain the open question about adhesion of Epibacterium to Ulva.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "DOI:10.1099/ijs.0.042838-0",
@@ -233205,18 +233640,24 @@
         "taxon_label": "Epibacterium ulvae",
         "note": "Species represented by type strain U95 (= DSM 24752 = LMG 26464), which was isolated from the surface of the marine green alga Ulva australis.",
         "reference": "https://bacdive.dsmz.de/strain/24523"
+      },
+      {
+        "taxon_id": "NCBITaxon:225937",
+        "taxon_label": "Marinobacter adhaerens (strain DSM 23420 / HP15)",
+        "reference": "DOI:10.1128/AEM.01790-12",
+        "note": "The genome report (DOI:10.4056/sigs.922139) identifies the type strain HP15 as DSM 23420, originally from the German Wadden Sea. Sonnenschein et al., Figure 6A, show Marinobacter adhaerens HP15 on the exterior of the diatom Thalassiosira weissflogii after 24 hours together. Panel B illustrates particles separately. This example concerns attachment during the observation period. It does not establish a permanent association."
       }
     ],
     "discussions": [
       {
         "discussion_id": "epibiont-phenotype-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for surface attachment adhesins, biofilm formation, and host-epibiont interactions in Epibacterium ulvae before constructing causal_graphs.",
+        "prompt": "What keeps Epibacterium ulvae attached to the surface of living Ulva?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#approach_and_attachment_to_diatoms"
         ],
-        "rationale": "The current record carries two strain-isolation habitat snippets from the surface of the marine alga Ulva australis (DOI:10.1099/ijs.0.042838-0; BacDive 24523) without molecular colonization or attachment mechanism quotes.",
+        "rationale": "Isolation from the alga locates the organism. A separate study of DSM 24752 (DOI:10.1186/s40793-019-0343-5) reports biofilm formation on plastic. Neither result identifies an adhesin that mediates binding to living Ulva. The chemotaxis evidence comes from a different bacterium and host.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
@@ -233224,7 +233665,126 @@
             "reference": "DOI:10.1099/ijs.0.042838-0",
             "supports": "PARTIAL",
             "snippet": "were isolated from the marine alga Ulva australis",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "explanation": "The isolation record supports the association with Ulva. It leaves the molecular basis of binding unresolved."
+          }
+        ]
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "approach_and_attachment_to_diatoms",
+        "title": "How swimming can bring bacteria to a diatom surface",
+        "description": "Material released by a diatom attracts motile bacteria. Directed swimming can bring them close enough to attach. Cells on the outside of the diatom illustrate an epibiotic association.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This route concerns Marinobacter adhaerens HP15 and Thalassiosira weissflogii. The swimming and attachment experiments support different steps. They do not establish a requirement for chemotaxis in every surface association. The isolate from Ulva is an independent example. Its attachment mechanism remains open.",
+        "nodes": [
+          {
+            "node_id": "epibsurf_chea",
+            "label": "chemotaxis protein CheA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A kinase in the chemotaxis signaling system that helps direct swimming.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:E4PGF1",
+                "protein_label": "Chemotaxis protein CheA",
+                "taxon_id": "NCBITaxon:225937",
+                "taxon_label": "Marinobacter adhaerens (strain DSM 23420 / HP15)",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 81,
+                "sequence_version": 1,
+                "proteome_id": "UP000007077",
+                "role": "The study places cheA at locus 2298 in HP15. This entry has the corresponding locus tag HP15_2298. The authors call the second CheA-like protein, at locus 3518, ChpA.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/AEM.01790-12",
+                    "snippet": "CheA contained a regulatory domain",
+                    "notes": "Figure 3 labels cheA as 2298 in cluster I. The Results compare the predicted domains with those of ChpA in cluster II. The diagram resolves two similar protein names. The authors did not measure kinase activity directly."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR051315"
+          },
+          {
+            "node_id": "epibsurf_chemotaxis",
+            "label": "chemotaxis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Bacterial movement in response to a chemical gradient. In this study the diatom released material that attracted the bacteria.",
+            "grounding": "GO:0006935"
+          },
+          {
+            "node_id": "epibsurf_adhesion",
+            "label": "adhesion of symbiont to host",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Bacterial cells attach to the outside of a living diatom. This step does not specify how they bind or whether either organism benefits.",
+            "grounding": "GO:0044406"
+          },
+          {
+            "node_id": "epibsurf_trait",
+            "label": "epibiont phenotype",
+            "node_type": "TRAIT",
+            "description": "Bacterial cells live on the external surface of another organism.",
+            "grounding": "METPO:1007093"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "epibsurf_chea",
+            "predicate": "contributes to",
+            "object": "epibsurf_chemotaxis",
+            "description": "The cheA comparison implicates CheA in directed swimming in a nutrient gradient. It does not identify the receptor for a diatom product.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01790-12",
+                "snippet": "generally nonchemotactic",
+                "notes": "Results and Figure 4. Strains lacking cheA or cheB spread less in soft agar than the wild type. Changes in chpA or chpB did not give the same swimming phenotype."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.01790-12",
+                "snippet": "formed proper flagella",
+                "notes": "Results. The authors report intact flagella, which argues against absence of the swimming apparatus as an explanation. They do not show those electron micrographs."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "epibsurf_chemotaxis",
+            "predicate": "contributes to",
+            "object": "epibsurf_adhesion",
+            "description": "Approach to the diatom can increase opportunities for contact. The study supports this step indirectly. It does not show that the chemotaxis machinery binds to the surface.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01790-12",
+                "snippet": "migration toward and attachment",
+                "notes": "Discussion. The authors propose a sequence of approach and attachment. The attraction experiment used material from diatom cultures. Figure 6A shows denser coverage in the representative wild-type fields than in the cheA comparison."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.01790-12",
+                "snippet": "not statistically significant",
+                "notes": "Results and Table 2. The absolute counts of attached colony-forming units did not clearly separate the groups. Several attached cells can give a single colony. The microscopy comparison is qualitative."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "epibsurf_adhesion",
+            "predicate": "contributes to",
+            "object": "epibsurf_trait",
+            "description": "Attachment allows bacteria to occupy the diatom exterior. The images establish the location of cells at the time of observation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.4056/sigs.922139",
+                "snippet": "specific attachment to diatom cells",
+                "notes": "The HP15 genome report summarizes the prior observation of attachment and links this strain to the deposited chromosome CP001978. It does not represent a second test of CheA."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.01790-12",
+                "snippet": "bacterial cells attached to diatom cells",
+                "notes": "Figure 6A shows bacteria on diatoms after 24 hours. Figure 6B separately shows bacteria on exopolymer aggregates. Association with a free particle would not establish residence on the diatom."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -234528,34 +235088,185 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (irregular-colony-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T23:56:02Z",
+        "curator": "codex",
+        "action": "RELATE_FLO11_TO_LOBED_COLONY_OUTLINE",
+        "changes": "The upper-left colony in Figure 1A has broad uneven lobes. At the printed scale, the edge lacks obvious fine branching projections. Its matched deletion colony in Figure 1B is rounder. These observations support an irregular outline in the first image under the TraitMech definition. The two boundary measurements distinguish more irregular from less irregular outlines. They do not decide whether a particular projection is broad or root-like. That distinction requires the image. The study leaves the relative contributions of adhesion, local nutrient availability and growth unresolved.",
+        "llm_assisted": true
       }
     ],
     "definition_source": "DOI:10.7759/cureus.374",
     "evidence": [
       {
+        "reference": "https://asm.org/asm/media/protocol-images/colony-morphology-protocol.pdf",
+        "snippet": "form, elevation, and margin",
+        "notes": "Figures 1 and 2 distinguish the overall form in plan view from side profile and local margin."
+      },
+      {
         "reference": "DOI:10.7759/cureus.374",
-        "snippet": "Colony morphology is one among the various characters of bacteria, which is also unique to a particular genus of bacteria that could be instrumental in preliminary identification. Size (measured in millimetres - pinpoint (\u2264 1 mm), small (2-3 mm), medium (4-5 mm), and large (> 5 mm) colonies), shape (circular, irregular, rhomboid, umbonate, umbonate, filamentous, or rhizoid)",
-        "notes": "Kandi lists irregular as a bacterial colony shape value distinct from circular, filamentous, and rhizoid forms."
+        "snippet": "shape (circular, irregular",
+        "notes": "The authors list more than one overall shape and discuss size separately. Their bacterial terminology does not establish a yeast mechanism."
+      },
+      {
+        "reference": "http://purl.obolibrary.org/obo/OMP_0000167",
+        "snippet": "growth without a defined shape or size",
+        "notes": "The OMP wording is broader than the local definition. Here the assessment concerns overall outline and excludes a rhizoid pattern."
       }
     ],
     "discussions": [
       {
         "discussion_id": "irregular-colony-causal-graph-source-gap",
-        "prompt": "Add primary literature evidence for asymmetric edge expansion, nutrient-diffusion limitation, or extracellular matrix determinants of irregular colony outline before constructing causal_graphs.",
+        "prompt": "How do local growth and nutrient availability contribute to the broad lobes in this example?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#yeast_colony_irregcol"
         ],
-        "rationale": "The current record carries a single general colony-morphology overview snippet (DOI:10.7759/cureus.374) without specific genetic or biophysical morphogenesis quotes.",
+        "rationale": "The authors measured variation around the circumference and proposed a role for constrained expansion. The geometry cannot identify a local nutrient gradient, and departures from a circle can occur in several colony forms.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
           {
-            "reference": "DOI:10.7759/cureus.374",
-            "supports": "PARTIAL",
-            "snippet": "Colony morphology is one among the various characters of bacteria, which is also unique to a particular genus of bacteria that could be instrumental in preliminary identification. Size (measured in millimetres - pinpoint (\u2264 1 mm), small (2-3 mm), medium (4-5 mm), and large (> 5 mm) colonies), shape (circular, irregular, rhomboid, umbonate, umbonate, filamentous, or rhizoid)",
-            "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+            "reference": "DOI:10.1371/journal.pcbi.1003979",
+            "snippet": "colony shape irregularity",
+            "notes": "The yeast study quantifies continuous variation. Its use of a physical model leaves the process connecting Flo11 to the measured geometry open to further testing."
+          }
+        ]
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:4932",
+        "taxon_label": "Saccharomyces cerevisiae",
+        "reference": "DOI:10.1371/journal.pcbi.1003979",
+        "note": "The upper-left TBR1 colony in Figure 1A shows broad uneven projections. Thin branching projections are not apparent at this scale. This example does not classify every TBR1 colony."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "yeast_colony_irregcol",
+        "title": "Lobed colony formation in a yeast adhesin comparison",
+        "description": "Functional FLO11 favored greater variation in colony radius. Broad lobes in the illustrated colony give it an irregular outline.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Chen et al. compared otherwise isogenic TBR1 and TBR5 colonies of Saccharomyces cerevisiae in the \u03a31278b background. The lobes of one colony support a qualitative call at the printed scale. A departure from circularity alone cannot distinguish this category from a rhizoid or filamentous form. The upper-left pair in Figure 1A\u2013B was imaged at about day 20. The plotted time series in Figure 1D and Supplementary Figure S5B concern continuous measurements of shape. Neither supplies a categorical threshold.",
+        "nodes": [
+          {
+            "node_id": "irregcol_adhesin",
+            "label": "Flo11 cell-surface protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A yeast adhesin whose contribution to colony form depends on growth conditions.",
+            "gene_symbols": [
+              "FLO11",
+              "MUC1"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P08640",
+                "protein_label": "Flocculation protein FLO11",
+                "gene_symbol": "FLO11",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002311",
+                "retrieved_on": "2026-12-13",
+                "entry_version": 188,
+                "sequence_version": 2,
+                "role": "S288c reference for the adhesin. In diploids derived from this background with functional FLO8, loss of FLO11 suppressed peripheral filamentation. The separate colony outline comparison involved haploid \u03a31278b derivatives. P08640 does not establish the TBR1 sequence.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/j.1365-2958.2007.06014.x",
+                    "snippet": "both copies of FLO11",
+                    "notes": "Results and Figure 1B. The authors compared the filamentous fringe of diploid S288c derivatives after the restoration of FLO8. Panel A is a separate washing assay."
+                  },
+                  {
+                    "reference": "DOI:10.1111/j.1365-2958.2007.06014.x",
+                    "snippet": "YIR019c",
+                    "notes": "Table 2 identifies the deleted locus in the BY4743 background. The S288c UniProt record links this locus to the Flo11 protein."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "InterPro IPR018789 describes a domain within the protein. Its domain signatures do not identify the entire adhesin. The S288c protein is supplied as an example."
+          },
+          {
+            "node_id": "irregcol_boundary",
+            "label": "variation in radius around the colony",
+            "node_type": "QUALITY",
+            "description": "Variation in distance from the colony centroid to the edge across angles. Area and surface wrinkles are separate features.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The study measures fluctuations of the colony radius relative to its mean. Generic size terms omit the angular component."
+          },
+          {
+            "node_id": "irregcol_lobes",
+            "label": "broad uneven lobes at the colony edge",
+            "node_type": "QUALITY",
+            "description": "An image-level interpretation of the broad projections in the upper-left TBR1 colony of Figure 1A.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This description specifies visible broad lobes. It does not assign a local margin class or infer a microscopic cell arrangement."
+          },
+          {
+            "node_id": "irregcol_form",
+            "label": "irregular colony",
+            "node_type": "TRAIT",
+            "description": "A colony shape that has an irregular (non-round, non-rhizoid) outline.",
+            "grounding": "METPO:1007065"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "irregcol_adhesin",
+            "predicate": "contributes to",
+            "object": "irregcol_boundary",
+            "description": "A matched comparison supports increased radial variation when FLO11 is intact. Its magnitude depends on the experimental context.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "otherwise isogenic flo11\u0394 cells",
+                "notes": "Methods and Discussion. The authors compare TBR1 with TBR5. No purified adhesin or allele substitution was tested in the outline assay."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "more pronounced colony rim fluctuations",
+                "notes": "Figure 1D and Figure S5B. Two measures of irregularity agree on the direction of the comparison. The separation varies across conditions."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "irregcol_boundary",
+            "predicate": "associated with",
+            "object": "irregcol_lobes",
+            "description": "The boundary profile varies across angles in a lobed colony. The image distinguishes these broad protrusions from finer surface features.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "boundary fluctuation (BF)",
+                "notes": "Results and Figure S5A. The authors extract a radial profile from the segmented outline. The images illustrate that broad lobes contribute to this statistic."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "irregcol_lobes",
+            "predicate": "contributes to",
+            "object": "irregcol_form",
+            "description": "The broad lobes interrupt the round outline without visible root-like branches in the upper-left example in Figure 1A.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1003979",
+                "snippet": "irregularity at the rim",
+                "notes": "Figure 1A and Results. The plotted differences describe continuous variation. The qualitative comparison uses the matched images."
+              },
+              {
+                "reference": "http://purl.obolibrary.org/obo/OMP_0000168",
+                "snippet": "growth of thin, branching projections",
+                "notes": "The rhizoid entry supplies a comparison criterion. No such pattern is apparent at the printed scale."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -258131,12 +258842,22 @@
       },
       {
         "discussion_id": "anticipation-evidence-and-mechanism-limits",
-        "prompt": "Resolve assay-specific mechanisms, natural strain provenance and broader terminology before extending the record.",
+        "prompt": "Which changes at the GAL3 locus alter preparation in natural environments?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "No canonical_examples, causal_graphs, exact synonyms or xrefs are asserted. The studies do not establish a uniform species-wide phenotype or a common protein mechanism; strain provenance and authority-resolved taxa require further review. Source-qualified MED, Crossref and visible publisher notice links were checked on 2026-10-12; their commentary/review links are not corrections or independent experiments. No correction or retraction was exposed for the two retained papers in these bounded checks. The separate Tagkopoulos 2008 lead (DOI:10.1126/science.1154456) is not counted evidence: its main PMC text was readable, but the indexed 9 June 2008 supplement correction could not be directly inspected. Broad environmental anticipation and adaptive prediction are not assumed exactly equivalent to this qualified class. No exact candidate was found in the pinned/current METPO RDF and ignored/hidden novelty searches; the pinned ontology remains unchanged.",
+        "rationale": "Whole-locus replacements include flanking sequences. Separate the effects of sensor abundance and protein sequence before attributing the onset of induction to an amino acid change. The Wang timing comparison, the Venturelli population measurements and the S288C induction experiment address different questions. Preserve that distinction when comparing predictive responses with metabolic memory or stochastic diversification. The other examples in the record do not establish a shared molecular pathway.",
         "posed_by": "codex",
-        "posed_date": "2026-10-12"
+        "posed_date": "2026-10-12",
+        "attaches_to": [
+          "causal_graphs#yeast_preparation_for_glucose_exhaustion"
+        ],
+        "evidence": [
+          {
+            "reference": "DOI:10.1371/journal.pgen.1006766",
+            "snippet": "modulate the diauxic lag",
+            "notes": "Abstract and Figure 5. The axis labels and Results identify panel A as the correlation and B as the growth curves. The caption reverses those descriptions. The comparison with maltose limits generalization."
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -258146,6 +258867,231 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added cue-triggered environmental anticipation with two primary DOI-backed sources and directly checked scientific-abstract snippets. Reserved 000707, v583 and 1066000-1066099 after ignored/hidden worktree and pending-PR checks. Scope, mechanism, provenance and source-access limits are explicit. Existing traits unchanged; timestamp is the observed UTC curation decision.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T23:56:02Z",
+        "curator": "codex",
+        "action": "TRACE_YEAST_PREPARATION_FOR_GLUCOSE_EXHAUSTION",
+        "changes": "Distinguish a changing sugar mixture from glucose exhaustion. Connect sensing and induction to preparation, a possible growth cost and a later benefit. Separate the S288c reference from the natural time courses.",
+        "llm_assisted": true
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:4932",
+        "taxon_label": "Saccharomyces cerevisiae",
+        "reference": "DOI:10.1371/journal.pbio.1002041",
+        "note": "BC187 began inducing the GAL reporter while glucose was still available in a mixture with galactose. YJM978 responded later. The timing in BC187 is the example here. Separate comparisons in S288C tested the effect of prior expression on growth."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "yeast_preparation_for_glucose_exhaustion",
+        "title": "Yeast preparation for glucose exhaustion",
+        "description": "As glucose declines in a mixture with galactose, some yeast cells activate the GAL program before glucose runs out. Gal3 helps set the response threshold. Early expression can cost growth while glucose remains and improve growth during the transition to galactose.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The cue is the changing sugar mixture. The later condition is glucose exhaustion with galactose available. The model combines natural time courses, comparisons of GAL3 alleles, controlled glucose decline and independent induction of the pathway. They test different links. A benefit at the transition supports the interpretation of preparation but is not required in every environment. The evidence does not establish that this response evolved for prediction or that all strains induce early.",
+        "nodes": [
+          {
+            "node_id": "anticip_mixture",
+            "label": "declining glucose in the presence of galactose",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Glucose is still available when responsive cells begin to prepare for its exhaustion.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The cue combines two substrates with a direction of change. Identifiers for either substrate alone lose that information."
+          },
+          {
+            "node_id": "anticip_sensor",
+            "label": "galactokinase family protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Gal3 senses galactose in this family. Only the regulatory role of the yeast example is used here. Family membership alone does not establish a sensor function.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P13045",
+                "protein_label": "Protein GAL3",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 202,
+                "sequence_version": 2,
+                "role": "Gal3 is a galactose sensor. This reference represents the S288c background used in the threshold comparison. It does not represent the donor alleles, the paralog Gal1 or the engineered activator used in the separate fitness experiment.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1371/journal.pgen.1006766",
+                    "snippet": "the galactose sensor GAL3",
+                    "notes": "Abstract. The reviewed Gal3 reference and NP_010292.1 agree across 520 residues and share the YDR009W locus."
+                  },
+                  {
+                    "reference": "DOI:10.1128/MCB.19.11.7828",
+                    "snippet": "Gal3p binds to Gal80p",
+                    "notes": "Abstract. The molecular comparison concerns Gal3 regulation. It does not establish the sequence of the Gal3 protein in every isolate."
+                  },
+                  {
+                    "reference": "DOI:10.1371/journal.pgen.1006766",
+                    "snippet": "S288C background",
+                    "notes": "Results and Figure 3B. The wild-type point is distinct from the donor replacements. The comparison varied an entire locus including flanking sequences."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR000705"
+          },
+          {
+            "node_id": "anticip_induce",
+            "label": "positive regulation of transcription from RNA polymerase II promoter by galactose",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The yeast GAL program responds to galactose as glucose repression eases. The response threshold varies among strains.",
+            "grounding": "GO:0000435"
+          },
+          {
+            "node_id": "anticip_early",
+            "label": "GAL expression before glucose exhaustion",
+            "node_type": "STATE",
+            "description": "A responsive cell has already induced the program for using the other sugar by the time glucose runs out.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The timing relative to measured glucose exhaustion is essential. Expression or galactose metabolism alone could occur after the shift."
+          },
+          {
+            "node_id": "anticip_cost",
+            "label": "growth cost while glucose remains",
+            "node_type": "STATE",
+            "description": "Cells expressing the program early can grow more slowly during this interval.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a relative fitness cost measured in competition over a defined phase. It does not imply arrest."
+          },
+          {
+            "node_id": "anticip_gain",
+            "label": "growth advantage during transition to galactose",
+            "node_type": "STATE",
+            "description": "Cells with prior expression can gain ground on cells that induce later as the preferred substrate runs out.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This comparison is restricted to the transition and does not imply a higher steady-state growth rate in galactose."
+          },
+          {
+            "node_id": "anticip_trait",
+            "label": "cue-triggered environmental anticipation",
+            "node_type": "TRAIT",
+            "description": "Response to the current mixture prepares cells for the later loss of glucose.",
+            "grounding": "traitmech:000707"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "anticip_mixture",
+            "predicate": "contributes to",
+            "object": "anticip_induce",
+            "description": "The composition and time course of the sugar mixture influence when cells start expressing GAL genes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1004399",
+                "snippet": "the rate at which glucose levels are depleted",
+                "notes": "Abstract and Results, Figures 1\u20133. The study varied the rate of glucose decline with galactose held constant and tracked initiation of the Gal1 fluorescence signal in individual cells."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pbio.1002042",
+                "snippet": "tuned by the dual-sugar mixture",
+                "notes": "Discussion and Results, Figures 1 and 3. In the strain studied, the fraction of early responders varied with the input. Bimodality is not required in every strain."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "anticip_sensor",
+            "predicate": "contributes to",
+            "object": "anticip_induce",
+            "description": "Gal3 helps relieve transcriptional inhibition in response to galactose. Variation at the sensor locus shifts the induction threshold in sugar mixtures.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/MCB.19.11.7828",
+                "snippet": "coprecipitates less Gal80p",
+                "notes": "Abstract. Gal3p, galactose and ATP reduced the association of the repressor with full-length Gal4p. The stronger effect with a fragment does not establish complete dissociation in vivo."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pgen.1006766",
+                "snippet": "major driver of GAL induction variation",
+                "notes": "Abstract and Figure 3. Changing the GAL3 locus shifted the induction threshold within each genetic background. Additional variation came from the background."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pgen.1006766",
+                "snippet": "50% of cells",
+                "notes": "Results and Figure 1. The threshold denotes a fraction of responding cells at a given glucose concentration. It does not specify when each cell responded."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "anticip_induce",
+            "predicate": "contributes to",
+            "object": "anticip_early",
+            "description": "With a sufficiently early response, cells express GAL genes before glucose is gone. Reporter induction can precede substantial consumption of galactose.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pbio.1002041",
+                "snippet": "inducing GAL genes before glucose exhaustion",
+                "notes": "Results and Figure 2C\u2013E. The BC187 curve rises before measured exhaustion. The YJM978 curve rises later."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pbio.1002042",
+                "snippet": "galactose was not significantly consumed for hours",
+                "notes": "Results and Figure 2. Measurements of sugar use in the culture distinguish pathway expression in a subset of cells from bulk galactose consumption."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "anticip_early",
+            "predicate": "contributes to",
+            "object": "anticip_cost",
+            "description": "Early expression can impose a temporary cost while glucose still supports growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pbio.1002041",
+                "snippet": "a fitness cost",
+                "notes": "Results and Figures 5 and 6C. The relative abundance of BC187 fell before exhaustion. Independent activation of the GAL program in the S288C background also carried a cost in glucose."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "anticip_early",
+            "predicate": "contributes to",
+            "object": "anticip_gain",
+            "description": "Prior induction can improve growth as the culture changes carbon source.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pbio.1002041",
+                "snippet": "an advantage over uninduced S288C",
+                "notes": "Results and Figure 6D\u2013E. Inducing the pathway in advance gave a subsequent advantage on transfer to galactose. This test isolates the effect of the program from the genetic differences between natural isolates."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pbio.1002042",
+                "snippet": "a transient fitness advantage",
+                "notes": "Results and Figure 4. Delaying galactose availability lengthened the growth interruption. The benefit appeared at glucose depletion."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "anticip_early",
+            "predicate": "contributes to",
+            "object": "anticip_trait",
+            "description": "The response anticipates loss of the preferred substrate. Galactose itself is already present.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pbio.1002041",
+                "snippet": "anticipate the depletion of a preferred nutrient",
+                "notes": "Article summary and Figures 2 and 6. Timing in the mixed environment and the benefit of prior expression jointly support preparation for a distinct later condition."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pbio.1002042",
+                "snippet": "a future shift in carbon metabolism",
+                "notes": "Discussion. Only part of the measured population prepared early under some mixtures."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          }
+        ]
       }
     ]
   },
@@ -262632,12 +263578,15 @@
       },
       {
         "discussion_id": "trail-memory-source-and-mechanism-limits",
-        "prompt": "Resolve source versions, assay discrepancies and culture provenance before assigning taxa or mechanisms.",
+        "prompt": "Which component of the trace affects route choice, and how does a plasmodium sense it?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "Coated-versus-blank substrates manipulate spatial trace information along with the environment, not exclusively a memory molecule. The 2017 significance-statistic discrepancy and 2024 group-size discrepancy remain visible source gaps. The 2024 arXiv v1 was posted after journal publication; its seven-per-group wording and differing illumination details do not silently correct the publisher-formatted PDF. Supplement illustrations do not establish crossing frequencies. Bounded Crossref/MED and publisher checks do not establish exhaustive absence of notices or corrected-version equivalence. The evidence concerns cultured Physarum, not species-wide possession or all microbes. Natural culture provenance remains unverified. No canonical taxa, exact external mappings, protein examples or molecular causal graph are asserted. Unknown trail components, sensory mechanisms, unread supplements and raw-data reanalysis remain research gaps. Source hashes, access limits and actual native snippet-verifier outcomes are retained in the source-verification sidecar.",
+        "rationale": "Coating changes the substrate as well as the contrast between a trail and its surroundings. The network that generates movement is distinct from the unresolved sensory step. The 2017 statistical discrepancy, conflicting 2024 group sizes and culture provenance still need independent resolution. Earlier preprint wording cannot correct the published article. The species example identifies the organism in the choice test. The evidence does not identify its strain or show that every isolate avoids trails. The sequence example concerns actin in the motile stage. The earlier verification record documents checks of author-hosted copies. The new readings also confirm the conflicting group sizes in the archived 2024 text. The new analysis does not reanalyse raw trajectories or supplementary recordings.",
         "posed_by": "codex",
-        "posed_date": "2026-10-13"
+        "posed_date": "2026-10-13",
+        "attaches_to": [
+          "causal_graphs#plasmodial_path_marking_and_route_choice"
+        ]
       },
       {
         "discussion_id": "trail-memory-historical-identity",
@@ -262656,6 +263605,180 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added extracellular-trail-based spatial memory with three primary DOI sources and contiguous snippets. Retained assay, version, mechanism and historical-identity limits. Reserved 000715, v591 and 1066800-1066899 after scoped ignored/hidden, retained-history, independent-copy and pending-PR checks; numeric false positives were explicitly adjudicated. No canonical taxa or causal graph; existing records unchanged. Timestamp is the observed UTC post-audit confirmation, not an estimated write time.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T23:56:02Z",
+        "curator": "codex",
+        "action": "RELATE_PLASMODIAL_MOVEMENT_TO_TRAIL_GUIDED_EXPLORATION",
+        "changes": "Separate cortical motility from trail recognition, identify the organism in the maze study at species rank and preserve uncertainties about strain history, sensory mechanism and conflicting numerical reports.",
+        "llm_assisted": true
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:5791",
+        "taxon_label": "Badhamia polycephala",
+        "reference": "DOI:10.1073/pnas.1215037109",
+        "note": "Reported as Physarum polycephalum. In the Y maze, 39 of 40 cultured plasmodia chose the unmarked arm when the other carried slime. The same study found that uniform coating hindered navigation around an obstacle. This example concerns the behaviour of the observed plasmodia. The original stocks came from Southern Biological Supplies. Their strain identity and collection history remain unresolved."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "plasmodial_path_marking_and_route_choice",
+        "title": "A slime trail can redirect a foraging plasmodium",
+        "description": "A crawling plasmodium leaves a trace of its route on the substrate. When unmarked territory is available, a later encounter with the trace can divert the advancing front. In this way a past movement changes a later decision.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The behavioural evidence comes from cultured Physarum polycephalum. A choice test compares marked and unmarked arms, a coating experiment masks local contrasts, and tracking reveals occasional crossings. The motor steps draw on separate microplasmodium studies. They explain movement during marking. No experiment links a particular actin sequence to recognition of a trail, and the active cue and its sensor remain unresolved.",
+        "nodes": [
+          {
+            "node_id": "trailmem_actin",
+            "label": "cytoplasmic actin",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Actin is the filament subunit in the contractile network beneath the cell surface.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P02576",
+                "protein_label": "Actin, plasmodial isoform",
+                "taxon_id": "NCBITaxon:5791",
+                "taxon_label": "Badhamia polycephala",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 103,
+                "sequence_version": 2,
+                "role": "Reference actin for the plasmodial stage of the organism reported as Physarum polycephalum. The cortical studies concern the network. They do not resolve molecules from individual loci or identify a receptor for slime.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1089/dna.1.1988.7.317",
+                    "snippet": "cDNA clones corresponding to the ardB and ardC loci were isolated",
+                    "notes": "Hamelin et al., abstract. The two coding sequences encode the same abundant actin. Both loci are transcribed in plasmodia. The authors did not detect an ardA2-17 transcript. UniProt links this study to P02576."
+                  },
+                  {
+                    "reference": "DOI:10.1007/BF00214663",
+                    "snippet": "a cortical and fibrillar actin system in living specimens",
+                    "notes": "Abstract. Fluorescent probes revealed different actin systems in the microplasmodia. The probes were muscle proteins and did not identify the native isoform in a maze assay."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR004000 also includes actin-related proteins. IPR004001 and IPR020902 denote conserved sites and IPR043129 denotes a domain. Neither the broader family nor the sites isolate conventional actin."
+          },
+          {
+            "node_id": "trailmem_force",
+            "label": "contractile force transmission at the cell cortex",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The cell transfers force to its substrate at sites where the cortical network is attached.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The cortical actin cytoskeleton is a structure. Here the step is mechanical force transmission during crawling."
+          },
+          {
+            "node_id": "trailmem_move",
+            "label": "cell motility",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "An advancing plasmodium moves over a surface.",
+            "grounding": "GO:0048870"
+          },
+          {
+            "node_id": "trailmem_mark",
+            "label": "deposition of an extracellular slime trail",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The advancing cell leaves material along its path. This gives a later encounter information about a previous position.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "General secretion omits the spatial pattern left by a moving cell. The individual chemical cue remains unknown."
+          },
+          {
+            "node_id": "trailmem_choice",
+            "label": "avoidance of a previously marked route",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A plasmodium with a choice of routes preferentially advances onto unmarked substrate. Re-entry can still occur.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The measured bias depends on an earlier route. It does not distinguish a chemical gradient from detection near the substrate."
+          },
+          {
+            "node_id": "trailmem_trait",
+            "label": "extracellular-trail-based spatial memory",
+            "node_type": "TRAIT",
+            "description": "The position of an earlier trail affects which territory the cell subsequently explores.",
+            "grounding": "traitmech:000715"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "trailmem_actin",
+            "predicate": "contributes to",
+            "object": "trailmem_force",
+            "description": "Cortical actin participates in the contraction that generates force during movement. The experiments leave the contributions of individual isoforms unresolved.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/BF00214663",
+                "snippet": "the cortical actin system is mainly involved in motive force generation",
+                "notes": "Abstract, interpretation of fluorescent imaging. Contraction cycles correlated with streaming and volume changes. The paper distinguishes the cortex from fibrils deeper in the cell."
+              },
+              {
+                "reference": "DOI:10.1098/rsif.2015.0099",
+                "snippet": "where the actomyosin cortical layer anchors to the substratum",
+                "notes": "Abstract. Force transmission varied with fragment geometry. The authors describe a contribution of fibrils in some shapes."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "trailmem_force",
+            "predicate": "contributes to",
+            "object": "trailmem_move",
+            "description": "Locomotion depends on how traction is distributed. Oscillation by itself can accompany a shape change without net displacement.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1098/rsif.2015.0099",
+                "snippet": "an asymmetry in the shape and/or the force distribution",
+                "notes": "Abstract. The authors observed motility only with asymmetry of shape or force. This observation does not make either condition sufficient."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "trailmem_move",
+            "predicate": "contributes to",
+            "object": "trailmem_mark",
+            "description": "Forward movement determines the location of the material left along a previous path.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1215037109",
+                "snippet": "leaves behind a thick mat of nonliving, translucent, extracellular slime",
+                "notes": "Introduction and Figure 1. The authors describe deposition by a moving plasmodium. They did not resolve the active constituent."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "trailmem_mark",
+            "predicate": "contributes to",
+            "object": "trailmem_choice",
+            "description": "A local trace can bias a subsequent route choice. Plasmodia preferentially entered the blank arm when the other arm carried slime from the same stock. Smaller individuals sometimes crossed a previous path.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2312611121",
+                "snippet": "acts as an avoidance cue",
+                "notes": "Discussion and Results on observed trajectories in Figure 2. The authors report crossing by some smaller plasmodia and distinguish recorded paths from simulations. The Y-maze result from Reid et al. is reported in the record evidence."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "trailmem_choice",
+            "predicate": "contributes to",
+            "object": "trailmem_trait",
+            "description": "Avoidance can redirect exploration because the trace persists after the cell has moved on. Uniform coating obscures which paths are new. The benefit of using this information varied with maze geometry.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1088/1361-6463/aa87df",
+                "snippet": "using extracellular slime as an external spatial memory",
+                "notes": "Abstract and maze comparisons. The reported benefit was specific to open and simpler settings. It does not establish improved fitness or a benefit in every maze."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          }
+        ]
       }
     ]
   },
@@ -267917,12 +269040,15 @@
       },
       {
         "discussion_id": "isogamy-examples-and-mechanism",
-        "prompt": "Resolve natural strain provenance and mechanisms before extension.",
+        "prompt": "How closely do the sizes of the two gametes correspond in individual wild-type matings?",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "The cited microalgal studies justify the trait, but collection provenance and unperturbed gamete measurements should be checked before adding a natural canonical example. A wild-type label alone does not establish that a reference strain lacks mutations. Do not turn MID-dependent mating-structure positioning into a demonstrated cause of gamete-size similarity. Resolve native protein accessions and experimentally tested size-control dependencies before a causal graph; no NONMECHANISTIC graph bypasses grounding. Read the remaining source material before quantitative or evolutionary extensions. Keep full-text quote checks distinct from abstract-resolver verdicts.",
+        "rationale": "The mat3 comparison shows how one partner class can become exceptionally small. The rescue study measures gametes of a single mating type. Neither result establishes how the two size distributions correspond in unperturbed populations or in individual fusing pairs. Check strain provenance and compare both mating types directly. Preserve the discrepancy in the CC-620 and CC-621 labels. MAT3 translation AAK68064.1 agrees with Q94FG7, but that unreviewed record lacks a linked proteome or experimental structure. The reviewed HAP2 example supports fusion. The MID study concerns the position of the mating apparatus.",
         "posed_by": "codex",
-        "posed_date": "2026-10-05"
+        "posed_date": "2026-10-05",
+        "attaches_to": [
+          "causal_graphs#chlamydomonas_gamete_size_and_fusion"
+        ]
       }
     ],
     "curation_history": [
@@ -267932,6 +269058,218 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added isogamy with two primary DOI-backed sources and exact full-text and scientific-abstract snippets. Kept gamete-size similarity distinct from structural symmetry, mating-type identity and sequence features. Ignored-and-hidden novelty and allocation searches found no exact record or collision. Reserved METPO:1057300 in v496 under phenotype. Deferred natural canonical taxa, lexical mappings and causal graphs, with strain mutations and source-access limits explicit.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-16T23:56:01Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_GAMETE_SIZE_AND_FUSION",
+        "changes": "Connect Chlamydomonas size comparisons and rescue evidence to MAT3, document a separate role for HAP2 in fusion, and preserve the limits on wild-type size comparisons and the stock label discrepancy.",
+        "llm_assisted": true
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:3055",
+        "taxon_label": "Chlamydomonas reinhardtii",
+        "reference": "DOI:10.1038/s42003-022-04275-y",
+        "note": "Innami et al. identify Chlamydomonas reinhardtii as isogamous and examine the different positions of its mating structures. The designation applies to the reference species. It does not imply size equality in every cross, strain or mutant. The experimental lines are laboratory material."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "chlamydomonas_gamete_size_and_fusion",
+        "title": "Size control and gamete fusion in Chlamydomonas",
+        "description": "MAT3 helps set gamete size through division control. A change in the size of plus gametes can disrupt the usual similarity between mating types. HAP2 helps paired gametes fuse. These two contributions to isogamy can vary independently.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This model joins separate studies of cell division, gamete size and fusion in a species described as isogamous. The contribution of size regulation to similarity across mating types is inferred from a perturbation on the plus side. No study here shows that cells measure a partner or that similar size causes fusion. The final two edges identify the joint requirements for the phenotype. The model does not explain the evolutionary origin of isogamy.",
+        "nodes": [
+          {
+            "node_id": "isog_rb",
+            "label": "retinoblastoma family protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "In Chlamydomonas reinhardtii the mat3 locus encodes an RB homolog. The family term does not specify a mating type.",
+            "grounding": "InterPro:IPR028309"
+          },
+          {
+            "node_id": "isog_division",
+            "label": "regulation of cell division",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Size-dependent control influences both entry into the division cycle and the number of divisions.",
+            "grounding": "GO:0051302"
+          },
+          {
+            "node_id": "isog_size",
+            "label": "regulation of cell size",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Division control helps set the size of daughter cells that can become gametes.",
+            "grounding": "GO:0008361"
+          },
+          {
+            "node_id": "isog_similarity",
+            "label": "similar size of gametes of opposite mating types",
+            "node_type": "STATE",
+            "description": "The gametes are comparable in size even though their mating structures differ. Individual sizes can vary.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a size comparison across two types of gametes. Cell size alone does not express the comparison and isogamy also requires fusion."
+          },
+          {
+            "node_id": "isog_hap",
+            "label": "HAP2/GCS1 family protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The fusion protein in this example localizes to the mating structure of the minus gamete.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A4GRC6",
+                "protein_label": "Hapless 2",
+                "taxon_id": "NCBITaxon:3055",
+                "taxon_label": "Chlamydomonas reinhardtii",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 53,
+                "sequence_version": 2,
+                "role": "The Chlamydomonas protein acts on the minus side of gamete fusion. Its role concerns the joining of membranes. No effect on gamete size is implied.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1242/dev.118844",
+                    "snippet": "the cytoplasmic region targets HAP2 to the site of fusion",
+                    "notes": "Abstract. A4GRC6 links the functional paper to the species and protein. The authors distinguish localization at the fusion site from expression on the cell surface."
+                  },
+                  {
+                    "reference": "DOI:10.7554/eLife.39772",
+                    "snippet": "wild-type HAP2-HA gametes",
+                    "notes": "Results and Figure 7. The tagged wild-type control restores fusion in the hap2 background. The entry represents the native protein, and the experiment uses a tagged construct."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR040326"
+          },
+          {
+            "node_id": "isog_fusion",
+            "label": "cell-cell fusion",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The two gametes merge to form a zygote. Initial pairing can occur without fusion.",
+            "grounding": "GO:0140253"
+          },
+          {
+            "node_id": "isog_trait",
+            "label": "isogamy",
+            "node_type": "TRAIT",
+            "description": "Fusion of gametes of similar size, irrespective of mating-structure asymmetry.",
+            "grounding": "traitmech:000619"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "isog_rb",
+            "predicate": "contributes to",
+            "object": "isog_division",
+            "description": "The MAT3 product helps restrain cell division in relation to size in Chlamydomonas.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1101/gad.892101",
+                "snippet": "an RB homolog encoded by the mat3 gene",
+                "notes": "Abstract. The study identifies the protein family and the locus. AF375824.1 links the translation to this paper."
+              },
+              {
+                "reference": "DOI:10.1101/gad.892101",
+                "snippet": "extra rounds of S phase/mitosis",
+                "notes": "Abstract and Figure 3. The mutant divides more times than expected from cell size. This result concerns division control."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "isog_division",
+            "predicate": "contributes to",
+            "object": "isog_size",
+            "description": "Extra divisions yield small daughters. Restoring MAT3 also restores the characteristic size of cells measured as gametes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1101/gad.892101",
+                "snippet": "size distribution profile is indistinguishable",
+                "notes": "Results and Table 1. Wild type, deletion and rescue gave mean volumes of 113, 23 and 115 cubic micrometres respectively. Division numbers came from a separate assay. The publisher PDF was accessible as indexed text."
+              },
+              {
+                "reference": "DOI:10.1101/gad.892101",
+                "snippet": "determined for gametes",
+                "notes": "Table 1 note and Methods. The authors estimated volumes from cell dimensions in a plus background. The experiment supplies no matched minus cohort."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "isog_size",
+            "predicate": "contributes to",
+            "object": "isog_similarity",
+            "description": "Control of plus gamete size helps maintain the usual size relation to minus gametes. This inference rests on the loss of that relation when plus cells become unusually small.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1091/mbc.6.12.1807",
+                "snippet": "the vegetative cells and gametes are substantially smaller than wild-type cells",
+                "notes": "Results, page 1809. The small mat3 plus gametes averaged 2.8 micrometres in length compared with 6.6 for wild-type minus gametes. Figure 1C compares 100 cells per group. Methods, Results, Table 1 and the stock catalog identify the minus control as CC-621. The Figure 1 legend instead labels the minus control CC-620. The comparison is between groups."
+              },
+              {
+                "reference": "DOI:10.1091/mbc.6.12.1807",
+                "snippet": "the cells display no obvious impairment",
+                "notes": "Results, page 1809. The authors include mating among the apparently preserved abilities. This observation argues against requiring a precise size match for fusion."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "isog_hap",
+            "predicate": "contributes to",
+            "object": "isog_fusion",
+            "description": "Functional HAP2 in the minus gamete supports membrane merger after adhesion.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1242/dev.118844",
+                "snippet": "fails to rescue fusion",
+                "notes": "Abstract. One altered form reached the surface but failed to localize to the fusion site or restore fusion."
+              },
+              {
+                "reference": "DOI:10.7554/eLife.39772",
+                "snippet": "fusion was essentially absent",
+                "notes": "Figure 7E\u2013I. Two altered forms retained pairing and showed very little fusion. The study scored fusion by following the formation of zygotes with four cilia."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "isog_similarity",
+            "predicate": "contributes to",
+            "object": "isog_trait",
+            "description": "The size comparison distinguishes isogamy from fusion between markedly different-sized gamete classes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s42003-022-04275-y",
+                "snippet": "cannot be distinguished from each other based on their size",
+                "notes": "Introduction. The authors also describe asymmetry in the placement of mating structures. This edge expresses part of the definition."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "isog_fusion",
+            "predicate": "contributes to",
+            "object": "isog_trait",
+            "description": "The fusion step completes an isogamous mating when the partners are similar in size.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.39772",
+                "snippet": "Gamete fusion in Chlamydomonas",
+                "notes": "Figure 7D and I. The experiment establishes the transition to a zygote. The figure does not supply paired gamete size measurements."
+              },
+              {
+                "reference": "DOI:10.1111/evo.13427",
+                "snippet": "isogamous alga Chlamydomonas reinhardtii",
+                "notes": "Abstract. Seed and Tomkins identify the species as isogamous. Their comparison of gametes with vegetative cells does not measure the size difference between mating types."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          }
+        ]
       }
     ]
   },

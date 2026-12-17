@@ -11,8 +11,7 @@ parent_traits:
 - METPO:1000059
 evidence:
 - reference: DOI:10.1002/2211-5463.13016
-  snippet: cells divide at a right angle to the longitudinal filament axis and in
-    planes parallel or oblique to the primary trichomes.
+  snippet: planes parallel or oblique to the primary trichomes.
   notes: Springstein et al. (2020), Introduction; primary full-text XML https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7714070/fullTextXML
     and actual Figure 2E inspected. The text links multiplanar division to multiseriate
     Chlorogloeopsis fritschii PCC 6912 trichomes, contrasting them with lateral Fischerella
@@ -49,6 +48,13 @@ canonical_examples:
     identity. Live NCBI efetch https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=taxonomy&id=1124
     confirms the current species name and rank species, not an NH-1260 accession or
     independent phenotype evidence. Not every cell, stage or condition is multiseriate.
+- taxon_id: NCBITaxon:306281
+  taxon_label: Fischerella muscicola PCC 7414
+  reference: DOI:10.1186/s12862-017-1053-5
+  note: Koch et al., Results and supplementary Figure S1A, report multiple rows in
+    main filaments in the salt comparison. Branches were also present. This observation
+    comes from the environmental comparison, independently of the FtsZ experiment.
+    It does not assign a permanent row pattern to this strain.
 discussions:
 - discussion_id: multiseriate-trichome-scope
   prompt: Review the closer multicellular morphology parent and terminology.
@@ -69,18 +75,19 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-08'
 - discussion_id: multiseriate-trichome-mechanism
-  prompt: Resolve native division-plane control without conflating experimental states.
+  prompt: What controls division orientation during native multiseriate growth?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The cited studies distinguish natural developmental states, environment-associated
-    changes and engineered protein overexpression. Do not transfer an engineered phenotype
-    to a natural canonical example or infer a gene mechanism from transcript correlations.
-    Neither salt exposure, a fixed row number, a persistent filament length nor a
-    fitness benefit defines the whole class. No causal graph is proposed pending a
-    protein-resolved native mechanism with verified accessions; mechanism is deferred,
-    not claimed absent.
+  rationale: The expression experiment supports a contribution of FtsZ to the observed
+    change in division planes. It leaves the relationship between abundance and orientation
+    unresolved. The separate environmental and field comparisons do not establish
+    an FtsZ mechanism. Chlorogloeopsis already formed multiseriate trichomes in the
+    reference condition. Neither the transcript correlations nor the proposed interaction
+    with MreB establishes a native switch.
   posed_by: codex
   posed_date: '2026-10-08'
+  attaches_to:
+  - causal_graphs#division_planes_and_adjacent_rows_in_fischerella
 curation_history:
 - timestamp: '2026-10-08T07:45:42Z'
   curator: codex
@@ -91,3 +98,120 @@ curation_history:
     bundled trichomes and engineered morphotypes distinct. Existing records unchanged;
     timestamp is observed UTC.
   llm_assisted: true
+- timestamp: '2026-12-16T23:56:02Z'
+  curator: codex
+  action: CONNECT_DIVISION_ORIENTATION_TO_MULTIROW_TRICHOMES
+  changes: Distinguish ordered rows from branches and clusters. Add the environmental
+    observation in Fischerella muscicola PCC 7414 and explain the strain boundary
+    of the FtsZ sequence example.
+  llm_assisted: true
+causal_graphs:
+- graph_id: division_planes_and_adjacent_rows_in_fischerella
+  title: How changes in the plane of division can add rows to a filament
+  description: Transverse divisions can extend a single row. A different division
+    angle can place daughters side by side. Repeated divisions can then produce several
+    adjacent rows in a trichome.
+  scope_status: MECHANISTIC
+  scope_notes: The FtsZ evidence comes from an experimental change in expression in
+    Fischerella muscicola PCC 7414. The environmental comparison in the same strain
+    independently documents multirow growth but does not identify its regulator. A
+    field observation and a culture comparison in Chlorogloeopsis establish a similar
+    morphology. No protein requirement is transferred between genera.
+  nodes:
+  - node_id: multiser_ftsz
+    label: FtsZ
+    node_type: GENE_OR_PROTEIN
+    description: Division protein that assembles at future septa. The experiment changed
+      its expression and examined where divisions occurred.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A2N6JXP9
+      protein_label: Cell division protein FtsZ
+      taxon_id: NCBITaxon:2019572
+      taxon_label: Fischerella muscicola CCMEE 5323
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 29
+      sequence_version: 1
+      proteome_id: UP000235036
+      role: FtsZ reference for Fischerella muscicola. The CCMEE 5323 sequence matches
+        all 430 residues of the RefSeq protein assigned to PCC 7414 in File S1. The
+        images concern PCC 7414. There is no phenotype assignment to CCMEE 5323.
+      evidence:
+      - reference: DOI:10.1002/2211-5463.13016
+        snippet: mid‐cell FtsZ rings are present
+        notes: Results on immunofluorescence. The authors visualized rings in vegetative
+          trichomes and distinguished heterocysts. In File S1, the FtsZ column lists
+          WP_026085701.1 for PCC 7414. That RefSeq sequence is shared across Fischerella.
+          It does not identify a particular fusion protein.
+    grounding: InterPro:IPR000158
+  - node_id: multiser_planes
+    label: cell division in multiple planes
+    node_type: BIOLOGICAL_PROCESS
+    description: Within a filament, some divisions have a different orientation from
+      the divisions that extend a single row.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Cytokinesis alone does not specify a change in the orientation
+      of successive divisions relative to a trichome.
+  - node_id: multiser_rows
+    label: addition of adjacent cell rows within a trichome
+    node_type: BIOLOGICAL_PROCESS
+    description: Daughter cells can occupy positions alongside an existing row while
+      remaining part of the same filament.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This step describes side-by-side placement of daughters within
+      one trichome. Neither generic cell division nor a branch junction specifies
+      this arrangement.
+  - node_id: multiser_trait
+    label: cyanobacterial multiseriate trichome formation
+    node_type: TRAIT
+    description: A single trichome develops more than one adjacent row of cells.
+    grounding: traitmech:000676
+  edges:
+  - subject: multiser_ftsz
+    predicate: contributes to
+    object: multiser_planes
+    description: Changing FtsZ expression in Fischerella muscicola PCC 7414 altered
+      division orientation in some trichomes. The authors could not measure comparative
+      protein levels across all conditions.
+    evidence:
+    - reference: DOI:10.1002/2211-5463.13016
+      snippet: divided at different angles
+      notes: Results and Figure 6C. The authors describe a deviation from the usual
+        division planes in some cells with tagged FtsZ. They also observed swollen
+        cells. Swelling alone does not demonstrate a change in plane.
+    - reference: DOI:10.1002/2211-5463.13016
+      snippet: multiple divisions in all planes
+      notes: Results, Figure 6C and D. This comparison concerns only some cells in
+        the experimental populations. Other cells kept their usual form. The data
+        do not establish the mechanism of orientation in untreated filaments.
+    predicate_id: RO:0002326
+  - subject: multiser_planes
+    predicate: contributes to
+    object: multiser_rows
+    description: A shift in division plane can add daughter cells alongside a row.
+      In the reported filaments the change accompanied the appearance of adjacent
+      rows. A division in a new plane can also initiate a branch.
+    evidence:
+    - reference: DOI:10.1002/2211-5463.13016
+      snippet: forming multiseriate trichomes
+      notes: Results, Figure 6C. The paired micrographs and text link divisions at
+        new angles to multirow trichomes. The placement of daughter cells is a geometric
+        interpretation of these observations.
+    predicate_id: RO:0002326
+  - subject: multiser_rows
+    predicate: contributes to
+    object: multiser_trait
+    description: The new rows give the main trichome a multiseriate form. Ordered
+      rows in a filament distinguish this outcome from a loose cell cluster.
+    evidence:
+    - reference: DOI:10.1186/s12862-017-1053-5
+      snippet: the main filaments also turned multiseriate
+      notes: Results and supplementary Figure S1. The authors report highly branched
+        Fischerella with multiseriate main filaments. Supplementary Figure S6 shows
+        a different comparison in Chlorogloeopsis.
+    - reference: DOI:10.3126/on.v14i1.16445
+      snippet: uniseriate to multiseriate filaments
+      notes: Conclusions and Figure 1, printed page 96. Halder describes a developmental
+        change in field material identified as Chlorogloeopsis fritschii. The panels
+        do not trace a single filament through time.
+    predicate_id: RO:0002326

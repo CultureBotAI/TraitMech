@@ -54,20 +54,22 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-05'
 - discussion_id: isogamy-examples-and-mechanism
-  prompt: Resolve natural strain provenance and mechanisms before extension.
+  prompt: How closely do the sizes of the two gametes correspond in individual wild-type
+    matings?
   kind: CURATION_TODO
   status: OPEN
-  rationale: The cited microalgal studies justify the trait, but collection provenance
-    and unperturbed gamete measurements should be checked before adding a natural
-    canonical example. A wild-type label alone does not establish that a reference
-    strain lacks mutations. Do not turn MID-dependent mating-structure positioning
-    into a demonstrated cause of gamete-size similarity. Resolve native protein accessions
-    and experimentally tested size-control dependencies before a causal graph; no
-    NONMECHANISTIC graph bypasses grounding. Read the remaining source material before
-    quantitative or evolutionary extensions. Keep full-text quote checks distinct
-    from abstract-resolver verdicts.
+  rationale: The mat3 comparison shows how one partner class can become exceptionally
+    small. The rescue study measures gametes of a single mating type. Neither result
+    establishes how the two size distributions correspond in unperturbed populations
+    or in individual fusing pairs. Check strain provenance and compare both mating
+    types directly. Preserve the discrepancy in the CC-620 and CC-621 labels. MAT3
+    translation AAK68064.1 agrees with Q94FG7, but that unreviewed record lacks a
+    linked proteome or experimental structure. The reviewed HAP2 example supports
+    fusion. The MID study concerns the position of the mating apparatus.
   posed_by: codex
   posed_date: '2026-10-05'
+  attaches_to:
+  - causal_graphs#chlamydomonas_gamete_size_and_fusion
 curation_history:
 - timestamp: '2026-10-05T11:50:56Z'
   curator: codex
@@ -79,3 +81,194 @@ curation_history:
     in v496 under phenotype. Deferred natural canonical taxa, lexical mappings and
     causal graphs, with strain mutations and source-access limits explicit.
   llm_assisted: true
+- timestamp: '2026-12-16T23:56:01Z'
+  curator: codex
+  action: DISTINGUISH_GAMETE_SIZE_AND_FUSION
+  changes: Connect Chlamydomonas size comparisons and rescue evidence to MAT3, document
+    a separate role for HAP2 in fusion, and preserve the limits on wild-type size
+    comparisons and the stock label discrepancy.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:3055
+  taxon_label: Chlamydomonas reinhardtii
+  reference: DOI:10.1038/s42003-022-04275-y
+  note: Innami et al. identify Chlamydomonas reinhardtii as isogamous and examine
+    the different positions of its mating structures. The designation applies to the
+    reference species. It does not imply size equality in every cross, strain or mutant.
+    The experimental lines are laboratory material.
+causal_graphs:
+- graph_id: chlamydomonas_gamete_size_and_fusion
+  title: Size control and gamete fusion in Chlamydomonas
+  description: MAT3 helps set gamete size through division control. A change in the
+    size of plus gametes can disrupt the usual similarity between mating types. HAP2
+    helps paired gametes fuse. These two contributions to isogamy can vary independently.
+  scope_status: MECHANISTIC
+  scope_notes: This model joins separate studies of cell division, gamete size and
+    fusion in a species described as isogamous. The contribution of size regulation
+    to similarity across mating types is inferred from a perturbation on the plus
+    side. No study here shows that cells measure a partner or that similar size causes
+    fusion. The final two edges identify the joint requirements for the phenotype.
+    The model does not explain the evolutionary origin of isogamy.
+  nodes:
+  - node_id: isog_rb
+    label: retinoblastoma family protein
+    node_type: GENE_OR_PROTEIN
+    description: In Chlamydomonas reinhardtii the mat3 locus encodes an RB homolog.
+      The family term does not specify a mating type.
+    grounding: InterPro:IPR028309
+  - node_id: isog_division
+    label: regulation of cell division
+    node_type: BIOLOGICAL_PROCESS
+    description: Size-dependent control influences both entry into the division cycle
+      and the number of divisions.
+    grounding: GO:0051302
+  - node_id: isog_size
+    label: regulation of cell size
+    node_type: BIOLOGICAL_PROCESS
+    description: Division control helps set the size of daughter cells that can become
+      gametes.
+    grounding: GO:0008361
+  - node_id: isog_similarity
+    label: similar size of gametes of opposite mating types
+    node_type: STATE
+    description: The gametes are comparable in size even though their mating structures
+      differ. Individual sizes can vary.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is a size comparison across two types of gametes. Cell size
+      alone does not express the comparison and isogamy also requires fusion.
+  - node_id: isog_hap
+    label: HAP2/GCS1 family protein
+    node_type: GENE_OR_PROTEIN
+    description: The fusion protein in this example localizes to the mating structure
+      of the minus gamete.
+    protein_examples:
+    - uniprot_id: UniProtKB:A4GRC6
+      protein_label: Hapless 2
+      taxon_id: NCBITaxon:3055
+      taxon_label: Chlamydomonas reinhardtii
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 53
+      sequence_version: 2
+      role: The Chlamydomonas protein acts on the minus side of gamete fusion. Its
+        role concerns the joining of membranes. No effect on gamete size is implied.
+      evidence:
+      - reference: DOI:10.1242/dev.118844
+        snippet: the cytoplasmic region targets HAP2 to the site of fusion
+        notes: Abstract. A4GRC6 links the functional paper to the species and protein.
+          The authors distinguish localization at the fusion site from expression
+          on the cell surface.
+      - reference: DOI:10.7554/eLife.39772
+        snippet: wild-type HAP2-HA gametes
+        notes: Results and Figure 7. The tagged wild-type control restores fusion
+          in the hap2 background. The entry represents the native protein, and the
+          experiment uses a tagged construct.
+    grounding: InterPro:IPR040326
+  - node_id: isog_fusion
+    label: cell-cell fusion
+    node_type: BIOLOGICAL_PROCESS
+    description: The two gametes merge to form a zygote. Initial pairing can occur
+      without fusion.
+    grounding: GO:0140253
+  - node_id: isog_trait
+    label: isogamy
+    node_type: TRAIT
+    description: Fusion of gametes of similar size, irrespective of mating-structure
+      asymmetry.
+    grounding: traitmech:000619
+  edges:
+  - subject: isog_rb
+    predicate: contributes to
+    object: isog_division
+    description: The MAT3 product helps restrain cell division in relation to size
+      in Chlamydomonas.
+    evidence:
+    - reference: DOI:10.1101/gad.892101
+      snippet: an RB homolog encoded by the mat3 gene
+      notes: Abstract. The study identifies the protein family and the locus. AF375824.1
+        links the translation to this paper.
+    - reference: DOI:10.1101/gad.892101
+      snippet: extra rounds of S phase/mitosis
+      notes: Abstract and Figure 3. The mutant divides more times than expected from
+        cell size. This result concerns division control.
+    predicate_id: RO:0002326
+  - subject: isog_division
+    predicate: contributes to
+    object: isog_size
+    description: Extra divisions yield small daughters. Restoring MAT3 also restores
+      the characteristic size of cells measured as gametes.
+    evidence:
+    - reference: DOI:10.1101/gad.892101
+      snippet: size distribution profile is indistinguishable
+      notes: Results and Table 1. Wild type, deletion and rescue gave mean volumes
+        of 113, 23 and 115 cubic micrometres respectively. Division numbers came from
+        a separate assay. The publisher PDF was accessible as indexed text.
+    - reference: DOI:10.1101/gad.892101
+      snippet: determined for gametes
+      notes: Table 1 note and Methods. The authors estimated volumes from cell dimensions
+        in a plus background. The experiment supplies no matched minus cohort.
+    predicate_id: RO:0002326
+  - subject: isog_size
+    predicate: contributes to
+    object: isog_similarity
+    description: Control of plus gamete size helps maintain the usual size relation
+      to minus gametes. This inference rests on the loss of that relation when plus
+      cells become unusually small.
+    evidence:
+    - reference: DOI:10.1091/mbc.6.12.1807
+      snippet: the vegetative cells and gametes are substantially smaller than wild-type
+        cells
+      notes: Results, page 1809. The small mat3 plus gametes averaged 2.8 micrometres
+        in length compared with 6.6 for wild-type minus gametes. Figure 1C compares
+        100 cells per group. Methods, Results, Table 1 and the stock catalog identify
+        the minus control as CC-621. The Figure 1 legend instead labels the minus
+        control CC-620. The comparison is between groups.
+    - reference: DOI:10.1091/mbc.6.12.1807
+      snippet: the cells display no obvious impairment
+      notes: Results, page 1809. The authors include mating among the apparently preserved
+        abilities. This observation argues against requiring a precise size match
+        for fusion.
+    predicate_id: RO:0002326
+  - subject: isog_hap
+    predicate: contributes to
+    object: isog_fusion
+    description: Functional HAP2 in the minus gamete supports membrane merger after
+      adhesion.
+    evidence:
+    - reference: DOI:10.1242/dev.118844
+      snippet: fails to rescue fusion
+      notes: Abstract. One altered form reached the surface but failed to localize
+        to the fusion site or restore fusion.
+    - reference: DOI:10.7554/eLife.39772
+      snippet: fusion was essentially absent
+      notes: Figure 7E–I. Two altered forms retained pairing and showed very little
+        fusion. The study scored fusion by following the formation of zygotes with
+        four cilia.
+    predicate_id: RO:0002326
+  - subject: isog_similarity
+    predicate: contributes to
+    object: isog_trait
+    description: The size comparison distinguishes isogamy from fusion between markedly
+      different-sized gamete classes.
+    evidence:
+    - reference: DOI:10.1038/s42003-022-04275-y
+      snippet: cannot be distinguished from each other based on their size
+      notes: Introduction. The authors also describe asymmetry in the placement of
+        mating structures. This edge expresses part of the definition.
+    predicate_id: RO:0002326
+  - subject: isog_fusion
+    predicate: contributes to
+    object: isog_trait
+    description: The fusion step completes an isogamous mating when the partners are
+      similar in size.
+    evidence:
+    - reference: DOI:10.7554/eLife.39772
+      snippet: Gamete fusion in Chlamydomonas
+      notes: Figure 7D and I. The experiment establishes the transition to a zygote.
+        The figure does not supply paired gamete size measurements.
+    - reference: DOI:10.1111/evo.13427
+      snippet: isogamous alga Chlamydomonas reinhardtii
+      notes: Abstract. Seed and Tomkins identify the species as isogamous. Their comparison
+        of gametes with vegetative cells does not measure the size difference between
+        mating types.
+    predicate_id: RO:0002326
