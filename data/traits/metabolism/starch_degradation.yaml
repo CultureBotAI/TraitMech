@@ -25,38 +25,53 @@ evidence:
 - reference: DOI:10.1016/S0168-1656(01)00407-2
   snippet: the use of starch-converting enzymes in the production of maltodextrin,
     modified starches, or glucose and fructose syrups
-  notes: van der Maarel et al. review starch-converting enzymes of the alpha-amylase
-    family that hydrolyze starch to oligosaccharides and glucose.
+  notes: The review covers enzyme conversion of starch to shorter carbohydrates. The
+    different products depend on the enzymes involved.
 - reference: DOI:10.1093/nar/gkt1178
-  notes: The CAZy database review classifies the glycoside hydrolases (including amylases)
-    that microorganisms use to degrade starch and other polysaccharides.
+  notes: The CAZy database supplies the family classification. Product assignments
+    below rely on activity measurements.
+  snippet: a sequence-based family classification
+- reference: DOI:10.1128/mbio.01506-24
+  snippet: Starch is comprised of amylose and amylopectin.
+  notes: The introduction distinguishes the mostly linear chains in amylose from the
+    branched structure of amylopectin.
 canonical_examples:
 - taxon_id: NCBITaxon:1402
   taxon_label: Bacillus licheniformis
-  note: Industrial amylase producer; model for extracellular starch hydrolysis.
-  reference: DOI:10.1186/gb-2004-5-10-r77
+  note: The study follows hydrolysis of soluble starch by a commercial alpha-amylase
+    preparation from this species. An iodine assay measures the loss of starch.
+  reference: DOI:10.1021/bp060057a
+- taxon_id: NCBITaxon:226186
+  taxon_label: Bacteroides thetaiotaomicron (strain ATCC 29148 / DSM 2079 / JCM 5827
+    / CCUG 10774 / NCTC 10582 / VPI-5482 / E50)
+  reference: DOI:10.1128/mbio.01506-24
+  note: The study examines starch use in VPI-5482 and compares the activities of its
+    starch utilization proteins. The surface amylase and the periplasmic glucoamylase
+    act at different stages.
 causal_graphs:
 - graph_id: starch_degradation_amylase
-  title: Starch degradation hydrolyzes amylose/amylopectin to glucose
-  description: Evidence-backed causal sketch linking amylase systems to hydrolysis
-    of starch into maltooligosaccharides and glucose.
+  title: How amylases break starch into short chains and glucose
+  description: An alpha-amylase cuts within starch chains. A glucoamylase can then
+    remove glucose from the ends of short fragments. In Bacteroides thetaiotaomicron,
+    these steps occur at the cell surface and in the periplasm, respectively.
   scope_status: MECHANISTIC
-  scope_notes: Represents extracellular alpha-amylase initiation followed by a generic
-    exo-hydrolase step. The B. licheniformis protein example supports the alpha-amylase
-    branch; alpha-glucosidase and glucoamylase remain unresolved as a combined downstream
-    label.
+  scope_notes: The graph separates the chemistry from where it takes place. Bacillus
+    licheniformis provides a secreted enzyme example. The product comparison in Bacteroides
+    ovatus concerns accessible starch. The linked surface and periplasmic activities
+    in Bacteroides thetaiotaomicron also depend on binding and transport. Other enzymes
+    can process branched products. Starch hydrolysis alone does not establish complete
+    conversion to glucose or growth on starch.
   nodes:
   - node_id: starch_degradation_trait
     label: starch degradation
     node_type: TRAIT
+    description: An organism can break down starch by hydrolysis.
     grounding: traitmech:000115
-    description: Hydrolysis of starch to assimilable sugars.
   - node_id: amylase
-    label: alpha-amylase
+    label: alpha-amylase activity
     node_type: GENE_OR_PROTEIN
-    description: Endo-acting alpha-amylase hydrolyzing internal alpha-1,4-glucosidic
-      linkages in starch.
-    grounding: GO:0004556
+    description: Alpha-amylases cut internal alpha-1,4 linkages in glucans. The examples
+      include a secreted enzyme and one exposed at the cell surface.
     protein_examples:
     - uniprot_id: UniProtKB:P06278
       protein_label: Alpha-amylase
@@ -64,103 +79,157 @@ causal_graphs:
       taxon_id: NCBITaxon:1402
       taxon_label: Bacillus licheniformis
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 174
+      retrieved_on: '2026-12-17'
+      entry_version: 175
       sequence_version: 1
-      role: Secreted alpha-amylase that hydrolyzes soluble starch in the canonical
-        B. licheniformis example.
+      role: AmyS is a secreted alpha-amylase of Bacillus licheniformis. It illustrates
+        internal cleavage of alpha-1,4 linkages.
       evidence:
       - reference: DOI:10.1021/bp060057a
-        snippet: The enzymatic hydrolysis of soluble starch with an alpha-amylase
-          from Bacillus licheniformis
-        notes: The primary enzymology study directly tests B. licheniformis alpha-amylase
-          on soluble starch; UniProtKB P06278 verifies the reviewed AmyS protein and
-          taxon.
+        snippet: an alpha-amylase from Bacillus licheniformis
+        notes: The article identifies the species and enzyme class of a commercial
+          preparation. The reviewed sequence is a representative example. Its identity
+          with the material in that preparation remains untested.
+    - uniprot_id: UniProtKB:Q8A1G3
+      protein_label: Alpha-amylase SusG
+      gene_symbol: susG
+      taxon_id: NCBITaxon:226186
+      taxon_label: Bacteroides thetaiotaomicron (strain ATCC 29148 / DSM 2079 / JCM
+        5827 / CCUG 10774 / NCTC 10582 / VPI-5482 / E50)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-17'
+      entry_version: 138
+      sequence_version: 1
+      role: SusG is a surface amylase in the starch utilization system of Bacteroides
+        thetaiotaomicron. Other proteins supply the principal binding activity.
+      evidence:
+      - reference: DOI:10.1128/JB.181.23.7206-7211.1999
+        snippet: the main role of SusG is to hydrolyze starch
+        notes: The authors distinguish catalysis from binding in the outer membrane.
+          The strain assignment follows the protein record.
+    grounding: GO:0004556
+  - node_id: starch
+    label: starch
+    node_type: CHEMICAL
+    description: Starch contains amylose and branched amylopectin. Granule structure
+      can limit access to the chains.
+    grounding: CHEBI:28017
+  - node_id: maltooligosaccharides
+    label: maltooligosaccharide
+    node_type: CHEMICAL
+    description: A short chain of glucose residues joined by alpha-1,4 linkages. Branched
+      fragments can also remain after hydrolysis.
+    grounding: CHEBI:17593
+  - node_id: glucoamylase
+    label: glucan 1,4-alpha-glucosidase activity
+    node_type: GENE_OR_PROTEIN
+    description: A glucoamylase can remove terminal glucose from a short glucan. SusB
+      acts from the nonreducing end and inverts the configuration at the cleaved bond.
+    protein_examples:
+    - uniprot_id: UniProtKB:G8JZS4
+      protein_label: Glucan 1,4-alpha-glucosidase SusB
+      gene_symbol: susB
+      taxon_id: NCBITaxon:226186
+      taxon_label: Bacteroides thetaiotaomicron (strain ATCC 29148 / DSM 2079 / JCM
+        5827 / CCUG 10774 / NCTC 10582 / VPI-5482 / E50)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-13'
+      entry_version: 71
+      sequence_version: 1
+      role: SusB releases glucose from the ends of short glucans. Its initial product
+        has the opposite configuration at the anomeric carbon to that of the substrate.
+      evidence:
+      - reference: DOI:10.1128/mbio.01506-24
+        snippet: 'SusB (locus tag bt_3703; NCBI: AAO78808.1)'
+        notes: The methods identify the protein in VPI-5482. The accession matches
+          the cross-reference in the reviewed SusB entry.
+    grounding: GO:0004339
   - node_id: glucose
     label: glucose
     node_type: CHEMICAL
-    description: Monomeric sugar released from starch hydrolysis.
+    description: Free glucose released by further hydrolysis. The initial anomer can
+      change in solution.
     grounding: CHEBI:17234
-  - node_id: starch
-    label: starch (amylose/amylopectin)
-    node_type: CHEMICAL
-    description: Alpha-glucan polysaccharide substrate of amylolytic degradation.
-  - node_id: maltooligosaccharides
-    label: maltooligosaccharides
-    node_type: CHEMICAL
-    description: Short alpha-1,4-linked glucose oligomers released by endo-amylase
-      cleavage of starch.
-    grounding: CHEBI:17593
-  - node_id: alpha_glucosidase
-    label: alpha-glucosidase / glucoamylase
-    node_type: GENE_OR_PROTEIN
-    description: Exo-acting glycoside hydrolase that releases glucose from maltooligosaccharides.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Alpha-glucosidase and glucoamylase are distinct activities and
-      families; this combined label must be split before assigning an exact term.
   edges:
   - subject: amylase
-    predicate: confers
+    predicate: contributes to
     object: starch_degradation_trait
-    description: Alpha-amylase endo-hydrolyzes starch alpha-1,4 linkages and initiates
-      production of shorter glucans.
+    description: A surface alpha-amylase initiates starch breakdown in the Bacteroides
+      thetaiotaomicron system.
     evidence:
-    - reference: DOI:10.1016/S0168-1656(01)00407-2
-      snippet: the use of starch-converting enzymes in the production of maltodextrin,
-        modified starches, or glucose and fructose syrups
-      notes: The review supports alpha-amylase-family starch conversion; the edge
-        no longer attributes alpha-1,6 hydrolysis to the refined alpha-amylase node.
-    predicate_id: METPO:2007700
-  - subject: starch_degradation_trait
-    predicate: produces
-    object: glucose
-    description: Starch hydrolysis yields maltodextrins and glucose.
-    evidence:
-    - reference: DOI:10.1093/nar/gkt1178
-      notes: CAZy review classifies glycoside hydrolases (including amylases) used
-        to degrade starch and other polysaccharides.
-    predicate_id: METPO:2007800
-  - subject: starch
-    predicate: is hydrolyzed to
-    object: maltooligosaccharides
-    description: Endo-amylolytic cleavage of starch yields maltooligosaccharides as
-      the core trait-level intermediate.
-    evidence:
-    - reference: DOI:10.1007/s00018-023-04812-w
-      notes: Reports hydrolysis of starch into maltooligosaccharides; flagged as broad
-        trait-level core edge across taxa.
-    predicate_id: RO:0001001
+    - reference: DOI:10.1128/JB.181.23.7206-7211.1999
+      snippet: SusG is exposed on the cell surface
+      notes: The authors infer accessibility from protease assays and distinguish
+        SusG activity from the ability of a cell to grow on starch.
+    predicate_id: RO:0002326
   - subject: amylase
     predicate: hydrolyzes
     object: starch
-    description: B. licheniformis alpha-amylase hydrolyzes starch; the adjacent starch-to-maltooligosaccharide
-      edge records the product transition.
+    description: Alpha-amylase attacks accessible starch chains.
     evidence:
     - reference: DOI:10.1021/bp060057a
       snippet: The enzymatic hydrolysis of soluble starch with an alpha-amylase from
         Bacillus licheniformis
-      notes: Direct substrate-enzyme evidence from the canonical taxon; changing the
-        object from the product node corrects the previous edge direction.
+      notes: The study monitored loss of soluble starch. This assay cannot by itself
+        identify the released sugars.
     predicate_id: METPO:2007808
-  - subject: alpha_glucosidase
-    predicate: degrades
+  - subject: amylase
+    predicate: produces
     object: maltooligosaccharides
-    description: Alpha-glucosidase/glucoamylase exo-acts on maltooligosaccharides
-      to release glucose.
+    description: Internal cleavage can leave several glucose units on each side of
+      a cut.
     evidence:
-    - reference: DOI:10.1128/mbio.01506-24
-      notes: Alpha-glucosidase/glucoamylase degrades maltooligosaccharides to glucose;
-        generic terminal exo-hydrolysis step.
-    predicate_id: METPO:2007809
-  - subject: alpha_glucosidase
+    - reference: DOI:10.1016/j.febslet.2013.12.032
+      snippet: producing maltotriose (G3) and maltohexaose (G6)
+      notes: Bacillus licheniformis alpha-amylase yielded these major products from
+        a nine-unit chain. This experiment tests a defined oligosaccharide.
+    predicate_id: METPO:2007800
+  - subject: starch
+    predicate: is hydrolyzed to
+    object: maltooligosaccharides
+    description: Hydrolysis of accessible starch releases a mixture of short glucans.
+    evidence:
+    - reference: DOI:10.1007/s00018-023-04812-w
+      snippet: releases maltose and larger oligosaccharides
+      notes: Figure 2 compares products of the Bacteroides ovatus enzyme on several
+        substrates. The authors report no breakdown of granular potato starch in this
+        test.
+    predicate_id: RO:0001001
+  - subject: glucoamylase
+    predicate: hydrolyzes
+    object: maltooligosaccharides
+    description: A glucoamylase can further hydrolyze short chains such as maltotriose.
+    evidence:
+    - reference: DOI:10.1074/jbc.M806115200
+      snippet: maltotriose was the best substrate
+      notes: Table IV compares a series of maltooligosaccharides with SusB. The ranking
+        refers to that series.
+    predicate_id: METPO:2007808
+  - subject: glucoamylase
     predicate: produces
     object: glucose
-    description: Exo-amylolytic release of glucose monomers from maltooligosaccharides.
+    description: SusB releases glucose by an inverting reaction.
+    evidence:
+    - reference: DOI:10.1074/jbc.M806115200
+      snippet: The glucose released was quantified
+      notes: The kinetic assays measure glucose. The authors examined the configuration
+        of the initial product separately with a model glucoside.
+    - reference: DOI:10.1074/jbc.M806115200
+      snippet: the enzyme produced β-anomer of glucose
+      notes: Figure 1 distinguishes the initial product from the later mixture of
+        anomers.
+    predicate_id: METPO:2007800
+  - subject: glucoamylase
+    predicate: contributes to
+    object: starch_degradation_trait
+    description: Further digestion in the periplasm can yield glucose after import
+      of short chains.
     evidence:
     - reference: DOI:10.1128/mbio.01506-24
-      notes: Alpha-glucosidase/glucoamylase degrades maltooligosaccharides to glucose,
-        the terminal assimilable sugar.
-    predicate_id: METPO:2007800
+      snippet: where they are degraded to glucose
+      notes: The pathway overview also identifies SusA. These observations do not
+        make SusB the sole enzyme that cells can use.
+    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -261,4 +330,11 @@ curation_history:
     (already present on causal_graphs[0].edges[0].evidence[0]) to record-level evidence[0]
     to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-005
     in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-17T15:33:58Z'
+  curator: codex
+  action: SEPARATE_INTERNAL_STARCH_CLEAVAGE_FROM_TERMINAL_GLUCOSE_RELEASE
+  changes: Use the product comparisons to assign each reaction to an enzyme. Relate
+    the surface and periplasmic steps in Bacteroides thetaiotaomicron to the correct
+    proteins and make the limits of the Bacillus preparation explicit.
   llm_assisted: true
