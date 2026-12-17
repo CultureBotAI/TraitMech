@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests.graph_migration_snapshot import migration_record
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -23,13 +25,12 @@ from connect_morphology_graphs_183 import (  # noqa: E402
 )
 
 
-def _current(slug: str) -> dict:
-    path = ROOT / "data" / "traits" / f"{slug}.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+def _migration_output(slug: str) -> dict:
+    return migration_record(f"data/traits/{slug}.yaml")
 
 
 def _before(slug: str) -> dict:
-    doc = _current(slug)
+    doc = _migration_output(slug)
     graph = doc["causal_graphs"][0]
     new_keys = {_edge_key(edge) for edge in ADDITIONS[slug]}
     graph["edges"] = [edge for edge in graph["edges"] if _edge_key(edge) not in new_keys]
@@ -108,7 +109,7 @@ def test_flagellar_motor_island_is_removed_as_out_of_scope():
 
 @pytest.mark.parametrize("slug", sorted(ADDITIONS))
 def test_repaired_record_is_exactly_idempotent(slug: str):
-    doc = _current(slug)
+    doc = _migration_output(slug)
     before = copy.deepcopy(doc)
 
     assert not transform(slug, doc)
@@ -117,10 +118,32 @@ def test_repaired_record_is_exactly_idempotent(slug: str):
 
 def test_refuses_connector_metadata_drift_after_migration():
     slug = "morphology/brown_pigmented"
-    doc = _current(slug)
+    doc = _migration_output(slug)
     graph = doc["causal_graphs"][0]
     key = _edge_key(ADDITIONS[slug][0])
     next(edge for edge in graph["edges"] if _edge_key(edge) == key)["description"] = "drift"
 
     with pytest.raises(ValueError, match="connector drifted"):
         transform(slug, doc)
+
+
+@pytest.mark.parametrize("slug", sorted(ADDITIONS))
+def test_replay_leaves_live_graph_unchanged(slug: str):
+    path = ROOT / "data" / "traits" / f"{slug}.yaml"
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    original = copy.deepcopy(doc)
+    (graph,) = doc["causal_graphs"]
+    assert _components(graph) == 1
+    keys = {_edge_key(edge) for edge in graph["edges"]}
+    connectors = {_edge_key(edge) for edge in ADDITIONS[slug]}
+    if connectors <= keys:
+        # This graph still has the original connectors. Check all their metadata.
+        assert not transform(slug, doc)
+    else:
+        # Later curation can replace a connected graph. Replaying a historical
+        # repair on it must fail before adding any obsolete edge.
+        events = doc["curation_history"]
+        assert any(event["action"] == ACTION for event in events[:-1])
+        with pytest.raises(ValueError, match="does not match exact migration state"):
+            transform(slug, doc)
+    assert doc == original

@@ -1,0 +1,29 @@
+history_version: 1
+target:
+  kind: infrastructure
+  path: tests/graph_migration_snapshot.py
+  slug: graph_migration_snapshot
+session:
+  id: 2026-12-17T221240Z-codex-018d48
+  timestamp: '2026-12-17T22:12:40Z'
+  actors:
+  - type: ai_agent
+    name: codex
+    model: gpt-6
+    agent_tool: codex
+events:
+- type: EDIT
+  outcome: changed
+  sections:
+  - tests
+  - causal_graphs
+  - curation_history
+  summary: Keep the original graph repair tests reproducible as later curation replaces graphs
+  details: Read historical YAML from the last common mainline revision 664f5de69dcfc2125e84653a9ca1ebd835436b36
+    using local Git history. The original tests still reconstruct disconnected graphs and
+    exercise the migration and its drift checks. Replay stages 2, 3 and 5 on copies of their
+    own inputs. Check later records for identifier continuity, append-only history, schema
+    validity, connectivity, edge evidence and protein coverage. Check that the original repairs
+    leave the live records unchanged. Also exercise the separate issue 183 evidence reviews
+    for small cell length, low GC content and ring shape against their original graphs. Test
+    that a later replacement cannot be overwritten by replaying those reviews.

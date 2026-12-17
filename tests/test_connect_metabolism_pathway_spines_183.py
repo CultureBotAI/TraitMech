@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
+
+from tests.graph_migration_snapshot import migration_record
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -22,12 +23,12 @@ from connect_metabolism_pathway_spines_183 import (  # noqa: E402
 )
 
 
-def _current(slug: str) -> dict:
-    return yaml.safe_load((ROOT / "data" / "traits" / f"{slug}.yaml").read_text())
+def _migration_output(slug: str) -> dict:
+    return migration_record(f"data/traits/{slug}.yaml")
 
 
 def _before(slug: str) -> dict:
-    doc = _current(slug)
+    doc = _migration_output(slug)
     graph = doc["causal_graphs"][0]
     keys = {_edge_key(edge) for edge in ADDITIONS[slug]}
     graph["edges"] = [edge for edge in graph["edges"] if _edge_key(edge) not in keys]
@@ -50,7 +51,7 @@ def test_repair_reaches_one_component_with_exact_evidence(slug: str):
 
 @pytest.mark.parametrize("slug", sorted(ADDITIONS))
 def test_repaired_record_is_exactly_idempotent(slug: str):
-    doc = _current(slug)
+    doc = _migration_output(slug)
     before = copy.deepcopy(doc)
     assert not transform(slug, doc)
     assert doc == before
@@ -58,7 +59,7 @@ def test_repaired_record_is_exactly_idempotent(slug: str):
 
 def test_refuses_connector_metadata_drift():
     slug = "metabolism/oxygenic_photosynthesis"
-    doc = _current(slug)
+    doc = _migration_output(slug)
     graph = doc["causal_graphs"][0]
     key = _edge_key(ADDITIONS[slug][0])
     next(edge for edge in graph["edges"] if _edge_key(edge) == key)["description"] = "drift"

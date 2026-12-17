@@ -5,7 +5,8 @@ import copy
 import sys
 from pathlib import Path
 import pytest
-import yaml
+
+from tests.graph_migration_snapshot import migration_record
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -20,12 +21,12 @@ from connect_final_physiology_graphs_183 import (  # noqa: E402
 )
 
 
-def current(slug: str) -> dict:
-    return yaml.safe_load((ROOT / "data" / "traits" / f"{slug}.yaml").read_text())
+def _migration_output(slug: str) -> dict:
+    return migration_record(f"data/traits/{slug}.yaml")
 
 
 def before(slug: str) -> dict:
-    doc = current(slug)
+    doc = _migration_output(slug)
     graph = doc["causal_graphs"][0]
     keys = {_edge_key(e) for e in ADDITIONS[slug]}
     graph["edges"] = [e for e in graph["edges"] if _edge_key(e) not in keys]
@@ -75,7 +76,7 @@ def test_repair_reaches_one_component(slug: str):
 
 @pytest.mark.parametrize("slug", sorted(ADDITIONS))
 def test_repair_is_idempotent(slug: str):
-    doc = current(slug)
+    doc = _migration_output(slug)
     snapshot = copy.deepcopy(doc)
     assert not transform(slug, doc)
     assert doc == snapshot

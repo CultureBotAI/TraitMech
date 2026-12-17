@@ -16,30 +16,29 @@ METPO source class and (optionally) to literature evidence.
 
 | Category | REVIEWED | PROPOSED | DEPRECATED | causal_graphs | Total |
 |---|---:|---:|---:|---:|---:|
-| MORPHOLOGY | 88 | 37 | 0 | 96 | 129 |
-| PHYSIOLOGY | 45 | 159 | 0 | 78 | 205 |
+| MORPHOLOGY | 88 | 37 | 0 | 117 | 129 |
+| PHYSIOLOGY | 45 | 159 | 0 | 170 | 205 |
 | ENVIRONMENT | 121 | 0 | 0 | 122 | 122 |
-| ECOLOGY | 26 | 14 | 0 | 28 | 40 |
-| GENOMICS | 19 | 368 | 0 | 372 | 387 |
-| UPPER | 8 | 0 | 0 | 5 | 8 |
-| METABOLISM | 120 | 36 | 23 | 66 | 180 |
+| ECOLOGY | 26 | 14 | 0 | 33 | 40 |
+| GENOMICS | 19 | 368 | 0 | 373 | 387 |
+| UPPER | 8 | 0 | 0 | 8 | 8 |
+| METABOLISM | 120 | 37 | 23 | 86 | 180 |
 | OBSERVATION | 0 | 0 | 20 | 0 | 20 |
 | QUANTITATIVE_PROPERTY | 0 | 0 | 7 | 0 | 7 |
-| OTHER | 0 | 1 | 0 | 2 | 32 |
-| **TOTAL** | **427** | **615** | **50** | **769** | **1130** |
+| OTHER | 0 | 1 | 0 | 28 | 32 |
+| **TOTAL** | **427** | **616** | **50** | **937** | **1130** |
 
-477 records have a terminal curation status: 427 are `REVIEWED` and 50 are
-`DEPRECATED`; `PROPOSED` records comprise 14 ecology records, 37 morphology
-records, 36 newer metabolism records, 159 physiology records, 368
-genomics records, and 1 other record, and thirty-eight records are still
-`SEEDED` (one environment, one metabolism, four morphology, one physiology, and
-thirty-one other).
-Across the corpus, 769 records currently carry causal graphs. The 50 deprecated
-records (23
-metabolism, 20 observation, 7 quantitative_property) are generic relation or
-measurement carriers from the upstream METPO seed that are not intended to carry
-mechanism graphs in TraitMech. They are retained for traceability while specific
-trait records capture the chemical, quality, measurement, or growth context.
+Of the 477 records with a terminal curation status, 427 are `REVIEWED` and 50
+are `DEPRECATED`. The 616 `PROPOSED` records comprise 14 ecology records,
+37 morphology records, 37 metabolism records, 159 physiology records,
+368 genomics records, and 1 other record, and 37 records are still `SEEDED`
+(one environment, four morphology, one physiology, and 31 other).
+
+Across the corpus, 937 records contain at least one causal graph. This count
+includes descriptive graphs. The 50 deprecated records (23 metabolism,
+20 observation and 7 quantitative_property) represent generic relations
+or measurements in the upstream METPO seed. They are retained for
+traceability while specific trait records capture the chemical, quality, measurement, or growth context.
 
 (`material entity` subtree — chemicals / microbes / enzymes — is not
 seeded; those belong in MIM / CultureMech.)

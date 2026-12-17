@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
+
+from tests.graph_migration_snapshot import migration_record, stage_inputs
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -156,10 +157,9 @@ def test_stage5_scope_excludes_do_not_work_and_matches_counts() -> None:
     }
 
 
-def test_stage5_remediations_committed_and_schema_valid() -> None:
+def test_stage5_remediations_at_migration_are_schema_valid() -> None:
     for rel_path, spec in REMEDIATION_SPECS.items():
-        path = REPO_ROOT / rel_path
-        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        doc = migration_record(rel_path)
         assert doc["identifier"] == spec["identifier"]
         assert doc["definition_source"] == spec["definition_source"]
         assert validate_trait(doc) == []
@@ -185,8 +185,9 @@ def test_stage5_remediations_committed_and_schema_valid() -> None:
         assert last_event["changes"] == spec["changes"]
 
 
-def test_process_all_is_idempotent_on_committed_corpus() -> None:
-    assert process_all(apply=False) == (115, 0)
+def test_process_all_is_idempotent_on_migration_snapshot(tmp_path: Path) -> None:
+    stage_inputs(tmp_path, REMEDIATION_SPECS)
+    assert process_all(apply=False, repo_root=tmp_path) == (115, 0)
 
 
 def test_zero_unquoted_definition_sources_on_remediated_records() -> None:

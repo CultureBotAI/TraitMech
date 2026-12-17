@@ -45,8 +45,13 @@ def test_record_session_association_is_exact_and_preserves_attribution(tmp_path)
 
 def test_actual_photoferrotrophy_session_is_retained_as_source_provenance():
     sessions = load_record_sessions()["data/traits/metabolism/photoferrotrophy.yaml"]
-    assert sessions[0]["events"][0]["type"] == "CREATE"
-    assert record_timestamp({}, sessions) == "2026-09-14 22:08 UTC"
+    by_id = {entry["session"]["id"]: entry for entry in sessions}
+    creation = by_id["2026-09-14T220851Z-codex-fde243"]
+    edit = by_id["2026-12-12T150059Z-codex-3a6039"]
+    assert creation["events"][0]["type"] == "CREATE"
+    assert edit["events"][0]["type"] == "EDIT"
+    assert record_timestamp({}, [creation]) == "2026-09-14 22:08 UTC"
+    assert record_timestamp({}, [edit, creation]) == "2026-12-12 15:00 UTC"
 
 
 def test_discussions_shell_is_idempotent_and_preserves_browser_payload():
