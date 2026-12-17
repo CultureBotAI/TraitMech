@@ -17,6 +17,9 @@ Their review is written into ``curation_history`` so the absence is an explicit
 evidence disposition, not an overlooked queue item.  No paid-research provider is
 used by this script or by the source review that produced the ledger.
 
+The replay checks later changes against the reviewed record digest, citations and
+history. The post-migration exclusions apply only to this historical queue.
+
 Usage:
     python scripts/backfill_canonical_examples_444.py          # dry run
     python scripts/backfill_canonical_examples_444.py --apply  # write
@@ -25,6 +28,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -936,6 +941,15 @@ POST_444_CANONICAL_EXAMPLE_QUEUE = {
     "genomics/veles_system",
     "genomics/viperin_system",
     "metabolism/perchlorate_respiration",
+    # Later graph reviews distinguished assay and colony descriptions from
+    # observations that identify a canonical organism. Keep these in live priority.
+    "other/catalase_test",
+    "other/fried_egg_shaped_colony",
+    "other/indole_test",
+    "other/methyl_red_test",
+    "other/oxidase_test",
+    "other/urease_test",
+    "other/voges_proskauer_test",
 }
 
 
@@ -968,6 +982,51 @@ def expected_queue() -> set[str]:
         for row in rows
         if row["action"] == ADD_ACTION
     } - POST_444_CANONICAL_EXAMPLE_QUEUE
+
+
+def is_causal_successor(slug: str, path: Path, doc: dict[str, Any]) -> bool:
+    """Recognize an exact, source-backed replacement of the #444 examples."""
+    examples = doc.get("canonical_examples") or []
+    events = doc.get("curation_history") or []
+    if not examples or not any(
+        e["action"] == ADD_ACTION and "issue #444" in e["changes"] for e in events[:-1]
+    ):
+        return False
+    day = events[-1]["timestamp"][:10]
+    manifest_path = REPO_ROOT / "research" / f"{path.stem}-causal-sources-{day}.json"
+    if not manifest_path.is_file():
+        return False
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    target = {
+        "path": f"data/traits/{slug}.yaml",
+        "identifier": doc["identifier"],
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+    }
+    if manifest.get("targets") != [target] or manifest.get("canonical_examples") != len(examples):
+        return False
+    sources = {s["identifier"].lower() for s in manifest["sources"]}
+    if any(example["reference"].lower() not in sources for example in examples):
+        return False
+
+    # A new digest alone does not show that the examples were intentionally changed.
+    for name in manifest.get("history_records", []):
+        history = REPO_ROOT / name
+        folder = REPO_ROOT / "history" / "records" / path.stem
+        if history.parent != folder or not history.is_file():
+            continue
+        record = yaml.safe_load(history.read_text(encoding="utf-8"))
+        if record["target"] != {"kind": "record", "path": target["path"], "slug": path.stem}:
+            continue
+        if any(
+            event["type"] == "EDIT"
+            and event["outcome"] == "changed"
+            and "canonical_examples" in event["sections"]
+            and manifest_path.name in event["details"]
+            and events[-1]["changes"] in event["details"]
+            for event in record["events"]
+        ):
+            return True
+    return False
 
 
 def _insert_examples(doc: dict[str, Any], examples: list[dict[str, str]]) -> None:
@@ -1027,6 +1086,9 @@ def apply(write: bool = False) -> int:
                 if existing == successor and citation_repair.build_update(doc, spec) == doc:
                     unchanged += 1
                     continue
+            if is_causal_successor(slug, path, doc):
+                unchanged += 1
+                continue
             if existing:
                 raise ValueError(f"{slug}: gained examples since the 89-record baseline")
             _insert_examples(doc, examples)

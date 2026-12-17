@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -44,7 +45,9 @@ def test_all_populated_records_match_the_source_ledger() -> None:
                 review["changes"], action=citation_repair.REVIEW_ACTION,
                 timestamp=citation_repair.REVIEW_TIMESTAMP,
             ) in doc["curation_history"]
-        assert doc["canonical_examples"] == expected, slug
+        if doc["canonical_examples"] != expected:
+            path = ROOT / "data" / "traits" / f"{slug}.yaml"
+            assert migration.is_causal_successor(slug, path, doc), slug
         assert any(
             event["action"] == migration.ADD_ACTION and "issue #444" in event["changes"]
             for event in doc["curation_history"]
@@ -101,3 +104,66 @@ def test_reviewed_citation_successor_replay_is_exact(tmp_path, monkeypatch, drif
     else:
         assert migration.apply(write=True) == 0
     assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    "drift", [None, "note", "identifier", "history", "manifest", "source", "sections", "target"]
+)
+def test_causal_successor_is_an_exact_no_op(tmp_path, monkeypatch, drift):
+    slug = "morphology/cell_width_small"
+    doc = _trait(slug)
+    record = Path("data/traits") / f"{slug}.yaml"
+    path = tmp_path / record
+    path.parent.mkdir(parents=True)
+    path.write_bytes((ROOT / record).read_bytes())
+    day = doc["curation_history"][-1]["timestamp"][:10]
+    source = Path("research") / f"{path.stem}-causal-sources-{day}.json"
+    manifest = json.loads((ROOT / source).read_text())
+    history = Path(manifest["history_records"][0])
+    change = yaml.safe_load((ROOT / history).read_text())
+    if drift == "note":
+        doc["canonical_examples"][0]["note"] = "Unsupported change"
+    elif drift == "identifier":
+        doc["identifier"] = "METPO:1000887"
+    elif drift == "history":
+        doc["curation_history"].pop()
+    elif drift == "manifest":
+        manifest["targets"][0]["sha256"] = "0" * 64
+    elif drift == "source":
+        manifest["sources"] = []
+    elif drift == "target":
+        change["target"]["path"] = "data/traits/morphology/cell_length_small.yaml"
+    elif drift == "sections":
+        change["events"][0]["sections"].remove("canonical_examples")
+    if drift in {"note", "identifier", "history"}:
+        path.write_text(yaml.safe_dump(doc, sort_keys=False))
+    (tmp_path / source).parent.mkdir()
+    (tmp_path / source).write_text(json.dumps(manifest))
+    (tmp_path / history).parent.mkdir(parents=True)
+    (tmp_path / history).write_text(yaml.safe_dump(change))
+    monkeypatch.setattr(migration, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(migration, "TRANCHE", {slug: migration.TRANCHE[slug]})
+    monkeypatch.setattr(migration, "DEFERRED", {})
+    monkeypatch.setattr(migration, "validate_ledger", lambda: None)
+    monkeypatch.setattr(migration, "expected_queue", set)
+    monkeypatch.setattr(migration, "_write", lambda *_: pytest.fail("unexpected replay write"))
+    before = path.read_bytes()
+    if drift:
+        with pytest.raises(ValueError, match="gained examples"):
+            migration.apply(write=True)
+    else:
+        assert migration.apply(write=True) == 0
+    assert path.read_bytes() == before
+
+
+def test_later_reviews_only_filter_the_historical_queue(monkeypatch):
+    current = [
+        {"category": "other", "slug": slug, "action": migration.ADD_ACTION}
+        for slug in ("indole_test", "fried_egg_shaped_colony", "new_example_gap")
+    ]
+    monkeypatch.setattr(migration, "build_queue", lambda: (current, {}))
+    assert migration.expected_queue() == {"other/new_example_gap"}
+    assert len(current) == 3
+    assert migration.POST_444_CANONICAL_EXAMPLE_QUEUE.isdisjoint(
+        set(migration.TRANCHE) | set(migration.DEFERRED)
+    )
