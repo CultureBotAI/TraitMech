@@ -201641,7 +201641,7 @@
     "identifier": "METPO:1000689",
     "label": "disc shaped",
     "definition": "A cell shape in which an organism is flat and circular.",
-    "definition_source": "DOI:10.1099/ijs.0.65431-0",
+    "definition_source": "DOI:10.1038/s41467-024-45196-0",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -201657,137 +201657,301 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-        "snippet": "cell shape is genetically determined",
-        "notes": "Cell-shape review supports flat-disc geometry as a determined morphological phenotype."
+        "reference": "DOI:10.1038/s41467-024-45196-0",
+        "snippet": "flat, polygonal pleomorphic disks",
+        "notes": "The authors call the flat forms discs while allowing differences in outline. The graph refers to the rounded members of this broader group."
       },
       {
-        "reference": "DOI:10.1099/ijs.0.65431-0",
-        "snippet": "flat square or disc-shaped cells",
-        "notes": "Halophilic-archaea description supports flat disc-shaped cell morphology in the wild."
+        "reference": "DOI:10.3389/fmicb.2023.1270665",
+        "snippet": "closest to a circle",
+        "notes": "The authors classified outlines with circularity from 0.8 to 1 as plates. This measure of the face of a cell does not give its thickness."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:2246",
         "taxon_label": "Haloferax volcanii",
-        "note": "Pleomorphic haloarchaeon that forms flat disks in mid- and late-log growth; the cited genetic and imaging study directly verifies this conditional disk state and its DdfA dependence.",
+        "note": "Haloferax volcanii can switch between rods and flat discs. The proportion of disc forms changes during growth and differs between strains.",
         "reference": "DOI:10.1038/s41467-024-45196-0"
+      },
+      {
+        "taxon_id": "NCBITaxon:309800",
+        "taxon_label": "Haloferax volcanii (strain DS2)",
+        "reference": "DOI:10.3389/fmicb.2023.1270665",
+        "note": "Figure 1 shows that plate cells predominate in the DS2 series. The protein examples refer to DS2. The genetic comparisons used laboratory derivatives of this strain."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "disc_shaped_anisotropic_wall_growth",
-        "title": "Disc-shape anisotropic cell-wall growth",
-        "description": "DOI-backed graph linking anisotropic, planar peptidoglycan or S-layer growth and suppressed axial extension to flat disc-shaped cell geometry.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This is a geometric shape classification; the cited sources do not establish a taxon-matched protein determinant for disc geometry, so no token protein node or example is added.",
+        "title": "Formation and persistence of discs in Haloferax volcanii",
+        "description": "As the population shifts from rods toward discs, DdfA supports the change and volactin influences its timing. The later contribution of CetZ2 concerns cells that have already returned to a plate shape.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The graph covers the rounded subset of the flat forms that the studies call discs or plates. The reference strain DS2 and its derivatives differ in their distributions of cell shape. DdfA and volactin were tested separately. The responses do not establish an order of action or explain how thickness is controlled. Neither a short rod nor a polygonal plate automatically meets the definition of a disc.",
         "nodes": [
           {
             "node_id": "disc_shaped_trait",
             "label": "disc shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000689",
-            "description": "Flat, circular cellular morphology."
+            "description": "A cell shape in which an organism is flat and circular.",
+            "grounding": "METPO:1000689"
           },
           {
-            "node_id": "planar_envelope_growth",
-            "label": "planar envelope growth",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cell-envelope (peptidoglycan or S-layer) expansion in a 2D plane."
+            "node_id": "archaeal_disk_determining_factor_a",
+            "label": "disc formation factor DdfA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A protein required for the switch to discs in the genetic comparison.",
+            "gene_symbols": [
+              "ddfA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A384L0Y7",
+                "protein_label": "Disk-determining factor A",
+                "gene_symbol": "ddfA",
+                "taxon_id": "NCBITaxon:309800",
+                "taxon_label": "Haloferax volcanii (strain DS2)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000008243",
+                "retrieved_on": "2026-12-17",
+                "entry_version": 23,
+                "sequence_version": 1,
+                "role": "This entry identifies the DdfA locus. The native start is unresolved, so the short database sequence cannot be assumed to represent the active form.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41467-024-45196-0",
+                    "snippet": "disk-determining factor A",
+                    "notes": "The authors name HVO_2176 and distinguish the annotated protein from the extended form that restored disc formation."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR040624 describes one domain. It does not identify the full DdfA protein, whose native amino terminus also remains uncertain."
           },
           {
-            "node_id": "axial_extension_suppression",
-            "label": "axial extension suppression",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Reduced or absent extension along the orthogonal cell axis."
+            "node_id": "volactin",
+            "label": "volactin",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "An actin relative that forms dynamic filaments and affects the timing of a shape change.",
+            "gene_symbols": [
+              "volA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:D4GU28",
+                "protein_label": "Volactin",
+                "gene_symbol": "volA",
+                "taxon_id": "NCBITaxon:309800",
+                "taxon_label": "Haloferax volcanii (strain DS2)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000008243",
+                "retrieved_on": "2026-12-17",
+                "entry_version": 52,
+                "sequence_version": 1,
+                "role": "Volactin is the actin relative examined in the transition from rods to discs.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41467-024-45196-0",
+                    "snippet": "HVO_2015 as volactin",
+                    "notes": "The study connects this locus to the protein and distinguishes its effect on the timing of the transition from its distribution within cells."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR057363"
           },
           {
-            "node_id": "flat_geometry",
-            "label": "flat disc geometry",
+            "node_id": "tubulin_like_cetz2",
+            "label": "tubulin-like protein CetZ2",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "An archaeal tubulin relative associated with maintenance of plate cells late in growth.",
+            "gene_symbols": [
+              "cetZ2"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:D4GTC1",
+                "protein_label": "Tubulin-like protein CetZ2",
+                "gene_symbol": "cetZ2",
+                "taxon_id": "NCBITaxon:309800",
+                "taxon_label": "Haloferax volcanii (strain DS2)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000008243",
+                "retrieved_on": "2026-12-17",
+                "entry_version": 77,
+                "sequence_version": 1,
+                "role": "CetZ2 helps cells retain the plate form late in growth. Its paralogue CetZ1 has a different role.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/mbio.00854-26",
+                    "snippet": "tubulin-like protein CetZ2",
+                    "notes": "The study distinguishes CetZ2 from CetZ1. The reviewed entries assign the two names to different loci."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "IPR032907 includes both CetZ2 and the rod-promoting CetZ1. The shared family would obscure which paralogue affected late cell shape."
+          },
+          {
+            "node_id": "extracellular_disc_promoting_activity",
+            "label": "extracellular activity that favors disc formation",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Material released by cells can shift the shape distribution of a population toward discs.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The experiments measured a transferable activity in conditioned medium. The chemical identity of the signal remains open."
+          },
+          {
+            "node_id": "rod_to_plate_conversion",
+            "label": "transition from rods to discs",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Resulting flat, plate-like cell body."
+            "description": "Elongated cells give way to a population with more flat, rounded forms.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The transition names a direction of change between two cell shapes. Neither endpoint alone identifies this process."
+          },
+          {
+            "node_id": "stationary_plate_maintenance",
+            "label": "retention of the plate form in stationary phase",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Cells retain a broad plate shape after the shift back from rods.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The comparison distinguishes persistence after the transition from initial disc formation. A general term for morphogenesis would merge these events."
           },
           {
             "node_id": "slayer_glycoprotein_maturation",
-            "label": "S-layer glycoprotein C-terminal processing and lipid anchoring",
+            "label": "processing and lipid attachment of surface proteins",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "ArtA peptidase and Pss enzyme dependent C-terminal processing and covalent lipid attachment of the surface (S-layer) glycoprotein."
+            "description": "Maturation of surface proteins includes attachment of lipid to the surface layer glycoprotein.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The study monitors lipid labeling of one protein and proteolytic processing of a second substrate. A single enzyme activity would conflate these readouts."
           },
           {
-            "node_id": "rod_shaped_state",
-            "label": "rod-shaped morphology",
-            "node_type": "STATE",
-            "description": "Elongated rod cell type that disc/plate cells interconvert with."
+            "node_id": "rounded_flat_plate_form",
+            "label": "flat cell with a rounded face",
+            "node_type": "QUALITY",
+            "description": "The cell has a broad, nearly circular face and a small thickness relative to its breadth.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The two dimensions matter together. A circular projection alone could also represent a sphere."
           }
         ],
         "edges": [
           {
-            "subject": "planar_envelope_growth",
-            "predicate": "causes",
-            "object": "flat_geometry",
-            "description": "Planar envelope growth produces a 2D-expanded cell body.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1099/ijs.0.65431-0",
-                "snippet": "flat square or disc-shaped cells",
-                "notes": "Supports planar envelope growth producing flat morphology in disc-shaped halophiles."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "axial_extension_suppression",
+            "subject": "archaeal_disk_determining_factor_a",
             "predicate": "contributes to",
-            "object": "flat_geometry",
-            "description": "Suppression of axial extension keeps cells thin.",
+            "object": "rod_to_plate_conversion",
+            "description": "The transition depends on DdfA in the tested background.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "cell shape is genetically determined",
-                "notes": "Supports anisotropic growth as a control mechanism for cell shape."
+                "reference": "DOI:10.1038/s41467-024-45196-0",
+                "snippet": "DdfA is required to complete the transition to disks",
+                "notes": "The mutant remained rod shaped in Figure 3. The authors report restoration of discs with an extended form of DdfA. The annotated short form did not restore the phenotype."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "flat_geometry",
-            "predicate": "manifests as",
-            "object": "disc_shaped_trait",
-            "description": "Flat geometry manifests the disc-shaped trait.",
+            "subject": "volactin",
+            "predicate": "contributes to",
+            "object": "rod_to_plate_conversion",
+            "description": "Volactin helps the transition occur on time.",
             "evidence": [
               {
-                "reference": "DOI:10.1099/ijs.0.65431-0",
-                "snippet": "disc-shaped cells",
-                "notes": "Supports the trait endpoint."
+                "reference": "DOI:10.1038/s41467-024-45196-0",
+                "snippet": "they formed disks like wild type",
+                "notes": "Figure 5 and the accompanying results show an excess of rods midway through growth and a later recovery of discs. The cells retained some copies of the gene. This comparison cannot establish the effect of complete loss."
               }
             ],
-            "predicate_id": "METPO:2007400"
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "extracellular_disc_promoting_activity",
+            "predicate": "contributes to",
+            "object": "rod_to_plate_conversion",
+            "description": "An extracellular signal can shift the population toward discs.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.01036-26",
+                "snippet": "resulting fraction of disk-shaped cells",
+                "notes": "Figure 5e compares responses to conditioned medium. The response shifted in the regulator mutant, but disc formation remained possible. This experiment does not establish direct binding of the signal to a particular protein."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "tubulin_like_cetz2",
+            "predicate": "contributes to",
+            "object": "stationary_plate_maintenance",
+            "description": "CetZ2 helps preserve a plate shape after the initial transition.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.00854-26",
+                "snippet": "more cell elongation in late stationary phase",
+                "notes": "The difference in Figure 2 is strongest late in growth. The increase in the reporter follows the return to plates, which argues against assigning the initial transition to this increase."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rod_to_plate_conversion",
+            "predicate": "has output",
+            "object": "rounded_flat_plate_form",
+            "description": "The population gains plate cells, including forms that approach a circular outline.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2023.1270665",
+                "snippet": "The proportion of plate cells increased",
+                "notes": "Figure 1 records changing frequencies of outline classes in DS2. It does not follow the fate of each rod. The independently described flat discs can also be polygonal."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "stationary_plate_maintenance",
+            "predicate": "contributes to",
+            "object": "rounded_flat_plate_form",
+            "description": "Cells that retain the plate form remain less elongated than rods.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.00854-26",
+                "snippet": "mainly plate cells with some short rod shapes",
+                "notes": "The late population in Figure 2 is a mixture. Circularity was measured in the image plane. The authors also refer to plate cells as disc-like."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           },
           {
             "subject": "slayer_glycoprotein_maturation",
-            "predicate": "enables",
-            "object": "flat_geometry",
-            "description": "C-terminal processing and lipid anchoring of the S-layer glycoprotein is required for stable flat plate-shaped cell formation.",
+            "predicate": "associated with",
+            "object": "rounded_flat_plate_form",
+            "description": "Cells with defects in surface protein maturation show a shift away from the disc form.",
             "evidence": [
               {
-                "reference": "DOI:10.1099/mic.0.001012",
-                "notes": "Required for the C-terminal processing and covalent lipid attachment of S-layer glycoprotein, required for effective and stable plate-shaped cell formation."
+                "reference": "DOI:10.1128/mBio.00349-20",
+                "snippet": "significantly enriched in rod-shaped cells",
+                "notes": "In Figure 2 the H53 parent shows predominantly discs. The affected populations show more rods, with some discs remaining in the two lipid biosynthesis comparisons."
+              },
+              {
+                "reference": "DOI:10.1128/mBio.00349-20",
+                "snippet": "lipid labeling of the SLG",
+                "notes": "Figure 3 directly tests labeling in the HvPssA comparison. The assay of proteolysis uses a separate substrate. The observations leave open whether a change in this glycoprotein alone alters shape."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "disc_shaped_trait",
-            "predicate": "interconverts with",
-            "object": "rod_shaped_state",
-            "description": "Disc/plate cell type interconverts with the rod cell type as part of regulated shape switching.",
+            "subject": "rounded_flat_plate_form",
+            "predicate": "confers",
+            "object": "disc_shaped_trait",
+            "description": "The flat forms with nearly circular faces exemplify the disc shape.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nature13983",
-                "notes": "H. volcanii exhibits interconvertible plate and rod cell types; transition from a disk-shape to a rod-shape."
+                "reference": "DOI:10.3389/fmicb.2023.1270665",
+                "snippet": "a circularity between 1 and 0.8 included",
+                "notes": "This is the study\u2019s interval for a plate outline. It provides a practical approximation to the round face in the definition. The genetic study separately describes the flat morphology."
               }
-            ]
+            ],
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -201861,6 +202025,13 @@
         "curator": "codex",
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Added growth-phase-qualified Haloferax volcanii as a disk-shaped exemplar from this record's own research artifact and direct genetics/imaging source; NCBITaxon:2246 and its current label were verified against NCBI.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T11:10:29Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_DISC_FORMATION_TIMING_AND_MAINTENANCE",
+        "changes": "Replace two unrelated citations with observations of flat cells and the distribution of their outlines. Separate the requirement for DdfA, the delay in the volactin comparison and the late contribution of CetZ2. Qualify the association with surface protein maturation.",
         "llm_assisted": true
       }
     ]
@@ -226683,7 +226854,7 @@
     "identifier": "METPO:1000694",
     "label": "square shaped",
     "definition": "A cell shape in which an organism forms flat, square or rectangular cells.",
-    "definition_source": "DOI:10.1099/ijs.0.65431-0",
+    "definition_source": "DOI:10.1371/journal.pone.0018653",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -226699,188 +226870,133 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1099/ijs.0.65431-0",
-        "snippet": "flat square or disc-shaped cells",
-        "notes": "Haloquadratum walsbyi description supports flat square cell morphology in halophilic archaea."
+        "reference": "DOI:10.1371/journal.pone.0018653",
+        "snippet": "square or rectangular sheet",
+        "notes": "The authors describe the outline seen by phase contrast. A corner that has folded over can make the same type of cell look irregular."
       },
       {
-        "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-        "snippet": "cell shape is genetically determined",
-        "notes": "Cell-shape review supports anisotropic envelope growth as the basis for non-round cell geometries."
+        "reference": "DOI:10.1099/ijs.0.64690-0",
+        "snippet": "Strains C23T and HBSQ001",
+        "notes": "The original description identifies both isolates as square despite a difference in the complexity of their surface layers."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2015.00249",
+        "snippet": "the majority of the cells are distinctively square",
+        "notes": "The images in Figure 3 also include a rectangle and a cell with an irregular corner. The authors consider a possible stage before division. The images do not follow an individual cell through division."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:293091",
         "taxon_label": "Haloquadratum walsbyi",
-        "note": "Universally cited square/rectangular flat-celled archaeon (2-5 um wide x 0.1-0.2 um thick); dominant in hypersaline salterns.",
+        "note": "The microscopy study describes flat square and rectangular cells of strain HBSQ001. The species description also reports a square outline for the type strain C23T.",
         "reference": "DOI:10.1371/journal.pone.0018653"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "square_shaped_planar_anisotropic_growth",
-        "title": "Square-shape planar anisotropic envelope growth",
-        "description": "DOI-backed graph linking anisotropic planar cell-envelope growth and S-layer-constrained right-angle geometry to flat square cells.",
+        "title": "The outline of a flat Haloquadratum cell",
+        "description": "The wide face of a cell can appear square or rectangular. Folding a corner can make the outline look irregular in a microscope image.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "Square shape is retained as a haloarchaeal morphology classification. The contextual S-layer label spans many subunits and does not justify a token protein example for right-angle geometry.",
+        "scope_notes": "The observations distinguish the shape of a cell from its appearance in projection. Both isolates have square cells despite a difference in surface layer structure. An independent study found halomucin outside the cells. Its location alone cannot establish a role in making straight edges or corners. Folding is one explanation for an irregular image. Other deviations in shape have also been reported.",
         "nodes": [
           {
             "node_id": "square_shaped_trait",
             "label": "square shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000694",
-            "description": "Flat square or rectangular cell geometry."
+            "description": "A cell shape in which an organism forms flat, square or rectangular cells.",
+            "grounding": "METPO:1000694"
           },
           {
-            "node_id": "planar_envelope_growth",
-            "label": "planar envelope growth",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cell-envelope expansion in two orthogonal in-plane directions."
-          },
-          {
-            "node_id": "slayer_constraints",
-            "label": "S-layer constraints",
-            "node_type": "ORGANELLE",
-            "description": "Paracrystalline S-layer that imposes geometric constraints on cell shape.",
-            "grounding": "GO:0030115"
-          },
-          {
-            "node_id": "right_angle_growth",
-            "label": "right-angle growth geometry",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Growth pattern producing perpendicular cell edges."
-          },
-          {
-            "node_id": "archaeal_slayer",
-            "label": "archaeal S-layer",
-            "node_type": "ORGANELLE",
-            "description": "Paracrystalline surface (S-)layer of glycosylated proteins coating the archaeal cell."
-          },
-          {
-            "node_id": "cell_shape",
-            "label": "cell shape",
+            "node_id": "rectangular_cell_sheet",
+            "label": "flat cell with a square or rectangular outline",
             "node_type": "QUALITY",
-            "description": "Overall geometric form of the cell."
-          },
-          {
-            "node_id": "mechanical_stability",
-            "label": "mechanical stability",
-            "node_type": "QUALITY",
-            "description": "Resistance of the cell envelope to mechanical deformation."
-          },
-          {
-            "node_id": "cytoskeletal_growth_axis_control",
-            "label": "cytoskeletal control of local growth and division axis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Precise control of local envelope growth and division axis guided by cytoskeletal filaments and an overlying S-layer coat."
-          },
-          {
-            "node_id": "slayer_proteins",
-            "label": "S-layer proteins",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Glycoprotein subunits forming the paracrystalline S-layer lattice.",
+            "description": "The cell body is thin relative to its length and breadth. Its broad face has four sides.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The node denotes taxon-variable S-layer subunits rather than one exact protein family."
+            "grounding_notes": "The observation combines the relative thickness with the outline of one face. A generic term for a rectangle omits the third dimension."
           },
           {
-            "node_id": "cell_shape_size_defect",
-            "label": "cell shape and size defect",
+            "node_id": "sheet_corner_fold",
+            "label": "fold in a corner of the cell",
             "node_type": "STATE",
-            "description": "Aberrant cell shape and size resulting from loss of S-layer integrity."
+            "description": "Part of a flexible cell sheet lies over the rest of the cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This describes the configuration of the whole cell in an image. It does not describe a permanent fold in a membrane."
+          },
+          {
+            "node_id": "irregular_sheet_projection",
+            "label": "irregular outline in a microscope image",
+            "node_type": "QUALITY",
+            "description": "The projected outline of a folded sheet need not have four visible corners.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a property of the projection. Classifying the cell itself as irregular on this basis would conflate the shape with its appearance."
+          },
+          {
+            "node_id": "surface_layer_variation",
+            "label": "variation in surface layer complexity between isolates",
+            "node_type": "QUALITY",
+            "description": "Two isolates with the same general outline differ in the complexity of their surface layers.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A term for the surface layer alone would omit the comparison of its organization between isolates."
           }
         ],
         "edges": [
           {
-            "subject": "planar_envelope_growth",
-            "predicate": "enables",
-            "object": "right_angle_growth",
-            "description": "Planar envelope growth in two axes supports rectangular geometry.",
+            "subject": "rectangular_cell_sheet",
+            "predicate": "confers",
+            "object": "square_shaped_trait",
+            "description": "The flat, four-sided geometry falls within the scope of this trait.",
             "evidence": [
               {
-                "reference": "DOI:10.1099/ijs.0.65431-0",
-                "snippet": "flat square or disc-shaped cells",
-                "notes": "Supports planar growth as the cellular basis for flat square cells."
+                "reference": "DOI:10.1371/journal.pone.0018653",
+                "snippet": "a large square",
+                "notes": "The amplitude image in Figure 2a shows the broad face of one cell. The optical description also includes rectangles."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "METPO:2007700"
           },
           {
-            "subject": "slayer_constraints",
-            "predicate": "causes",
-            "object": "right_angle_growth",
-            "description": "The paracrystalline S-layer constrains envelope geometry toward right angles.",
+            "subject": "rectangular_cell_sheet",
+            "predicate": "associated with",
+            "object": "sheet_corner_fold",
+            "description": "A corner of a flat cell can fold over during observation.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "cell shape is genetically determined",
-                "notes": "Supports envelope architectural constraints (e.g., S-layer) as shape determinants."
+                "reference": "DOI:10.1371/journal.pone.0018653",
+                "snippet": "upper right-hand side folded",
+                "notes": "The text accompanying Figure 2a locates a fold on one side. The study also describes a fold in the phase contrast image in Figure 1."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "sheet_corner_fold",
+            "predicate": "causes",
+            "object": "irregular_sheet_projection",
+            "description": "A fold can conceal the rectangular outline in projection.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0018653",
+                "snippet": "they look irregularly-shaped",
+                "notes": "The authors explain why some large cells appear irregular on a slide. This observation does not establish a different intrinsic shape."
               }
             ],
             "predicate_id": "biolink:causes"
           },
           {
-            "subject": "right_angle_growth",
-            "predicate": "manifests as",
-            "object": "square_shaped_trait",
-            "description": "Right-angle planar geometry manifests the square-shaped trait.",
+            "subject": "surface_layer_variation",
+            "predicate": "associated with",
+            "object": "rectangular_cell_sheet",
+            "description": "Different surface layer architectures occur in isolates described as square.",
             "evidence": [
               {
-                "reference": "DOI:10.1099/ijs.0.65431-0",
-                "snippet": "square or disc-shaped cells",
-                "notes": "Supports the trait endpoint."
+                "reference": "DOI:10.1099/ijs.0.64690-0",
+                "snippet": "a more complex S-layer",
+                "notes": "The description compares HBSQ001 with C23T. It does not establish that the extra complexity in one isolate produces the square outline."
               }
             ],
-            "predicate_id": "METPO:2007400"
-          },
-          {
-            "subject": "archaeal_slayer",
-            "predicate": "defines",
-            "object": "cell_shape",
-            "description": "The archaeal S-layer is a primary structural determinant of cell shape.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41564-022-01215-8",
-                "notes": "S-layers are known to fulfil roles in defining the cell-shape, providing mechanical stability and functioning as molecular sieves."
-              }
-            ],
-            "predicate_id": "METPO:2007500"
-          },
-          {
-            "subject": "archaeal_slayer",
-            "predicate": "provides",
-            "object": "mechanical_stability",
-            "description": "The archaeal S-layer provides mechanical stability to the cell envelope.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41564-022-01215-8",
-                "notes": "S-layers are known to fulfil roles in defining the cell-shape, providing mechanical stability and functioning as molecular sieves."
-              }
-            ]
-          },
-          {
-            "subject": "cytoskeletal_growth_axis_control",
-            "predicate": "gives rise to",
-            "object": "square_shaped_trait",
-            "description": "Precise cytoskeleton- and S-layer-guided control of local growth and division axis gives rise to flat geometric (square/triangular) archaeal shapes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41564-022-01215-8",
-                "notes": "These cell shapes arise as the result of precise cellular control of local growth and the axis of division under the guidance of cytoskeletal filaments and an overlying coat of glycosylated proteins, also termed the S-layer."
-              }
-            ]
-          },
-          {
-            "subject": "slayer_proteins",
-            "predicate": "causes when lost",
-            "object": "cell_shape_size_defect",
-            "description": "Loss of S-layer proteins causes profound defects in cell shape and size, evidencing the S-layer causal role in archaeal morphology.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41564-022-01215-8",
-                "notes": "S-layer proteins were recently found to be dispensable for S.islandicus viability, but cells lacking these proteins exhibited profound defects in cell shape and size."
-              }
-            ]
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -226947,6 +227063,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope square_shaped_planar_anisotropic_growth=NONMECHANISTIC with scope_notes; marked 1 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (slayer_proteins).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T11:10:31Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_SQUARE_CELL_SHAPE_FROM_FOLDING_IN_IMAGES",
+        "changes": "Correct two unrelated citations and compare the original descriptions and images of Haloquadratum. Limit the graph to observed geometry, surface variation and the effect of folding on an image.",
         "llm_assisted": true
       }
     ]
@@ -229920,7 +230043,7 @@
     "identifier": "METPO:1000696",
     "label": "triangular shaped",
     "definition": "A cell shape in which an organism forms flat, triangular or wedge-shaped cells.",
-    "definition_source": "DOI:10.1146/annurev-cellbio-101011-155745",
+    "definition_source": "DOI:10.1007/s007920050012",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -229936,168 +230059,194 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-        "snippet": "cell shape is genetically determined",
-        "notes": "Cell-shape review supports anisotropic envelope architecture as the basis for non-round cell geometries such as triangles."
+        "reference": "DOI:10.1007/s007920050012",
+        "snippet": "triangular disk-shaped halophilic archaeon",
+        "notes": "The molecular study describes a flat triangular form and identifies the organism as Haloarcula japonica TR-1. The study supplies an example of the triangular form. It does not address every wedge-shaped cell."
       },
       {
-        "reference": "DOI:10.1146/annurev-micro-090816-093703",
-        "snippet": "archaeal cell shape",
-        "notes": "Archaeal cell-shape review supports unusual flat polygonal cells in halophilic archaea."
+        "reference": "DOI:10.1271/bbb.56.996",
+        "snippet": "predominantly triangular shape",
+        "notes": "The text accompanying Figure 3 describes the usual outline of TR-1. The qualifier allows other shapes in the same population."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:29282",
         "taxon_label": "Haloarcula japonica",
-        "note": "Flat triangular/disc-shaped halophilic archaeon; textbook example of non-rod/coccus cell geometry.",
-        "reference": "DOI:10.1016/S0723-2020(11)80165-7"
+        "note": "The paper identifies a triangular disc in strain TR-1 of this species. Its description applies to the observed form.",
+        "reference": "DOI:10.1007/s007920050012"
+      },
+      {
+        "taxon_id": "NCBITaxon:1227453",
+        "taxon_label": "Haloarcula japonica (strain TR-1)",
+        "reference": "DOI:10.1271/bbb.56.996",
+        "note": "The text accompanying Figure 3 compares the initial triangular outline with rounded cells. This is the strain behind the species example."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "triangular_shaped_planar_polygonal_growth",
-        "title": "Triangular-shape planar polygonal envelope growth",
-        "description": "DOI-backed graph linking planar anisotropic envelope growth and S-layer-constrained polygonal geometry to flat triangular cells.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This is a polygonal morphology classification without a taxon-matched protein determinant in the cited evidence; no token protein is added.",
+        "title": "Maintenance of a triangular outline in Haloarcula japonica",
+        "description": "Cells of strain TR-1 rounded as material attributed to the surface glycoprotein was released. The comparison supports a possible role for the surface layer in retaining an existing outline.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The change in magnesium availability had two observed consequences. The link between surface retention and shape maintenance is an inference. No selective loss of Csg was tested in this comparison. The data do not establish why three corners form, or why other cells with related proteins have different outlines.",
         "nodes": [
           {
             "node_id": "triangular_shaped_trait",
             "label": "triangular shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000696",
-            "description": "Flat triangular or wedge-shaped cell geometry."
+            "description": "A cell shape in which an organism forms flat, triangular or wedge-shaped cells.",
+            "grounding": "METPO:1000696"
           },
           {
-            "node_id": "planar_envelope_growth",
-            "label": "planar envelope growth",
+            "node_id": "halobacterial_surface_glycoprotein",
+            "label": "halobacterial cell surface glycoprotein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A component of the protein layer on the outside of a haloarchaeal cell.",
+            "gene_symbols": [
+              "csg"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q9C4B4",
+                "protein_label": "Cell surface glycoprotein",
+                "gene_symbol": "csg",
+                "taxon_id": "NCBITaxon:1227453",
+                "taxon_label": "Haloarcula japonica (strain TR-1)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000011524",
+                "retrieved_on": "2026-12-17",
+                "entry_version": 65,
+                "sequence_version": 2,
+                "role": "The record identifies Csg in TR-1. The earlier shape study tentatively attributed a released protein band to this glycoprotein.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1007/s007920050012",
+                    "snippet": "cell surface glycoprotein (CSG)",
+                    "notes": "The molecular study identifies Csg from TR-1. UniProt connects the same strain and publication to the reviewed entry."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR026458"
+          },
+          {
+            "node_id": "surface_retention_of_csg",
+            "label": "association of Csg with the cell surface",
+            "node_type": "STATE",
+            "description": "The glycoprotein remains associated with the outside of the cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The relevant comparison distinguishes cell-associated from released protein. A name for a compartment alone would omit this distinction."
+          },
+          {
+            "node_id": "magnesium_loss_from_medium",
+            "label": "decrease in available extracellular magnesium",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "A change in the availability of magnesium ions outside the cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The factor is a change in ion availability. A term for the ion alone cannot express a decrease."
+          },
+          {
+            "node_id": "retention_of_angular_cell_shape",
+            "label": "maintenance of an angular outline",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cell-envelope expansion in a 2D plane."
+            "description": "A cell retains an angular profile instead of rounding.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This comparison concerns persistence of an existing shape. It does not identify how a cell initially forms its corners."
           },
           {
-            "node_id": "slayer_constraints",
-            "label": "S-layer constraints",
-            "node_type": "ORGANELLE",
-            "description": "Paracrystalline S-layer imposing geometric constraints on shape.",
-            "grounding": "GO:0030115"
-          },
-          {
-            "node_id": "polygonal_geometry",
-            "label": "polygonal geometry",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Flat, angular cell geometry with defined edges."
-          },
-          {
-            "node_id": "rigid_slayer_sheets",
-            "label": "rigid S-layer sheets",
-            "node_type": "ORGANELLE",
-            "description": "Overlapping paracrystalline S-layer sheets cross-linked by a dense net of protein bridges, producing high mechanical rigidity."
-          },
-          {
-            "node_id": "outer_membrane",
-            "label": "outer membrane",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Cell outer membrane that conforms to the angular polygonal envelope geometry.",
-            "grounding": "GO:0019867"
-          },
-          {
-            "node_id": "peptidoglycan_layer",
-            "label": "peptidoglycan layer",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Peptidoglycan-based cell wall layer that does not adopt the polygonal cell shape."
+            "node_id": "flat_three_sided_profile",
+            "label": "flat cell with a three-sided outline",
+            "node_type": "QUALITY",
+            "description": "A flattened cell presents an approximately triangular profile.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is the appearance of the studied form. The trait also covers wedge-shaped outlines."
           }
         ],
         "edges": [
           {
-            "subject": "planar_envelope_growth",
-            "predicate": "enables",
-            "object": "polygonal_geometry",
-            "description": "Planar envelope growth allows flat polygonal cell forms.",
+            "subject": "halobacterial_surface_glycoprotein",
+            "predicate": "participates in",
+            "object": "surface_retention_of_csg",
+            "description": "The protein occurs on the outside of the cell.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-micro-090816-093703",
-                "snippet": "archaeal cell shape",
-                "notes": "Supports planar growth as the basis for flat archaeal cells."
+                "reference": "DOI:10.1007/s007920050012",
+                "snippet": "glycoprotein on its cell surface",
+                "notes": "The description places Csg on the surface of the same TR-1 strain examined in the shape study."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "slayer_constraints",
-            "predicate": "causes",
-            "object": "polygonal_geometry",
-            "description": "S-layer geometry constrains the cell into angular polygonal forms.",
+            "subject": "magnesium_loss_from_medium",
+            "predicate": "inhibits",
+            "object": "surface_retention_of_csg",
+            "description": "A change in ion availability was accompanied by release of material attributed to Csg.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-101011-155745",
-                "snippet": "cell shape is genetically determined",
-                "notes": "Supports envelope-architecture constraints (e.g., S-layer) as shape determinants."
+                "reference": "DOI:10.1271/bbb.56.996",
+                "snippet": "the release of CSG and the morphological change",
+                "notes": "The text accompanying Figure 2D describes a putative glycoprotein band. The authors flag possible contributions from lysis to other bands. The comparison cannot isolate a direct effect of the ion on Csg."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "RO:0002212"
           },
           {
-            "subject": "polygonal_geometry",
-            "predicate": "manifests as",
+            "subject": "surface_retention_of_csg",
+            "predicate": "contributes to",
+            "object": "retention_of_angular_cell_shape",
+            "description": "Association of Csg with the surface may help the cell retain its angular outline.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1271/bbb.56.996",
+                "snippet": "maintenance of the characteristic shape",
+                "notes": "This is the interpretation proposed by the authors. Release and rounding occurred together. Other effects of the change in ion availability could contribute."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "magnesium_loss_from_medium",
+            "predicate": "inhibits",
+            "object": "retention_of_angular_cell_shape",
+            "description": "The cells lost their triangular outline as available magnesium decreased.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1271/bbb.56.996",
+                "snippet": "converted the cells to spheroplasts",
+                "notes": "Figure 3 and its accompanying text compare the starting cells with the rounded form. The observation does not distinguish a general envelope defect from loss of a feature specific to a triangle."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "retention_of_angular_cell_shape",
+            "predicate": "has output",
+            "object": "flat_three_sided_profile",
+            "description": "The profile retained by the cells in this example has three sides.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s007920050012",
+                "snippet": "triangular disk-shaped halophilic archaeon Haloarcula japonica strain TR-1",
+                "notes": "The strain description identifies the starting geometry and the surface protein in the same organism."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "flat_three_sided_profile",
+            "predicate": "confers",
             "object": "triangular_shaped_trait",
-            "description": "Angular polygonal geometry manifests the triangular-shaped trait.",
+            "description": "The flat, three-sided profile meets the triangular part of the definition.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-micro-090816-093703",
-                "snippet": "archaeal cell shape",
-                "notes": "Supports the trait endpoint in triangular halophilic archaea."
+                "reference": "DOI:10.1007/s007920050012",
+                "snippet": "triangular disk-shaped",
+                "notes": "The paper identifies this shape in TR-1. The assignment does not extend to every species that has a homologous surface protein."
               }
             ],
-            "predicate_id": "METPO:2007400"
-          },
-          {
-            "subject": "slayer_constraints",
-            "predicate": "determines",
-            "object": "polygonal_geometry",
-            "description": "The S-layer is the determining factor for the polygonal (angular) cell shape.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2021.766527",
-                "notes": "Cryo-ET shows \"the S-layer is the determining factor for their polygonal cell shape\"; generic S-layer-driven polygonal envelope mechanism."
-              }
-            ]
-          },
-          {
-            "subject": "rigid_slayer_sheets",
-            "predicate": "confers rigidity to",
-            "object": "polygonal_geometry",
-            "description": "Very rigid, protein-bridge-cross-linked S-layer sheets confer mechanical rigidity that stabilizes the angular polygonal morphology.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2021.766527",
-                "notes": "\"these S-layer sheets are very rigid\" and a \"dense net of protein bridges... establishes the observed rigidity\"; structural stabilization of angular morphology."
-              }
-            ]
-          },
-          {
-            "subject": "polygonal_geometry",
-            "predicate": "shapes",
-            "object": "outer_membrane",
-            "description": "The outer membrane conforms to (follows) the polygonal cell shape imposed by the envelope.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2021.766527",
-                "notes": "\"the outer membrane followed the polygonal cell shape\"; outer membrane is a participant conforming to polygonal geometry."
-              }
-            ]
-          },
-          {
-            "subject": "polygonal_geometry",
-            "predicate": "does not shape",
-            "object": "peptidoglycan_layer",
-            "description": "The peptidoglycan layer does not adopt the polygonal cell shape, bounding the mechanism to S-layer and outer membrane.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2021.766527",
-                "notes": "\"the S-layer and outer membrane, but not the peptidoglycan layer and the cytoplasmic membrane, exhibited the polygonal shape\"; negative boundary edge."
-              }
-            ]
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -230164,6 +230313,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope triangular_shaped_planar_polygonal_growth=NONMECHANISTIC with scope_notes.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T11:10:31Z",
+        "curator": "codex",
+        "action": "TRACE_SURFACE_PROTEIN_RETENTION_AND_TRIANGULAR_SHAPE",
+        "changes": "Replace an unrelated citation and a speculative path through planar growth with strain-specific evidence for cell rounding and release of surface material. Identify Csg and mark the inferred step in the explanation.",
         "llm_assisted": true
       }
     ]
