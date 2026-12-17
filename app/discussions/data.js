@@ -13536,7 +13536,7 @@ window.searchData = [
  },
  {
   "discussion_id": "fried-egg-shaped-colony-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for central agar penetration versus peripheral surface growth determinants of fried-egg colony morphology before constructing causal_graphs.",
+  "prompt": "When colonies show a central spot and halo from above, which have a raised upper surface before specimen preparation?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13544,13 +13544,13 @@ window.searchData = [
   "source_id": "METPO:1007069",
   "source_file": "fried_egg_shaped_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#eggprofile_contrast_and_section"
   ],
-  "rationale": "The current record carries a single morphological description snippet (DOI:10.1371/journal.pone.0068373) describing the opaque center and translucent peripheral zone without molecular or cellular mechanism quotes.",
+  "rationale": "A section can show greater central thickness extending into the substrate. In a microscopy report on A PG 8 the authors attributed some apparent elevations to shrinkage during specimen preparation. The report leaves open when and how the two regions form.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.1371/journal.pone.0068373"
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2590563/"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/fried_egg_shaped_colony.html#fried-egg-shaped-colony-causal-graph-source-gap"
@@ -13955,7 +13955,7 @@ window.searchData = [
  },
  {
   "discussion_id": "punctiform-colony-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for slow growth rate, microcolony confinement, or metabolic constraints underlying pinpoint (<1 mm) punctiform colonies before constructing causal_graphs.",
+  "prompt": "How much of the small diameter at the time of observation reflects the onset of growth or the subsequent rate of radial expansion?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13963,13 +13963,13 @@ window.searchData = [
   "source_id": "METPO:1007067",
   "source_file": "punctiform_colony.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#punctiform_colony_diameter_and_outline"
   ],
-  "rationale": "The current record carries a single general colony-morphology overview snippet (DOI:10.7759/cureus.374) without specific genetic or physiological mechanism quotes.",
+  "rationale": "A colony can have a small diameter at a particular time for several reasons. The descriptions do not track individual colonies through time or establish a cause for the observed dimensions.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
-   "DOI:10.7759/cureus.374"
+   "DOI:10.3389/fmicb.2021.632361"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/punctiform_colony.html#punctiform-colony-causal-graph-source-gap"
