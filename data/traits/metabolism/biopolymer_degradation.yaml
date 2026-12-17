@@ -15,55 +15,58 @@ synonyms:
   source: DOI:10.1016/j.cbpa.2015.10.018
 evidence:
 - reference: DOI:10.1016/j.cbpa.2015.10.018
-  snippet: The enzymatic degradation of cellulose and hemicellulose is accomplished
-    in Nature via the collective action of multiple carbohydrate-active enzymes
-  notes: Cragg et al. review lignocellulose degradation mechanisms across the tree
-    of life, using complementary enzymes to deconstruct plant biopolymers; parent
-    of the polymer-specific sub-variants.
+  snippet: multiple complementary enzymes, particularly glycoside hydrolases (GHs),
+    to deconstruct lignocellulose
+  notes: Different polymers in plant material require different enzyme activities.
 - reference: DOI:10.1128/MMBR.66.3.506-577.2002
-  notes: Lynd et al. review microbial utilization of cellulose, the archetypal biopolymer-degradation
-    process.
+  snippet: extracellular cellulases must be produced
+  notes: The review describes both free and cell-associated enzymes that act on insoluble
+    cellulose.
+- reference: DOI:10.1371/journal.pone.0151186
+  snippet: compared the proteins secreted by C. fimi and C. flavigena
+  notes: The authors identified secreted proteins by mass spectrometry during growth
+    on soluble cellulose and xylan preparations. This does not identify the enzyme
+    responsible for every hydrolytic step.
 canonical_examples:
 - taxon_id: NCBITaxon:1423
   taxon_label: Bacillus subtilis
-  note: secreted polymer hydrolases
-  reference: PMID:35893563
+  note: Bacillus subtilis retained cellulase in a biofilm. Strains forming less biofilm
+    also degraded less cellulose.
+  reference: DOI:10.3390/microorganisms10081505
 - taxon_id: NCBITaxon:1708
   taxon_label: Cellulomonas fimi
-  note: cellulose/biopolymer degrader
-  reference: PMID:23342046
+  note: The comparison includes Cellulomonas fimi ATCC 484 and documents utilization
+    of crystalline cellulose by the cellulomonads studied.
+  reference: DOI:10.1371/journal.pone.0053954
 causal_graphs:
 - graph_id: biopolymer_degradation_extracellular_hydrolysis
-  title: Biopolymer degradation depolymerizes recalcitrant biomass extracellularly
-  description: Evidence-backed causal sketch linking secreted depolymerizing enzymes
-    to liberation of assimilable units from recalcitrant biopolymers.
+  title: How microbes break down biological polymers
+  description: Examples from bacteria and fungi distinguish cleavage of polymer chains,
+    uptake of fragments and release of individual sugars. Oxidative reactions can
+    also break down lignin.
   scope_status: MECHANISTIC
-  scope_notes: This is a composite umbrella graph spanning cellulose, chitin, polysaccharide-import,
-    and lignin branches. The C. fimi CenA example supports the cellulose branch only;
-    it is not presented as a protein that realizes every branch.
+  scope_notes: Each branch describes a separate example. CenA illustrates the cellulose
+    branch alone. The starch transporter does not account for the laminarin products
+    in Maribacter. The chitin community study supports a change in polymer size. It
+    does not directly identify a particular chitinase.
   nodes:
   - node_id: biopolymer_degradation_trait
     label: biopolymer degradation
     node_type: TRAIT
+    description: An organism can break down a large biological polymer into smaller
+      molecules. Some of the products can supply nutrients.
     grounding: traitmech:000110
-    description: Secreted enzymatic depolymerization of biopolymers (cellulose, chitin,
-      lignin, etc.).
-  - node_id: extracellular_enzymes
-    label: secreted depolymerizing enzymes
-    node_type: GENE_OR_PROTEIN
-    description: Extracellular hydrolases / oxidoreductases acting on biopolymers.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This umbrella node combines unrelated hydrolase and oxidoreductase
-      families, so no single GO or InterPro term denotes the represented set.
-  - node_id: assimilable_units
-    label: assimilable mono- and oligosaccharides
-    node_type: CHEMICAL
-    description: Sugars, peptides, and oligomers released for uptake.
+  - node_id: cellulose_breakdown
+    label: cellulose catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Several enzyme activities act together to release smaller sugars
+      from cellulose.
+    grounding: GO:0030245
   - node_id: endoglucanase
-    label: endoglucanase
+    label: cellulase activity
     node_type: GENE_OR_PROTEIN
-    description: Glycoside hydrolase cleaving internal beta-1,4 linkages in cellulose.
-    grounding: GO:0008810
+    description: An endoglucanase cleaves internal beta-1,4 linkages in cellulose.
+      Some enzymes also act on short chains.
     protein_examples:
     - uniprot_id: UniProtKB:P07984
       protein_label: Endoglucanase A
@@ -71,202 +74,366 @@ causal_graphs:
       taxon_id: NCBITaxon:1708
       taxon_label: Cellulomonas fimi
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 123
+      retrieved_on: '2026-12-17'
+      entry_version: 124
       sequence_version: 1
-      role: Secreted CenA endoglucanase representing the cellulose-hydrolysis branch
-        of this composite biopolymer-degradation graph.
+      role: CenA is an endoglucanase from Cellulomonas fimi. It illustrates one activity
+        in the cellulose branch.
       evidence:
       - reference: DOI:10.1016/0378-1119(86)90196-4
         snippet: they expressed carboxymethylcellulase activity in Escherichia coli
-        notes: The primary cloning and deletion study identifies active C. fimi CenA.
-          UniProtKB P07984 is the reviewed CenA entry from the same species.
-  - node_id: cello_oligosaccharides
-    label: cello-oligosaccharides
+        notes: The study identifies a gene for a 449-residue protein from Cellulomonas
+          fimi. The organism in which the authors measured activity here was the expression
+          host.
+      - reference: DOI:10.1042/bj3150467
+        snippet: endoglucanase A (CenA) from Cellulomonas fimi
+        notes: The kinetic measurements concern the named enzyme and several soluble
+          substrates.
+    grounding: GO:0008810
+  - node_id: cellulose_chain
+    label: (1->4)-beta-D-glucan
     node_type: CHEMICAL
-    description: Soluble cellulose-derived oligomers produced by endoglucanase action.
-  - node_id: beta_glucosidase
-    label: beta-glucosidase
-    node_type: GENE_OR_PROTEIN
-    description: Hydrolase converting cellobiose/oligosaccharides to glucose.
+    description: The linear chain of glucose residues found in cellulose. The chemical
+      identifier describes the linkage and does not specify crystallinity.
+    grounding: CHEBI:18246
+  - node_id: cello_oligosaccharides
+    label: cellodextrin
+    node_type: CHEMICAL
+    description: A short chain of glucose residues joined by beta-1,4 bonds. Such
+      fragments can undergo further hydrolysis.
+    grounding: CHEBI:3523
+  - node_id: beta_glucosidase_activity
+    label: beta-glucosidase activity
+    node_type: MOLECULAR_FUNCTION
+    description: A hydrolase can release glucose from soluble products of cellulose
+      breakdown.
     grounding: GO:0008422
   - node_id: glucose
     label: glucose
     node_type: CHEMICAL
-    description: Assimilable monosaccharide released by terminal saccharification.
+    description: A monosaccharide released during digestion of several different glucans.
     grounding: CHEBI:17234
-  - node_id: susc_transporter
-    label: SusC-like TonB-dependent transporter
-    node_type: GENE_OR_PROTEIN
-    description: Outer-membrane TonB-dependent transporter importing oligosaccharides
-      into the periplasm.
+  - node_id: cellotriose_hydrolysis
+    label: hydrolysis of cellotriose by an endoglucanase
+    node_type: BIOLOGICAL_PROCESS
+    description: CenA can hydrolyze a soluble chain of three glucose residues.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: SusC-like transporters are substrate-diverse; the cited starch-utilization
-      example does not establish one exact family term for every oligosaccharide transporter
-      represented by this broad node.
-  - node_id: oligosaccharides
-    label: oligosaccharides
+    grounding_notes: This reaction concerns a particular soluble substrate used in
+      the kinetic study. The general cellulose catabolic process would conflate this
+      assay with cleavage of insoluble cellulose.
+  - node_id: cellotriose
+    label: cellotriose
     node_type: CHEMICAL
-    description: Oligomeric breakdown products captured at the cell surface and imported.
-    grounding: CHEBI:50699
-  - node_id: periplasmic_gh3
-    label: periplasmic GH3 hydrolase
-    node_type: GENE_OR_PROTEIN
-    description: Periplasmic glycosyl hydrolase converting imported oligomers to monosaccharides.
+    description: A soluble chain of three glucose residues used to measure CenA activity.
+    grounding: CHEBI:3528
+  - node_id: matrix_retention
+    label: retention of cellulase in a biofilm
+    node_type: BIOLOGICAL_PROCESS
+    description: A biofilm on cellulose can retain cellulase in its matrix.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: GH3 is a functionally diverse glycoside-hydrolase family, while
-      this node additionally asserts localization and substrate context not captured
-      by a single reviewed semantic term.
+    grounding_notes: The relevant observation is physical retention of cellulase by
+      the matrix. A general term for biofilm formation would omit the enzyme and its
+      location.
+  - node_id: surface_starch_hydrolysis
+    label: starch catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Cell surface hydrolysis can supply shorter starch fragments to an
+      outer membrane transporter.
+    grounding: GO:0005983
+  - node_id: starch_products
+    label: maltooligosaccharide
+    node_type: CHEMICAL
+    description: A short chain derived from starch.
+    grounding: CHEBI:17593
+  - node_id: susc_transporter
+    label: oligosaccharide transmembrane transporter activity
+    node_type: MOLECULAR_FUNCTION
+    description: In the starch utilization system, SusC moves short starch products
+      across the outer membrane into the periplasm.
+    grounding: GO:0015157
+  - node_id: laminarin
+    label: laminarin
+    node_type: CHEMICAL
+    description: A glucan used by some marine bacteria.
+    grounding: CHEBI:6364
+  - node_id: laminarin_oligomer_formation
+    label: glucan endo-1,3-beta-D-glucosidase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Internal cleavage of the laminarin chain produces a range of shorter
+      fragments.
+    grounding: GO:0042973
+  - node_id: short_laminarin_products
+    label: oligosaccharide
+    node_type: CHEMICAL
+    description: One of a range of short sugars detected after laminarin hydrolysis.
+      The gel does not determine the structure of each product.
+    grounding: CHEBI:50699
+  - node_id: laminarin_glucose_formation
+    label: release of glucose from laminarin
+    node_type: BIOLOGICAL_PROCESS
+    description: In one Maribacter strain, the authors detected glucose in an extract
+      assay without the usual pattern of longer products.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This node describes a measured product in a substrate-specific
+      assay. It does not specify the glycosidase or its site of action in living cells.
+  - node_id: chitin
+    label: chitin
+    node_type: CHEMICAL
+    description: A polysaccharide built from N-acetylglucosamine residues.
+    grounding: CHEBI:17029
   - node_id: endochitinase
-    label: endo-chitinase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme cleaving internally within the beta-1,4-GlcNAc chitin polymer.
+    label: endochitinase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Internal cleavage shortens chitin chains and generates additional
+      chain ends.
     grounding: GO:0008843
   - node_id: chitooligosaccharides
-    label: chitooligosaccharides
+    label: chitooligosaccharide
     node_type: CHEMICAL
-    description: Chitin-derived oligomers produced by endo-chitinase action.
-  - node_id: lignin_oxidative_enzymes
-    label: lignin-oxidizing redox enzymes (LiP/MnP/VP/laccase/DyP)
-    node_type: GENE_OR_PROTEIN
-    description: Secreted oxidoreductases that oxidatively attack lignin.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This combined label spans LiP, MnP, versatile peroxidase, laccase,
-      and DyP families; no one protein-family term is valid for the full set.
+    description: A short fragment of the chitin chain.
+    grounding: CHEBI:23104
   - node_id: lignin
     label: lignin
     node_type: CHEMICAL
-    description: Recalcitrant aromatic plant biopolymer.
+    description: An aromatic polymer in plant cell walls.
     grounding: CHEBI:6457
+  - node_id: oxidative_lignin_breakdown
+    label: lignin catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Oxidative enzymes can break down lignin. Conversion of the resulting
+      aromatic fragments can involve other enzymes.
+    grounding: GO:0046274
   edges:
-  - subject: extracellular_enzymes
-    predicate: confers
+  - subject: cellulose_breakdown
+    predicate: contributes to
     object: biopolymer_degradation_trait
-    description: Secreted enzymes drive extracellular biopolymer breakdown.
+    description: Microbes can use even crystalline cellulose as a substrate.
     evidence:
-    - reference: DOI:10.1016/j.cbpa.2015.10.018
-      notes: Cragg et al. review the complementary enzymes used to deconstruct plant
-        biopolymers across the tree of life.
-    predicate_id: METPO:2007700
-  - subject: biopolymer_degradation_trait
-    predicate: produces
-    object: assimilable_units
-    description: Depolymerization releases assimilable units for cellular uptake.
+    - reference: DOI:10.1371/journal.pone.0053954
+      snippet: including crystalline cellulose
+      notes: The authors report use by the cellulomonads they compared. Their account
+        of secretion draws on genome analysis.
+    predicate_id: RO:0002326
+  - subject: cellulose_breakdown
+    predicate: has input
+    object: cellulose_chain
+    description: The substrate contains a chain of beta-linked glucose residues.
     evidence:
     - reference: DOI:10.1128/MMBR.66.3.506-577.2002
-      notes: Lynd et al. review microbial cellulose utilization as the archetypal
-        biopolymer-degradation process.
-    predicate_id: METPO:2007800
+      snippet: β-1,4-glucosidic bonds between glucosyl residues
+      notes: The authors discuss the substrate specificity of cellulases.
+    predicate_id: RO:0002233
   - subject: endoglucanase
-    predicate: cleaves
+    predicate: participates in
+    object: cellulose_breakdown
+    description: An endoglucanase cuts a cellulose chain at internal sites.
+    evidence:
+    - reference: DOI:10.1016/j.heliyon.2024.e24022
+      snippet: Endo-1,4-β-glucanase randomly cleave the cellulose molecule
+      notes: The review describes attack on less ordered regions and distinguishes
+        this activity from removal at a chain end.
+    predicate_id: biolink:participates_in
+  - subject: cellulose_breakdown
+    predicate: has output
     object: cello_oligosaccharides
-    description: Endoglucanases hydrolyze internal beta-1,4 bonds in cellulose to
-      release cello-oligosaccharides.
+    description: Cutting a cellulose chain can release shorter pieces.
     evidence:
-    - reference: DOI:10.1101/2024.11.06.622210
-      notes: 'Hsin 2024: "Endoglucanases ... cleave internal beta-1,4 linkages" (strong,
-        general).'
+    - reference: DOI:10.1128/MMBR.66.3.506-577.2002
+      snippet: generating oligosaccharides of various lengths
+      notes: The review identifies internal cleavage of cellulose. The products need
+        not all have the same chain length.
+    predicate_id: RO:0002234
   - subject: endoglucanase
-    predicate: contributes to
-    object: biopolymer_degradation_trait
-    description: Endoglucanase contributes the internal-chain-cleavage step of the
-      cellulose-specific branch of biopolymer degradation.
+    predicate: participates in
+    object: cellotriose_hydrolysis
+    description: CenA acts on short, soluble chains as well.
+    evidence:
+    - reference: DOI:10.1042/bj3150467
+      snippet: reducing-end glucose residues of cellotetraose and cellotriose
+      notes: The authors relate the measured kinetics of CenA to contacts between
+        the enzyme and a sugar at the reducing end of the substrate.
+    predicate_id: biolink:participates_in
+  - subject: cellotriose_hydrolysis
+    predicate: has input
+    object: cellotriose
+    description: The researchers tested cellotriose as a substrate.
+    evidence:
+    - reference: DOI:10.1042/bj3150467
+      snippet: hydrolysis of cellotetraose, cellotriose
+      notes: The kinetic comparison identifies cellotriose as one substrate. It does
+        not measure the distribution of products released from insoluble cellulose.
+    predicate_id: RO:0002233
+  - subject: beta_glucosidase_activity
+    predicate: has input
+    object: cello_oligosaccharides
+    description: A beta-glucosidase can act on soluble fragments released by cellulases.
     evidence:
     - reference: DOI:10.1016/j.heliyon.2024.e24022
-      snippet: Endo-1,4-beta-glucanase randomly cleave and attack the amorphous part
-      notes: Datta reviews endoglucanase as one component of the synergistic cellulase
-        system; this edge is restricted to the cellulose branch of the umbrella trait.
-    predicate_id: RO:0002326
-  - subject: beta_glucosidase
-    predicate: converts
+      snippet: β-glucosidases act on the product released by the action of exo-1,4-β-glucanase
+        and endo-1,4-β-glucanase
+      notes: The review distinguishes this terminal reaction from attack on cellulose
+        itself.
+    predicate_id: RO:0002233
+  - subject: beta_glucosidase_activity
+    predicate: has output
     object: glucose
-    description: Beta-glucosidases convert cellobiose/oligosaccharides to glucose
-      (terminal saccharification).
+    description: Hydrolysis of soluble cellodextrins or cellobiose can release glucose.
     evidence:
-    - reference: DOI:10.1101/2024.11.06.622210
-      notes: 'Hsin 2024: "beta-glucosidases ... convert cellobiose/oligosaccharides
-        to glucose" (strong, general).'
-  - subject: beta_glucosidase
+    - reference: DOI:10.1128/MMBR.66.3.506-577.2002
+      snippet: β-Glucosidases hydrolyze soluble cellodextrins and cellobiose to glucose
+      notes: This is a later step in a cellulase system. Other organisms can import
+        longer fragments.
+    predicate_id: RO:0002234
+  - subject: matrix_retention
+    predicate: contributes to
+    object: cellulose_breakdown
+    description: In Bacillus subtilis, retention in the biofilm can help cellulases
+      act on cellulose.
+    evidence:
+    - reference: DOI:10.3390/microorganisms10081505
+      snippet: retain self-produced cellulase within the biofilm matrix
+      notes: The authors detected retention and compared cellulose degradation in
+        strains with different amounts of biofilm.
+    - reference: DOI:10.3390/microorganisms10081505
+      snippet: The bacteria that produced more biofilm degraded more cellulose
+      notes: The comparison supports a contribution from biofilm. It does not isolate
+        retention as the only explanation.
+    predicate_id: RO:0002326
+  - subject: surface_starch_hydrolysis
     predicate: contributes to
     object: biopolymer_degradation_trait
-    description: Beta-glucosidase contributes terminal saccharification of cellulose-derived
-      oligomers to glucose.
-    evidence:
-    - reference: DOI:10.1016/j.heliyon.2024.e24022
-      snippet: with the release of glucose molecules
-      notes: Datta places beta-glucosidase in the synergistic cellulase system and
-        describes glucose release from endo- and exoglucanase products.
-    predicate_id: RO:0002326
-  - subject: susc_transporter
-    predicate: imports
-    object: oligosaccharides
-    description: SusC-like TonB-dependent transporter imports oligosaccharides across
-      the outer membrane into the periplasm.
+    description: In Bacteroides, a surface amylase can cleave a polymer before uptake.
     evidence:
     - reference: DOI:10.1128/mbio.02599-23
-      notes: 'Wong 2024: "SusC is a TonB-dependent transporter that imports maltooligosaccharides
-        into the periplasm" (strong).'
-    predicate_id: METPO:2007805
+      snippet: SusG is an outer membrane-associated α-amylase
+      notes: The introduction summarizes starch utilization. The experiments in this
+        article chiefly address a different glucan, dextran.
+    predicate_id: RO:0002326
+  - subject: surface_starch_hydrolysis
+    predicate: has output
+    object: starch_products
+    description: Hydrolysis of starch supplies short fragments.
+    evidence:
+    - reference: DOI:10.1128/mbio.02599-23
+      snippet: hydrolyzes the starch into maltooligosaccharides
+      notes: The authors summarize the products released by the amylase in the starch
+        system.
+    predicate_id: RO:0002234
   - subject: susc_transporter
+    predicate: has input
+    object: starch_products
+    description: SusC takes up short starch products into the periplasm.
+    evidence:
+    - reference: DOI:10.1128/mbio.02599-23
+      snippet: maltooligosaccharides enter the periplasm thanks to the TonB-dependent
+        transporter SusC
+      notes: This summarizes prior work on the starch system. The dextran binding
+        images in this paper show material at the cell surface and cannot on their
+        own demonstrate translocation.
+    predicate_id: RO:0002233
+  - subject: laminarin_oligomer_formation
     predicate: contributes to
     object: biopolymer_degradation_trait
-    description: SusC-like uptake contributes the transport stage of a polysaccharide-utilization
-      branch after extracellular or surface depolymerization.
-    evidence:
-    - reference: DOI:10.1128/mbio.02599-23
-      snippet: activity of Sus-like systems depends on polysaccharide size, ultimately
-        impacting bacterial growth
-      notes: Wong et al. directly connect a Sus-like polysaccharide-utilization system
-        to size-dependent metabolism and growth; this is a Bacteroides branch, not
-        a universal transporter claim.
-    predicate_id: RO:0002326
-  - subject: periplasmic_gh3
-    predicate: converts
-    object: glucose
-    description: Periplasmic GH3 hydrolases depolymerize imported oligomers to glucose
-      after uptake.
+    description: An activity in Maribacter extracts produces fragments characteristic
+      of internal cleavage.
     evidence:
     - reference: DOI:10.3389/fmicb.2024.1393588
-      notes: 'Kalenborn 2024: "conversion of oligomeric laminarin to glucose in the
-        periplasm can be catalyzed by ... glycosyl hydrolases" (strong).'
-  - subject: endochitinase
-    predicate: depolymerizes
-    object: chitooligosaccharides
-    description: Endo-chitinases cleave internally within chitin to produce chitooligosaccharides.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00886-24
-      notes: 'Meunier 2024: "endo-chitinases EC 3.2.1.14 cleaving internally to produce
-        multimers" (strong).'
-  - subject: endochitinase
-    predicate: contributes to
-    object: biopolymer_degradation_trait
-    description: Endo-chitinase contributes the internal-cleavage step of the chitin-specific
-      branch of biopolymer degradation.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00886-24
-      snippet: endo-chitinases EC 3.2.1.14 cleaving internally to produce multimers
-      notes: Meunier et al. distinguish the endo-cleavage step in chitin degradation;
-        the edge does not assert that chitinolysis always supplies growth carbon.
+      snippet: characteristic pattern expected for an endo-laminarinase
+      notes: The authors infer the mode of cleavage from the product pattern. The
+        comparison does not identify the protein.
     predicate_id: RO:0002326
-  - subject: lignin_oxidative_enzymes
-    predicate: depolymerizes
-    object: lignin
-    description: Secreted oxidative redox enzymes (LiP/MnP/VP/laccase/DyP) depolymerize
-      lignin.
+  - subject: laminarin_oligomer_formation
+    predicate: has input
+    object: laminarin
+    description: The extract acts on laminarin.
     evidence:
-    - reference: DOI:10.1101/2024.11.06.622210
-      notes: 'Hsin 2024: "white-rot species deploy multiple oxidative enzymes (DyPs,
-        LCMOs, LiP, MnP, LaC, VP)".'
-  - subject: lignin_oxidative_enzymes
+    - reference: DOI:10.3389/fmicb.2024.1393588
+      snippet: presence of endo-laminarinase activity
+      notes: Figure 7A compares extracts with and without laminarin. The product series
+        depends on the substrate.
+    predicate_id: RO:0002233
+  - subject: laminarin_oligomer_formation
+    predicate: has output
+    object: short_laminarin_products
+    description: Extracts from four strains formed a range of shorter sugars.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2024.1393588
+      snippet: formation of a size range of oligosaccharides
+      notes: The four strains include Maribacter forsetii. The authors report a different
+        pattern for Maribacter dokdonensis MAR_2009_71.
+    predicate_id: RO:0002234
+  - subject: laminarin_glucose_formation
+    predicate: has input
+    object: laminarin
+    description: A second pattern of laminarin breakdown was observed with MAR_2009_71.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2024.1393588
+      snippet: laminarin-dependent formation
+      notes: The soluble extract gave a band at the position of the glucose standard
+        without a ladder of oligosaccharides.
+    predicate_id: RO:0002233
+  - subject: laminarin_glucose_formation
+    predicate: has output
+    object: glucose
+    description: The investigators detected glucose using an independent enzyme assay.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2024.1393588
+      snippet: glucose oxidase–peroxidase assay
+      notes: The text reports a glucose assay in addition to the gel. These observations
+        do not assign the reaction to an individual GH3 protein or demonstrate periplasmic
+        localization.
+    predicate_id: RO:0002234
+  - subject: endochitinase
+    predicate: has input
+    object: chitin
+    description: Endochitinases act inside the polymer chain.
+    evidence:
+    - reference: DOI:10.1128/spectrum.00886-24
+      snippet: cleave chitin at internal sites
+      notes: The introduction distinguishes this action from progressive cleavage
+        at chain ends.
+    predicate_id: RO:0002233
+  - subject: endochitinase
+    predicate: has output
+    object: chitooligosaccharides
+    description: Internal cleavage releases short chains of N-acetylglucosamine residues.
+    evidence:
+    - reference: DOI:10.1128/spectrum.00886-24
+      snippet: generate multimers of GlcNAc
+      notes: This general reaction is described in the introduction. The chromatogram
+        analysis excluded small oligomers.
+    predicate_id: RO:0002234
+  - subject: endochitinase
     predicate: contributes to
     object: biopolymer_degradation_trait
-    description: Secreted lignin peroxidases and related oxidoreductases contribute
-      the extracellular oxidative branch of biopolymer degradation.
+    description: A decrease in polymer size is consistent with internal cleavage during
+      microbial chitin degradation.
+    evidence:
+    - reference: DOI:10.1128/spectrum.00886-24
+      snippet: strongly suggesting the involvement of endo-chitinases
+      notes: The authors interpret molecular weight changes in mixed communities.
+        The comparison cannot identify a particular protein or strain.
+    predicate_id: RO:0002326
+  - subject: oxidative_lignin_breakdown
+    predicate: has input
+    object: lignin
+    description: White rot fungi attack an aromatic polymer in plant material.
     evidence:
     - reference: DOI:10.1007/s00253-024-13371-4
-      snippet: target and break down carbon-carbon and ether linkages in lignin
-      notes: Kato et al. describe secreted LiP, MnP, and versatile peroxidases producing
-        lignin-derived aromatics in white-rot fungi; the edge is branch-specific.
+      snippet: to degrade lignin and lignin-derived aromatics
+      notes: The review discusses enzymes acting at different stages and distinguishes
+        polymer breakdown from conversion of the fragments.
+    predicate_id: RO:0002233
+  - subject: oxidative_lignin_breakdown
+    predicate: contributes to
+    object: biopolymer_degradation_trait
+    description: Peroxidases and laccases provide an oxidative route to polymer breakdown.
+    evidence:
+    - reference: DOI:10.1016/j.cbpa.2015.10.018
+      snippet: Lignin depolymerisation is achieved by white-rot fungi and certain
+        bacteria, using peroxidases and laccases
+      notes: This statement concerns the oxidative branch. It does not imply release
+        of a particular aromatic compound or sugar.
     predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
@@ -384,4 +551,12 @@ curation_history:
     present on saprotrophy.yaml causal_graphs[0].edges[5].evidence[0]) to record-level
     evidence[0] to match definition_source (Cycle 5 Stage 5 remediation of F-C5S4-DEF-SRC-004
     in group G-C5S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-17T20:50:10Z'
+  curator: codex
+  action: TRACE_POLYMER_CLEAVAGE_PRODUCT_RELEASE_AND_TRANSPORT_BY_SUBSTRATE
+  changes: Separate the cellulose, starch, laminarin, chitin and lignin examples.
+    Update the CenA entry and distinguish its soluble substrates from products of
+    cellulose hydrolysis. Use the laminarin gels to separate the two product patterns
+    and remove the assignment to a periplasmic GH3 protein.
   llm_assisted: true

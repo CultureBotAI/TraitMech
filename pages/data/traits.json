@@ -146987,63 +146987,61 @@
     "evidence": [
       {
         "reference": "DOI:10.1016/j.cbpa.2015.10.018",
-        "snippet": "The enzymatic degradation of cellulose and hemicellulose is accomplished in Nature via the collective action of multiple carbohydrate-active enzymes",
-        "notes": "Cragg et al. review lignocellulose degradation mechanisms across the tree of life, using complementary enzymes to deconstruct plant biopolymers; parent of the polymer-specific sub-variants."
+        "snippet": "multiple complementary enzymes, particularly glycoside hydrolases (GHs), to deconstruct lignocellulose",
+        "notes": "Different polymers in plant material require different enzyme activities."
       },
       {
         "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
-        "notes": "Lynd et al. review microbial utilization of cellulose, the archetypal biopolymer-degradation process."
+        "snippet": "extracellular cellulases must be produced",
+        "notes": "The review describes both free and cell-associated enzymes that act on insoluble cellulose."
+      },
+      {
+        "reference": "DOI:10.1371/journal.pone.0151186",
+        "snippet": "compared the proteins secreted by C. fimi and C. flavigena",
+        "notes": "The authors identified secreted proteins by mass spectrometry during growth on soluble cellulose and xylan preparations. This does not identify the enzyme responsible for every hydrolytic step."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1423",
         "taxon_label": "Bacillus subtilis",
-        "note": "secreted polymer hydrolases",
-        "reference": "PMID:35893563"
+        "note": "Bacillus subtilis retained cellulase in a biofilm. Strains forming less biofilm also degraded less cellulose.",
+        "reference": "DOI:10.3390/microorganisms10081505"
       },
       {
         "taxon_id": "NCBITaxon:1708",
         "taxon_label": "Cellulomonas fimi",
-        "note": "cellulose/biopolymer degrader",
-        "reference": "PMID:23342046"
+        "note": "The comparison includes Cellulomonas fimi ATCC 484 and documents utilization of crystalline cellulose by the cellulomonads studied.",
+        "reference": "DOI:10.1371/journal.pone.0053954"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "biopolymer_degradation_extracellular_hydrolysis",
-        "title": "Biopolymer degradation depolymerizes recalcitrant biomass extracellularly",
-        "description": "Evidence-backed causal sketch linking secreted depolymerizing enzymes to liberation of assimilable units from recalcitrant biopolymers.",
+        "title": "How microbes break down biological polymers",
+        "description": "Examples from bacteria and fungi distinguish cleavage of polymer chains, uptake of fragments and release of individual sugars. Oxidative reactions can also break down lignin.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "This is a composite umbrella graph spanning cellulose, chitin, polysaccharide-import, and lignin branches. The C. fimi CenA example supports the cellulose branch only; it is not presented as a protein that realizes every branch.",
+        "scope_notes": "Each branch describes a separate example. CenA illustrates the cellulose branch alone. The starch transporter does not account for the laminarin products in Maribacter. The chitin community study supports a change in polymer size. It does not directly identify a particular chitinase.",
         "nodes": [
           {
             "node_id": "biopolymer_degradation_trait",
             "label": "biopolymer degradation",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000110",
-            "description": "Secreted enzymatic depolymerization of biopolymers (cellulose, chitin, lignin, etc.)."
+            "description": "An organism can break down a large biological polymer into smaller molecules. Some of the products can supply nutrients.",
+            "grounding": "traitmech:000110"
           },
           {
-            "node_id": "extracellular_enzymes",
-            "label": "secreted depolymerizing enzymes",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Extracellular hydrolases / oxidoreductases acting on biopolymers.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This umbrella node combines unrelated hydrolase and oxidoreductase families, so no single GO or InterPro term denotes the represented set."
-          },
-          {
-            "node_id": "assimilable_units",
-            "label": "assimilable mono- and oligosaccharides",
-            "node_type": "CHEMICAL",
-            "description": "Sugars, peptides, and oligomers released for uptake."
+            "node_id": "cellulose_breakdown",
+            "label": "cellulose catabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Several enzyme activities act together to release smaller sugars from cellulose.",
+            "grounding": "GO:0030245"
           },
           {
             "node_id": "endoglucanase",
-            "label": "endoglucanase",
+            "label": "cellulase activity",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Glycoside hydrolase cleaving internal beta-1,4 linkages in cellulose.",
-            "grounding": "GO:0008810",
+            "description": "An endoglucanase cleaves internal beta-1,4 linkages in cellulose. Some enzymes also act on short chains.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P07984",
@@ -147052,258 +147050,473 @@
                 "taxon_id": "NCBITaxon:1708",
                 "taxon_label": "Cellulomonas fimi",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 123,
+                "retrieved_on": "2026-12-17",
+                "entry_version": 124,
                 "sequence_version": 1,
-                "role": "Secreted CenA endoglucanase representing the cellulose-hydrolysis branch of this composite biopolymer-degradation graph.",
+                "role": "CenA is an endoglucanase from Cellulomonas fimi. It illustrates one activity in the cellulose branch.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1016/0378-1119(86)90196-4",
                     "snippet": "they expressed carboxymethylcellulase activity in Escherichia coli",
-                    "notes": "The primary cloning and deletion study identifies active C. fimi CenA. UniProtKB P07984 is the reviewed CenA entry from the same species."
+                    "notes": "The study identifies a gene for a 449-residue protein from Cellulomonas fimi. The organism in which the authors measured activity here was the expression host."
+                  },
+                  {
+                    "reference": "DOI:10.1042/bj3150467",
+                    "snippet": "endoglucanase A (CenA) from Cellulomonas fimi",
+                    "notes": "The kinetic measurements concern the named enzyme and several soluble substrates."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding": "GO:0008810"
+          },
+          {
+            "node_id": "cellulose_chain",
+            "label": "(1->4)-beta-D-glucan",
+            "node_type": "CHEMICAL",
+            "description": "The linear chain of glucose residues found in cellulose. The chemical identifier describes the linkage and does not specify crystallinity.",
+            "grounding": "CHEBI:18246"
           },
           {
             "node_id": "cello_oligosaccharides",
-            "label": "cello-oligosaccharides",
+            "label": "cellodextrin",
             "node_type": "CHEMICAL",
-            "description": "Soluble cellulose-derived oligomers produced by endoglucanase action."
+            "description": "A short chain of glucose residues joined by beta-1,4 bonds. Such fragments can undergo further hydrolysis.",
+            "grounding": "CHEBI:3523"
           },
           {
-            "node_id": "beta_glucosidase",
-            "label": "beta-glucosidase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Hydrolase converting cellobiose/oligosaccharides to glucose.",
+            "node_id": "beta_glucosidase_activity",
+            "label": "beta-glucosidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "A hydrolase can release glucose from soluble products of cellulose breakdown.",
             "grounding": "GO:0008422"
           },
           {
             "node_id": "glucose",
             "label": "glucose",
             "node_type": "CHEMICAL",
-            "description": "Assimilable monosaccharide released by terminal saccharification.",
+            "description": "A monosaccharide released during digestion of several different glucans.",
             "grounding": "CHEBI:17234"
           },
           {
-            "node_id": "susc_transporter",
-            "label": "SusC-like TonB-dependent transporter",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Outer-membrane TonB-dependent transporter importing oligosaccharides into the periplasm.",
+            "node_id": "cellotriose_hydrolysis",
+            "label": "hydrolysis of cellotriose by an endoglucanase",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "CenA can hydrolyze a soluble chain of three glucose residues.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "SusC-like transporters are substrate-diverse; the cited starch-utilization example does not establish one exact family term for every oligosaccharide transporter represented by this broad node."
+            "grounding_notes": "This reaction concerns a particular soluble substrate used in the kinetic study. The general cellulose catabolic process would conflate this assay with cleavage of insoluble cellulose."
           },
           {
-            "node_id": "oligosaccharides",
-            "label": "oligosaccharides",
+            "node_id": "cellotriose",
+            "label": "cellotriose",
             "node_type": "CHEMICAL",
-            "description": "Oligomeric breakdown products captured at the cell surface and imported.",
+            "description": "A soluble chain of three glucose residues used to measure CenA activity.",
+            "grounding": "CHEBI:3528"
+          },
+          {
+            "node_id": "matrix_retention",
+            "label": "retention of cellulase in a biofilm",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A biofilm on cellulose can retain cellulase in its matrix.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The relevant observation is physical retention of cellulase by the matrix. A general term for biofilm formation would omit the enzyme and its location."
+          },
+          {
+            "node_id": "surface_starch_hydrolysis",
+            "label": "starch catabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Cell surface hydrolysis can supply shorter starch fragments to an outer membrane transporter.",
+            "grounding": "GO:0005983"
+          },
+          {
+            "node_id": "starch_products",
+            "label": "maltooligosaccharide",
+            "node_type": "CHEMICAL",
+            "description": "A short chain derived from starch.",
+            "grounding": "CHEBI:17593"
+          },
+          {
+            "node_id": "susc_transporter",
+            "label": "oligosaccharide transmembrane transporter activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "In the starch utilization system, SusC moves short starch products across the outer membrane into the periplasm.",
+            "grounding": "GO:0015157"
+          },
+          {
+            "node_id": "laminarin",
+            "label": "laminarin",
+            "node_type": "CHEMICAL",
+            "description": "A glucan used by some marine bacteria.",
+            "grounding": "CHEBI:6364"
+          },
+          {
+            "node_id": "laminarin_oligomer_formation",
+            "label": "glucan endo-1,3-beta-D-glucosidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Internal cleavage of the laminarin chain produces a range of shorter fragments.",
+            "grounding": "GO:0042973"
+          },
+          {
+            "node_id": "short_laminarin_products",
+            "label": "oligosaccharide",
+            "node_type": "CHEMICAL",
+            "description": "One of a range of short sugars detected after laminarin hydrolysis. The gel does not determine the structure of each product.",
             "grounding": "CHEBI:50699"
           },
           {
-            "node_id": "periplasmic_gh3",
-            "label": "periplasmic GH3 hydrolase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Periplasmic glycosyl hydrolase converting imported oligomers to monosaccharides.",
+            "node_id": "laminarin_glucose_formation",
+            "label": "release of glucose from laminarin",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "In one Maribacter strain, the authors detected glucose in an extract assay without the usual pattern of longer products.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "GH3 is a functionally diverse glycoside-hydrolase family, while this node additionally asserts localization and substrate context not captured by a single reviewed semantic term."
+            "grounding_notes": "This node describes a measured product in a substrate-specific assay. It does not specify the glycosidase or its site of action in living cells."
+          },
+          {
+            "node_id": "chitin",
+            "label": "chitin",
+            "node_type": "CHEMICAL",
+            "description": "A polysaccharide built from N-acetylglucosamine residues.",
+            "grounding": "CHEBI:17029"
           },
           {
             "node_id": "endochitinase",
-            "label": "endo-chitinase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme cleaving internally within the beta-1,4-GlcNAc chitin polymer.",
+            "label": "endochitinase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Internal cleavage shortens chitin chains and generates additional chain ends.",
             "grounding": "GO:0008843"
           },
           {
             "node_id": "chitooligosaccharides",
-            "label": "chitooligosaccharides",
+            "label": "chitooligosaccharide",
             "node_type": "CHEMICAL",
-            "description": "Chitin-derived oligomers produced by endo-chitinase action."
-          },
-          {
-            "node_id": "lignin_oxidative_enzymes",
-            "label": "lignin-oxidizing redox enzymes (LiP/MnP/VP/laccase/DyP)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Secreted oxidoreductases that oxidatively attack lignin.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This combined label spans LiP, MnP, versatile peroxidase, laccase, and DyP families; no one protein-family term is valid for the full set."
+            "description": "A short fragment of the chitin chain.",
+            "grounding": "CHEBI:23104"
           },
           {
             "node_id": "lignin",
             "label": "lignin",
             "node_type": "CHEMICAL",
-            "description": "Recalcitrant aromatic plant biopolymer.",
+            "description": "An aromatic polymer in plant cell walls.",
             "grounding": "CHEBI:6457"
+          },
+          {
+            "node_id": "oxidative_lignin_breakdown",
+            "label": "lignin catabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Oxidative enzymes can break down lignin. Conversion of the resulting aromatic fragments can involve other enzymes.",
+            "grounding": "GO:0046274"
           }
         ],
         "edges": [
           {
-            "subject": "extracellular_enzymes",
-            "predicate": "confers",
+            "subject": "cellulose_breakdown",
+            "predicate": "contributes to",
             "object": "biopolymer_degradation_trait",
-            "description": "Secreted enzymes drive extracellular biopolymer breakdown.",
+            "description": "Microbes can use even crystalline cellulose as a substrate.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cbpa.2015.10.018",
-                "notes": "Cragg et al. review the complementary enzymes used to deconstruct plant biopolymers across the tree of life."
+                "reference": "DOI:10.1371/journal.pone.0053954",
+                "snippet": "including crystalline cellulose",
+                "notes": "The authors report use by the cellulomonads they compared. Their account of secretion draws on genome analysis."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "biopolymer_degradation_trait",
-            "predicate": "produces",
-            "object": "assimilable_units",
-            "description": "Depolymerization releases assimilable units for cellular uptake.",
+            "subject": "cellulose_breakdown",
+            "predicate": "has input",
+            "object": "cellulose_chain",
+            "description": "The substrate contains a chain of beta-linked glucose residues.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
-                "notes": "Lynd et al. review microbial cellulose utilization as the archetypal biopolymer-degradation process."
+                "snippet": "\u03b2-1,4-glucosidic bonds between glucosyl residues",
+                "notes": "The authors discuss the substrate specificity of cellulases."
               }
             ],
-            "predicate_id": "METPO:2007800"
+            "predicate_id": "RO:0002233"
           },
           {
             "subject": "endoglucanase",
-            "predicate": "cleaves",
+            "predicate": "participates in",
+            "object": "cellulose_breakdown",
+            "description": "An endoglucanase cuts a cellulose chain at internal sites.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.heliyon.2024.e24022",
+                "snippet": "Endo-1,4-\u03b2-glucanase randomly cleave the cellulose molecule",
+                "notes": "The review describes attack on less ordered regions and distinguishes this activity from removal at a chain end."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "cellulose_breakdown",
+            "predicate": "has output",
             "object": "cello_oligosaccharides",
-            "description": "Endoglucanases hydrolyze internal beta-1,4 bonds in cellulose to release cello-oligosaccharides.",
+            "description": "Cutting a cellulose chain can release shorter pieces.",
             "evidence": [
               {
-                "reference": "DOI:10.1101/2024.11.06.622210",
-                "notes": "Hsin 2024: \"Endoglucanases ... cleave internal beta-1,4 linkages\" (strong, general)."
+                "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
+                "snippet": "generating oligosaccharides of various lengths",
+                "notes": "The review identifies internal cleavage of cellulose. The products need not all have the same chain length."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
             "subject": "endoglucanase",
-            "predicate": "contributes to",
-            "object": "biopolymer_degradation_trait",
-            "description": "Endoglucanase contributes the internal-chain-cleavage step of the cellulose-specific branch of biopolymer degradation.",
+            "predicate": "participates in",
+            "object": "cellotriose_hydrolysis",
+            "description": "CenA acts on short, soluble chains as well.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/bj3150467",
+                "snippet": "reducing-end glucose residues of cellotetraose and cellotriose",
+                "notes": "The authors relate the measured kinetics of CenA to contacts between the enzyme and a sugar at the reducing end of the substrate."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "cellotriose_hydrolysis",
+            "predicate": "has input",
+            "object": "cellotriose",
+            "description": "The researchers tested cellotriose as a substrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/bj3150467",
+                "snippet": "hydrolysis of cellotetraose, cellotriose",
+                "notes": "The kinetic comparison identifies cellotriose as one substrate. It does not measure the distribution of products released from insoluble cellulose."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "beta_glucosidase_activity",
+            "predicate": "has input",
+            "object": "cello_oligosaccharides",
+            "description": "A beta-glucosidase can act on soluble fragments released by cellulases.",
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.heliyon.2024.e24022",
-                "snippet": "Endo-1,4-beta-glucanase randomly cleave and attack the amorphous part",
-                "notes": "Datta reviews endoglucanase as one component of the synergistic cellulase system; this edge is restricted to the cellulose branch of the umbrella trait."
+                "snippet": "\u03b2-glucosidases act on the product released by the action of exo-1,4-\u03b2-glucanase and endo-1,4-\u03b2-glucanase",
+                "notes": "The review distinguishes this terminal reaction from attack on cellulose itself."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "beta_glucosidase_activity",
+            "predicate": "has output",
+            "object": "glucose",
+            "description": "Hydrolysis of soluble cellodextrins or cellobiose can release glucose.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/MMBR.66.3.506-577.2002",
+                "snippet": "\u03b2-Glucosidases hydrolyze soluble cellodextrins and cellobiose to glucose",
+                "notes": "This is a later step in a cellulase system. Other organisms can import longer fragments."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "matrix_retention",
+            "predicate": "contributes to",
+            "object": "cellulose_breakdown",
+            "description": "In Bacillus subtilis, retention in the biofilm can help cellulases act on cellulose.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/microorganisms10081505",
+                "snippet": "retain self-produced cellulase within the biofilm matrix",
+                "notes": "The authors detected retention and compared cellulose degradation in strains with different amounts of biofilm."
+              },
+              {
+                "reference": "DOI:10.3390/microorganisms10081505",
+                "snippet": "The bacteria that produced more biofilm degraded more cellulose",
+                "notes": "The comparison supports a contribution from biofilm. It does not isolate retention as the only explanation."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "beta_glucosidase",
-            "predicate": "converts",
-            "object": "glucose",
-            "description": "Beta-glucosidases convert cellobiose/oligosaccharides to glucose (terminal saccharification).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1101/2024.11.06.622210",
-                "notes": "Hsin 2024: \"beta-glucosidases ... convert cellobiose/oligosaccharides to glucose\" (strong, general)."
-              }
-            ]
-          },
-          {
-            "subject": "beta_glucosidase",
+            "subject": "surface_starch_hydrolysis",
             "predicate": "contributes to",
             "object": "biopolymer_degradation_trait",
-            "description": "Beta-glucosidase contributes terminal saccharification of cellulose-derived oligomers to glucose.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.heliyon.2024.e24022",
-                "snippet": "with the release of glucose molecules",
-                "notes": "Datta places beta-glucosidase in the synergistic cellulase system and describes glucose release from endo- and exoglucanase products."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "susc_transporter",
-            "predicate": "imports",
-            "object": "oligosaccharides",
-            "description": "SusC-like TonB-dependent transporter imports oligosaccharides across the outer membrane into the periplasm.",
+            "description": "In Bacteroides, a surface amylase can cleave a polymer before uptake.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/mbio.02599-23",
-                "notes": "Wong 2024: \"SusC is a TonB-dependent transporter that imports maltooligosaccharides into the periplasm\" (strong)."
-              }
-            ],
-            "predicate_id": "METPO:2007805"
-          },
-          {
-            "subject": "susc_transporter",
-            "predicate": "contributes to",
-            "object": "biopolymer_degradation_trait",
-            "description": "SusC-like uptake contributes the transport stage of a polysaccharide-utilization branch after extracellular or surface depolymerization.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.02599-23",
-                "snippet": "activity of Sus-like systems depends on polysaccharide size, ultimately impacting bacterial growth",
-                "notes": "Wong et al. directly connect a Sus-like polysaccharide-utilization system to size-dependent metabolism and growth; this is a Bacteroides branch, not a universal transporter claim."
+                "snippet": "SusG is an outer membrane-associated \u03b1-amylase",
+                "notes": "The introduction summarizes starch utilization. The experiments in this article chiefly address a different glucan, dextran."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "periplasmic_gh3",
-            "predicate": "converts",
-            "object": "glucose",
-            "description": "Periplasmic GH3 hydrolases depolymerize imported oligomers to glucose after uptake.",
+            "subject": "surface_starch_hydrolysis",
+            "predicate": "has output",
+            "object": "starch_products",
+            "description": "Hydrolysis of starch supplies short fragments.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.02599-23",
+                "snippet": "hydrolyzes the starch into maltooligosaccharides",
+                "notes": "The authors summarize the products released by the amylase in the starch system."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "susc_transporter",
+            "predicate": "has input",
+            "object": "starch_products",
+            "description": "SusC takes up short starch products into the periplasm.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.02599-23",
+                "snippet": "maltooligosaccharides enter the periplasm thanks to the TonB-dependent transporter SusC",
+                "notes": "This summarizes prior work on the starch system. The dextran binding images in this paper show material at the cell surface and cannot on their own demonstrate translocation."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "laminarin_oligomer_formation",
+            "predicate": "contributes to",
+            "object": "biopolymer_degradation_trait",
+            "description": "An activity in Maribacter extracts produces fragments characteristic of internal cleavage.",
             "evidence": [
               {
                 "reference": "DOI:10.3389/fmicb.2024.1393588",
-                "notes": "Kalenborn 2024: \"conversion of oligomeric laminarin to glucose in the periplasm can be catalyzed by ... glycosyl hydrolases\" (strong)."
-              }
-            ]
-          },
-          {
-            "subject": "endochitinase",
-            "predicate": "depolymerizes",
-            "object": "chitooligosaccharides",
-            "description": "Endo-chitinases cleave internally within chitin to produce chitooligosaccharides.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.00886-24",
-                "notes": "Meunier 2024: \"endo-chitinases EC 3.2.1.14 cleaving internally to produce multimers\" (strong)."
-              }
-            ]
-          },
-          {
-            "subject": "endochitinase",
-            "predicate": "contributes to",
-            "object": "biopolymer_degradation_trait",
-            "description": "Endo-chitinase contributes the internal-cleavage step of the chitin-specific branch of biopolymer degradation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.00886-24",
-                "snippet": "endo-chitinases EC 3.2.1.14 cleaving internally to produce multimers",
-                "notes": "Meunier et al. distinguish the endo-cleavage step in chitin degradation; the edge does not assert that chitinolysis always supplies growth carbon."
+                "snippet": "characteristic pattern expected for an endo-laminarinase",
+                "notes": "The authors infer the mode of cleavage from the product pattern. The comparison does not identify the protein."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "lignin_oxidative_enzymes",
-            "predicate": "depolymerizes",
-            "object": "lignin",
-            "description": "Secreted oxidative redox enzymes (LiP/MnP/VP/laccase/DyP) depolymerize lignin.",
+            "subject": "laminarin_oligomer_formation",
+            "predicate": "has input",
+            "object": "laminarin",
+            "description": "The extract acts on laminarin.",
             "evidence": [
               {
-                "reference": "DOI:10.1101/2024.11.06.622210",
-                "notes": "Hsin 2024: \"white-rot species deploy multiple oxidative enzymes (DyPs, LCMOs, LiP, MnP, LaC, VP)\"."
+                "reference": "DOI:10.3389/fmicb.2024.1393588",
+                "snippet": "presence of endo-laminarinase activity",
+                "notes": "Figure 7A compares extracts with and without laminarin. The product series depends on the substrate."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "lignin_oxidative_enzymes",
+            "subject": "laminarin_oligomer_formation",
+            "predicate": "has output",
+            "object": "short_laminarin_products",
+            "description": "Extracts from four strains formed a range of shorter sugars.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2024.1393588",
+                "snippet": "formation of a size range of oligosaccharides",
+                "notes": "The four strains include Maribacter forsetii. The authors report a different pattern for Maribacter dokdonensis MAR_2009_71."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "laminarin_glucose_formation",
+            "predicate": "has input",
+            "object": "laminarin",
+            "description": "A second pattern of laminarin breakdown was observed with MAR_2009_71.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2024.1393588",
+                "snippet": "laminarin-dependent formation",
+                "notes": "The soluble extract gave a band at the position of the glucose standard without a ladder of oligosaccharides."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "laminarin_glucose_formation",
+            "predicate": "has output",
+            "object": "glucose",
+            "description": "The investigators detected glucose using an independent enzyme assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2024.1393588",
+                "snippet": "glucose oxidase\u2013peroxidase assay",
+                "notes": "The text reports a glucose assay in addition to the gel. These observations do not assign the reaction to an individual GH3 protein or demonstrate periplasmic localization."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "endochitinase",
+            "predicate": "has input",
+            "object": "chitin",
+            "description": "Endochitinases act inside the polymer chain.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/spectrum.00886-24",
+                "snippet": "cleave chitin at internal sites",
+                "notes": "The introduction distinguishes this action from progressive cleavage at chain ends."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "endochitinase",
+            "predicate": "has output",
+            "object": "chitooligosaccharides",
+            "description": "Internal cleavage releases short chains of N-acetylglucosamine residues.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/spectrum.00886-24",
+                "snippet": "generate multimers of GlcNAc",
+                "notes": "This general reaction is described in the introduction. The chromatogram analysis excluded small oligomers."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "endochitinase",
             "predicate": "contributes to",
             "object": "biopolymer_degradation_trait",
-            "description": "Secreted lignin peroxidases and related oxidoreductases contribute the extracellular oxidative branch of biopolymer degradation.",
+            "description": "A decrease in polymer size is consistent with internal cleavage during microbial chitin degradation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/spectrum.00886-24",
+                "snippet": "strongly suggesting the involvement of endo-chitinases",
+                "notes": "The authors interpret molecular weight changes in mixed communities. The comparison cannot identify a particular protein or strain."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "oxidative_lignin_breakdown",
+            "predicate": "has input",
+            "object": "lignin",
+            "description": "White rot fungi attack an aromatic polymer in plant material.",
             "evidence": [
               {
                 "reference": "DOI:10.1007/s00253-024-13371-4",
-                "snippet": "target and break down carbon-carbon and ether linkages in lignin",
-                "notes": "Kato et al. describe secreted LiP, MnP, and versatile peroxidases producing lignin-derived aromatics in white-rot fungi; the edge is branch-specific."
+                "snippet": "to degrade lignin and lignin-derived aromatics",
+                "notes": "The review discusses enzymes acting at different stages and distinguishes polymer breakdown from conversion of the fragments."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "oxidative_lignin_breakdown",
+            "predicate": "contributes to",
+            "object": "biopolymer_degradation_trait",
+            "description": "Peroxidases and laccases provide an oxidative route to polymer breakdown.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cbpa.2015.10.018",
+                "snippet": "Lignin depolymerisation is achieved by white-rot fungi and certain bacteria, using peroxidases and laccases",
+                "notes": "This statement concerns the oxidative branch. It does not imply release of a particular aromatic compound or sugar."
               }
             ],
             "predicate_id": "RO:0002326"
@@ -147422,6 +147635,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1016/j.cbpa.2015.10.018 (already present on saprotrophy.yaml causal_graphs[0].edges[5].evidence[0]) to record-level evidence[0] to match definition_source (Cycle 5 Stage 5 remediation of F-C5S4-DEF-SRC-004 in group G-C5S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T20:50:10Z",
+        "curator": "codex",
+        "action": "TRACE_POLYMER_CLEAVAGE_PRODUCT_RELEASE_AND_TRANSPORT_BY_SUBSTRATE",
+        "changes": "Separate the cellulose, starch, laminarin, chitin and lignin examples. Update the CenA entry and distinguish its soluble substrates from products of cellulose hydrolysis. Use the laminarin gels to separate the two product patterns and remove the assignment to a periplasmic GH3 protein.",
         "llm_assisted": true
       }
     ]
@@ -151329,42 +151549,60 @@
       {
         "reference": "DOI:10.3389/fmicb.2013.00149",
         "snippet": "initial hydrolysis of the (1\u21924)-\u03b2-glycoside bond, as seen for chitinase-catalyzed chitin degradation",
-        "notes": "Beier & Bertilsson review bacterial chitin degradation mechanisms and ecophysiological strategies."
+        "notes": "The authors define chitinolysis by hydrolysis of glycosidic bonds and distinguish it from growth on fragments released by other organisms."
       },
       {
         "reference": "DOI:10.1080/07388550601168223",
-        "notes": "Bhattacharya et al. review the properties and potential of bacterial chitinases."
+        "notes": "The review covers bacterial chitinases. The product comparisons below distinguish short fragments, dimers and single sugar units.",
+        "snippet": "Chito-oligomers produced by enzymatic hydrolysis of chitin"
+      },
+      {
+        "reference": "DOI:10.1111/febs.12181",
+        "snippet": "CBP21, a surface-active CBM33-type lytic polysaccharide monooxygenase",
+        "notes": "The review names the enzyme and describes its contribution to chain cleavage. The current protein entry uses the family name AA10."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:615",
         "taxon_label": "Serratia marcescens",
-        "note": "Textbook chitinolytic system (ChiA/ChiB/ChiC1 plus the CBP21 LPMO that founded the lytic polysaccharide monooxygenase field).",
-        "reference": "PMID:23398882"
+        "note": "Serratia marcescens has several chitinases and a chitin-active monooxygenase. The cited studies characterize their different contributions. The species designation does not identify a single shared strain.",
+        "reference": "DOI:10.1111/febs.12181"
+      },
+      {
+        "taxon_id": "NCBITaxon:100226",
+        "taxon_label": "Streptomyces coelicolor A3(2)",
+        "reference": "DOI:10.1016/j.jbiotec.2015.12.038",
+        "note": "Enzymes from A3(2) illustrate the distinction between production of chitobiose by chitinase C and production of the monomer with an additional hexosaminidase."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "chitinolysis_chitinase",
-        "title": "Chitinolysis hydrolyzes chitin to N-acetylglucosamine",
-        "description": "Evidence-backed causal sketch linking secreted chitinases to chitin hydrolysis into N-acetylglucosamine oligomers and monomers.",
+        "title": "Hydrolysis and oxidative cleavage of chitin",
+        "description": "Chitinases release soluble chains and dimers. A terminal hydrolase can release N-acetylglucosamine. Oxidative cleavage can make crystalline chitin more accessible to the hydrolases.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph represents the experimentally characterized S. marcescens chitinolytic system. ChiA and CBP21 examples support complementary hydrolytic and oxidative branches, respectively.",
+        "scope_notes": "The Serratia studies distinguish the role of CBP21 from those of three chitinases. The Streptomyces comparison measures the effect of adding a hexosaminidase. Neither uptake by a neighboring cell nor growth on free N-acetylglucosamine establishes degradation of the polymer.",
         "nodes": [
           {
             "node_id": "chitinolysis_trait",
             "label": "chitinolysis",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000112",
-            "description": "Hydrolysis of chitin to assimilable sugars/oligomers."
+            "description": "An organism hydrolyzes chitin with chitinases. Other activities can aid access to the substrate and release single sugar units.",
+            "grounding": "traitmech:000112"
+          },
+          {
+            "node_id": "chitin",
+            "label": "chitin",
+            "node_type": "CHEMICAL",
+            "description": "A polymer of N-acetylglucosamine residues joined by beta-1,4 linkages. The chains can form crystalline structures.",
+            "grounding": "CHEBI:17029"
           },
           {
             "node_id": "chitinase",
-            "label": "chitinases",
+            "label": "chitinase activity",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Secreted bacterial chitinases acting on chitin polymer.",
-            "grounding": "GO:0004568",
+            "description": "Chitinases hydrolyze glycosidic bonds in chitin. Some can cleave the chain repeatedly during a single binding event.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P07254",
@@ -151373,67 +151611,68 @@
                 "taxon_id": "NCBITaxon:615",
                 "taxon_label": "Serratia marcescens",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 159,
+                "retrieved_on": "2026-12-17",
+                "entry_version": 160,
                 "sequence_version": 3,
-                "role": "Secreted GH18 ChiA component of the S. marcescens chitinolytic system.",
+                "role": "Chitinase A is one of the secreted enzymes of Serratia marcescens. It can make repeated cuts while remaining on a chain.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1002/j.1460-2075.1986.tb04235.x",
                     "snippet": "chiA and chiB, which encode distinct secreted forms of the enzyme chitinase",
-                    "notes": "The primary cloning study identifies secreted S. marcescens ChiA and ChiB genes. UniProtKB P07254 is the reviewed ChiA entry from that species."
+                    "notes": "This paper connects chiA to production of a secreted chitinase. The comparison of products comes from a separate study."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding": "GO:0004568"
           },
           {
-            "node_id": "n_acetylglucosamine",
-            "label": "N-acetylglucosamine",
-            "node_type": "CHEMICAL",
-            "description": "Monomer released from chitin hydrolysis."
+            "node_id": "internal_chitinase_activity",
+            "label": "endochitinase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Internal cuts release fragments of different lengths. ChiC of Serratia marcescens illustrates an enzyme that dissociates between cuts.",
+            "grounding": "GO:0008843"
           },
           {
-            "node_id": "chitin",
-            "label": "chitin",
-            "node_type": "CHEMICAL",
-            "description": "Insoluble beta-1,4-linked N-acetyl-D-glucosamine polymer; primary substrate.",
-            "grounding": "CHEBI:17029"
+            "node_id": "hydrolytic_chitin_breakdown",
+            "label": "chitin catabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Hydrolysis can release short chains and dimers. The product profile depends on the enzyme and when the products are sampled.",
+            "grounding": "GO:0006032"
           },
           {
             "node_id": "chitooligosaccharides",
-            "label": "chitooligosaccharides ((GlcNAc)n)",
+            "label": "chitooligosaccharide",
             "node_type": "CHEMICAL",
-            "description": "Soluble oligomeric hydrolysis products of chitin."
+            "description": "A short chain of N-acetylglucosamine residues. Chitinases can act again on some of these fragments.",
+            "grounding": "CHEBI:23104"
           },
           {
             "node_id": "diacetylchitobiose",
-            "label": "diacetylchitobiose ((GlcNAc)2)",
+            "label": "N,N'-diacetylchitobiose",
             "node_type": "CHEMICAL",
-            "description": "Disaccharide released by exo-chitinases/chitobiosidases from chitin chain ends."
-          },
-          {
-            "node_id": "exochitinase",
-            "label": "exochitinase / chitobiosidase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Processive chain-end hydrolase releasing mainly (GlcNAc)2.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The combined label conflates exo-action, processivity, and chitobiosidase product preference; available GO terms do not encode this complete mechanistic combination."
+            "description": "A dimer of N-acetylglucosamine. It can be a major product of chitin hydrolysis.",
+            "grounding": "CHEBI:28681"
           },
           {
             "node_id": "n_acetylglucosaminidase",
-            "label": "beta-N-acetylglucosaminidase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Hydrolyzes chitooligosaccharides/chitobiose to GlcNAc monomers.",
+            "label": "beta-N-acetylglucosaminidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Removal of a terminal N-acetylglucosamine residue from a soluble product of chitinase action. This step can occur in the periplasm or cytoplasm.",
             "grounding": "GO:0016231"
           },
           {
+            "node_id": "n_acetylglucosamine",
+            "label": "N-acetyl-D-glucosamine",
+            "node_type": "CHEMICAL",
+            "description": "The free monosaccharide. A small amount can also appear during digestion by chitinases alone.",
+            "grounding": "CHEBI:506227"
+          },
+          {
             "node_id": "lpmo",
-            "label": "lytic polysaccharide monooxygenase (LPMO; AA10)",
+            "label": "chitin-active AA10 lytic polysaccharide monooxygenase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Oxidatively cleaves crystalline chitin, accelerating hydrolytic depolymerization.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Current InterPro matches for CBP21 describe a binding domain or a broad family containing both catalytic and non-catalytic proteins, not the exact AA10 chitin-active LPMO class asserted here.",
+            "description": "A copper enzyme that can oxidatively cut chains at the surface of crystalline chitin.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P9WEM3",
@@ -151442,131 +151681,214 @@
                 "taxon_id": "NCBITaxon:615",
                 "taxon_label": "Serratia marcescens",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 9,
+                "retrieved_on": "2026-12-17",
+                "entry_version": 10,
                 "sequence_version": 1,
-                "role": "Chitin-active CBP21/SmLPMO10A that oxidatively opens crystalline chitin for the hydrolytic enzymes in the same S. marcescens system.",
+                "role": "CBP21 is a copper enzyme that acts at the surface of crystalline chitin. Its oxidative activity facilitates hydrolysis by chitinases.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1126/science.1193369",
-                    "snippet": "CBP21 catalyzes cleavage of glycosidic bonds in crystalline chitin",
-                    "notes": "The primary biochemical study established oxidative cleavage by S. marcescens CBP21. UniProtKB P9WEM3 is the reviewed CBP21 entry from that species."
+                    "reference": "PMID:23112164",
+                    "snippet": "Interactions of CBP21 with a crystalline substrate",
+                    "notes": "The reviewed protein record cites this study. The authors mapped the contact surface, including the metal binding site. Separate product analysis established the oxidative reaction."
+                  },
+                  {
+                    "reference": "DOI:10.1074/jbc.M407175200",
+                    "snippet": "CBP21 is a chitin-binding protein from Serratia marcescens",
+                    "notes": "The authors identify CBP21 and report its secretion. This earlier paper concerns binding and structure."
+                  },
+                  {
+                    "reference": "PMID:29138240",
+                    "snippet": "chitin degradation by the bacterial LPMO chitin-binding protein CBP21",
+                    "notes": "The authors quantified release of soluble products from labeled chitin with the named enzyme."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The protein entry links to a binding domain, a broad family and a structural fold. None specifies this oxidative activity on chitin. A hydrolytic chitinase term would change the reaction."
+          },
+          {
+            "node_id": "oxidative_chitin_cleavage",
+            "label": "oxidative cleavage of crystalline chitin",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Chain scission produces oxidized ends in the crystalline substrate. This reaction can increase subsequent hydrolysis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The generic chitin catabolic process includes hydrolysis as well. The distinction between these two reactions is central to the comparison."
           }
         ],
         "edges": [
           {
             "subject": "chitinase",
-            "predicate": "confers",
-            "object": "chitinolysis_trait",
-            "description": "Secreted chitinases drive chitin depolymerization.",
+            "predicate": "participates in",
+            "object": "hydrolytic_chitin_breakdown",
+            "description": "A secreted chitinase contributes to breakdown of chitin.",
             "evidence": [
               {
-                "reference": "DOI:10.1080/07388550601168223",
-                "notes": "Bhattacharya et al. review the properties and applications of bacterial chitinases."
+                "reference": "DOI:10.1002/j.1460-2075.1986.tb04235.x",
+                "snippet": "showed reduced chitinase production",
+                "notes": "The authors observed the reduction in a strain lacking functional chiA. Other chitinases remain in the system."
               }
             ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "chitinolysis_trait",
-            "predicate": "produces",
-            "object": "n_acetylglucosamine",
-            "description": "Chitin hydrolysis yields N-acetylglucosamine.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2013.00149",
-                "notes": "Beier & Bertilsson review bacterial chitin degradation strategies."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
+            "predicate_id": "biolink:participates_in"
           },
           {
             "subject": "chitinase",
-            "predicate": "hydrolyzes to",
-            "object": "chitooligosaccharides",
-            "description": "Chitinases cleave beta-1,4 bonds of insoluble chitin to soluble chitooligosaccharides.",
+            "predicate": "hydrolyzes",
+            "object": "chitin",
+            "description": "Chitinases cleave glycosidic bonds in the polymer.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2013.00149",
-                "notes": "Extracellular cleavage of insoluble chitin into soluble oligomers; broad taxonomic support."
-              },
-              {
-                "reference": "DOI:10.1007/s11356-024-33728-6",
-                "notes": "Chitinases cleave the beta-1,4-glycosidic bonds of chitin to produce chitooligosaccharides."
+                "reference": "DOI:10.1111/j.1742-4658.2005.05079.x",
+                "snippet": "All three enzymes eventually converted chitin to N-acetylglucosamine dimers",
+                "notes": "The authors compared ChiA, ChiB and ChiC from Serratia marcescens. They also observed a small proportion of monomer."
               }
-            ]
+            ],
+            "predicate_id": "METPO:2007808"
           },
           {
-            "subject": "exochitinase",
-            "predicate": "hydrolyzes to",
-            "object": "diacetylchitobiose",
-            "description": "Processive exo-chitinases/chitobiosidases release diacetylchitobiose from chitin chain ends.",
+            "subject": "hydrolytic_chitin_breakdown",
+            "predicate": "contributes to",
+            "object": "chitinolysis_trait",
+            "description": "Hydrolytic cleavage gives the organism access to products of chitin degradation.",
             "evidence": [
               {
                 "reference": "DOI:10.3389/fmicb.2013.00149",
-                "notes": "Processive exoenzymes release disaccharides from chain ends."
-              },
-              {
-                "reference": "DOI:10.3390/toxins16010026",
-                "notes": "Chitobiosidases release di-acetylchitobiose from chain ends."
+                "snippet": "cleaving the polymer into water-soluble oligomers",
+                "notes": "The review distinguishes cleavage outside the cell from the later uptake of soluble products."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "internal_chitinase_activity",
+            "predicate": "participates in",
+            "object": "hydrolytic_chitin_breakdown",
+            "description": "An endochitinase cuts within polymer chains.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/febs.12181",
+                "snippet": "ChiC, an endo-acting non-processive chitinase",
+                "notes": "This role concerns ChiC in Serratia. The study distinguishes it from the processive enzymes ChiA and ChiB."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "internal_chitinase_activity",
+            "predicate": "has output",
+            "object": "chitooligosaccharides",
+            "description": "Internal cuts can release short chains longer than a dimer.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1742-4658.2005.05079.x",
+                "snippet": "it initially produced longer oligosaccharides from chitin",
+                "notes": "The authors observed this pattern early in digestion by ChiC. The initial products differed from the eventual mixture."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "chitinase",
+            "predicate": "hydrolyzes",
+            "object": "chitooligosaccharides",
+            "description": "Some processive chitinases also cleave short, soluble chains.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1742-4658.2005.05079.x",
+                "snippet": "convert GlcNAc6 directly to three dimers",
+                "notes": "ChiA and ChiB converted the six-residue substrate directly to dimers. Experiments on a partly deacetylated polymer helped establish processivity."
+              }
+            ],
+            "predicate_id": "METPO:2007808"
+          },
+          {
+            "subject": "hydrolytic_chitin_breakdown",
+            "predicate": "has output",
+            "object": "diacetylchitobiose",
+            "description": "Chitinase action can release chitobiose as the main product.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.jbiotec.2015.12.038",
+                "snippet": "to form chitobiose (C2) as main product",
+                "notes": "The authors tested chitinase C from Streptomyces coelicolor. Its main product does not imply a processive mode of action."
+              }
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
             "subject": "n_acetylglucosaminidase",
-            "predicate": "hydrolyzes to",
-            "object": "n_acetylglucosamine",
-            "description": "beta-N-acetylglucosaminidases hydrolyze chitooligomers/chitobiose to GlcNAc monomers.",
+            "predicate": "has input",
+            "object": "diacetylchitobiose",
+            "description": "A chitobiase acts on the dimer released during chitin hydrolysis.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/toxins16010026",
-                "notes": "beta-N-acetylglucosaminidases hydrolyze oligomers ((GlcNAc)2-(GlcNAc)4) to GlcNAc monomers."
+                "reference": "DOI:10.1111/febs.12181",
+                "snippet": "chitobiase converts the oligomeric products",
+                "notes": "The dimer is one of the substrates of this terminal activity. Other short GlcNAc chains can be hydrolyzed as well."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "n_acetylglucosaminidase",
+            "predicate": "has output",
+            "object": "n_acetylglucosamine",
+            "description": "Removing a terminal residue yields N-acetylglucosamine.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.jbiotec.2015.12.038",
+                "snippet": "GlcNAc was generated as final product",
+                "notes": "The preparation containing both ScChiC and ScHEX gave the monomer. The authors tested extracts and did not localize this step in intact cells."
+              }
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
             "subject": "lpmo",
-            "predicate": "oxidatively cleaves",
-            "object": "chitin",
-            "description": "LPMOs (AA10) oxidatively cleave the chitin polymer and accelerate hydrolytic depolymerization.",
+            "predicate": "participates in",
+            "object": "oxidative_chitin_cleavage",
+            "description": "CBP21 introduces oxidative breaks into chains at the chitin surface.",
             "evidence": [
               {
-                "reference": "DOI:10.15407/microbiolj86.04.053",
-                "notes": "Polysaccharide monooxygenases (LPMOs) oxidatively cleave the polymer and accelerate hydrolysis."
-              }
-            ]
-          },
-          {
-            "subject": "chitinase",
-            "predicate": "hydrolyzes",
-            "object": "chitin",
-            "description": "Chitinases hydrolyze the beta-1,4 glycosidic bonds of polymeric chitin, connecting the enzyme-driven trait to its substrate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2013.00149",
-                "snippet": "initial hydrolysis of the (1\u21924)-\u03b2-glycoside bond, as seen for chitinase-catalyzed chitin degradation",
-                "notes": "The foundational bacterial chitin-degradation review defines chitinolysis by chitinase-catalyzed hydrolysis of the polymer bond."
+                "reference": "DOI:10.1126/science.1192231",
+                "snippet": "introduces chain breaks and generates oxidized chain ends",
+                "notes": "The authors detected oxidized products by mass spectrometry and chromatography. The review of the Serratia system identifies the enzyme."
               }
             ],
-            "predicate_id": "METPO:2007808"
+            "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "exochitinase",
-            "predicate": "hydrolyzes",
+            "subject": "oxidative_chitin_cleavage",
+            "predicate": "has input",
             "object": "chitin",
-            "description": "Processive exochitinases hydrolyze chitin from chain ends while releasing diacetylchitobiose.",
+            "description": "The oxidative reaction acts on crystalline chitin.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2013.00149",
-                "snippet": "ChiA and ChiB are processive enzymes cleaving off disaccharides while sliding along the chitin polymer",
-                "notes": "The review directly supports the substrate, processive action, and disaccharide product represented by this branch."
+                "reference": "DOI:10.1126/science.1192231",
+                "snippet": "acts on the surface of crystalline chitin",
+                "notes": "The evidence concerns the crystalline substrate. It leaves open the size of the effect on other forms of chitin."
               }
             ],
-            "predicate_id": "METPO:2007808"
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "oxidative_chitin_cleavage",
+            "predicate": "causally upstream of",
+            "object": "hydrolytic_chitin_breakdown",
+            "description": "Oxidative cleavage can facilitate subsequent attack by chitinases.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M504468200",
+                "snippet": "CBP21 strongly promoted hydrolysis of crystalline beta-chitin by chitinases A and C",
+                "notes": "The earlier study measured enhancement and showed that binding alone was insufficient. Its original interpretation preceded identification of the oxidized products."
+              },
+              {
+                "reference": "DOI:10.1126/science.1192231",
+                "snippet": "promoting further degradation by chitinases",
+                "notes": "This later study connects chain cleavage to improved hydrolysis."
+              }
+            ],
+            "predicate_id": "RO:0002411"
           }
         ]
       }
@@ -151668,6 +151990,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.3389/fmicb.2013.00149 (already present on causal_graphs[0].edges[6]) to record-level evidence[0] to match definition_source (Cycle 2 Stage 5 remediation of F-DEF-SRC-CHITINOLYSIS-015 in group G-C2S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #1995).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T20:50:10Z",
+        "curator": "codex",
+        "action": "CORRECT_OXIDATIVE_CLEAVAGE_CITATION_AND_DISTINGUISH_CHITIN_PRODUCTS",
+        "changes": "Separate oxidative chain cleavage from hydrolysis. Use the original enzyme comparisons to distinguish early fragments from eventual products. Link each protein to its own experimental evidence and preserve the distinction between binding and catalytic activity.",
         "llm_assisted": true
       }
     ]
@@ -167813,185 +168142,252 @@
     "evidence": [
       {
         "reference": "DOI:10.1039/c1np00042j",
-        "notes": "Bugg et al. review pathways for degradation of lignin in bacteria and fungi."
+        "notes": "The review discusses fungal peroxidases and laccases and compares bacterial pathways.",
+        "snippet": "White-rot fungi are known to break down lignin"
       },
       {
         "reference": "DOI:10.1016/j.cbpa.2015.10.018",
-        "notes": "Cragg et al. cover lignin breakdown as part of lignocellulose degradation across the tree of life."
+        "notes": "The review identifies two groups of oxidative enzymes. The presence of an oxidase alone does not establish the phenotype.",
+        "snippet": "Lignin depolymerisation is achieved by white-rot fungi and certain bacteria"
+      },
+      {
+        "reference": "DOI:10.1039/d3cc05298b",
+        "snippet": "Lignin is an aromatic heteropolymer, found in plant cell walls",
+        "notes": "The review supplies the chemical and plant cell wall context for the definition."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:132919",
-        "taxon_label": "Rhodococcus jostii",
-        "note": "bacterial lignin degrader (DypB peroxidase)",
-        "reference": "PMID:21534568"
-      },
-      {
-        "taxon_id": "NCBITaxon:165695",
-        "taxon_label": "Sphingobium",
-        "note": "lignin-aromatic catabolism",
-        "reference": "PMID:22207743"
+        "taxon_id": "NCBITaxon:101510",
+        "taxon_label": "Rhodococcus jostii (strain RHA1)",
+        "reference": "DOI:10.1021/bi101892z",
+        "note": "Loss of DypB reduced lignin degradation activity in RHA1. The authors also saw activity with the isolated protein."
       },
       {
         "taxon_id": "NCBITaxon:100226",
-        "taxon_label": "Streptomyces coelicolor A3(2)",
-        "note": "Strain-level laccase-loss model paired to the small laccase protein example.",
-        "reference": "DOI:10.1021/bi500285t"
+        "taxon_label": "Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)",
+        "reference": "DOI:10.1021/bi500285t",
+        "note": "The laccase-deficient strain showed less lignin degradation than the A3(2) parent in a comparison using Miscanthus material."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "lignin_degradation_peroxidase_laccase",
-        "title": "Lignin degradation breaks down aromatic plant biopolymers via oxidative enzymes",
-        "description": "Evidence-backed causal sketch linking peroxidases and laccases to oxidative cleavage of recalcitrant lignin aromatic heteropolymer.",
+        "title": "Oxidative breakdown of lignin in bacteria and fungi",
+        "description": "Peroxidases and laccases can contribute to lignin breakdown. Experiments with model compounds establish which products arise from particular bonds.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph combines fungal and bacterial oxidative-enzyme mechanisms. The S. coelicolor small-laccase example supports the laccase branch only; the peroxidase branches remain taxon-independent literature summaries.",
+        "scope_notes": "Comparisons in Rhodococcus jostii RHA1 and Streptomyces coelicolor A3(2) establish enzyme contributions. Product analyses concern defined models. Growth of Sphingobium sp. SYK-6 on aromatic fragments leaves its ability to attack the original polymer unresolved.",
         "nodes": [
           {
             "node_id": "lignin_degradation_trait",
             "label": "lignin degradation",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000114",
-            "description": "Oxidative breakdown of lignin in plant cell walls."
+            "description": "An organism can break down lignin by oxidative reactions.",
+            "grounding": "traitmech:000114"
           },
           {
-            "node_id": "oxidative_enzymes",
-            "label": "peroxidases and laccases",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Secreted oxidative enzymes acting on the lignin aromatic framework.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This umbrella node combines phylogenetically and catalytically distinct laccase, DyP, manganese-peroxidase, and lignin-peroxidase families."
-          },
-          {
-            "node_id": "aromatic_monomers",
-            "label": "aromatic monomers / oligomers",
+            "node_id": "lignin",
+            "label": "lignin",
             "node_type": "CHEMICAL",
-            "description": "Aromatic compounds released from depolymerized lignin."
-          },
-          {
-            "node_id": "laccase",
-            "label": "laccase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Multi-copper oxidase (EC 1.10.3.2) acting on lignin and using mediators.",
-            "grounding": "GO:0052716",
-            "protein_examples": [
-              {
-                "uniprot_id": "UniProtKB:Q9XAL8",
-                "protein_label": "Copper oxidase",
-                "taxon_id": "NCBITaxon:100226",
-                "taxon_label": "Streptomyces coelicolor A3(2)",
-                "entry_status": "UNREVIEWED",
-                "proteome_id": "UP000001973",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 132,
-                "sequence_version": 1,
-                "role": "SCO6712 small laccase (ScLAC) tested by a laccase-loss comparison; this accession denotes the laccase component, not all oxidative enzymes in the graph.",
-                "evidence": [
-                  {
-                    "reference": "DOI:10.1021/bi500285t",
-                    "snippet": "strain SCdeltaLAC was inefficient in degrading lignin compared to strain SCWT",
-                    "notes": "The primary mutant and biochemical study supports a causal role for the S. coelicolor small laccase. UniProtKB Q9XAL8 is the exact unreviewed SCO6712 entry in reference proteome UP000001973."
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "node_id": "dyp_peroxidase",
-            "label": "DyP-type peroxidase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Dye-decolorizing peroxidase (EC 1.11.1.19) contributing to lignin depolymerization.",
-            "grounding": "InterPro:IPR006314"
-          },
-          {
-            "node_id": "manganese_peroxidase",
-            "label": "manganese peroxidase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Manganese peroxidase (EC 1.11.1.13) oxidizing Mn2+ to Mn3+.",
-            "grounding": "GO:0016689"
-          },
-          {
-            "node_id": "lignin_peroxidase",
-            "label": "lignin peroxidase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Lignin peroxidase (EC 1.11.1.14) cleaving lignin interunit bonds.",
-            "grounding": "GO:0016690"
+            "description": "An aromatic polymer in plant cell walls. Isolated lignin preparations differ from lignin embedded in lignocellulose.",
+            "grounding": "CHEBI:6457"
           },
           {
             "node_id": "lignin_depolymerization",
-            "label": "lignin depolymerization",
+            "label": "lignin catabolic process",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Extracellular oxidative depolymerization of the lignin polymer."
+            "description": "Oxidative breakdown of lignin. Which bonds are cleaved depends on the substrate and enzyme.",
+            "grounding": "GO:0046274"
+          },
+          {
+            "node_id": "laccase",
+            "label": "hydroquinone:oxygen oxidoreductase activity",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A laccase is a multicopper oxidase. These enzymes act on phenolic substrates and can act on other compounds through redox mediators.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q9XAL8",
+                "taxon_id": "NCBITaxon:100226",
+                "taxon_label": "Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)",
+                "entry_status": "UNREVIEWED",
+                "entry_version": 133,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "proteome_id": "UP000001973",
+                "protein_label": "Copper oxidase",
+                "role": "SCO6712 encodes the small laccase of Streptomyces coelicolor A3(2). The protein entry uses the broader name Copper oxidase.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1110/ps.04759104",
+                    "snippet": "Disruption of the corresponding gene abrogates laccase activity in the growth media",
+                    "notes": "The study identifies a two-domain laccase in Streptomyces coelicolor. Other work in the same species measures changes in lignin breakdown."
+                  }
+                ]
+              }
+            ],
+            "grounding": "GO:0052716"
+          },
+          {
+            "node_id": "dyp_peroxidase",
+            "label": "peroxidase activity",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Dye-decolorizing peroxidases include bacterial enzymes that act on lignin. This branch concerns the activity of DypB.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q0SE24",
+                "taxon_id": "NCBITaxon:101510",
+                "taxon_label": "Rhodococcus jostii (strain RHA1)",
+                "entry_status": "UNREVIEWED",
+                "entry_version": 122,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "experimental_structure": "PDB:3QNS",
+                "protein_label": "Iron-dependent peroxidase",
+                "role": "The RHA1 peroxidase DypB contributes to lignin degradation. The source locus is RHA1_ro02407. The crystal study used protein produced in Escherichia coli.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1021/bi200427h",
+                    "snippet": "The X-ray crystal structure of DypB, determined to 1.4 \u00c5 resolution",
+                    "notes": "The PDB record for 3QNS identifies Rhodococcus jostii RHA1 as the source. Chain A has an extra Gly-Ser-His sequence followed by all 350 residues of Q0SE24. This is the second crystal form."
+                  },
+                  {
+                    "reference": "DOI:10.1021/bi101892z",
+                    "snippet": "Kraft lignin as a substrate",
+                    "notes": "The authors tested recombinant DypB against processed lignin. They also compared RHA1 with a strain lacking DypB."
+                  }
+                ]
+              }
+            ],
+            "grounding": "GO:0004601"
+          },
+          {
+            "node_id": "aromatic_model_oxidation",
+            "label": "oxidation of a beta-aryl ether model by DypB",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "DypB oxidizes a beta-aryl ether that represents a linkage found in lignin.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The model has a specific linkage and does not represent a whole lignin polymer. The general lignin catabolic process would obscure the distinction."
+          },
+          {
+            "node_id": "vanillin",
+            "label": "vanillin",
+            "node_type": "CHEMICAL",
+            "description": "A product detected in the model reaction with DypB.",
+            "grounding": "CHEBI:18346"
+          },
+          {
+            "node_id": "mediated_laccase_oxidation",
+            "label": "laccase oxidation of a nonphenolic model compound",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "In the assay, the laccases oxidized a nonphenolic substrate in the presence of redox mediators. They also acted on a phenolic model.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The scope includes a particular class of model compound and a mediator requirement. The general enzyme activity does not capture these assay conditions."
+          },
+          {
+            "node_id": "manganese_peroxidase_activity",
+            "label": "manganese peroxidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "An extracellular fungal peroxidase oxidizes manganese(II) to manganese(III). Complexes of the product can oxidize organic substrates away from the enzyme.",
+            "grounding": "GO:0016689"
           },
           {
             "node_id": "mn2_ion",
-            "label": "Mn2+",
+            "label": "manganese(2+)",
             "node_type": "CHEMICAL",
-            "description": "Manganous ion, substrate of manganese peroxidase.",
+            "description": "The divalent ion that donates electrons in the manganese peroxidase reaction.",
             "grounding": "CHEBI:29035"
           },
           {
             "node_id": "mn3_oxidant",
-            "label": "Mn3+ diffusible oxidant",
+            "label": "manganese(3+)",
             "node_type": "CHEMICAL",
-            "description": "Mn3+ generated by MnP that diffuses into lignin acting as oxidant/mediator."
+            "description": "The trivalent manganese ion. The experimental products included a complex with lactate. The ion identifier specifies the oxidation state and leaves the ligand open.",
+            "grounding": "CHEBI:29041"
           },
           {
-            "node_id": "small_molecule_mediators",
-            "label": "small-molecule mediators",
-            "node_type": "CHEMICAL",
-            "description": "Low-molecular-weight redox mediators extending laccase oxidative reach."
+            "node_id": "ether_cleavage_in_model_dimers",
+            "label": "ether cleavage in lignin model dimers",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Cleavage of a beta-O-4 bond in a phenolic or nonphenolic model of a linkage found in plant lignin.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "These are defined two-unit models. The term for breakdown of the intact polymer would overstate what the comparison measured."
           },
           {
-            "node_id": "beta_o4_bond",
-            "label": "beta-O-4 aryl ether bond",
-            "node_type": "CHEMICAL",
-            "description": "Predominant beta-O-4 aryl-ether interunit linkage of lignin."
+            "node_id": "lignin_peroxidase",
+            "label": "diarylpropane peroxidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Lignin peroxidases of white rot fungi can oxidize aromatic structures in lignin. The model substrate determines which products can be identified.",
+            "grounding": "GO:0016690"
           },
           {
-            "node_id": "ca_cb_bond",
-            "label": "Calpha-Cbeta bond",
-            "node_type": "CHEMICAL",
-            "description": "Calpha-Cbeta carbon-carbon bond in lignin beta-O-4 units."
+            "node_id": "phenolic_oxidation_by_manganese",
+            "label": "oxidation of phenolic substrates by manganese complexes",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A complex of manganese(III) and an organic acid can oxidize a phenolic substrate after leaving the enzyme.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The soluble complex serves as the oxidant. The GO term for the peroxidase describes formation of manganese(III), a different step."
+          },
+          {
+            "node_id": "side_chain_cleavage",
+            "label": "side-chain cleavage in lignin model compounds",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Cleavage of the carbon-carbon bond between the alpha and beta positions in the side chain of a lignin model.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The model compounds contain several bonds. A general catabolism term would lose the observed position of cleavage."
+          },
+          {
+            "node_id": "bacterial_lignin_peroxidase_activity",
+            "label": "bacterial ALiP-P3 peroxidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "An extracellular peroxidase from Streptomyces viridosporus that can oxidize lignin model compounds.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The primary study identifies an activity and an isoform. It does not demonstrate the precise alcohol oxidation reaction represented by the fungal diarylpropane peroxidase term."
           }
         ],
         "edges": [
           {
-            "subject": "oxidative_enzymes",
-            "predicate": "confers",
+            "subject": "lignin_depolymerization",
+            "predicate": "contributes to",
             "object": "lignin_degradation_trait",
-            "description": "Peroxidases and laccases drive oxidative lignin breakdown.",
+            "description": "Extracellular enzymes can give a fungus the capacity to degrade lignin.",
             "evidence": [
               {
                 "reference": "DOI:10.1039/c1np00042j",
-                "notes": "Bugg et al. review pathways for degradation of lignin in bacteria and fungi."
+                "snippet": "with the aid of extracellular peroxidase and laccase enzymes",
+                "notes": "The authors describe white rot fungi and discuss the evidence for lignin breakdown in bacteria separately."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "lignin_degradation_trait",
-            "predicate": "produces",
-            "object": "aromatic_monomers",
-            "description": "Lignin oxidation releases aromatic monomers/oligomers.",
+            "subject": "lignin_depolymerization",
+            "predicate": "has input",
+            "object": "lignin",
+            "description": "The substrate is the lignin polymer in a preparation or in plant material.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cbpa.2015.10.018",
-                "notes": "Cragg et al. cover lignin breakdown as part of lignocellulose degradation."
+                "reference": "DOI:10.1021/bi500285t",
+                "snippet": "acid-precipitable polymeric lignin",
+                "notes": "The researchers compared polymeric material associated with growth on Miscanthus lignocellulose."
               }
             ],
-            "predicate_id": "METPO:2007800"
+            "predicate_id": "RO:0002233"
           },
           {
             "subject": "laccase",
             "predicate": "participates in",
             "object": "lignin_depolymerization",
-            "description": "Laccase participates in extracellular lignin depolymerization.",
+            "description": "Loss of the small laccase impaired lignin degradation in Streptomyces coelicolor.",
             "evidence": [
               {
+                "reference": "DOI:10.1021/bi500285t",
+                "snippet": "strain SC\u0394LAC was inefficient in degrading lignin compared to strain SCWT",
+                "notes": "The comparison concerns A3(2) and its laccase-deficient derivative. The authors also tested purified enzymes on model substrates."
+              },
+              {
                 "reference": "DOI:10.1186/s13068-024-02470-z",
-                "notes": "LME including laccase (EC 1.10.3.2) participated in depolymerization of large lignin polymers; broad across taxa."
+                "snippet": "ELAC_205 (laccase)",
+                "notes": "The authors also report lower degradation activity after disruption of the laccase gene in a different bacterium, Erwinia billingiae QL-Z3."
               }
             ],
             "predicate_id": "biolink:participates_in"
@@ -168000,117 +168396,193 @@
             "subject": "dyp_peroxidase",
             "predicate": "participates in",
             "object": "lignin_depolymerization",
-            "description": "DyP-type peroxidase participates in lignin depolymerization.",
+            "description": "DypB contributes to the measured breakdown of lignin in Rhodococcus jostii RHA1.",
             "evidence": [
               {
+                "reference": "DOI:10.1021/bi101892z",
+                "snippet": "\u0394dypB mutant shows greatly reduced lignin degradation activity",
+                "notes": "The colorimetric comparison establishes a contribution. It cannot resolve the individual chemical bonds that were cleaved."
+              },
+              {
                 "reference": "DOI:10.1186/s13068-024-02470-z",
-                "notes": "DyP-decolorizing peroxidase (EC 1.11.1.19) participated in depolymerization of large lignin polymers."
+                "snippet": "EDYP_48 (Dyp-type peroxidase)",
+                "notes": "The study reports a separate loss comparison in Erwinia billingiae. The range of effects across strains is not specific to EDYP_48."
               }
             ],
             "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "manganese_peroxidase",
-            "predicate": "oxidizes",
-            "object": "mn2_ion",
-            "description": "Manganese peroxidase oxidizes Mn2+ to Mn3+ (canonical MnP mechanism).",
+            "subject": "dyp_peroxidase",
+            "predicate": "participates in",
+            "object": "aromatic_model_oxidation",
+            "description": "The isolated bacterial peroxidase also acts on a smaller model compound.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/polym16172388",
-                "notes": "Manganese peroxidase oxidizes Mn2+ to Mn3+ (Pei et al. 2024)."
+                "reference": "DOI:10.1021/bi101892z",
+                "snippet": "\u03b2-aryl ether lignin model compound",
+                "notes": "The authors inferred cleavage of the carbon-carbon linkage from the product. The substrate contains an ether linkage as well."
               }
             ],
-            "predicate_id": "METPO:2007803"
+            "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "mn3_oxidant",
-            "predicate": "acts as oxidant for",
-            "object": "lignin_depolymerization",
-            "description": "Mn3+ diffuses into lignin acting as a diffusible oxidant/mediator driving depolymerization.",
+            "subject": "aromatic_model_oxidation",
+            "predicate": "has output",
+            "object": "vanillin",
+            "description": "The model reaction yields vanillin.",
             "evidence": [
               {
-                "reference": "DOI:10.1039/d3cc05298b",
-                "notes": "Mn3+ oxidation product diffuses into lignin structure, acting as a diffusible oxidant or mediator (Bugg 2024)."
+                "reference": "DOI:10.1021/bi101892z",
+                "snippet": "vanillin as a product",
+                "notes": "This product supports side-chain cleavage in the model. A yield from a heterogeneous polymer cannot be inferred."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
             "subject": "laccase",
-            "predicate": "uses",
-            "object": "small_molecule_mediators",
-            "description": "Laccases can utilise small-molecule mediators to extend oxidative reach.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1039/d3cc05298b",
-                "notes": "Laccases or multi-copper oxidases can also utilise small molecule mediators (Bugg 2024)."
-              }
-            ]
-          },
-          {
-            "subject": "manganese_peroxidase",
-            "predicate": "cleaves",
-            "object": "beta_o4_bond",
-            "description": "MnP cleaves the beta-O-4 bond in phenolic and non-phenolic lignin model dimers.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s13068-024-02583-5",
-                "notes": "MnPs could cleave the beta-O-4 bond in phenolic and non-phenolic lignin model dimers (Zhou 2024)."
-              }
-            ]
-          },
-          {
-            "subject": "lignin_peroxidase",
-            "predicate": "cleaves",
-            "object": "ca_cb_bond",
-            "description": "Lignin peroxidase cleaves the Calpha-Cbeta bond of beta-O-4 model compounds.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s13068-023-02447-4",
-                "notes": "ALiP-P3 breaks the Calpha-Cbeta bond of the beta-O-4 model compound (Gu 2024)."
-              }
-            ]
-          },
-          {
-            "subject": "oxidative_enzymes",
             "predicate": "participates in",
-            "object": "lignin_depolymerization",
-            "description": "Oxidative lignin-modifying enzymes carry out lignin depolymerization.",
+            "object": "mediated_laccase_oxidation",
+            "description": "Streptomyces laccases oxidized the nonphenolic model only with redox mediators.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s13068-024-02470-z",
-                "snippet": "LME including laccase (EC 1.10.3.2) participated in depolymerization of large lignin polymers",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.1021/bi500285t",
+                "snippet": "nonphenolic model compound only in the presence of redox mediators",
+                "notes": "The authors compared four enzymes. All four degraded the phenolic model. The mediator dependence applies to the nonphenolic substrate in this comparison."
               }
             ],
             "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "manganese_peroxidase",
-            "predicate": "example of",
-            "object": "oxidative_enzymes",
-            "description": "Manganese peroxidase is a lignin-modifying oxidative enzyme.",
+            "subject": "manganese_peroxidase_activity",
+            "predicate": "has input",
+            "object": "mn2_ion",
+            "description": "The fungal enzyme uses divalent manganese as a substrate.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/polym16172388",
-                "snippet": "Manganese peroxidase oxidizes Mn2+ to Mn3+",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.1016/0003-9861(86)90378-4",
+                "snippet": "The homogeneous enzyme rapidly oxidizes Mn(II) to Mn(III)",
+                "notes": "The authors examined the manganese peroxidase from Phanerochaete chrysosporium."
               }
             ],
-            "predicate_id": "rdfs:subClassOf"
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "manganese_peroxidase_activity",
+            "predicate": "has output",
+            "object": "mn3_oxidant",
+            "description": "The enzyme produces trivalent manganese, which organic acids can stabilize in solution.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/0003-9861(86)90378-4",
+                "snippet": "characteristic spectrum of its lactate complex",
+                "notes": "The spectrum identified the manganese product. A separate comparison showed oxidation across a membrane with a polymeric dye as substrate."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "manganese_peroxidase_activity",
+            "predicate": "participates in",
+            "object": "ether_cleavage_in_model_dimers",
+            "description": "Manganese peroxidases from Irpex lacteus cleaved an ether bond in two model dimers.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s13068-024-02583-5",
+                "snippet": "cleave the \u03b2-O-4 bond in phenolic and non-phenolic lignin model dimers",
+                "notes": "The authors inferred the reaction from the products described in the text accompanying Figure 6. The experiment with corn stover combined several treatments."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "manganese_peroxidase_activity",
+            "predicate": "participates in",
+            "object": "lignin_depolymerization",
+            "description": "Manganese peroxidases are among the enzymes that white rot fungi use to break down lignin.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s13068-024-02583-5",
+                "snippet": "core ligninolytic enzyme MnP",
+                "notes": "The corn stover study links manganese peroxidase to breakdown of plant material alongside other fungal activities. The authors located the cleaved bond in separate assays on model compounds."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "mn3_oxidant",
+            "predicate": "participates in",
+            "object": "phenolic_oxidation_by_manganese",
+            "description": "Complexed manganese(III) oxidizes phenolic substrates.",
+            "evidence": [
+              {
+                "reference": "PMID:1429709",
+                "snippet": "MnIII-organic acid complexes oxidize terminal phenolic substrates",
+                "notes": "The kinetics separate complex formation from oxidation of the phenolic substrate. The charge on the ion alone does not specify the active complex."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
           },
           {
             "subject": "lignin_peroxidase",
-            "predicate": "example of",
-            "object": "oxidative_enzymes",
-            "description": "Lignin peroxidase is a lignin-modifying oxidative enzyme.",
+            "predicate": "participates in",
+            "object": "lignin_depolymerization",
+            "description": "A fungal lignin peroxidase cleaved aromatic rings and ether bonds in a synthetic polymer.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s13068-023-02447-4",
-                "snippet": "ALiP-P3 breaks the Calpha-Cbeta bond of the beta-O-4 model compound",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.1016/0014-5793(89)80494-6",
+                "snippet": "cleavages of the aromatic ring and the beta-O-4 bond of a synthetic lignin",
+                "notes": "The authors used a synthetic polymer with defined structural features. The result does not give a rate of cleavage in intact plant tissue."
               }
             ],
-            "predicate_id": "rdfs:subClassOf"
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "lignin_peroxidase",
+            "predicate": "participates in",
+            "object": "side_chain_cleavage",
+            "description": "The fungal enzyme also cleaves the side chain of a model dimer.",
+            "evidence": [
+              {
+                "reference": "PMID:2989288",
+                "snippet": "oxidative cleavage of lignin model dimers between C alpha and C beta",
+                "notes": "The authors identified two aldehydes and used radical trapping to investigate cleavage. This model differs from those in the bacterial studies."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "bacterial_lignin_peroxidase_activity",
+            "predicate": "participates in",
+            "object": "side_chain_cleavage",
+            "description": "The bacterial peroxidase cleaved the side chain in model substrates.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.54.12.3057-3063.1988",
+                "snippet": "catalyzed C alpha-C beta bond cleavage in the side chains",
+                "notes": "The authors compared reactions with and without peroxide. They also measured peroxide consumption with plant material. Only the model products locate the cleaved bond."
+              },
+              {
+                "reference": "DOI:10.1186/s13068-023-02447-4",
+                "snippet": "ALiP-P3, was found to break the C\u03b1\u2013C\u03b2 bond",
+                "notes": "The review discusses the model reaction. The primary article identifies the substrates."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "aromatic_model_oxidation",
+            "predicate": "causally upstream of",
+            "object": "side_chain_cleavage",
+            "description": "Oxidation by DypB can lead to cleavage of the side-chain carbon bond in the model.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/bi101892z",
+                "snippet": "C(\u03b1)-C(\u03b2) bond cleavage",
+                "notes": "The authors infer the position of the broken bond from vanillin formation. The bacterial peroxidase comparison concerns different preparations."
+              }
+            ],
+            "predicate_id": "RO:0002411"
           }
         ]
       }
@@ -168212,6 +168684,13 @@
         "curator": "claude",
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:Q9XAL8 (131 -> 132 on laccase).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T20:50:10Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_LIGNIN_BREAKDOWN_FROM_REACTIONS_ON_MODEL_LINKAGES",
+        "changes": "Match the two bacterial enzymes to source sequences and crystal structures. Distinguish loss of polymer degradation activity from the chemical evidence for specific bonds. Trace oxidation of manganese separately from oxidation by manganese complexes. Remove SYK-6 as a polymer example because the cited study concerns consumption of aromatic fragments.",
         "llm_assisted": true
       }
     ]
@@ -179502,7 +179981,7 @@
     "identifier": "traitmech:000116",
     "label": "proteolysis",
     "definition": "A biopolymer-degradation metabolism in which an organism secretes proteases to hydrolyze extracellular proteins and peptides into amino acids and short peptides for nutrition.",
-    "definition_source": "DOI:10.1128/mmbr.62.3.597-635.1998",
+    "definition_source": "DOI:10.1111/mmi.15110",
     "trait_category": "METABOLISM",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -179524,214 +180003,276 @@
     "evidence": [
       {
         "reference": "DOI:10.1128/mmbr.62.3.597-635.1998",
-        "notes": "Rao et al. review microbial proteases, noting that secreted (extracellular) proteases play a major nutritional role through their depolymerizing activity."
+        "notes": "The review distinguishes terminal from internal cleavage. The albumin study supplies the evidence for a nutritional role.",
+        "snippet": "Proteases are divided into exo- and endopeptidases"
       },
       {
         "reference": "DOI:10.1093/femsre/fuab046",
-        "notes": "Review of Bacillus proteases covers extracellular protease activities and their functions."
+        "notes": "Proteases also process cellular proteins and regulate other processes. The graph covers feeding.",
+        "snippet": "processing, regulation and feeding"
+      },
+      {
+        "reference": "DOI:10.1111/mmi.15110",
+        "snippet": "access nutrients contained in polymeric sources",
+        "notes": "The growth comparison distinguishes the need for digestion of albumin from the ability to use accessible nutrients."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1423",
         "taxon_label": "Bacillus subtilis",
-        "note": "Model secretor of extracellular proteases (subtilisin); paradigm for bacterial proteolysis.",
-        "reference": "PMID:34410368"
+        "note": "In NCIB 3610, extracellular proteases collectively support sustained growth when albumin supplies nitrogen. Access to glutamic acid and glycerol largely removes the difference between the parent and the protease-deficient strain.",
+        "reference": "DOI:10.1111/mmi.15110"
       },
       {
         "taxon_id": "NCBITaxon:224308",
         "taxon_label": "Bacillus subtilis 168",
-        "note": "Strain-level AprE model paired to the reviewed subtilisin E protein example.",
+        "note": "The original study links the subtilisin gene to serine protease activity. The strain in the albumin growth comparison was NCIB 3610.",
         "reference": "DOI:10.1128/jb.158.2.411-418.1984"
+      },
+      {
+        "taxon_id": "NCBITaxon:1359",
+        "taxon_label": "Lactococcus lactis subsp. cremoris",
+        "reference": "DOI:10.1128/jb.177.12.3472-3478.1995",
+        "note": "The authors identified peptides released from beta-casein by the PI-type proteinase of strain Wg2. The taxon identifier denotes the subspecies."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "proteolysis_extracellular_protease",
-        "title": "Proteolysis hydrolyzes extracellular proteins to amino acids",
-        "description": "Evidence-backed causal sketch linking secreted bacterial proteases to extracellular hydrolysis of proteins/peptides into amino acids and short peptides.",
+        "title": "How bacteria obtain nutrients from extracellular proteins",
+        "description": "Proteases cut proteins into shorter peptides outside the cell. In Lactococcus lactis, a transporter takes up some of those peptides and intracellular peptidases release amino acids.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph summarizes extracellular protein hydrolysis, peptide uptake, and intracellular hydrolysis. AprE is one experimentally characterized extracellular protease component and is not presented as the complete proteolytic system.",
+        "scope_notes": "The albumin comparison tests the collective contribution of extracellular proteases in Bacillus subtilis NCIB 3610. The subtilisin example concerns strain 168. The casein studies distinguish surface cleavage from peptide uptake and intracellular digestion in Lactococcus lactis. A comparison across microbiomes does not resolve how substrate composition regulates each protease in a single strain.",
         "nodes": [
           {
             "node_id": "proteolysis_trait",
             "label": "proteolysis",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000116",
-            "description": "Secreted-protease hydrolysis of extracellular proteins."
+            "description": "An organism obtains nutrients by hydrolyzing proteins outside the cell.",
+            "grounding": "traitmech:000116"
           },
           {
             "node_id": "extracellular_protease",
-            "label": "secreted proteases",
+            "label": "serine-type endopeptidase activity",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Extracellular microbial proteases acting on protein substrates.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Secreted microbial proteases span serine, metallo-, cysteine, and other peptidase families; no single family or activity term denotes the full plural node.",
+            "description": "These enzymes cut internal peptide bonds. Subtilisin E acts outside the cell and PrtP acts at the cell surface. Other classes of protease can also contribute.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P04189",
                 "protein_label": "Subtilisin E",
                 "gene_symbol": "aprE",
                 "taxon_id": "NCBITaxon:224308",
-                "taxon_label": "Bacillus subtilis 168",
+                "taxon_label": "Bacillus subtilis (strain 168)",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 190,
+                "retrieved_on": "2026-12-17",
+                "entry_version": 191,
                 "sequence_version": 3,
-                "role": "Major extracellular alkaline serine protease AprE, representing one component of the broader secreted-protease node.",
+                "role": "Subtilisin E is a secreted serine endopeptidase. In the 168 background it accounts for much of the measured serine protease activity.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1128/jb.158.2.411-418.1984",
-                    "snippet": "a fivefold increase in serine protease activity was observed",
-                    "notes": "The primary cloning study identifies the B. subtilis I168 subtilisin structural gene and its expressed protease activity. UniProtKB P04189 is the reviewed AprE entry from strain 168."
+                    "snippet": "only 10% of wild-type serine protease activity",
+                    "notes": "The affected strains retain some activity. The paper uses the name I168. The reviewed 168 entry cites this study. The percentage concerns serine protease activity alone."
+                  }
+                ]
+              },
+              {
+                "uniprot_id": "UniProtKB:P16271",
+                "protein_label": "PI-type proteinase",
+                "gene_symbol": "prtP",
+                "taxon_id": "NCBITaxon:1359",
+                "taxon_label": "Lactococcus lactis subsp. cremoris",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-17",
+                "entry_version": 135,
+                "sequence_version": 1,
+                "role": "The PI-type cell wall proteinase of Lactococcus lactis subsp. cremoris cleaves milk proteins outside the cell. The sequence publication identifies strain Wg2.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/aem.54.1.231-238.1988",
+                    "snippet": "The entire ORF2 contained 1,902 coding triplets",
+                    "notes": "The sequence paper uses the historical name Streptococcus cremoris Wg2. The protein record cites this paper and the precursor length agrees."
                   }
                 ]
               }
-            ]
-          },
-          {
-            "node_id": "amino_acids",
-            "label": "amino acids / short peptides",
-            "node_type": "CHEMICAL",
-            "description": "Assimilable nutrients released from protein hydrolysis."
-          },
-          {
-            "node_id": "peptides",
-            "label": "peptides / oligopeptides",
-            "node_type": "CHEMICAL",
-            "description": "Oligopeptides (~4-30 aa) released by extracellular protease cleavage of proteins."
-          },
-          {
-            "node_id": "peptide_transport_systems",
-            "label": "peptide transport systems (Opp/DtpT/Dpp)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane transporters (oligopeptide permease Opp, DtpT, ABC transporter Dpp) importing peptides short enough for uptake.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Opp, DtpT, and Dpp are distinct transporter architectures and the node intentionally combines them as alternative uptake systems."
-          },
-          {
-            "node_id": "intracellular_peptidases",
-            "label": "intracellular peptidases",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Cytoplasmic exo-/endo-peptidases that further hydrolyze imported peptides to free amino acids.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The node denotes an organism-dependent set of intracellular exo- and endopeptidases rather than one protein family or exact activity."
+            ],
+            "grounding": "GO:0004252"
           },
           {
             "node_id": "large_proteins",
-            "label": "large extracellular proteins",
+            "label": "protein",
             "node_type": "CHEMICAL",
-            "description": "Intact extracellular proteins too large for direct uptake by prokaryotic transporters."
+            "description": "Extracellular protein used as a nutrient source. The examples are serum albumin and beta-casein.",
+            "grounding": "CHEBI:36080"
           },
           {
-            "node_id": "substrate_stoichiometry",
-            "label": "substrate source / concentration / C:N stoichiometry",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Environmental substrate characteristics that filter expression of secreted extracellular proteases."
+            "node_id": "extracellular_protein_hydrolysis",
+            "label": "proteolysis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Cleavage of peptide bonds in the external substrate. The amount of digestion can depend on the combined activity of several proteases.",
+            "grounding": "GO:0006508"
+          },
+          {
+            "node_id": "peptides",
+            "label": "oligopeptide",
+            "node_type": "CHEMICAL",
+            "description": "A short peptide released from a longer chain. Only some of the fragments are taken up.",
+            "grounding": "CHEBI:25676"
+          },
+          {
+            "node_id": "oligopeptide_import_activity",
+            "label": "oligopeptide transmembrane transporter activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "In Lactococcus lactis, Opp imports a subset of the oligopeptides that result from digestion of beta-casein.",
+            "grounding": "GO:0035673"
+          },
+          {
+            "node_id": "intracellular_peptidase_activity",
+            "label": "peptidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Intracellular peptidases further hydrolyze the imported peptides. The lactococcal example links uptake to the release of amino acids.",
+            "grounding": "GO:0008233"
+          },
+          {
+            "node_id": "amino_acids",
+            "label": "amino acid",
+            "node_type": "CHEMICAL",
+            "description": "Free amino acids that can supply nitrogen for growth. The cell can use some and release others.",
+            "grounding": "CHEBI:33709"
           }
         ],
         "edges": [
           {
             "subject": "extracellular_protease",
-            "predicate": "confers",
+            "predicate": "participates in",
+            "object": "extracellular_protein_hydrolysis",
+            "description": "A protease such as subtilisin E contributes to extracellular proteolysis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.158.2.411-418.1984",
+                "snippet": "subtilisin structural gene from Bacillus subtilis I168",
+                "notes": "The authors compared serine protease activity with and without an intact gene. Residual activity is consistent with a contribution from other enzymes."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.15110",
+                "snippet": "limited impact of deleting any single extracellular protease encoding gene",
+                "notes": "Figure 4 shows that loss of a single protease had little effect on final yield in NCIB 3610. The effect of losing all eight cannot be assigned to subtilisin alone."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "extracellular_protein_hydrolysis",
+            "predicate": "has input",
+            "object": "large_proteins",
+            "description": "Proteases outside the cell can digest intact protein.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.15110",
+                "snippet": "bovine serum albumin (BSA)",
+                "notes": "The substrate is serum albumin. Figure 1 compares the parent, a strain lacking eight proteases and controls with heat-treated supernatants."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "extracellular_protein_hydrolysis",
+            "predicate": "contributes to",
             "object": "proteolysis_trait",
-            "description": "Secreted proteases drive extracellular protein hydrolysis.",
+            "description": "Digestion of albumin makes nutrients available for sustained growth.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mmbr.62.3.597-635.1998",
-                "notes": "Rao et al. review microbial proteases and their depolymerizing nutritional role."
+                "reference": "DOI:10.1111/mmi.15110",
+                "snippet": "BSA as the sole source",
+                "notes": "Figure 2 shows sustained growth of the parent on albumin. The strain lacking eight extracellular proteases remained near a low optical density after an initial rise. Both strains grew with glutamic acid and glycerol."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "proteolysis_trait",
-            "predicate": "produces",
-            "object": "amino_acids",
-            "description": "Protein hydrolysis releases amino acids and short peptides.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuab046",
-                "notes": "Bacillus protease review covers extracellular protease activities."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "proteolysis_trait",
-            "predicate": "produces",
-            "object": "peptides",
-            "description": "Extracellular protein hydrolysis yields oligopeptides (~4-30 aa).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s43014-023-00165-w",
-                "notes": "\"protein to oligopeptides\" / \"producing peptides of roughly 4-30 amino acids\"; extracellular proteolytic enzymes produce peptides."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "peptide_transport_systems",
-            "predicate": "imports",
-            "object": "peptides",
-            "description": "Peptide transporters import peptides short enough for uptake.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s43014-023-00165-w",
-                "notes": "Peptides \"taken up by dedicated transporters: oligopeptide permease (Opp, an ATP-driven system)\", DtpT and ABC transporter Dpp."
-              }
-            ],
-            "predicate_id": "METPO:2007805"
-          },
-          {
-            "subject": "intracellular_peptidases",
+            "subject": "extracellular_protease",
             "predicate": "hydrolyzes",
-            "object": "peptides",
-            "description": "Intracellular peptidases further hydrolyze imported peptides.",
+            "object": "large_proteins",
+            "description": "The lactococcal cell wall proteinase cleaves beta-casein.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s43014-023-00165-w",
-                "notes": "\"Inside the cell, multiple peptidases... further hydrolyze peptides\"."
+                "reference": "DOI:10.1128/jb.177.12.3472-3478.1995",
+                "snippet": "more than 100 different oligopeptides",
+                "notes": "The authors identified cleavage products of the Wg2 enzyme by mass spectrometry. They found little release of free amino acids apart from phenylalanine."
               }
             ],
             "predicate_id": "METPO:2007808"
           },
           {
-            "subject": "intracellular_peptidases",
-            "predicate": "produces",
-            "object": "amino_acids",
-            "description": "Intracellular peptidases produce free amino acids used for growth.",
+            "subject": "extracellular_protein_hydrolysis",
+            "predicate": "has output",
+            "object": "peptides",
+            "description": "Milk protein hydrolysis generates a mixture of oligopeptides.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s43014-023-00165-w",
-                "notes": "\"further hydrolyze peptides to free amino acids used for growth\"."
+                "reference": "DOI:10.1074/jbc.270.4.1569",
+                "snippet": "milk proteins (caseins) are hydrolyzed extracellularly to oligopeptides",
+                "notes": "The authors assign this step to PrtP. The mixtures need further processing to yield individual amino acids."
               }
             ],
-            "predicate_id": "METPO:2007800"
+            "predicate_id": "RO:0002234"
           },
           {
-            "subject": "large_proteins",
-            "predicate": "necessitates",
-            "object": "proteolysis_trait",
-            "description": "Proteins too large for direct uptake necessitate extracellular hydrolysis.",
+            "subject": "oligopeptide_import_activity",
+            "predicate": "imports",
+            "object": "peptides",
+            "description": "The Opp system takes up selected fragments of casein.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/spectrum.03036-23",
-                "notes": "\"proteins are too large for direct uptake by prokaryotic transporter systems... explaining the need for extracellular cleavage\"."
+                "reference": "DOI:10.1074/jbc.270.4.1569",
+                "snippet": "distinct peptides disappear only when the cells express an active Opp system",
+                "notes": "The strains had comparable uptake of a free amino acid mixture. This control distinguishes a defect in peptide uptake from defective uptake of free amino acids."
               }
-            ]
+            ],
+            "predicate_id": "METPO:2007805"
           },
           {
-            "subject": "substrate_stoichiometry",
-            "predicate": "controls expression of",
-            "object": "extracellular_protease",
-            "description": "Substrate source/concentration/C:N stoichiometry filters expression of secreted proteases.",
+            "subject": "oligopeptide_import_activity",
+            "predicate": "causally upstream of",
+            "object": "intracellular_peptidase_activity",
+            "description": "Import gives intracellular peptidases access to oligopeptides.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/spectrum.03036-23",
-                "notes": "\"the substrate's source, concentration and stoichiometry impose strong filtering on the expression of extracellular enzymes\"."
+                "reference": "DOI:10.1046/j.1365-2958.1998.00769.x",
+                "snippet": "use of oligopeptides of 5-10 residues becomes only possible after uptake via Opp",
+                "notes": "The authors compared loss of extracellular peptides with accumulation of peptides and amino acids inside the cells. Only some of the products were used."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002411"
+          },
+          {
+            "subject": "intracellular_peptidase_activity",
+            "predicate": "hydrolyzes",
+            "object": "peptides",
+            "description": "Peptidases cleave imported oligopeptides during growth in milk.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.61.8.3024-3030.1995",
+                "snippet": "Several of the oligopeptides formed are taken up",
+                "notes": "The abstract distinguishes two phases of growth. The proteinase-positive cultures hydrolyzed casein in the second phase."
+              }
+            ],
+            "predicate_id": "METPO:2007808"
+          },
+          {
+            "subject": "intracellular_peptidase_activity",
+            "predicate": "has output",
+            "object": "amino_acids",
+            "description": "Hydrolysis inside the cell releases amino acids.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.61.8.3024-3030.1995",
+                "snippet": "hydrolyzed internally by peptidases to amino acids",
+                "notes": "Some of these amino acids subsequently appeared outside the cells. Their presence in milk does not locate the cleavage reaction."
+              }
+            ],
+            "predicate_id": "RO:0002234"
           }
         ]
       }
@@ -179798,6 +180339,13 @@
         "curator": "claude",
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:P04189 (189 -> 190 on extracellular_protease).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T20:50:09Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_PROTEIN_CLEAVAGE_PEPTIDE_UPTAKE_AND_INTRACELLULAR_DIGESTION",
+        "changes": "Cite the albumin growth experiment for nutritional proteolysis. Distinguish the Bacillus strains and pair the Wg2 proteinase with a measured mixture of peptides. Replace the general regulation claim with evidence for peptide uptake and hydrolysis inside the cell.",
         "llm_assisted": true
       }
     ]

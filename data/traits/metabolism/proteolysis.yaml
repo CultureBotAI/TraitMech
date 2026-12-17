@@ -3,7 +3,7 @@ label: proteolysis
 definition: A biopolymer-degradation metabolism in which an organism secretes proteases
   to hydrolyze extracellular proteins and peptides into amino acids and short peptides
   for nutrition.
-definition_source: DOI:10.1128/mmbr.62.3.597-635.1998
+definition_source: DOI:10.1111/mmi.15110
 trait_category: METABOLISM
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -18,166 +18,233 @@ synonyms:
   source: DOI:10.1128/mmbr.62.3.597-635.1998
 evidence:
 - reference: DOI:10.1128/mmbr.62.3.597-635.1998
-  notes: Rao et al. review microbial proteases, noting that secreted (extracellular)
-    proteases play a major nutritional role through their depolymerizing activity.
+  notes: The review distinguishes terminal from internal cleavage. The albumin study
+    supplies the evidence for a nutritional role.
+  snippet: Proteases are divided into exo- and endopeptidases
 - reference: DOI:10.1093/femsre/fuab046
-  notes: Review of Bacillus proteases covers extracellular protease activities and
-    their functions.
+  notes: Proteases also process cellular proteins and regulate other processes. The
+    graph covers feeding.
+  snippet: processing, regulation and feeding
+- reference: DOI:10.1111/mmi.15110
+  snippet: access nutrients contained in polymeric sources
+  notes: The growth comparison distinguishes the need for digestion of albumin from
+    the ability to use accessible nutrients.
 canonical_examples:
 - taxon_id: NCBITaxon:1423
   taxon_label: Bacillus subtilis
-  note: Model secretor of extracellular proteases (subtilisin); paradigm for bacterial
-    proteolysis.
-  reference: PMID:34410368
+  note: In NCIB 3610, extracellular proteases collectively support sustained growth
+    when albumin supplies nitrogen. Access to glutamic acid and glycerol largely removes
+    the difference between the parent and the protease-deficient strain.
+  reference: DOI:10.1111/mmi.15110
 - taxon_id: NCBITaxon:224308
   taxon_label: Bacillus subtilis 168
-  note: Strain-level AprE model paired to the reviewed subtilisin E protein example.
+  note: The original study links the subtilisin gene to serine protease activity.
+    The strain in the albumin growth comparison was NCIB 3610.
   reference: DOI:10.1128/jb.158.2.411-418.1984
+- taxon_id: NCBITaxon:1359
+  taxon_label: Lactococcus lactis subsp. cremoris
+  reference: DOI:10.1128/jb.177.12.3472-3478.1995
+  note: The authors identified peptides released from beta-casein by the PI-type proteinase
+    of strain Wg2. The taxon identifier denotes the subspecies.
 causal_graphs:
 - graph_id: proteolysis_extracellular_protease
-  title: Proteolysis hydrolyzes extracellular proteins to amino acids
-  description: Evidence-backed causal sketch linking secreted bacterial proteases
-    to extracellular hydrolysis of proteins/peptides into amino acids and short peptides.
+  title: How bacteria obtain nutrients from extracellular proteins
+  description: Proteases cut proteins into shorter peptides outside the cell. In Lactococcus
+    lactis, a transporter takes up some of those peptides and intracellular peptidases
+    release amino acids.
   scope_status: MECHANISTIC
-  scope_notes: The graph summarizes extracellular protein hydrolysis, peptide uptake,
-    and intracellular hydrolysis. AprE is one experimentally characterized extracellular
-    protease component and is not presented as the complete proteolytic system.
+  scope_notes: The albumin comparison tests the collective contribution of extracellular
+    proteases in Bacillus subtilis NCIB 3610. The subtilisin example concerns strain
+    168. The casein studies distinguish surface cleavage from peptide uptake and intracellular
+    digestion in Lactococcus lactis. A comparison across microbiomes does not resolve
+    how substrate composition regulates each protease in a single strain.
   nodes:
   - node_id: proteolysis_trait
     label: proteolysis
     node_type: TRAIT
+    description: An organism obtains nutrients by hydrolyzing proteins outside the
+      cell.
     grounding: traitmech:000116
-    description: Secreted-protease hydrolysis of extracellular proteins.
   - node_id: extracellular_protease
-    label: secreted proteases
+    label: serine-type endopeptidase activity
     node_type: GENE_OR_PROTEIN
-    description: Extracellular microbial proteases acting on protein substrates.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Secreted microbial proteases span serine, metallo-, cysteine,
-      and other peptidase families; no single family or activity term denotes the
-      full plural node.
+    description: These enzymes cut internal peptide bonds. Subtilisin E acts outside
+      the cell and PrtP acts at the cell surface. Other classes of protease can also
+      contribute.
     protein_examples:
     - uniprot_id: UniProtKB:P04189
       protein_label: Subtilisin E
       gene_symbol: aprE
       taxon_id: NCBITaxon:224308
-      taxon_label: Bacillus subtilis 168
+      taxon_label: Bacillus subtilis (strain 168)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 190
+      retrieved_on: '2026-12-17'
+      entry_version: 191
       sequence_version: 3
-      role: Major extracellular alkaline serine protease AprE, representing one component
-        of the broader secreted-protease node.
+      role: Subtilisin E is a secreted serine endopeptidase. In the 168 background
+        it accounts for much of the measured serine protease activity.
       evidence:
       - reference: DOI:10.1128/jb.158.2.411-418.1984
-        snippet: a fivefold increase in serine protease activity was observed
-        notes: The primary cloning study identifies the B. subtilis I168 subtilisin
-          structural gene and its expressed protease activity. UniProtKB P04189 is
-          the reviewed AprE entry from strain 168.
-  - node_id: amino_acids
-    label: amino acids / short peptides
-    node_type: CHEMICAL
-    description: Assimilable nutrients released from protein hydrolysis.
-  - node_id: peptides
-    label: peptides / oligopeptides
-    node_type: CHEMICAL
-    description: Oligopeptides (~4-30 aa) released by extracellular protease cleavage
-      of proteins.
-  - node_id: peptide_transport_systems
-    label: peptide transport systems (Opp/DtpT/Dpp)
-    node_type: GENE_OR_PROTEIN
-    description: Membrane transporters (oligopeptide permease Opp, DtpT, ABC transporter
-      Dpp) importing peptides short enough for uptake.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Opp, DtpT, and Dpp are distinct transporter architectures and
-      the node intentionally combines them as alternative uptake systems.
-  - node_id: intracellular_peptidases
-    label: intracellular peptidases
-    node_type: GENE_OR_PROTEIN
-    description: Cytoplasmic exo-/endo-peptidases that further hydrolyze imported
-      peptides to free amino acids.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The node denotes an organism-dependent set of intracellular exo-
-      and endopeptidases rather than one protein family or exact activity.
+        snippet: only 10% of wild-type serine protease activity
+        notes: The affected strains retain some activity. The paper uses the name
+          I168. The reviewed 168 entry cites this study. The percentage concerns serine
+          protease activity alone.
+    - uniprot_id: UniProtKB:P16271
+      protein_label: PI-type proteinase
+      gene_symbol: prtP
+      taxon_id: NCBITaxon:1359
+      taxon_label: Lactococcus lactis subsp. cremoris
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-17'
+      entry_version: 135
+      sequence_version: 1
+      role: The PI-type cell wall proteinase of Lactococcus lactis subsp. cremoris
+        cleaves milk proteins outside the cell. The sequence publication identifies
+        strain Wg2.
+      evidence:
+      - reference: DOI:10.1128/aem.54.1.231-238.1988
+        snippet: The entire ORF2 contained 1,902 coding triplets
+        notes: The sequence paper uses the historical name Streptococcus cremoris
+          Wg2. The protein record cites this paper and the precursor length agrees.
+    grounding: GO:0004252
   - node_id: large_proteins
-    label: large extracellular proteins
+    label: protein
     node_type: CHEMICAL
-    description: Intact extracellular proteins too large for direct uptake by prokaryotic
-      transporters.
-  - node_id: substrate_stoichiometry
-    label: substrate source / concentration / C:N stoichiometry
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Environmental substrate characteristics that filter expression of
-      secreted extracellular proteases.
+    description: Extracellular protein used as a nutrient source. The examples are
+      serum albumin and beta-casein.
+    grounding: CHEBI:36080
+  - node_id: extracellular_protein_hydrolysis
+    label: proteolysis
+    node_type: BIOLOGICAL_PROCESS
+    description: Cleavage of peptide bonds in the external substrate. The amount of
+      digestion can depend on the combined activity of several proteases.
+    grounding: GO:0006508
+  - node_id: peptides
+    label: oligopeptide
+    node_type: CHEMICAL
+    description: A short peptide released from a longer chain. Only some of the fragments
+      are taken up.
+    grounding: CHEBI:25676
+  - node_id: oligopeptide_import_activity
+    label: oligopeptide transmembrane transporter activity
+    node_type: MOLECULAR_FUNCTION
+    description: In Lactococcus lactis, Opp imports a subset of the oligopeptides
+      that result from digestion of beta-casein.
+    grounding: GO:0035673
+  - node_id: intracellular_peptidase_activity
+    label: peptidase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Intracellular peptidases further hydrolyze the imported peptides.
+      The lactococcal example links uptake to the release of amino acids.
+    grounding: GO:0008233
+  - node_id: amino_acids
+    label: amino acid
+    node_type: CHEMICAL
+    description: Free amino acids that can supply nitrogen for growth. The cell can
+      use some and release others.
+    grounding: CHEBI:33709
   edges:
   - subject: extracellular_protease
-    predicate: confers
+    predicate: participates in
+    object: extracellular_protein_hydrolysis
+    description: A protease such as subtilisin E contributes to extracellular proteolysis.
+    evidence:
+    - reference: DOI:10.1128/jb.158.2.411-418.1984
+      snippet: subtilisin structural gene from Bacillus subtilis I168
+      notes: The authors compared serine protease activity with and without an intact
+        gene. Residual activity is consistent with a contribution from other enzymes.
+    - reference: DOI:10.1111/mmi.15110
+      snippet: limited impact of deleting any single extracellular protease encoding
+        gene
+      notes: Figure 4 shows that loss of a single protease had little effect on final
+        yield in NCIB 3610. The effect of losing all eight cannot be assigned to subtilisin
+        alone.
+    predicate_id: biolink:participates_in
+  - subject: extracellular_protein_hydrolysis
+    predicate: has input
+    object: large_proteins
+    description: Proteases outside the cell can digest intact protein.
+    evidence:
+    - reference: DOI:10.1111/mmi.15110
+      snippet: bovine serum albumin (BSA)
+      notes: The substrate is serum albumin. Figure 1 compares the parent, a strain
+        lacking eight proteases and controls with heat-treated supernatants.
+    predicate_id: RO:0002233
+  - subject: extracellular_protein_hydrolysis
+    predicate: contributes to
     object: proteolysis_trait
-    description: Secreted proteases drive extracellular protein hydrolysis.
+    description: Digestion of albumin makes nutrients available for sustained growth.
     evidence:
-    - reference: DOI:10.1128/mmbr.62.3.597-635.1998
-      notes: Rao et al. review microbial proteases and their depolymerizing nutritional
-        role.
-    predicate_id: METPO:2007700
-  - subject: proteolysis_trait
-    predicate: produces
-    object: amino_acids
-    description: Protein hydrolysis releases amino acids and short peptides.
+    - reference: DOI:10.1111/mmi.15110
+      snippet: BSA as the sole source
+      notes: Figure 2 shows sustained growth of the parent on albumin. The strain
+        lacking eight extracellular proteases remained near a low optical density
+        after an initial rise. Both strains grew with glutamic acid and glycerol.
+    predicate_id: RO:0002326
+  - subject: extracellular_protease
+    predicate: hydrolyzes
+    object: large_proteins
+    description: The lactococcal cell wall proteinase cleaves beta-casein.
     evidence:
-    - reference: DOI:10.1093/femsre/fuab046
-      notes: Bacillus protease review covers extracellular protease activities.
-    predicate_id: METPO:2007800
-  - subject: proteolysis_trait
-    predicate: produces
+    - reference: DOI:10.1128/jb.177.12.3472-3478.1995
+      snippet: more than 100 different oligopeptides
+      notes: The authors identified cleavage products of the Wg2 enzyme by mass spectrometry.
+        They found little release of free amino acids apart from phenylalanine.
+    predicate_id: METPO:2007808
+  - subject: extracellular_protein_hydrolysis
+    predicate: has output
     object: peptides
-    description: Extracellular protein hydrolysis yields oligopeptides (~4-30 aa).
+    description: Milk protein hydrolysis generates a mixture of oligopeptides.
     evidence:
-    - reference: DOI:10.1186/s43014-023-00165-w
-      notes: '"protein to oligopeptides" / "producing peptides of roughly 4-30 amino
-        acids"; extracellular proteolytic enzymes produce peptides.'
-    predicate_id: METPO:2007800
-  - subject: peptide_transport_systems
+    - reference: DOI:10.1074/jbc.270.4.1569
+      snippet: milk proteins (caseins) are hydrolyzed extracellularly to oligopeptides
+      notes: The authors assign this step to PrtP. The mixtures need further processing
+        to yield individual amino acids.
+    predicate_id: RO:0002234
+  - subject: oligopeptide_import_activity
     predicate: imports
     object: peptides
-    description: Peptide transporters import peptides short enough for uptake.
+    description: The Opp system takes up selected fragments of casein.
     evidence:
-    - reference: DOI:10.1186/s43014-023-00165-w
-      notes: 'Peptides "taken up by dedicated transporters: oligopeptide permease
-        (Opp, an ATP-driven system)", DtpT and ABC transporter Dpp.'
+    - reference: DOI:10.1074/jbc.270.4.1569
+      snippet: distinct peptides disappear only when the cells express an active Opp
+        system
+      notes: The strains had comparable uptake of a free amino acid mixture. This
+        control distinguishes a defect in peptide uptake from defective uptake of
+        free amino acids.
     predicate_id: METPO:2007805
-  - subject: intracellular_peptidases
+  - subject: oligopeptide_import_activity
+    predicate: causally upstream of
+    object: intracellular_peptidase_activity
+    description: Import gives intracellular peptidases access to oligopeptides.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.1998.00769.x
+      snippet: use of oligopeptides of 5-10 residues becomes only possible after uptake
+        via Opp
+      notes: The authors compared loss of extracellular peptides with accumulation
+        of peptides and amino acids inside the cells. Only some of the products were
+        used.
+    predicate_id: RO:0002411
+  - subject: intracellular_peptidase_activity
     predicate: hydrolyzes
     object: peptides
-    description: Intracellular peptidases further hydrolyze imported peptides.
+    description: Peptidases cleave imported oligopeptides during growth in milk.
     evidence:
-    - reference: DOI:10.1186/s43014-023-00165-w
-      notes: '"Inside the cell, multiple peptidases... further hydrolyze peptides".'
+    - reference: DOI:10.1128/aem.61.8.3024-3030.1995
+      snippet: Several of the oligopeptides formed are taken up
+      notes: The abstract distinguishes two phases of growth. The proteinase-positive
+        cultures hydrolyzed casein in the second phase.
     predicate_id: METPO:2007808
-  - subject: intracellular_peptidases
-    predicate: produces
+  - subject: intracellular_peptidase_activity
+    predicate: has output
     object: amino_acids
-    description: Intracellular peptidases produce free amino acids used for growth.
+    description: Hydrolysis inside the cell releases amino acids.
     evidence:
-    - reference: DOI:10.1186/s43014-023-00165-w
-      notes: '"further hydrolyze peptides to free amino acids used for growth".'
-    predicate_id: METPO:2007800
-  - subject: large_proteins
-    predicate: necessitates
-    object: proteolysis_trait
-    description: Proteins too large for direct uptake necessitate extracellular hydrolysis.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03036-23
-      notes: '"proteins are too large for direct uptake by prokaryotic transporter
-        systems... explaining the need for extracellular cleavage".'
-  - subject: substrate_stoichiometry
-    predicate: controls expression of
-    object: extracellular_protease
-    description: Substrate source/concentration/C:N stoichiometry filters expression
-      of secreted proteases.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03036-23
-      notes: '"the substrate''s source, concentration and stoichiometry impose strong
-        filtering on the expression of extracellular enzymes".'
+    - reference: DOI:10.1128/aem.61.8.3024-3030.1995
+      snippet: hydrolyzed internally by peptidases to amino acids
+      notes: Some of these amino acids subsequently appeared outside the cells. Their
+        presence in milk does not locate the cleavage reaction.
+    predicate_id: RO:0002234
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -243,4 +310,12 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P04189 (189 -> 190 on extracellular_protease).'
+  llm_assisted: true
+- timestamp: '2026-12-17T20:50:09Z'
+  curator: codex
+  action: DISTINGUISH_PROTEIN_CLEAVAGE_PEPTIDE_UPTAKE_AND_INTRACELLULAR_DIGESTION
+  changes: Cite the albumin growth experiment for nutritional proteolysis. Distinguish
+    the Bacillus strains and pair the Wg2 proteinase with a measured mixture of peptides.
+    Replace the general regulation claim with evidence for peptide uptake and hydrolysis
+    inside the cell.
   llm_assisted: true
