@@ -2,7 +2,7 @@ identifier: METPO:1000636
 label: chemoheterotrophic
 definition: A trophic type in which an organism obtains both energy and carbon from
   organic compounds.
-definition_source: DOI:10.1016/B978-012373944-5.00083-3
+definition_source: DOI:10.1099/mic.0.001694
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -16,268 +16,357 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1016/B978-012373944-5.00083-3
-  snippet: Chemoheterotroph (chemoorganoheterotroph)
-  notes: Encyclopedia chapter maps chemoheterotrophy to chemical energy and reduced
-    organic carbon.
-- reference: DOI:10.1021/acsomega.3c02205
-  snippet: chemoheterotrophic
-  notes: Review table supports chemoheterotrophic use of organic molecules as energy
-    and carbon sources.
+- reference: DOI:10.1099/mic.0.001694
+  snippet: gain energy and carbon from the same source
+  notes: The primer uses the term chemoheterotrophs and names two bacteria, including
+    E. coli. It describes how they use organic compounds.
+- reference: DOI:10.1074/jbc.M115.687749
+  snippet: sole carbon and energy source
+  notes: The KT2440 paper identifies glucose as one of the individual substrates.
+    The authors followed growth, oxidation and incorporation into cellular material.
+- reference: DOI:10.1038/s42003-025-08172-y
+  snippet: organic carbon is used for biomass formation
+  notes: The definition requires organic carbon for biosynthesis. Oxidation by itself
+    would leave the source of biomass carbon unresolved.
 canonical_examples:
 - taxon_id: NCBITaxon:562
   taxon_label: Escherichia coli
-  note: chemoorganoheterotroph
-  reference: PMID:17593909
-- taxon_id: NCBITaxon:303
-  taxon_label: Pseudomonas putida
-  note: versatile chemoheterotroph
-  reference: PMID:31657101
-- taxon_id: NCBITaxon:83333
-  taxon_label: Escherichia coli K-12
-  note: Strain-level chemoheterotrophic model paired to the purified MtlD enzyme of
-    its mannitol catabolic branch.
-  reference: DOI:10.1128/jb.159.3.986-990.1984
+  reference: DOI:10.1016/j.ymben.2016.11.003
+  note: The authors measured sugar utilization, growth and isotope labeling of biomass.
+    They estimated ATP production and reduced cofactor balances. The methods print
+    BW21135. This is separate from the K-12 protein assignment.
+- taxon_id: NCBITaxon:160488
+  taxon_label: Pseudomonas putida KT2440
+  reference: DOI:10.1074/jbc.M115.687749
+  note: The authors report growth on glucose and measured carbon allocation in KT2440.
+    Much of the glucose passes through gluconate. The E. coli pathway shown in the
+    graph need not occur in this strain.
 causal_graphs:
 - graph_id: chemoheterotrophic_organic_energy_carbon
-  title: Chemoheterotrophic organic energy and carbon metabolism
-  description: DOI-backed graph linking organic molecules as chemical energy and carbon
-    sources to catabolism, respiration or fermentation, ATP, and biomass.
+  title: Where cells obtain energy and carbon during growth on sugar
+  description: Glucose metabolism provides energy through oxidative phosphorylation
+    and direct phosphate transfer. Fermentation supports continued glycolytic energy
+    production. Carbon skeletons enter biosynthesis and become part of cellular material.
   scope_status: MECHANISTIC
-  scope_notes: This broad graph combines respiratory, fermentative, glycolytic, and
-    mannitol-utilization branches rather than asserting one universal route. The E.
-    coli K-12 MtlD example anchors only mannitol-1-phosphate conversion and does not
-    represent the multicomponent PTS or all chemoheterotrophic catabolism.
+  scope_notes: The pathways are examples from E. coli. Oxidative phosphorylation and
+    substrate-level phosphorylation can both contribute during aerobic growth. The
+    Pgi reaction illustrates one glycolytic route. KT2440 provides a separate example
+    of carbon and energy use with a different organization of central metabolism.
+    No pathway here is claimed to be universal.
   nodes:
   - node_id: chemoheterotrophic_trait
     label: chemoheterotrophic
     node_type: TRAIT
+    description: A cell derives energy and the main carbon for biosynthesis from organic
+      compounds.
     grounding: METPO:1000636
-    description: Trophic type obtaining energy and carbon from organic compounds.
-  - node_id: organic_molecule
-    label: organic molecule
+  - node_id: d_glucose
+    label: D-glucose
     node_type: CHEMICAL
-    description: Reduced organic compound used for energy and carbon.
-    grounding: CHEBI:72695
-  - node_id: catabolism
-    label: catabolism
+    description: Glucose serves as the organic carbon source in this example.
+    grounding: CHEBI:17634
+  - node_id: glucose_metabolism
+    label: glucose metabolic process
     node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0009056
-    description: Breakdown of nutrients to generate energy and biosynthetic precursors.
-  - node_id: respiration
-    label: respiration
-    node_type: PATHWAY
-    grounding: METPO:1000800
-    description: Electron-transport route for energy conservation.
-  - node_id: fermentation
-    label: fermentation
-    node_type: BIOLOGICAL_PROCESS
-    grounding: METPO:1002005
-    description: Organic-substrate redox balancing route with substrate-level phosphorylation.
-  - node_id: atp
-    label: ATP
-    node_type: CHEMICAL
-    grounding: CHEBI:30616
-    description: Energy carrier produced during chemoheterotrophic metabolism.
-  - node_id: precursor_metabolites
-    label: precursor metabolites
-    node_type: CHEMICAL
-    description: Central intermediates used for biosynthesis.
-  - node_id: biomass
-    label: biomass
-    node_type: CHEMICAL
-    description: Cell material formed from organic carbon.
-    grounding: METPO:1007501
-  - node_id: emp_glycolysis
-    label: Embden-Meyerhof glycolysis pathway
-    node_type: PATHWAY
-    description: Central glycolytic pathway converting sugars to pyruvate with ATP
-      and reducing equivalents.
-  - node_id: short_chain_fatty_acids
-    label: short-chain fatty acids
-    node_type: CHEMICAL
-    description: Fermentation end products such as acetate, propionate, and succinate.
-    grounding: CHEBI:26666
-  - node_id: mannitol_pts
-    label: PEP-dependent phosphotransferase system (mannitol PTS)
+    description: The cell processes glucose through a set of linked reactions.
+    grounding: GO:0006006
+  - node_id: glucose_phosphate_isomerase
+    label: glucose-6-phosphate isomerase
     node_type: GENE_OR_PROTEIN
-    description: PEP-PTS transporter importing and phosphorylating sugar alcohols
-      during organotrophic uptake.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The mannitol PTS is a multicomponent phosphotransfer system whose
-      EI, HPr, and sugar-specific EII components are distinct proteins; no one family
-      term represents the whole node.
-  - node_id: mannitol
-    label: mannitol
-    node_type: CHEMICAL
-    description: Sugar alcohol imported and phosphorylated as an organic carbon and
-      energy source.
-  - node_id: mtld
-    label: mtlD mannitol-1-phosphate dehydrogenase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme converting mannitol-1-phosphate to fructose-6-phosphate, bridging
-      uptake to glycolysis.
-    grounding: InterPro:IPR023028
+    description: An enzyme of the conventional phosphoglucose isomerase family. The
+      example is the K-12 pgi product.
     protein_examples:
-    - uniprot_id: UniProtKB:P09424
-      protein_label: Mannitol-1-phosphate 5-dehydrogenase
-      gene_symbol: mtlD
+    - uniprot_id: UniProtKB:P0A6T1
+      protein_label: Glucose-6-phosphate isomerase
+      gene_symbol: pgi
       taxon_id: NCBITaxon:83333
       taxon_label: Escherichia coli K-12
       entry_status: REVIEWED
-      retrieved_on: '2026-08-24'
-      entry_version: 187
-      sequence_version: 3
-      role: E. coli MtlD enzyme catalyzing the mannitol-1-phosphate dehydrogenase
-        step that connects PTS uptake to fructose-6-phosphate and glycolysis.
+      retrieved_on: '2026-12-16'
+      entry_version: 146
+      sequence_version: 1
+      role: The K-12 reference encodes the isomerase at the branch between glycolysis
+        and the oxidative pentose phosphate pathway. The gene and EC number match
+        the description in the MG1655 study.
       evidence:
-      - reference: DOI:10.1128/jb.159.3.986-990.1984
-        snippet: Purification and properties of D-mannitol-1-phosphate dehydrogenase
-          from Escherichia coli
-        notes: The primary purification study establishes the E. coli enzyme and catalytic
-          activity; UniProtKB P09424 is the reviewed K-12 MtlD entry.
-  - node_id: fructose_6_phosphate
-    label: fructose-6-phosphate
+      - reference: DOI:10.3389/fmicb.2022.840167
+        snippet: phosphoglucose isomerase (Pgi) [EC:5.3.1.9]
+        notes: The authors distinguish the pgi product from glucose-6-phosphate dehydrogenase.
+          They identify MG1655 as the reference strain. This example does not identify
+          the alleles in a separate flux study.
+    grounding: InterPro:IPR001672
+  - node_id: glucose_phosphate_isomerase_activity
+    label: glucose-6-phosphate isomerase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Interconversion of two hexose phosphates. This graph follows the
+      glycolytic direction of RHEA:11816.
+    grounding: GO:0004347
+  - node_id: alpha_glucose_6_phosphate
+    label: alpha-D-glucose 6-phosphate(2-)
     node_type: CHEMICAL
-    description: Glycolytic intermediate entering central carbon catabolism.
+    description: The glucose phosphate species on the input side of the reference
+      isomerization.
+    grounding: CHEBI:58225
+  - node_id: beta_fructose_6_phosphate
+    label: beta-D-fructofuranose 6-phosphate(2-)
+    node_type: CHEMICAL
+    description: The fructose phosphate species on the output side. It has the same
+      elemental composition and charge as the input.
+    grounding: CHEBI:57634
+  - node_id: glycolysis
+    label: glycolytic process
+    node_type: PATHWAY
+    description: Glycolysis supplies carbon skeletons and pyruvate in the illustrated
+      route.
+    grounding: GO:0006096
+  - node_id: pentose_phosphate_pathway
+    label: pentose-phosphate shunt
+    node_type: PATHWAY
+    description: Another route for processing glucose phosphate and supplying precursors.
+    grounding: GO:0006098
+  - node_id: reducing_equivalents_from_sugar
+    label: reducing equivalents from sugar oxidation
+    node_type: STATE
+    description: Reduction of carrier molecules during catabolism makes electrons
+      available to respiratory enzymes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This state groups reducing equivalents carried in more than one
+      chemical form. No single carrier is intended.
+  - node_id: oxidative_phosphorylation
+    label: oxidative phosphorylation
+    node_type: PATHWAY
+    description: Respiratory electron transfer powers ATP formation.
+    grounding: GO:0006119
+  - node_id: fermentation
+    label: fermentation
+    node_type: BIOLOGICAL_PROCESS
+    description: Redox reactions involving organic intermediates allow continued catabolism
+      without a respiratory chain.
+    grounding: GO:0006113
+  - node_id: substrate_level_phosphorylation
+    label: Substrate-level phosphorylation
+    node_type: BIOLOGICAL_PROCESS
+    description: Transfer of a phosphate group from a metabolic intermediate can yield
+      ATP independently of a membrane gradient.
+    grounding: METPO:1000804
+  - node_id: amino_acid_biosynthesis
+    label: amino acid biosynthetic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Cells use carbon skeletons from central metabolism to synthesize
+      amino acids.
+    grounding: GO:0008652
+  - node_id: assimilating_organic_carbon
+    label: incorporation of organic carbon into cell material
+    node_type: BIOLOGICAL_PROCESS
+    description: Carbon from an organic substrate becomes part of cellular molecules.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The source of carbon is part of this step. A general biosynthesis
+      term would omit the distinction from incorporation of fixed inorganic carbon.
+  - node_id: biomass
+    label: microbial biomass
+    node_type: CHEMICAL
+    description: Cell material that includes protein and other macromolecules.
+    grounding: METPO:1007501
   edges:
-  - subject: chemoheterotrophic_trait
-    predicate: has energy source
-    object: organic_molecule
-    description: Chemoheterotrophs derive chemical energy from organic compounds.
+  - subject: glucose_metabolism
+    predicate: has input
+    object: d_glucose
+    description: The E. coli examples use glucose as a source of carbon.
     evidence:
-    - reference: DOI:10.1021/acsomega.3c02205
-      snippet: organic molecules ... energy source
-      notes: Supports organic molecules as energy sources in chemoheterotrophic growth.
-    predicate_id: METPO:2007807
-  - subject: chemoheterotrophic_trait
-    predicate: has carbon source
-    object: organic_molecule
-    description: Chemoheterotrophs use organic compounds as carbon sources.
+    - reference: DOI:10.3389/fmicb.2022.840167
+      snippet: (glucose) as the carbon source
+      notes: The authors identify both the carbon source and strain. The comparison
+        includes amino acids derived from different pathways.
+    predicate_id: RO:0002233
+  - subject: glucose_phosphate_isomerase
+    predicate: enables
+    object: glucose_phosphate_isomerase_activity
+    description: Pgi catalyzes the interconversion of glucose and fructose phosphates.
     evidence:
-    - reference: DOI:10.1016/B978-012373944-5.00083-3
-      snippet: reduced organic compound
-      notes: Supports organic compounds as carbon sources in chemoheterotrophy.
-    predicate_id: METPO:2007806
-  - subject: organic_molecule
-    predicate: broken down by
-    object: catabolism
-    description: Organic molecules are catabolized to release energy and precursors.
+    - reference: DOI:10.1186/1475-2859-11-87
+      snippet: pgi gene encodes phosphoglucose isomerase
+      notes: The authors identify the enzyme that occupies the branch between glycolysis
+        and the oxidative pentose phosphate pathway.
+    predicate_id: RO:0002327
+  - subject: glucose_phosphate_isomerase_activity
+    predicate: has input
+    object: alpha_glucose_6_phosphate
+    description: In the glycolytic direction, the isomerase takes glucose 6-phosphate.
     evidence:
-    - reference: DOI:10.1016/B978-012373944-5.00083-3
-      snippet: breakdown of nutrients
-      notes: Supports catabolism of organic nutrients.
-  - subject: catabolism
-    predicate: can proceed through
-    object: respiration
-    description: Organic catabolism can conserve energy through respiration.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: membrane-bound electron transport chain
-      notes: Supports respiratory electron transport as an energy-conserving route.
-  - subject: catabolism
-    predicate: can proceed through
-    object: fermentation
-    description: Organic catabolism can conserve energy through fermentation.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2021.703525
-      snippet: substrate ... electron donor as well as acceptor
-      notes: Supports fermentation of organic substrates without external electron
-        acceptors.
-  - subject: respiration
+    - reference: DOI:10.1186/1475-2859-11-87
+      snippet: isomerase converting glucose-6-phosphate
+      notes: The discussion names the substrate. The reference reaction supplies the
+        specific anomer and the ChEBI entry supplies the charge.
+    predicate_id: RO:0002233
+  - subject: glucose_phosphate_isomerase_activity
     predicate: has output
-    object: atp
-    description: Respiration supports ATP synthesis.
+    object: beta_fructose_6_phosphate
+    description: Isomerization produces fructose 6-phosphate.
     evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: drives ATP synthesis
-      notes: Supports ATP synthesis from respiratory energy conservation.
+    - reference: DOI:10.1186/1475-2859-11-87
+      snippet: to fructose-6-phosphate
+      notes: The correctly spelled reaction in the discussion supplies the product
+        name. The selected anomer comes from the reference reaction.
     predicate_id: RO:0002234
-  - subject: fermentation
-    predicate: has output
-    object: atp
-    description: Fermentation can produce ATP by substrate-level phosphorylation.
+  - subject: glucose_phosphate_isomerase_activity
+    predicate: part of
+    object: glycolysis
+    description: The isomerase supports one route through glycolysis.
     evidence:
-    - reference: DOI:10.1111/1751-7915.13746
-      snippet: substrate-level phosphorylation
-      notes: Supports ATP formation during fermentative metabolism.
-    predicate_id: RO:0002234
-  - subject: catabolism
-    predicate: has output
-    object: precursor_metabolites
-    description: Catabolism supplies precursors for biosynthesis.
-    evidence:
-    - reference: DOI:10.1016/B978-012373944-5.00083-3
-      snippet: precursor compounds for anabolism
-      notes: Supports catabolism as a source of biosynthetic precursors.
-    predicate_id: RO:0002234
-  - subject: precursor_metabolites
-    predicate: incorporated into
-    object: biomass
-    description: Organic-carbon precursors are incorporated into biomass.
-    evidence:
-    - reference: DOI:10.1016/B978-012373944-5.00083-3
-      snippet: incorporation of a compound into biomass
-      notes: Supports assimilation of compounds into cell material.
+    - reference: DOI:10.1186/1475-2859-11-87
+      snippet: branch point between glycolysis
+      notes: The article relates changes in this step to redistribution of carbon
+        flux. The enzyme is not the only way for glucose carbon to reach downstream
+        products.
     predicate_id: biolink:part_of
-  - subject: emp_glycolysis
-    predicate: contributes to
-    object: catabolism
-    description: Embden-Meyerhof glycolysis is a core route of organic-substrate catabolism
-      in chemoheterotrophs.
+  - subject: glycolysis
+    predicate: part of
+    object: glucose_metabolism
+    description: The glycolytic route converts glucose to pyruvate through intermediates.
     evidence:
-    - reference: DOI:10.1128/mbio.00992-24
-      notes: harbor the Embden-Meyerhof-Parnas glycolysis pathway; broad mechanistic
-        core of chemoheterotrophic catabolism.
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: Glycolysis converts glucose to pyruvate
+      notes: The overview follows glucose oxidation in E. coli. It distinguishes different
+        glycolytic routes.
+    predicate_id: biolink:part_of
+  - subject: pentose_phosphate_pathway
+    predicate: part of
+    object: glucose_metabolism
+    description: Glucose phosphate can also enter the pentose phosphate pathway.
+    evidence:
+    - reference: DOI:10.1186/1475-2859-11-87
+      snippet: fluxes for the pentose phosphate pathway
+      notes: The study compares estimated fluxes at the branch point. A route can
+        carry a different share of the flux without disappearing.
+    predicate_id: biolink:part_of
+  - subject: glycolysis
+    predicate: contributes to
+    object: reducing_equivalents_from_sugar
+    description: Some of the electrons released during glycolysis are transferred
+      to NAD⁺.
+    evidence:
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: two NADH molecules
+      notes: This yield describes the Embden–Meyerhof–Parnas pathway. It is not assigned
+        to every route of sugar oxidation.
+    predicate_id: RO:0002326
+  - subject: reducing_equivalents_from_sugar
+    predicate: contributes to
+    object: oxidative_phosphorylation
+    description: In the aerobic example, the respiratory chain oxidizes reduced carriers
+      to support ATP production.
+    evidence:
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: NADH/FADH2 was oxidized to generate ATP
+      notes: The authors estimated cofactor turnover from a flux model of aerobic
+        sugar metabolism.
+    predicate_id: RO:0002326
+  - subject: oxidative_phosphorylation
+    predicate: contributes to
+    object: chemoheterotrophic_trait
+    description: Part of the chemical energy released by sugar oxidation is conserved
+      as ATP.
+    evidence:
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: driving ATP synthesis
+      notes: The review describes respiratory coupling through an electrochemical
+        gradient. Other modes of energy conservation can contribute.
+    predicate_id: RO:0002326
+  - subject: glycolysis
+    predicate: contributes to
+    object: fermentation
+    description: Glycolytic breakdown supplies intermediates for fermentation.
+    evidence:
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: can ferment glucose
+      notes: Figure 2a of the primer describes a mixed-acid pathway in E. coli. The
+        steps shown are alternatives to respiratory catabolism.
     predicate_id: RO:0002326
   - subject: fermentation
-    predicate: generates
-    object: short_chain_fatty_acids
-    description: Fermentation of organic substrates yields short-chain fatty acids
-      such as acetate, succinate, and propionate.
+    predicate: contributes to
+    object: substrate_level_phosphorylation
+    description: Recycling of reduced cofactors in fermentation permits glycolysis
+      to continue supplying ATP.
     evidence:
-    - reference: DOI:10.1016/j.chom.2024.05.011
-      notes: subsequent fermentation to short-chain fatty acids (acetate, succinate,
-        propionate); broadly useful fermentation output edge.
-    predicate_id: biolink:produces
-  - subject: mannitol_pts
-    predicate: imports and phosphorylates
-    object: mannitol
-    description: A PEP-dependent phosphotransferase system imports and phosphorylates
-      mannitol as an organic substrate.
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: NAD+ recycling
+      notes: The authors discuss the redox balance and ATP yields of different fermentation
+        products. This link concerns the support of continued glycolytic flux.
+    predicate_id: RO:0002326
+  - subject: glycolysis
+    predicate: contributes to
+    object: substrate_level_phosphorylation
+    description: Glycolytic reactions can produce ATP by direct transfer of phosphate.
     evidence:
-    - reference: DOI:10.1016/j.chom.2024.05.011
-      notes: mannitol is imported/phosphorylated via a PEP-PTS to mannitol-1-phosphate;
-        canonical organotrophic uptake mechanism.
-  - subject: mtld
-    predicate: converts
-    object: fructose_6_phosphate
-    description: mtlD converts mannitol-1-phosphate to fructose-6-phosphate, feeding
-      catabolism into glycolysis.
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: substrate-level phosphorylation in the glycolysis
+      notes: The flux study estimated a large contribution from glycolytic ATP formation
+        in the anaerobic comparison.
+    predicate_id: RO:0002326
+  - subject: substrate_level_phosphorylation
+    predicate: contributes to
+    object: chemoheterotrophic_trait
+    description: ATP from direct phosphate transfer contributes to the chemical energy
+      supply.
     evidence:
-    - reference: DOI:10.1016/j.chom.2024.05.011
-      notes: converted by mtlD to fructose-6-phosphate and enters glycolysis; bridge
-        from transport to central carbon metabolism.
-  - subject: fructose_6_phosphate
-    predicate: broken down by
-    object: emp_glycolysis
-    description: Fructose-6-phosphate is metabolized through the Embden-Meyerhof glycolysis
-      pathway.
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: respiration and substrate-level phosphorylation
+      notes: The analysis also includes substrate-level phosphorylation during aerobic
+        growth. The two processes can occur together.
+    predicate_id: RO:0002326
+  - subject: glycolysis
+    predicate: contributes to
+    object: amino_acid_biosynthesis
+    description: Glycolytic intermediates supply carbon for amino acids such as serine.
     evidence:
-    - reference: DOI:10.1016/j.chom.2024.05.011
-      notes: enters glycolysis; links upstream sugar catabolism to the glycolytic
-        pathway.
-  - subject: mannitol
-    predicate: participates in
-    object: catabolism
-    description: Imported mannitol is converted through mannitol-1-phosphate and fructose-6-phosphate
-      before entering glycolytic catabolism.
+    - reference: DOI:10.3389/fmicb.2022.840167
+      snippet: The glycolytic amino acids
+      notes: Figure 3A and 3D group alanine, glycine and serine together. The isotope
+        composition of each amino acid can differ.
+    predicate_id: RO:0002326
+  - subject: pentose_phosphate_pathway
+    predicate: contributes to
+    object: amino_acid_biosynthesis
+    description: The pentose phosphate pathway also supplies precursors for amino
+      acid biosynthesis.
     evidence:
-    - reference: DOI:10.1371/journal.pbio.3002198
-      snippet: mannitol 1P (toxic when accumulating) is oxidized by MtlD to fructose
-        6P, where it enters glycolysis
-      notes: Verified against the open PLOS Biology primary article.
-    predicate_id: biolink:participates_in
+    - reference: DOI:10.3389/fmicb.2022.840167
+      snippet: pentose phosphate pathway
+      notes: Figure 1B relates the pathway to histidine and other amino acids. The
+        arrows represent a model and their sizes do not give measured fluxes.
+    predicate_id: RO:0002326
+  - subject: amino_acid_biosynthesis
+    predicate: contributes to
+    object: biomass
+    description: Cells incorporate amino acids into proteins.
+    evidence:
+    - reference: DOI:10.1074/jbc.M115.687749
+      snippet: labeling patterns of proteinogenic amino acids
+      notes: In a second organism, KT2440, the authors measured isotope patterns in
+        protein-derived amino acids. The evidence concerns biomass carbon and does
+        not establish the E. coli pathway for this organism.
+    predicate_id: RO:0002326
+  - subject: amino_acid_biosynthesis
+    predicate: part of
+    object: assimilating_organic_carbon
+    description: Glucose carbon enters biosynthetic pathways that produce amino acids.
+    evidence:
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: labeling of biomass amino acids
+      notes: The flux analysis combined measurements from amino acids, glycogen and
+        RNA. The measurements track the carbon source separately from energy production.
+    predicate_id: biolink:part_of
+  - subject: assimilating_organic_carbon
+    predicate: contributes to
+    object: chemoheterotrophic_trait
+    description: Carbon from the organic substrate is retained in biomass.
+    evidence:
+    - reference: DOI:10.1074/jbc.M115.687749
+      snippet: channeled into biomass formation
+      notes: The study estimates allocation from the biomass yield on glucose. Both
+        the energy source and the source of biomass carbon are needed to establish
+        the trait.
+    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.869925+00:00'
   curator: seed_from_metpo
@@ -378,4 +467,13 @@ curation_history:
   action: CONNECT_CAUSAL_GRAPH_COMPONENTS
   changes: 'Resolved issue #183 graph fragmentation (2 components to 1) with 1 public-source,
     verbatim-snippet-backed connector(s). No paid research service was called.'
+  llm_assisted: true
+- timestamp: '2026-12-17T07:09:57Z'
+  curator: codex
+  action: SEPARATE_SUGAR_CARBON_INCORPORATION_FROM_ROUTES_TO_ATP
+  changes: Keep the mapped definition and cite the bacterial primer. Replace the unsupported
+    bridge from isolated mannitol enzyme activity to whole-cell growth with linked
+    observations of sugar metabolism, energy conservation and carbon incorporation.
+    Identify Pgi as an example from the K-12 lineage and restrict the Pseudomonas
+    example to KT2440.
   llm_assisted: true

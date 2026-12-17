@@ -2,7 +2,7 @@ identifier: METPO:1000641
 label: chemotrophic
 definition: A trophic type in which an organism obtains energy from chemical oxidation
   of either inorganic or organic compounds.
-definition_source: DOI:10.1016/B978-012373944-5.00083-3
+definition_source: DOI:10.1038/s42003-025-08172-y
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -16,74 +16,108 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1016/B978-012373944-5.00083-3
-  snippet: chemical energy
-  notes: Encyclopedia chapter classifies chemotrophy by chemical energy sources.
 - reference: DOI:10.1016/j.bbabio.2008.09.008
   snippet: free energy of a redox reaction
-  notes: Review supports chemical redox reactions as energy sources for respiratory
-    energy conservation.
+  notes: The review explains conversion of redox energy to an ion gradient in respiration.
+    Several forms of coupling can accomplish this.
+- reference: DOI:10.1038/s42003-025-08172-y
+  snippet: chemical reactions for energy conservation
+  notes: The authors distinguish the energy source from the electron donor and the
+    carbon source for biosynthesis. They investigate an organism that does not rely
+    on the organic electron donor for most of its biomass carbon.
+- reference: DOI:10.1099/mic.0.001694
+  snippet: inorganic chemicals like iron or sulphur
+  notes: The overview describes inorganic energy sources as well as oxidation of glucose.
+    It does not imply that every oxidation state supplies usable energy.
 canonical_examples:
-- taxon_id: NCBITaxon:83333
-  taxon_label: Escherichia coli K-12
-  note: Strain-level chemoorganotrophic respiratory model paired to the reviewed AtpD
-    beta component of its F-type ATP synthase.
-  reference: DOI:10.7554/eLife.21598
+- taxon_id: NCBITaxon:562
+  taxon_label: Escherichia coli
+  reference: DOI:10.1016/j.ymben.2016.11.003
+  note: A flux study documents growth on glucose and xylose and estimates the contribution
+    of respiration to ATP supply. The paper prints BW21135. No strain correction or
+    equivalence to the structural specimen is assumed.
 causal_graphs:
 - graph_id: chemotrophic_chemical_redox_energy
-  title: Chemotrophic chemical redox energy conservation
-  description: DOI-backed graph linking reduced chemical substrates, inorganic and
-    organic donor examples, redox reactions, respiratory electron transfer, proton
-    motive force, and ATP.
+  title: How respiratory electron transfer supports chemotrophy
+  description: Respiration couples chemical oxidation to a proton gradient through
+    pumping or a redox loop. ATP synthase can use this gradient to conserve energy
+    as ATP.
   scope_status: MECHANISTIC
-  scope_notes: This graph represents respiratory chemotrophic energy conservation,
-    not every chemotrophic route; fermentation and substrate-level phosphorylation
-    are outside its scope. The E. coli K-12 AtpD example supports the shared F-type
-    ATP-synthase module and is one beta subunit, not the complete rotary complex.
+  scope_notes: The quinone example concerns an aerobic chain. A redox loop is a separate
+    possibility. Chemical energy can also be conserved through other routes. The graph
+    specifies the chemistry of ATP formation but leaves open the transport ratio and
+    the ATP yield per donor. The protein example identifies a subunit of the synthase.
+    The growth measurements and the reconstituted system are separate experiments.
   nodes:
   - node_id: chemotrophic_trait
     label: chemotrophic
     node_type: TRAIT
+    description: Conserving energy released by chemical oxidation. The example shows
+      respiratory coupling.
     grounding: METPO:1000641
-    description: Trophic type deriving energy from chemical oxidation.
   - node_id: reduced_chemical_substrate
     label: reduced chemical substrate
     node_type: CHEMICAL
-    description: Electron donor oxidized for metabolic energy.
-  - node_id: inorganic_compound
-    label: inorganic compound
-    node_type: CHEMICAL
-    description: Inorganic electron donor used by chemolithotrophs.
-  - node_id: organic_compound
-    label: organic compound
-    node_type: CHEMICAL
-    description: Organic electron donor used by chemoorganotrophs.
-    grounding: CHEBI:50860
-  - node_id: redox_reaction
-    label: redox reaction
-    node_type: MOLECULAR_FUNCTION
-    description: Oxidation-reduction reaction releasing usable free energy.
-    grounding: GO:0016491
+    description: A compound that can donate electrons in a reaction that supplies
+      energy.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The role depends on the available acceptor and the chemical state
+      of each partner. The example spans organic and inorganic donors.
   - node_id: respiratory_chain
-    label: respiratory chain
+    label: respiratory electron transport chain
     node_type: PATHWAY
-    description: Membrane electron-transfer system conserving redox energy.
+    description: A series of electron transfers from a donor to a terminal acceptor.
     grounding: GO:0022904
-  - node_id: terminal_electron_acceptor
-    label: terminal electron acceptor
+  - node_id: molecular_oxygen
+    label: dioxygen
     node_type: CHEMICAL
-    description: Oxidized acceptor receiving electrons during respiration.
-    grounding: METPO:1007504
+    description: The terminal acceptor in the aerobic example. Other chains can operate
+      with different acceptors.
+    grounding: CHEBI:15379
+  - node_id: quinone_quinol_cycling
+    label: respiratory quinone and quinol cycling
+    node_type: BIOLOGICAL_PROCESS
+    description: An electron carrier undergoes reduction and reoxidation between enzymes
+      in the membrane.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This step includes reduction and reoxidation of the carrier in
+      a respiratory membrane. An activity describing either partner alone would omit
+      the cycle.
+  - node_id: proton_pumping
+    label: energy coupled proton transmembrane transport, against electrochemical
+      gradient
+    node_type: BIOLOGICAL_PROCESS
+    description: Some respiratory complexes use electron transfer to move protons
+      against their electrochemical gradient.
+    grounding: GO:0015988
+  - node_id: redox_loop
+    label: respiratory redox loop
+    node_type: BIOLOGICAL_PROCESS
+    description: Donor and acceptor reactions separated across a membrane can contribute
+      to a gradient without a proton pump.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The paired reactions on opposite membrane faces distinguish this
+      mode from proton pumping and from electron transfer alone.
+  - node_id: net_proton_transfer
+    label: net proton displacement across a membrane
+    node_type: BIOLOGICAL_PROCESS
+    description: In a redox loop, reactions on opposite sides of the membrane give
+      a net separation of charge.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The net effect of the loop can arise through local uptake and
+      release on opposite faces. The label avoids assigning translocation by a single
+      transporter.
   - node_id: proton_motive_force
     label: proton motive force
     node_type: STATE
-    description: Electrochemical ion gradient generated by electron transport.
+    description: A proton concentration difference and a membrane potential together
+      provide energy for proton return.
     grounding: METPO:1007500
   - node_id: atp_synthase
-    label: ATP synthase
+    label: proton-transporting ATP synthase complex
     node_type: GENE_OR_PROTEIN
-    description: Membrane enzyme complex using proton motive force to synthesize ATP.
-    grounding: GO:0045259
+    description: The membrane sector and the catalytic head couple proton flow to
+      ATP formation. The example identifies one beta subunit.
     protein_examples:
     - uniprot_id: UniProtKB:P0ABB4
       protein_label: ATP synthase subunit beta
@@ -91,170 +125,226 @@ causal_graphs:
       taxon_id: NCBITaxon:83333
       taxon_label: Escherichia coli K-12
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 156
+      retrieved_on: '2026-12-12'
+      entry_version: 157
       sequence_version: 2
-      role: Beta component of the F1 catalytic head of the E. coli F1Fo ATP synthase;
-        this accession is not presented as the complete rotary complex.
+      role: The beta chain contributes to the catalytic sites of the F1 head. This
+        is a reference sequence for one subunit. The structural study used a modified
+        complex and a tagged beta chain.
       evidence:
       - reference: DOI:10.7554/eLife.21598
-        snippet: the potential energy of the proton motive force into rotation of
-          the central stalk that drives conformational changes in the F1 catalytic
-          sites
-        notes: The primary cryo-EM study resolves the E. coli F1Fo complex and its
-          beta-containing catalytic head; UniProtKB P0ABB4 verifies the reviewed AtpD
-          component and K-12 taxon.
-  - node_id: atp
-    label: ATP
+        snippet: active site at the interface of subunits α and β
+        notes: Sobti and colleagues describe the catalytic interfaces in the F1 motor.
+          Figure 1 identifies beta in the assembled complex. The structural specimens
+          differ from the unmodified reference protein.
+    grounding: GO:0045259
+  - node_id: proton_motive_force_driven_atp_synthesis
+    label: proton motive force-driven ATP synthesis
+    node_type: BIOLOGICAL_PROCESS
+    description: The enzyme couples proton flow to formation of ATP from ADP and phosphate.
+      The formal reaction for the selected ionic species consumes one hydron and yields
+      one water molecule. This excludes protons transported across the membrane from
+      the chemical balance.
+    grounding: GO:0015986
+  - node_id: adp
+    label: ADP(3-)
     node_type: CHEMICAL
+    description: The nucleotide that accepts the phosphate group.
+    grounding: CHEBI:456216
+  - node_id: phosphate
+    label: hydrogenphosphate
+    node_type: CHEMICAL
+    description: The selected species of inorganic phosphate for the formal chemical
+      balance.
+    grounding: CHEBI:43474
+  - node_id: hydron
+    label: hydron
+    node_type: CHEMICAL
+    description: A proton from solution consumed in the formal reaction.
+    grounding: CHEBI:15378
+  - node_id: atp
+    label: ATP(4-)
+    node_type: CHEMICAL
+    description: The nucleotide product in the selected charge convention.
     grounding: CHEBI:30616
-    description: Energy carrier produced by chemotrophic metabolism.
-  - node_id: quinone_quinol_cycling
-    label: quinone/quinol cycling
-    node_type: BIOLOGICAL_PROCESS
-    description: Membrane quinone reduction/oxidation cycle that translocates protons.
-  - node_id: redox_loop
-    label: redox loop
-    node_type: BIOLOGICAL_PROCESS
-    description: Electron-transfer arrangement coupling electron flow to net transmembrane
-      proton transfer without active pumping.
-  - node_id: proton_pumping
-    label: proton pumping
-    node_type: BIOLOGICAL_PROCESS
-    description: Active vectorial translocation of protons across the coupling membrane
-      by electron-transport complexes.
-  - node_id: net_proton_transfer
-    label: net proton transfer across membrane
-    node_type: BIOLOGICAL_PROCESS
-    description: Net movement of protons across the coupling membrane that establishes
-      the electrochemical gradient.
+  - node_id: water
+    label: water
+    node_type: CHEMICAL
+    description: Water released upon ATP formation.
+    grounding: CHEBI:15377
   edges:
-  - subject: chemotrophic_trait
-    predicate: has energy source
+  - subject: respiratory_chain
+    predicate: has input
     object: reduced_chemical_substrate
-    description: Chemotrophy uses chemical substrates as energy sources.
+    description: Oxidation supplies electrons to the respiratory chain, sometimes
+      through intermediate carriers.
     evidence:
-    - reference: DOI:10.1016/B978-012373944-5.00083-3
-      snippet: chemical energy
-      notes: Supports chemical energy as the defining chemotrophic energy source.
-    predicate_id: METPO:2007807
-  - subject: inorganic_compound
-    predicate: example of
-    object: reduced_chemical_substrate
-    description: Inorganic substrates are chemical energy sources in lithotrophy.
+    - reference: DOI:10.1038/s42003-025-08172-y
+      snippet: organic electron source
+      notes: N47 illustrates an organic donor. The respiratory chain can receive electrons
+        after several steps of catabolism.
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: The reducing power liberated
+      notes: The glucose example traces reducing equivalents to membrane complexes.
+        The initial substrate need not bind a membrane protein.
+    predicate_id: RO:0002233
+  - subject: respiratory_chain
+    predicate: has input
+    object: molecular_oxygen
+    description: In the aerobic example oxygen accepts the electrons at the end of
+      the chain.
     evidence:
-    - reference: DOI:10.1016/B978-0-12-378630-2.00219-X
-      snippet: oxidize inorganic atoms or molecules
-      notes: Supports inorganic chemical substrates in chemolithotrophic metabolism.
-    predicate_id: rdfs:subClassOf
-  - subject: organic_compound
-    predicate: example of
-    object: reduced_chemical_substrate
-    description: Organic substrates are chemical energy sources in organotrophy.
-    evidence:
-    - reference: DOI:10.1016/B978-012373944-5.00083-3
-      snippet: reduced organic compound
-      notes: Supports reduced organic compounds as chemical energy substrates.
-    predicate_id: rdfs:subClassOf
-  - subject: reduced_chemical_substrate
-    predicate: oxidized by
-    object: redox_reaction
-    description: Chemical energy is released through oxidation-reduction chemistry.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: free energy of a redox reaction
-      notes: Supports redox reactions as the energy source for chemiosmotic conservation.
-  - subject: redox_reaction
-    predicate: feeds electrons into
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: Oxygen is thereby the terminal electron acceptor
+      notes: The overview specifies the acceptor in this example. Chemotrophy also
+        occurs without oxygen.
+    predicate_id: RO:0002233
+  - subject: quinone_quinol_cycling
+    predicate: part of
     object: respiratory_chain
-    description: Redox reactions can feed electrons into membrane respiratory chains.
+    description: A mobile carrier connects donor oxidation to a terminal oxidase in
+      the reconstructed chain.
     evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: membrane-bound electron transport chain
-      notes: Supports membrane electron transport in respiratory energy conservation.
-    predicate_id: METPO:2007402
-  - subject: respiratory_chain
-    predicate: transfers electrons to
-    object: terminal_electron_acceptor
-    description: Respiratory chains transfer electrons to terminal acceptors.
+    - reference: DOI:10.1021/acssynbio.4c00487
+      snippet: Q8 reduction
+      notes: Figure 1 describes reduction of the carrier and reoxidation by the oxidase.
+        Some other respiratory systems lack this particular carrier.
+    predicate_id: biolink:part_of
+  - subject: quinone_quinol_cycling
+    predicate: contributes to
+    object: proton_pumping
+    description: Oxidation of the reduced carrier supplies energy to a respiratory
+      proton pump.
     evidence:
-    - reference: DOI:10.1128/mmbr.61.4.533-616.1997
-      snippet: terminal electron acceptor
-      notes: Supports terminal electron acceptors in respiratory metabolism.
-    predicate_id: METPO:2007403
-  - subject: respiratory_chain
-    predicate: generates
-    object: proton_motive_force
-    description: Respiratory electron transfer generates an ion gradient.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: generation of an electrochemical ion gradient
-      notes: Supports ion-gradient formation by electron transport.
-    predicate_id: biolink:produces
-  - subject: proton_motive_force
-    predicate: drives production of
-    object: atp
-    description: Proton motive force drives ATP synthesis.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: drives ATP synthesis
-      notes: Supports ATP synthesis from chemotrophic respiratory energy conservation.
-    predicate_id: biolink:produces
-  - subject: proton_motive_force
-    predicate: used by
-    object: atp_synthase
-    description: F-type ATP synthase converts proton-motive-force energy into rotary
-      catalysis.
-    evidence:
-    - reference: DOI:10.7554/eLife.21598
-      snippet: the potential energy of the proton motive force into rotation of the
-        central stalk
-      notes: The E. coli F1Fo structural study directly supports proton-motive-force-driven
-        rotation of the ATP synthase represented by this node.
-  - subject: atp_synthase
-    predicate: produces
-    object: atp
-    description: ATP synthase couples ion flow to phosphorylation of ADP.
-    evidence:
-    - reference: DOI:10.7554/eLife.21598
-      snippet: couples ion flow across membranes with the addition of inorganic phosphate
-        to ADP thereby generating ATP
-      notes: The E. coli F1Fo study supports ATP as the catalytic product of the multisubunit
-        ATP synthase; P0ABB4 represents only its beta component.
-    predicate_id: biolink:produces
-  - subject: proton_motive_force
-    predicate: can be built by
-    object: quinone_quinol_cycling
-    description: Proton motive force can be generated by quinone/quinol cycling.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      notes: The proton motive force (pmf) can be built up by different mechanisms
-        like proton pumping, quinone/quinol cycling or by a redox loop.
+    - reference: DOI:10.1021/acssynbio.4c00487
+      snippet: reoxidation of Q8H2 and simultaneous proton translocation
+      notes: In the reconstructed system the oxidase couples these events. Reduction
+        of quinone alone does not establish transmembrane pumping.
+    predicate_id: RO:0002326
   - subject: proton_pumping
-    predicate: contributes to generation of
+    predicate: contributes to
     object: proton_motive_force
-    description: Active proton pumping contributes to building the proton motive force.
+    description: Uphill proton movement builds the electrochemical gradient.
+    evidence:
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: pump protons outside the membrane
+      notes: The description relates outward proton pumping to the gradient across
+        the bacterial membrane.
+    predicate_id: RO:0002326
+  - subject: redox_loop
+    predicate: part of
+    object: respiratory_chain
+    description: A redox loop is an alternative mode of respiratory coupling.
     evidence:
     - reference: DOI:10.1016/j.bbabio.2008.09.008
-      notes: The proton motive force (pmf) can be built up by different mechanisms
-        like proton pumping, quinone/quinol cycling or by a redox loop.
+      snippet: a redox loop
+      notes: The review distinguishes redox loops from direct proton pumping. These
+        branches need not occur together.
+    predicate_id: biolink:part_of
   - subject: redox_loop
-    predicate: contributes to generation of
-    object: proton_motive_force
-    description: A redox loop contributes to building the proton motive force.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      notes: The proton motive force (pmf) can be built up by different mechanisms
-        like proton pumping, quinone/quinol cycling or by a redox loop.
-  - subject: redox_loop
-    predicate: couples electron transport to
+    predicate: contributes to
     object: net_proton_transfer
-    description: A redox loop couples electron transport to net proton transfer across
-      the membrane without proton pumping.
+    description: Reactions on opposite sides of the membrane separate charge.
     evidence:
     - reference: DOI:10.1016/j.bbabio.2008.09.008
-      notes: The latter couples electron transport to a net proton transfer across
-        the membrane without proton pumping.
+      snippet: net proton transfer across the membrane
+      notes: The abstract explains how a loop can have this effect without active
+        pumping by the individual reactions.
+    predicate_id: RO:0002326
+  - subject: net_proton_transfer
+    predicate: contributes to
+    object: proton_motive_force
+    description: The charge separation contributes to the driving force for proton
+      return.
+    evidence:
+    - reference: DOI:10.1016/j.bbabio.2008.09.008
+      snippet: charge separation is achieved
+      notes: The review describes differently oriented catalytic sites. The net effect
+        depends on the organization of the entire loop.
+    predicate_id: RO:0002326
+  - subject: proton_motive_force
+    predicate: contributes to
+    object: proton_motive_force_driven_atp_synthesis
+    description: The electrochemical gradient supplies energy as protons return across
+      the membrane.
+    evidence:
+    - reference: DOI:10.1038/s41598-019-38564-0
+      snippet: energizes the rotary mechanism
+      notes: The paper distinguishes synthesis driven by a gradient from the reverse
+        reaction, in which ATP hydrolysis powers proton movement.
+    predicate_id: RO:0002326
+  - subject: atp_synthase
+    predicate: enables
+    object: proton_motive_force_driven_atp_synthesis
+    description: The assembled synthase couples the return of protons to ATP formation.
+    evidence:
+    - reference: DOI:10.1021/acssynbio.4c00487
+      snippet: pmf is used by F1FO-ATP synthase
+      notes: The Figure 1 legend describes the coupled reaction in a reconstructed
+        system. The ATP signal is a functional measurement.
+    predicate_id: RO:0002327
+  - subject: proton_motive_force_driven_atp_synthesis
+    predicate: has input
+    object: adp
+    description: ATP synthase uses ADP as a substrate.
+    evidence:
+    - reference: DOI:10.1038/s41598-019-38564-0
+      snippet: ATP formation from ADP
+      notes: The paper describes the overall chemistry and measures synthesis in bacterial
+        membranes. ADP(3-) is the species chosen for formal balance.
+    predicate_id: RO:0002233
+  - subject: proton_motive_force_driven_atp_synthesis
+    predicate: has input
+    object: phosphate
+    description: Inorganic phosphate supplies the phosphate incorporated into ATP.
+    evidence:
+    - reference: DOI:10.1038/s41598-019-38564-0
+      snippet: total phosphate
+      notes: The authors report the total concentration. Hydrogenphosphate is the
+        ionic species used here to represent the reaction.
+    predicate_id: RO:0002233
+  - subject: proton_motive_force_driven_atp_synthesis
+    predicate: has input
+    object: hydron
+    description: The formal reaction consumes one proton with ADP and hydrogenphosphate.
+    evidence:
+    - reference: DOI:10.1038/s41598-019-38564-0
+      snippet: proton from solution
+      notes: The authors distinguish the chemical uptake of a proton during ATP formation.
+        The transport ratio across the membrane is a separate question.
+    predicate_id: RO:0002233
+  - subject: proton_motive_force_driven_atp_synthesis
+    predicate: has output
+    object: atp
+    description: The reaction produces ATP.
+    evidence:
+    - reference: DOI:10.1021/acssynbio.4c00487
+      snippet: steady state ATP synthesis was measured
+      notes: Results accompanying Figure 1B report ATP production in the coupled system.
+        The selected charge state expresses a chemical convention.
+    predicate_id: RO:0002234
+  - subject: proton_motive_force_driven_atp_synthesis
+    predicate: has output
+    object: water
+    description: Condensation also releases a molecule of water.
+    evidence:
+    - reference: DOI:10.1038/s41598-019-38564-0
+      snippet: a water molecule is formed
+      notes: The discussion of the assay explains the water product and the proton
+        consumed in forming it.
+    predicate_id: RO:0002234
+  - subject: proton_motive_force_driven_atp_synthesis
+    predicate: contributes to
+    object: chemotrophic_trait
+    description: Respiratory ATP synthesis conserves some of the energy released by
+      chemical oxidation.
+    evidence:
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: the majority of ATP was produced via oxidative phosphorylation
+      notes: The estimate applies to aerobic growth on the two sugars. It depends
+        on an assumed coupling yield. The same analysis distinguishes substrate-level
+        phosphorylation.
+    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.872607+00:00'
   curator: seed_from_metpo
@@ -347,4 +437,12 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P0ABB4 (155 -> 156 on atp_synthase).'
+  llm_assisted: true
+- timestamp: '2026-12-17T07:09:54Z'
+  curator: codex
+  action: DISTINGUISH_RESPIRATORY_COUPLING_ROUTES_IN_CHEMOTROPHY
+  changes: Keep the mapped definition and cite a source that distinguishes energy,
+    electron and carbon sources. Trace proton pumping and a redox loop separately.
+    Account for the chemical participants in ATP formation and distinguish the structural
+    beta chain from its reference sequence.
   llm_assisted: true

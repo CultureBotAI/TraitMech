@@ -2,7 +2,7 @@ identifier: METPO:1000664
 label: organoheterotrophic
 definition: A trophic type characterized by the use of organic compounds as both electron
   donors and primary carbon sources for energy generation and biosynthesis.
-definition_source: DOI:10.1016/B978-012373944-5.00083-3
+definition_source: DOI:10.1038/s42003-025-08172-y
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,242 +14,335 @@ synonyms:
   source: metpo.owl
 created_by: Anthea Guo
 evidence:
-- reference: DOI:10.1016/B978-012373944-5.00083-3
-  snippet: organic compounds as the primary sources of carbon and energy
-  notes: Encyclopedia chapter supports organic compounds as carbon and energy sources
-    in heterotrophy.
 - reference: DOI:10.1016/j.bbabio.2008.09.008
   snippet: free energy of a redox reaction
-  notes: Review supports energy conservation from electron donor oxidation through
-    respiratory chains.
+  notes: In the respiratory example, electron transfer supplies energy for an ion
+    gradient. This observation concerns the energy source.
+- reference: DOI:10.1038/s42003-025-08172-y
+  snippet: organic substrates as electron source
+  notes: The introduction defines the organic electron donor separately from the organic
+    source of biomass carbon. In the example below, glucose serves both roles.
+- reference: DOI:10.1099/mic.0.001694
+  snippet: energy and carbon from the same source
+  notes: The primer names E. coli and B. subtilis as bacterial examples and explains
+    how E. coli oxidizes glucose.
 canonical_examples:
 - taxon_id: NCBITaxon:562
   taxon_label: Escherichia coli
-  note: organoheterotroph
-  reference: PMID:31778652
-- taxon_id: NCBITaxon:83333
-  taxon_label: Escherichia coli K-12
-  note: Strain-level organoheterotrophic model paired to the reviewed AtpD beta component
-    of its F-type ATP synthase.
-  reference: DOI:10.7554/eLife.21598
+  reference: DOI:10.1016/j.ymben.2016.11.003
+  note: The authors measured sugar carbon in biomass and estimated production of reduced
+    cofactors in the same study. They print BW21135. The amino acid study in MG1655
+    and the K-12 protein record provide independent evidence.
 causal_graphs:
 - graph_id: organoheterotrophic_organic_donor_carbon
-  title: Organoheterotrophic organic donor and carbon use
-  description: DOI-backed graph linking organic compounds as electron donors and carbon
-    sources to central metabolism, respiratory energy conservation, ATP, and biomass.
+  title: How glucose supplies both electrons and biomass carbon
+  description: In a respiratory example, glucose oxidation reduces electron carriers
+    and supports a proton gradient. Glycolysis and the pentose phosphate pathway also
+    supply carbon skeletons for amino acid synthesis.
   scope_status: MECHANISTIC
-  scope_notes: This graph models the respiratory branch of organoheterotrophy. The
-    E. coli K-12 AtpD example is one component of F-type ATP synthase and does not
-    denote the full rotary complex or every organoheterotrophic route.
+  scope_notes: Both branches matter. An organic electron donor need not supply the
+    main source of carbon. An isotope pattern in biomass alone does not identify the
+    electron donor. The example describes respiration without requiring all organoheterotrophs
+    to conserve energy in this way. The isomerase is one branch of sugar metabolism
+    and the formal reaction gives one direction of a reversible step.
   nodes:
   - node_id: organoheterotrophic_trait
     label: organoheterotrophic
     node_type: TRAIT
+    description: Organic substrates donate electrons and supply the main source of
+      carbon for biosynthesis.
     grounding: METPO:1000664
-    description: Trophic type using organic compounds for electrons and carbon.
-  - node_id: organic_compound
-    label: organic compound
+  - node_id: d_glucose
+    label: D-glucose
     node_type: CHEMICAL
-    description: Reduced organic molecule serving as electron donor and carbon source.
-    grounding: CHEBI:50860
-  - node_id: central_carbon_metabolism
-    label: central carbon metabolism
-    node_type: PATHWAY
-    description: Core metabolic routes that oxidize and assimilate organic carbon.
-  - node_id: respiratory_chain
-    label: respiratory chain
-    node_type: PATHWAY
-    description: Electron-transfer system conserving redox energy.
-    grounding: GO:0022904
-  - node_id: carbon_dioxide
-    label: carbon dioxide
-    node_type: CHEMICAL
-    grounding: CHEBI:16526
-    description: Oxidized carbon product of organic substrate dissimilation.
-  - node_id: atp
-    label: ATP
-    node_type: CHEMICAL
-    grounding: CHEBI:30616
-    description: Energy carrier produced during metabolism.
-  - node_id: biomass
-    label: biomass
-    node_type: CHEMICAL
-    description: Cell material built from organic carbon.
-    grounding: METPO:1007501
-  - node_id: glycolysis
-    label: glycolysis (Embden-Meyerhof pathway)
-    node_type: PATHWAY
-    description: Pathway oxidizing sugars to pyruvate, central to organic carbon catabolism.
-  - node_id: tca_cycle
-    label: tricarboxylic acid cycle
-    node_type: PATHWAY
-    description: Cyclic pathway for oxidative catabolism of organic substrates yielding
-      reducing equivalents and CO2.
-    grounding: GO:0006099
-  - node_id: oxidative_phosphorylation
-    label: oxidative phosphorylation
-    node_type: PATHWAY
-    description: ATP synthesis driven by electron transfer through respiratory complexes.
-    grounding: GO:0006119
-  - node_id: nadh_dehydrogenase_complex_i
-    label: NADH dehydrogenase (complex I)
+    description: Glucose serves as the organic carbon source in this example.
+    grounding: CHEBI:17634
+  - node_id: glucose_metabolism
+    label: glucose metabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: The cell processes glucose through a set of linked reactions.
+    grounding: GO:0006006
+  - node_id: glucose_phosphate_isomerase
+    label: glucose-6-phosphate isomerase
     node_type: GENE_OR_PROTEIN
-    description: Respiratory complex I oxidizing NADH and pumping protons.
-    grounding: GO:0030964
-  - node_id: cytochrome_bc1_complex
-    label: cytochrome bc1 complex (complex III)
-    node_type: GENE_OR_PROTEIN
-    description: Respiratory complex III transferring electrons from quinol to cytochrome
-      c.
-    grounding: GO:0045275
-  - node_id: atp_synthase
-    label: ATP synthase
-    node_type: GENE_OR_PROTEIN
-    grounding: GO:0045259
-    description: F-type rotary complex producing ATP during oxidative phosphorylation.
+    description: An enzyme of the conventional phosphoglucose isomerase family. The
+      example is the K-12 pgi product.
     protein_examples:
-    - uniprot_id: UniProtKB:P0ABB4
-      protein_label: ATP synthase subunit beta
-      gene_symbol: atpD
+    - uniprot_id: UniProtKB:P0A6T1
+      protein_label: Glucose-6-phosphate isomerase
+      gene_symbol: pgi
       taxon_id: NCBITaxon:83333
       taxon_label: Escherichia coli K-12
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 156
-      sequence_version: 2
-      role: Beta component of the E. coli F1 catalytic head; this accession is not
-        presented as the complete F1Fo complex.
+      retrieved_on: '2026-12-16'
+      entry_version: 146
+      sequence_version: 1
+      role: The K-12 reference encodes the isomerase at the branch between glycolysis
+        and the oxidative pentose phosphate pathway. The gene and EC number match
+        the description in the MG1655 study.
       evidence:
-      - reference: DOI:10.7554/eLife.21598
-        snippet: proton motive force drives rotation and conformational changes in
-          the F1 catalytic sites
-        notes: The primary cryo-EM study resolves the E. coli F1Fo complex and its
-          beta-containing catalytic head; UniProt verifies the reviewed K-12 AtpD
-          entry.
+      - reference: DOI:10.3389/fmicb.2022.840167
+        snippet: phosphoglucose isomerase (Pgi) [EC:5.3.1.9]
+        notes: The authors distinguish the pgi product from glucose-6-phosphate dehydrogenase.
+          They identify MG1655 as the reference strain. This example does not identify
+          the alleles in a separate flux study.
+    grounding: InterPro:IPR001672
+  - node_id: glucose_phosphate_isomerase_activity
+    label: glucose-6-phosphate isomerase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Interconversion of two hexose phosphates. This graph follows the
+      glycolytic direction of RHEA:11816.
+    grounding: GO:0004347
+  - node_id: alpha_glucose_6_phosphate
+    label: alpha-D-glucose 6-phosphate(2-)
+    node_type: CHEMICAL
+    description: The glucose phosphate species on the input side of the reference
+      isomerization.
+    grounding: CHEBI:58225
+  - node_id: beta_fructose_6_phosphate
+    label: beta-D-fructofuranose 6-phosphate(2-)
+    node_type: CHEMICAL
+    description: The fructose phosphate species on the output side. It has the same
+      elemental composition and charge as the input.
+    grounding: CHEBI:57634
+  - node_id: glycolysis
+    label: glycolytic process
+    node_type: PATHWAY
+    description: Glycolysis supplies carbon skeletons and pyruvate in the illustrated
+      route.
+    grounding: GO:0006096
+  - node_id: pentose_phosphate_pathway
+    label: pentose-phosphate shunt
+    node_type: PATHWAY
+    description: Another route for processing glucose phosphate and supplying precursors.
+    grounding: GO:0006098
+  - node_id: tca_cycle
+    label: tricarboxylic acid cycle
+    node_type: PATHWAY
+    description: Oxidation of acetyl groups supplies additional reducing equivalents
+      in the aerobic example.
+    grounding: GO:0006099
+  - node_id: reducing_equivalents_from_sugar
+    label: reducing equivalents from sugar oxidation
+    node_type: STATE
+    description: Reduction of carrier molecules during catabolism makes electrons
+      available to respiratory enzymes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This state groups reducing equivalents carried in more than one
+      chemical form. No single carrier is intended.
+  - node_id: respiratory_chain
+    label: respiratory electron transport chain
+    node_type: PATHWAY
+    description: Respiratory enzymes transfer electrons from reduced carriers to an
+      acceptor.
+    grounding: GO:0022904
+  - node_id: proton_motive_force
+    label: proton motive force
+    node_type: STATE
+    description: A proton concentration difference and a membrane potential together
+      provide energy for proton return.
+    grounding: METPO:1007500
+  - node_id: amino_acid_biosynthesis
+    label: amino acid biosynthetic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Cells use carbon skeletons from central metabolism to synthesize
+      amino acids.
+    grounding: GO:0008652
+  - node_id: assimilating_organic_carbon
+    label: incorporation of organic carbon into cell material
+    node_type: BIOLOGICAL_PROCESS
+    description: Carbon from an organic substrate becomes part of cellular molecules.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The source of carbon is part of this step. A general biosynthesis
+      term would omit the distinction from incorporation of fixed inorganic carbon.
+  - node_id: biomass
+    label: microbial biomass
+    node_type: CHEMICAL
+    description: Cell material that includes protein and other macromolecules.
+    grounding: METPO:1007501
   edges:
-  - subject: organoheterotrophic_trait
-    predicate: has electron donor
-    object: organic_compound
-    description: Organic compounds serve as the electron donors for organoheterotrophy.
+  - subject: glucose_metabolism
+    predicate: has input
+    object: d_glucose
+    description: The E. coli examples use glucose as a source of carbon.
     evidence:
-    - reference: DOI:10.1021/acsomega.3c02205
-      snippet: organic molecules ... electron source
-      notes: Supports organic molecules as electron sources in organoheterotrophic
-        categories.
-    predicate_id: METPO:2007701
-  - subject: organoheterotrophic_trait
-    predicate: has carbon source
-    object: organic_compound
-    description: Heterotrophy uses organic compounds as carbon sources.
+    - reference: DOI:10.3389/fmicb.2022.840167
+      snippet: (glucose) as the carbon source
+      notes: The authors identify both the carbon source and strain. The comparison
+        includes amino acids derived from different pathways.
+    predicate_id: RO:0002233
+  - subject: glucose_phosphate_isomerase
+    predicate: enables
+    object: glucose_phosphate_isomerase_activity
+    description: Pgi catalyzes the interconversion of glucose and fructose phosphates.
     evidence:
-    - reference: DOI:10.1016/B978-012373944-5.00083-3
-      snippet: organic compounds as the primary sources of carbon
-      notes: Supports organic compounds as the carbon source for heterotrophic growth.
-    predicate_id: METPO:2007806
-  - subject: organic_compound
-    predicate: metabolized by
-    object: central_carbon_metabolism
-    description: Organic compounds enter central metabolism for catabolism and biosynthesis.
+    - reference: DOI:10.1186/1475-2859-11-87
+      snippet: pgi gene encodes phosphoglucose isomerase
+      notes: The authors identify the enzyme that occupies the branch between glycolysis
+        and the oxidative pentose phosphate pathway.
+    predicate_id: RO:0002327
+  - subject: glucose_phosphate_isomerase_activity
+    predicate: has input
+    object: alpha_glucose_6_phosphate
+    description: In the glycolytic direction, the isomerase takes glucose 6-phosphate.
     evidence:
-    - reference: DOI:10.1016/B978-012373944-5.00083-3
-      snippet: catabolism
-      notes: Supports breakdown of nutrients to provide energy and biosynthetic precursors.
-  - subject: central_carbon_metabolism
-    predicate: feeds electrons into
-    object: respiratory_chain
-    description: Oxidation of organic substrates supplies reducing equivalents to
-      respiratory chains.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: electron transfer process
-      notes: Supports respiratory energy conservation through electron transfer.
-    predicate_id: METPO:2007402
-  - subject: central_carbon_metabolism
-    predicate: oxidizes carbon to
-    object: carbon_dioxide
-    description: Organic substrate oxidation can release CO2.
-    evidence:
-    - reference: DOI:10.1016/B978-012373944-5.00083-3
-      snippet: dissimilation
-      notes: Supports oxidation of nutrients to provide energy for biosynthesis and
-        maintenance.
-  - subject: respiratory_chain
+    - reference: DOI:10.1186/1475-2859-11-87
+      snippet: isomerase converting glucose-6-phosphate
+      notes: The discussion names the substrate. The reference reaction supplies the
+        specific anomer and the ChEBI entry supplies the charge.
+    predicate_id: RO:0002233
+  - subject: glucose_phosphate_isomerase_activity
     predicate: has output
-    object: atp
-    description: Respiratory electron transfer conserves energy as ATP.
+    object: beta_fructose_6_phosphate
+    description: Isomerization produces fructose 6-phosphate.
     evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: drives ATP synthesis
-      notes: Supports ATP synthesis from respiratory energy conservation.
+    - reference: DOI:10.1186/1475-2859-11-87
+      snippet: to fructose-6-phosphate
+      notes: The correctly spelled reaction in the discussion supplies the product
+        name. The selected anomer comes from the reference reaction.
     predicate_id: RO:0002234
-  - subject: organic_compound
-    predicate: assimilated into
-    object: biomass
-    description: Organic carbon supplies building blocks for biomass.
+  - subject: glucose_phosphate_isomerase_activity
+    predicate: part of
+    object: glycolysis
+    description: The isomerase supports one route through glycolysis.
     evidence:
-    - reference: DOI:10.1016/B978-012373944-5.00083-3
-      snippet: incorporation of a compound into biomass
-      notes: Supports assimilation of organic nutrients into new cell material.
+    - reference: DOI:10.1186/1475-2859-11-87
+      snippet: branch point between glycolysis
+      notes: The article relates changes in this step to redistribution of carbon
+        flux. The enzyme is not the only way for glucose carbon to reach downstream
+        products.
+    predicate_id: biolink:part_of
   - subject: glycolysis
-    predicate: enables
-    object: central_carbon_metabolism
-    description: A complete glycolytic (Embden-Meyerhof) pathway enables catabolism
-      of organic carbon substrates.
+    predicate: part of
+    object: glucose_metabolism
+    description: The glycolytic route converts glucose to pyruvate through intermediates.
     evidence:
-    - reference: DOI:10.1128/spectrum.04110-22
-      notes: Genome annotation identifies a complete glycolysis (Embden-Meyerhof)
-        pathway; standard route for organic carbon catabolism.
-    predicate_id: RO:0002327
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: Glycolysis converts glucose to pyruvate
+      notes: The overview follows glucose oxidation in E. coli. It distinguishes different
+        glycolytic routes.
+    predicate_id: biolink:part_of
+  - subject: pentose_phosphate_pathway
+    predicate: part of
+    object: glucose_metabolism
+    description: Glucose phosphate can also enter the pentose phosphate pathway.
+    evidence:
+    - reference: DOI:10.1186/1475-2859-11-87
+      snippet: fluxes for the pentose phosphate pathway
+      notes: The study compares estimated fluxes at the branch point. A route can
+        carry a different share of the flux without disappearing.
+    predicate_id: biolink:part_of
+  - subject: glycolysis
+    predicate: contributes to
+    object: reducing_equivalents_from_sugar
+    description: Some of the electrons released during glycolysis are transferred
+      to NAD⁺.
+    evidence:
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: two NADH molecules per glucose
+      notes: This yield describes the Embden–Meyerhof–Parnas pathway. It is not assigned
+        to every route of sugar oxidation.
+    predicate_id: RO:0002326
   - subject: tca_cycle
-    predicate: enables
-    object: central_carbon_metabolism
-    description: A complete TCA cycle enables oxidative catabolism of organic substrates
-      within central metabolism.
-    evidence:
-    - reference: DOI:10.1128/spectrum.04110-22
-      notes: A complete tricarboxylic acid (TCA) cycle is present, indicating capacity
-        for oxidative catabolism of organic substrates.
-    predicate_id: RO:0002327
-  - subject: nadh_dehydrogenase_complex_i
     predicate: contributes to
-    object: oxidative_phosphorylation
-    description: NADH dehydrogenase (complex I) feeds electrons into the respiratory
-      chain for oxidative phosphorylation.
+    object: reducing_equivalents_from_sugar
+    description: Further oxidation in the cycle supplies additional reducing equivalents.
     evidence:
-    - reference: DOI:10.1128/spectrum.04110-22
-      notes: A complete oxidative phosphorylation pathway is encoded, including NADH
-        dehydrogenase (nuoABCDEFGHIJKLMN).
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: glycolysis (~50% contribution) and the TCA cycle
+      notes: The estimate comes from a model of aerobic growth on glucose or xylose.
+        The relative contributions can vary.
     predicate_id: RO:0002326
-  - subject: cytochrome_bc1_complex
+  - subject: reducing_equivalents_from_sugar
     predicate: contributes to
-    object: oxidative_phosphorylation
-    description: The cytochrome bc1 complex transfers electrons in the respiratory
-      chain supporting oxidative phosphorylation.
+    object: respiratory_chain
+    description: Respiratory enzymes transfer electrons from reduced carriers to the
+      chain.
     evidence:
-    - reference: DOI:10.1128/spectrum.04110-22
-      notes: A complete oxidative phosphorylation pathway is encoded, including cytochrome
-        bc1 (petABC).
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: electrons are transferred from NADH
+      notes: The review describes an example of transfer from NADH through membrane
+        complexes. Several electron entry points are possible.
     predicate_id: RO:0002326
-  - subject: oxidative_phosphorylation
-    predicate: has output
-    object: atp
-    description: Oxidative phosphorylation conserves respiratory energy as ATP.
+  - subject: respiratory_chain
+    predicate: contributes to
+    object: proton_motive_force
+    description: Energy released along the chain can support a gradient across the
+      membrane.
     evidence:
-    - reference: DOI:10.1128/spectrum.04110-22
-      notes: A complete oxidative phosphorylation pathway is encoded, coupling electron
-        transfer to ATP synthesis.
-    predicate_id: RO:0002234
-  - subject: atp_synthase
-    predicate: participates in
-    object: oxidative_phosphorylation
-    description: F-type ATP synthase couples the respiratory gradient to ATP production.
+    - reference: DOI:10.1016/j.bbabio.2008.09.008
+      snippet: electrochemical ion (usually proton) gradient
+      notes: The review discusses several ways to conserve energy through a membrane
+        potential and an ion concentration difference. This graph focuses on proton
+        coupling.
+    predicate_id: RO:0002326
+  - subject: glycolysis
+    predicate: contributes to
+    object: amino_acid_biosynthesis
+    description: Glycolytic intermediates supply carbon for amino acids such as serine.
     evidence:
-    - reference: DOI:10.7554/eLife.21598
-      snippet: proton motive force drives rotation and conformational changes in the
-        F1 catalytic sites
-      notes: Supports the beta-containing E. coli F1Fo ATP synthase as the ATP-producing
-        machinery of oxidative phosphorylation.
-    predicate_id: biolink:participates_in
+    - reference: DOI:10.3389/fmicb.2022.840167
+      snippet: The glycolytic amino acids
+      notes: Figure 3A and 3D group alanine, glycine and serine together. The isotope
+        composition of each amino acid can differ.
+    predicate_id: RO:0002326
+  - subject: pentose_phosphate_pathway
+    predicate: contributes to
+    object: amino_acid_biosynthesis
+    description: The pentose phosphate pathway also supplies precursors for amino
+      acid biosynthesis.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2022.840167
+      snippet: pentose phosphate pathway
+      notes: Figure 1B relates the pathway to histidine and other amino acids. The
+        arrows represent a model and their sizes do not give measured fluxes.
+    predicate_id: RO:0002326
+  - subject: amino_acid_biosynthesis
+    predicate: contributes to
+    object: biomass
+    description: Cells incorporate amino acids into proteins, one of the measured
+      biomass fractions.
+    evidence:
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: mass isotopomer distributions of biomass amino acids
+      notes: The study measured label in amino acids from cellular proteins as well
+        as other cellular constituents. These measurements supplied constraints for
+        the flux model.
+    predicate_id: RO:0002326
+  - subject: amino_acid_biosynthesis
+    predicate: part of
+    object: assimilating_organic_carbon
+    description: In this example the cells make amino acids using intermediates derived
+      from the organic substrate.
+    evidence:
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: glucose and xylose cultures
+      notes: The authors discuss the measured isotope patterns in amino acids during
+        growth on each sugar. The connection concerns these cultures.
+    predicate_id: biolink:part_of
+  - subject: proton_motive_force
+    predicate: contributes to
+    object: organoheterotrophic_trait
+    description: Electrons from the organic donor help power energy conservation in
+      this respiratory example.
+    evidence:
+    - reference: DOI:10.1099/mic.0.001694
+      snippet: driving ATP synthesis
+      notes: The review relates return of protons across the membrane to ATP production.
+        A membrane gradient alone would not identify the original electron donor.
+    predicate_id: RO:0002326
+  - subject: assimilating_organic_carbon
+    predicate: contributes to
+    object: organoheterotrophic_trait
+    description: Incorporation of glucose carbon into cell material supplies the carbon
+      component of the trait.
+    evidence:
+    - reference: DOI:10.1038/s42003-025-08172-y
+      snippet: organic carbon is used for biomass formation
+      notes: The carbon criterion and the donor criterion apply together. The authors
+        give a contrasting case where oxidation of an organic substrate occurs alongside
+        fixation of inorganic carbon.
+    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.883809+00:00'
   curator: seed_from_metpo
@@ -380,4 +473,12 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P0ABB4 (155 -> 156 on atp_synthase).'
+  llm_assisted: true
+- timestamp: '2026-12-17T07:09:56Z'
+  curator: codex
+  action: DISTINGUISH_ORGANIC_ELECTRON_DONATION_AND_CARBON_INCORPORATION
+  changes: Retain the mapped definition. Trace the source of reducing equivalents
+    and the origin of biomass carbon independently. Identify a reversible glycolytic
+    step and distinguish a reference enzyme from the organisms examined in separate
+    isotope studies.
   llm_assisted: true
