@@ -1,24 +1,27 @@
 identifier: METPO:1000525
 label: microbe
-definition: A material entity that is too small to be viewed by the unaided eye, typically
-  requiring microscopy for observation. Used as the domain class for METPO organism-to-X
-  object properties so that organism-level assertions can be expressed as `<microbe-instance>
-  <METPO predicate> <object-class>`.
-definition_source: PMID:21413255
+definition: An organism that typically requires magnification to be seen. METPO also
+  includes unusually large bacteria visible to the unaided eye. This class represents
+  the organism to which a microbial phenotype is attributed.
+definition_source: https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms
 trait_category: UPPER
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000186
 evidence:
-- reference: PMID:21413255
-  snippet: microorganisms
-  notes: Medical Microbiology chapter supports 'microbe' (microorganism) as the standard
-    high-level class for the bacteria, archaea, and microbial eukaryotes covered by
-    this knowledge base.
-- reference: DOI:10.3233/AO-220262
-  snippet: BFO is a genuine top-level ontology
-  notes: Supports METPO:1000186 (material entity) as the BFO-aligned parent.
+- reference: https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms
+  snippet: Most microbes are unicellular and small enough that they require artificial
+    magnification
+  notes: Section 1.3 treats microscopic size as typical and explicitly notes visible
+    exceptions.
+- reference: https://w3id.org/metpo/1000525
+  snippet: including the cases of giant bacteria like Thiomargarita
+  notes: The comment accompanying the METPO definition explicitly includes this exception.
+- reference: https://w3id.org/metpo/2000102
+  snippet: has phenotype
+  notes: The property has microbe as its domain and phenotype as its range. This specifies
+    how to read an assertion about a microbial phenotype.
 curation_history:
 - timestamp: '2026-05-16T09:30:00-07:00'
   curator: claude
@@ -37,3 +40,79 @@ curation_history:
     equivalent for "microbe" exists because the concept cuts across bacteria, archaea,
     and microbial eukaryotes; left without xrefs.'
   llm_assisted: true
+- timestamp: '2026-12-17T01:52:22Z'
+  curator: codex
+  action: DISTINGUISH_MICROBES_FROM_SIZE_PHENOTYPES
+  changes: Qualify the size statement using the explicit exception in METPO. Replace
+    the general chapter citation with a definition that covers visible microbes. Distinguish
+    an organism from the cell length attributed to it.
+  llm_assisted: true
+causal_graphs:
+- graph_id: microbe_bearer_and_cell_length
+  title: A microbe and a measurable phenotype
+  description: In a unicellular microbe, cell length describes the organism. A very
+    large cell can still belong to a bacterium.
+  scope_status: NONMECHANISTIC
+  scope_notes: An upper class describes the bearer of a phenotype. The cell length
+    example illustrates that distinction for individual microbial cells. The graph
+    makes no claim about regulation of size or about whole-organism length in multicellular
+    microbes.
+  nodes:
+  - node_id: uppermic_organism
+    label: microbe
+    node_type: TRAIT
+    description: The material organism described by a phenotype assertion.
+    grounding: METPO:1000525
+  - node_id: uppermic_material
+    label: material entity
+    node_type: TRAIT
+    description: The shared parent of the three material classes in the pinned METPO
+      release.
+    grounding: METPO:1000186
+  - node_id: uppermic_length
+    label: cell length
+    node_type: QUALITY
+    description: The longer dimension of a cell in a planar view.
+    grounding: METPO:1000881
+  - node_id: uppermic_phenotype
+    label: phenotype
+    node_type: TRAIT
+    description: The class of observable differences to which METPO assigns cell length.
+    grounding: METPO:1000059
+  edges:
+  - subject: uppermic_organism
+    predicate: is a
+    object: uppermic_material
+    description: METPO places microbes under material entity. Visibility alone cannot
+      decide membership.
+    evidence:
+    - reference: https://w3id.org/metpo/1000525
+      snippet: typically requiring microscopy for observation
+      notes: METPO:1000525 has parent METPO:1000186. The size statement is qualified
+        by the comment on giant bacteria.
+    - reference: DOI:10.1126/science.abb3634
+      snippet: is visible to the naked eye
+      notes: The authors describe the visibility of an individual cell of Candidatus
+        Thiomargarita magnifica.
+    predicate_id: rdfs:subClassOf
+  - subject: uppermic_organism
+    predicate: has characteristic
+    object: uppermic_length
+    description: In a unicellular example, cell length is a characteristic of the
+      same organism that is being described.
+    evidence:
+    - reference: DOI:10.1126/science.abb3634
+      snippet: an average cell length greater than 9000 micrometers
+      notes: The observation concerns cell length. The reported mean describes the
+        sampled cells and supplies no threshold for being a microbe.
+    predicate_id: RO:0000053
+  - subject: uppermic_length
+    predicate: is a
+    object: uppermic_phenotype
+    description: METPO classifies cell length as a phenotype.
+    evidence:
+    - reference: https://w3id.org/metpo/1000881
+      snippet: A phenotype that inheres in a cell
+      notes: The definition and subclass assertion identify a cellular dimension as
+        the phenotype.
+    predicate_id: rdfs:subClassOf

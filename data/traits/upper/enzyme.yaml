@@ -1,27 +1,27 @@
 identifier: METPO:1000527
 label: enzyme
-definition: A biological macromolecule (typically a protein, occasionally a catalytic
-  RNA) that catalyses a specific biochemical reaction. This class is the material-entity
-  sense of "enzyme" (the molecule itself), matching METPO:1000527's placement as a
-  subclass of METPO:1000186 (material entity). Used as the range class for METPO enzyme-related
-  OBJECT_PROPERTYs (shows_activity_of, enzyme_activity_analyzed, does_not_show_activity_of).
-definition_source: DOI:10.1093/nar/gku1003
+definition: A biological macromolecule that catalyzes a biochemical reaction. Most
+  enzymes are proteins, and some RNA molecules also act as enzymes. METPO uses this
+  class for the catalyst whose activity is assessed.
+definition_source: DOI:10.1351/goldbook.E02159
 trait_category: UPPER
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000186
 evidence:
-- reference: DOI:10.1093/nar/gku1003
-  snippet: ENZYME nomenclature
-  notes: ENZYME / EC nomenclature provides the canonical external vocabulary for enzymes
-    named by the catalytic reaction they perform; supports 'enzyme' as a recognised
-    material-entity class.
-- reference: PMID:21413255
-  snippet: enzymes
-  notes: Medical Microbiology chapter uses 'enzyme' in the material-entity sense (the
-    biocatalyst protein) throughout its physiology and metabolism discussion; consistent
-    with this record's scope.
+- reference: DOI:10.1351/goldbook.E02159
+  snippet: Macromolecules, mostly of protein nature
+  notes: The IUPAC entry identifies enzymes as macromolecules. METPO supplies the
+    class hierarchy without a separate textual definition for this term.
+- reference: DOI:10.1016/0092-8674(83)90117-4
+  snippet: The RNA acts as a true catalyst under these conditions
+  notes: The RNA component of bacterial RNase P catalyzed cleavage under defined conditions
+    in vitro. Other conditions in the study required both components.
+- reference: https://w3id.org/metpo/2000302
+  snippet: shows activity of
+  notes: The range of this relation is the enzyme class. A positive assertion concerns
+    the activity of that catalyst.
 curation_history:
 - timestamp: '2026-05-16T09:30:00-07:00'
   curator: claude
@@ -43,3 +43,78 @@ curation_history:
     "enzyme" class is available (CHEBI does not have a single enzyme class; PR is
     too broad as "protein"), so xrefs is left empty.'
   llm_assisted: true
+- timestamp: '2026-12-17T01:52:24Z'
+  curator: codex
+  action: SEPARATE_CATALYST_FROM_CATALYTIC_ACTIVITY
+  changes: Replace the unsupported attribution to a STRING article. Use enzyme terminology,
+    EC classification and the bacterial RNase P experiment to separate the material
+    enzyme class from its reaction and allow RNA catalysts.
+  llm_assisted: true
+causal_graphs:
+- graph_id: enzyme_catalyst_and_activity
+  title: The catalyst and the reaction it catalyzes
+  description: An enzyme is the material catalyst. Catalytic activity is its function.
+    Cleavage of a tRNA precursor by RNase P illustrates a particular activity.
+  scope_status: NONMECHANISTIC
+  scope_notes: This upper class includes both protein and RNA catalysts. It does not
+    identify one protein, one taxon or one catalytic mechanism. Reaction classification
+    alone cannot identify the molecule present in a sample.
+  nodes:
+  - node_id: upperenz_enzyme
+    label: enzyme
+    node_type: TRAIT
+    description: The catalyst considered as a material entity.
+    grounding: METPO:1000527
+  - node_id: upperenz_material
+    label: material entity
+    node_type: TRAIT
+    description: The shared parent of the three material classes in the pinned METPO
+      release.
+    grounding: METPO:1000186
+  - node_id: upperenz_activity
+    label: catalytic activity
+    node_type: MOLECULAR_FUNCTION
+    description: The function of increasing the rate of a reaction.
+    grounding: GO:0003824
+  - node_id: upperenz_processing
+    label: ribonuclease P activity
+    node_type: MOLECULAR_FUNCTION
+    description: Endonucleolytic cleavage that removes extra nucleotides from the
+      precursor of a tRNA.
+    grounding: GO:0004526
+  edges:
+  - subject: upperenz_enzyme
+    predicate: is a
+    object: upperenz_material
+    description: The METPO subclass axiom places the catalytic macromolecule under
+      material entity.
+    evidence:
+    - reference: https://w3id.org/metpo/1000186
+      snippet: consists of matter
+      notes: The parent definition supplies the material sense. The child has an explicit
+        subclass axiom to this parent.
+    predicate_id: rdfs:subClassOf
+  - subject: upperenz_enzyme
+    predicate: has function
+    object: upperenz_activity
+    description: The defining function of the macromolecule is catalysis. EC numbers
+      distinguish reactions without identifying a unique molecule.
+    evidence:
+    - reference: DOI:10.1351/goldbook.E02159
+      snippet: by increasing the reaction rates
+      notes: IUPAC describes the effect of biocatalysis.
+    - reference: DOI:10.1111/febs.16274
+      snippet: identifies an enzyme in terms of reaction catalysed
+      notes: The EC review explains which feature of an enzyme determines its classification.
+    predicate_id: RO:0000085
+  - subject: upperenz_processing
+    predicate: is a
+    object: upperenz_activity
+    description: RNase P activity is one specialization of catalytic activity. The
+      reaction can be demonstrated with the RNA component under specific conditions.
+    evidence:
+    - reference: DOI:10.1016/0092-8674(83)90117-4
+      snippet: cleave tRNA precursor molecules
+      notes: The abstract reports cleavage by RNA from two bacterial RNase P enzymes.
+        The GO hierarchy links this cleavage activity to catalytic activity.
+    predicate_id: rdfs:subClassOf

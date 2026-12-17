@@ -298643,8 +298643,8 @@
   {
     "identifier": "METPO:1000526",
     "label": "chemical entity",
-    "definition": "A material entity that is a physical entity of interest in chemistry, including molecular entities, parts thereof, and chemical substances. Used as the range class for the majority of METPO chemical-use OBJECT_PROPERTYs (uses_as_carbon_source, uses_as_electron_donor, ferments, oxidizes, etc.) so that organism-to-chemical assertions resolve to a curated chemical class.",
-    "definition_source": "DOI:10.1093/nar/gkv1031",
+    "definition": "A material entity of interest in chemistry, including a molecular entity, a part of one, or a chemical substance. METPO uses this class for the chemical participant in relations such as use as a carbon source or electron donor.",
+    "definition_source": "http://purl.obolibrary.org/obo/CHEBI_24431",
     "trait_category": "UPPER",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -298656,14 +298656,19 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/nar/gkv1031",
-        "snippet": "ChEBI is a freely available dictionary of molecular entities",
-        "notes": "ChEBI's 'chemical entity' (CHEBI:24431) is the canonical upper-root for the chemical objects participating in METPO chemical-use predicates and is the recommended grounding for METPO:1000526."
+        "reference": "http://purl.obolibrary.org/obo/CHEBI_24431",
+        "snippet": "physical entity of interest in chemistry",
+        "notes": "ChEBI identifies the material category. The active OLS entry and the pinned ChEBI release agree on its definition."
       },
       {
-        "reference": "DOI:10.3233/AO-220262",
-        "snippet": "BFO is a genuine top-level ontology",
-        "notes": "Supports METPO:1000186 (material entity) as the BFO-aligned parent of chemical entity."
+        "reference": "https://w3id.org/metpo/2000001",
+        "snippet": "organism interacts with chemical",
+        "notes": "The range of this relation is METPO:1000526. The carbon source and electron donor relations inherit that range via subPropertyOf."
+      },
+      {
+        "reference": "DOI:10.1093/nar/gkv1031",
+        "snippet": "a role ontology",
+        "notes": "The Introduction distinguishes classification of chemical entities from their roles. A particular role is not inherent in the class definition."
       }
     ],
     "curation_history": [
@@ -298673,14 +298678,112 @@
         "action": "CREATED_UPPER_CLASS_RECORD",
         "changes": "Created upper-ontology CLASS record for METPO:1000526 (chemical entity) so that the range of un-deprecated metabolism OBJECT_PROPERTYs resolves to a curated TraitMech record. Added xref to CHEBI:24431, which is the exact ChEBI equivalent (same definition, same root position). TraitMech records can use either METPO:1000526 or CHEBI:24431 as range_; this xref makes them interconvertible.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T01:52:24Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_CHEMICAL_ENTITY_FROM_METABOLIC_ROLE",
+        "changes": "Use the ChEBI term as the source of its definition. Verify the material parent and the inherited range of chemical-use relations in METPO. Distinguish a molecular entity from its possible role in metabolism.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "chemical_entity_material_and_metabolic_context",
+        "title": "Chemical identity and participation in metabolism",
+        "description": "A molecular entity is one kind of chemical entity. A molecule can participate in metabolism without being defined by one particular metabolic role.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "This upper class identifies a material participant. The context graph leaves open which organism uses which compound, what role it serves and which reaction occurs. No unique protein is implied.",
+        "nodes": [
+          {
+            "node_id": "upperchem_entity",
+            "label": "chemical entity",
+            "node_type": "TRAIT",
+            "description": "A class of chemical participants, including both molecular entities and substances.",
+            "xrefs": [
+              "CHEBI:24431"
+            ],
+            "grounding": "METPO:1000526"
+          },
+          {
+            "node_id": "upperchem_material",
+            "label": "material entity",
+            "node_type": "TRAIT",
+            "description": "The shared parent of the three material classes in the pinned METPO release.",
+            "grounding": "METPO:1000186"
+          },
+          {
+            "node_id": "upperchem_molecular",
+            "label": "molecular entity",
+            "node_type": "CHEMICAL",
+            "description": "A distinguishable atom, molecule, ion or other entity within the chemical hierarchy.",
+            "grounding": "CHEBI:23367"
+          },
+          {
+            "node_id": "upperchem_metabolism",
+            "label": "metabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A process in which an organism transforms chemical substances.",
+            "grounding": "GO:0008152"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "upperchem_entity",
+            "predicate": "is a",
+            "object": "upperchem_material",
+            "description": "METPO explicitly places chemical entity under material entity.",
+            "evidence": [
+              {
+                "reference": "https://w3id.org/metpo/1000526",
+                "snippet": "A material entity that is a physical entity",
+                "notes": "The definition and the subclass axiom agree on the immediate parent."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "upperchem_molecular",
+            "predicate": "is a",
+            "object": "upperchem_entity",
+            "description": "A molecular entity is one of the categories covered by the chemical entity class.",
+            "evidence": [
+              {
+                "reference": "http://purl.obolibrary.org/obo/CHEBI_24431",
+                "snippet": "including molecular entities, parts thereof, and chemical substances",
+                "notes": "The term definition includes molecular entities. CHEBI:23367 has CHEBI:24431 as an explicit parent in release 254."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "upperchem_molecular",
+            "predicate": "can participate in",
+            "object": "upperchem_metabolism",
+            "description": "A molecular entity may be transformed during metabolism. Assigning a metabolite role is a separate step.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1093/nar/gkv1031",
+                "snippet": "classified in the chemical entity ontology",
+                "notes": "In the discussion of the metabolite classification, individual entities are linked to their metabolite roles after structural classification."
+              },
+              {
+                "reference": "http://purl.obolibrary.org/obo/GO_0008152",
+                "snippet": "a living organism transforms chemical substances",
+                "notes": "The GO definition identifies the material undergoing transformation without specifying a particular organism or chemical."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          }
+        ]
       }
     ]
   },
   {
     "identifier": "METPO:1000527",
     "label": "enzyme",
-    "definition": "A biological macromolecule (typically a protein, occasionally a catalytic RNA) that catalyses a specific biochemical reaction. This class is the material-entity sense of \"enzyme\" (the molecule itself), matching METPO:1000527's placement as a subclass of METPO:1000186 (material entity). Used as the range class for METPO enzyme-related OBJECT_PROPERTYs (shows_activity_of, enzyme_activity_analyzed, does_not_show_activity_of).",
-    "definition_source": "DOI:10.1093/nar/gku1003",
+    "definition": "A biological macromolecule that catalyzes a biochemical reaction. Most enzymes are proteins, and some RNA molecules also act as enzymes. METPO uses this class for the catalyst whose activity is assessed.",
+    "definition_source": "DOI:10.1351/goldbook.E02159",
     "trait_category": "UPPER",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -298689,14 +298792,19 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/nar/gku1003",
-        "snippet": "ENZYME nomenclature",
-        "notes": "ENZYME / EC nomenclature provides the canonical external vocabulary for enzymes named by the catalytic reaction they perform; supports 'enzyme' as a recognised material-entity class."
+        "reference": "DOI:10.1351/goldbook.E02159",
+        "snippet": "Macromolecules, mostly of protein nature",
+        "notes": "The IUPAC entry identifies enzymes as macromolecules. METPO supplies the class hierarchy without a separate textual definition for this term."
       },
       {
-        "reference": "PMID:21413255",
-        "snippet": "enzymes",
-        "notes": "Medical Microbiology chapter uses 'enzyme' in the material-entity sense (the biocatalyst protein) throughout its physiology and metabolism discussion; consistent with this record's scope."
+        "reference": "DOI:10.1016/0092-8674(83)90117-4",
+        "snippet": "The RNA acts as a true catalyst under these conditions",
+        "notes": "The RNA component of bacterial RNase P catalyzed cleavage under defined conditions in vitro. Other conditions in the study required both components."
+      },
+      {
+        "reference": "https://w3id.org/metpo/2000302",
+        "snippet": "shows activity of",
+        "notes": "The range of this relation is the enzyme class. A positive assertion concerns the activity of that catalyst."
       }
     ],
     "curation_history": [
@@ -298713,6 +298821,101 @@
         "action": "REMOVED_NON_EQUIVALENT_XREFS_AND_TIGHTENED_DEFINITION",
         "changes": "Per Copilot review of PR #55, removed xrefs to GO:0003824 (catalytic activity) and CHEBI:23357 (catalyst). Neither is an equivalence mapping: GO:0003824 is an activity/process class and CHEBI:23357 is a role, while this record represents the enzyme material entity. The definition was rewritten to be strictly about the enzyme molecule itself, removing the earlier wording that conflated material entity with catalytic activity. No clean cross-ontology equivalent for the material-entity \"enzyme\" class is available (CHEBI does not have a single enzyme class; PR is too broad as \"protein\"), so xrefs is left empty.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T01:52:24Z",
+        "curator": "codex",
+        "action": "SEPARATE_CATALYST_FROM_CATALYTIC_ACTIVITY",
+        "changes": "Replace the unsupported attribution to a STRING article. Use enzyme terminology, EC classification and the bacterial RNase P experiment to separate the material enzyme class from its reaction and allow RNA catalysts.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "enzyme_catalyst_and_activity",
+        "title": "The catalyst and the reaction it catalyzes",
+        "description": "An enzyme is the material catalyst. Catalytic activity is its function. Cleavage of a tRNA precursor by RNase P illustrates a particular activity.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "This upper class includes both protein and RNA catalysts. It does not identify one protein, one taxon or one catalytic mechanism. Reaction classification alone cannot identify the molecule present in a sample.",
+        "nodes": [
+          {
+            "node_id": "upperenz_enzyme",
+            "label": "enzyme",
+            "node_type": "TRAIT",
+            "description": "The catalyst considered as a material entity.",
+            "grounding": "METPO:1000527"
+          },
+          {
+            "node_id": "upperenz_material",
+            "label": "material entity",
+            "node_type": "TRAIT",
+            "description": "The shared parent of the three material classes in the pinned METPO release.",
+            "grounding": "METPO:1000186"
+          },
+          {
+            "node_id": "upperenz_activity",
+            "label": "catalytic activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The function of increasing the rate of a reaction.",
+            "grounding": "GO:0003824"
+          },
+          {
+            "node_id": "upperenz_processing",
+            "label": "ribonuclease P activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Endonucleolytic cleavage that removes extra nucleotides from the precursor of a tRNA.",
+            "grounding": "GO:0004526"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "upperenz_enzyme",
+            "predicate": "is a",
+            "object": "upperenz_material",
+            "description": "The METPO subclass axiom places the catalytic macromolecule under material entity.",
+            "evidence": [
+              {
+                "reference": "https://w3id.org/metpo/1000186",
+                "snippet": "consists of matter",
+                "notes": "The parent definition supplies the material sense. The child has an explicit subclass axiom to this parent."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "upperenz_enzyme",
+            "predicate": "has function",
+            "object": "upperenz_activity",
+            "description": "The defining function of the macromolecule is catalysis. EC numbers distinguish reactions without identifying a unique molecule.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1351/goldbook.E02159",
+                "snippet": "by increasing the reaction rates",
+                "notes": "IUPAC describes the effect of biocatalysis."
+              },
+              {
+                "reference": "DOI:10.1111/febs.16274",
+                "snippet": "identifies an enzyme in terms of reaction catalysed",
+                "notes": "The EC review explains which feature of an enzyme determines its classification."
+              }
+            ],
+            "predicate_id": "RO:0000085"
+          },
+          {
+            "subject": "upperenz_processing",
+            "predicate": "is a",
+            "object": "upperenz_activity",
+            "description": "RNase P activity is one specialization of catalytic activity. The reaction can be demonstrated with the RNA component under specific conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/0092-8674(83)90117-4",
+                "snippet": "cleave tRNA precursor molecules",
+                "notes": "The abstract reports cleavage by RNA from two bacterial RNase P enzymes. The GO hierarchy links this cleavage activity to catalytic activity."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          }
+        ]
       }
     ]
   },
@@ -298855,8 +299058,8 @@
   {
     "identifier": "METPO:1000525",
     "label": "microbe",
-    "definition": "A material entity that is too small to be viewed by the unaided eye, typically requiring microscopy for observation. Used as the domain class for METPO organism-to-X object properties so that organism-level assertions can be expressed as `<microbe-instance> <METPO predicate> <object-class>`.",
-    "definition_source": "PMID:21413255",
+    "definition": "An organism that typically requires magnification to be seen. METPO also includes unusually large bacteria visible to the unaided eye. This class represents the organism to which a microbial phenotype is attributed.",
+    "definition_source": "https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms",
     "trait_category": "UPPER",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -298865,14 +299068,19 @@
     ],
     "evidence": [
       {
-        "reference": "PMID:21413255",
-        "snippet": "microorganisms",
-        "notes": "Medical Microbiology chapter supports 'microbe' (microorganism) as the standard high-level class for the bacteria, archaea, and microbial eukaryotes covered by this knowledge base."
+        "reference": "https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms",
+        "snippet": "Most microbes are unicellular and small enough that they require artificial magnification",
+        "notes": "Section 1.3 treats microscopic size as typical and explicitly notes visible exceptions."
       },
       {
-        "reference": "DOI:10.3233/AO-220262",
-        "snippet": "BFO is a genuine top-level ontology",
-        "notes": "Supports METPO:1000186 (material entity) as the BFO-aligned parent."
+        "reference": "https://w3id.org/metpo/1000525",
+        "snippet": "including the cases of giant bacteria like Thiomargarita",
+        "notes": "The comment accompanying the METPO definition explicitly includes this exception."
+      },
+      {
+        "reference": "https://w3id.org/metpo/2000102",
+        "snippet": "has phenotype",
+        "notes": "The property has microbe as its domain and phenotype as its range. This specifies how to read an assertion about a microbial phenotype."
       }
     ],
     "curation_history": [
@@ -298889,6 +299097,101 @@
         "action": "REMOVED_NON_EQUIVALENT_XREF",
         "changes": "Removed xref to OBI:0100026 (organism) per Copilot review of PR #55. The schema documents xrefs as ontology *equivalents*; OBI:0100026 \"organism\" is broader than \"microbe\" (it covers macro-organisms too), so treating it as an equivalence mapping would mis-align downstream consumers. No clean NCBITaxon, OBI, or ENVO equivalent for \"microbe\" exists because the concept cuts across bacteria, archaea, and microbial eukaryotes; left without xrefs.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T01:52:22Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_MICROBES_FROM_SIZE_PHENOTYPES",
+        "changes": "Qualify the size statement using the explicit exception in METPO. Replace the general chapter citation with a definition that covers visible microbes. Distinguish an organism from the cell length attributed to it.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "microbe_bearer_and_cell_length",
+        "title": "A microbe and a measurable phenotype",
+        "description": "In a unicellular microbe, cell length describes the organism. A very large cell can still belong to a bacterium.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "An upper class describes the bearer of a phenotype. The cell length example illustrates that distinction for individual microbial cells. The graph makes no claim about regulation of size or about whole-organism length in multicellular microbes.",
+        "nodes": [
+          {
+            "node_id": "uppermic_organism",
+            "label": "microbe",
+            "node_type": "TRAIT",
+            "description": "The material organism described by a phenotype assertion.",
+            "grounding": "METPO:1000525"
+          },
+          {
+            "node_id": "uppermic_material",
+            "label": "material entity",
+            "node_type": "TRAIT",
+            "description": "The shared parent of the three material classes in the pinned METPO release.",
+            "grounding": "METPO:1000186"
+          },
+          {
+            "node_id": "uppermic_length",
+            "label": "cell length",
+            "node_type": "QUALITY",
+            "description": "The longer dimension of a cell in a planar view.",
+            "grounding": "METPO:1000881"
+          },
+          {
+            "node_id": "uppermic_phenotype",
+            "label": "phenotype",
+            "node_type": "TRAIT",
+            "description": "The class of observable differences to which METPO assigns cell length.",
+            "grounding": "METPO:1000059"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "uppermic_organism",
+            "predicate": "is a",
+            "object": "uppermic_material",
+            "description": "METPO places microbes under material entity. Visibility alone cannot decide membership.",
+            "evidence": [
+              {
+                "reference": "https://w3id.org/metpo/1000525",
+                "snippet": "typically requiring microscopy for observation",
+                "notes": "METPO:1000525 has parent METPO:1000186. The size statement is qualified by the comment on giant bacteria."
+              },
+              {
+                "reference": "DOI:10.1126/science.abb3634",
+                "snippet": "is visible to the naked eye",
+                "notes": "The authors describe the visibility of an individual cell of Candidatus Thiomargarita magnifica."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "uppermic_organism",
+            "predicate": "has characteristic",
+            "object": "uppermic_length",
+            "description": "In a unicellular example, cell length is a characteristic of the same organism that is being described.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.abb3634",
+                "snippet": "an average cell length greater than 9000 micrometers",
+                "notes": "The observation concerns cell length. The reported mean describes the sampled cells and supplies no threshold for being a microbe."
+              }
+            ],
+            "predicate_id": "RO:0000053"
+          },
+          {
+            "subject": "uppermic_length",
+            "predicate": "is a",
+            "object": "uppermic_phenotype",
+            "description": "METPO classifies cell length as a phenotype.",
+            "evidence": [
+              {
+                "reference": "https://w3id.org/metpo/1000881",
+                "snippet": "A phenotype that inheres in a cell",
+                "notes": "The definition and subclass assertion identify a cellular dimension as the phenotype."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          }
+        ]
       }
     ]
   },
