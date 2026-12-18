@@ -1,9 +1,8 @@
 identifier: METPO:1003024
 label: cream pigmented
-definition: A pigmentation phenotype in which colony or cell coloration is a pale,
-  off-white or cream hue, typically reflecting low-density carotenoid or other light-absorbing
-  pigments.
-definition_source: DOI:10.1146/annurev.micro.62.081307.162844
+definition: A pigmentation phenotype in which microbial cells or colonies appear cream
+  colored.
+definition_source: DOI:10.1099/ijsem.0.003914
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,130 +13,72 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev.micro.62.081307.162844
-  snippet: bacterial carotenoid pigments
-  notes: Bacterial-carotenoid review supports low-abundance carotenoids as the basis
-    for cream/pale coloration in many bacterial taxa.
+- reference: https://w3id.org/metpo/1003024
+  snippet: cream pigmented
+  notes: The METPO label and synonym identify this class. The wording of the definition
+    is a curatorial gloss. METPO supplies no textual definition for this child.
+- reference: DOI:10.1099/ijsem.0.003914
+  snippet: produced cream-coloured colonies
+  notes: The description of Seongchinamella unica gives the colony color directly.
+    It does not identify a pigment responsible for the hue.
 canonical_examples:
 - taxon_id: NCBITaxon:2547392
   taxon_label: Seongchinamella unica
   reference: DOI:10.1099/ijsem.0.003914
-  note: Seongchinamella unica GH4-78T produced cream-coloured colonies in its primary
-    species description, a direct unperturbed colony-pigmentation observation.
+  note: The type strain GH4-78 formed cream-colored colonies. KCTC 62383 and DSM 106349
+    are deposits of that strain. The observation refers to colonies.
 causal_graphs:
-- graph_id: cream_pigmented_low_carotenoid_density
+- graph_id: cream_pigmented_colony_color
   scope_status: NONMECHANISTIC
-  scope_notes: Cream pigmentation is a visual color classification that can arise
-    from multiple low-chromophore states. The graph is illustrative context rather
-    than a source-backed, universally inherited protein mechanism.
-  title: Cream-pigmentation low carotenoid density
-  description: DOI-backed graph linking low-level carotenoid (or analogous light-absorbing
-    pigment) biosynthesis and limited pigment accumulation to a cream/pale-colored
-    colony phenotype.
+  scope_notes: This classification concerns colony appearance. It establishes neither
+    the identity of the pigment nor a low concentration of carotenoids. The report
+    does not characterize the color of individual cells.
+  title: Cream colony color in Seongchinamella unica
+  description: The original species description records the cream color of colonies
+    of GH4-78.
   nodes:
   - node_id: cream_pigmented_trait
     label: cream pigmented
     node_type: TRAIT
+    description: A pigmentation phenotype in which microbial cells or colonies appear
+      cream colored.
     grounding: METPO:1003024
-    description: Cream/pale colony or cell coloration.
-  - node_id: low_carotenoid_biosynthesis
-    label: low-level carotenoid biosynthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Reduced flux through the bacterial isoprenoid pigment biosynthesis
-      pathway compared to brightly pigmented lineages.
-    grounding: GO:0016117
-  - node_id: low_pigment_accumulation
-    label: low pigment accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Reduced steady-state pigment levels relative to brightly pigmented
-      lineages.
-  - node_id: pale_coloration
-    label: pale cream coloration
-    node_type: BIOLOGICAL_PROCESS
-    description: Optical phenotype of off-white pigmented colonies.
-  - node_id: carotenoid_enzyme_module
+  - node_id: pigmentation_trait
+    label: pigmentation
+    node_type: TRAIT
+    description: A phenotype characterized by the color of pigments produced by a
+      microorganism.
+    grounding: METPO:1003021
+  - node_id: pigment_cream_hue
+    label: cream colony color
+    node_type: QUALITY
+    description: The authors describe a cream hue in colonies of the type strain.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This umbrella combines multiple carotenoid-enzyme families and
-      cannot be represented by one exact protein-family grounding.
-    label: carotenoid biosynthesis enzyme module
-    node_type: GENE_OR_PROTEIN
-    description: Core carotenoid-pathway enzymes (e.g. crtE/crtB/crtI-type) required
-      for synthesis of colored carotenoids.
-    gene_symbols:
-    - crtE
-    - crtB
-    - crtI
-    operon: crt locus
-  - node_id: carotenoid_gene_disruption
-    label: carotenoid biosynthesis gene disruption
-    node_type: EXPERIMENTAL_FACTOR
-    description: Loss-of-function or repression of core carotenoid-pathway genes.
-  - node_id: isoprenoid_precursor_supply
-    label: isoprenoid (MEP-pathway) precursor supply
-    node_type: BIOLOGICAL_PROCESS
-    description: Supply of isoprenoid precursors (IPP/DMAPP/GGPP) via the MEP pathway
-      feeding carotenoid biosynthesis.
+    grounding_notes: Cream is an observed shade. The PATO term for white would lose
+      the distinction. The pinned PATO class labeled ivory describes radiopacity.
   edges:
-  - subject: low_carotenoid_biosynthesis
-    predicate: has output
-    object: low_pigment_accumulation
-    description: Limited carotenoid (or analogous) pigment biosynthesis produces low
-      pigment accumulation.
+  - subject: cream_pigmented_trait
+    predicate: is a
+    object: pigmentation_trait
+    description: The named phenotype is a subclass of microbial pigmentation.
     evidence:
-    - reference: DOI:10.1146/annurev.micro.62.081307.162844
-      snippet: bacterial carotenoid pigments
-      notes: Supports carotenoid biosynthesis as the source of bacterial pigmentation.
-    predicate_id: RO:0002234
-  - subject: low_pigment_accumulation
-    predicate: yields
-    object: pale_coloration
-    description: Low pigment density yields a pale, cream-colored optical phenotype.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.62.081307.162844
-      snippet: bacterial carotenoid pigments
-      notes: Supports pigment density as the determinant of colony color intensity.
-    predicate_id: biolink:produces
-  - subject: pale_coloration
-    predicate: manifests as
+    - reference: https://w3id.org/metpo/1003021
+      snippet: color of pigments produced by a microorganism
+      notes: METPO defines the parent through the color of microbial pigments. The
+        ontology places the named colors and carotenoid pigmentation directly under
+        this class.
+    predicate_id: rdfs:subClassOf
+  - subject: pigment_cream_hue
+    predicate: confers
     object: cream_pigmented_trait
-    description: Pale coloration manifests the cream-pigmented trait.
+    description: The observed shade places the colonies of GH4-78 in the cream category.
     evidence:
-    - reference: DOI:10.1146/annurev.micro.62.081307.162844
-      snippet: bacterial carotenoid pigments
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: carotenoid_enzyme_module
-    predicate: enables
-    object: low_carotenoid_biosynthesis
-    description: The core Crt enzyme module is required for carotenoid biosynthesis;
-      its activity sets pathway flux.
-    evidence:
-    - reference: DOI:10.3390/pathogens12010086
-      notes: Insertions mapped to crtE, crtI, crtB, crtYc, crtYd involved in synthesis
-        of beta-carotene; disrupted mutants retained an off-white appearance.
-    predicate_id: RO:0002327
-  - subject: carotenoid_gene_disruption
-    predicate: decreases
-    object: low_carotenoid_biosynthesis
-    description: Disruption or repression of core carotenoid-biosynthesis genes lowers
-      carotenoid synthesis, leaving colonies pale/off-white.
-    evidence:
-    - reference: DOI:10.3390/pathogens12010086
-      notes: '"Most of these mutants failed to develop pigmentation upon light treatment
-        and retained an off-white appearance" with insertions in crt-pathway genes
-        (broad but not universal across taxa).'
-    predicate_id: RO:0002212
-  - subject: isoprenoid_precursor_supply
-    predicate: enables
-    object: low_carotenoid_biosynthesis
-    description: MEP-pathway isoprenoid precursor supply feeds carotenoid biosynthesis;
-      reduced precursor supply lowers downstream carotenoid output.
-    evidence:
-    - reference: DOI:10.3390/microorganisms9040670
-      notes: Repression of the MEP-pathway gene ispG significantly lowered cellular
-        carotenoid content; repression of MEP/carotenogenesis genes was expected to
-        reduce pigmentation.
-    predicate_id: RO:0002327
+    - reference: DOI:10.1099/ijsem.0.003914
+      snippet: cream-coloured colonies
+      notes: The authors describe the appearance of colonies. Their observations of
+        cell shape, lipids and respiratory quinones do not establish a cause for the
+        color.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.944295+00:00'
   curator: seed_from_metpo
@@ -210,4 +151,11 @@ curation_history:
     canonical example(s): Seongchinamella unica (NCBITaxon:2547392; DOI:10.1099/ijsem.0.003914).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-18T11:22:20Z'
+  curator: codex
+  action: RETAIN_THE_REPORTED_CREAM_COLONY_COLOR
+  changes: Identify the type strain by both culture collection numbers. Keep the visible
+    shade distinct from white and remove the inference that the colonies contain a
+    low concentration of carotenoids.
   llm_assisted: true

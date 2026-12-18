@@ -1,8 +1,7 @@
 identifier: METPO:1003028
 label: red pigmented
-definition: A pigmentation phenotype in which microbial colonies or cells appear red
-  due to production of red pigments such as prodiginines or carotenoids.
-definition_source: DOI:10.1038/nrmicro1531
+definition: A pigmentation phenotype in which microbial cells or colonies appear red.
+definition_source: DOI:10.1085/jgp.63.1.1
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,180 +12,163 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro1531
-  snippet: red-pigmented prodiginines
-  notes: Supports red microbial pigmentation as a prodiginine-associated color phenotype
-    in representative bacteria.
+- reference: https://w3id.org/metpo/1003028
+  snippet: red pigmented
+  notes: The METPO label and synonym identify this class. The wording of the definition
+    is a curatorial gloss. METPO supplies no textual definition for this child.
+- reference: DOI:10.1085/jgp.63.1.1
+  snippet: C9 is red, producing lycopene
+  notes: Page 3 describes the red appearance of strain C9 in a comparison of five
+    strains. Pigment chemistry can differ between organisms in this color category.
 canonical_examples:
-- taxon_id: NCBITaxon:615
-  taxon_label: Serratia marcescens
-  note: Classic red-pigmented bacterium (prodigiosin); historical model for bacterial
-    pigmentation.
-  reference: PMID:18805986
+- taxon_id: NCBITaxon:4837
+  taxon_label: Phycomyces blakesleeanus
+  reference: DOI:10.1085/jgp.63.1.1
+  note: The red example is strain C9 of Phycomyces blakesleeanus. Page 4, Table I
+    identifies this strain as a derivative of NRRL 1555. The parental strain is yellow.
 causal_graphs:
-- graph_id: red_pigmented_prodiginine_pathway
-  title: Red pigmentation prodiginine mechanism
-  description: Evidence-backed causal sketch linking red microbial pigmentation to
-    prodiginine biosynthesis, PigC/RedH condensation, prodigiosin accumulation, and
-    visible red color.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: red_pigmented_lycopene_retention
+  title: Why a Phycomyces derivative appears red
+  description: The normal fungal cyclase consumes lycopene. In the red strain C9,
+    this carotene accumulates in place of beta-carotene.
+  scope_status: MECHANISTIC
+  scope_notes: The protein example identifies the parental enzyme. The color and pigment
+    observations refer to C9. The species also includes yellow and colorless strains.
+    Other microorganisms can appear red through different pigments.
   nodes:
   - node_id: red_pigmented_trait
     label: red pigmented
     node_type: TRAIT
+    description: A pigmentation phenotype in which microbial cells or colonies appear
+      red.
     grounding: METPO:1003028
-    description: Microbial pigmentation appearing red.
-  - node_id: prodiginine_biosynthesis
-    label: prodiginine biosynthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Bifurcated biosynthetic pathway yielding prodiginine pigments.
-  - node_id: pigC_redH_condensation
-    label: PigC/RedH condensation
+  - node_id: pigmentation_trait
+    label: pigmentation
+    node_type: TRAIT
+    description: A phenotype characterized by the color of pigments produced by a
+      microorganism.
+    grounding: METPO:1003021
+  - node_id: fungal_cyclase_synthase
+    label: bifunctional lycopene cyclase and phytoene synthase
+    node_type: GENE_OR_PROTEIN
+    description: One fungal polypeptide makes phytoene and can also introduce rings
+      into desaturated carotenoids.
+    gene_symbols:
+    - carRA
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9P854
+      protein_label: Bifunctional lycopene cyclase/phytoene synthase
+      gene_symbol: carRA
+      taxon_id: NCBITaxon:763407
+      taxon_label: Phycomyces blakesleeanus (strain ATCC 8743b / DSM 1359 / FGSC 10004
+        / NBRC 33097 / NRRL 1555)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-17'
+      entry_version: 86
+      sequence_version: 1
+      role: CarRA in parental NRRL 1555 normally cyclizes lycopene. This entry documents
+        the enzyme involved in the contrast with red derivatives.
+      evidence:
+      - reference: DOI:10.1371/journal.pone.0023102
+        snippet: wild type (NRRL1555)
+        notes: The designation matches the reference strain of the reviewed protein.
+          The sequence of the parental enzyme must be distinguished from that of the
+          red C9 derivative.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR017825 describes the cyclase domain and IPR002060
+      covers related synthases. Neither identifies this combination of two activities
+      in one protein.
+  - node_id: fungal_lycopene_cyclase_activity
+    label: lycopene beta cyclase activity
     node_type: MOLECULAR_FUNCTION
-    description: Condensation reaction forming prodigiosin or related prodiginines.
-  - node_id: prodigiosin
-    label: prodigiosin
-    node_type: CHEMICAL
-    description: Red tripyrrole pigment produced by some bacteria.
-    grounding: CHEBI:82758
-  - node_id: visible_red_color
-    label: visible red color
-    node_type: MOLECULAR_FUNCTION
-    description: Observed red color produced by pigment absorption spectra.
-  - node_id: pig_red_gene_cluster
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: Pig/Red prodiginine-biosynthesis protein module
-    node_type: GENE_OR_PROTEIN
-    description: Variable gene cluster (Pig in Serratia, Red in Streptomyces) encoding
-      prodiginine biosynthesis.
-    operon: Pig/Red biosynthetic gene cluster
-  - node_id: pigC_ligase
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: PigC ligase
-    node_type: GENE_OR_PROTEIN
-    description: Key condensing enzyme/ligase encoded by pigC that links MAP and MBC
-      to form prodigiosin.
-  - node_id: cpxA_cpxR_system
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: CpxA/CpxR two-component system
-    node_type: GENE_OR_PROTEIN
-    description: Sensor histidine kinase/response regulator system whose activation
-      represses pig gene cluster transcription.
-  - node_id: carotenoid_biosynthesis
-    label: carotenoid biosynthesis (phytoene synthase pathway)
-    node_type: PATHWAY
-    description: Phytoene synthase condenses two GGPP to phytoene, then desaturation/isomerization
-      yields lycopene.
-  - node_id: lycopene
+    description: The cyclase activity of the normal enzyme converts the acyclic carotene
+      to cyclic products.
+    grounding: GO:0045436
+  - node_id: fungal_lycopene
     label: lycopene
     node_type: CHEMICAL
-    description: Red-colored carotenoid pigment produced via the phytoene synthase
-      pathway.
+    description: The acyclic red carotene that accumulates in C9.
     grounding: CHEBI:15948
+  - node_id: fungal_lycopene_retention
+    label: lycopene accumulation
+    node_type: BIOLOGICAL_PROCESS
+    description: Lycopene builds up in the red derivative in place of the usual beta-carotene.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Lycopene synthesis describes formation of this intermediate.
+      Accumulation also depends on how rapidly the fungus converts it to other products.
+  - node_id: pigment_red_hue
+    label: red
+    node_type: QUALITY
+    description: The red hue recorded for the fungal strain C9.
+    grounding: PATO:0000322
   edges:
-  - subject: prodiginine_biosynthesis
-    predicate: includes
-    object: pigC_redH_condensation
-    description: Prodiginine biosynthesis culminates in PigC/RedH-catalyzed condensation.
+  - subject: red_pigmented_trait
+    predicate: is a
+    object: pigmentation_trait
+    description: The named phenotype is a subclass of microbial pigmentation.
     evidence:
-    - reference: DOI:10.1038/nrmicro1531
-      snippet: culminating in the PigC/RedH catalysed condensation
-      notes: Supports PigC/RedH condensation as a key step in prodiginine biosynthesis.
-    predicate_id: biolink:has_part
-  - subject: pigC_redH_condensation
-    predicate: has output
-    object: prodigiosin
-    description: PigC/RedH condensation produces prodigiosin or related prodiginines.
+    - reference: https://w3id.org/metpo/1003021
+      snippet: color of pigments produced by a microorganism
+      notes: METPO defines the parent through the color of microbial pigments. The
+        ontology places the named colors and carotenoid pigmentation directly under
+        this class.
+    predicate_id: rdfs:subClassOf
+  - subject: fungal_cyclase_synthase
+    predicate: enables
+    object: fungal_lycopene_cyclase_activity
+    description: One region of CarRA provides the normal cyclase activity.
     evidence:
-    - reference: DOI:10.1038/nrmicro1531
-      snippet: to form prodigiosin
-      notes: Supports prodigiosin as a pathway product.
-    predicate_id: RO:0002234
-  - subject: prodigiosin
-    predicate: causes
-    object: visible_red_color
-    description: Prodigiosin causes red colony pigmentation in representative bacteria.
+    - reference: DOI:10.1371/journal.pone.0023102
+      snippet: CarRA protein does contain lycopene cyclase
+      notes: The functional evidence comes from complementation assays of the parental
+        gene product.
+    - reference: DOI:10.1073/pnas.021555298
+      snippet: lycopene cyclase domain of carRA
+      notes: Genetic comparisons distinguish the cyclase portion of CarRA from its
+        phytoene synthase domain.
+    predicate_id: RO:0002327
+  - subject: fungal_lycopene_cyclase_activity
+    predicate: has input
+    object: fungal_lycopene
+    description: Lycopene normally undergoes cyclization.
     evidence:
-    - reference: DOI:10.1021/acs.chemrev.6b00024
-      snippet: bright red pigment prodigiosin
-      notes: Supports prodigiosin as a red pigment.
-    predicate_id: biolink:causes
-  - subject: visible_red_color
-    predicate: manifests as
-    object: red_pigmented_trait
-    description: Visible red color manifests the red-pigmented phenotype.
+    - reference: DOI:10.1371/journal.pone.0023102
+      snippet: ends of the lycopene molecule
+      notes: The two ring closures account for conversion of lycopene to beta-carotene
+        in the fungal pathway.
+    predicate_id: RO:0002233
+  - subject: fungal_lycopene_cyclase_activity
+    predicate: limits
+    object: fungal_lycopene_retention
+    description: Cyclization consumes lycopene. Reduced conversion explains why it
+      builds up in red carR strains.
     evidence:
-    - reference: DOI:10.1038/nrmicro1531
-      snippet: red-pigmented prodiginines
-      notes: Supports trait-level red pigmentation from prodiginines.
-    predicate_id: METPO:2007400
-  - subject: pig_red_gene_cluster
+    - reference: DOI:10.1371/journal.pone.0023102
+      snippet: red carR mutants that accumulate lycopene
+      notes: The authors associate the red class with the cyclase region. The negative
+        relationship describes substrate consumption and does not imply a separate
+        feedback signal.
+    predicate_id: RO:0002212
+  - subject: fungal_lycopene_retention
+    predicate: contributes to
+    object: pigment_red_hue
+    description: The accumulated pigment accounts for the red phenotype of C9.
+    evidence:
+    - reference: DOI:10.1085/jgp.63.1.1
+      snippet: Red, accumulates lycopene
+      notes: The C9 row of Table I pairs the red hue with lycopene accumulation. The
+        paper describes this as a property of the strain used in an optical study.
+    predicate_id: RO:0002326
+  - subject: pigment_red_hue
     predicate: confers
     object: red_pigmented_trait
-    description: Prodiginine biosynthetic gene clusters (Pig/Red) encode the pathway
-      producing red tripyrrole pigments, enabling the red-pigmented phenotype across
-      taxa.
+    description: The observed hue places C9 in the red color class.
     evidence:
-    - reference: DOI:10.3390/microorganisms11122920
-      notes: Prodiginines are red tripyrrole pigments genetically encoded by variable
-        gene clusters (Pig in Serratia, Red in Streptomyces); broad cross-taxon mechanism.
+    - reference: DOI:10.1085/jgp.63.1.1
+      snippet: red, producing lycopene
+      notes: The strain description on page 3 identifies a red variant. The optical
+        response under study is a different trait.
     predicate_id: METPO:2007700
-  - subject: pig_red_gene_cluster
-    predicate: has part
-    object: pigC_ligase
-    description: The pig gene cluster encodes the PigC ligase that catalyzes the final
-      condensation step.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2024.1412776
-      notes: The ligase encoded by pigC is the key enzyme that links MAP and MBC.
-  - subject: pigC_ligase
-    predicate: catalyzes
-    object: pigC_redH_condensation
-    description: PigC ligase catalyzes the condensation of MAP and MBC that forms
-      prodigiosin.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2024.1412776
-      notes: The ligase encoded by pigC is the key enzyme that links MAP and MBC to
-        form prodigiosin.
-    predicate_id: biolink:catalyzes
-  - subject: cpxA_cpxR_system
-    predicate: represses transcription of
-    object: pig_red_gene_cluster
-    description: Activation of the CpxA/CpxR system triggers a phosphorylation cascade
-      that inhibits transcription of pig gene clusters, reducing prodigiosin and red
-      pigmentation.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2024.1412776
-      notes: Activated CpxA triggers a phosphorylation cascade that inhibits transcription
-        of pig gene clusters and reduces PG production.
-  - subject: carotenoid_biosynthesis
-    predicate: has output
-    object: lycopene
-    description: Phytoene synthase condenses two GGPP to phytoene, then desaturation/isomerization
-      yields the red pigment lycopene.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11122920
-      notes: Two GGPP molecules condensed by phytoene synthase form phytoene, ultimately
-        yielding lycopene, a red-colored pigment.
-    predicate_id: RO:0002234
-  - subject: lycopene
-    predicate: causes
-    object: visible_red_color
-    description: Lycopene is a red-colored carotenoid pigment that confers red color,
-      providing a carotenoid route to red pigmentation.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11122920
-      notes: Lycopene described explicitly as 'a red-colored pigment'.
-    predicate_id: biolink:causes
 curation_history:
 - timestamp: '2026-05-05T01:35:46.946258+00:00'
   curator: seed_from_metpo
@@ -290,4 +272,12 @@ curation_history:
     the tranche: set graph scope red_pigmented_prodiginine_pathway=NONMECHANISTIC
     with scope_notes; marked 3 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (pig_red_gene_cluster, pigC_ligase, cpxA_cpxR_system).'
+  llm_assisted: true
+- timestamp: '2026-12-18T11:22:21Z'
+  curator: codex
+  action: TRACE_RED_PHYCOMYCES_TO_LYCOPENE_RETENTION
+  changes: Use the C9 strain table for the observed color and pigment. Link lycopene
+    consumption to the normal CarRA cyclase and keep its sequence assignment specific
+    to NRRL 1555. Replace the prodiginine graph identifier to reflect the chemical
+    evidence.
   llm_assisted: true

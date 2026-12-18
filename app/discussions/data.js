@@ -11644,6 +11644,26 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/baeocyte_formation.html#baeocyte-formation-mechanism"
  },
  {
+  "discussion_id": "brown-pigmented-extracellular-color",
+  "prompt": "Does a brown extracellular product establish the color of the yeast cells?",
+  "kind": "INTERPRETATION",
+  "status": "RESOLVED",
+  "is_gap": "Other discussion",
+  "source_name": "brown pigmented",
+  "source_id": "METPO:1003023",
+  "source_file": "brown_pigmented.yaml",
+  "attaches_to": [],
+  "rationale": "In Yarrowia lipolytica, homogentisic acid can accumulate outside cells. The acid can oxidize and polymerize to form brown pyomelanins.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1128/AEM.67.8.3463-3468.2001",
+   "DOI:10.1128/AEM.67.8.3463-3468.2001"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/brown_pigmented.html#brown-pigmented-extracellular-color"
+ },
+ {
   "discussion_id": "capsule-assembly-scope-and-binding-mechanism",
   "prompt": "Resolve Wzi binding-to-organization chemistry and add independently supported upstream and alternative capsule assembly pathways.",
   "kind": "KNOWLEDGE_GAP",
@@ -21236,12 +21256,13 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1059,
+ "total_discussions": 1060,
  "total_knowledge_gaps": 709,
- "total_source_entries": 703,
+ "total_source_entries": 704,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
+  "INTERPRETATION",
   "KNOWLEDGE_GAP"
  ]
 };
