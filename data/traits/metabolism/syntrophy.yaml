@@ -2,7 +2,7 @@ identifier: METPO:1002006
 label: Syntrophy
 definition: A metabolism in which the metabolism of one species is thermodynamically
   dependent on the removal of its products by another species.
-definition_source: DOI:10.1038/nrmicro2166
+definition_source: DOI:10.1371/journal.pone.0056905
 trait_category: METABOLISM
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -10,86 +10,71 @@ parent_traits:
 - METPO:1000060
 created_by: Jed Dongjin Kim-Ozaeta
 evidence:
-- reference: DOI:10.1038/nrmicro2166
-  snippet: Interspecies electron transfer is a key process
-  notes: Review supports hydrogen/formate-mediated electron transfer in syntrophic
-    communities.
+- reference: DOI:10.1371/journal.pone.0056905
+  snippet: overall degradative reactions thermodynamically favorable
+  notes: Consumption of hydrogen by a partner can make net butyrate oxidation favorable.
+- reference: DOI:10.1128/AEM.41.4.1029-1039.1981
+  snippet: stopped growth and butyrate degradation
+  notes: The authors observed both effects when hydrogen accumulated.
+- reference: DOI:10.1111/1462-2920.12269
+  snippet: depending on the substrate involved
+  notes: The exchange mechanism varies with the substrate and the organisms.
 canonical_examples:
 - taxon_id: NCBITaxon:863
   taxon_label: Syntrophomonas wolfei
-  note: Type species of Syntrophomonas; original syntrophic fatty-acid oxidiser (coculture
-    with Methanospirillum hungatei).
+  note: The bacterium oxidized fatty acids with hydrogen-consuming partners, including
+    a Desulfovibrio species and methanogens.
   reference: DOI:10.1128/AEM.41.4.1029-1039.1981
 - taxon_id: NCBITaxon:335541
   taxon_label: Syntrophomonas wolfei subsp. wolfei (strain DSM 2245B / Goettingen)
-  note: Reference-proteome strain in which Swol_1933 was identified as one of two
-    butyryl-CoA dehydrogenases expressed during syntrophic growth on butyrate.
-  reference: DOI:10.1128/JB.01605-08
+  note: The protein study mapped two butyryl-CoA dehydrogenases to the genome of the
+    Goettingen strain. The experiment did not quantify their individual contributions.
+  reference: DOI:10.1371/journal.pone.0056905
 causal_graphs:
 - graph_id: syntrophy_interspecies_electron_transfer
-  title: Syntrophy interspecies electron transfer mechanism
-  description: DOI-backed graph for product removal and electron transfer between
-    fermenting syntrophs and methanogenic partners.
+  title: Why a partner can make butyrate oxidation favorable
+  description: Syntrophomonas wolfei oxidizes butyrate to acetate. A partner that
+    removes hydrogen can make the overall reaction favorable. The first oxidation
+    still presents an energetic barrier to hydrogen production. Other partnerships
+    illustrate transfer by formate or direct electrical exchange.
   scope_status: MECHANISTIC
-  scope_notes: This broad graph covers hydrogen-, formate-, and direct-electron-transfer
-    branches that are not universal to every syntrophic partnership. The S. wolfei
-    Swol_1933 example specifically supports syntrophic butyrate oxidation and does
-    not establish the taxon-general DIET branch.
+  scope_notes: The hydrogen, formate and direct transfer examples involve different
+    combinations of organisms and substrates. Protein abundance and activity support
+    parts of a proposed electron transfer route. They do not determine the flux through
+    each protein. The thermophilic example shows product inhibition in a separate
+    pair. The methane endpoint applies only to partnerships with a methanogen.
   nodes:
   - node_id: syntrophy_trait
     label: Syntrophy
     node_type: TRAIT
+    description: Metabolism that depends energetically on a partner removing products.
     grounding: METPO:1002006
-    description: Thermodynamically coupled metabolism between partner organisms.
-  - node_id: syntrophic_product_formation
-    label: syntrophic product formation
-    node_type: BIOLOGICAL_PROCESS
-    description: Product-forming metabolism that depends on product removal by a partner.
-  - node_id: methanogenic_product_consumption
-    label: methanogenic product consumption
-    node_type: BIOLOGICAL_PROCESS
-    description: Hydrogen- or formate-consuming methanogenic partner metabolism.
-  - node_id: molecular_hydrogen
-    label: molecular hydrogen
+  - node_id: butyrate
+    label: butyrate
     node_type: CHEMICAL
-    grounding: CHEBI:18276
-    description: Diffusible interspecies electron carrier.
-  - node_id: formate
-    label: formate
+    description: The four-carbon substrate of the principal example.
+    grounding: CHEBI:17968
+  - node_id: butyrate_catabolism
+    label: butyrate catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Breakdown of butyrate to acetate is coupled to the removal of reducing
+      equivalents in the partnership.
+    grounding: GO:0046359
+  - node_id: butyryl_coa
+    label: butyryl-CoA
     node_type: CHEMICAL
-    grounding: CHEBI:15740
-    description: Diffusible interspecies electron carrier.
-  - node_id: low_hydrogen_condition
-    label: low hydrogen condition
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Product concentration state that permits otherwise unfavorable syntrophic
-      metabolism.
-  - node_id: methanogenesis
-    label: methanogenesis
-    node_type: PATHWAY
-    grounding: METPO:1000844
-    description: Hydrogen- or formate-consuming methane-producing pathway.
-  - node_id: interspecies_hydrogen_transfer
-    label: interspecies hydrogen transfer
-    node_type: BIOLOGICAL_PROCESS
-    description: H2-mediated interspecies electron transfer (MIET) between syntrophic
-      partners.
-  - node_id: interspecies_formate_transfer
-    label: interspecies formate transfer
-    node_type: BIOLOGICAL_PROCESS
-    description: Formate-mediated interspecies electron transfer between syntrophic
-      partners.
-  - node_id: low_hydrogen_partial_pressure
-    label: low hydrogen partial pressure
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Extremely low H2 partial pressure required for thermodynamic feasibility
-      of MIET.
+    description: Activation of butyrate produces this thioester.
+    grounding: CHEBI:15517
+  - node_id: crotonoyl_coa
+    label: crotonoyl-CoA
+    node_type: CHEMICAL
+    description: The product of butyryl-CoA dehydrogenation. The papers use the name
+      crotonyl-CoA.
+    grounding: CHEBI:15473
   - node_id: butyryl_coa_dehydrogenase
-    label: butyryl-CoA dehydrogenase Swol_1933
+    label: butyryl-CoA dehydrogenase
     node_type: GENE_OR_PROTEIN
-    grounding: GO:0004085
-    description: Flavoprotein that oxidizes butanoyl-CoA to crotonyl-CoA during the
-      beta-oxidation branch of syntrophic butyrate metabolism.
+    description: A flavoprotein that oxidizes butyryl-CoA.
     protein_examples:
     - uniprot_id: UniProtKB:Q0AVM4
       protein_label: Butyryl-CoA dehydrogenase Swol_1933
@@ -98,202 +83,458 @@ causal_graphs:
       taxon_label: Syntrophomonas wolfei subsp. wolfei (strain DSM 2245B / Goettingen)
       entry_status: REVIEWED
       proteome_id: UP000001968
-      retrieved_on: '2026-10-22'
-      entry_version: 95
+      retrieved_on: '2026-12-17'
+      entry_version: 96
       sequence_version: 1
-      role: One of the experimentally identified butyryl-CoA dehydrogenases active
-        during syntrophic butyrate oxidation; this example is not a hydrogenase or
-        a marker for every syntrophic metabolism.
+      role: One of the two butyryl-CoA dehydrogenases identified during butyrate oxidation
+        in Syntrophomonas wolfei. Swol_1933 is an ordered locus tag. The second protein
+        maps to Swol_2052.
       evidence:
       - reference: DOI:10.1128/JB.01605-08
-        snippet: peptide mass fingerprinting revealed two Bcd proteins
-        notes: The primary study maps one purified approximately 65-kDa protein to
-          Swol_1933 during syntrophic growth on butyrate; UniProtKB Q0AVM4 is the
-          reviewed protein entry for that locus and strain.
+        snippet: two identified Bcd genes (Swol_1933 and Swol_2052)
+        notes: The discussion identifies both loci. The proteomic study independently
+          assigns the product of Swol_1933 to spot E2.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The protein family is narrower than the range of proteins that
+      can perform the short-chain acyl-CoA reaction. The active molecular function
+      has a separate node.
+  - node_id: short_chain_dehydrogenase_activity
+    label: short-chain fatty acyl-CoA dehydrogenase activity
+    node_type: MOLECULAR_FUNCTION
+    description: In the butyrate pathway this activity oxidizes butyryl-CoA to crotonoyl-CoA.
+    grounding: GO:0016937
+  - node_id: energy_dependent_electron_transfer
+    label: reverse electron transfer from acyl-CoA oxidation
+    node_type: BIOLOGICAL_PROCESS
+    description: Energy input allows electrons to reach the lower potential needed
+      for hydrogen or formate production.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The redox constraint is better established than the sequence
+      of individual carriers. It differs from the specific case of reverse electron
+      flow through complex I.
+  - node_id: acetate
+    label: acetate
+    node_type: CHEMICAL
+    description: The two-carbon product of butyrate oxidation.
+    grounding: CHEBI:30089
+  - node_id: molecular_hydrogen
+    label: dihydrogen
+    node_type: CHEMICAL
+    description: Molecular hydrogen can carry reducing equivalents between partners.
+    grounding: CHEBI:18276
+  - node_id: hyd2
+    label: Hyd2 hydrogenase complex
+    node_type: GENE_OR_PROTEIN
+    description: A membrane-associated hydrogenase implicated in the release of hydrogen
+      from Syntrophomonas wolfei.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison distinguishes an individual hydrogenase system.
+      An activity term would not identify this complex.
+  - node_id: interspecies_hydrogen_transfer
+    label: interspecies hydrogen transfer
+    node_type: BIOLOGICAL_PROCESS
+    description: One organism releases hydrogen and a partner consumes it.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This process spans two organisms and includes the removal of
+      a product. A membrane transporter or hydrogenase activity would describe only
+      one step.
+  - node_id: partner_hydrogen_consumption
+    label: hydrogen consumption by a partner
+    node_type: BIOLOGICAL_PROCESS
+    description: A recipient uses the hydrogen released by the fermenting organism.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This step describes the recipient role without limiting it to
+      methanogenesis.
+  - node_id: low_hydrogen_partial_pressure
+    label: low hydrogen partial pressure
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Product removal changes the energy available from the net carbon
+      oxidation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The relevant level depends on the products, temperature and substrates
+      of the individual system.
+  - node_id: hydrogen_accumulation
+    label: hydrogen accumulation
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Hydrogen builds up relative to the level that permits net syntrophic
+      oxidation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The direction of the change and the particular metabolism determine
+      the effect.
+  - node_id: formate
+    label: formate
+    node_type: CHEMICAL
+    description: A soluble alternative carrier of reducing equivalents.
+    grounding: CHEBI:15740
   - node_id: formate_dehydrogenase_complex
     label: formate dehydrogenase complex
     node_type: GENE_OR_PROTEIN
-    description: Enzyme complex producing/consuming formate in syntrophic formate
-      transfer.
+    description: An enzyme complex implicated in the exchange of formate between partners.
     grounding: GO:0009326
-  - node_id: hydrogenase_complex
-    label: hydrogenase complex
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme complex producing/consuming H2 in syntrophic hydrogen transfer.
+  - node_id: interspecies_formate_transfer
+    label: interspecies formate transfer
+    node_type: BIOLOGICAL_PROCESS
+    description: One organism can dispose of reducing equivalents by releasing formate
+      for consumption by another.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Hydrogenases used in syntrophy span multiple unrelated enzyme
-      families and multisubunit architectures; this cross-taxon node does not identify
-      one exact complex or family.
+    grounding_notes: A single catalytic activity would omit transfer between organisms
+      and removal of the carrier.
+  - node_id: benzoate
+    label: benzoate
+    node_type: CHEMICAL
+    description: A substrate in the comparison with Syntrophus aciditrophicus.
+    grounding: CHEBI:16150
+  - node_id: benzoate_oxidation
+    label: benzoate catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: A distinct substrate and organism illustrate the contribution of
+      formate exchange.
+    grounding: GO:0043639
+  - node_id: methanogenesis
+    label: methanogenesis
+    node_type: PATHWAY
+    description: The partner in several examples can conserve energy through methane
+      formation.
+    grounding: GO:0015948
+  - node_id: methane
+    label: methane
+    node_type: CHEMICAL
+    description: An end product in partnerships with methanogenic recipients.
+    grounding: CHEBI:16183
   - node_id: direct_interspecies_electron_transfer
     label: direct interspecies electron transfer
     node_type: BIOLOGICAL_PROCESS
-    description: 'DIET: electron transfer via conductive structures without soluble
-      H2/formate intermediates.'
-  - node_id: hydrogen_pressure_inhibition
-    label: hydrogen pressure inhibition
-    node_type: STATE
-    description: Thermodynamic inhibition of syntrophic oxidation by elevated H2 partial
-      pressure.
-  - node_id: conductive_pili
-    label: conductive pili (e-pili)
-    node_type: CELLULAR_LOCALIZATION
-    description: Electrically conductive pili that serve as a DIET conduit.
-  - node_id: multiheme_cytochromes
-    label: multiheme c-type cytochromes
-    node_type: GENE_OR_PROTEIN
-    description: Outer-surface multiheme c-type cytochromes mediating DIET.
+    description: Electrons pass between organisms by an electrical connection. This
+      example uses Geobacter metallireducens and Methanosarcina barkeri.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Multiheme c-type cytochromes comprise many non-equivalent families,
-      and this broad DIET claim does not resolve a taxon-specific protein family.
+    grounding_notes: Transfer between two partners is more specific than electron
+      transfer to an unspecified extracellular acceptor.
+  - node_id: conductive_pili
+    label: pilus
+    node_type: CELLULAR_LOCALIZATION
+    description: Cell projection implicated in the electrical connection in the Geobacter
+      example. The comparison did not identify a unique current path.
+    grounding: GO:0009289
+  - node_id: ethanol
+    label: ethanol
+    node_type: CHEMICAL
+    description: Organic substrate oxidized by the donating partner in the direct
+      transfer example.
+    grounding: CHEBI:16236
+  - node_id: ethanol_catabolism
+    label: ethanol catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    description: Breakdown of ethanol provides electrons in the direct transfer example.
+    grounding: GO:0006068
   edges:
-  - subject: syntrophy_trait
-    predicate: requires partner interaction
-    object: methanogenic_product_consumption
-    description: Syntrophic metabolism depends on a partner that consumes products.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2166
-      snippet: metabolic abilities of their syntrophic partner
-      notes: Supports partner dependence in syntrophic communities.
-  - subject: syntrophic_product_formation
-    predicate: transfers electrons via
-    object: molecular_hydrogen
-    description: Hydrogen can carry reducing equivalents between syntrophic partners.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2166
-      snippet: Hydrogen and formate are key components
-      notes: Supports hydrogen as a key interspecies electron-transfer carrier.
-    predicate_id: METPO:2007600
-  - subject: syntrophic_product_formation
-    predicate: transfers electrons via
-    object: formate
-    description: Formate can carry reducing equivalents between syntrophic partners.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2166
-      snippet: transfer of hydrogen and formate
-      notes: Supports formate-mediated interspecies electron transfer.
-    predicate_id: METPO:2007600
-  - subject: methanogenic_product_consumption
-    predicate: consumes
-    object: molecular_hydrogen
-    description: Methanogens keep hydrogen concentrations low enough for syntrophic
-      metabolism.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2166
-      snippet: low hydrogen concentrations, which are created by the methanogen
-      notes: Supports product removal by methanogens as a thermodynamic driver.
-    predicate_id: biolink:consumes
-  - subject: methanogenic_product_consumption
-    predicate: creates
-    object: low_hydrogen_condition
-    description: Hydrogen consumption creates the product-removal condition needed
-      by the syntroph.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2166
-      snippet: live at the limits of what is thermodynamically possible
-      notes: Supports the thermodynamic constraint that product removal relieves.
-    predicate_id: biolink:produces
-  - subject: molecular_hydrogen
-    predicate: participates in
-    object: methanogenesis
-    description: Hydrogen can feed methanogenesis in syntrophic communities.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2166
-      snippet: syntrophic methanogenic communities
-      notes: Supports hydrogen-linked electron flow into methanogenic partners.
-    predicate_id: biolink:participates_in
-  - subject: butyryl_coa_dehydrogenase
-    predicate: participates in
-    object: syntrophic_product_formation
-    description: Swol_1933 catalyzes the butyryl-CoA oxidation step of syntrophic
-      butyrate degradation in S. wolfei.
+  - subject: butyrate_catabolism
+    predicate: contributes to
+    object: syntrophy_trait
+    description: In the Syntrophomonas example, the free energy of the overall conversion
+      depends on removal of the products.
     evidence:
     - reference: DOI:10.1128/JB.01605-08
-      snippet: syntrophic oxidation of butyrate in S. wolfei involves butyryl-CoA
-        dehydrogenases
-      notes: Purified Bcd activity and peptide mass fingerprinting identified Swol_1933
-        in butyrate-grown cells, directly supporting this strain-specific mechanistic
-        edge.
-    predicate_id: biolink:participates_in
-  - subject: low_hydrogen_partial_pressure
+      snippet: partner organism maintains a low hydrogen partial pressure
+      notes: The example connects the activity of the other organism to the direction
+        of the net reaction.
+    predicate_id: RO:0002326
+  - subject: butyrate_catabolism
+    predicate: has input
+    object: butyrate
+    description: The fermenting organism obtains reducing equivalents by oxidizing
+      butyrate.
+    evidence:
+    - reference: DOI:10.1128/AEM.41.4.1029-1039.1981
+      snippet: beta-oxidizes saturated fatty acids (butyrate through octanoate)
+      notes: The original description includes the four-carbon substrate.
+    predicate_id: RO:0002233
+  - subject: butyrate
+    predicate: derives into
+    object: butyryl_coa
+    description: A CoA transferase activates butyrate before its first oxidation.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0056905
+      snippet: butyrate is activated by a CoA-transferase
+      notes: The proteomic study places activation before the dehydrogenase.
+  - subject: butyryl_coa_dehydrogenase
     predicate: enables
-    object: interspecies_hydrogen_transfer
-    description: H2-mediated transfer is thermodynamically feasible only at extremely
-      low H2 partial pressure.
+    object: short_chain_dehydrogenase_activity
+    description: Two dehydrogenases were recovered. The protein example identifies
+      one member of the pair.
     evidence:
-    - reference: DOI:10.3390/fermentation9050467
-      notes: H2-mediated transfer thermodynamically feasible only when H2 < 10^-4
-        atm.
+    - reference: DOI:10.1371/journal.pone.0056905
+      snippet: Swol_1933, encoding the second enzyme
+      notes: The second enzyme in the proposed sequence is a butyryl-CoA dehydrogenase.
     predicate_id: RO:0002327
-  - subject: interspecies_hydrogen_transfer
-    predicate: mediates
-    object: syntrophy_trait
-    description: Interspecies hydrogen transfer is a core mechanistic sub-process
-      of syntrophy.
+  - subject: short_chain_dehydrogenase_activity
+    predicate: has input
+    object: butyryl_coa
+    description: The dehydrogenase oxidizes the activated four-carbon substrate.
     evidence:
-    - reference: DOI:10.3390/fermentation9050467
-      notes: H2-mediated MIET (IHT) is a main interspecies electron transfer mode
-        relevant to syntrophy.
-  - subject: interspecies_formate_transfer
-    predicate: mediates
-    object: syntrophy_trait
-    description: Interspecies formate transfer is a core mechanistic sub-process of
-      syntrophy.
+    - reference: DOI:10.1128/JB.01605-08
+      snippet: butyryl-CoA oxidation
+      notes: This step releases electrons.
+    predicate_id: RO:0002233
+  - subject: short_chain_dehydrogenase_activity
+    predicate: has output
+    object: crotonoyl_coa
+    description: The reaction produces an unsaturated acyl-CoA.
     evidence:
-    - reference: DOI:10.1093/femsre/fuab057
-      notes: Interspecies formate transfer is one of three IET mechanisms in syntrophic
-        propionate oxidation.
-  - subject: formate_dehydrogenase_complex
-    predicate: mediates
-    object: interspecies_formate_transfer
-    description: Formate dehydrogenases provide the enzymatic basis for formate production/consumption
-      in syntrophy.
+    - reference: DOI:10.1371/journal.pone.0056905
+      snippet: from butyryl-CoA to crotonyl-CoA
+      notes: The paper identifies both thioesters.
+    predicate_id: RO:0002234
+  - subject: short_chain_dehydrogenase_activity
+    predicate: part of
+    object: butyrate_catabolism
+    description: The dehydrogenase catalyzes an early oxidation in the pathway.
     evidence:
-    - reference: DOI:10.1186/s40168-020-00885-y
-      notes: Formate dehydrogenases and formate transporters expressed by FA-degrading
-        syntrophic species.
-  - subject: hydrogenase_complex
-    predicate: mediates
+    - reference: DOI:10.1128/JB.01605-08
+      snippet: high activity of Bcd
+      notes: The authors recovered activity in the soluble fraction.
+    predicate_id: biolink:part_of
+  - subject: butyrate_catabolism
+    predicate: has output
+    object: acetate
+    description: Acetate is the carbon product of butyrate oxidation in this partnership.
+    evidence:
+    - reference: DOI:10.1128/JB.01605-08
+      snippet: butyrate to acetate
+      notes: Other substrates can yield additional products.
+    predicate_id: RO:0002234
+  - subject: short_chain_dehydrogenase_activity
+    predicate: causally upstream of
+    object: energy_dependent_electron_transfer
+    description: The electrons from acyl-CoA oxidation require an input of energy
+      to reach the potential needed for hydrogen production.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2016.01795
+      snippet: process called reverse electron transfer
+      notes: This energetic obstacle can remain even when the overall conversion is
+        favorable.
+    predicate_id: RO:0002411
+  - subject: energy_dependent_electron_transfer
+    predicate: contributes to
     object: interspecies_hydrogen_transfer
-    description: Hydrogenases provide the enzymatic basis for H2 production/consumption
-      in syntrophy.
+    description: Reverse electron flow can supply electrons for hydrogen release.
+      The identity and order of all intermediate carriers remain uncertain.
     evidence:
-    - reference: DOI:10.1038/s41396-023-01504-y
-      notes: Hydrogen-mediated transfer supported by expression of hydrogenases in
-        syntrophic communities.
-  - subject: direct_interspecies_electron_transfer
-    predicate: bypasses
-    object: hydrogen_pressure_inhibition
-    description: DIET can overcome inhibition by hydrogen pressure, enabling syntrophy
-      without soluble carriers.
+    - reference: DOI:10.3389/fmicb.2016.01795
+      snippet: hydrogen production from butyrate
+      notes: Hydrogen production was linked to the energy state of the membrane.
+    predicate_id: RO:0002326
+  - subject: hyd2
+    predicate: participates in
+    object: interspecies_hydrogen_transfer
+    description: Hydrogenase activity in a band containing Hyd2 and the expression
+      pattern support a role in the donor cell.
     evidence:
-    - reference: DOI:10.3390/fermentation9100884
-      notes: DIET can overcome the inhibition of hydrogen pressure and formate concentration.
-  - subject: conductive_pili
-    predicate: mediates
-    object: direct_interspecies_electron_transfer
-    description: Conductive pili (e-pili) are a canonical DIET conduit.
-    evidence:
-    - reference: DOI:10.1134/S0026261720020101
-      notes: DIET occurs via conductive pili (e-pili).
-  - subject: multiheme_cytochromes
-    predicate: mediates
-    object: direct_interspecies_electron_transfer
-    description: Outer-surface multiheme c-type cytochromes are a core DIET redox
-      conduit.
-    evidence:
-    - reference: DOI:10.3390/life14050591
-      notes: DIET operates via outer-surface c-type cytochromes.
-  - subject: direct_interspecies_electron_transfer
-    predicate: mediates
+    - reference: DOI:10.3389/fmicb.2016.01795
+      snippet: hydrogenase activity and was comprised of subunits of Hyd2
+      notes: These observations implicate Hyd2 without establishing it as the sole
+        enzyme.
+    predicate_id: biolink:participates_in
+  - subject: interspecies_hydrogen_transfer
+    predicate: contributes to
     object: syntrophy_trait
-    description: Direct interspecies electron transfer is one mechanism that can mediate
-      syntrophic growth without diffusible hydrogen or formate.
+    description: Hydrogen transfer can support syntrophic oxidation without a methanogenic
+      partner. Dehalococcoides mccartyi could receive hydrogen but could not use formate
+      in the reported system.
     evidence:
-    - reference: DOI:10.3389/fmicb.2016.00236
-      snippet: Direct interspecies electron transfer (DIET) has been recognized as
-        an alternative to interspecies H2 transfer as a mechanism for syntrophic growth
-      notes: Verified against the freely available primary-study abstract; the edge
-        does not assert that DIET occurs in every syntrophic pair.
+    - reference: DOI:10.3389/fmicb.2016.01795
+      snippet: exclusively by interspecies hydrogen transfer
+      notes: The partner comparison establishes that hydrogen transfer can suffice.
+    predicate_id: RO:0002326
+  - subject: butyrate_catabolism
+    predicate: has output
+    object: molecular_hydrogen
+    description: Proton reduction produces hydrogen in the hydrogen-transfer example.
+    evidence:
+    - reference: DOI:10.1128/AEM.41.4.1029-1039.1981
+      snippet: H(2) as electron sink product
+      notes: The electron sink differs from the carbon product.
+    predicate_id: RO:0002234
+  - subject: partner_hydrogen_consumption
+    predicate: has input
+    object: molecular_hydrogen
+    description: Recipient organisms can consume hydrogen formed by Syntrophomonas.
+    evidence:
+    - reference: DOI:10.1128/AEM.41.4.1029-1039.1981
+      snippet: H(2)-using bacteria
+      notes: The early study also describes methanogenic partners.
+    predicate_id: RO:0002233
+  - subject: partner_hydrogen_consumption
+    predicate: part of
+    object: interspecies_hydrogen_transfer
+    description: Hydrogen exchange requires a receiving organism. The original study
+      included a hydrogen-consuming Desulfovibrio species.
+    evidence:
+    - reference: DOI:10.1128/AEM.41.4.1029-1039.1981
+      snippet: H(2)-utilizing Desulfovibrio
+      notes: This partner illustrates an alternative to a methanogen.
+    predicate_id: biolink:part_of
+  - subject: partner_hydrogen_consumption
+    predicate: causes
+    object: low_hydrogen_partial_pressure
+    description: Continued use of hydrogen limits its accumulation. This is the product-removal
+      step in the hydrogen example.
+    evidence:
+    - reference: DOI:10.1128/AEM.54.10.2393-2397.1988
+      snippet: depend on both hydrogen and acetate removal
+      notes: An independent study of a thermophilic consortium demonstrates the importance
+        of both products.
+    predicate_id: biolink:causes
+  - subject: low_hydrogen_partial_pressure
+    predicate: positively regulates
+    object: butyrate_catabolism
+    description: Low hydrogen pressure can make net butyrate oxidation energetically
+      favorable. It does not remove every barrier within the pathway.
+    evidence:
+    - reference: DOI:10.1128/AEM.54.10.2393-2397.1988
+      snippet: gradually inhibited the butyrate consumption
+      notes: Stronger inhibition at higher pressure is consistent with this dependence.
+    predicate_id: RO:0002213
+  - subject: hydrogen_accumulation
+    predicate: inhibits
+    object: butyrate_catabolism
+    description: Higher hydrogen pressure can halt substrate consumption in a syntrophic
+      pair.
+    evidence:
+    - reference: DOI:10.1128/AEM.54.10.2393-2397.1988
+      snippet: hydrogen prevented growth and butyrate consumption
+      notes: The thermophilic example supplies independent evidence of product inhibition.
+    predicate_id: RO:0002212
+  - subject: acetate
+    predicate: inhibits
+    object: butyrate_catabolism
+    description: Acetate can also inhibit butyrate use in the thermophilic system.
+      This effect depends on the amount accumulated.
+    evidence:
+    - reference: DOI:10.1128/AEM.54.10.2393-2397.1988
+      snippet: Inhibition gradually increased with increasing acetate concentration
+      notes: The inhibition also declined when an additional organism consumed acetate.
+    predicate_id: RO:0002212
+  - subject: formate_dehydrogenase_complex
+    predicate: participates in
+    object: interspecies_formate_transfer
+    description: In S. wolfei, the location and abundance of formate dehydrogenase
+      support a possible formate route. The measurements do not quantify its flux.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0056905
+      snippet: quinone-linked formate dehydrogenase complex
+      notes: The authors place an externally oriented enzyme in their proposed scheme.
+    predicate_id: biolink:participates_in
+  - subject: interspecies_formate_transfer
+    predicate: has input
+    object: formate
+    description: The receiving partner can consume formate as an alternative carrier
+      of reducing equivalents.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.12269
+      snippet: either H2 or formate transfer
+      notes: The study compares distinct substrates and syntrophs.
+    predicate_id: RO:0002233
+  - subject: interspecies_formate_transfer
+    predicate: contributes to
+    object: syntrophy_trait
+    description: A different partnership links formate exchange to the dependence
+      between a benzoate oxidizer and a methanogen.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.12269
+      snippet: syntrophic benzoate growth
+      notes: The transcript and activity comparisons support the interpretation.
+    predicate_id: RO:0002326
+  - subject: benzoate_oxidation
+    predicate: has input
+    object: benzoate
+    description: Syntrophus aciditrophicus used benzoate in the comparison.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.12269
+      snippet: Syntrophic benzoate oxidation
+      notes: This organism differs from Syntrophomonas wolfei.
+    predicate_id: RO:0002233
+  - subject: benzoate_oxidation
+    predicate: associated with
+    object: interspecies_formate_transfer
+    description: In the benzoate partnership, the functional tests favored a role
+      for formate transfer. The evidence does not show an exclusive route in every
+      condition.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.12269
+      snippet: (fdhA2) was highly differentially expressed
+      notes: The expression of a formate dehydrogenase gene varied strongly in this
+        condition.
+    predicate_id: biolink:associated_with
+  - subject: partner_hydrogen_consumption
+    predicate: contributes to
+    object: methanogenesis
+    description: A methanogenic partner can couple hydrogen use to methane formation.
+      The Desulfovibrio and Dehalococcoides examples do not use this endpoint.
+    evidence:
+    - reference: DOI:10.1128/AEM.00895-14
+      snippet: H2 as an electron donor
+      notes: The hydrogen-consuming Methanosarcina comparison used a different donor
+        organism.
+    predicate_id: RO:0002326
+  - subject: methanogenesis
+    predicate: has output
+    object: methane
+    description: A methanogenic partner releases methane during the joint conversion.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.12269
+      snippet: oxidation and CH4 production
+      notes: The study monitored benzoate conversion and methane together.
+    predicate_id: RO:0002234
+  - subject: ethanol_catabolism
+    predicate: has input
+    object: ethanol
+    description: In a separate pairing, ethanol supplied electrons to Geobacter metallireducens.
+    evidence:
+    - reference: DOI:10.1128/AEM.00895-14
+      snippet: conversion of ethanol to methane
+      notes: The conversion describes the aggregate as a whole.
+    predicate_id: RO:0002233
+  - subject: ethanol_catabolism
+    predicate: contributes to
+    object: direct_interspecies_electron_transfer
+    description: The ethanol oxidation step provides electrons for exchange in the
+      aggregate.
+    evidence:
+    - reference: DOI:10.1128/AEM.00895-14
+      snippet: aggregates that shared electrons
+      notes: The two organisms co-occurred in aggregates.
+    predicate_id: RO:0002326
+  - subject: conductive_pili
+    predicate: contributes to
+    object: direct_interspecies_electron_transfer
+    description: The pilin comparison supports a role for pili under the conditions
+      tested. Conductive material could substitute for them.
+    evidence:
+    - reference: DOI:10.1128/AEM.00895-14
+      snippet: could substitute for pili
+      notes: This comparison does not establish pili as the only possible electrical
+        connection.
+    predicate_id: RO:0002326
+  - subject: direct_interspecies_electron_transfer
+    predicate: contributes to
+    object: methanogenesis
+    description: Methanosarcina barkeri can accept electrons directly for methane
+      formation.
+    evidence:
+    - reference: DOI:10.1128/AEM.00895-14
+      snippet: DIET for CO2 reduction
+      notes: The receiving organism can use more than one electron source.
+    predicate_id: RO:0002326
+  - subject: direct_interspecies_electron_transfer
+    predicate: contributes to
+    object: syntrophy_trait
+    description: Direct electron transfer can support a partnership without a diffusible
+      hydrogen intermediate.
+    evidence:
+    - reference: DOI:10.1128/AEM.00895-14
+      snippet: form of syntrophy
+      notes: The direct exchange example concerns a different donor and recipient.
+    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.936190+00:00'
   curator: seed_from_metpo
@@ -373,4 +614,12 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:Q0AVM4 (94 -> 95 on butyryl_coa_dehydrogenase).'
+  llm_assisted: true
+- timestamp: '2026-12-18T05:52:45Z'
+  curator: codex
+  action: LINK_SYNTROPHIC_PRODUCT_REMOVAL_TO_BUTYRATE_OXIDATION
+  changes: Distinguish the free energy of the net reaction from the cost of transferring
+    electrons out of the first oxidation. Recheck the two dehydrogenases and use the
+    active GO term for their activity. Separate the hydrogen, formate and direct exchange
+    examples by organism and substrate.
   llm_assisted: true

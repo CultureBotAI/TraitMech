@@ -156821,7 +156821,7 @@
     "identifier": "METPO:1000806",
     "label": "Disproportionation",
     "definition": "A metabolism in which a single substrate simultaneously undergoes both oxidation and reduction reactions, with part of the substrate serving as the electron donor and another part serving as the electron acceptor.",
-    "definition_source": "DOI:10.1080/17415990802105770",
+    "definition_source": "DOI:10.1128/AEM.64.1.119-125.1998",
     "trait_category": "METABOLISM",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -156831,125 +156831,184 @@
     "created_by": "Jed Dongjin Kim-Ozaeta",
     "evidence": [
       {
-        "reference": "DOI:10.1080/17415990802105770",
-        "snippet": "serve as both electron donor and acceptor",
-        "notes": "Review supports inorganic sulfur disproportionation as one substrate serving both donor and acceptor roles."
+        "reference": "DOI:10.1128/AEM.64.1.119-125.1998",
+        "snippet": "Elemental sulfur was disproportionated to hydrogen sulfide and sulfate",
+        "notes": "Sulfur in the zero oxidation state gives both a reduced and an oxidized product."
       },
       {
-        "reference": "DOI:10.1016/j.gca.2013.03.013",
-        "snippet": "elemental sulfur disproportionation",
-        "notes": "Study supports elemental sulfur disproportionation in acidophilic microbial metabolism."
+        "reference": "DOI:10.1128/msystems.00954-22",
+        "snippet": "serve as both electron donors and acceptors",
+        "notes": "The paper describes the two roles of a single inorganic substrate."
+      },
+      {
+        "reference": "DOI:10.1126/science.1120306",
+        "snippet": "oxygen-dependent disproportionation of elemental sulfur",
+        "notes": "The purified archaeal enzyme illustrates a different context for the redox split."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:65555",
         "taxon_label": "Desulfocapsa sulfexigens",
-        "note": "Model for inorganic-sulfur disproportionation (S0/thiosulfate/sulfite to sulfate + sulfide as sole energy source).",
+        "note": "The type strain disproportionates several inorganic sulfur compounds. Sulfide removal affects growth on elemental sulfur.",
         "reference": "DOI:10.4056/sigs.3777412"
       },
       {
         "taxon_id": "NCBITaxon:2283",
         "taxon_label": "Acidianus ambivalens",
-        "note": "Thermoacidophilic archaeon whose purified SOR catalyzes oxygen-dependent elemental-sulfur disproportionation; this is distinct from the canonical anaerobic growth mechanism of D. sulfexigens.",
+        "note": "The sulfur oxygenase reductase of this archaeon requires oxygen. The enzyme reaction is distinct from anaerobic growth on sulfur.",
         "reference": "DOI:10.1126/science.1120306"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "sulfur_disproportionation_redox_split",
-        "title": "Sulfur disproportionation redox split",
-        "description": "DOI-backed graph linking a single sulfur intermediate to simultaneous oxidation and reduction products under anoxic conditions.",
+        "title": "Oxidized and reduced products of sulfur disproportionation",
+        "description": "Desulfocapsa forms sulfate and sulfide from elemental sulfur or thiosulfate. Its extracts show two routes for sulfite oxidation. A separate archaeal enzyme couples sulfur oxidation and reduction in the presence of oxygen. Two other enzyme studies explain how tetrathionate can form and break down.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "This cross-taxon graph combines the canonical anaerobic phenotype with chemically explicit TsdA/TetH and oxygen-dependent SOR branches. SOR supports an enzymatic sulfur-disproportionation reaction but is not asserted as the mechanism of anaerobic D. sulfexigens growth; TsdA and TetH occurrence alone is not diagnostic.",
+        "scope_notes": "The arrows summarize multiple organisms. Shared sulfur compounds connect the examples. They do not establish a single pathway. The first step from elemental sulfur and the function of dissimilatory sulfite reductase in Desulfocapsa remain uncertain. ST-27 could grow without direct contact with bulk sulfur. The extracellular sink affects growth and is distinct from an intracellular reductase. Detection of TsdA or tetrathionate hydrolase alone does not demonstrate disproportionation-dependent growth.",
         "nodes": [
           {
             "node_id": "disproportionation_trait",
             "label": "Disproportionation",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000806",
-            "description": "Metabolism in which one substrate is both oxidized and reduced."
+            "description": "Different portions of a substrate undergo oxidation and reduction in the same overall conversion.",
+            "grounding": "METPO:1000806"
           },
           {
             "node_id": "anoxic_condition",
-            "label": "anoxic condition",
+            "label": "absence of oxygen during disproportionation",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Oxygen-free condition for many microbial sulfur disproportionation processes.",
-            "grounding": "PATO:0001456"
-          },
-          {
-            "node_id": "inorganic_sulfur_intermediate",
-            "label": "inorganic sulfur intermediate",
-            "node_type": "CHEMICAL",
-            "description": "Sulfur compound that can act as both electron donor and acceptor."
+            "description": "The anaerobic examples use sulfur compounds in the absence of oxygen.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The condition describes the environment. PATO:0001456 denotes independence from oxygen, a quality of the bearer."
           },
           {
             "node_id": "elemental_sulfur",
             "label": "elemental sulfur",
             "node_type": "CHEMICAL",
-            "description": "Representative sulfur disproportionation substrate.",
-            "grounding": "CHEBI:26833"
-          },
-          {
-            "node_id": "thiosulfate",
-            "label": "thiosulfate",
-            "node_type": "CHEMICAL",
-            "description": "Representative sulfur disproportionation substrate.",
-            "grounding": "CHEBI:16094"
-          },
-          {
-            "node_id": "sulfide",
-            "label": "sulfide",
-            "node_type": "CHEMICAL",
-            "description": "Reduced sulfur product.",
-            "grounding": "CHEBI:15138"
+            "description": "Sulfur in oxidation state zero. The record does not require a particular allotrope.",
+            "grounding": "CHEBI:33403"
           },
           {
             "node_id": "sulfate",
             "label": "sulfate",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:16189",
-            "description": "Oxidized sulfur product."
+            "description": "Sulfur reaches oxidation state +6 in this product.",
+            "grounding": "CHEBI:16189"
           },
           {
-            "node_id": "reverse_sulfate_reduction_pathway",
-            "label": "reverse sulfate reduction pathway",
-            "node_type": "PATHWAY",
-            "description": "Enzymatic route proposed for some sulfur disproportionators."
-          },
-          {
-            "node_id": "tetrathionate",
-            "label": "tetrathionate",
+            "node_id": "hydrogen_sulfide",
+            "label": "hydrogen sulfide",
             "node_type": "CHEMICAL",
-            "description": "S4-intermediate (S4O6 2-) produced from thiosulfate oxidation in the S4I pathway."
+            "description": "The reduced product contains sulfur in oxidation state \u22122. Its protonation in solution depends on pH.",
+            "grounding": "CHEBI:16136"
           },
           {
             "node_id": "sulfite",
             "label": "sulfite",
             "node_type": "CHEMICAL",
-            "description": "Sulfur oxyanion product of elemental sulfur disproportionation by SOR."
+            "description": "The dianion represents the sulfite intermediate. Its protonation in solution depends on pH.",
+            "grounding": "CHEBI:17359"
           },
           {
-            "node_id": "tsda_thiosulfate_dehydrogenase",
-            "label": "TsdA thiosulfate dehydrogenase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme oxidizing thiosulfate to tetrathionate, entry step of the S4 intermediate pathway.",
-            "grounding": "GO:0050338"
+            "node_id": "thiosulfate",
+            "label": "thiosulfate(2-)",
+            "node_type": "CHEMICAL",
+            "description": "A substrate of anaerobic disproportionation and a product of some reactions shown for comparison.",
+            "grounding": "CHEBI:16094"
           },
           {
-            "node_id": "teth_tetrathionate_hydrolase",
-            "label": "TetH tetrathionate hydrolase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme that hydrolyzes/disproportionates tetrathionate to elemental sulfur, thiosulfate, and sulfate.",
+            "node_id": "anaerobic_sulfur_disproportionation",
+            "label": "anaerobic disproportionation of elemental sulfur",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Oxidation and reduction of elemental sulfur in a single microbial metabolism.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "TetH proteins are taxon- and acidophile-specific members of broader hydrolase families; no exact verified GO or InterPro term was assigned to this generic pathway label."
+            "grounding_notes": "The donor and acceptor are portions of the same sulfur substrate. A term for sulfur oxidation would cover only one branch."
+          },
+          {
+            "node_id": "anaerobic_thiosulfate_disproportionation",
+            "label": "anaerobic disproportionation of thiosulfate",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The bacterium obtains both oxidized and reduced sulfur products from thiosulfate.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This conversion differs from thiosulfate oxidation to tetrathionate and from respiration with a separate donor."
+          },
+          {
+            "node_id": "ferrihydrite",
+            "label": "ferrihydrite",
+            "node_type": "CHEMICAL",
+            "description": "An iron mineral that scavenges hydrogen sulfide in the bacterial example.",
+            "grounding": "CHEBI:192761"
+          },
+          {
+            "node_id": "sulfide_removal",
+            "label": "presence of a hydrogen sulfide scavenger",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Scavenging removes a reduced product from the available pool. This step can occur outside the cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The mineral sink is distinct from biological sulfide oxidation. The study does not establish one exclusive reaction mechanism for scavenging."
+          },
+          {
+            "node_id": "growth_on_sulfur",
+            "label": "growth supported by elemental sulfur disproportionation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Growth during the net redox conversion, distinguished from detection of the products alone.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This endpoint requires both biomass production and the specific energy substrate."
+          },
+          {
+            "node_id": "thiosulfate_reductase",
+            "label": "thiosulfate reductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The enzyme proposed to initiate thiosulfate cleavage in Desulfocapsa.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The extract study measured activity without assigning it to an individual sequence."
+          },
+          {
+            "node_id": "thiosulfate_cleavage",
+            "label": "cleavage of thiosulfate to sulfite and sulfide",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Proposed entry reaction on the thiosulfate branch. The physiological donor remains unspecified.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Neither the electron donor nor the identity of a particular reductase complex follows from the reported activity."
+          },
+          {
+            "node_id": "sulfite_oxidoreductase",
+            "label": "sulfite oxidoreductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A catalyst that can oxidize sulfite directly in the Desulfocapsa extracts.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The source does not establish a sequence or a specific physiological electron acceptor."
+          },
+          {
+            "node_id": "direct_sulfite_oxidation",
+            "label": "direct oxidation of sulfite to sulfate",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Oxidation of sulfite without the adenylylsulfate intermediate.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0050310 specifies cytochrome c and GO:0008482 uses oxygen. This activity is represented without choosing either acceptor."
+          },
+          {
+            "node_id": "aps_route",
+            "label": "oxidation of sulfite via adenylylsulfate",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A second route runs the initial part of dissimilatory sulfate reduction in reverse. It involves APS reductase and ATP sulfurylase.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A complete sulfate reduction pathway would specify the wrong direction and additional reactions."
+          },
+          {
+            "node_id": "dioxygen",
+            "label": "dioxygen",
+            "node_type": "CHEMICAL",
+            "description": "Oxygen participates in the archaeal enzyme reaction.",
+            "grounding": "CHEBI:15379"
           },
           {
             "node_id": "sor_sulfur_oxygenase_reductase",
-            "label": "SOR sulfur oxygenase reductase",
+            "label": "sulfur oxygenase reductase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme catalyzing O2-dependent disproportionation of elemental sulfur into sulfite and sulfide.",
-            "grounding": "GO:0033755",
+            "description": "An archaeal enzyme whose subunits form a hollow assembly.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P29082",
@@ -156958,226 +157017,530 @@
                 "taxon_id": "NCBITaxon:2283",
                 "taxon_label": "Acidianus ambivalens",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 102,
+                "retrieved_on": "2026-12-17",
+                "entry_version": 103,
                 "sequence_version": 3,
-                "role": "Catalytic subunit forming the homo-24-mer SOR that performs oxygen-dependent elemental-sulfur disproportionation in A. ambivalens.",
+                "role": "The subunits assemble into an enzyme that converts elemental sulfur to oxidized and reduced products in the presence of oxygen. The earlier purification paper calls this organism Desulfurolobus ambivalens.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1126/science.1120306",
-                    "snippet": "catalyzes an oxygen-dependent disproportionation of elemental sulfur",
-                    "notes": "The primary structural and biochemical study establishes the reaction and self-compartmentalized SOR assembly; UniProtKB P29082 is the reviewed A. ambivalens sor product."
+                    "snippet": "reductase from the thermoacidophilic archaeon Acidianus ambivalens",
+                    "notes": "The structure identifies the enzyme and its source. UniProt records both names for the archaeon."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The protein assembly is distinct from its reaction, represented separately by GO:0033755."
           },
           {
-            "node_id": "iron_sulfide_mineral",
-            "label": "iron-sulfide mineral formation",
+            "node_id": "sor_activity",
+            "label": "sulfur oxygenase/reductase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "In the presence of oxygen, the enzyme produces both sulfite and hydrogen sulfide from sulfur.",
+            "grounding": "GO:0033755"
+          },
+          {
+            "node_id": "tetrathionate",
+            "label": "tetrathionate(2-)",
             "node_type": "CHEMICAL",
-            "description": "Fe-sulfide mineral (e.g., FeSx) formed when produced sulfide is scavenged, removing inhibitory sulfide."
+            "description": "An oxidized product of thiosulfate that can itself undergo hydrolysis.",
+            "grounding": "CHEBI:15226"
+          },
+          {
+            "node_id": "tsda_thiosulfate_dehydrogenase",
+            "label": "TsdA cytochrome",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A diheme cytochrome that catalyzes tetrathionate formation in Allochromatium vinosum.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The activity has its own node. A c-type cytochrome class would include proteins with other functions."
+          },
+          {
+            "node_id": "thiosulfate_dehydrogenase_activity",
+            "label": "thiosulfate dehydrogenase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The oxidative direction joins two thiosulfate ions to form tetrathionate.",
+            "grounding": "GO:0050338"
+          },
+          {
+            "node_id": "tetrathionate_hydrolase",
+            "label": "tetrathionate hydrolase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A catalyst purified from the organism called Thiobacillus acidophilus in the study.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The preparation establishes the protein activity without assigning a particular gene or sequence."
+          },
+          {
+            "node_id": "tetrathionate_hydrolysis",
+            "label": "hydrolysis of tetrathionate",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Conversion of tetrathionate to a mixture of sulfur products in a separate enzyme study.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The measured endpoints include three products. The initiating intermediates were unresolved."
           }
         ],
         "edges": [
           {
-            "subject": "disproportionation_trait",
-            "predicate": "occurs in",
-            "object": "anoxic_condition",
-            "description": "Sulfur disproportionation is commonly observed as anaerobic microbial metabolism.",
+            "subject": "anaerobic_sulfur_disproportionation",
+            "predicate": "contributes to",
+            "object": "disproportionation_trait",
+            "description": "A portion of the sulfur becomes more oxidized and another portion becomes more reduced.",
             "evidence": [
               {
-                "reference": "DOI:10.1080/17415990802105770",
-                "snippet": "microbiologically catalyzed chemolithotrophic process",
-                "notes": "Supports microbial sulfur disproportionation under non-oxygenated sulfur cycling contexts."
+                "reference": "DOI:10.1128/msystems.00954-22",
+                "snippet": "S0 disproportionation",
+                "notes": "The ST-27 comparison distinguishes the dual role from oxidation or reduction alone."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "anaerobic_sulfur_disproportionation",
+            "predicate": "occurs in",
+            "object": "anoxic_condition",
+            "description": "The Desulfocapsa strain carries out the conversion anaerobically.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.64.1.119-125.1998",
+                "snippet": "anaerobic, gram-negative bacterium",
+                "notes": "The study connects the anaerobic isolate with sulfur conversion."
               }
             ],
             "predicate_id": "biolink:occurs_in"
           },
           {
-            "subject": "inorganic_sulfur_intermediate",
-            "predicate": "serves as electron donor and acceptor",
-            "object": "disproportionation_trait",
-            "description": "A single sulfur intermediate provides both donor and acceptor halves.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1080/17415990802105770",
-                "snippet": "serve as both electron donor and acceptor",
-                "notes": "Directly supports the defining redox split."
-              }
-            ],
-            "predicate_id": "METPO:2007603"
-          },
-          {
-            "subject": "elemental_sulfur",
-            "predicate": "example of",
-            "object": "inorganic_sulfur_intermediate",
-            "description": "Elemental sulfur is a disproportionation substrate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.gca.2013.03.013",
-                "snippet": "elemental sulfur disproportionation",
-                "notes": "Supports elemental sulfur as a substrate."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "thiosulfate",
-            "predicate": "example of",
-            "object": "inorganic_sulfur_intermediate",
-            "description": "Thiosulfate is a disproportionation substrate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1080/17415990802105770",
-                "snippet": "elemental sulfur, thiosulfate, and sulfite",
-                "notes": "Supports thiosulfate among disproportionated sulfur intermediates."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "inorganic_sulfur_intermediate",
-            "predicate": "reduced to",
-            "object": "sulfide",
-            "description": "One fraction of the substrate is reduced to sulfide.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1080/17415990802105770",
-                "snippet": "generate hydrogen sulfide and sulfate",
-                "notes": "Supports sulfide as reduced product."
-              }
-            ]
-          },
-          {
-            "subject": "inorganic_sulfur_intermediate",
-            "predicate": "oxidized to",
-            "object": "sulfate",
-            "description": "One fraction of the substrate is oxidized to sulfate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1080/17415990802105770",
-                "snippet": "generate hydrogen sulfide and sulfate",
-                "notes": "Supports sulfate as oxidized product."
-              }
-            ],
-            "predicate_id": "METPO:2007405"
-          },
-          {
-            "subject": "reverse_sulfate_reduction_pathway",
-            "predicate": "participates in",
-            "object": "disproportionation_trait",
-            "description": "Some disproportionating microbes use reversed sulfate-reduction enzymes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1080/17415990802105770",
-                "snippet": "reverse the sulfate reduction pathway",
-                "notes": "Supports the proposed pathway mechanism for some isolates."
-              }
-            ],
-            "predicate_id": "biolink:participates_in"
-          },
-          {
-            "subject": "thiosulfate",
-            "predicate": "derives into",
-            "object": "sulfate",
-            "description": "Thiosulfate disproportionation yields sulfate as the oxidized product.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/msystems.00954-22",
-                "notes": "Thiosulfate disproportionation follows the stoichiometry S2O3(2-) + H2O -> SO4(2-) + HS- + H+."
-              }
-            ],
-            "predicate_id": "RO:0001001"
-          },
-          {
-            "subject": "thiosulfate",
-            "predicate": "derives into",
-            "object": "sulfide",
-            "description": "Thiosulfate disproportionation yields sulfide as the reduced product.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/msystems.00954-22",
-                "notes": "Thiosulfate disproportionation follows the stoichiometry S2O3(2-) + H2O -> SO4(2-) + HS- + H+."
-              }
-            ],
-            "predicate_id": "RO:0001001"
-          },
-          {
-            "subject": "tsda_thiosulfate_dehydrogenase",
-            "predicate": "catalyzes oxidation of",
-            "object": "thiosulfate",
-            "description": "TsdA oxidizes thiosulfate to tetrathionate, the entry step of the S4 intermediate pathway.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2024.1426584",
-                "notes": "tsdA (and doxDA) catalyze conversion of thiosulfate (S2O3 2-) to tetrathionate (S4O6 2-)."
-              }
-            ]
-          },
-          {
-            "subject": "tsda_thiosulfate_dehydrogenase",
-            "predicate": "produces",
-            "object": "tetrathionate",
-            "description": "Product of TsdA-catalyzed thiosulfate oxidation is tetrathionate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2024.1426584",
-                "notes": "tsdA catalyzes conversion of thiosulfate to tetrathionate (S4O6 2-)."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "teth_tetrathionate_hydrolase",
-            "predicate": "disproportionates",
-            "object": "tetrathionate",
-            "description": "TetH hydrolyzes/disproportionates tetrathionate into elemental sulfur, thiosulfate, and sulfate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2024.1426584",
-                "notes": "Tetrathionate can be subsequently disproportionated via tetH to form S0, S2O3 2-, and SO4 2-."
-              }
-            ],
-            "predicate_id": "METPO:2007811"
-          },
-          {
-            "subject": "sor_sulfur_oxygenase_reductase",
-            "predicate": "disproportionates",
+            "subject": "anaerobic_sulfur_disproportionation",
+            "predicate": "has input",
             "object": "elemental_sulfur",
-            "description": "SOR catalyzes disproportionation of elemental sulfur, releasing sulfite and sulfide.",
+            "description": "Elemental sulfur is the energy substrate of this branch.",
             "evidence": [
               {
-                "reference": "DOI:10.1007/978-3-031-54306-7_15",
-                "notes": "The SOR catalyzes an O2-dependent S0 disproportionation releasing SO3 2- and HS-."
+                "reference": "DOI:10.4056/sigs.3777412",
+                "snippet": "elemental sulfur serves both as electron donor and electron acceptor",
+                "notes": "This comparison concerns the type strain."
               }
             ],
-            "predicate_id": "METPO:2007811"
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "sor_sulfur_oxygenase_reductase",
-            "predicate": "produces",
-            "object": "sulfite",
-            "description": "Sulfite is the oxidized product of SOR-catalyzed elemental sulfur disproportionation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/978-3-031-54306-7_15",
-                "notes": "SOR catalyzes an O2-dependent S0 disproportionation releasing SO3 2- and HS-."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "iron_sulfide_mineral",
-            "predicate": "scavenges",
-            "object": "sulfide",
-            "description": "Formation of Fe-sulfide minerals scavenges produced sulfide, relieving product inhibition of sulfur disproportionation.",
+            "subject": "anaerobic_sulfur_disproportionation",
+            "predicate": "has output",
+            "object": "hydrogen_sulfide",
+            "description": "Reduction of sulfur yields hydrogen sulfide.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/msystems.00954-22",
-                "notes": "Ferrihydrite scavenges produced sulfide as Fe-sulfide."
+                "snippet": "hydrogen sulfide",
+                "notes": "Sulfide accompanies an oxidized product."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "anaerobic_sulfur_disproportionation",
+            "predicate": "has output",
+            "object": "sulfate",
+            "description": "Oxidation of the other portion of sulfur yields sulfate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.00954-22",
+                "snippet": "sulfate were produced by strain ST-27",
+                "notes": "The authors measured sulfate and dissolved sulfide together without ferrihydrite."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "ferrihydrite",
+            "predicate": "associated with",
+            "object": "sulfide_removal",
+            "description": "Ferrihydrite supplied a sink for reduced sulfur.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.64.1.119-125.1998",
+                "snippet": "hydrogen sulfide scavenger, e.g., ferrihydrite",
+                "notes": "The mineral illustrates a scavenger in this study."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "anaerobic_sulfur_disproportionation",
+            "predicate": "contributes to",
+            "object": "growth_on_sulfur",
+            "description": "The bacterium can obtain energy for growth from disproportionation of sulfur.",
+            "evidence": [
+              {
+                "reference": "DOI:10.4056/sigs.3777412",
+                "snippet": "thrive on the disproportionation of elemental sulfur",
+                "notes": "The energy source is distinguished from the additional condition for growth."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "growth_on_sulfur",
+            "predicate": "depends on",
+            "object": "sulfide_removal",
+            "description": "The strain formed products without a scavenger but showed no detectable growth on elemental sulfur in its absence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.64.1.119-125.1998",
+                "snippet": "no growth occurred",
+                "notes": "The comparison separates detection of sulfate and sulfide from growth."
+              }
+            ],
+            "predicate_id": "RO:0002502"
+          },
+          {
+            "subject": "anaerobic_thiosulfate_disproportionation",
+            "predicate": "contributes to",
+            "object": "disproportionation_trait",
+            "description": "Thiosulfate supplies both oxidized and reduced sulfur. Dependence of growth on a scavenger differs from the elemental sulfur case.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.64.1.119-125.1998",
+                "snippet": "disproportionation of thiosulfate and sulfite",
+                "notes": "The original isolate also grew by disproportionating thiosulfate and sulfite."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "anaerobic_thiosulfate_disproportionation",
+            "predicate": "has input",
+            "object": "thiosulfate",
+            "description": "Thiosulfate serves as the energy substrate of this branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.00954-22",
+                "snippet": "thiosulfate was disproportionated",
+                "notes": "The process also occurs outside Desulfocapsa."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "thiosulfate_reductase",
+            "predicate": "enables",
+            "object": "thiosulfate_cleavage",
+            "description": "The proposed initial reaction splits thiosulfate. The authors observed the activity only in extracts from the thiosulfate condition.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1023/A:1024255830925",
+                "snippet": "Thiosulfate reductase",
+                "notes": "The identity of the catalyst rests on activity in an extract."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "thiosulfate_cleavage",
+            "predicate": "part of",
+            "object": "anaerobic_thiosulfate_disproportionation",
+            "description": "The authors propose cleavage as the entry reaction on thiosulfate. The first reaction on elemental sulfur remained unknown.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1023/A:1024255830925",
+                "snippet": "first step in thiosulfate disproportionation",
+                "notes": "This assignment is a hypothesis."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "thiosulfate_cleavage",
+            "predicate": "has output",
+            "object": "sulfite",
+            "description": "Cleavage provides sulfite for the oxidative branch.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1023/A:1024255830925",
+                "snippet": "sulfite and sulfide",
+                "notes": "One cleavage product can undergo further oxidation."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "anaerobic_thiosulfate_disproportionation",
+            "predicate": "has output",
+            "object": "hydrogen_sulfide",
+            "description": "The reduced sulfur product is reported as sulfide. Hydrogen sulfide represents it here.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.00954-22",
+                "snippet": "dissolved sulfide by strain ST-27",
+                "notes": "The experiment excluded gaseous sulfide from the measured value."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "sulfite_oxidoreductase",
+            "predicate": "enables",
+            "object": "direct_sulfite_oxidation",
+            "description": "Sulfite oxidoreductase can carry out the direct reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1023/A:1024255830925",
+                "snippet": "sulfite oxidoreductase",
+                "notes": "This is one activity detected in extracts."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "direct_sulfite_oxidation",
+            "predicate": "has input",
+            "object": "sulfite",
+            "description": "Sulfite is an intermediate in the oxidation of both substrates.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1023/A:1024255830925",
+                "snippet": "observed to be an intermediate",
+                "notes": "The extract study describes this intermediate for both compounds."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "direct_sulfite_oxidation",
+            "predicate": "has output",
+            "object": "sulfate",
+            "description": "Oxidation of sulfite gives sulfate directly.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1023/A:1024255830925",
+                "snippet": "sulfite to sulfate",
+                "notes": "No APS intermediate is needed in this branch."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "aps_route",
+            "predicate": "has input",
+            "object": "sulfite",
+            "description": "The alternative route uses the same intermediate. The authors describe the reverse of the early steps of sulfate reduction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1023/A:1024255830925",
+                "snippet": "APS reductase and ATP sulfurylase",
+                "notes": "The study does not measure the proportion of flux through either route."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "sor_sulfur_oxygenase_reductase",
+            "predicate": "enables",
+            "object": "sor_activity",
+            "description": "Subunits of the archaeal enzyme assemble around an internal cavity. The catalytic sites face the interior.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.1120306",
+                "snippet": "Twenty-four monomers form a large hollow sphere",
+                "notes": "The structure establishes the assembly."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "sor_activity",
+            "predicate": "contributes to",
+            "object": "disproportionation_trait",
+            "description": "The oxygen-dependent activity both oxidizes and reduces sulfur.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.1120306",
+                "snippet": "both sulfur oxidation and sulfur reduction",
+                "notes": "The authors suggest that iron has a role in both reactions."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "sor_activity",
+            "predicate": "has input",
+            "object": "elemental_sulfur",
+            "description": "Elemental sulfur supplies sulfur atoms to products at two oxidation states.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.171.3.1638-1643.1989",
+                "snippet": "hydrogen sulfide from sulfur",
+                "notes": "The study measured coupled production of oxidized and reduced sulfur."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "sor_activity",
+            "predicate": "has input",
+            "object": "dioxygen",
+            "description": "The preparation required oxygen for the coupled reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.171.3.1638-1643.1989",
+                "snippet": "In the presence of oxygen",
+                "notes": "This enzyme is a separate example from the anaerobic pathway."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "sor_activity",
+            "predicate": "has output",
+            "object": "sulfite",
+            "description": "Sulfite is an oxidized product of the enzyme reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.171.3.1638-1643.1989",
+                "snippet": "simultaneously produced sulfite",
+                "notes": "The study also measured hydrogen sulfide."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "sor_activity",
+            "predicate": "has output",
+            "object": "hydrogen_sulfide",
+            "description": "The same reaction yields reduced sulfur as hydrogen sulfide.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.171.3.1638-1643.1989",
+                "snippet": "sulfite to hydrogen sulfide production",
+                "notes": "The authors report both products from one preparation."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "sulfite",
+            "predicate": "derives into",
+            "object": "thiosulfate",
+            "description": "Most of the thiosulfate detected with the archaeal enzyme formed when sulfite reacted chemically with sulfur.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.171.3.1638-1643.1989",
+                "snippet": "chemical reaction between sulfite and sulfur",
+                "notes": "Nonenzymatic controls explain most of the observed thiosulfate."
+              }
+            ],
+            "predicate_id": "RO:0001001"
+          },
+          {
+            "subject": "tsda_thiosulfate_dehydrogenase",
+            "predicate": "enables",
+            "object": "thiosulfate_dehydrogenase_activity",
+            "description": "In Allochromatium vinosum, TsdA catalyzes the oxidative reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1462-2920.2012.02820.x",
+                "snippet": "thiosulfate dehydrogenase (TsdA) from the purple sulfur bacterium Allochromatium vinosum",
+                "notes": "The study combined protein characterization with a genetic assignment."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "thiosulfate_dehydrogenase_activity",
+            "predicate": "has input",
+            "object": "thiosulfate",
+            "description": "A separate oxidative route uses thiosulfate as a donor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1462-2920.2012.02820.x",
+                "snippet": "use thiosulfate as a supplemental",
+                "notes": "TsdA can occur in other metabolic contexts."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "thiosulfate_dehydrogenase_activity",
+            "predicate": "has output",
+            "object": "tetrathionate",
+            "description": "Oxidation of thiosulfate gives tetrathionate. This step alone does not identify a disproportionating organism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1462-2920.2012.02820.x",
+                "snippet": "tetrathionate-forming thiosulfate dehydrogenase",
+                "notes": "This is a product of a distinct enzyme reaction."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "tetrathionate_hydrolase",
+            "predicate": "enables",
+            "object": "tetrathionate_hydrolysis",
+            "description": "An enzyme isolated from a different organism catalyzes tetrathionate hydrolysis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.00678.x",
+                "snippet": "enzyme capable of hydrolysing tetrathionate",
+                "notes": "The authors purified the catalyst from Thiobacillus acidophilus."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "tetrathionate_hydrolysis",
+            "predicate": "has input",
+            "object": "tetrathionate",
+            "description": "Tetrathionate is the substrate. The authors did not identify the first intermediates.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.00678.x",
+                "snippet": "initial intermediates formed from tetrathionate",
+                "notes": "The component studies do not establish a linear pathway in a single organism."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "tetrathionate_hydrolysis",
+            "predicate": "has output",
+            "object": "thiosulfate",
+            "description": "Hydrolysis gives thiosulfate as one endpoint.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.00678.x",
+                "snippet": "converts tetrathionate into thiosulfate",
+                "notes": "This product also serves as an input to separate reactions."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "tetrathionate_hydrolysis",
+            "predicate": "has output",
+            "object": "elemental_sulfur",
+            "description": "The products include insoluble sulfur.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.00678.x",
+                "snippet": "scattering of insoluble sulfur",
+                "notes": "This is a measured endpoint of hydrolysis."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "tetrathionate_hydrolysis",
+            "predicate": "has output",
+            "object": "sulfate",
+            "description": "The authors also report sulfate in the product mixture.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1997.00678.x",
+                "snippet": "thiosulfate, sulfur and sulfate",
+                "notes": "The endpoint mixture differs from that of the anaerobic sulfur branch."
+              }
+            ],
+            "predicate_id": "RO:0002234"
           }
         ]
       }
@@ -157314,6 +157677,13 @@
         "curator": "claude",
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:P29082 (101 -> 102 on sor_sulfur_oxygenase_reductase).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T05:52:46Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_SULFUR_DISPROPORTIONATION_FROM_OXIDATION_AND_HYDROLYSIS",
+        "changes": "Map elemental sulfur and its shared chemical label to CHEBI:33403. Distinguish scavenging from an enzymatic reduction, two possible routes for sulfite oxidation, and the unresolved first step on elemental sulfur. Separate the archaeal enzyme from its activity and distinguish secondary thiosulfate formation from TsdA and hydrolase chemistry.",
         "llm_assisted": true
       }
     ]
@@ -161476,78 +161846,251 @@
     "evidence": [
       {
         "reference": "DOI:10.1016/j.bbabio.2008.09.008",
-        "snippet": "electron transfer process",
-        "notes": "Review supports electron donor-to-acceptor flow in membrane respiratory chains."
+        "snippet": "membrane-bound electron transport chain",
+        "notes": "An electron transport chain couples a series of redox reactions. The contribution to a gradient depends on the organization of the chain."
       },
       {
-        "reference": "DOI:10.1038/nrmicro.2016.93",
-        "snippet": "c-type cytochromes and microbial nanowires",
-        "notes": "Review supports extracellular electron-transfer mechanisms."
+        "reference": "DOI:10.1128/AEM.01834-09",
+        "snippet": "mineral-phase electron acceptors",
+        "notes": "The acceptor can lie outside the cell. The study examines how electrons traverse the periplasm."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.69.3.1548-1555.2003",
+        "snippet": "electrode reduction supported the growth",
+        "notes": "The Geobacter experiment supplies a separate example of an external electron acceptor."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:35554",
         "taxon_label": "Geobacter sulfurreducens",
-        "note": "extracellular electron transfer via pili/cytochromes",
-        "reference": "DOI:10.1126/science.1088727"
+        "note": "Acetate oxidation supplies electrons to an electrode in the reported comparison.",
+        "reference": "DOI:10.1128/AEM.69.3.1548-1555.2003"
       },
       {
         "taxon_id": "NCBITaxon:70863",
         "taxon_label": "Shewanella oneidensis",
-        "note": "extracellular electron transfer to metals",
-        "reference": "DOI:10.1038/nbt749"
+        "note": "The outer membrane complex transfers electrons across a lipid bilayer.",
+        "reference": "DOI:10.1073/pnas.0900086106"
       },
       {
         "taxon_id": "NCBITaxon:211586",
         "taxon_label": "Shewanella oneidensis MR-1",
-        "note": "Strain-level extracellular electron-transfer model paired to its MtrC surface decaheme cytochrome.",
-        "reference": "DOI:10.1073/pnas.0604517103"
+        "note": "Cellular assays distinguish substrate-specific contributions of the outer domains of MtrC.",
+        "reference": "DOI:10.1002/pro.70243"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "electron_transfer_redox_carriers",
-        "title": "Electron transfer redox carrier mechanism",
-        "description": "DOI-backed graph for electron donor/acceptor chemistry, redox proteins, membrane electron transport, and extracellular electron-transfer structures.",
+        "title": "Electron transfer to oxygen, iron minerals and an electrode",
+        "description": "Respiratory carriers join oxidation of a donor to reduction of an acceptor. A bacterial aerobic chain illustrates energy coupling. In Shewanella, electrons can travel from the inner membrane to mineral surfaces through periplasmic cytochromes and an outer membrane complex. Geobacter illustrates transfer to an electrode.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "This is a composite graph spanning respiratory-chain and extracellular electron-transfer modules. The MtrC example supports the S. oneidensis MR-1 extracellular branch only; it does not ground the generic respiratory complexes or imply that MtrC participates in all electron-transfer traits.",
+        "scope_notes": "These are separate examples. The proton pump belongs to the aerobic example. The periplasmic exchanges were measured in vitro, and their relative flux in cells remains uncertain. The proteoliposome tests used an artificial donor. Intact cells can retain metal reduction without MtrC, and the effects of shortening this protein depend on the acceptor. The diagram omits intermediate reactions and does not specify a universal chain or a stoichiometric balance.",
         "nodes": [
           {
             "node_id": "electron_transfer_trait",
             "label": "Electron transfer",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000805",
-            "description": "Metabolic electron movement from donor to acceptor."
+            "description": "The metabolic transfer of electrons from a donor to an acceptor.",
+            "grounding": "METPO:1000805"
           },
           {
             "node_id": "electron_donor",
             "label": "electron donor",
             "node_type": "CHEMICAL",
-            "description": "Reduced substrate or carrier supplying electrons.",
+            "description": "A participant that loses electrons in a redox reaction.",
             "grounding": "CHEBI:15022"
           },
           {
             "node_id": "electron_acceptor",
             "label": "electron acceptor",
             "node_type": "CHEMICAL",
-            "description": "Oxidized substrate or carrier receiving electrons."
+            "description": "A participant that gains electrons in a redox reaction.",
+            "grounding": "CHEBI:17654"
           },
           {
-            "node_id": "redox_protein",
-            "label": "redox protein",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Protein carrier mediating electron transfer.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Redox protein is an umbrella label spanning unrelated carrier families and activities, so no single exact GO or InterPro term represents this generic node."
+            "node_id": "membrane_electron_transport_chain",
+            "label": "electron transport chain",
+            "node_type": "PATHWAY",
+            "description": "Carriers pass electrons between donor and terminal acceptor.",
+            "grounding": "GO:0022900"
           },
           {
-            "node_id": "cytochrome",
-            "label": "c-type cytochrome",
+            "node_id": "aerobic_chain",
+            "label": "aerobic electron transport chain",
+            "node_type": "PATHWAY",
+            "description": "The respiratory example ends in reduction of oxygen.",
+            "grounding": "GO:0019646"
+          },
+          {
+            "node_id": "nadh",
+            "label": "NADH",
+            "node_type": "CHEMICAL",
+            "description": "A reduced cofactor that can supply electrons to the respiratory chain.",
+            "grounding": "CHEBI:16908"
+          },
+          {
+            "node_id": "complex_i",
+            "label": "NADH dehydrogenase complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Heme-containing electron-transfer protein.",
+            "description": "The E. coli complex couples electron transfer to proton movement.",
+            "grounding": "GO:0030964"
+          },
+          {
+            "node_id": "nadh_ubiquinone_activity",
+            "label": "NADH dehydrogenase (ubiquinone) activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "NADH oxidation coupled to reduction of ubiquinone and movement of protons.",
+            "grounding": "GO:0008137"
+          },
+          {
+            "node_id": "ubiquinone",
+            "label": "ubiquinones",
+            "node_type": "CHEMICAL",
+            "description": "The oxidized quinones that receive electrons from complex I in the example.",
+            "grounding": "CHEBI:16389"
+          },
+          {
+            "node_id": "ubiquinol",
+            "label": "ubiquinol",
+            "node_type": "CHEMICAL",
+            "description": "A reduced quinone that carries electrons in the membrane.",
+            "grounding": "CHEBI:17976"
+          },
+          {
+            "node_id": "proton_translocation",
+            "label": "outward proton transport coupled to complex I",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Movement of protons from the cytoplasm toward the periplasm during electron transfer.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The broad c-type cytochrome label spans many monoheme and multiheme families; the MtrC example illustrates one source-backed extracellular branch without narrowing the generic node to that family.",
+            "grounding_notes": "The process specifies the outward direction and the complex I coupling step. GO:0008137 describes the enzyme activity."
+          },
+          {
+            "node_id": "proton_motive_force",
+            "label": "proton motive force",
+            "node_type": "STATE",
+            "description": "A transmembrane electrochemical difference for protons. The record retains the proposed METPO identifier used in the repository mapping.",
+            "grounding": "METPO:1007500"
+          },
+          {
+            "node_id": "molecular_oxygen",
+            "label": "dioxygen",
+            "node_type": "CHEMICAL",
+            "description": "The terminal electron acceptor of the aerobic example.",
+            "grounding": "CHEBI:15379"
+          },
+          {
+            "node_id": "water",
+            "label": "water",
+            "node_type": "CHEMICAL",
+            "description": "The reduction product of oxygen in this example.",
+            "grounding": "CHEBI:15377"
+          },
+          {
+            "node_id": "extracellular_electron_transfer",
+            "label": "extracellular electron transfer",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Transfer from the cell to an external acceptor, illustrated here by a mineral and an electrode.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0022900 does not specify the location of the acceptor. This branch describes outward transfer."
+          },
+          {
+            "node_id": "menaquinol",
+            "label": "menaquinol",
+            "node_type": "CHEMICAL",
+            "description": "The reduced quinone that supplies electrons to CymA.",
+            "grounding": "CHEBI:18151"
+          },
+          {
+            "node_id": "cyma",
+            "label": "CymA quinol dehydrogenase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "An inner membrane cytochrome that supplies electrons to periplasmic proteins.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The name identifies the CymA family in the Shewanella system. It excludes other quinol dehydrogenases."
+          },
+          {
+            "node_id": "small_tetraheme_cytochrome",
+            "label": "small tetraheme cytochrome STC",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A periplasmic cytochrome that can interact separately with the inner and outer membrane partners.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The name refers to the STC carrier in this pathway. A term for c-type cytochromes would also include CymA, MtrA and MtrC."
+          },
+          {
+            "node_id": "fcca",
+            "label": "FccA fumarate reductase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A soluble periplasmic enzyme that can exchange electrons with MtrA.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The FccA protein has both catalytic and redox partner roles. A fumarate reductase activity alone would omit the second role."
+          },
+          {
+            "node_id": "mtra",
+            "label": "MtrA decaheme cytochrome",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The periplasm-facing cytochrome of the outer membrane complex.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q8EG35",
+                "protein_label": "Extracelllular iron oxide respiratory system periplasmic decaheme cytochrome c component MtrA",
+                "gene_symbol": "mtrA",
+                "taxon_id": "NCBITaxon:211586",
+                "taxon_label": "Shewanella oneidensis MR-1",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000008186",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 127,
+                "sequence_version": 1,
+                "role": "MtrA is the decaheme component on the periplasmic side. Its sequence matches the translation of SO_1777 in the MR-1 chromosome.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/AEM.01834-09",
+                    "snippet": "decaheme c-type cytochrome MtrA",
+                    "notes": "The study measures electron transfer to this cytochrome. The accession identifies the MR-1 component."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This node distinguishes the MtrA family from the decaheme cytochrome at the surface. The individual accession belongs to the example."
+          },
+          {
+            "node_id": "mtrb",
+            "label": "MtrB outer membrane porin",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The porin houses MtrA in the outer membrane.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q8CVD4",
+                "protein_label": "Extracellular iron oxide respiratory system outer membrane component MtrB",
+                "gene_symbol": "mtrB",
+                "taxon_id": "NCBITaxon:211586",
+                "taxon_label": "Shewanella oneidensis MR-1",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000008186",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 93,
+                "sequence_version": 1,
+                "role": "MtrB is the porin associated with the decaheme proteins in the outer membrane. The sequence matches SO_1776.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1073/pnas.1220074110",
+                    "snippet": "transmembrane porin, MtrB",
+                    "notes": "The authors identify the porin separately from the two heme carriers."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A generic porin term would also include channels unrelated to electron transfer."
+          },
+          {
+            "node_id": "mtrc",
+            "label": "MtrC surface decaheme cytochrome",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The exposed cytochrome exchanges electrons with extracellular acceptors.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:Q8EG34",
@@ -161560,312 +162103,600 @@
                 "retrieved_on": "2026-12-11",
                 "entry_version": 127,
                 "sequence_version": 1,
-                "role": "MtrC-family c-type cytochrome mediating extracellular electron transfer to Fe(III) and Mn(IV) acceptors in S. oneidensis MR-1.",
+                "role": "The surface cytochrome MtrC delivers electrons to extracellular substrates. Its terminal domains contribute to the reduction of selected acceptors. The sequence matches SO_1778.",
                 "evidence": [
                   {
-                    "reference": "DOI:10.1073/pnas.0604517103",
-                    "snippet": "The decaheme c-type cytochrome MtrC (SO1778) had been implicated in efficient reduction of Fe(III) and Mn(IV) by MR-1.",
-                    "notes": "The primary study supports the extracellular electron-transfer role. UniProtKB Q8EG34 is the exact unreviewed MtrC entry from reference proteome UP000008186 and verifies the strain taxon."
+                    "reference": "DOI:10.1002/pro.70243",
+                    "snippet": "MtrC domains III and IV",
+                    "notes": "Whole-cell comparisons examined the contribution of these domains in MR-1."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A general c-type cytochrome term would also cover MtrA and other carriers that occupy different positions."
           },
           {
-            "node_id": "membrane_electron_transport_chain",
-            "label": "membrane electron transport chain",
-            "node_type": "PATHWAY",
-            "description": "Ordered redox chain in a biological membrane.",
-            "grounding": "GO:0022900"
+            "node_id": "mtrcab",
+            "label": "MtrCAB complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "An outer membrane assembly of two decaheme cytochromes and one porin.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The assembly represents all three components. A term for one protein or for electron transfer activity would lose this composition."
           },
           {
-            "node_id": "extracellular_electron_transfer",
-            "label": "extracellular electron transfer",
+            "node_id": "manganese_oxide_reduction",
+            "label": "extracellular manganese oxide reduction",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Electron exchange between cells and extracellular minerals, electrodes, or cells."
-          },
-          {
-            "node_id": "microbial_nanowire",
-            "label": "microbial nanowire",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Conductive extracellular structure implicated in long-range electron transfer."
-          },
-          {
-            "node_id": "terminal_acceptor_reduction",
-            "label": "terminal acceptor reduction",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Reduction of the final electron acceptor."
-          },
-          {
-            "node_id": "complex_i",
-            "label": "NADH dehydrogenase (Complex I)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Proton-translocating NADH:ubiquinone oxidoreductase entry point of the respiratory chain.",
-            "grounding": "GO:0030964"
-          },
-          {
-            "node_id": "ubiquinone",
-            "label": "ubiquinone",
-            "node_type": "CHEMICAL",
-            "description": "Membrane quinone electron carrier reduced to ubiquinol in the respiratory chain."
-          },
-          {
-            "node_id": "ubiquinol",
-            "label": "ubiquinol",
-            "node_type": "CHEMICAL",
-            "description": "Reduced form of ubiquinone that donates electrons to the cytochrome bc1 complex.",
-            "grounding": "CHEBI:17976"
-          },
-          {
-            "node_id": "cytochrome_bc1",
-            "label": "cytochrome bc1 complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Ubiquinol:cytochrome c oxidoreductase (Complex III) of the respiratory chain.",
+            "description": "A comparison with a second metal acceptor in intact MR-1 cells.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The graph uses a bacterial respiratory bc1-complex label, while the reviewed candidate terms were either molecular-function activities or compartment-specific complexes rather than an exact taxon-agnostic complex."
+            "grounding_notes": "This endpoint is distinct from reduction of the ferric mineral in the lipid vesicle experiment."
           },
           {
-            "node_id": "cytochrome_c",
-            "label": "cytochrome c",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Mobile electron carrier shuttling electrons from bc1 to the terminal oxidase.",
+            "node_id": "mineral_reduction",
+            "label": "reduction of a solid iron(III) mineral",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Electron transfer to a solid ferric phase. Goethite provides the comparison with soluble ferric citrate.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Cytochrome c is a broad protein class containing multiple families; this graph does not identify one exact family or chain architecture."
+            "grounding_notes": "This process specifies both the oxidation state of iron and the solid phase of the acceptor."
           },
           {
-            "node_id": "terminal_oxidase",
-            "label": "terminal oxidase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Terminal respiratory oxidase (Complex IV) that reduces the final acceptor.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Terminal oxidase is deliberately broad across heme-copper and quinol oxidase families; the cited graph does not identify one exact family or multisubunit complex term."
-          },
-          {
-            "node_id": "molecular_oxygen",
-            "label": "oxygen",
+            "node_id": "mineral_iron",
+            "label": "mineral-bound iron(III)",
             "node_type": "CHEMICAL",
-            "description": "Molecular oxygen, terminal electron acceptor in aerobic respiration."
+            "description": "Ferric iron within a solid mineral can accept electrons at its surface.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "CHEBI:29034 identifies the ion. The solid mineral environment is essential to this comparison with dissolved complexes."
           },
           {
-            "node_id": "proton_motive_force",
-            "label": "proton motive force",
-            "node_type": "STATE",
-            "description": "Transmembrane electrochemical proton gradient generated by respiratory electron transfer.",
-            "grounding": "METPO:1007500"
+            "node_id": "released_iron",
+            "label": "iron(2+)",
+            "node_type": "CHEMICAL",
+            "description": "Iron in the reduced oxidation state, measured in solution after mineral reduction.",
+            "grounding": "CHEBI:29033"
+          },
+          {
+            "node_id": "electrode_reduction",
+            "label": "electron transfer to a graphite electrode",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Electrons from substrate oxidation reach an external electrode in the Geobacter example.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This comparison uses an electrode as the acceptor. It does not assign the Shewanella complex to Geobacter."
+          },
+          {
+            "node_id": "acetate",
+            "label": "acetate",
+            "node_type": "CHEMICAL",
+            "description": "Organic donor oxidized by Geobacter sulfurreducens in the electrode experiment.",
+            "grounding": "CHEBI:30089"
+          },
+          {
+            "node_id": "carbon_dioxide",
+            "label": "carbon dioxide",
+            "node_type": "CHEMICAL",
+            "description": "Oxidized carbon product in the electrode example.",
+            "grounding": "CHEBI:16526"
           }
         ],
         "edges": [
           {
             "subject": "electron_transfer_trait",
-            "predicate": "transfers electrons from",
+            "predicate": "has electron donor",
             "object": "electron_donor",
-            "description": "Electron transfer starts from an electron donor.",
+            "description": "An electron donor supplies reducing equivalents. Acetate and hydrogen illustrate alternative donors in one microbial system.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.bbabio.2008.09.008",
-                "snippet": "free energy of a redox reaction",
-                "notes": "Supports donor-side redox chemistry."
+                "reference": "DOI:10.1128/AEM.69.3.1548-1555.2003",
+                "snippet": "acetate or hydrogen was the electron donor",
+                "notes": "The donor was distinguished from the collecting electrode."
               }
-            ]
+            ],
+            "predicate_id": "METPO:2007701"
           },
           {
-            "subject": "electron_donor",
-            "predicate": "transfers electrons to",
+            "subject": "electron_transfer_trait",
+            "predicate": "has electron acceptor",
             "object": "electron_acceptor",
-            "description": "Electron transfer moves reducing equivalents from donor to acceptor.",
+            "description": "A terminal acceptor takes up electrons. In a respiratory chain the terminal reactant can differ among branches.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.bbabio.2008.09.008",
-                "snippet": "electron transfer process",
-                "notes": "Supports donor-to-acceptor electron flow."
+                "reference": "DOI:10.1042/BJ20120197",
+                "snippet": "reduction of terminal electron acceptors",
+                "notes": "The authors describe routes to fumarate and iron minerals."
               }
             ],
-            "predicate_id": "METPO:2007403"
-          },
-          {
-            "subject": "redox_protein",
-            "predicate": "mediates transfer between",
-            "object": "electron_donor",
-            "description": "Redox proteins mediate biological electron-transfer steps.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro.2016.93",
-                "snippet": "molecular mechanisms ... exchange electrons",
-                "notes": "Supports protein-mediated microbial electron exchange."
-              }
-            ]
-          },
-          {
-            "subject": "cytochrome",
-            "predicate": "example of",
-            "object": "redox_protein",
-            "description": "c-type cytochromes are electron-transfer proteins.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro.2016.93",
-                "snippet": "c-type cytochromes",
-                "notes": "Supports c-type cytochromes as electron-transfer components."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "membrane_electron_transport_chain",
-            "predicate": "performs",
-            "object": "terminal_acceptor_reduction",
-            "description": "Electron transport chains deliver electrons to terminal acceptors.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.bbabio.2008.09.008",
-                "snippet": "membrane-bound electron transport chain",
-                "notes": "Supports membrane redox chains as electron-transfer machinery."
-              }
-            ]
-          },
-          {
-            "subject": "extracellular_electron_transfer",
-            "predicate": "uses structure",
-            "object": "microbial_nanowire",
-            "description": "Some microbes use conductive appendages or nanowires for extracellular electron transfer.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro.2016.93",
-                "snippet": "microbial nanowires",
-                "notes": "Supports nanowires as an extracellular electron-transfer mechanism."
-              }
-            ]
-          },
-          {
-            "subject": "extracellular_electron_transfer",
-            "predicate": "uses protein",
-            "object": "cytochrome",
-            "description": "Extracellular electron transfer can use c-type cytochromes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro.2016.93",
-                "snippet": "c-Type cytochromes",
-                "notes": "Supports c-type cytochromes in extracellular electron exchange."
-              }
-            ]
-          },
-          {
-            "subject": "complex_i",
-            "predicate": "reduces",
-            "object": "ubiquinone",
-            "description": "Complex I oxidizes NADH and reduces ubiquinone in the respiratory chain.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/ijms252413421",
-                "notes": "Complex I oxidizes NADH using ubiquinone (broad bacterial respiratory ETC)."
-              }
-            ],
-            "predicate_id": "METPO:2007802"
-          },
-          {
-            "subject": "complex_i",
-            "predicate": "translocates",
-            "object": "proton_motive_force",
-            "description": "Complex I couples NADH:ubiquinone oxidoreduction to transmembrane proton translocation, generating the PMF.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/ijms252413421",
-                "notes": "Coupling of redox reaction to vectorial translocation of four protons to generate proton motive force."
-              }
-            ]
-          },
-          {
-            "subject": "ubiquinol",
-            "predicate": "donates electrons to",
-            "object": "cytochrome_bc1",
-            "description": "Ubiquinol delivers electrons from the quinone pool to the cytochrome bc1 complex.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.2307093120",
-                "notes": "UQH2:cyt c oxidoreductase (Complex III); electrons flow from quinone pool to the bc1 complex."
-              }
-            ],
-            "predicate_id": "METPO:2007403"
-          },
-          {
-            "subject": "cytochrome_bc1",
-            "predicate": "transfers electrons to",
-            "object": "cytochrome_c",
-            "description": "The bc1 complex passes electrons onward to mobile cytochrome c.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.2307093120",
-                "notes": "Electrons flow to the bc1 complex and onward via cytochrome c."
-              }
-            ],
-            "predicate_id": "METPO:2007403"
-          },
-          {
-            "subject": "cytochrome_c",
-            "predicate": "transfers electrons to",
-            "object": "terminal_oxidase",
-            "description": "Cytochrome c delivers electrons to the terminal oxidase (Complex IV).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.2307093120",
-                "notes": "Onward via cytochrome c to terminal oxidases (Complex IV) that reduce O2 to H2O."
-              }
-            ],
-            "predicate_id": "METPO:2007403"
-          },
-          {
-            "subject": "terminal_oxidase",
-            "predicate": "reduces",
-            "object": "molecular_oxygen",
-            "description": "The terminal oxidase reduces molecular oxygen to water in aerobic respiration.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.2307093120",
-                "notes": "Terminal oxidases (Complex IV) reduce O2 to H2O (broad aerobic respiration edge)."
-              }
-            ],
-            "predicate_id": "METPO:2007802"
+            "predicate_id": "METPO:2007702"
           },
           {
             "subject": "membrane_electron_transport_chain",
             "predicate": "contributes to",
             "object": "electron_transfer_trait",
-            "description": "A membrane electron-transport chain is a principal cellular electron-transfer system.",
+            "description": "A chain carries electrons through multiple redox reactions.",
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.bbabio.2008.09.008",
-                "snippet": "membrane-bound electron transport chain",
-                "notes": "Verified against the free public article text."
+                "snippet": "free energy of a redox reaction",
+                "notes": "The review discusses how membrane orientation influences energy conversion."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "complex_i",
-            "predicate": "participates in",
+            "subject": "aerobic_chain",
+            "predicate": "example of",
             "object": "membrane_electron_transport_chain",
-            "description": "Complex I is an entry enzyme of the membrane respiratory electron-transport chain.",
+            "description": "An aerobic chain transfers electrons to oxygen.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/ijms252413421",
-                "snippet": "Complex I oxidizes NADH using ubiquinone",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.1099/mic.0.001694",
+                "snippet": "reduce oxygen to water",
+                "notes": "The model chain uses several carriers."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "nadh",
+            "predicate": "example of",
+            "object": "electron_donor",
+            "description": "In the aerobic model, NADH supplies electrons.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.001694",
+                "snippet": "electrons are transferred from NADH",
+                "notes": "The chain starts from reduced nicotinamide cofactor."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "aerobic_chain",
+            "predicate": "has input",
+            "object": "nadh",
+            "description": "NADH oxidation supplies the dehydrogenase in this example.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M311242200",
+                "snippet": "transfer of electrons from NADH",
+                "notes": "The experiment concerns the entry complex. Other entry enzymes can use different donors."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "molecular_oxygen",
+            "predicate": "example of",
+            "object": "electron_acceptor",
+            "description": "Oxygen accepts electrons at the end of aerobic respiration.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.001694",
+                "snippet": "terminal electron acceptor",
+                "notes": "The primer describes an oxygen-terminating chain."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "aerobic_chain",
+            "predicate": "has output",
+            "object": "water",
+            "description": "Reduction of oxygen produces water.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.001694",
+                "snippet": "which reduces oxygen to water",
+                "notes": "The terminal oxidase carries out the last step."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "complex_i",
+            "predicate": "enables",
+            "object": "nadh_ubiquinone_activity",
+            "description": "Complex I couples NADH oxidation to reduction of lipid-soluble ubiquinone.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M311242200",
+                "snippet": "NADH:ubiquinone oxidoreductase (complex I)",
+                "notes": "The study reconstituted the enzyme from Escherichia coli."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "nadh_ubiquinone_activity",
+            "predicate": "part of",
+            "object": "aerobic_chain",
+            "description": "The activity provides one entry route into the aerobic chain.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.001694",
+                "snippet": "NADH is first oxidized",
+                "notes": "The primer places an NADH dehydrogenase at the beginning of this model chain. The specific enzyme here comes from the E. coli study."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "nadh_ubiquinone_activity",
+            "predicate": "has input",
+            "object": "ubiquinone",
+            "description": "The oxidized quinone takes up electrons from the enzyme.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M311242200",
+                "snippet": "from NADH to ubiquinone",
+                "notes": "The abstract identifies the donor and the quinone acceptor."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "nadh_ubiquinone_activity",
+            "predicate": "has output",
+            "object": "ubiquinol",
+            "description": "Reduction of the quinone forms a mobile quinol.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.001694",
+                "snippet": "the reduced molecule (QH2)",
+                "notes": "The primer distinguishes the oxidized quinone from the quinol."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "complex_i",
+            "predicate": "participates in",
+            "object": "proton_translocation",
+            "description": "Proton movement accompanies the electron transfer catalyzed by complex I.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M311242200",
+                "snippet": "E. coli complex I is a primary electrogenic proton pump",
+                "notes": "The reconstituted E. coli complex generated a membrane potential attributable to the electrochemical proton gradient."
               }
             ],
             "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "cytochrome_c",
-            "predicate": "example of",
-            "object": "cytochrome",
-            "description": "Cytochrome c is a mobile member of the cytochrome electron-carrier class.",
+            "subject": "proton_translocation",
+            "predicate": "causes",
+            "object": "proton_motive_force",
+            "description": "Moving protons across the membrane establishes an electrochemical difference. A redox loop can also generate a gradient without a proton pump.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.2307093120",
-                "snippet": "electrons flow to the bc1 complex and onward via cytochrome c",
-                "notes": "Verified against the free public article text."
+                "reference": "DOI:10.1016/j.bbabio.2008.09.008",
+                "snippet": "proton pumping, quinone/quinol cycling or by a redox loop",
+                "notes": "The gradient is a consequence of charge separation."
+              }
+            ],
+            "predicate_id": "biolink:causes"
+          },
+          {
+            "subject": "extracellular_electron_transfer",
+            "predicate": "contributes to",
+            "object": "electron_transfer_trait",
+            "description": "Respiration can transfer electrons to a substrate outside the cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0900086106",
+                "snippet": "extracellular respiratory electron acceptors",
+                "notes": "The authors distinguish the location of these acceptors from that of intramembrane carriers."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "menaquinol",
+            "predicate": "transfers electrons to",
+            "object": "cyma",
+            "description": "CymA receives electrons from the membrane quinol pool. Net transfer depends on redox conditions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/BJ20120197",
+                "snippet": "CymA transfers electrons from menaquinol",
+                "notes": "The quinol analogue alone did not reduce CymA in the reported comparison."
+              }
+            ],
+            "predicate_id": "METPO:2007403"
+          },
+          {
+            "subject": "menaquinol",
+            "predicate": "example of",
+            "object": "electron_donor",
+            "description": "The reduced quinone donates electrons on the cytoplasmic membrane side of this route.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/BJ20120197",
+                "snippet": "family of quinol dehydrogenases",
+                "notes": "The redox state of the membrane pool matters for net donation."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "cyma",
+            "predicate": "transfers electrons to",
+            "object": "mtra",
+            "description": "CymA can reduce MtrA directly in vitro.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01834-09",
+                "snippet": "reduced by the cytoplasmic membrane-bound protein CymA",
+                "notes": "The same assay also detected reduction of FccA."
+              }
+            ],
+            "predicate_id": "METPO:2007403"
+          },
+          {
+            "subject": "cyma",
+            "predicate": "transfers electrons to",
+            "object": "fcca",
+            "description": "FccA can also accept electrons from CymA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/BJ20121467",
+                "snippet": "interact with their redox partners, CymA and MtrA",
+                "notes": "The study reports transient interactions of the periplasmic carriers with their redox partners."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.01834-09",
+                "snippet": "CymA-catalyzed reduction of FccA",
+                "notes": "The reaction was measured in vitro."
+              }
+            ],
+            "predicate_id": "METPO:2007403"
+          },
+          {
+            "subject": "cyma",
+            "predicate": "transfers electrons to",
+            "object": "small_tetraheme_cytochrome",
+            "description": "A second route can begin with transient interaction of CymA with STC.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/BJ20121467",
+                "snippet": "STC (small tetrahaem cytochrome c)",
+                "notes": "The measured interactions support an alternative to direct transfer or a path via FccA."
+              }
+            ],
+            "predicate_id": "METPO:2007403"
+          },
+          {
+            "subject": "small_tetraheme_cytochrome",
+            "predicate": "transfers electrons to",
+            "object": "mtra",
+            "description": "The model places STC between CymA and MtrA. STC and FccA need not transfer electrons to one another.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/BJ20121467",
+                "snippet": "two non-mixing redox pathways",
+                "notes": "Direction follows the outward respiratory model. The interaction study does not measure the share carried by STC."
+              }
+            ],
+            "predicate_id": "METPO:2007403"
+          },
+          {
+            "subject": "fcca",
+            "predicate": "transfers electrons to",
+            "object": "mtra",
+            "description": "Electron exchange between FccA and MtrA can run in either direction. The arrow shows the direction toward an external acceptor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/BJ20121467",
+                "snippet": "transient protein interactions",
+                "notes": "The interaction study identifies transient partners in the periplasm."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.01834-09",
+                "snippet": "bidirectional electron transfer between FccA and MtrA",
+                "notes": "The experiment does not establish an obligatory sequence in intact cells."
+              }
+            ],
+            "predicate_id": "METPO:2007403"
+          },
+          {
+            "subject": "mtra",
+            "predicate": "part of",
+            "object": "mtrcab",
+            "description": "The hemes of MtrA provide a path across the outer membrane.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1220074110",
+                "snippet": "MtrA facing the interior",
+                "notes": "In the reconstituted system MtrA faces inward toward the donor pool."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "mtrb",
+            "predicate": "part of",
+            "object": "mtrcab",
+            "description": "MtrB surrounds MtrA in the outer membrane complex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0900086106",
+                "snippet": "trans-OM spanning beta-barrel protein",
+                "notes": "The study proposes a sheath around the carriers. Membrane association of MtrA depended on MtrB."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "mtrc",
+            "predicate": "part of",
+            "object": "mtrcab",
+            "description": "MtrC occupies the exposed side of the complex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/pro.70243",
+                "snippet": "cell surface exposed decaheme cytochrome MtrC",
+                "notes": "The same study distinguishes assembly from reduction of selected substrates."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "mtrcab",
+            "predicate": "participates in",
+            "object": "extracellular_electron_transfer",
+            "description": "The complex transfers electrons across the outer membrane.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0900086106",
+                "snippet": "move electrons across a lipid bilayer",
+                "notes": "The authors demonstrated transport with the reconstituted complex."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "mtrc",
+            "predicate": "participates in",
+            "object": "mineral_reduction",
+            "description": "The surface cytochrome permits electron exchange with solid goethite in the reconstituted system. Soluble ferric citrate could also accept electrons from MtrAB alone.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1220074110",
+                "snippet": "surface-exposed MtrC is required",
+                "notes": "This comparison concerns goethite. The result cannot be extended to all metal substrates."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "mineral_reduction",
+            "predicate": "example of",
+            "object": "extracellular_electron_transfer",
+            "description": "Electrons can reach mineral surfaces through the outer membrane complex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1220074110",
+                "snippet": "through MtrCAB to solid-phase Fe(III) oxides",
+                "notes": "The study used an internal artificial donor."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "mineral_reduction",
+            "predicate": "has input",
+            "object": "mineral_iron",
+            "description": "Solid ferric phases provide the electron-accepting iron.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0604517103",
+                "snippet": "deficient in their ability to reduce hydrous ferric oxide",
+                "notes": "The MR-1 comparison included cells deficient in both MtrC and OmcA. The joint effect cannot isolate one cytochrome."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "mineral_reduction",
+            "predicate": "has output",
+            "object": "released_iron",
+            "description": "Reduction of ferric sites can release ferrous iron into solution.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1220074110",
+                "snippet": "aqueous Fe(II) was produced",
+                "notes": "The authors measured ferrous iron alongside oxidation of the internal donor."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "mtrc",
+            "predicate": "contributes to",
+            "object": "manganese_oxide_reduction",
+            "description": "Loss of MtrC impaired manganese oxide reduction in MR-1 but left substantial activity. The size of the effect differed in the other species studied.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01142-09",
+                "snippet": "\u0394mtrC mutant of MR-1, which was still able to reduce",
+                "notes": "The comparison with PV-4 is qualitative. Values in the prose and table differ."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "manganese_oxide_reduction",
+            "predicate": "example of",
+            "object": "extracellular_electron_transfer",
+            "description": "Insoluble manganese oxide provides another external acceptor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0900086106",
+                "snippet": "insoluble minerals of Fe(III) and Mn(IV)",
+                "notes": "This redox role differs from that of a protein carrier."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.01142-09",
+                "snippet": "iron citrate and manganese oxide",
+                "notes": "The study distinguished soluble and solid acceptors."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "mineral_iron",
+            "predicate": "example of",
+            "object": "electron_acceptor",
+            "description": "Iron in insoluble minerals can receive electrons.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/BJ20120197",
+                "snippet": "insoluble minerals of Fe(III)",
+                "notes": "The account of CymA distinguishes a mineral endpoint from a soluble acceptor."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "electrode_reduction",
+            "predicate": "example of",
+            "object": "extracellular_electron_transfer",
+            "description": "In Geobacter sulfurreducens an electrode can receive respiratory electrons.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.69.3.1548-1555.2003",
+                "snippet": "graphite electrode served as the sole electron acceptor",
+                "notes": "This is a separate experimental system from the Shewanella complex."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "electrode_reduction",
+            "predicate": "has input",
+            "object": "acetate",
+            "description": "Acetate supplied electrons in the carbon oxidation experiment.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.69.3.1548-1555.2003",
+                "snippet": "oxidation of acetate",
+                "notes": "The dependence of current on substrate oxidation links the donor to the external circuit."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "electrode_reduction",
+            "predicate": "has output",
+            "object": "carbon_dioxide",
+            "description": "Oxidation of acetate released carbon dioxide as electrons passed to the electrode.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.69.3.1548-1555.2003",
+                "snippet": "carbon dioxide",
+                "notes": "This edge refers to carbon oxidation in the cells."
+              }
+            ],
+            "predicate_id": "RO:0002234"
           }
         ]
       }
@@ -162016,6 +162847,13 @@
         "curator": "codex",
         "action": "REFRESH_SHARED_MTRC_ENTRY_VERSION",
         "changes": "Refreshed the shared MR-1 MtrC example UniProtKB:Q8EG34 entry_version126 to127 and retrieval date from the verified native2026_04 source during metal-respiration curation. Sequence version1, taxon, accession, role, evidence, graph, definition and status are otherwise preserved. The corpus-wide accession audit exposed this stale declaration; this metadata refresh does not complete the scientific review of Electron transfer.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T05:52:47Z",
+        "curator": "codex",
+        "action": "TRACE_ELECTRON_TRANSFER_TO_OXYGEN_MINERALS_AND_AN_ELECTRODE",
+        "changes": "Resolve the periplasmic alternatives and the roles of MtrA, MtrB and MtrC. Compare the soluble and mineral acceptors with the separate whole-cell evidence. Identify the three MR-1 sequences by their genomic loci. Limit proton pumping to a defined entry complex and distinguish the Geobacter electrode example.",
         "llm_assisted": true
       }
     ]
@@ -185623,7 +186461,7 @@
     "identifier": "METPO:1002006",
     "label": "Syntrophy",
     "definition": "A metabolism in which the metabolism of one species is thermodynamically dependent on the removal of its products by another species.",
-    "definition_source": "DOI:10.1038/nrmicro2166",
+    "definition_source": "DOI:10.1371/journal.pone.0056905",
     "trait_category": "METABOLISM",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -185633,103 +186471,83 @@
     "created_by": "Jed Dongjin Kim-Ozaeta",
     "evidence": [
       {
-        "reference": "DOI:10.1038/nrmicro2166",
-        "snippet": "Interspecies electron transfer is a key process",
-        "notes": "Review supports hydrogen/formate-mediated electron transfer in syntrophic communities."
+        "reference": "DOI:10.1371/journal.pone.0056905",
+        "snippet": "overall degradative reactions thermodynamically favorable",
+        "notes": "Consumption of hydrogen by a partner can make net butyrate oxidation favorable."
+      },
+      {
+        "reference": "DOI:10.1128/AEM.41.4.1029-1039.1981",
+        "snippet": "stopped growth and butyrate degradation",
+        "notes": "The authors observed both effects when hydrogen accumulated."
+      },
+      {
+        "reference": "DOI:10.1111/1462-2920.12269",
+        "snippet": "depending on the substrate involved",
+        "notes": "The exchange mechanism varies with the substrate and the organisms."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:863",
         "taxon_label": "Syntrophomonas wolfei",
-        "note": "Type species of Syntrophomonas; original syntrophic fatty-acid oxidiser (coculture with Methanospirillum hungatei).",
+        "note": "The bacterium oxidized fatty acids with hydrogen-consuming partners, including a Desulfovibrio species and methanogens.",
         "reference": "DOI:10.1128/AEM.41.4.1029-1039.1981"
       },
       {
         "taxon_id": "NCBITaxon:335541",
         "taxon_label": "Syntrophomonas wolfei subsp. wolfei (strain DSM 2245B / Goettingen)",
-        "note": "Reference-proteome strain in which Swol_1933 was identified as one of two butyryl-CoA dehydrogenases expressed during syntrophic growth on butyrate.",
-        "reference": "DOI:10.1128/JB.01605-08"
+        "note": "The protein study mapped two butyryl-CoA dehydrogenases to the genome of the Goettingen strain. The experiment did not quantify their individual contributions.",
+        "reference": "DOI:10.1371/journal.pone.0056905"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "syntrophy_interspecies_electron_transfer",
-        "title": "Syntrophy interspecies electron transfer mechanism",
-        "description": "DOI-backed graph for product removal and electron transfer between fermenting syntrophs and methanogenic partners.",
+        "title": "Why a partner can make butyrate oxidation favorable",
+        "description": "Syntrophomonas wolfei oxidizes butyrate to acetate. A partner that removes hydrogen can make the overall reaction favorable. The first oxidation still presents an energetic barrier to hydrogen production. Other partnerships illustrate transfer by formate or direct electrical exchange.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "This broad graph covers hydrogen-, formate-, and direct-electron-transfer branches that are not universal to every syntrophic partnership. The S. wolfei Swol_1933 example specifically supports syntrophic butyrate oxidation and does not establish the taxon-general DIET branch.",
+        "scope_notes": "The hydrogen, formate and direct transfer examples involve different combinations of organisms and substrates. Protein abundance and activity support parts of a proposed electron transfer route. They do not determine the flux through each protein. The thermophilic example shows product inhibition in a separate pair. The methane endpoint applies only to partnerships with a methanogen.",
         "nodes": [
           {
             "node_id": "syntrophy_trait",
             "label": "Syntrophy",
             "node_type": "TRAIT",
-            "grounding": "METPO:1002006",
-            "description": "Thermodynamically coupled metabolism between partner organisms."
+            "description": "Metabolism that depends energetically on a partner removing products.",
+            "grounding": "METPO:1002006"
           },
           {
-            "node_id": "syntrophic_product_formation",
-            "label": "syntrophic product formation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Product-forming metabolism that depends on product removal by a partner."
-          },
-          {
-            "node_id": "methanogenic_product_consumption",
-            "label": "methanogenic product consumption",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Hydrogen- or formate-consuming methanogenic partner metabolism."
-          },
-          {
-            "node_id": "molecular_hydrogen",
-            "label": "molecular hydrogen",
+            "node_id": "butyrate",
+            "label": "butyrate",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:18276",
-            "description": "Diffusible interspecies electron carrier."
+            "description": "The four-carbon substrate of the principal example.",
+            "grounding": "CHEBI:17968"
           },
           {
-            "node_id": "formate",
-            "label": "formate",
+            "node_id": "butyrate_catabolism",
+            "label": "butyrate catabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Breakdown of butyrate to acetate is coupled to the removal of reducing equivalents in the partnership.",
+            "grounding": "GO:0046359"
+          },
+          {
+            "node_id": "butyryl_coa",
+            "label": "butyryl-CoA",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:15740",
-            "description": "Diffusible interspecies electron carrier."
+            "description": "Activation of butyrate produces this thioester.",
+            "grounding": "CHEBI:15517"
           },
           {
-            "node_id": "low_hydrogen_condition",
-            "label": "low hydrogen condition",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Product concentration state that permits otherwise unfavorable syntrophic metabolism."
-          },
-          {
-            "node_id": "methanogenesis",
-            "label": "methanogenesis",
-            "node_type": "PATHWAY",
-            "grounding": "METPO:1000844",
-            "description": "Hydrogen- or formate-consuming methane-producing pathway."
-          },
-          {
-            "node_id": "interspecies_hydrogen_transfer",
-            "label": "interspecies hydrogen transfer",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "H2-mediated interspecies electron transfer (MIET) between syntrophic partners."
-          },
-          {
-            "node_id": "interspecies_formate_transfer",
-            "label": "interspecies formate transfer",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Formate-mediated interspecies electron transfer between syntrophic partners."
-          },
-          {
-            "node_id": "low_hydrogen_partial_pressure",
-            "label": "low hydrogen partial pressure",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Extremely low H2 partial pressure required for thermodynamic feasibility of MIET."
+            "node_id": "crotonoyl_coa",
+            "label": "crotonoyl-CoA",
+            "node_type": "CHEMICAL",
+            "description": "The product of butyryl-CoA dehydrogenation. The papers use the name crotonyl-CoA.",
+            "grounding": "CHEBI:15473"
           },
           {
             "node_id": "butyryl_coa_dehydrogenase",
-            "label": "butyryl-CoA dehydrogenase Swol_1933",
+            "label": "butyryl-CoA dehydrogenase",
             "node_type": "GENE_OR_PROTEIN",
-            "grounding": "GO:0004085",
-            "description": "Flavoprotein that oxidizes butanoyl-CoA to crotonyl-CoA during the beta-oxidation branch of syntrophic butyrate metabolism.",
+            "description": "A flavoprotein that oxidizes butyryl-CoA.",
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:Q0AVM4",
@@ -185739,269 +186557,604 @@
                 "taxon_label": "Syntrophomonas wolfei subsp. wolfei (strain DSM 2245B / Goettingen)",
                 "entry_status": "REVIEWED",
                 "proteome_id": "UP000001968",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 95,
+                "retrieved_on": "2026-12-17",
+                "entry_version": 96,
                 "sequence_version": 1,
-                "role": "One of the experimentally identified butyryl-CoA dehydrogenases active during syntrophic butyrate oxidation; this example is not a hydrogenase or a marker for every syntrophic metabolism.",
+                "role": "One of the two butyryl-CoA dehydrogenases identified during butyrate oxidation in Syntrophomonas wolfei. Swol_1933 is an ordered locus tag. The second protein maps to Swol_2052.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1128/JB.01605-08",
-                    "snippet": "peptide mass fingerprinting revealed two Bcd proteins",
-                    "notes": "The primary study maps one purified approximately 65-kDa protein to Swol_1933 during syntrophic growth on butyrate; UniProtKB Q0AVM4 is the reviewed protein entry for that locus and strain."
+                    "snippet": "two identified Bcd genes (Swol_1933 and Swol_2052)",
+                    "notes": "The discussion identifies both loci. The proteomic study independently assigns the product of Swol_1933 to spot E2."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The protein family is narrower than the range of proteins that can perform the short-chain acyl-CoA reaction. The active molecular function has a separate node."
+          },
+          {
+            "node_id": "short_chain_dehydrogenase_activity",
+            "label": "short-chain fatty acyl-CoA dehydrogenase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "In the butyrate pathway this activity oxidizes butyryl-CoA to crotonoyl-CoA.",
+            "grounding": "GO:0016937"
+          },
+          {
+            "node_id": "energy_dependent_electron_transfer",
+            "label": "reverse electron transfer from acyl-CoA oxidation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Energy input allows electrons to reach the lower potential needed for hydrogen or formate production.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The redox constraint is better established than the sequence of individual carriers. It differs from the specific case of reverse electron flow through complex I."
+          },
+          {
+            "node_id": "acetate",
+            "label": "acetate",
+            "node_type": "CHEMICAL",
+            "description": "The two-carbon product of butyrate oxidation.",
+            "grounding": "CHEBI:30089"
+          },
+          {
+            "node_id": "molecular_hydrogen",
+            "label": "dihydrogen",
+            "node_type": "CHEMICAL",
+            "description": "Molecular hydrogen can carry reducing equivalents between partners.",
+            "grounding": "CHEBI:18276"
+          },
+          {
+            "node_id": "hyd2",
+            "label": "Hyd2 hydrogenase complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A membrane-associated hydrogenase implicated in the release of hydrogen from Syntrophomonas wolfei.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The comparison distinguishes an individual hydrogenase system. An activity term would not identify this complex."
+          },
+          {
+            "node_id": "interspecies_hydrogen_transfer",
+            "label": "interspecies hydrogen transfer",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "One organism releases hydrogen and a partner consumes it.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This process spans two organisms and includes the removal of a product. A membrane transporter or hydrogenase activity would describe only one step."
+          },
+          {
+            "node_id": "partner_hydrogen_consumption",
+            "label": "hydrogen consumption by a partner",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A recipient uses the hydrogen released by the fermenting organism.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This step describes the recipient role without limiting it to methanogenesis."
+          },
+          {
+            "node_id": "low_hydrogen_partial_pressure",
+            "label": "low hydrogen partial pressure",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Product removal changes the energy available from the net carbon oxidation.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The relevant level depends on the products, temperature and substrates of the individual system."
+          },
+          {
+            "node_id": "hydrogen_accumulation",
+            "label": "hydrogen accumulation",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Hydrogen builds up relative to the level that permits net syntrophic oxidation.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The direction of the change and the particular metabolism determine the effect."
+          },
+          {
+            "node_id": "formate",
+            "label": "formate",
+            "node_type": "CHEMICAL",
+            "description": "A soluble alternative carrier of reducing equivalents.",
+            "grounding": "CHEBI:15740"
           },
           {
             "node_id": "formate_dehydrogenase_complex",
             "label": "formate dehydrogenase complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme complex producing/consuming formate in syntrophic formate transfer.",
+            "description": "An enzyme complex implicated in the exchange of formate between partners.",
             "grounding": "GO:0009326"
           },
           {
-            "node_id": "hydrogenase_complex",
-            "label": "hydrogenase complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme complex producing/consuming H2 in syntrophic hydrogen transfer.",
+            "node_id": "interspecies_formate_transfer",
+            "label": "interspecies formate transfer",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "One organism can dispose of reducing equivalents by releasing formate for consumption by another.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Hydrogenases used in syntrophy span multiple unrelated enzyme families and multisubunit architectures; this cross-taxon node does not identify one exact complex or family."
+            "grounding_notes": "A single catalytic activity would omit transfer between organisms and removal of the carrier."
+          },
+          {
+            "node_id": "benzoate",
+            "label": "benzoate",
+            "node_type": "CHEMICAL",
+            "description": "A substrate in the comparison with Syntrophus aciditrophicus.",
+            "grounding": "CHEBI:16150"
+          },
+          {
+            "node_id": "benzoate_oxidation",
+            "label": "benzoate catabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A distinct substrate and organism illustrate the contribution of formate exchange.",
+            "grounding": "GO:0043639"
+          },
+          {
+            "node_id": "methanogenesis",
+            "label": "methanogenesis",
+            "node_type": "PATHWAY",
+            "description": "The partner in several examples can conserve energy through methane formation.",
+            "grounding": "GO:0015948"
+          },
+          {
+            "node_id": "methane",
+            "label": "methane",
+            "node_type": "CHEMICAL",
+            "description": "An end product in partnerships with methanogenic recipients.",
+            "grounding": "CHEBI:16183"
           },
           {
             "node_id": "direct_interspecies_electron_transfer",
             "label": "direct interspecies electron transfer",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "DIET: electron transfer via conductive structures without soluble H2/formate intermediates."
-          },
-          {
-            "node_id": "hydrogen_pressure_inhibition",
-            "label": "hydrogen pressure inhibition",
-            "node_type": "STATE",
-            "description": "Thermodynamic inhibition of syntrophic oxidation by elevated H2 partial pressure."
+            "description": "Electrons pass between organisms by an electrical connection. This example uses Geobacter metallireducens and Methanosarcina barkeri.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Transfer between two partners is more specific than electron transfer to an unspecified extracellular acceptor."
           },
           {
             "node_id": "conductive_pili",
-            "label": "conductive pili (e-pili)",
+            "label": "pilus",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Electrically conductive pili that serve as a DIET conduit."
+            "description": "Cell projection implicated in the electrical connection in the Geobacter example. The comparison did not identify a unique current path.",
+            "grounding": "GO:0009289"
           },
           {
-            "node_id": "multiheme_cytochromes",
-            "label": "multiheme c-type cytochromes",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Outer-surface multiheme c-type cytochromes mediating DIET.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Multiheme c-type cytochromes comprise many non-equivalent families, and this broad DIET claim does not resolve a taxon-specific protein family."
+            "node_id": "ethanol",
+            "label": "ethanol",
+            "node_type": "CHEMICAL",
+            "description": "Organic substrate oxidized by the donating partner in the direct transfer example.",
+            "grounding": "CHEBI:16236"
+          },
+          {
+            "node_id": "ethanol_catabolism",
+            "label": "ethanol catabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Breakdown of ethanol provides electrons in the direct transfer example.",
+            "grounding": "GO:0006068"
           }
         ],
         "edges": [
           {
-            "subject": "syntrophy_trait",
-            "predicate": "requires partner interaction",
-            "object": "methanogenic_product_consumption",
-            "description": "Syntrophic metabolism depends on a partner that consumes products.",
+            "subject": "butyrate_catabolism",
+            "predicate": "contributes to",
+            "object": "syntrophy_trait",
+            "description": "In the Syntrophomonas example, the free energy of the overall conversion depends on removal of the products.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro2166",
-                "snippet": "metabolic abilities of their syntrophic partner",
-                "notes": "Supports partner dependence in syntrophic communities."
+                "reference": "DOI:10.1128/JB.01605-08",
+                "snippet": "partner organism maintains a low hydrogen partial pressure",
+                "notes": "The example connects the activity of the other organism to the direction of the net reaction."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "butyrate_catabolism",
+            "predicate": "has input",
+            "object": "butyrate",
+            "description": "The fermenting organism obtains reducing equivalents by oxidizing butyrate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.41.4.1029-1039.1981",
+                "snippet": "beta-oxidizes saturated fatty acids (butyrate through octanoate)",
+                "notes": "The original description includes the four-carbon substrate."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "butyrate",
+            "predicate": "derives into",
+            "object": "butyryl_coa",
+            "description": "A CoA transferase activates butyrate before its first oxidation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0056905",
+                "snippet": "butyrate is activated by a CoA-transferase",
+                "notes": "The proteomic study places activation before the dehydrogenase."
               }
             ]
           },
           {
-            "subject": "syntrophic_product_formation",
-            "predicate": "transfers electrons via",
-            "object": "molecular_hydrogen",
-            "description": "Hydrogen can carry reducing equivalents between syntrophic partners.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2166",
-                "snippet": "Hydrogen and formate are key components",
-                "notes": "Supports hydrogen as a key interspecies electron-transfer carrier."
-              }
-            ],
-            "predicate_id": "METPO:2007600"
-          },
-          {
-            "subject": "syntrophic_product_formation",
-            "predicate": "transfers electrons via",
-            "object": "formate",
-            "description": "Formate can carry reducing equivalents between syntrophic partners.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2166",
-                "snippet": "transfer of hydrogen and formate",
-                "notes": "Supports formate-mediated interspecies electron transfer."
-              }
-            ],
-            "predicate_id": "METPO:2007600"
-          },
-          {
-            "subject": "methanogenic_product_consumption",
-            "predicate": "consumes",
-            "object": "molecular_hydrogen",
-            "description": "Methanogens keep hydrogen concentrations low enough for syntrophic metabolism.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2166",
-                "snippet": "low hydrogen concentrations, which are created by the methanogen",
-                "notes": "Supports product removal by methanogens as a thermodynamic driver."
-              }
-            ],
-            "predicate_id": "biolink:consumes"
-          },
-          {
-            "subject": "methanogenic_product_consumption",
-            "predicate": "creates",
-            "object": "low_hydrogen_condition",
-            "description": "Hydrogen consumption creates the product-removal condition needed by the syntroph.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2166",
-                "snippet": "live at the limits of what is thermodynamically possible",
-                "notes": "Supports the thermodynamic constraint that product removal relieves."
-              }
-            ],
-            "predicate_id": "biolink:produces"
-          },
-          {
-            "subject": "molecular_hydrogen",
-            "predicate": "participates in",
-            "object": "methanogenesis",
-            "description": "Hydrogen can feed methanogenesis in syntrophic communities.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2166",
-                "snippet": "syntrophic methanogenic communities",
-                "notes": "Supports hydrogen-linked electron flow into methanogenic partners."
-              }
-            ],
-            "predicate_id": "biolink:participates_in"
-          },
-          {
             "subject": "butyryl_coa_dehydrogenase",
-            "predicate": "participates in",
-            "object": "syntrophic_product_formation",
-            "description": "Swol_1933 catalyzes the butyryl-CoA oxidation step of syntrophic butyrate degradation in S. wolfei.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/JB.01605-08",
-                "snippet": "syntrophic oxidation of butyrate in S. wolfei involves butyryl-CoA dehydrogenases",
-                "notes": "Purified Bcd activity and peptide mass fingerprinting identified Swol_1933 in butyrate-grown cells, directly supporting this strain-specific mechanistic edge."
-              }
-            ],
-            "predicate_id": "biolink:participates_in"
-          },
-          {
-            "subject": "low_hydrogen_partial_pressure",
             "predicate": "enables",
-            "object": "interspecies_hydrogen_transfer",
-            "description": "H2-mediated transfer is thermodynamically feasible only at extremely low H2 partial pressure.",
+            "object": "short_chain_dehydrogenase_activity",
+            "description": "Two dehydrogenases were recovered. The protein example identifies one member of the pair.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/fermentation9050467",
-                "notes": "H2-mediated transfer thermodynamically feasible only when H2 < 10^-4 atm."
+                "reference": "DOI:10.1371/journal.pone.0056905",
+                "snippet": "Swol_1933, encoding the second enzyme",
+                "notes": "The second enzyme in the proposed sequence is a butyryl-CoA dehydrogenase."
               }
             ],
             "predicate_id": "RO:0002327"
           },
           {
-            "subject": "interspecies_hydrogen_transfer",
-            "predicate": "mediates",
-            "object": "syntrophy_trait",
-            "description": "Interspecies hydrogen transfer is a core mechanistic sub-process of syntrophy.",
+            "subject": "short_chain_dehydrogenase_activity",
+            "predicate": "has input",
+            "object": "butyryl_coa",
+            "description": "The dehydrogenase oxidizes the activated four-carbon substrate.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/fermentation9050467",
-                "notes": "H2-mediated MIET (IHT) is a main interspecies electron transfer mode relevant to syntrophy."
+                "reference": "DOI:10.1128/JB.01605-08",
+                "snippet": "butyryl-CoA oxidation",
+                "notes": "This step releases electrons."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "interspecies_formate_transfer",
-            "predicate": "mediates",
-            "object": "syntrophy_trait",
-            "description": "Interspecies formate transfer is a core mechanistic sub-process of syntrophy.",
+            "subject": "short_chain_dehydrogenase_activity",
+            "predicate": "has output",
+            "object": "crotonoyl_coa",
+            "description": "The reaction produces an unsaturated acyl-CoA.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuab057",
-                "notes": "Interspecies formate transfer is one of three IET mechanisms in syntrophic propionate oxidation."
+                "reference": "DOI:10.1371/journal.pone.0056905",
+                "snippet": "from butyryl-CoA to crotonyl-CoA",
+                "notes": "The paper identifies both thioesters."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "short_chain_dehydrogenase_activity",
+            "predicate": "part of",
+            "object": "butyrate_catabolism",
+            "description": "The dehydrogenase catalyzes an early oxidation in the pathway.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01605-08",
+                "snippet": "high activity of Bcd",
+                "notes": "The authors recovered activity in the soluble fraction."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "butyrate_catabolism",
+            "predicate": "has output",
+            "object": "acetate",
+            "description": "Acetate is the carbon product of butyrate oxidation in this partnership.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01605-08",
+                "snippet": "butyrate to acetate",
+                "notes": "Other substrates can yield additional products."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "short_chain_dehydrogenase_activity",
+            "predicate": "causally upstream of",
+            "object": "energy_dependent_electron_transfer",
+            "description": "The electrons from acyl-CoA oxidation require an input of energy to reach the potential needed for hydrogen production.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2016.01795",
+                "snippet": "process called reverse electron transfer",
+                "notes": "This energetic obstacle can remain even when the overall conversion is favorable."
+              }
+            ],
+            "predicate_id": "RO:0002411"
+          },
+          {
+            "subject": "energy_dependent_electron_transfer",
+            "predicate": "contributes to",
+            "object": "interspecies_hydrogen_transfer",
+            "description": "Reverse electron flow can supply electrons for hydrogen release. The identity and order of all intermediate carriers remain uncertain.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2016.01795",
+                "snippet": "hydrogen production from butyrate",
+                "notes": "Hydrogen production was linked to the energy state of the membrane."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "hyd2",
+            "predicate": "participates in",
+            "object": "interspecies_hydrogen_transfer",
+            "description": "Hydrogenase activity in a band containing Hyd2 and the expression pattern support a role in the donor cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2016.01795",
+                "snippet": "hydrogenase activity and was comprised of subunits of Hyd2",
+                "notes": "These observations implicate Hyd2 without establishing it as the sole enzyme."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "interspecies_hydrogen_transfer",
+            "predicate": "contributes to",
+            "object": "syntrophy_trait",
+            "description": "Hydrogen transfer can support syntrophic oxidation without a methanogenic partner. Dehalococcoides mccartyi could receive hydrogen but could not use formate in the reported system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2016.01795",
+                "snippet": "exclusively by interspecies hydrogen transfer",
+                "notes": "The partner comparison establishes that hydrogen transfer can suffice."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "butyrate_catabolism",
+            "predicate": "has output",
+            "object": "molecular_hydrogen",
+            "description": "Proton reduction produces hydrogen in the hydrogen-transfer example.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.41.4.1029-1039.1981",
+                "snippet": "H(2) as electron sink product",
+                "notes": "The electron sink differs from the carbon product."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "partner_hydrogen_consumption",
+            "predicate": "has input",
+            "object": "molecular_hydrogen",
+            "description": "Recipient organisms can consume hydrogen formed by Syntrophomonas.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.41.4.1029-1039.1981",
+                "snippet": "H(2)-using bacteria",
+                "notes": "The early study also describes methanogenic partners."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "partner_hydrogen_consumption",
+            "predicate": "part of",
+            "object": "interspecies_hydrogen_transfer",
+            "description": "Hydrogen exchange requires a receiving organism. The original study included a hydrogen-consuming Desulfovibrio species.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.41.4.1029-1039.1981",
+                "snippet": "H(2)-utilizing Desulfovibrio",
+                "notes": "This partner illustrates an alternative to a methanogen."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "partner_hydrogen_consumption",
+            "predicate": "causes",
+            "object": "low_hydrogen_partial_pressure",
+            "description": "Continued use of hydrogen limits its accumulation. This is the product-removal step in the hydrogen example.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.10.2393-2397.1988",
+                "snippet": "depend on both hydrogen and acetate removal",
+                "notes": "An independent study of a thermophilic consortium demonstrates the importance of both products."
+              }
+            ],
+            "predicate_id": "biolink:causes"
+          },
+          {
+            "subject": "low_hydrogen_partial_pressure",
+            "predicate": "positively regulates",
+            "object": "butyrate_catabolism",
+            "description": "Low hydrogen pressure can make net butyrate oxidation energetically favorable. It does not remove every barrier within the pathway.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.10.2393-2397.1988",
+                "snippet": "gradually inhibited the butyrate consumption",
+                "notes": "Stronger inhibition at higher pressure is consistent with this dependence."
+              }
+            ],
+            "predicate_id": "RO:0002213"
+          },
+          {
+            "subject": "hydrogen_accumulation",
+            "predicate": "inhibits",
+            "object": "butyrate_catabolism",
+            "description": "Higher hydrogen pressure can halt substrate consumption in a syntrophic pair.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.10.2393-2397.1988",
+                "snippet": "hydrogen prevented growth and butyrate consumption",
+                "notes": "The thermophilic example supplies independent evidence of product inhibition."
+              }
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "acetate",
+            "predicate": "inhibits",
+            "object": "butyrate_catabolism",
+            "description": "Acetate can also inhibit butyrate use in the thermophilic system. This effect depends on the amount accumulated.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.54.10.2393-2397.1988",
+                "snippet": "Inhibition gradually increased with increasing acetate concentration",
+                "notes": "The inhibition also declined when an additional organism consumed acetate."
+              }
+            ],
+            "predicate_id": "RO:0002212"
           },
           {
             "subject": "formate_dehydrogenase_complex",
-            "predicate": "mediates",
+            "predicate": "participates in",
             "object": "interspecies_formate_transfer",
-            "description": "Formate dehydrogenases provide the enzymatic basis for formate production/consumption in syntrophy.",
+            "description": "In S. wolfei, the location and abundance of formate dehydrogenase support a possible formate route. The measurements do not quantify its flux.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s40168-020-00885-y",
-                "notes": "Formate dehydrogenases and formate transporters expressed by FA-degrading syntrophic species."
+                "reference": "DOI:10.1371/journal.pone.0056905",
+                "snippet": "quinone-linked formate dehydrogenase complex",
+                "notes": "The authors place an externally oriented enzyme in their proposed scheme."
               }
-            ]
+            ],
+            "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "hydrogenase_complex",
-            "predicate": "mediates",
-            "object": "interspecies_hydrogen_transfer",
-            "description": "Hydrogenases provide the enzymatic basis for H2 production/consumption in syntrophy.",
+            "subject": "interspecies_formate_transfer",
+            "predicate": "has input",
+            "object": "formate",
+            "description": "The receiving partner can consume formate as an alternative carrier of reducing equivalents.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41396-023-01504-y",
-                "notes": "Hydrogen-mediated transfer supported by expression of hydrogenases in syntrophic communities."
+                "reference": "DOI:10.1111/1462-2920.12269",
+                "snippet": "either H2 or formate transfer",
+                "notes": "The study compares distinct substrates and syntrophs."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "direct_interspecies_electron_transfer",
-            "predicate": "bypasses",
-            "object": "hydrogen_pressure_inhibition",
-            "description": "DIET can overcome inhibition by hydrogen pressure, enabling syntrophy without soluble carriers.",
+            "subject": "interspecies_formate_transfer",
+            "predicate": "contributes to",
+            "object": "syntrophy_trait",
+            "description": "A different partnership links formate exchange to the dependence between a benzoate oxidizer and a methanogen.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/fermentation9100884",
-                "notes": "DIET can overcome the inhibition of hydrogen pressure and formate concentration."
+                "reference": "DOI:10.1111/1462-2920.12269",
+                "snippet": "syntrophic benzoate growth",
+                "notes": "The transcript and activity comparisons support the interpretation."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "benzoate_oxidation",
+            "predicate": "has input",
+            "object": "benzoate",
+            "description": "Syntrophus aciditrophicus used benzoate in the comparison.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1462-2920.12269",
+                "snippet": "Syntrophic benzoate oxidation",
+                "notes": "This organism differs from Syntrophomonas wolfei."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "benzoate_oxidation",
+            "predicate": "associated with",
+            "object": "interspecies_formate_transfer",
+            "description": "In the benzoate partnership, the functional tests favored a role for formate transfer. The evidence does not show an exclusive route in every condition.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1462-2920.12269",
+                "snippet": "(fdhA2) was highly differentially expressed",
+                "notes": "The expression of a formate dehydrogenase gene varied strongly in this condition."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "partner_hydrogen_consumption",
+            "predicate": "contributes to",
+            "object": "methanogenesis",
+            "description": "A methanogenic partner can couple hydrogen use to methane formation. The Desulfovibrio and Dehalococcoides examples do not use this endpoint.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00895-14",
+                "snippet": "H2 as an electron donor",
+                "notes": "The hydrogen-consuming Methanosarcina comparison used a different donor organism."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "methanogenesis",
+            "predicate": "has output",
+            "object": "methane",
+            "description": "A methanogenic partner releases methane during the joint conversion.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1462-2920.12269",
+                "snippet": "oxidation and CH4 production",
+                "notes": "The study monitored benzoate conversion and methane together."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "ethanol_catabolism",
+            "predicate": "has input",
+            "object": "ethanol",
+            "description": "In a separate pairing, ethanol supplied electrons to Geobacter metallireducens.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00895-14",
+                "snippet": "conversion of ethanol to methane",
+                "notes": "The conversion describes the aggregate as a whole."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "ethanol_catabolism",
+            "predicate": "contributes to",
+            "object": "direct_interspecies_electron_transfer",
+            "description": "The ethanol oxidation step provides electrons for exchange in the aggregate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00895-14",
+                "snippet": "aggregates that shared electrons",
+                "notes": "The two organisms co-occurred in aggregates."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           },
           {
             "subject": "conductive_pili",
-            "predicate": "mediates",
+            "predicate": "contributes to",
             "object": "direct_interspecies_electron_transfer",
-            "description": "Conductive pili (e-pili) are a canonical DIET conduit.",
+            "description": "The pilin comparison supports a role for pili under the conditions tested. Conductive material could substitute for them.",
             "evidence": [
               {
-                "reference": "DOI:10.1134/S0026261720020101",
-                "notes": "DIET occurs via conductive pili (e-pili)."
+                "reference": "DOI:10.1128/AEM.00895-14",
+                "snippet": "could substitute for pili",
+                "notes": "This comparison does not establish pili as the only possible electrical connection."
               }
-            ]
-          },
-          {
-            "subject": "multiheme_cytochromes",
-            "predicate": "mediates",
-            "object": "direct_interspecies_electron_transfer",
-            "description": "Outer-surface multiheme c-type cytochromes are a core DIET redox conduit.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/life14050591",
-                "notes": "DIET operates via outer-surface c-type cytochromes."
-              }
-            ]
+            ],
+            "predicate_id": "RO:0002326"
           },
           {
             "subject": "direct_interspecies_electron_transfer",
-            "predicate": "mediates",
-            "object": "syntrophy_trait",
-            "description": "Direct interspecies electron transfer is one mechanism that can mediate syntrophic growth without diffusible hydrogen or formate.",
+            "predicate": "contributes to",
+            "object": "methanogenesis",
+            "description": "Methanosarcina barkeri can accept electrons directly for methane formation.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2016.00236",
-                "snippet": "Direct interspecies electron transfer (DIET) has been recognized as an alternative to interspecies H2 transfer as a mechanism for syntrophic growth",
-                "notes": "Verified against the freely available primary-study abstract; the edge does not assert that DIET occurs in every syntrophic pair."
+                "reference": "DOI:10.1128/AEM.00895-14",
+                "snippet": "DIET for CO2 reduction",
+                "notes": "The receiving organism can use more than one electron source."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "direct_interspecies_electron_transfer",
+            "predicate": "contributes to",
+            "object": "syntrophy_trait",
+            "description": "Direct electron transfer can support a partnership without a diffusible hydrogen intermediate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00895-14",
+                "snippet": "form of syntrophy",
+                "notes": "The direct exchange example concerns a different donor and recipient."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -186096,6 +187249,13 @@
         "curator": "claude",
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:Q0AVM4 (94 -> 95 on butyryl_coa_dehydrogenase).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T05:52:45Z",
+        "curator": "codex",
+        "action": "LINK_SYNTROPHIC_PRODUCT_REMOVAL_TO_BUTYRATE_OXIDATION",
+        "changes": "Distinguish the free energy of the net reaction from the cost of transferring electrons out of the first oxidation. Recheck the two dehydrogenases and use the active GO term for their activity. Separate the hydrogen, formate and direct exchange examples by organism and substrate.",
         "llm_assisted": true
       }
     ]

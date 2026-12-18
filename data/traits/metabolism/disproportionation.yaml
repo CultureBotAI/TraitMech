@@ -3,7 +3,7 @@ label: Disproportionation
 definition: A metabolism in which a single substrate simultaneously undergoes both
   oxidation and reduction reactions, with part of the substrate serving as the electron
   donor and another part serving as the electron acceptor.
-definition_source: DOI:10.1080/17415990802105770
+definition_source: DOI:10.1128/AEM.64.1.119-125.1998
 trait_category: METABOLISM
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -11,107 +11,170 @@ parent_traits:
 - METPO:1000060
 created_by: Jed Dongjin Kim-Ozaeta
 evidence:
-- reference: DOI:10.1080/17415990802105770
-  snippet: serve as both electron donor and acceptor
-  notes: Review supports inorganic sulfur disproportionation as one substrate serving
-    both donor and acceptor roles.
-- reference: DOI:10.1016/j.gca.2013.03.013
-  snippet: elemental sulfur disproportionation
-  notes: Study supports elemental sulfur disproportionation in acidophilic microbial
-    metabolism.
+- reference: DOI:10.1128/AEM.64.1.119-125.1998
+  snippet: Elemental sulfur was disproportionated to hydrogen sulfide and sulfate
+  notes: Sulfur in the zero oxidation state gives both a reduced and an oxidized product.
+- reference: DOI:10.1128/msystems.00954-22
+  snippet: serve as both electron donors and acceptors
+  notes: The paper describes the two roles of a single inorganic substrate.
+- reference: DOI:10.1126/science.1120306
+  snippet: oxygen-dependent disproportionation of elemental sulfur
+  notes: The purified archaeal enzyme illustrates a different context for the redox
+    split.
 canonical_examples:
 - taxon_id: NCBITaxon:65555
   taxon_label: Desulfocapsa sulfexigens
-  note: Model for inorganic-sulfur disproportionation (S0/thiosulfate/sulfite to sulfate
-    + sulfide as sole energy source).
+  note: The type strain disproportionates several inorganic sulfur compounds. Sulfide
+    removal affects growth on elemental sulfur.
   reference: DOI:10.4056/sigs.3777412
 - taxon_id: NCBITaxon:2283
   taxon_label: Acidianus ambivalens
-  note: Thermoacidophilic archaeon whose purified SOR catalyzes oxygen-dependent elemental-sulfur
-    disproportionation; this is distinct from the canonical anaerobic growth mechanism
-    of D. sulfexigens.
+  note: The sulfur oxygenase reductase of this archaeon requires oxygen. The enzyme
+    reaction is distinct from anaerobic growth on sulfur.
   reference: DOI:10.1126/science.1120306
 causal_graphs:
 - graph_id: sulfur_disproportionation_redox_split
-  title: Sulfur disproportionation redox split
-  description: DOI-backed graph linking a single sulfur intermediate to simultaneous
-    oxidation and reduction products under anoxic conditions.
+  title: Oxidized and reduced products of sulfur disproportionation
+  description: Desulfocapsa forms sulfate and sulfide from elemental sulfur or thiosulfate.
+    Its extracts show two routes for sulfite oxidation. A separate archaeal enzyme
+    couples sulfur oxidation and reduction in the presence of oxygen. Two other enzyme
+    studies explain how tetrathionate can form and break down.
   scope_status: MECHANISTIC
-  scope_notes: This cross-taxon graph combines the canonical anaerobic phenotype with
-    chemically explicit TsdA/TetH and oxygen-dependent SOR branches. SOR supports
-    an enzymatic sulfur-disproportionation reaction but is not asserted as the mechanism
-    of anaerobic D. sulfexigens growth; TsdA and TetH occurrence alone is not diagnostic.
+  scope_notes: The arrows summarize multiple organisms. Shared sulfur compounds connect
+    the examples. They do not establish a single pathway. The first step from elemental
+    sulfur and the function of dissimilatory sulfite reductase in Desulfocapsa remain
+    uncertain. ST-27 could grow without direct contact with bulk sulfur. The extracellular
+    sink affects growth and is distinct from an intracellular reductase. Detection
+    of TsdA or tetrathionate hydrolase alone does not demonstrate disproportionation-dependent
+    growth.
   nodes:
   - node_id: disproportionation_trait
     label: Disproportionation
     node_type: TRAIT
+    description: Different portions of a substrate undergo oxidation and reduction
+      in the same overall conversion.
     grounding: METPO:1000806
-    description: Metabolism in which one substrate is both oxidized and reduced.
   - node_id: anoxic_condition
-    label: anoxic condition
+    label: absence of oxygen during disproportionation
     node_type: ENVIRONMENTAL_FACTOR
-    description: Oxygen-free condition for many microbial sulfur disproportionation
-      processes.
-    grounding: PATO:0001456
-  - node_id: inorganic_sulfur_intermediate
-    label: inorganic sulfur intermediate
-    node_type: CHEMICAL
-    description: Sulfur compound that can act as both electron donor and acceptor.
+    description: The anaerobic examples use sulfur compounds in the absence of oxygen.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The condition describes the environment. PATO:0001456 denotes
+      independence from oxygen, a quality of the bearer.
   - node_id: elemental_sulfur
     label: elemental sulfur
     node_type: CHEMICAL
-    description: Representative sulfur disproportionation substrate.
-    grounding: CHEBI:26833
-  - node_id: thiosulfate
-    label: thiosulfate
-    node_type: CHEMICAL
-    description: Representative sulfur disproportionation substrate.
-    grounding: CHEBI:16094
-  - node_id: sulfide
-    label: sulfide
-    node_type: CHEMICAL
-    description: Reduced sulfur product.
-    grounding: CHEBI:15138
+    description: Sulfur in oxidation state zero. The record does not require a particular
+      allotrope.
+    grounding: CHEBI:33403
   - node_id: sulfate
     label: sulfate
     node_type: CHEMICAL
+    description: Sulfur reaches oxidation state +6 in this product.
     grounding: CHEBI:16189
-    description: Oxidized sulfur product.
-  - node_id: reverse_sulfate_reduction_pathway
-    label: reverse sulfate reduction pathway
-    node_type: PATHWAY
-    description: Enzymatic route proposed for some sulfur disproportionators.
-  - node_id: tetrathionate
-    label: tetrathionate
+  - node_id: hydrogen_sulfide
+    label: hydrogen sulfide
     node_type: CHEMICAL
-    description: S4-intermediate (S4O6 2-) produced from thiosulfate oxidation in
-      the S4I pathway.
+    description: The reduced product contains sulfur in oxidation state −2. Its protonation
+      in solution depends on pH.
+    grounding: CHEBI:16136
   - node_id: sulfite
     label: sulfite
     node_type: CHEMICAL
-    description: Sulfur oxyanion product of elemental sulfur disproportionation by
-      SOR.
-  - node_id: tsda_thiosulfate_dehydrogenase
-    label: TsdA thiosulfate dehydrogenase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme oxidizing thiosulfate to tetrathionate, entry step of the
-      S4 intermediate pathway.
-    grounding: GO:0050338
-  - node_id: teth_tetrathionate_hydrolase
-    label: TetH tetrathionate hydrolase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme that hydrolyzes/disproportionates tetrathionate to elemental
-      sulfur, thiosulfate, and sulfate.
+    description: The dianion represents the sulfite intermediate. Its protonation
+      in solution depends on pH.
+    grounding: CHEBI:17359
+  - node_id: thiosulfate
+    label: thiosulfate(2-)
+    node_type: CHEMICAL
+    description: A substrate of anaerobic disproportionation and a product of some
+      reactions shown for comparison.
+    grounding: CHEBI:16094
+  - node_id: anaerobic_sulfur_disproportionation
+    label: anaerobic disproportionation of elemental sulfur
+    node_type: BIOLOGICAL_PROCESS
+    description: Oxidation and reduction of elemental sulfur in a single microbial
+      metabolism.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: TetH proteins are taxon- and acidophile-specific members of broader
-      hydrolase families; no exact verified GO or InterPro term was assigned to this
-      generic pathway label.
-  - node_id: sor_sulfur_oxygenase_reductase
-    label: SOR sulfur oxygenase reductase
+    grounding_notes: The donor and acceptor are portions of the same sulfur substrate.
+      A term for sulfur oxidation would cover only one branch.
+  - node_id: anaerobic_thiosulfate_disproportionation
+    label: anaerobic disproportionation of thiosulfate
+    node_type: BIOLOGICAL_PROCESS
+    description: The bacterium obtains both oxidized and reduced sulfur products from
+      thiosulfate.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This conversion differs from thiosulfate oxidation to tetrathionate
+      and from respiration with a separate donor.
+  - node_id: ferrihydrite
+    label: ferrihydrite
+    node_type: CHEMICAL
+    description: An iron mineral that scavenges hydrogen sulfide in the bacterial
+      example.
+    grounding: CHEBI:192761
+  - node_id: sulfide_removal
+    label: presence of a hydrogen sulfide scavenger
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Scavenging removes a reduced product from the available pool. This
+      step can occur outside the cell.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The mineral sink is distinct from biological sulfide oxidation.
+      The study does not establish one exclusive reaction mechanism for scavenging.
+  - node_id: growth_on_sulfur
+    label: growth supported by elemental sulfur disproportionation
+    node_type: BIOLOGICAL_PROCESS
+    description: Growth during the net redox conversion, distinguished from detection
+      of the products alone.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This endpoint requires both biomass production and the specific
+      energy substrate.
+  - node_id: thiosulfate_reductase
+    label: thiosulfate reductase
     node_type: GENE_OR_PROTEIN
-    description: Enzyme catalyzing O2-dependent disproportionation of elemental sulfur
-      into sulfite and sulfide.
-    grounding: GO:0033755
+    description: The enzyme proposed to initiate thiosulfate cleavage in Desulfocapsa.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The extract study measured activity without assigning it to an
+      individual sequence.
+  - node_id: thiosulfate_cleavage
+    label: cleavage of thiosulfate to sulfite and sulfide
+    node_type: MOLECULAR_FUNCTION
+    description: Proposed entry reaction on the thiosulfate branch. The physiological
+      donor remains unspecified.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Neither the electron donor nor the identity of a particular reductase
+      complex follows from the reported activity.
+  - node_id: sulfite_oxidoreductase
+    label: sulfite oxidoreductase
+    node_type: GENE_OR_PROTEIN
+    description: A catalyst that can oxidize sulfite directly in the Desulfocapsa
+      extracts.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The source does not establish a sequence or a specific physiological
+      electron acceptor.
+  - node_id: direct_sulfite_oxidation
+    label: direct oxidation of sulfite to sulfate
+    node_type: MOLECULAR_FUNCTION
+    description: Oxidation of sulfite without the adenylylsulfate intermediate.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0050310 specifies cytochrome c and GO:0008482 uses oxygen.
+      This activity is represented without choosing either acceptor.
+  - node_id: aps_route
+    label: oxidation of sulfite via adenylylsulfate
+    node_type: BIOLOGICAL_PROCESS
+    description: A second route runs the initial part of dissimilatory sulfate reduction
+      in reverse. It involves APS reductase and ATP sulfurylase.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A complete sulfate reduction pathway would specify the wrong
+      direction and additional reactions.
+  - node_id: dioxygen
+    label: dioxygen
+    node_type: CHEMICAL
+    description: Oxygen participates in the archaeal enzyme reaction.
+    grounding: CHEBI:15379
+  - node_id: sor_sulfur_oxygenase_reductase
+    label: sulfur oxygenase reductase
+    node_type: GENE_OR_PROTEIN
+    description: An archaeal enzyme whose subunits form a hollow assembly.
     protein_examples:
     - uniprot_id: UniProtKB:P29082
       protein_label: Sulfur oxygenase/reductase
@@ -119,160 +182,376 @@ causal_graphs:
       taxon_id: NCBITaxon:2283
       taxon_label: Acidianus ambivalens
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 102
+      retrieved_on: '2026-12-17'
+      entry_version: 103
       sequence_version: 3
-      role: Catalytic subunit forming the homo-24-mer SOR that performs oxygen-dependent
-        elemental-sulfur disproportionation in A. ambivalens.
+      role: The subunits assemble into an enzyme that converts elemental sulfur to
+        oxidized and reduced products in the presence of oxygen. The earlier purification
+        paper calls this organism Desulfurolobus ambivalens.
       evidence:
       - reference: DOI:10.1126/science.1120306
-        snippet: catalyzes an oxygen-dependent disproportionation of elemental sulfur
-        notes: The primary structural and biochemical study establishes the reaction
-          and self-compartmentalized SOR assembly; UniProtKB P29082 is the reviewed
-          A. ambivalens sor product.
-  - node_id: iron_sulfide_mineral
-    label: iron-sulfide mineral formation
+        snippet: reductase from the thermoacidophilic archaeon Acidianus ambivalens
+        notes: The structure identifies the enzyme and its source. UniProt records
+          both names for the archaeon.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The protein assembly is distinct from its reaction, represented
+      separately by GO:0033755.
+  - node_id: sor_activity
+    label: sulfur oxygenase/reductase activity
+    node_type: MOLECULAR_FUNCTION
+    description: In the presence of oxygen, the enzyme produces both sulfite and hydrogen
+      sulfide from sulfur.
+    grounding: GO:0033755
+  - node_id: tetrathionate
+    label: tetrathionate(2-)
     node_type: CHEMICAL
-    description: Fe-sulfide mineral (e.g., FeSx) formed when produced sulfide is scavenged,
-      removing inhibitory sulfide.
+    description: An oxidized product of thiosulfate that can itself undergo hydrolysis.
+    grounding: CHEBI:15226
+  - node_id: tsda_thiosulfate_dehydrogenase
+    label: TsdA cytochrome
+    node_type: GENE_OR_PROTEIN
+    description: A diheme cytochrome that catalyzes tetrathionate formation in Allochromatium
+      vinosum.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The activity has its own node. A c-type cytochrome class would
+      include proteins with other functions.
+  - node_id: thiosulfate_dehydrogenase_activity
+    label: thiosulfate dehydrogenase activity
+    node_type: MOLECULAR_FUNCTION
+    description: The oxidative direction joins two thiosulfate ions to form tetrathionate.
+    grounding: GO:0050338
+  - node_id: tetrathionate_hydrolase
+    label: tetrathionate hydrolase
+    node_type: GENE_OR_PROTEIN
+    description: A catalyst purified from the organism called Thiobacillus acidophilus
+      in the study.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The preparation establishes the protein activity without assigning
+      a particular gene or sequence.
+  - node_id: tetrathionate_hydrolysis
+    label: hydrolysis of tetrathionate
+    node_type: MOLECULAR_FUNCTION
+    description: Conversion of tetrathionate to a mixture of sulfur products in a
+      separate enzyme study.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The measured endpoints include three products. The initiating
+      intermediates were unresolved.
   edges:
-  - subject: disproportionation_trait
+  - subject: anaerobic_sulfur_disproportionation
+    predicate: contributes to
+    object: disproportionation_trait
+    description: A portion of the sulfur becomes more oxidized and another portion
+      becomes more reduced.
+    evidence:
+    - reference: DOI:10.1128/msystems.00954-22
+      snippet: S0 disproportionation
+      notes: The ST-27 comparison distinguishes the dual role from oxidation or reduction
+        alone.
+    predicate_id: RO:0002326
+  - subject: anaerobic_sulfur_disproportionation
     predicate: occurs in
     object: anoxic_condition
-    description: Sulfur disproportionation is commonly observed as anaerobic microbial
-      metabolism.
+    description: The Desulfocapsa strain carries out the conversion anaerobically.
     evidence:
-    - reference: DOI:10.1080/17415990802105770
-      snippet: microbiologically catalyzed chemolithotrophic process
-      notes: Supports microbial sulfur disproportionation under non-oxygenated sulfur
-        cycling contexts.
+    - reference: DOI:10.1128/AEM.64.1.119-125.1998
+      snippet: anaerobic, gram-negative bacterium
+      notes: The study connects the anaerobic isolate with sulfur conversion.
     predicate_id: biolink:occurs_in
-  - subject: inorganic_sulfur_intermediate
-    predicate: serves as electron donor and acceptor
-    object: disproportionation_trait
-    description: A single sulfur intermediate provides both donor and acceptor halves.
-    evidence:
-    - reference: DOI:10.1080/17415990802105770
-      snippet: serve as both electron donor and acceptor
-      notes: Directly supports the defining redox split.
-    predicate_id: METPO:2007603
-  - subject: elemental_sulfur
-    predicate: example of
-    object: inorganic_sulfur_intermediate
-    description: Elemental sulfur is a disproportionation substrate.
-    evidence:
-    - reference: DOI:10.1016/j.gca.2013.03.013
-      snippet: elemental sulfur disproportionation
-      notes: Supports elemental sulfur as a substrate.
-    predicate_id: rdfs:subClassOf
-  - subject: thiosulfate
-    predicate: example of
-    object: inorganic_sulfur_intermediate
-    description: Thiosulfate is a disproportionation substrate.
-    evidence:
-    - reference: DOI:10.1080/17415990802105770
-      snippet: elemental sulfur, thiosulfate, and sulfite
-      notes: Supports thiosulfate among disproportionated sulfur intermediates.
-    predicate_id: rdfs:subClassOf
-  - subject: inorganic_sulfur_intermediate
-    predicate: reduced to
-    object: sulfide
-    description: One fraction of the substrate is reduced to sulfide.
-    evidence:
-    - reference: DOI:10.1080/17415990802105770
-      snippet: generate hydrogen sulfide and sulfate
-      notes: Supports sulfide as reduced product.
-  - subject: inorganic_sulfur_intermediate
-    predicate: oxidized to
-    object: sulfate
-    description: One fraction of the substrate is oxidized to sulfate.
-    evidence:
-    - reference: DOI:10.1080/17415990802105770
-      snippet: generate hydrogen sulfide and sulfate
-      notes: Supports sulfate as oxidized product.
-    predicate_id: METPO:2007405
-  - subject: reverse_sulfate_reduction_pathway
-    predicate: participates in
-    object: disproportionation_trait
-    description: Some disproportionating microbes use reversed sulfate-reduction enzymes.
-    evidence:
-    - reference: DOI:10.1080/17415990802105770
-      snippet: reverse the sulfate reduction pathway
-      notes: Supports the proposed pathway mechanism for some isolates.
-    predicate_id: biolink:participates_in
-  - subject: thiosulfate
-    predicate: derives into
-    object: sulfate
-    description: Thiosulfate disproportionation yields sulfate as the oxidized product.
-    evidence:
-    - reference: DOI:10.1128/msystems.00954-22
-      notes: Thiosulfate disproportionation follows the stoichiometry S2O3(2-) + H2O
-        -> SO4(2-) + HS- + H+.
-    predicate_id: RO:0001001
-  - subject: thiosulfate
-    predicate: derives into
-    object: sulfide
-    description: Thiosulfate disproportionation yields sulfide as the reduced product.
-    evidence:
-    - reference: DOI:10.1128/msystems.00954-22
-      notes: Thiosulfate disproportionation follows the stoichiometry S2O3(2-) + H2O
-        -> SO4(2-) + HS- + H+.
-    predicate_id: RO:0001001
-  - subject: tsda_thiosulfate_dehydrogenase
-    predicate: catalyzes oxidation of
-    object: thiosulfate
-    description: TsdA oxidizes thiosulfate to tetrathionate, the entry step of the
-      S4 intermediate pathway.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2024.1426584
-      notes: tsdA (and doxDA) catalyze conversion of thiosulfate (S2O3 2-) to tetrathionate
-        (S4O6 2-).
-  - subject: tsda_thiosulfate_dehydrogenase
-    predicate: produces
-    object: tetrathionate
-    description: Product of TsdA-catalyzed thiosulfate oxidation is tetrathionate.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2024.1426584
-      notes: tsdA catalyzes conversion of thiosulfate to tetrathionate (S4O6 2-).
-    predicate_id: METPO:2007800
-  - subject: teth_tetrathionate_hydrolase
-    predicate: disproportionates
-    object: tetrathionate
-    description: TetH hydrolyzes/disproportionates tetrathionate into elemental sulfur,
-      thiosulfate, and sulfate.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2024.1426584
-      notes: Tetrathionate can be subsequently disproportionated via tetH to form
-        S0, S2O3 2-, and SO4 2-.
-    predicate_id: METPO:2007811
-  - subject: sor_sulfur_oxygenase_reductase
-    predicate: disproportionates
+  - subject: anaerobic_sulfur_disproportionation
+    predicate: has input
     object: elemental_sulfur
-    description: SOR catalyzes disproportionation of elemental sulfur, releasing sulfite
-      and sulfide.
+    description: Elemental sulfur is the energy substrate of this branch.
     evidence:
-    - reference: DOI:10.1007/978-3-031-54306-7_15
-      notes: The SOR catalyzes an O2-dependent S0 disproportionation releasing SO3
-        2- and HS-.
-    predicate_id: METPO:2007811
-  - subject: sor_sulfur_oxygenase_reductase
-    predicate: produces
-    object: sulfite
-    description: Sulfite is the oxidized product of SOR-catalyzed elemental sulfur
-      disproportionation.
-    evidence:
-    - reference: DOI:10.1007/978-3-031-54306-7_15
-      notes: SOR catalyzes an O2-dependent S0 disproportionation releasing SO3 2-
-        and HS-.
-    predicate_id: METPO:2007800
-  - subject: iron_sulfide_mineral
-    predicate: scavenges
-    object: sulfide
-    description: Formation of Fe-sulfide minerals scavenges produced sulfide, relieving
-      product inhibition of sulfur disproportionation.
+    - reference: DOI:10.4056/sigs.3777412
+      snippet: elemental sulfur serves both as electron donor and electron acceptor
+      notes: This comparison concerns the type strain.
+    predicate_id: RO:0002233
+  - subject: anaerobic_sulfur_disproportionation
+    predicate: has output
+    object: hydrogen_sulfide
+    description: Reduction of sulfur yields hydrogen sulfide.
     evidence:
     - reference: DOI:10.1128/msystems.00954-22
-      notes: Ferrihydrite scavenges produced sulfide as Fe-sulfide.
+      snippet: hydrogen sulfide
+      notes: Sulfide accompanies an oxidized product.
+    predicate_id: RO:0002234
+  - subject: anaerobic_sulfur_disproportionation
+    predicate: has output
+    object: sulfate
+    description: Oxidation of the other portion of sulfur yields sulfate.
+    evidence:
+    - reference: DOI:10.1128/msystems.00954-22
+      snippet: sulfate were produced by strain ST-27
+      notes: The authors measured sulfate and dissolved sulfide together without ferrihydrite.
+    predicate_id: RO:0002234
+  - subject: ferrihydrite
+    predicate: associated with
+    object: sulfide_removal
+    description: Ferrihydrite supplied a sink for reduced sulfur.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.1.119-125.1998
+      snippet: hydrogen sulfide scavenger, e.g., ferrihydrite
+      notes: The mineral illustrates a scavenger in this study.
+    predicate_id: biolink:associated_with
+  - subject: anaerobic_sulfur_disproportionation
+    predicate: contributes to
+    object: growth_on_sulfur
+    description: The bacterium can obtain energy for growth from disproportionation
+      of sulfur.
+    evidence:
+    - reference: DOI:10.4056/sigs.3777412
+      snippet: thrive on the disproportionation of elemental sulfur
+      notes: The energy source is distinguished from the additional condition for
+        growth.
+    predicate_id: RO:0002326
+  - subject: growth_on_sulfur
+    predicate: depends on
+    object: sulfide_removal
+    description: The strain formed products without a scavenger but showed no detectable
+      growth on elemental sulfur in its absence.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.1.119-125.1998
+      snippet: no growth occurred
+      notes: The comparison separates detection of sulfate and sulfide from growth.
+    predicate_id: RO:0002502
+  - subject: anaerobic_thiosulfate_disproportionation
+    predicate: contributes to
+    object: disproportionation_trait
+    description: Thiosulfate supplies both oxidized and reduced sulfur. Dependence
+      of growth on a scavenger differs from the elemental sulfur case.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.1.119-125.1998
+      snippet: disproportionation of thiosulfate and sulfite
+      notes: The original isolate also grew by disproportionating thiosulfate and
+        sulfite.
+    predicate_id: RO:0002326
+  - subject: anaerobic_thiosulfate_disproportionation
+    predicate: has input
+    object: thiosulfate
+    description: Thiosulfate serves as the energy substrate of this branch.
+    evidence:
+    - reference: DOI:10.1128/msystems.00954-22
+      snippet: thiosulfate was disproportionated
+      notes: The process also occurs outside Desulfocapsa.
+    predicate_id: RO:0002233
+  - subject: thiosulfate_reductase
+    predicate: enables
+    object: thiosulfate_cleavage
+    description: The proposed initial reaction splits thiosulfate. The authors observed
+      the activity only in extracts from the thiosulfate condition.
+    evidence:
+    - reference: DOI:10.1023/A:1024255830925
+      snippet: Thiosulfate reductase
+      notes: The identity of the catalyst rests on activity in an extract.
+    predicate_id: RO:0002327
+  - subject: thiosulfate_cleavage
+    predicate: part of
+    object: anaerobic_thiosulfate_disproportionation
+    description: The authors propose cleavage as the entry reaction on thiosulfate.
+      The first reaction on elemental sulfur remained unknown.
+    evidence:
+    - reference: DOI:10.1023/A:1024255830925
+      snippet: first step in thiosulfate disproportionation
+      notes: This assignment is a hypothesis.
+    predicate_id: biolink:part_of
+  - subject: thiosulfate_cleavage
+    predicate: has output
+    object: sulfite
+    description: Cleavage provides sulfite for the oxidative branch.
+    evidence:
+    - reference: DOI:10.1023/A:1024255830925
+      snippet: sulfite and sulfide
+      notes: One cleavage product can undergo further oxidation.
+    predicate_id: RO:0002234
+  - subject: anaerobic_thiosulfate_disproportionation
+    predicate: has output
+    object: hydrogen_sulfide
+    description: The reduced sulfur product is reported as sulfide. Hydrogen sulfide
+      represents it here.
+    evidence:
+    - reference: DOI:10.1128/msystems.00954-22
+      snippet: dissolved sulfide by strain ST-27
+      notes: The experiment excluded gaseous sulfide from the measured value.
+    predicate_id: RO:0002234
+  - subject: sulfite_oxidoreductase
+    predicate: enables
+    object: direct_sulfite_oxidation
+    description: Sulfite oxidoreductase can carry out the direct reaction.
+    evidence:
+    - reference: DOI:10.1023/A:1024255830925
+      snippet: sulfite oxidoreductase
+      notes: This is one activity detected in extracts.
+    predicate_id: RO:0002327
+  - subject: direct_sulfite_oxidation
+    predicate: has input
+    object: sulfite
+    description: Sulfite is an intermediate in the oxidation of both substrates.
+    evidence:
+    - reference: DOI:10.1023/A:1024255830925
+      snippet: observed to be an intermediate
+      notes: The extract study describes this intermediate for both compounds.
+    predicate_id: RO:0002233
+  - subject: direct_sulfite_oxidation
+    predicate: has output
+    object: sulfate
+    description: Oxidation of sulfite gives sulfate directly.
+    evidence:
+    - reference: DOI:10.1023/A:1024255830925
+      snippet: sulfite to sulfate
+      notes: No APS intermediate is needed in this branch.
+    predicate_id: RO:0002234
+  - subject: aps_route
+    predicate: has input
+    object: sulfite
+    description: The alternative route uses the same intermediate. The authors describe
+      the reverse of the early steps of sulfate reduction.
+    evidence:
+    - reference: DOI:10.1023/A:1024255830925
+      snippet: APS reductase and ATP sulfurylase
+      notes: The study does not measure the proportion of flux through either route.
+    predicate_id: RO:0002233
+  - subject: sor_sulfur_oxygenase_reductase
+    predicate: enables
+    object: sor_activity
+    description: Subunits of the archaeal enzyme assemble around an internal cavity.
+      The catalytic sites face the interior.
+    evidence:
+    - reference: DOI:10.1126/science.1120306
+      snippet: Twenty-four monomers form a large hollow sphere
+      notes: The structure establishes the assembly.
+    predicate_id: RO:0002327
+  - subject: sor_activity
+    predicate: contributes to
+    object: disproportionation_trait
+    description: The oxygen-dependent activity both oxidizes and reduces sulfur.
+    evidence:
+    - reference: DOI:10.1126/science.1120306
+      snippet: both sulfur oxidation and sulfur reduction
+      notes: The authors suggest that iron has a role in both reactions.
+    predicate_id: RO:0002326
+  - subject: sor_activity
+    predicate: has input
+    object: elemental_sulfur
+    description: Elemental sulfur supplies sulfur atoms to products at two oxidation
+      states.
+    evidence:
+    - reference: DOI:10.1128/jb.171.3.1638-1643.1989
+      snippet: hydrogen sulfide from sulfur
+      notes: The study measured coupled production of oxidized and reduced sulfur.
+    predicate_id: RO:0002233
+  - subject: sor_activity
+    predicate: has input
+    object: dioxygen
+    description: The preparation required oxygen for the coupled reaction.
+    evidence:
+    - reference: DOI:10.1128/jb.171.3.1638-1643.1989
+      snippet: In the presence of oxygen
+      notes: This enzyme is a separate example from the anaerobic pathway.
+    predicate_id: RO:0002233
+  - subject: sor_activity
+    predicate: has output
+    object: sulfite
+    description: Sulfite is an oxidized product of the enzyme reaction.
+    evidence:
+    - reference: DOI:10.1128/jb.171.3.1638-1643.1989
+      snippet: simultaneously produced sulfite
+      notes: The study also measured hydrogen sulfide.
+    predicate_id: RO:0002234
+  - subject: sor_activity
+    predicate: has output
+    object: hydrogen_sulfide
+    description: The same reaction yields reduced sulfur as hydrogen sulfide.
+    evidence:
+    - reference: DOI:10.1128/jb.171.3.1638-1643.1989
+      snippet: sulfite to hydrogen sulfide production
+      notes: The authors report both products from one preparation.
+    predicate_id: RO:0002234
+  - subject: sulfite
+    predicate: derives into
+    object: thiosulfate
+    description: Most of the thiosulfate detected with the archaeal enzyme formed
+      when sulfite reacted chemically with sulfur.
+    evidence:
+    - reference: DOI:10.1128/jb.171.3.1638-1643.1989
+      snippet: chemical reaction between sulfite and sulfur
+      notes: Nonenzymatic controls explain most of the observed thiosulfate.
+    predicate_id: RO:0001001
+  - subject: tsda_thiosulfate_dehydrogenase
+    predicate: enables
+    object: thiosulfate_dehydrogenase_activity
+    description: In Allochromatium vinosum, TsdA catalyzes the oxidative reaction.
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2012.02820.x
+      snippet: thiosulfate dehydrogenase (TsdA) from the purple sulfur bacterium Allochromatium
+        vinosum
+      notes: The study combined protein characterization with a genetic assignment.
+    predicate_id: RO:0002327
+  - subject: thiosulfate_dehydrogenase_activity
+    predicate: has input
+    object: thiosulfate
+    description: A separate oxidative route uses thiosulfate as a donor.
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2012.02820.x
+      snippet: use thiosulfate as a supplemental
+      notes: TsdA can occur in other metabolic contexts.
+    predicate_id: RO:0002233
+  - subject: thiosulfate_dehydrogenase_activity
+    predicate: has output
+    object: tetrathionate
+    description: Oxidation of thiosulfate gives tetrathionate. This step alone does
+      not identify a disproportionating organism.
+    evidence:
+    - reference: DOI:10.1111/j.1462-2920.2012.02820.x
+      snippet: tetrathionate-forming thiosulfate dehydrogenase
+      notes: This is a product of a distinct enzyme reaction.
+    predicate_id: RO:0002234
+  - subject: tetrathionate_hydrolase
+    predicate: enables
+    object: tetrathionate_hydrolysis
+    description: An enzyme isolated from a different organism catalyzes tetrathionate
+      hydrolysis.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1997.00678.x
+      snippet: enzyme capable of hydrolysing tetrathionate
+      notes: The authors purified the catalyst from Thiobacillus acidophilus.
+    predicate_id: RO:0002327
+  - subject: tetrathionate_hydrolysis
+    predicate: has input
+    object: tetrathionate
+    description: Tetrathionate is the substrate. The authors did not identify the
+      first intermediates.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1997.00678.x
+      snippet: initial intermediates formed from tetrathionate
+      notes: The component studies do not establish a linear pathway in a single organism.
+    predicate_id: RO:0002233
+  - subject: tetrathionate_hydrolysis
+    predicate: has output
+    object: thiosulfate
+    description: Hydrolysis gives thiosulfate as one endpoint.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1997.00678.x
+      snippet: converts tetrathionate into thiosulfate
+      notes: This product also serves as an input to separate reactions.
+    predicate_id: RO:0002234
+  - subject: tetrathionate_hydrolysis
+    predicate: has output
+    object: elemental_sulfur
+    description: The products include insoluble sulfur.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1997.00678.x
+      snippet: scattering of insoluble sulfur
+      notes: This is a measured endpoint of hydrolysis.
+    predicate_id: RO:0002234
+  - subject: tetrathionate_hydrolysis
+    predicate: has output
+    object: sulfate
+    description: The authors also report sulfate in the product mixture.
+    evidence:
+    - reference: DOI:10.1111/j.1432-1033.1997.00678.x
+      snippet: thiosulfate, sulfur and sulfate
+      notes: The endpoint mixture differs from that of the anaerobic sulfur branch.
+    predicate_id: RO:0002234
 curation_history:
 - timestamp: '2026-05-05T01:35:46.914112+00:00'
   curator: seed_from_metpo
@@ -402,4 +681,13 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P29082 (101 -> 102 on sor_sulfur_oxygenase_reductase).'
+  llm_assisted: true
+- timestamp: '2026-12-18T05:52:46Z'
+  curator: codex
+  action: DISTINGUISH_SULFUR_DISPROPORTIONATION_FROM_OXIDATION_AND_HYDROLYSIS
+  changes: Map elemental sulfur and its shared chemical label to CHEBI:33403. Distinguish
+    scavenging from an enzymatic reduction, two possible routes for sulfite oxidation,
+    and the unresolved first step on elemental sulfur. Separate the archaeal enzyme
+    from its activity and distinguish secondary thiosulfate formation from TsdA and
+    hydrolase chemistry.
   llm_assisted: true
