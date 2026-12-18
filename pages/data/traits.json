@@ -7371,7 +7371,7 @@
     "identifier": "traitmech:000044",
     "label": "nitrogen-fixing symbiosis",
     "definition": "A mutualistic symbiosis in which a diazotrophic bacterium fixes atmospheric N2 for a host plant \u2014 classically rhizobia in legume root nodules \u2014 in exchange for photosynthate.",
-    "definition_source": "DOI:10.1038/nrmicro.2017.171",
+    "definition_source": "DOI:10.1073/pnas.0808048105",
     "trait_category": "ECOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -7392,262 +7392,917 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1038/nrmicro.2017.171",
-        "snippet": "Rhizobia are some of the best-studied plant microbiota. These oligotrophic Alphaproteobacteria or Betaproteobacteria form symbioses with their legume hosts.",
-        "notes": "Poole et al. describe the free-living-to-endosymbiont transition of rhizobia that forms N2-fixing legume root nodules."
+        "reference": "DOI:10.1073/pnas.0808048105",
+        "snippet": "nitrogen-fixing symbiosis between rhizobia and legume plants",
+        "notes": "This study describes exchange of plant carbon for reduced nitrogen and distinguishes fixation from benefit to the plant."
       },
       {
-        "reference": "DOI:10.1038/nrmicro2990",
-        "notes": "Oldroyd, \"Speak, friend, and enter\", supports the symbiotic signalling that establishes beneficial nitrogen-fixing plant-microbe associations."
+        "reference": "DOI:10.1094/MPMI-06-25-0074-R",
+        "snippet": "plant that provides fixed carbon",
+        "notes": "The study identifies the host as the carbon donor in alfalfa nodules."
+      },
+      {
+        "reference": "DOI:10.1094/MPMI-06-25-0074-R",
+        "snippet": "S. meliloti 1021 strains",
+        "notes": "The strain comparison anchors the canonical bacterial example."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:382",
         "taxon_label": "Sinorhizobium meliloti",
-        "note": "Model rhizobium-legume symbiont (alfalfa / Medicago); strain 1021 (NCBITaxon:266834) is the most-studied reference.",
-        "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3164228/"
+        "note": "Sinorhizobium meliloti forms nitrogen-fixing nodules with alfalfa. Nutritional benefit depends on the association.",
+        "reference": "DOI:10.1073/pnas.0808048105"
       },
       {
         "taxon_id": "NCBITaxon:266834",
         "taxon_label": "Sinorhizobium meliloti 1021",
-        "note": "Strain-level nitrogen-fixing symbiosis exemplar matched to the NifH protein instance represented below.",
+        "note": "The strain 1021 example anchors the bacterial Fe protein. The article uses Sinorhizobium and the current protein record uses Rhizobium for the same taxon.",
         "reference": "DOI:10.1094/MPMI-06-25-0074-R"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "rhizobia_legume_n2_fixation",
-        "title": "Rhizobia\u2013legume root-nodule N2-fixing mutualism",
-        "description": "Evidence-backed causal sketch linking symbiotic signalling and root-nodule colonization to N2 fixation in exchange for plant photosynthate.",
+        "title": "Carbon and nitrogen exchange in a legume root nodule",
+        "description": "Host signals and bacterial Nod factors initiate nodule development. The plant supplies carbon, regulates oxygen availability and delivers iron. Nitrogenase in differentiated rhizobia reduces dinitrogen. In alfalfa, the host incorporates fixed nitrogen into amino acids. Nodule formation and nitrogenase activity alone do not establish a nutritional benefit.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The S. meliloti 1021 NifH example anchors the bacterial nitrogenase branch in a root-nodule symbiosis. It represents one component of the nitrogenase complex, not the complete complex or the host leghemoglobin branch.",
+        "scope_notes": "The main example is Sinorhizobium meliloti with alfalfa. The NifH example belongs to strain 1021. The studies of sucrose metabolism in pea, leghemoglobin in Lotus and respiration and iron supply in soybean address separate steps. The order of electron transfer and ATP hydrolysis was measured in a purified enzyme system. No single experiment tested the entire graph.",
         "nodes": [
           {
             "node_id": "n2_fix_symbiosis_trait",
             "label": "nitrogen-fixing symbiosis",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000044",
-            "description": "Mutualistic N2 fixation in plant-microbe associations."
+            "description": "Mutualism in which a microbial partner supplies fixed nitrogen in exchange for carbon from a plant.",
+            "grounding": "traitmech:000044"
           },
           {
-            "node_id": "symbiotic_signalling",
-            "label": "nodulation signalling",
+            "node_id": "symbiotic_exchange",
+            "label": "exchange of carbon and fixed nitrogen",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Nod-factor signalling establishing the rhizobium-legume partnership."
+            "description": "The host supplies carbon, and the bacterial partner supplies nitrogen in a form the plant can use.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This exchange includes contributions from both organisms. A term specific to fixation alone would omit the host contribution."
           },
           {
-            "node_id": "nitrogen_fixation",
-            "label": "nitrogen fixation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0009399",
-            "description": "Reduction of atmospheric N2 to ammonia by nitrogenase."
-          },
-          {
-            "node_id": "flavonoids",
-            "label": "flavonoids",
+            "node_id": "luteolin",
+            "label": "luteolin",
             "node_type": "CHEMICAL",
-            "description": "Host-root exudate signalling compounds secreted by legumes."
+            "description": "A flavone identified in alfalfa exudate.",
+            "grounding": "CHEBI:15864"
+          },
+          {
+            "node_id": "nodABC_expression",
+            "label": "expression of nodABC",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The early bacterial transcriptional response to an alfalfa signal.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is the expression of a particular group of rhizobial genes."
+          },
+          {
+            "node_id": "nod_factor_synthesis",
+            "label": "Nod factor biosynthesis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Production of the bacterial signal, including modification of its sugar backbone.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The evidence addresses the bacterial pathway for a group of structurally distinct signaling molecules."
           },
           {
             "node_id": "nod_factor",
-            "label": "Nod factor (lipochitooligosaccharide)",
+            "label": "Nod factor",
             "node_type": "CHEMICAL",
-            "description": "Rhizobial lipochitooligosaccharide signal triggering symbiosis."
+            "description": "A lipochitooligosaccharide signal from rhizobia.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The alfalfa study compares related signals with different acyl chains and substituents. A single chemical structure would be too narrow."
+          },
+          {
+            "node_id": "symbiotic_signalling",
+            "label": "Nod factor signaling",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Response of host root tissue to the rhizobial signal.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The scope is the response of roots in the tested host pair."
+          },
+          {
+            "node_id": "nodulation",
+            "label": "nodulation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Development of root nodules. Formation of the organ can precede or occur without effective nitrogen fixation.",
+            "grounding": "GO:0009877"
+          },
+          {
+            "node_id": "rhizobial_entry_into_nodule_cells",
+            "label": "release of rhizobia into nodule cells",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Entry from infection threads into developing nodule tissue.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation concerns a specific entry step in alfalfa nodules."
+          },
+          {
+            "node_id": "nodule_bacteroids",
+            "label": "bacteroid differentiation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Development of the intracellular bacterial form that fixes nitrogen in the active zone.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Terminal differentiation occurs in the cited alfalfa association. It is not assumed for every host."
+          },
+          {
+            "node_id": "host_carbon_provision",
+            "label": "host carbon supply",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Transfer of photosynthetically derived carbon from the plant to its bacterial partner.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Several compounds and both organisms are involved."
+          },
+          {
+            "node_id": "host_sucrose_synthase",
+            "label": "sucrose synthase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Activity of the host enzyme studied in pea nodules.",
+            "grounding": "GO:0016157"
+          },
+          {
+            "node_id": "plant_malate",
+            "label": "malate",
+            "node_type": "CHEMICAL",
+            "description": "A four-carbon dicarboxylate supplied to rhizobia. The comparison concerns malate without assigning a single charge state.",
+            "grounding": "CHEBI:25115"
+          },
+          {
+            "node_id": "malate_transport",
+            "label": "malate transmembrane transport",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Bacterial uptake of malate during the association.",
+            "grounding": "GO:0071423"
+          },
+          {
+            "node_id": "malate_metabolism",
+            "label": "malate metabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Catabolism of imported malate by the bacterial partner.",
+            "grounding": "GO:0006108"
+          },
+          {
+            "node_id": "malic_enzyme_nad_activity",
+            "label": "malate dehydrogenase (decarboxylating) (NAD+) activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "NAD-dependent malic enzyme activity in Sinorhizobium meliloti bacteroids.",
+            "grounding": "GO:0004471"
+          },
+          {
+            "node_id": "microaerobic_environment",
+            "label": "low free oxygen in nodules",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Free oxygen around respiring bacteroids remains low enough to protect nitrogenase.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This local oxygen condition can coexist with a high rate of oxygen delivery."
           },
           {
             "node_id": "leghemoglobin",
-            "label": "leghemoglobin",
+            "label": "symbiotic leghemoglobin",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Nodule oxygen-binding protein buffering O2 around bacteroids.",
+            "description": "Plant hemoglobin that binds oxygen in infected nodule cells.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This is a host-plant protein family used as context in the mixed host-microbe graph; it is not the bacterial protein exemplar."
+            "grounding_notes": "This node refers specifically to the oxygen-binding proteins of the host nodule. A generic globin domain would also cover unrelated hemoglobins."
           },
           {
             "node_id": "nodule_oxygen_diffusion_barrier",
             "label": "nodule oxygen diffusion barrier",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Tightly packed cortical cell layer limiting O2 flux into the nodule interior."
+            "description": "Region of nodule tissue that restricts the inward diffusion of oxygen.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The relevant region is anatomically specific to the legume nodule."
           },
           {
-            "node_id": "microaerobic_environment",
-            "label": "microaerobic environment",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Low-oxygen condition inside the nodule required for nitrogenase."
+            "node_id": "aerobic_respiration",
+            "label": "aerobic respiration",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Use of oxygen by the bacteroid respiratory chain.",
+            "grounding": "GO:0009060"
           },
           {
-            "node_id": "nitrogenase_complex",
-            "label": "nitrogenase complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Bacterial enzyme complex catalyzing reduction of N2 to NH3.",
-            "grounding": "GO:0016610",
-            "gene_symbols": [
-              "nifH",
-              "nifD",
-              "nifK"
-            ],
-            "protein_examples": [
-              {
-                "uniprot_id": "UniProtKB:P00460",
-                "protein_label": "Nitrogenase iron protein NifH",
-                "gene_symbol": "nifH",
-                "taxon_id": "NCBITaxon:266834",
-                "taxon_label": "Sinorhizobium meliloti 1021",
-                "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 159,
-                "sequence_version": 2,
-                "role": "NifH is the ATP-coupled electron-delivery component of the S. meliloti nitrogenase complex required for nitrogen fixation in nodules.",
-                "evidence": [
-                  {
-                    "reference": "DOI:10.1094/MPMI-06-25-0074-R",
-                    "snippet": "nifH1491::Tn5",
-                    "notes": "The strain 1021 nifH mutant provides direct non-fixing symbiosis evidence; UniProtKB P00460 is the reviewed strain-matched NifH entry."
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "node_id": "organic_acids",
-            "label": "organic acids",
+            "node_id": "bacteroid_atp",
+            "label": "ATP",
             "node_type": "CHEMICAL",
-            "description": "Reductant/carbon source the plant transfers to intracellular bacteroids.",
-            "grounding": "CHEBI:64709"
+            "description": "Nucleotide used in the nitrogenase cycle.",
+            "grounding": "CHEBI:15422"
           },
           {
             "node_id": "iron_availability",
             "label": "iron availability",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Availability of iron, a cofactor for nitrogenase and leghemoglobin."
+            "description": "Supply of iron for the host and bacterial iron-containing proteins of a nodule.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a condition of nutrient supply. It does not identify a unique iron species or carrier."
+          },
+          {
+            "node_id": "symbiosome_iron_import",
+            "label": "iron import into the symbiosome",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Delivery of iron to the compartment containing the microbial partner in soybean.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The localization and host are specific to the soybean transport study."
+          },
+          {
+            "node_id": "nifh_fe_protein",
+            "label": "NifH (Fe protein)",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The electron-donating Fe component of molybdenum nitrogenase.",
+            "gene_symbols": [
+              "nifH"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P00460",
+                "protein_label": "Nitrogenase iron protein",
+                "gene_symbol": "nifH",
+                "taxon_id": "NCBITaxon:266834",
+                "taxon_label": "Rhizobium meliloti (strain 1021)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-17",
+                "entry_version": 160,
+                "sequence_version": 2,
+                "role": "NifH is the Fe protein that delivers electrons to the catalytic component of nitrogenase. This entry is from strain 1021.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1094/MPMI-06-25-0074-R",
+                    "snippet": "nifH gene that encodes nitrogenase iron protein",
+                    "notes": "The strain study identifies the Fe protein. The accession links the gene to the reviewed 1021 sequence."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR005977"
+          },
+          {
+            "node_id": "mofe_protein",
+            "label": "nitrogenase MoFe protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The catalytic component that receives electrons from the Fe protein.",
+            "gene_symbols": [
+              "nifD",
+              "nifK"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The MoFe component contains two different subunits. GO:0016610 denotes the entire two-component enzyme."
+          },
+          {
+            "node_id": "nitrogenase_complex",
+            "label": "nitrogenase complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The Fe protein and the MoFe protein together in the example considered here.",
+            "grounding": "GO:0016610"
+          },
+          {
+            "node_id": "nfix_nitrogenase_activity",
+            "label": "nitrogenase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "ATP-coupled reduction of dinitrogen by the two-component enzyme.",
+            "grounding": "GO:0016163"
+          },
+          {
+            "node_id": "dinitrogen",
+            "label": "dinitrogen",
+            "node_type": "CHEMICAL",
+            "description": "Molecular nitrogen reduced by the microbial partner.",
+            "grounding": "CHEBI:17997"
+          },
+          {
+            "node_id": "nitrogen_fixation",
+            "label": "nitrogen fixation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Reduction of dinitrogen to biologically available nitrogen by the bacteroid.",
+            "grounding": "GO:0009399"
+          },
+          {
+            "node_id": "ammonia",
+            "label": "ammonia",
+            "node_type": "CHEMICAL",
+            "description": "Reduced nitrogen product in the bacterial compartment. The chemical form crossing each membrane is unresolved.",
+            "grounding": "CHEBI:16134"
+          },
+          {
+            "node_id": "fixed_n_transfer_to_host",
+            "label": "transfer of fixed nitrogen to the host",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Movement of newly fixed nitrogen from the bacteroid to the plant.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This step leaves the transport route and the chemical form at each membrane open."
+          },
+          {
+            "node_id": "host_ammonia_assimilation",
+            "label": "ammonia assimilation cycle",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Host glutamine synthetase and glutamate synthase incorporate reduced nitrogen into amino acids.",
+            "grounding": "GO:0019676"
+          },
+          {
+            "node_id": "alfalfa_asparagine",
+            "label": "L-asparagine",
+            "node_type": "CHEMICAL",
+            "description": "A major nitrogen transport compound in alfalfa.",
+            "grounding": "CHEBI:17196"
+          },
+          {
+            "node_id": "host_use_of_fixed_nitrogen",
+            "label": "host use of fixed nitrogen",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Retention and use of reduced nitrogen by the plant.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Bacterial fixation, short-term transfer and nutritional benefit can differ in the same host association."
           }
         ],
         "edges": [
           {
-            "subject": "symbiotic_signalling",
-            "predicate": "confers",
-            "object": "n2_fix_symbiosis_trait",
-            "description": "Nod-factor signalling between rhizobia and legume hosts establishes the symbiosis.",
+            "subject": "luteolin",
+            "predicate": "positively regulates",
+            "object": "nodABC_expression",
+            "description": "Luteolin from alfalfa triggers expression of the rhizobial nod genes.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro2990",
-                "notes": "Oldroyd reviews symbiotic signalling establishing nitrogen-fixing plant-microbe associations."
+                "reference": "DOI:10.1126/science.3738520",
+                "snippet": "induction of nodABC expression by alfalfa exudates",
+                "notes": "The authors measured an early bacterial response."
+              },
+              {
+                "reference": "DOI:10.1126/science.3738520",
+                "snippet": "tetrahydroxyflavone (luteolin)",
+                "notes": "The study identified the inducer in the exudate."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "RO:0002213"
           },
           {
-            "subject": "n2_fix_symbiosis_trait",
-            "predicate": "enables",
-            "object": "nitrogen_fixation",
-            "description": "The symbiosis houses bacteroids that fix N2 inside root nodules.",
+            "subject": "nodABC_expression",
+            "predicate": "causally upstream of",
+            "object": "nod_factor_synthesis",
+            "description": "The products of nodABC participate in assembling the signal.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro.2017.171",
-                "notes": "Poole et al. describe the free-living-to-endosymbiont transition of rhizobia forming N2-fixing legume root nodules."
+                "reference": "DOI:10.1073/pnas.91.18.8418",
+                "snippet": "including the common nod genes nodABC",
+                "notes": "The study identifies a genetic dependence of Nod factor synthesis."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "RO:0002411"
           },
           {
-            "subject": "flavonoids",
-            "predicate": "induces production of",
+            "subject": "nod_factor_synthesis",
+            "predicate": "has output",
             "object": "nod_factor",
-            "description": "Legume flavonoid exudates induce rhizobia to produce Nod factors.",
+            "description": "The pathway produces a family of modified oligosaccharides.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fpls.2023.1284720",
-                "notes": "Legumes secrete flavonoids that induce rhizobia to produce Nod factors."
+                "reference": "DOI:10.1073/pnas.91.18.8418",
+                "snippet": "Nod factor biosynthesis",
+                "notes": "The paper resolves the order of contributions from NodB and NodA."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
             "subject": "nod_factor",
-            "predicate": "enables",
+            "predicate": "participates in",
             "object": "symbiotic_signalling",
-            "description": "Perceived Nod factors initiate the nodulation signalling cascade.",
+            "description": "The signal elicits a response in alfalfa roots.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fpls.2023.1284720",
-                "notes": "Nod factors are perceived by Nod-factor receptors, triggering symbiotic signalling."
+                "reference": "DOI:10.1104/pp.120.1.83",
+                "snippet": "elicit a number of symbiotic responses in alfalfa",
+                "notes": "The comparison concerns structurally related signals in this plant."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "symbiotic_signalling",
+            "predicate": "positively regulates",
+            "object": "nodulation",
+            "description": "The root response includes nodule formation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1104/pp.120.1.83",
+                "snippet": "NFs trigger nodule formation",
+                "notes": "The demonstration concerns organ development. It does not establish fixation."
+              }
+            ],
+            "predicate_id": "RO:0002213"
+          },
+          {
+            "subject": "nodulation",
+            "predicate": "associated with",
+            "object": "rhizobial_entry_into_nodule_cells",
+            "description": "Alfalfa nodule development accompanies the release of rhizobia into plant cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1139/m81-006",
+                "snippet": "release of Rhizobium cells from the infection threads",
+                "notes": "Microscopy localizes bacterial cells during ongoing organ development."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "rhizobial_entry_into_nodule_cells",
+            "predicate": "causally upstream of",
+            "object": "nodule_bacteroids",
+            "description": "In the developing nodule the intracellular population gives rise to bacteroids.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1139/m81-006",
+                "snippet": "nodule cells containing tightly packed bacteroids",
+                "notes": "The active zone contains differentiated cells."
+              },
+              {
+                "reference": "DOI:10.1094/MPMI-06-25-0074-R",
+                "snippet": "terminal differentiation",
+                "notes": "Alfalfa is among the hosts in which nitrogen-fixing cells differentiate terminally."
+              }
+            ],
+            "predicate_id": "RO:0002411"
+          },
+          {
+            "subject": "nodule_bacteroids",
+            "predicate": "contributes to",
+            "object": "nitrogen_fixation",
+            "description": "Differentiated bacteroids account for fixation in the active zone. A nodule can also contain cells that do not fix nitrogen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2005.01.042",
+                "snippet": "nitrogen-fixing rhizobia, called bacteroids",
+                "notes": "This is the fixing bacterial form in a functional nodule."
+              },
+              {
+                "reference": "DOI:10.1128/jb.156.3.1025-1034.1983",
+                "snippet": "nodules failed to fix nitrogen",
+                "notes": "The alfalfa study separates formation of a nodule from fixation within it."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "host_sucrose_synthase",
+            "predicate": "contributes to",
+            "object": "host_carbon_provision",
+            "description": "In pea, host sucrose metabolism supports the provision of carbon substrates in nodules.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1104/pp.120.3.867",
+                "snippet": "SS in the provision of C substrates",
+                "notes": "The authors discuss the contribution of sucrose synthase to carbon supply. Several aspects of nodule function changed together."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "host_sucrose_synthase",
+            "predicate": "contributes to",
+            "object": "nitrogen_fixation",
+            "description": "Pea nodules with little sucrose synthase activity showed very little nitrogenase activity despite retaining the protein components.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1104/pp.120.3.867",
+                "snippet": "only a trace of nitrogenase activity",
+                "notes": "The study found a defect in activity."
+              },
+              {
+                "reference": "DOI:10.1104/pp.120.3.867",
+                "snippet": "components of nitrogenase were present at normal levels",
+                "notes": "The abundance of the components alone did not establish activity."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "host_carbon_provision",
+            "predicate": "has output",
+            "object": "plant_malate",
+            "description": "Malate is one form of carbon supplied by the host to rhizobia.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01561-17",
+                "snippet": "primary carbon provided to the bacterium",
+                "notes": "The study favors malate in particular associations without establishing a universal sole carbon donor."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "malate_transport",
+            "predicate": "has input",
+            "object": "plant_malate",
+            "description": "Malate is a substrate for uptake by the bacterial partner.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01561-17",
+                "snippet": "malate import rates",
+                "notes": "The strain comparison measured malate uptake."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "malate_transport",
+            "predicate": "causally upstream of",
+            "object": "malate_metabolism",
+            "description": "Imported malate becomes available for bacterial metabolism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.01561-17",
+                "snippet": "malate-specific transporter",
+                "notes": "The comparison shows that access to malate can sustain fixation in the absence of uptake of other dicarboxylates."
+              }
+            ],
+            "predicate_id": "RO:0002411"
+          },
+          {
+            "subject": "malic_enzyme_nad_activity",
+            "predicate": "participates in",
+            "object": "malate_metabolism",
+            "description": "NAD-dependent malic enzyme provides a route for malate metabolism in bacteroids.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01425-06",
+                "snippet": "NAD(+)-dependent malic enzyme (DME)",
+                "notes": "The authors distinguish the NAD-dependent activity from the NADP-dependent activity."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "malate_metabolism",
+            "predicate": "contributes to",
+            "object": "nitrogen_fixation",
+            "description": "The NAD-dependent route supports fixation by Sinorhizobium in alfalfa nodules.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01425-06",
+                "snippet": "TME cannot replace the symbiotic requirement for DME",
+                "notes": "An alternative malic enzyme did not sustain fixation in this comparison."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.01561-17",
+                "snippet": "sufficient to support SNF with Medicago sativa",
+                "notes": "The malate uptake study provides separate evidence in alfalfa."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           },
           {
             "subject": "leghemoglobin",
-            "predicate": "buffers",
+            "predicate": "regulates",
             "object": "microaerobic_environment",
-            "description": "Leghemoglobin buffers oxygen concentration within nodules.",
+            "description": "Plant leghemoglobins help keep the concentration of free oxygen low.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fpls.2023.1284720",
-                "notes": "Leghemoglobins buffer the oxygen concentration within the nodules."
+                "reference": "DOI:10.1016/j.cub.2005.01.042",
+                "snippet": "increase in nodule free oxygen",
+                "notes": "Free oxygen increased when the nodules lacked these hemoglobins."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002211"
           },
           {
-            "subject": "nodule_oxygen_diffusion_barrier",
-            "predicate": "maintains",
-            "object": "microaerobic_environment",
-            "description": "A tightly packed cortical diffusion barrier limits oxygen flux into the nodule interior.",
+            "subject": "leghemoglobin",
+            "predicate": "contributes to",
+            "object": "aerobic_respiration",
+            "description": "Oxygen bound to leghemoglobin can sustain respiration even when little free oxygen is available.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41564-024-01762-2",
-                "notes": "A diffusion barrier of tightly packed cells limits oxygen flux; the multilayered cortex functions as an adaptable oxygen diffusion barrier."
+                "reference": "DOI:10.1099/00221287-91-2-345",
+                "snippet": "respiration was maintained to much lower concentrations",
+                "notes": "The authors measured oxygen consumption by soybean bacteroids."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002326"
           },
           {
             "subject": "microaerobic_environment",
-            "predicate": "enables",
+            "predicate": "contributes to",
             "object": "nitrogen_fixation",
-            "description": "A low-oxygen environment is required for proper nitrogenase activity.",
+            "description": "Low free oxygen helps preserve oxygen-sensitive nitrogenase in nodules.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fpls.2023.1284720",
-                "notes": "Symbiotic nitrogen fixation requires a low-oxygen environment for proper activity of nitrogenase."
+                "reference": "DOI:10.1016/j.cub.2005.01.042",
+                "snippet": "loss of bacterial nitrogenase protein",
+                "notes": "The Lotus study found both an increase in free oxygen and loss of fixation. It does not isolate a single mediator."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "aerobic_respiration",
+            "predicate": "produces",
+            "object": "bacteroid_atp",
+            "description": "A high-affinity respiratory pathway supports ATP production at low free oxygen in soybean bacteroids.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/00221287-91-2-345",
+                "snippet": "greater bacteroid ATP concentrations",
+                "notes": "The reported ATP concentrations differ between the respiratory regimes."
+              }
+            ],
+            "predicate_id": "biolink:produces"
+          },
+          {
+            "subject": "nodule_oxygen_diffusion_barrier",
+            "predicate": "contributes to",
+            "object": "microaerobic_environment",
+            "description": "The soybean nodule cortex restricts oxygen diffusion into the interior.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/BF00388335",
+                "snippet": "decreased sharply across the nodule cortex",
+                "notes": "Microelectrodes detected a steep spatial gradient. The low central signal does not imply absence of oxygen."
+              },
+              {
+                "reference": "DOI:10.1007/BF00388335",
+                "snippet": "resistance to O2 diffusion into the nodule",
+                "notes": "The authors locate most of the inferred resistance in the cortex."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "symbiosome_iron_import",
+            "predicate": "contributes to",
+            "object": "iron_availability",
+            "description": "Plant transport into the soybean symbiosome helps supply iron to the bacterial compartment.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/nph.16506",
+                "snippet": "lower iron concentrations in nodule cell sap and peribacteroid units",
+                "notes": "The host transporter comparison relates iron import to the iron content of the compartment."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "symbiosome_iron_import",
+            "predicate": "contributes to",
+            "object": "nitrogen_fixation",
+            "description": "Iron delivery to the symbiosome supports effective soybean nodule function.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/nph.16506",
+                "snippet": "impaired nodule development and SNF activity",
+                "notes": "This plant comparison includes effects on organ development as well as fixation."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "iron_availability",
+            "predicate": "contributes to",
+            "object": "nitrogenase_complex",
+            "description": "Bacteroids need iron for their nitrogenase proteins.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fpls.2013.00359",
+                "snippet": "in bacteroids for nitrogenase",
+                "notes": "The review identifies a bacterial use of iron in nodules."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "iron_availability",
+            "predicate": "contributes to",
+            "object": "leghemoglobin",
+            "description": "The host also needs iron to synthesize leghemoglobin.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fpls.2013.00359",
+                "snippet": "iron-containing proteins in the host, including the highly abundant leghemoglobin",
+                "notes": "The host and bacterial requirements are distinct."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "nifh_fe_protein",
+            "predicate": "part of",
+            "object": "nitrogenase_complex",
+            "description": "NifH provides the Fe component of nitrogenase.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.156.3.1025-1034.1983",
+                "snippet": "nitrogenase operon (nifHDK genes)",
+                "notes": "The study connects expression of the operon to the nitrogenase proteins."
+              },
+              {
+                "reference": "DOI:10.1094/MPMI-06-25-0074-R",
+                "snippet": "nifH1491::Tn5",
+                "notes": "The strain study identifies the affected gene in its nonfixing comparison."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "mofe_protein",
+            "predicate": "part of",
+            "object": "nitrogenase_complex",
+            "description": "The MoFe component contains the catalytic sites.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1311218110",
+                "snippet": "catalytic MoFe protein",
+                "notes": "The biochemical work distinguishes this component from its electron donor."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "nifh_fe_protein",
+            "predicate": "transfers electrons to",
+            "object": "mofe_protein",
+            "description": "During catalysis the Fe protein delivers electrons to the MoFe protein.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1311218110",
+                "snippet": "from the Fe protein to the catalytic MoFe protein",
+                "notes": "The direction comes from a purified enzyme study, separate from the plant experiments."
+              }
+            ],
+            "predicate_id": "METPO:2007403"
           },
           {
             "subject": "nitrogenase_complex",
             "predicate": "enables",
-            "object": "nitrogen_fixation",
-            "description": "The nitrogenase complex reduces N2 to NH3 (16 ATP per N2).",
+            "object": "nfix_nitrogenase_activity",
+            "description": "The two proteins act together in the ATP-coupled reaction.",
             "evidence": [
               {
-                "reference": "DOI:10.1017/S1062798724000309",
-                "notes": "The nitrogenase reaction consumes 16 ATP in the reduction of N2 to NH3."
+                "reference": "DOI:10.1073/pnas.1311218110",
+                "snippet": "catalyzed by Mo-dependent nitrogenase",
+                "notes": "This example concerns the molybdenum enzyme."
               }
             ],
             "predicate_id": "RO:0002327"
           },
           {
-            "subject": "organic_acids",
-            "predicate": "enables",
-            "object": "nitrogen_fixation",
-            "description": "The plant supplies organic acids as reductant to intracellular bacteroids fueling fixation.",
+            "subject": "nfix_nitrogenase_activity",
+            "predicate": "has input",
+            "object": "bacteroid_atp",
+            "description": "The catalytic cycle consumes ATP. In the measured cycle, electron transfer preceded ATP hydrolysis.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41564-024-01762-2",
-                "notes": "The plant transfers reductant, typically organic acids, from plant cells to intracellular rhizobia."
+                "reference": "DOI:10.1073/pnas.1311218110",
+                "snippet": "ATP hydrolysis follows electron transfer",
+                "notes": "The observation establishes an order in the purified enzyme system."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "iron_availability",
-            "predicate": "is required for",
-            "object": "nitrogenase_complex",
-            "description": "Iron is an essential cofactor for nitrogenase assembly and leghemoglobin function.",
+            "subject": "nfix_nitrogenase_activity",
+            "predicate": "part of",
+            "object": "nitrogen_fixation",
+            "description": "Nitrogenase activity carries out the reduction step of biological nitrogen fixation.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/pcp/pcae128",
-                "notes": "Fe is essential as a cofactor for leghemoglobin and for assembling the nitrogenase complex."
+                "reference": "DOI:10.1128/jb.156.3.1025-1034.1983",
+                "snippet": "absence of all three nitrogenase polypeptides",
+                "notes": "The study relates the proteins to loss of fixation in nodules."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.1311218110",
+                "snippet": "reduction of N2",
+                "notes": "This is the substrate reduction step of the catalytic cycle."
               }
-            ]
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "nitrogen_fixation",
+            "predicate": "has input",
+            "object": "dinitrogen",
+            "description": "The bacterial partner reduces molecular nitrogen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0808048105",
+                "snippet": "reduce (fix) atmospheric N(2)",
+                "notes": "The carbon supplied by the plant supports this bacterial process."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "nitrogen_fixation",
+            "predicate": "has output",
+            "object": "ammonia",
+            "description": "Ammonia is an initial product of fixation in alfalfa bacteroids.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1104/pp.80.4.1002",
+                "snippet": "greatest flow of (15)N was to NH(3)",
+                "notes": "The authors traced labeled nitrogen separately in bacterial and plant compartments."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "ammonia",
+            "predicate": "contributes to",
+            "object": "fixed_n_transfer_to_host",
+            "description": "Newly fixed nitrogen becomes available for transfer from bacteroid to plant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0808048105",
+                "snippet": "release this ammonia to the plant",
+                "notes": "The study describes the usual exchange. The edge does not identify the species crossing each membrane."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "fixed_n_transfer_to_host",
+            "predicate": "causally upstream of",
+            "object": "host_ammonia_assimilation",
+            "description": "The plant uses the nitrogen delivered from bacteroids in its own assimilation reactions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1104/pp.80.4.1002",
+                "snippet": "role of GS/GOGAT in the cytosol",
+                "notes": "Isotope measurements support the contribution of this host cycle."
+              }
+            ],
+            "predicate_id": "RO:0002411"
+          },
+          {
+            "subject": "host_ammonia_assimilation",
+            "predicate": "contributes to",
+            "object": "alfalfa_asparagine",
+            "description": "In alfalfa, glutamine provides amide nitrogen for asparagine synthesis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1104/pp.80.4.1002",
+                "snippet": "Gln-dependent amidation of Asp",
+                "notes": "This is a downstream route from host assimilation."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "alfalfa_asparagine",
+            "predicate": "contributes to",
+            "object": "host_use_of_fixed_nitrogen",
+            "description": "Asparagine carries nitrogen in alfalfa.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1104/pp.80.4.1002",
+                "snippet": "major nitrogen transport compound in alfalfa",
+                "notes": "This particular transport product is host-specific."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "host_carbon_provision",
+            "predicate": "part of",
+            "object": "symbiotic_exchange",
+            "description": "The plant supplies carbon derived from photosynthesis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0808048105",
+                "snippet": "provide carbon compounds",
+                "notes": "In the effective association, carbon flows to the bacterium."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "host_use_of_fixed_nitrogen",
+            "predicate": "part of",
+            "object": "symbiotic_exchange",
+            "description": "Nutritional benefit depends on the host being able to use the nitrogen it receives.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0808048105",
+                "snippet": "unusual Fix(+)Eff(-) symbiotic phenotype",
+                "notes": "Fixation and transport were detectable in an alfalfa association with little growth benefit."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "symbiotic_exchange",
+            "predicate": "confers",
+            "object": "n2_fix_symbiosis_trait",
+            "description": "The two contributions together constitute a nitrogen-fixing mutualism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/nph.16506",
+                "snippet": "efficient nutrient exchange",
+                "notes": "The authors link symbiotic performance to exchange."
+              },
+              {
+                "reference": "DOI:10.1094/MPMI-06-25-0074-R",
+                "snippet": "benefit the plant by N2",
+                "notes": "The plant receives nitrogen from the fixing population."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -7721,6 +8376,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1038/nrmicro.2017.171 (Poole et al. 2018, already present on causal_graphs[0].edges[10].evidence[0]) to record-level evidence[0] to match definition_source (Cycle 8 Stage 5 remediation of F-C8S4-DEF-SRC-007 in group G-C8S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T08:49:41Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_RHIZOBIAL_FIXATION_FROM_PLANT_NITROGEN_USE",
+        "changes": "Separate the development of nodules from bacterial nitrogen fixation and plant nutrition. Link malate use, oxygen supply and iron delivery to the studies of the respective host species. Move the strain 1021 protein example to the Fe component, verify its identity and distinguish its role from catalysis by the whole nitrogenase complex.",
         "llm_assisted": true
       }
     ]
