@@ -3,7 +3,7 @@ label: chemoautolithotrophic
 definition: A trophic type in which an organism uses chemical oxidation of inorganic
   compounds as the energy source and carbon dioxide as the primary carbon source for
   biosynthesis.
-definition_source: DOI:10.1016/B978-0-12-378630-2.00219-X
+definition_source: DOI:10.1128/JB.185.23.6809-6814.2003
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -15,240 +15,339 @@ synonyms:
   source: metpo.owl
 created_by: Luke Wang
 evidence:
-- reference: DOI:10.1016/B978-0-12-378630-2.00219-X
-  snippet: oxidize inorganic atoms or molecules
-  notes: Review supports inorganic compound oxidation as lithotrophic energy metabolism.
-- reference: DOI:10.1128/AEM.02473-10
-  snippet: autotrophic CO2 fixation
-  notes: Minireview supports microbial carbon dioxide fixation pathways.
-- reference: DOI:10.1146/annurev.micro.55.1.485
-  snippet: Chemolitho-autotrophic ammonia-oxidizing bacteria
-  notes: Review supports ammonia oxidation as a chemolithoautotrophic example.
+- reference: DOI:10.1128/JB.185.23.6809-6814.2003
+  snippet: carbon for growth from CO(2)
+  notes: Nitrosomonas europaea can grow with carbon dioxide as its source of carbon
+    and ammonia as its energy source. The isotope results also show that this capacity
+    is facultative.
+- reference: DOI:10.1186/1471-2180-10-229
+  snippet: oxidation of ferrous iron
+  notes: Acidithiobacillus ferrooxidans illustrates the same combination of nutritional
+    roles with a different electron donor.
 canonical_examples:
 - taxon_id: NCBITaxon:915
   taxon_label: Nitrosomonas europaea
-  note: ammonia chemolithoautotroph
-  reference: PMID:12700255
+  note: Ammonia oxidation supports growth on carbon dioxide. This bacterium can also
+    assimilate fructose in a different growth mode.
+  reference: DOI:10.1128/JB.185.23.6809-6814.2003
 - taxon_id: NCBITaxon:920
   taxon_label: Acidithiobacillus ferrooxidans
-  note: iron/sulfur chemolithoautotroph
-  reference: PMID:19077236
+  note: Ferrous iron can supply energy and reducing power. The carbon assimilation
+    operons were studied in ATCC 23270.
+  reference: DOI:10.1186/1471-2180-10-229
 - taxon_id: NCBITaxon:228410
   taxon_label: Nitrosomonas europaea ATCC 19718
-  note: Strain-level ammonia-oxidizing chemoautolithotroph paired to the AmoA alpha
-    component of ammonia monooxygenase.
-  reference: DOI:10.1128/jb.175.8.2436-2444.1993
+  note: The genome report identifies genes involved in ammonia oxidation and carbon
+    assimilation. It does not measure carbon flux.
+  reference: DOI:10.1128/jb.185.9.2759-2773.2003
 causal_graphs:
 - graph_id: chemoautolithotrophic_inorganic_energy_co2_fixation
-  title: Chemoautolithotrophic inorganic energy and CO2 fixation
-  description: DOI-backed graph linking inorganic chemical donors, respiratory energy
-    conservation, CO2 fixation, and biomass production.
+  title: Ammonia or iron oxidation can support growth on carbon dioxide
+  description: Nitrosomonas europaea oxidizes ammonia to nitrite. Acidithiobacillus
+    ferrooxidans can instead oxidize ferrous iron to ferric iron. In this growth mode
+    the cell uses energy from oxidation and incorporates carbon from carbon dioxide.
   scope_status: MECHANISTIC
-  scope_notes: This graph combines representative ammonia- and iron-oxidation with
-    generic respiratory and carbon-fixation steps. The N. europaea AmoA example anchors
-    only ammonia oxidation; Q04507 is an alpha-subunit component of a multisubunit
-    ammonia monooxygenase and is not the complete complex or the iron branch.
+  scope_notes: The branches describe different bacteria. Nitrite is the cellular endpoint
+    in the ammonia example. The intervening chemistry after hydroxylamine is left
+    open here. The iron measurements concern intact cells and the Calvin cycle assignment
+    draws on a separate analysis of operons. Neither organism is assumed to require
+    this mode in every environment. A tracer study showed substantial incorporation
+    of fructose by Nitrosomonas in a different mode of growth.
   nodes:
   - node_id: chemoautolithotrophic_trait
     label: chemoautolithotrophic
     node_type: TRAIT
+    description: The organism can use chemical energy from inorganic donors to grow
+      with carbon dioxide as its main source of carbon.
     grounding: METPO:1000634
-    description: Trophic type using inorganic chemical donors for energy and CO2 for
-      carbon.
-  - node_id: inorganic_electron_donor
-    label: inorganic electron donor
-    node_type: CHEMICAL
-    description: Reduced inorganic compound oxidized for energy.
-    grounding: METPO:1007502
+  - node_id: inorganic_compound_oxidation
+    label: energy derivation by oxidation of reduced inorganic compounds
+    node_type: BIOLOGICAL_PROCESS
+    description: The source of energy in this growth mode.
+    grounding: GO:0015975
   - node_id: ammonia
     label: ammonia
     node_type: CHEMICAL
+    description: Reduced nitrogen that supplies electrons in the Nitrosomonas example.
     grounding: CHEBI:16134
-    description: Representative inorganic nitrogen electron donor.
   - node_id: ammonia_monooxygenase
-    label: ammonia monooxygenase
+    label: ammonia monooxygenase complex
     node_type: GENE_OR_PROTEIN
-    grounding: GO:0018597
-    description: Multisubunit enzyme initiating aerobic ammonia oxidation.
+    description: The multisubunit enzyme responsible for the first oxidation step.
     protein_examples:
     - uniprot_id: UniProtKB:Q04507
       protein_label: Ammonia monooxygenase alpha subunit
       gene_symbol: amoA1
       taxon_id: NCBITaxon:228410
-      taxon_label: Nitrosomonas europaea ATCC 19718
+      taxon_label: Nitrosomonas europaea (strain ATCC 19718 / CIP 103999 / KCTC 2705
+        / NBRC 14298)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 127
+      retrieved_on: '2026-12-17'
+      entry_version: 128
       sequence_version: 2
-      role: AmoA alpha-subunit component of N. europaea ammonia monooxygenase; this
-        accession maps two duplicated amoA gene copies and does not denote the whole
-        enzyme complex.
+      role: The α subunit belongs to the ammonia monooxygenase complex. The same sequence
+        maps to amoA1 and amoA2 in ATCC 19718. The activity belongs to the assembled
+        enzyme.
       evidence:
       - reference: DOI:10.1128/jb.175.8.2436-2444.1993
-        snippet: Sequence of the gene coding for ammonia monooxygenase in Nitrosomonas
-          europaea
-        notes: The primary strain-level study sequences and characterizes N. europaea
-          AmoA; UniProtKB Q04507 is the reviewed alpha-subunit entry for ATCC 19718.
+        snippet: 32-kDa acetylene-binding polypeptide
+        notes: The sequence report describes two copies of the gene. The accession
+          identifies the shared protein sequence.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0018597 denotes the activity. A sequence for its alpha subunit
+      does not identify the complete enzyme.
+  - node_id: ammonia_monooxygenation
+    label: ammonia monooxygenase activity
+    node_type: MOLECULAR_FUNCTION
+    description: The oxygen-dependent reaction that converts ammonia to hydroxylamine.
+    grounding: GO:0018597
+  - node_id: hydroxylamine
+    label: hydroxylamine
+    node_type: CHEMICAL
+    description: An intermediate in the bacterial oxidation of ammonia.
+    grounding: CHEBI:15429
+  - node_id: molecular_oxygen
+    label: dioxygen
+    node_type: CHEMICAL
+    description: A substrate for ammonia monooxygenase and the terminal acceptor in
+      the example of iron respiration.
+    grounding: CHEBI:15379
+  - node_id: nitrite
+    label: nitrite
+    node_type: CHEMICAL
+    description: Net product of ammonia oxidation in Nitrosomonas europaea.
+    grounding: CHEBI:16301
+  - node_id: ammonia_oxidation
+    label: aerobic ammonia oxidation to nitrite
+    node_type: BIOLOGICAL_PROCESS
+    description: The overall cellular conversion in Nitrosomonas. It includes several
+      redox reactions.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0018597 covers the first reaction only. The process here ends
+      at nitrite and excludes further oxidation to nitrate.
   - node_id: ferrous_iron
-    label: ferrous iron
+    label: iron(2+)
     node_type: CHEMICAL
-    description: Representative inorganic metal electron donor.
+    description: Ferrous iron serves as electron donor in Acidithiobacillus.
     grounding: CHEBI:29033
-  - node_id: respiratory_chain
-    label: respiratory chain
-    node_type: PATHWAY
-    description: Energy-conserving electron-transfer pathway.
-    grounding: GO:0022904
-  - node_id: atp
-    label: ATP
+  - node_id: ferrous_iron_oxidation
+    label: aerobic ferrous iron oxidation
+    node_type: BIOLOGICAL_PROCESS
+    description: Respiration in which cells oxidize ferrous iron and reduce oxygen.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The example specifies both the donor and the respiratory acceptor.
+      The general aerobic respiration class does not identify the donor.
+  - node_id: ferric_iron
+    label: iron(3+)
     node_type: CHEMICAL
-    grounding: CHEBI:30616
-    description: Energy carrier produced during chemotrophic growth.
+    description: Ferric iron formed when ferrous iron loses one electron.
+    grounding: CHEBI:29034
   - node_id: carbon_dioxide
     label: carbon dioxide
     node_type: CHEMICAL
+    description: Source of the carbon that cells assimilate in this mode of growth.
     grounding: CHEBI:16526
-    description: Inorganic carbon source for autotrophic biosynthesis.
   - node_id: co2_fixation_pathway
-    label: CO2-fixation pathway
+    label: carbon fixation
     node_type: PATHWAY
-    description: Autotrophic pathway converting CO2 into cellular carbon.
+    description: Conversion of inorganic carbon to organic compounds.
     grounding: GO:0015977
-  - node_id: biomass
-    label: biomass
-    node_type: CHEMICAL
-    description: Cell material produced from fixed carbon.
-    grounding: METPO:1007501
-  - node_id: inorganic_compound_oxidation
-    label: oxidation of reduced inorganic compounds
+  - node_id: calvin_benson_bassham_cycle
+    label: reductive pentose-phosphate cycle
+    node_type: PATHWAY
+    description: The Calvin cycle is the route supported by the analysis of Acidithiobacillus
+      carbon assimilation genes.
+    grounding: GO:0019253
+  - node_id: growth_on_inorganic_carbon
+    label: autotrophic growth supported by inorganic oxidation
     node_type: BIOLOGICAL_PROCESS
-    description: Oxidation of reduced inorganic compounds that yields metabolic energy.
-  - node_id: chemoorganoheterotrophy
-    label: chemo-organoheterotrophy
-    node_type: TRAIT
-    description: Trophic type using organic compounds as energy and carbon source.
+    description: Growth combines an inorganic source of energy with assimilation of
+      inorganic carbon.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The process combines two nutritional requirements. Growth alone
+      does not identify the energy and carbon sources.
   edges:
-  - subject: chemoautolithotrophic_trait
-    predicate: has electron donor
-    object: inorganic_electron_donor
-    description: Inorganic chemical electron donors supply the energy for chemoautolithotrophy.
-    evidence:
-    - reference: DOI:10.1016/B978-0-12-378630-2.00219-X
-      snippet: oxidize inorganic atoms or molecules
-      notes: Supports lithotrophic oxidation of inorganic substrates.
-    predicate_id: METPO:2007701
-  - subject: ammonia
-    predicate: example of
-    object: inorganic_electron_donor
-    description: Ammonia is an inorganic donor in chemolithoautotrophic nitrification.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.55.1.485
-      snippet: Chemolitho-autotrophic ammonia-oxidizing bacteria
-      notes: Supports ammonia oxidation as a chemolithoautotrophic example.
-    predicate_id: rdfs:subClassOf
-  - subject: ammonia_monooxygenase
-    predicate: oxidizes
-    object: ammonia
-    description: Ammonia monooxygenase initiates ammonia oxidation in the N. europaea
-      branch of chemoautolithotrophy.
-    evidence:
-    - reference: DOI:10.1128/jb.175.8.2436-2444.1993
-      snippet: Sequence of the gene coding for ammonia monooxygenase in Nitrosomonas
-        europaea
-      notes: The primary study supports AmoA as a component of the N. europaea enzyme
-        that catalyzes ammonia oxidation to hydroxylamine; it does not support the
-        graph's separate iron-oxidation branch.
-    predicate_id: METPO:2007803
-  - subject: ferrous_iron
-    predicate: example of
-    object: inorganic_electron_donor
-    description: Fe(II) is a representative inorganic electron donor.
-    evidence:
-    - reference: DOI:10.1038/s41598-021-81412-3
-      snippet: Fe(II) as the energy source
-      notes: Supports Fe(II) oxidation as an inorganic energy source.
-    predicate_id: rdfs:subClassOf
-  - subject: inorganic_electron_donor
-    predicate: feeds electrons into
-    object: respiratory_chain
-    description: Inorganic donor oxidation feeds respiratory energy conservation.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: membrane-bound electron transport chain
-      notes: Supports respiratory electron transfer as energy-conserving pathway.
-    predicate_id: METPO:2007402
-  - subject: respiratory_chain
-    predicate: has output
-    object: atp
-    description: Respiratory energy conservation produces ATP.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: drives ATP synthesis
-      notes: Supports ATP production from electron transport.
-    predicate_id: RO:0002234
   - subject: chemoautolithotrophic_trait
     predicate: has carbon source
     object: carbon_dioxide
-    description: Chemoautolithotrophs use CO2 as the primary carbon source.
+    description: Carbon dioxide supplies the carbon for biosynthesis.
     evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: autotrophic CO2 fixation
-      notes: Supports inorganic carbon fixation by autotrophic pathways.
+    - reference: DOI:10.1128/AEM.00294-16
+      snippet: growth on carbon dioxide
+      notes: The study examined ammonia oxidation and growth in relation to inorganic
+        carbon availability.
     predicate_id: METPO:2007806
-  - subject: carbon_dioxide
-    predicate: fixed by
-    object: co2_fixation_pathway
-    description: CO2 is fixed into cellular carbon by autotrophic pathways.
+  - subject: chemoautolithotrophic_trait
+    predicate: has electron donor
+    object: ammonia
+    description: Ammonia is one possible donor.
     evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: autotrophic carbon dioxide assimilation pathway
-      notes: Supports conversion of CO2 by microbial autotrophic pathways.
-    predicate_id: METPO:2007404
-  - subject: co2_fixation_pathway
+    - reference: DOI:10.1128/JB.185.23.6809-6814.2003
+      snippet: oxidation of NH(3)
+      notes: The authors distinguish the source of reductant from the source of assimilated
+        carbon.
+    predicate_id: METPO:2007701
+  - subject: ammonia_monooxygenase
+    predicate: enables
+    object: ammonia_monooxygenation
+    description: The enzyme complex catalyzes the first oxidation.
+    evidence:
+    - reference: DOI:10.1016/S0005-2728(00)00171-7
+      snippet: combined action of ammonia monooxygenase
+      notes: The study assigns the reaction to AMO. Sequencing its subunit does not
+        demonstrate catalysis by that subunit alone.
+    predicate_id: RO:0002327
+  - subject: ammonia_monooxygenation
+    predicate: has input
+    object: ammonia
+    description: Ammonia is the nitrogen substrate of the monooxygenase.
+    evidence:
+    - reference: DOI:10.1128/jb.175.8.2436-2444.1993
+      snippet: ammonia monooxygenase for NH3
+      notes: The in vivo turnover estimate identifies ammonia as the substrate.
+    predicate_id: RO:0002233
+  - subject: ammonia_monooxygenation
+    predicate: has input
+    object: molecular_oxygen
+    description: The first reaction consumes molecular oxygen.
+    evidence:
+    - reference: DOI:10.1016/S0005-2728(00)00171-7
+      snippet: AMO, (NH(3)+2e(-)+O(2)-->NH(2)OH)
+      notes: The AMO equation identifies oxygen as a reactant.
+    predicate_id: RO:0002233
+  - subject: ammonia_monooxygenation
     predicate: has output
-    object: biomass
-    description: Fixed carbon supports biomass production.
+    object: hydroxylamine
+    description: Hydroxylamine is the first product.
     evidence:
-    - reference: DOI:10.1038/nrmicro.2016.130
-      snippet: microbial autotrophic production
-      notes: Supports biomass production from autotrophic CO2 fixation.
+    - reference: DOI:10.1073/pnas.1704504114
+      snippet: intermediate, hydroxylamine
+      notes: The article reexamines the subsequent oxidation without disputing this
+        intermediate.
     predicate_id: RO:0002234
-  - subject: chemoautolithotrophic_trait
-    predicate: requires
-    object: co2_fixation_pathway
-    description: Chemoautolithotrophy requires CO2 fixation to convert inorganic carbon
-      into organic carbon.
+  - subject: ammonia_monooxygenation
+    predicate: part of
+    object: ammonia_oxidation
+    description: The monooxygenase reaction initiates ammonia oxidation.
     evidence:
-    - reference: DOI:10.1186/s40168-023-01712-w
-      notes: Chemolithoautotrophs convert CO2 to organic carbon (Deng et al. 2023).
-  - subject: chemoautolithotrophic_trait
-    predicate: requires
+    - reference: DOI:10.1016/S0005-2728(00)00171-7
+      snippet: accounts for ammonia oxidation
+      notes: The review assigns the first conversion to AMO. Its older assignment
+        for the product of the second enzyme is excluded.
+    predicate_id: biolink:part_of
+  - subject: ammonia_oxidation
+    predicate: has output
+    object: nitrite
+    description: Cells produce nitrite over the complete sequence of reactions.
+    evidence:
+    - reference: DOI:10.1128/jb.185.9.2759-2773.2003
+      snippet: oxidation of ammonia to nitrite
+      notes: The endpoint is a cellular observation. The individual steps require
+        separate evidence.
+    - reference: DOI:10.1073/pnas.1704504114
+      snippet: HAO oxidizes NH2OH by only three electrons to NO
+      notes: The isolated enzyme produced nitric oxide. These assays do not assign
+        nitrite formation to the enzyme alone.
+    predicate_id: RO:0002234
+  - subject: ammonia_oxidation
+    predicate: contributes to
     object: inorganic_compound_oxidation
-    description: Chemoautolithotrophy requires oxidation of reduced inorganic compounds
-      for energy.
+    description: The net reaction supplies energy for growth.
     evidence:
-    - reference: DOI:10.1186/s40168-023-01712-w
-      notes: Using the energy produced by oxidizing reduced inorganic compounds (Deng
-        et al. 2023).
+    - reference: DOI:10.1128/jb.185.9.2759-2773.2003
+      snippet: energy and reductant for growth
+      notes: The genome report describes the physiological role of ammonia oxidation
+        in strain ATCC 19718.
+    predicate_id: RO:0002326
+  - subject: ferrous_iron_oxidation
+    predicate: has input
+    object: ferrous_iron
+    description: Ferrous iron donates electrons to cellular carriers.
+    evidence:
+    - reference: DOI:10.1074/jbc.M115.657551
+      snippet: ferrous ions
+      notes: The measured carriers became reduced upon exposure of intact cells to
+        ferrous iron.
+    predicate_id: RO:0002233
+  - subject: ferrous_iron_oxidation
+    predicate: has input
+    object: molecular_oxygen
+    description: Oxygen accepts electrons during iron respiration.
+    evidence:
+    - reference: DOI:10.1074/jbc.M115.657551
+      snippet: molecular oxygen-dependent oxidation
+      notes: The authors observed the reoxidation of the monitored carriers in cells.
+    predicate_id: RO:0002233
+  - subject: ferrous_iron_oxidation
+    predicate: has output
+    object: ferric_iron
+    description: Ferric iron is the product of donor oxidation.
+    evidence:
+    - reference: DOI:10.1074/jbc.M115.657551
+      snippet: product ferric ions
+      notes: The appearance of ferric iron tracked the reduction state of the carriers.
+    predicate_id: RO:0002234
+  - subject: ferrous_iron_oxidation
+    predicate: contributes to
+    object: inorganic_compound_oxidation
+    description: Respiration on iron can supply energy and reducing power.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: gains energy and reducing power
+      notes: The article describes the role of ferrous iron and reduced sulfur as
+        alternative donors.
+    predicate_id: RO:0002326
+  - subject: co2_fixation_pathway
+    predicate: has input
+    object: carbon_dioxide
+    description: The cell incorporates carbon from carbon dioxide.
+    evidence:
+    - reference: DOI:10.1128/jb.185.9.2759-2773.2003
+      snippet: CO(2) and NH(3) assimilation
+      notes: The genome study identified genes for assimilation. The physiological
+        carbon source is documented separately.
+    predicate_id: RO:0002233
+  - subject: calvin_benson_bassham_cycle
+    predicate: example of
+    object: co2_fixation_pathway
+    description: The Calvin cycle is one route for incorporating inorganic carbon.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: carbon assimilation via the Calvin-Benson-Bassham (CBB) cycle
+      notes: The study supports a route assignment from gene content and operon transcription.
+        It does not measure flux through each operon.
+    predicate_id: rdfs:subClassOf
   - subject: inorganic_compound_oxidation
-    predicate: feeds electrons into
-    object: respiratory_chain
-    description: Oxidation of reduced inorganic compounds donates electrons to the
-      respiratory chain.
+    predicate: contributes to
+    object: growth_on_inorganic_carbon
+    description: Donor oxidation supplies energy needed for growth.
     evidence:
-    - reference: DOI:10.1186/s40168-023-01712-w
-      notes: Energy produced by oxidizing reduced inorganic compounds is conserved
-        via electron transport (Deng et al. 2023).
-    predicate_id: METPO:2007402
-  - subject: chemoautolithotrophic_trait
-    predicate: distinct from
-    object: chemoorganoheterotrophy
-    description: Chemolithoautotrophy (inorganic energy, CO2 carbon) is metabolically
-      distinct from chemo-organoheterotrophy (organic energy and carbon).
+    - reference: DOI:10.1128/AEM.00294-16
+      snippet: oxidizes ammonia (NH3) to obtain energy
+      notes: This energy source was identified in the same organism that grew on carbon
+        dioxide.
+    predicate_id: RO:0002326
+  - subject: co2_fixation_pathway
+    predicate: contributes to
+    object: growth_on_inorganic_carbon
+    description: Carbon assimilation supplies material for cell growth.
     evidence:
-    - reference: DOI:10.3390/molecules29102293
-      notes: Chemolithoautotrophy oxidizes inorganic compounds versus chemo-organoheterotrophs
-        using glucose (Fukala & Kucera 2024).
+    - reference: DOI:10.1128/JB.185.23.6809-6814.2003
+      snippet: all its carbon for growth
+      notes: The authors describe the capacity for growth on carbon dioxide. Organic
+        carbon can substitute under other conditions.
+    predicate_id: RO:0002326
+  - subject: growth_on_inorganic_carbon
+    predicate: confers
+    object: chemoautolithotrophic_trait
+    description: The combination of energy and carbon sources establishes this nutritional
+      capacity.
+    evidence:
+    - reference: DOI:10.1128/AEM.00294-16
+      snippet: chemolithoautotrophic bacterium
+      notes: The organism provides an example of the METPO definition. This observation
+        does not assert equivalence of ontology classes.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-08-24T14:00:00-07:00'
   curator: codex
@@ -365,4 +464,12 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:Q04507 (126 -> 127 on ammonia_monooxygenase).'
+  llm_assisted: true
+- timestamp: '2026-12-18T03:28:53Z'
+  curator: codex
+  action: TRACE_CHEMICAL_OXIDATION_AND_AUTOTROPHIC_CARBON_SUPPLY
+  changes: Trace bacterial ammonia oxidation and aerobic iron respiration to their
+    respective products. Distinguish the chemistry of the monooxygenase from the cellular
+    endpoint. Document why an alternative organic carbon source does not establish
+    a new energy donor.
   llm_assisted: true

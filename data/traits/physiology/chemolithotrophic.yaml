@@ -3,7 +3,7 @@ label: chemolithotrophic
 definition: A trophic type characterized by the use of inorganic chemical compounds
   as electron donors and carbon dioxide as the primary carbon source for energy generation
   and biosynthesis.
-definition_source: DOI:10.1016/B978-0-12-378630-2.00219-X
+definition_source: DOI:10.1128/AEM.00294-16
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -15,268 +15,418 @@ synonyms:
   source: metpo.owl
 created_by: Anthea Guo
 evidence:
-- reference: DOI:10.1016/B978-0-12-378630-2.00219-X
-  snippet: chemolithotrophic bacteria and archaea
-  notes: Review supports inorganic compound oxidation as chemolithotrophic growth.
-- reference: DOI:10.1146/annurev.micro.55.1.485
-  snippet: Chemolitho-autotrophic ammonia-oxidizing bacteria
-  notes: Review supports ammonia oxidation as an example chemolithoautotrophic process.
-- reference: PMID:12700255
-  snippet: Nitrosomonas europaea
-  notes: 'Organism example: Nitrosomonas europaea is the model chemolithotrophic ammonia-oxidizing
-    bacterium, conserving energy from NH3 → NO2- oxidation (Chain et al. 2003, J Bacteriol,
-    complete genome).'
+- reference: DOI:10.1128/AEM.00294-16
+  snippet: growth on carbon dioxide
+  notes: The study identifies ammonia as the energy source during growth with inorganic
+    carbon.
+- reference: DOI:10.1128/JB.188.4.1473-1488.2006
+  snippet: obligately chemolithoautotrophic, sulfur-compound-oxidizing
+  notes: The Thiobacillus example uses a different donor.
+- reference: DOI:10.1128/JB.185.23.6809-6814.2003
+  snippet: derived from fructose
+  notes: Tracer measurements show a distinct growth mode for Nitrosomonas. This record
+    follows the METPO definition with carbon dioxide supplying most biomass carbon.
 canonical_examples:
 - taxon_id: NCBITaxon:915
   taxon_label: Nitrosomonas europaea
-  note: ammonia-oxidising chemolithotroph
-  reference: DOI:10.1128/jb.185.9.2759-2773.2003
+  note: Ammonia oxidation can supply energy for growth on carbon dioxide.
+  reference: DOI:10.1128/AEM.00294-16
 - taxon_id: NCBITaxon:36861
   taxon_label: Thiobacillus denitrificans
-  note: sulfur-oxidising chemolithotroph
+  note: This sulfur oxidizer can couple oxidation of thiosulfate to denitrification.
   reference: DOI:10.1128/JB.188.4.1473-1488.2006
 - taxon_id: NCBITaxon:228410
   taxon_label: Nitrosomonas europaea ATCC 19718
-  note: Strain-level ammonia-oxidizing chemolithotroph paired to the AmoA alpha component
-    of ammonia monooxygenase.
-  reference: DOI:10.1128/jb.175.8.2436-2444.1993
+  note: The reference strain encodes ammonia monooxygenase and can derive energy from
+    ammonia oxidation.
+  reference: DOI:10.1128/jb.185.9.2759-2773.2003
 causal_graphs:
 - graph_id: chemolithotrophic_inorganic_oxidation
-  title: Chemolithotrophic inorganic chemical oxidation
-  description: DOI-backed graph for inorganic chemical electron donors, representative
-    ammonia and sulfur oxidation, and respiratory energy conservation.
+  title: How ammonia and sulfur oxidation support growth on carbon dioxide
+  description: Nitrosomonas oxidizes ammonia and incorporates carbon dioxide. Thiobacillus
+    can oxidize thiosulfate while reducing nitrate. In Nitrosomonas, inorganic carbon
+    limitation has opposite effects on the abundance of transcripts for ammonia monooxygenase
+    and Rubisco.
   scope_status: MECHANISTIC
-  scope_notes: This graph combines ammonia- and sulfur-oxidation branches with carbon
-    fixation. The N. europaea AmoA example anchors only ammonia oxidation; Q04507
-    is the alpha component of a multisubunit ammonia monooxygenase and does not represent
-    the complete enzyme or the Sox branch.
+  scope_notes: The METPO term includes a primary carbon source as well as a donor.
+    Lithotrophy in the broader sense does not require carbon fixation. Nitrosomonas
+    can assimilate fructose in another growth mode. Nitrite is the whole-cell endpoint
+    in this example. The sulfur measurements do not distinguish contributions from
+    individual Sox proteins. The expression comparison concerns Nitrosomonas alone
+    and does not establish changes in enzyme activity.
   nodes:
   - node_id: chemolithotrophic_trait
     label: chemolithotrophic
     node_type: TRAIT
+    description: An organism obtains energy by oxidizing inorganic electron donors.
+      The METPO definition also specifies carbon dioxide as the principal source of
+      carbon.
     grounding: METPO:1000639
-    description: Trophic type using inorganic chemicals for energy generation.
-  - node_id: inorganic_chemical_donor
-    label: inorganic chemical electron donor
-    node_type: CHEMICAL
-    description: Reduced inorganic chemical substrate.
+  - node_id: inorganic_compound_oxidation
+    label: energy derivation by oxidation of reduced inorganic compounds
+    node_type: BIOLOGICAL_PROCESS
+    description: The source of energy in this growth mode.
+    grounding: GO:0015975
   - node_id: ammonia
     label: ammonia
     node_type: CHEMICAL
+    description: Reduced nitrogen that supplies electrons in the Nitrosomonas example.
     grounding: CHEBI:16134
-    description: Representative reduced nitrogen electron donor.
   - node_id: ammonia_monooxygenase
-    label: ammonia monooxygenase
+    label: ammonia monooxygenase complex
     node_type: GENE_OR_PROTEIN
-    description: Enzyme initiating aerobic ammonia oxidation.
-    grounding: GO:0018597
+    description: The multisubunit enzyme responsible for the first oxidation step.
     protein_examples:
     - uniprot_id: UniProtKB:Q04507
       protein_label: Ammonia monooxygenase alpha subunit
       gene_symbol: amoA1
       taxon_id: NCBITaxon:228410
-      taxon_label: Nitrosomonas europaea ATCC 19718
+      taxon_label: Nitrosomonas europaea (strain ATCC 19718 / CIP 103999 / KCTC 2705
+        / NBRC 14298)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 127
+      retrieved_on: '2026-12-17'
+      entry_version: 128
       sequence_version: 2
-      role: AmoA alpha-subunit component of the N. europaea ammonia monooxygenase;
-        the accession maps two duplicated amoA gene copies and is not the whole enzyme
-        complex.
+      role: The α subunit belongs to the ammonia monooxygenase complex. The same sequence
+        maps to amoA1 and amoA2 in ATCC 19718. The activity belongs to the assembled
+        enzyme.
       evidence:
       - reference: DOI:10.1128/jb.175.8.2436-2444.1993
-        snippet: Sequence of the gene coding for ammonia monooxygenase in Nitrosomonas
-          europaea
-        notes: The primary study sequences and characterizes N. europaea AmoA and
-          its ammonia-to-hydroxylamine activity; UniProtKB Q04507 is the reviewed
-          strain-level alpha-subunit entry.
+        snippet: 32-kDa acetylene-binding polypeptide
+        notes: The sequence report describes two copies of the gene. The accession
+          identifies the shared protein sequence.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0018597 denotes the activity. A sequence for its alpha subunit
+      does not identify the complete enzyme.
+  - node_id: ammonia_monooxygenation
+    label: ammonia monooxygenase activity
+    node_type: MOLECULAR_FUNCTION
+    description: The oxygen-dependent reaction that converts ammonia to hydroxylamine.
+    grounding: GO:0018597
   - node_id: hydroxylamine
     label: hydroxylamine
     node_type: CHEMICAL
-    description: Intermediate formed from ammonia oxidation.
+    description: An intermediate in the bacterial oxidation of ammonia.
     grounding: CHEBI:15429
+  - node_id: molecular_oxygen
+    label: dioxygen
+    node_type: CHEMICAL
+    description: A substrate for ammonia monooxygenase and a terminal electron acceptor
+      in aerobic respiration.
+    grounding: CHEBI:15379
   - node_id: nitrite
     label: nitrite
     node_type: CHEMICAL
+    description: Net product of ammonia oxidation in Nitrosomonas europaea.
     grounding: CHEBI:16301
-    description: Oxidized nitrogen product of ammonia oxidation.
-  - node_id: sox_enzyme_system
-    label: Sox enzyme system
-    node_type: GENE_OR_PROTEIN
-    description: Sulfur-oxidizing multienzyme system.
+  - node_id: ammonia_oxidation
+    label: aerobic ammonia oxidation to nitrite
+    node_type: BIOLOGICAL_PROCESS
+    description: The overall cellular conversion in Nitrosomonas. It includes several
+      redox reactions.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Sox denotes a variable multienzyme pathway assembled from several
-      distinct component families; no one protein-family term represents the complete
-      generic system in this cross-branch graph.
-  - node_id: thiosulfate
-    label: thiosulfate
+    grounding_notes: GO:0019329 also covers other final nitrogen products. This process
+      ends at nitrite. It excludes further oxidation to nitrate.
+  - node_id: thiosulfate_pool
+    label: thiosulfate(2-)
     node_type: CHEMICAL
-    description: Representative reduced sulfur donor.
+    description: The inorganic dianion oxidized by Thiobacillus denitrificans.
     grounding: CHEBI:16094
-  - node_id: respiratory_chain
-    label: respiratory chain
-    node_type: PATHWAY
-    description: Electron-transfer system conserving energy from donor oxidation.
-    grounding: GO:0022904
-  - node_id: atp
-    label: ATP
+  - node_id: sulfate
+    label: sulfate
     node_type: CHEMICAL
-    grounding: CHEBI:30616
-    description: Energy carrier produced by respiratory energy conservation.
-  - node_id: calvin_benson_bassham_cycle
-    label: Calvin-Benson-Bassham cycle
+    description: Oxidized sulfur product in the Thiobacillus comparison.
+    grounding: CHEBI:16189
+  - node_id: thiosulfate_oxidation
+    label: oxidation of thiosulfate to sulfate
+    node_type: BIOLOGICAL_PROCESS
+    description: Conversion of thiosulfate to sulfate can supply electrons for respiration.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0019416 describes conversion to tetrathionate and GO:0019417
+      specifies elemental sulfur. The measured donor and end product differ from both
+      definitions.
+  - node_id: denitrification
+    label: denitrification pathway
     node_type: PATHWAY
-    grounding: GO:0015977
-    description: Reductive pentose phosphate carbon-fixation pathway.
+    description: Nitrate can serve as the respiratory acceptor instead of oxygen in
+      this bacterium.
+    grounding: GO:0019333
+  - node_id: nitrate
+    label: nitrate
+    node_type: CHEMICAL
+    description: An alternative electron acceptor for Thiobacillus denitrificans.
+    grounding: CHEBI:17632
   - node_id: carbon_dioxide
     label: carbon dioxide
     node_type: CHEMICAL
+    description: This carbon source can supply the carbon incorporated during growth.
+      It is separate from the energy donor.
     grounding: CHEBI:16526
-    description: Inorganic carbon source fixed during chemolithoautotrophy.
-  - node_id: acidification
-    label: acidification
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Decrease in environmental pH.
-  - node_id: nitrification_rate
-    label: nitrification rate
+  - node_id: co2_fixation_pathway
+    label: carbon fixation
+    node_type: PATHWAY
+    description: Cells incorporate inorganic carbon into organic compounds.
+    grounding: GO:0015977
+  - node_id: growth_on_inorganic_carbon
+    label: autotrophic growth supported by inorganic oxidation
     node_type: BIOLOGICAL_PROCESS
-    description: Rate of microbial oxidation of ammonia to nitrate.
-  - node_id: nitrous_oxide
-    label: nitrous oxide
-    node_type: CHEMICAL
-    description: N2O byproduct generated during nitrification.
-    grounding: CHEBI:17045
+    description: The cell combines energy from inorganic donors with carbon fixation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This combination specifies both the source of energy and the
+      source of carbon. Neither process in isolation establishes the growth mode.
+  - node_id: inorganic_carbon_limitation
+    label: limited inorganic carbon supply
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The comparison in Nitrosomonas concerns carbon availability during
+      ammonia oxidation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This condition is relative to cellular carbon demand. A chemical
+      identifier for carbon dioxide would omit the limitation.
+  - node_id: amo_transcription
+    label: ammonia monooxygenase subunit transcript abundance
+    node_type: STATE
+    description: RNA measurements for genes encoding the monooxygenase complex.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The measurements concern transcripts of a specific complex. They
+      do not directly determine protein abundance or reaction rate.
+  - node_id: rubisco_transcription
+    label: Rubisco transcript abundance
+    node_type: STATE
+    description: Expression of the cbb genes in the carbon supply comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This measurement concerns transcripts of the carbon fixation
+      system. It is separate from enzyme activity.
   edges:
   - subject: chemolithotrophic_trait
     predicate: has electron donor
-    object: inorganic_chemical_donor
-    description: Inorganic chemicals serve as the electron donors for chemolithotrophy.
+    object: ammonia
+    description: Ammonia is one donor in this mode of growth.
     evidence:
-    - reference: DOI:10.1016/B978-0-12-378630-2.00219-X
-      snippet: oxidize inorganic atoms or molecules
-      notes: Supports inorganic chemical oxidation as chemolithotrophy.
+    - reference: DOI:10.1128/JB.185.23.6809-6814.2003
+      snippet: oxidation of NH(3)
+      notes: The paper describes ammonia oxidation as the source of energy and reductant.
     predicate_id: METPO:2007701
   - subject: ammonia_monooxygenase
-    predicate: oxidizes
+    predicate: enables
+    object: ammonia_monooxygenation
+    description: The enzyme complex catalyzes the first oxidation.
+    evidence:
+    - reference: DOI:10.1016/S0005-2728(00)00171-7
+      snippet: combined action of ammonia monooxygenase
+      notes: The study assigns the reaction to AMO. Sequencing its subunit does not
+        demonstrate catalysis by that subunit alone.
+    predicate_id: RO:0002327
+  - subject: ammonia_monooxygenation
+    predicate: has input
     object: ammonia
-    description: Ammonia monooxygenase initiates ammonia oxidation.
+    description: Ammonia is the nitrogen substrate of the monooxygenase.
     evidence:
-    - reference: DOI:10.1146/annurev.micro.55.1.485
-      snippet: ammonia-oxidizing bacteria
-      notes: Supports ammonia oxidation as a chemolithoautotrophic process.
-    predicate_id: METPO:2007803
-  - subject: ammonia
-    predicate: oxidized to
-    object: hydroxylamine
-    description: Ammonia oxidation proceeds through hydroxylamine.
+    - reference: DOI:10.1128/jb.175.8.2436-2444.1993
+      snippet: ammonia monooxygenase for NH3
+      notes: The in vivo turnover estimate identifies ammonia as the substrate.
+    predicate_id: RO:0002233
+  - subject: ammonia_monooxygenation
+    predicate: has input
+    object: molecular_oxygen
+    description: The first reaction consumes molecular oxygen.
     evidence:
-    - reference: DOI:10.1007/s00775-020-01820-0
-      snippet: convert ammonia to hydroxylamine
-      notes: Supports AMO-catalyzed ammonia-to-hydroxylamine conversion.
-    predicate_id: METPO:2007405
-  - subject: hydroxylamine
-    predicate: oxidized to
-    object: nitrite
-    description: Hydroxylamine oxidation yields nitrite in ammonia oxidizers.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2012.00210
-      snippet: oxidation of hydroxylamine to nitrite
-      notes: Supports hydroxylamine oxidation as the next nitrification step.
-    predicate_id: METPO:2007405
-  - subject: sox_enzyme_system
-    predicate: oxidizes
-    object: thiosulfate
-    description: Sox proteins mediate oxidation of reduced sulfur compounds such as
-      thiosulfate.
-    evidence:
-    - reference: DOI:10.1111/j.1574-6976.2009.00187.x
-      snippet: oxidation of thiosulfate
-      notes: Supports the Sox multienzyme system in lithotrophic sulfur oxidation.
-    predicate_id: METPO:2007803
-  - subject: inorganic_chemical_donor
-    predicate: feeds electrons into
-    object: respiratory_chain
-    description: Oxidation of inorganic donors feeds electrons into respiratory chains.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: membrane-bound electron transport chain
-      notes: Supports respiratory chains as energy-conserving redox systems.
-    predicate_id: METPO:2007402
-  - subject: respiratory_chain
+    - reference: DOI:10.1016/S0005-2728(00)00171-7
+      snippet: AMO, (NH(3)+2e(-)+O(2)-->NH(2)OH)
+      notes: The AMO equation identifies oxygen as a reactant.
+    predicate_id: RO:0002233
+  - subject: ammonia_monooxygenation
     predicate: has output
-    object: atp
-    description: Respiratory energy conservation produces ATP.
+    object: hydroxylamine
+    description: Hydroxylamine is the first product.
     evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: drives ATP synthesis
-      notes: Supports ATP synthesis from the respiratory ion gradient.
+    - reference: DOI:10.1073/pnas.1704504114
+      snippet: intermediate, hydroxylamine
+      notes: The article reexamines the subsequent oxidation without disputing this
+        intermediate.
     predicate_id: RO:0002234
-  - subject: calvin_benson_bassham_cycle
-    predicate: mediates fixation of
-    object: carbon_dioxide
-    description: Chemolithoautotrophs fix CO2 via the Calvin-Benson-Bassham cycle.
+  - subject: ammonia_monooxygenation
+    predicate: part of
+    object: ammonia_oxidation
+    description: The monooxygenase reaction initiates ammonia oxidation.
     evidence:
-    - reference: DOI:10.3390/microorganisms12030590
-      notes: fixes atmospheric CO2 via the Calvin-Benson-Bassham (CBB) cycle
-  - subject: acidification
-    predicate: decreases
-    object: nitrification_rate
-    description: Environmental acidification reduces nitrification rates.
+    - reference: DOI:10.1016/S0005-2728(00)00171-7
+      snippet: accounts for ammonia oxidation
+      notes: The review assigns the first conversion to AMO. Its older assignment
+        for the product of the second enzyme is not used here.
+    predicate_id: biolink:part_of
+  - subject: ammonia_oxidation
+    predicate: has output
+    object: nitrite
+    description: Cells produce nitrite over the complete sequence of reactions.
     evidence:
-    - reference: DOI:10.1038/s41467-023-37104-9
-      notes: a 5.8-18.1% drop and ~11.1-34.1% decline when pCO2 was doubled
-    predicate_id: RO:0002212
-  - subject: acidification
-    predicate: stimulates generation of
-    object: nitrous_oxide
-    description: Acidification stimulates N2O byproduct generation during nitrification.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-37104-9
-      notes: Acidification also stimulate[s] generation of byproduct nitrous oxide
-        (N2O)
-  - subject: ammonia
-    predicate: example of
-    object: inorganic_chemical_donor
-    description: Ammonia is the energy-yielding inorganic substrate for chemolithotrophic
-      ammonia oxidizers.
-    evidence:
-    - reference: DOI:10.1128/AEM.01038-21
-      snippet: ammonium, which AOA and AOB utilize as their sole source of energy
-        and nitrogen
-      notes: Verified against the open primary competition study.
-    predicate_id: rdfs:subClassOf
-  - subject: ammonia
+    - reference: DOI:10.1128/jb.185.9.2759-2773.2003
+      snippet: oxidation of ammonia to nitrite
+      notes: The endpoint is a cellular observation. The individual steps require
+        separate evidence.
+    - reference: DOI:10.1073/pnas.1704504114
+      snippet: HAO oxidizes NH2OH by only three electrons to NO
+      notes: The isolated enzyme produced nitric oxide. These assays do not assign
+        nitrite formation to the enzyme alone.
+    predicate_id: RO:0002234
+  - subject: ammonia_oxidation
     predicate: contributes to
-    object: nitrification_rate
-    description: The ammonia-to-nitrite step contributes to the measured nitrification
-      rate.
+    object: inorganic_compound_oxidation
+    description: The net reaction supplies energy for growth.
     evidence:
-    - reference: DOI:10.1128/AEM.01038-21
-      snippet: first step, ammonia oxidation to nitrite
-      notes: Verified against the open primary competition study.
+    - reference: DOI:10.1128/jb.185.9.2759-2773.2003
+      snippet: energy and reductant for growth
+      notes: The genome report describes the physiological role of ammonia oxidation
+        in strain ATCC 19718.
     predicate_id: RO:0002326
-  - subject: thiosulfate
-    predicate: example of
-    object: inorganic_chemical_donor
-    description: Thiosulfate can serve as the sole inorganic electron source for chemolithotrophic
-      growth.
+  - subject: thiosulfate_oxidation
+    predicate: has input
+    object: thiosulfate_pool
+    description: The bacterium uses thiosulfate as a donor.
     evidence:
-    - reference: DOI:10.1111/j.1574-6968.1991.tb04611.x
-      snippet: with crystalline elemental sulfur (S°) and thiosulfate as sole electron
-        source
-      notes: Verified against the public primary-study abstract.
-    predicate_id: rdfs:subClassOf
-  - subject: atp
-    predicate: participates in
-    object: calvin_benson_bassham_cycle
-    description: ATP generated by lithotrophic energy metabolism supplies the CBB
-      carbon-fixation cycle.
+    - reference: DOI:10.1128/JB.00568-06
+      snippet: specific thiosulfate oxidation rates
+      notes: The investigators quantified thiosulfate turnover in the comparison of
+        respiratory conditions.
+    predicate_id: RO:0002233
+  - subject: thiosulfate_oxidation
+    predicate: has output
+    object: sulfate
+    description: The measured sulfur product was sulfate.
     evidence:
-    - reference: DOI:10.1128/aem.00748-24
-      snippet: To fuel CO2 fixation by the Calvin-Benson-Bassham (CBB) cycle, C. necator
-        generates ATP
-      notes: Verified against the open primary article.
-    predicate_id: biolink:participates_in
+    - reference: DOI:10.1128/JB.00568-06
+      snippet: thiosulfate oxidation to sulfate
+      notes: The study describes measurements of both sulfur species by ion chromatography.
+    predicate_id: RO:0002234
+  - subject: thiosulfate_oxidation
+    predicate: contributes to
+    object: denitrification
+    description: Thiosulfate oxidation can supply electrons for denitrification.
+    evidence:
+    - reference: DOI:10.1128/JB.188.4.1473-1488.2006
+      snippet: couple denitrification to sulfur-compound oxidation
+      notes: The genome report describes the phenotype of ATCC 25259. Multiple sulfur
+        oxidation genes are present.
+    - reference: DOI:10.1128/JB.00568-06
+      snippet: coupling thiosulfate oxidation to denitrification
+      notes: The physiological comparison identifies the particular sulfur donor.
+    predicate_id: RO:0002326
+  - subject: denitrification
+    predicate: has input
+    object: nitrate
+    description: Denitrifying cells consume nitrate.
+    evidence:
+    - reference: DOI:10.1128/JB.00568-06
+      snippet: nitrate consumption in anaerobic cultures
+      notes: The measurements distinguish nitrate use from aerobic respiration.
+    predicate_id: RO:0002233
+  - subject: thiosulfate_oxidation
+    predicate: contributes to
+    object: inorganic_compound_oxidation
+    description: Reduced sulfur can serve as a source of energy.
+    evidence:
+    - reference: DOI:10.1128/JB.00568-06
+      snippet: conserve energy from the oxidation
+      notes: The authors describe two respiratory settings for this donor. They do
+        not assign all of the electron flow to a single enzyme system.
+    predicate_id: RO:0002326
+  - subject: chemolithotrophic_trait
+    predicate: has carbon source
+    object: carbon_dioxide
+    description: Carbon dioxide is the principal biosynthetic carbon source in the
+      defined mode.
+    evidence:
+    - reference: DOI:10.1128/JB.185.23.6809-6814.2003
+      snippet: carbon for growth from CO(2)
+      notes: The same organism can assimilate organic substrates in a different physiological
+        state.
+    predicate_id: METPO:2007806
+  - subject: co2_fixation_pathway
+    predicate: has input
+    object: carbon_dioxide
+    description: Carbon fixation incorporates carbon dioxide into cell material.
+    evidence:
+    - reference: DOI:10.1128/jb.185.9.2759-2773.2003
+      snippet: CO(2) and NH(3) assimilation
+      notes: The genome supports assimilation capacity. The carbon supply study independently
+        links the organism to growth on carbon dioxide.
+    predicate_id: RO:0002233
+  - subject: co2_fixation_pathway
+    predicate: contributes to
+    object: growth_on_inorganic_carbon
+    description: Incorporation of inorganic carbon supports biosynthesis.
+    evidence:
+    - reference: DOI:10.1128/JB.185.23.6809-6814.2003
+      snippet: all its carbon for growth
+      notes: The authors distinguish inorganic carbon assimilation from incorporation
+        of labeled fructose.
+    predicate_id: RO:0002326
+  - subject: inorganic_compound_oxidation
+    predicate: contributes to
+    object: growth_on_inorganic_carbon
+    description: Energy from oxidation supports growth.
+    evidence:
+    - reference: DOI:10.1128/AEM.00294-16
+      snippet: to obtain energy
+      notes: This role pertains to ammonia in the first example. A separate study
+        identifies thiosulfate in the second.
+    predicate_id: RO:0002326
+  - subject: growth_on_inorganic_carbon
+    predicate: confers
+    object: chemolithotrophic_trait
+    description: The joint use of an inorganic donor and carbon dioxide realizes the
+      trait.
+    evidence:
+    - reference: DOI:10.1128/JB.188.4.1473-1488.2006
+      snippet: Thiobacillus denitrificans ATCC 25259
+      notes: The reference strain is described as a sulfur-oxidizing chemolithoautotroph.
+    - reference: DOI:10.1128/JB.185.23.6809-6814.2003
+      snippet: energy and reductant for growth
+      notes: Nitrosomonas can combine these nutritional roles even though it can use
+        alternative carbon sources.
+    predicate_id: METPO:2007700
+  - subject: inorganic_carbon_limitation
+    predicate: associated with
+    object: amo_transcription
+    description: Fewer transcripts encoding ammonia monooxygenase subunits were detected
+      under carbon limitation.
+    evidence:
+    - reference: DOI:10.1128/AEM.00294-16
+      snippet: decreased expression of ammonium/ammonia transporter and ammonia monooxygenase
+        subunits
+      notes: The authors measured transcript abundance. Reduced protein abundance
+        or catalytic activity was not established from RNA alone.
+    predicate_id: biolink:associated_with
+  - subject: amo_transcription
+    predicate: associated with
+    object: ammonia_monooxygenase
+    description: These transcripts encode components of the monooxygenase complex.
+    evidence:
+    - reference: DOI:10.1128/jb.175.8.2436-2444.1993
+      snippet: polypeptide of ammonia monooxygenase
+      notes: The sequence study identifies a gene for one of the components. It does
+        not measure a response to carbon supply.
+    predicate_id: biolink:associated_with
+  - subject: inorganic_carbon_limitation
+    predicate: associated with
+    object: rubisco_transcription
+    description: Transcripts for Rubisco increased in the same comparison.
+    evidence:
+    - reference: DOI:10.1128/AEM.00294-16
+      snippet: genes for RuBisCO (cbb gene cluster)
+      notes: The response differed in direction from that of ammonia monooxygenase
+        transcripts.
+    predicate_id: biolink:associated_with
+  - subject: rubisco_transcription
+    predicate: associated with
+    object: co2_fixation_pathway
+    description: Transcripts of carbon fixation genes respond to carbon availability.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: catalyses CO2 fixation by the Calvin-Benson-Bassham (CBB) cycle
+      notes: The biochemical role of Rubisco explains why the transcripts are relevant
+        to fixation. Its expression was measured in Nitrosomonas in the carbon limitation
+        study. RNA abundance cannot establish flux.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-05-05T01:35:46.871549+00:00'
   curator: seed_from_metpo
@@ -435,4 +585,12 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:Q04507 (126 -> 127 on ammonia_monooxygenase).'
+  llm_assisted: true
+- timestamp: '2026-12-18T03:28:53Z'
+  curator: codex
+  action: SEPARATE_CHEMOLITHOTROPHIC_DONORS_AND_CARBON_ASSIMILATION
+  changes: Retain the carbon criterion in the mapped definition. Describe the first
+    reaction of bacterial ammonia oxidation, nitrite as the cellular endpoint and
+    the response of transcripts to limited carbon. Use the observed thiosulfate conversion
+    and update the AmoA example.
   llm_assisted: true

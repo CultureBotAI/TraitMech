@@ -2,7 +2,7 @@ identifier: METPO:1000635
 label: chemoautotrophic
 definition: A trophic type in which an organism obtains energy from oxidation of inorganic
   compounds and carbon from carbon dioxide.
-definition_source: DOI:10.1146/annurev.micro.52.1.191
+definition_source: DOI:10.1128/AEM.00294-16
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,286 +13,421 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev.micro.52.1.191
-  snippet: Carbon Dioxide Fixation in Chemoautotrophs
-  notes: Review supports CO2 fixation as central to chemoautotrophic bacteria.
-- reference: DOI:10.1128/AEM.02473-10
-  snippet: Calvin-Benson reductive pentose phosphate cycle
-  notes: Review supports Calvin-Benson and other microbial autotrophic CO2-fixation
-    pathways.
+- reference: DOI:10.1128/AEM.00294-16
+  snippet: energy for growth on carbon dioxide
+  notes: Nitrosomonas combines energy from ammonia oxidation with carbon assimilation.
+- reference: DOI:10.1128/JB.188.4.1473-1488.2006
+  snippet: obligately chemolithoautotrophic, sulfur-compound-oxidizing
+  notes: A sulfur oxidizer illustrates a second energy source.
+- reference: DOI:10.1038/s41467-020-18906-7
+  snippet: chemolithoautotrophic growth
+  notes: The reductive glycine pathway in Desulfovibrio desulfuricans provides a separate
+    route for fixing carbon.
 canonical_examples:
 - taxon_id: NCBITaxon:228410
   taxon_label: Nitrosomonas europaea ATCC 19718
-  note: ammonia-oxidizing obligate chemolithoautotroph
-  reference: DOI:10.1128/AEM.00294-16
+  note: The reference strain can supply its energy and reductant from ammonia oxidation
+    and assimilate carbon dioxide.
+  reference: DOI:10.1128/jb.185.9.2759-2773.2003
 - taxon_id: NCBITaxon:292415
   taxon_label: Thiobacillus denitrificans ATCC 25259
-  note: sulfur-oxidising chemoautotroph
+  note: This sulfur oxidizer can use nitrate as an acceptor. Its route of electron
+    transfer need not be the one in Nitrosomonas.
   reference: DOI:10.1128/JB.188.4.1473-1488.2006
 causal_graphs:
 - graph_id: chemoautotrophic_chemical_energy_co2_fixation
-  title: Chemoautotrophic chemical-energy CO2 fixation
-  description: DOI-backed graph linking chemical electron donors, energy conservation,
-    RuBisCO/Calvin-Benson carbon fixation, and biomass production.
+  title: Energy and carbon sources during chemoautotrophic growth
+  description: Ammonia or reduced sulfur compounds can supply energy for growth on
+    carbon dioxide. Some bacteria fix carbon through the Calvin cycle. Desulfovibrio
+    desulfuricans G11 uses the reductive glycine pathway. In Nitrosomonas, carbon
+    limitation changes maintenance demand and Rubisco gene expression.
   scope_status: MECHANISTIC
-  scope_notes: This graph represents a modular chemoautotrophic mechanism; electron
-    donors and carbon-concentrating systems vary across lineages. The N. europaea
-    ATCC 19718 example specifically anchors the RuBisCO carbon-fixation branch.
+  scope_notes: The definition follows METPO. The examples do not specify a universal
+    electron donor, respiratory acceptor or carbon fixation pathway. The nutrient
+    comparison and the sequence example concern Nitrosomonas. The sulfur comparison
+    concerns Thiobacillus. The G11 pathway is represented only through its major carbon
+    intermediates. The measurements of maintenance and transcript abundance do not
+    quantify carbon flux.
   nodes:
   - node_id: chemoautotrophic_trait
     label: chemoautotrophic
     node_type: TRAIT
+    description: In this growth mode, oxidation of inorganic compounds provides energy
+      and carbon dioxide supplies the carbon.
     grounding: METPO:1000635
-    description: Trophic type using chemical energy and CO2 as carbon source.
-  - node_id: reduced_inorganic_compound
-    label: reduced inorganic compound
-    node_type: CHEMICAL
-    description: Chemical energy substrate oxidized by chemoautotrophs.
-  - node_id: respiratory_energy_conservation
-    label: respiratory energy conservation
+  - node_id: inorganic_compound_oxidation
+    label: energy derivation by oxidation of reduced inorganic compounds
     node_type: BIOLOGICAL_PROCESS
-    description: Energy conservation from redox reactions.
-  - node_id: atp
-    label: ATP
+    description: The source of energy in this growth mode.
+    grounding: GO:0015975
+  - node_id: ammonia
+    label: ammonia
     node_type: CHEMICAL
-    grounding: CHEBI:30616
-    description: Energy carrier used in carbon fixation.
-  - node_id: nadph
-    label: NADPH
+    description: Reduced nitrogen that supplies electrons in the Nitrosomonas example.
+    grounding: CHEBI:16134
+  - node_id: nitrite
+    label: nitrite
     node_type: CHEMICAL
-    description: Reducing equivalent used in reductive biosynthesis.
-    grounding: CHEBI:16474
+    description: Net product of ammonia oxidation in Nitrosomonas europaea.
+    grounding: CHEBI:16301
+  - node_id: ammonia_oxidation
+    label: aerobic ammonia oxidation to nitrite
+    node_type: BIOLOGICAL_PROCESS
+    description: The overall cellular conversion in Nitrosomonas. It includes several
+      redox reactions.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0019329 also covers other end products. The process here ends
+      at nitrite and excludes further oxidation to nitrate.
   - node_id: carbon_dioxide
     label: carbon dioxide
     node_type: CHEMICAL
+    description: Inorganic carbon incorporated through carboxylation.
     grounding: CHEBI:16526
-    description: Inorganic carbon source.
-  - node_id: calvin_benson_cycle
-    label: Calvin-Benson cycle
-    node_type: PATHWAY
-    description: Common microbial CO2-fixation pathway.
-    grounding: GO:0019253
   - node_id: rubisco
-    label: RuBisCO
+    label: ribulose bisphosphate carboxylase complex
     node_type: GENE_OR_PROTEIN
-    description: Carboxylating enzyme of the Calvin-Benson cycle.
-    grounding: InterPro:IPR033966
+    description: Rubisco combines carbon dioxide with ribulose bisphosphate. The sequence
+      example identifies a large chain in a bacterial form I enzyme.
     protein_examples:
     - uniprot_id: UniProtKB:Q82TG6
       protein_label: Ribulose bisphosphate carboxylase large chain
       gene_symbol: cbbL
       taxon_id: NCBITaxon:228410
-      taxon_label: Nitrosomonas europaea ATCC 19718
+      taxon_label: Nitrosomonas europaea (strain ATCC 19718 / CIP 103999 / KCTC 2705
+        / NBRC 14298)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 121
+      retrieved_on: '2026-12-17'
+      entry_version: 122
       sequence_version: 1
-      role: Large subunit of the type I RuBisCO that fixes CO2 through the CBB cycle
-        in ammonia-oxidizing N. europaea ATCC 19718.
+      role: The large chain encoded at NE1921 in the reference strain of Nitrosomonas
+        europaea contributes to the form I Rubisco complex. Measurements of cbb transcripts
+        do not establish enzyme activity.
       evidence:
       - reference: DOI:10.1128/AEM.00294-16
-        snippet: expression of the entire cbb gene cluster increased, with 7.4- and
-          10.8-fold increases in numbers of genes encoding the small and large subunits
-          of RuBisCO, cbbS (NE1920) and rbcL (NE1921)
-        notes: The primary ATCC 19718 chemostat study identifies NE1921/rbcL and its
-          carbon-fixation response; UniProtKB Q82TG6 is the reviewed NE1921 large-chain
-          entry for that strain.
-  - node_id: cellular_biomass
-    label: cellular biomass
-    node_type: BIOLOGICAL_PROCESS
-    description: Cellular material produced from fixed carbon.
-  - node_id: carboxysome
-    label: carboxysome
-    node_type: ORGANELLE
-    description: Bacterial microcompartment that encapsulates RuBisCO and carbonic
-      anhydrase to concentrate CO2.
-    grounding: GO:0031470
-  - node_id: carbonic_anhydrase
-    label: carbonic anhydrase
-    node_type: GENE_OR_PROTEIN
-    description: Enzyme converting bicarbonate to CO2 inside the carboxysome to feed
-      RuBisCO.
-    grounding: InterPro:IPR001765
-  - node_id: bicarbonate
-    label: bicarbonate
+        snippet: genes for RuBisCO (cbb gene cluster)
+        notes: The authors report changes in cbb transcription under inorganic carbon
+          limitation. The curated sequence provides the subunit and locus assignment.
+    grounding: GO:0048492
+  - node_id: rubisco_carboxylase_activity
+    label: ribulose-bisphosphate carboxylase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Carboxylation and cleavage of ribulose bisphosphate yield two three-carbon
+      products.
+    grounding: GO:0016984
+  - node_id: ribulose_bisphosphate
+    label: D-ribulose 1,5-bisphosphate(4-)
     node_type: CHEMICAL
-    description: Dissolved inorganic carbon species imported and converted to CO2
-      for fixation.
-    grounding: CHEBI:17544
-  - node_id: dic_transporter
-    label: dissolved inorganic carbon transporter
-    node_type: GENE_OR_PROTEIN
-    description: CO2/HCO3- transporters that supply inorganic carbon to the carbon-concentrating
-      mechanism.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This functional node includes unrelated CO2 and bicarbonate transporter
-      families; the graph does not identify one transporter class or membrane complex.
-  - node_id: carbon_concentrating_mechanism
-    label: carbon-concentrating mechanism
-    node_type: BIOLOGICAL_PROCESS
-    description: System of DIC transporters and carboxysomes that elevates CO2 around
-      RuBisCO.
-  - node_id: inorganic_carbon_assimilation
-    label: inorganic carbon assimilation
-    node_type: BIOLOGICAL_PROCESS
-    description: Incorporation of inorganic carbon into cellular metabolites.
-  - node_id: hp_hb_cycle
-    label: 3-hydroxypropionate/4-hydroxybutyrate cycle
+    description: The five-carbon acceptor that the cycle regenerates.
+    grounding: CHEBI:57870
+  - node_id: three_phosphoglycerate
+    label: 3-phosphonato-D-glycerate(3-)
+    node_type: CHEMICAL
+    description: The three-carbon product of carboxylation.
+    grounding: CHEBI:58272
+  - node_id: calvin_benson_bassham_cycle
+    label: reductive pentose-phosphate cycle
     node_type: PATHWAY
-    description: Energy-efficient aerobic autotrophic CO2-fixation pathway.
+    description: Carbon fixation by the Calvin cycle requires energy, reducing equivalents
+      and regeneration of the acceptor.
+    grounding: GO:0019253
+  - node_id: growth_on_inorganic_carbon
+    label: autotrophic growth supported by inorganic oxidation
+    node_type: BIOLOGICAL_PROCESS
+    description: Chemical energy supports incorporation of inorganic carbon into living
+      cells.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The growth process specifies a carbon source and an energy source.
+      Neither alone defines this physiological mode.
+  - node_id: co2_fixation_pathway
+    label: carbon fixation
+    node_type: PATHWAY
+    description: Assimilation of inorganic carbon into organic compounds.
+    grounding: GO:0015977
+  - node_id: sulfur_compound_oxidation
+    label: respiratory oxidation of reduced sulfur compounds
+    node_type: BIOLOGICAL_PROCESS
+    description: In Thiobacillus, oxidizing sulfur compounds can provide electrons
+      for nitrate respiration.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The genome report covers several reduced sulfur substrates. GO:0019417
+      is specific to elemental sulfur.
+  - node_id: denitrification
+    label: denitrification pathway
+    node_type: PATHWAY
+    description: The alternative respiratory process in the Thiobacillus example.
+    grounding: GO:0019333
+  - node_id: inorganic_carbon_limitation
+    label: limited inorganic carbon supply
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Limited availability of inorganic carbon for ammonia-oxidizing cells.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This condition is defined in relation to cellular demand.
+  - node_id: maintenance_energy_demand
+    label: maintenance energy requirement
+    node_type: STATE
+    description: Energy devoted to maintaining cells independently of new growth.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The experiment estimated a physiological energy demand. This
+      is distinct from the amount of ATP in the cell.
+  - node_id: rubisco_transcription
+    label: Rubisco transcript abundance
+    node_type: STATE
+    description: Transcripts of the cbb cluster in the carbon limitation comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The measured RNA abundance is distinct from the activity of the
+      enzyme it encodes.
+  - node_id: reductive_glycine_pathway
+    label: reductive glycine pathway
+    node_type: PATHWAY
+    description: In strain G11, one carbon dioxide molecule is reduced to formate
+      and a second contributes to glycine formation.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0015977 covers multiple fixation pathways. GO:0030699 describes
+      only one of the enzymes involved in this route.
+  - node_id: formate
+    label: formate
+    node_type: CHEMICAL
+    description: A reduced one-carbon intermediate in the G11 pathway.
+    grounding: CHEBI:15740
+  - node_id: acetyl_coa
+    label: acetyl-CoA
+    node_type: CHEMICAL
+    description: A two-carbon acyl group is transferred to coenzyme A downstream of
+      glycine reduction.
+    grounding: CHEBI:15351
   edges:
   - subject: chemoautotrophic_trait
-    predicate: uses energy substrate
-    object: reduced_inorganic_compound
-    description: Chemoautotrophs derive energy from oxidizing reduced inorganic compounds.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.52.1.191
-      snippet: physiology ... of chemoautotrophic bacteria
-      notes: Review supports chemoautotrophic metabolism based on chemical energy
-        and CO2 fixation.
-  - subject: reduced_inorganic_compound
-    predicate: enables
-    object: respiratory_energy_conservation
-    description: Oxidation of chemical substrates supports energy conservation.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: free energy of a redox reaction
-      notes: Supports energy conservation from redox reactions in respiratory systems.
-    predicate_id: RO:0002327
-  - subject: respiratory_energy_conservation
-    predicate: has output
-    object: atp
-    description: Energy conservation produces ATP for biosynthesis.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2008.09.008
-      snippet: drives ATP synthesis
-      notes: Supports ATP synthesis from respiratory energy conservation.
-    predicate_id: RO:0002234
-  - subject: respiratory_energy_conservation
-    predicate: has output
-    object: nadph
-    description: Chemoautotrophic electron flow supplies reducing equivalents.
-    evidence:
-    - reference: DOI:10.1016/j.biortech.2021.125768
-      snippet: NADH, or ... NADPH
-      notes: Supports reduced redox cofactors in chemolithoautotrophic metabolism.
-    predicate_id: RO:0002234
-  - subject: carbon_dioxide
-    predicate: fixed by
-    object: calvin_benson_cycle
-    description: CO2 can be fixed through the Calvin-Benson cycle.
-    evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: Calvin-Benson reductive pentose phosphate cycle
-      notes: Supports Calvin-Benson as a microbial autotrophic CO2-fixation pathway.
-    predicate_id: METPO:2007404
-  - subject: rubisco
-    predicate: catalyzes
-    object: calvin_benson_cycle
-    description: RuBisCO catalyzes the carboxylation step of Calvin-Benson CO2 fixation.
-    evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: form I RuBisCO
-      notes: Supports RuBisCO as a Calvin-Benson cycle enzyme.
-    predicate_id: biolink:catalyzes
-  - subject: atp
-    predicate: enables
-    object: calvin_benson_cycle
-    description: ATP is required for chemoautotrophic CO2 fixation.
-    evidence:
-    - reference: DOI:10.1128/AEM.02473-10
-      snippet: energy required for autotrophic CO2 fixation
-      notes: Supports ATP/energy requirement for carbon fixation.
-    predicate_id: RO:0002327
-  - subject: nadph
-    predicate: enables
-    object: calvin_benson_cycle
-    description: Reducing equivalents support reductive CO2 fixation.
-    evidence:
-    - reference: DOI:10.1016/j.biortech.2021.125768
-      snippet: reduction of CO2
-      notes: Supports NAD(P)H-like reductant use in carbon fixation.
-    predicate_id: RO:0002327
-  - subject: calvin_benson_cycle
-    predicate: has output
-    object: cellular_biomass
-    description: Fixed carbon is incorporated into cellular biomass.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.52.1.191
-      snippet: physiology, ecology, and molecular biology
-      notes: Review scope supports chemoautotrophic bacterial growth from fixed carbon.
-    predicate_id: RO:0002234
-  - subject: carboxysome
-    predicate: encapsulates
-    object: rubisco
-    description: Carboxysomes encapsulate RuBisCO and carbonic anhydrase within a
-      protein shell.
-    evidence:
-    - reference: DOI:10.1128/AEM.01075-24
-      notes: Carboxysomes encapsulate RubisCO and carbonic anhydrase (CA) within a
-        protein shell.
-  - subject: carboxysome
-    predicate: encapsulates
-    object: carbonic_anhydrase
-    description: Carboxysomes encapsulate carbonic anhydrase alongside RuBisCO.
-    evidence:
-    - reference: DOI:10.1128/AEM.01075-24
-      notes: Carboxysomes encapsulate RubisCO and carbonic anhydrase (CA) within a
-        protein shell.
-  - subject: carbonic_anhydrase
-    predicate: produces
+    predicate: has carbon source
     object: carbon_dioxide
-    description: Carbonic anhydrase converts bicarbonate to CO2 inside the carboxysome
-      for RuBisCO.
+    description: Carbon dioxide can supply all the cellular carbon.
     evidence:
-    - reference: DOI:10.1128/AEM.01075-24
-      notes: Inside carboxysomes, CA converts HCO3- to CO2, which RubisCO then fixes.
-    predicate_id: METPO:2007800
-  - subject: carbonic_anhydrase
-    predicate: uses substrate
-    object: bicarbonate
-    description: Carbonic anhydrase uses bicarbonate as substrate to generate CO2.
+    - reference: DOI:10.1128/JB.185.23.6809-6814.2003
+      snippet: carbon for growth from CO(2)
+      notes: The authors describe this nutritional capacity alongside the ability
+        to assimilate fructose.
+    predicate_id: METPO:2007806
+  - subject: ammonia_oxidation
+    predicate: has input
+    object: ammonia
+    description: Bacterial ammonia oxidation draws on ammonia as its electron donor.
     evidence:
-    - reference: DOI:10.1128/AEM.01075-24
-      notes: Inside carboxysomes, CA converts HCO3- to CO2, which RubisCO then fixes.
-  - subject: dic_transporter
+    - reference: DOI:10.1128/jb.185.9.2759-2773.2003
+      snippet: catabolism of ammonia
+      notes: The genomic study identifies ammonia catabolism as the source of energy
+        in Nitrosomonas.
+    predicate_id: RO:0002233
+  - subject: ammonia_oxidation
+    predicate: has output
+    object: nitrite
+    description: Ammonia oxidation in cells yields nitrite.
+    evidence:
+    - reference: DOI:10.1128/jb.185.9.2759-2773.2003
+      snippet: oxidation of ammonia to nitrite
+      notes: The net conversion leaves the product of each individual catalytic step
+        unspecified.
+    predicate_id: RO:0002234
+  - subject: ammonia_oxidation
+    predicate: contributes to
+    object: inorganic_compound_oxidation
+    description: Ammonia oxidation supplies energy and reducing equivalents.
+    evidence:
+    - reference: DOI:10.1128/jb.185.9.2759-2773.2003
+      snippet: energy and reductant for growth
+      notes: This is the role assigned to the complete respiratory process in ATCC
+        19718.
+    predicate_id: RO:0002326
+  - subject: sulfur_compound_oxidation
+    predicate: contributes to
+    object: denitrification
+    description: Sulfur oxidation can supply electrons for denitrification.
+    evidence:
+    - reference: DOI:10.1128/JB.188.4.1473-1488.2006
+      snippet: couple denitrification to sulfur-compound oxidation
+      notes: The study describes this physiology for Thiobacillus denitrificans. Multiple
+        candidate sulfur systems are present.
+    predicate_id: RO:0002326
+  - subject: sulfur_compound_oxidation
+    predicate: contributes to
+    object: inorganic_compound_oxidation
+    description: Sulfur oxidation provides energy in the Thiobacillus example.
+    evidence:
+    - reference: DOI:10.1128/JB.00568-06
+      snippet: conserve energy from the oxidation of inorganic sulfur compounds
+      notes: The study compares aerobic and denitrifying conditions and reports thiosulfate
+        turnover in both.
+    predicate_id: RO:0002326
+  - subject: inorganic_carbon_limitation
+    predicate: associated with
+    object: maintenance_energy_demand
+    description: The estimated energy requirement for maintenance increased during
+      carbon limitation.
+    evidence:
+    - reference: DOI:10.1128/AEM.00294-16
+      snippet: cellular maintenance energy requirements
+      notes: The comparison is with ammonia-limited cultures. It does not identify
+        the molecular cause of the extra energy requirement.
+    predicate_id: biolink:associated_with
+  - subject: maintenance_energy_demand
+    predicate: associated with
+    object: growth_on_inorganic_carbon
+    description: Maintenance demand varied with the nutrient limiting growth.
+    evidence:
+    - reference: DOI:10.1128/AEM.00294-16
+      snippet: for NH3-limited cultures
+      notes: The estimate applies to steady-state growth in the reported comparison.
+    predicate_id: biolink:associated_with
+  - subject: inorganic_carbon_limitation
+    predicate: associated with
+    object: rubisco_transcription
+    description: Rubisco gene expression increased under carbon limitation.
+    evidence:
+    - reference: DOI:10.1128/AEM.00294-16
+      snippet: increased the expression
+      notes: The authors identify the cbb cluster among the affected genes. Transcript
+        abundance cannot quantify fixation.
+    predicate_id: biolink:associated_with
+  - subject: rubisco_transcription
+    predicate: associated with
+    object: rubisco
+    description: The measured transcripts include genes for Rubisco subunits.
+    evidence:
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: large and small subunits
+      notes: The operon study describes the roles of cbbL and cbbS. The example protein
+        and the measurement of transcription are from Nitrosomonas.
+    predicate_id: biolink:associated_with
+  - subject: rubisco
     predicate: enables
-    object: carbon_concentrating_mechanism
-    description: DIC (CO2/HCO3-) transporters supply substrate for the carbon-concentrating
-      mechanism.
+    object: rubisco_carboxylase_activity
+    description: The assembled Rubisco enzyme catalyzes carboxylation.
     evidence:
-    - reference: DOI:10.1128/AEM.01075-24
-      notes: CCMs consist of CO2 and HCO3- transporters and carboxysomes.
+    - reference: DOI:10.1186/1471-2180-10-229
+      snippet: RuBisCO catalyzes
+      notes: The enzyme catalyzes a single reaction in the cycle. The sequence example
+        represents one subunit.
     predicate_id: RO:0002327
-  - subject: carbon_concentrating_mechanism
-    predicate: enables
-    object: calvin_benson_cycle
-    description: The carbon-concentrating mechanism elevates CO2 around RuBisCO to
-      support Calvin-Benson fixation.
+  - subject: rubisco_carboxylase_activity
+    predicate: has input
+    object: carbon_dioxide
+    description: Carbon dioxide is incorporated into the reaction products.
     evidence:
-    - reference: DOI:10.1128/AEM.01075-24
-      notes: CCMs consisting of transporters and carboxysomes concentrate CO2 for
-        RubisCO-mediated fixation.
-    predicate_id: RO:0002327
-  - subject: calvin_benson_cycle
-    predicate: enables
-    object: inorganic_carbon_assimilation
-    description: The Calvin-Benson-Bassham cycle drives inorganic carbon assimilation
-      in chemolithoautotrophs.
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: CO2 to generate
+      notes: The Cupriavidus study describes the Rubisco reaction. It does not measure
+        carbon flux in the other species.
+    predicate_id: RO:0002233
+  - subject: rubisco_carboxylase_activity
+    predicate: has input
+    object: ribulose_bisphosphate
+    description: Ribulose bisphosphate accepts carbon dioxide.
     evidence:
-    - reference: DOI:10.1101/2024.08.01.606197
-      notes: The CBB cycle accounts for >99% of global autotrophy and is used in chemolithoautotrophs.
-    predicate_id: RO:0002327
-  - subject: carbon_dioxide
-    predicate: fixed by
-    object: hp_hb_cycle
-    description: The 3HP/4HB cycle is an energy-efficient aerobic CO2-fixation pathway
-      used by chemoautotrophs.
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: converting ribulose-1,5-diphosphate
+      notes: The article uses diphosphate terminology for the Calvin cycle acceptor.
+        The compound has phosphates at positions 1 and 5.
+    predicate_id: RO:0002233
+  - subject: rubisco_carboxylase_activity
+    predicate: has output
+    object: three_phosphoglycerate
+    description: Each carboxylation yields two molecules of 3-phosphoglycerate.
     evidence:
-    - reference: DOI:10.1038/s42003-024-06432-x
-      notes: Currently considered the most energy-efficient aerobic carbon fixation
-        pathway.
-    predicate_id: METPO:2007404
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: 2 molecules of 3-phosphoglyceric acid
+      notes: The node denotes the ionized form of the product. Water and protons are
+        omitted from this carbon accounting.
+    predicate_id: RO:0002234
+  - subject: rubisco_carboxylase_activity
+    predicate: part of
+    object: calvin_benson_bassham_cycle
+    description: Carboxylation incorporates new carbon into the Calvin cycle.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: In the CBB cycle, RuBisCO
+      notes: The reaction is one step of a multienzyme cycle.
+    predicate_id: biolink:part_of
+  - subject: calvin_benson_bassham_cycle
+    predicate: example of
+    object: co2_fixation_pathway
+    description: The Calvin cycle is one route for carbon dioxide fixation.
+    evidence:
+    - reference: DOI:10.1186/s12934-022-01962-7
+      snippet: CBB cycle for CO2 fixation
+      notes: The comparison in Cupriavidus demonstrates why the same pathway can be
+        associated with another inorganic energy source.
+    predicate_id: rdfs:subClassOf
+  - subject: reductive_glycine_pathway
+    predicate: example of
+    object: co2_fixation_pathway
+    description: A second form of chemoautotrophy uses the reductive glycine pathway.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-18906-7
+      snippet: assimilates CO2 via the reductive glycine pathway
+      notes: Independent lines of molecular and metabolic evidence support the G11
+        route. It does not require Rubisco for carbon entry.
+    predicate_id: rdfs:subClassOf
+  - subject: reductive_glycine_pathway
+    predicate: has input
+    object: carbon_dioxide
+    description: Inorganic carbon supplies carbon for glycine formation.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-18906-7
+      snippet: a second CO2
+      notes: One carbon enters through a formate intermediate. A second is added during
+        glycine formation.
+    predicate_id: RO:0002233
+  - subject: formate
+    predicate: participates in
+    object: reductive_glycine_pathway
+    description: Formate is an intermediate in the route to glycine.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-18906-7
+      snippet: first reduced to formate
+      notes: The pathway reduces carbon dioxide and uses the resulting one-carbon
+        unit in biosynthesis.
+    predicate_id: biolink:participates_in
+  - subject: reductive_glycine_pathway
+    predicate: has output
+    object: acetyl_coa
+    description: The pathway yields acetyl-CoA through an acetyl phosphate intermediate.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-18906-7
+      snippet: acetyl-P, and then to acetyl-CoA
+      notes: Subsequent metabolism can incorporate another carbon dioxide molecule
+        to give pyruvate.
+    predicate_id: RO:0002234
+  - subject: inorganic_compound_oxidation
+    predicate: contributes to
+    object: growth_on_inorganic_carbon
+    description: Inorganic oxidation meets the energy requirement for growth.
+    evidence:
+    - reference: DOI:10.1128/JB.185.23.6809-6814.2003
+      snippet: energy and reductant for growth
+      notes: This role is illustrated with ammonia. The electron donor does not have
+        to contribute biomass carbon.
+    predicate_id: RO:0002326
+  - subject: co2_fixation_pathway
+    predicate: contributes to
+    object: growth_on_inorganic_carbon
+    description: Carbon assimilation supplies biosynthetic carbon.
+    evidence:
+    - reference: DOI:10.1186/s12934-020-01494-y
+      snippet: synthesis of cellular building blocks
+      notes: Cupriavidus grew with carbon dioxide as the source of cell carbon. Growth
+        alone does not quantify pathway flux.
+    predicate_id: RO:0002326
+  - subject: growth_on_inorganic_carbon
+    predicate: confers
+    object: chemoautotrophic_trait
+    description: The combination supports chemoautotrophic growth.
+    evidence:
+    - reference: DOI:10.1128/jb.185.9.2759-2773.2003
+      snippet: obligate chemolithoautotroph
+      notes: The historical genome paper describes the mode. A later fructose study
+        showed that inorganic carbon is not obligatory for the species.
+    - reference: DOI:10.1128/JB.185.23.6809-6814.2003
+      snippet: derived from fructose
+      notes: Tracer incorporation demonstrated an alternative growth mode.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.869416+00:00'
   curator: seed_from_metpo
@@ -427,4 +562,12 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:Q82TG6 (120 -> 121 on rubisco).'
+  llm_assisted: true
+- timestamp: '2026-12-18T03:28:53Z'
+  curator: codex
+  action: TRACE_CHEMOAUTOTROPHIC_ENERGY_AND_ALTERNATIVE_FIXATION_PATHWAYS
+  changes: Describe ammonia and sulfur oxidation in separate bacteria. Connect the
+    response to carbon limitation to the measured transcripts and maintenance demand.
+    Compare Rubisco carboxylation with the reductive glycine pathway and refresh the
+    Nitrosomonas large chain.
   llm_assisted: true
