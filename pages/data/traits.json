@@ -194997,7 +194997,7 @@
     "identifier": "METPO:1000667",
     "label": "bacillus shaped",
     "definition": "A cell shape characterized by an elongated, rod cylindrical morphology with relatively parallel sides and rounded ends.",
-    "definition_source": "DOI:10.1146/annurev-cellbio-010521-010834",
+    "definition_source": "https://w3id.org/metpo/1000667",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -195014,255 +195014,247 @@
     "created_by": "Anthea Guo",
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-cellbio-010521-010834",
-        "snippet": "bacterial rod shape formation",
-        "notes": "Supports bacillus shape as a rod-like bacterial morphogenesis phenotype."
+        "reference": "https://w3id.org/metpo/1000667",
+        "snippet": "parallel sides and rounded ends",
+        "notes": "The definition matches the complete annotation in the June 2026 METPO release. The research report also gives this wording. The authoritative source here is the ontology annotation."
+      },
+      {
+        "reference": "DOI:10.1007/s10482-021-01590-y",
+        "snippet": "a cylinder and two hemispherical poles",
+        "notes": "The authors distinguish the cylindrical body from its rounded ends in Bacillus subtilis. The paper gives a mechanical interpretation of the ends."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1423",
         "taxon_label": "Bacillus subtilis",
-        "note": "The namesake bacillus (straight rod); model Gram-positive rod-shaped bacterium.",
-        "reference": "PMID:9384377"
+        "reference": "DOI:10.1007/s10482-021-01590-y",
+        "note": "The study distinguishes the cylindrical region of a vegetative cell from its two hemispherical poles. The rounded ends occur in intact cells."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "bacillus_shaped_rod_elongation",
-        "title": "Bacillus-shape rod elongation mechanism",
-        "description": "Evidence-backed causal sketch linking bacillus morphology to MreB-organized Rod complexes, lateral peptidoglycan insertion, and FtsZ-coupled division.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "graph_id": "bacillus_shape_cylinder_and_poles",
+        "title": "How a rod acquires a cylindrical body and rounded ends",
+        "description": "In Bacillus subtilis, oriented wall growth helps maintain the cylindrical body. A separate physical model attributes the rounding of the ends to pressure inside the cell.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The wall-growth and pole studies address different parts of the cell. Their findings support a species-level comparison. The pressure model does not require MreB to determine pole shape. The class describes an outline and makes no assignment to a genus.",
         "nodes": [
           {
             "node_id": "bacillus_shaped_trait",
             "label": "bacillus shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000667",
-            "description": "Elongated cylindrical rod-like bacterial morphology."
+            "description": "A cell shape characterized by an elongated, rod cylindrical morphology with relatively parallel sides and rounded ends.",
+            "grounding": "METPO:1000667"
           },
           {
-            "node_id": "mreB",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
+            "node_id": "cell_shape_trait",
+            "label": "cell shape",
+            "node_type": "TRAIT",
+            "description": "A phenotype that describes the characteristic three-dimensional morphological form of a microbial cell, determined by cell wall structure, cytoskeletal elements, and environmental factors.",
+            "grounding": "METPO:1000666"
+          },
+          {
+            "node_id": "mreb",
             "label": "MreB",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Actin-like protein involved in rod-shape maintenance."
+            "description": "An actin-like protein whose filaments associate with the membrane and help organize growth of the cell wall.",
+            "gene_symbols": [
+              "mreB"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q01465",
+                "protein_label": "Cell shape-determining protein MreB",
+                "gene_symbol": "mreB",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001570",
+                "entry_version": 149,
+                "sequence_version": 3,
+                "retrieved_on": "2026-12-17",
+                "role": "MreB filaments help orient the machinery that extends the cylindrical wall.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.7554/eLife.57179",
+                    "snippet": "MreB patches rotate perpendicularly",
+                    "notes": "The captions for the first two videos of Figure 4 describe motion across the long axis in a derivative of strain 168. The reference accession identifies native MreB in 168. The geometry study also uses a separate PY79 background."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR004753"
           },
           {
-            "node_id": "rod_complex",
+            "node_id": "rod_filament_orientation",
+            "label": "preferential alignment of MreB around the cell",
+            "node_type": "STATE",
+            "description": "Filament trajectories tend to run around a cylindrical cell. Individual tracks vary in angle and direction.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "Rod complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "MreB-associated cell-wall elongation machinery."
+            "grounding_notes": "The distribution of filament orientations relative to the long axis is more specific than filament organization or protein localization."
           },
           {
-            "node_id": "peptidoglycan_synthesis",
-            "label": "peptidoglycan synthesis",
+            "node_id": "rod_directed_insertion",
+            "label": "circumferential insertion of peptidoglycan",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cell-wall synthesis and remodeling.",
-            "grounding": "GO:0009252"
-          },
-          {
-            "node_id": "lateral_cell_wall_elongation",
-            "label": "lateral cell-wall elongation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Sidewall growth that lengthens rod-shaped cells."
-          },
-          {
-            "node_id": "ftsZ",
-            "label": "FtsZ",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Division-ring protein coordinating septal growth.",
-            "grounding": "InterPro:IPR000158"
-          },
-          {
-            "node_id": "peptidoglycan_cell_wall",
-            "label": "peptidoglycan cell wall",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Peptidoglycan sacculus that protects against osmotic lysis and determines cell shape."
-          },
-          {
-            "node_id": "rodA_pbp2_synthase",
+            "description": "Enzyme complexes insert new wall material in a pattern that tends to run around the cell circumference.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "RodA-PBP2 synthase (Rod complex)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Essential elongasome peptidoglycan synthase responsible for bacterial elongation."
+            "grounding_notes": "GO:0009252 denotes peptidoglycan synthesis in general. The direction of insertion distinguishes this spatial pattern of growth."
           },
           {
-            "node_id": "bacterial_elongation",
-            "label": "bacterial cell elongation",
+            "node_id": "rod_sidewall_geometry",
+            "label": "cylindrical",
+            "node_type": "QUALITY",
+            "description": "The body of the cell has an approximately constant round cross section over the cylindrical region between the poles.",
+            "grounding": "PATO:0001873"
+          },
+          {
+            "node_id": "rod_internal_pressure",
+            "label": "pressure",
+            "node_type": "QUALITY",
+            "description": "The pressure inside an intact bacterial cell acting on its wall.",
+            "grounding": "PATO:0001025"
+          },
+          {
+            "node_id": "rod_polar_rounding",
+            "label": "rounding of the cell ends",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Lengthwise growth of the rod-shaped cell driven by elongasome synthesis."
-          },
-          {
-            "node_id": "circumferential_glycan_insertion",
-            "label": "circumferential glycan strand insertion",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Elongasome-mediated insertion of long glycan strands as barrel-hoop-like reinforcing structures."
-          },
-          {
-            "node_id": "moenomycin",
-            "label": "moenomycin",
-            "node_type": "CHEMICAL",
-            "description": "Antibiotic that inhibits class A penicillin-binding proteins (PG glycosyltransferases).",
-            "grounding": "CHEBI:28908"
-          },
-          {
-            "node_id": "class_a_pbps",
+            "description": "Deformation of the polar wall can give it a hemispherical contour.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "class A penicillin-binding proteins",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Class A PBPs (aPBPs), a family of peptidoglycan synthases."
+            "grounding_notes": "GO:0000902 describes cell morphogenesis broadly. This observation concerns deformation at the poles."
           },
           {
-            "node_id": "rodZ",
-            "label": "RodZ",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane protein broadly implicated in rod-shape maintenance.",
-            "grounding": "InterPro:IPR023690"
-          },
-          {
-            "node_id": "spherical_morphology",
-            "label": "spherical cell morphology",
-            "node_type": "TRAIT",
-            "description": "Coccus-like spherical cell shape, the phenotype arising from loss of rod-shape determinants."
+            "node_id": "rod_hemispherical_poles",
+            "label": "hemispherical poles",
+            "node_type": "QUALITY",
+            "description": "The two poles of the rod have rounded contours.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0001499 describes a sphere. Here only the ends of an elongated body approximate hemispheres."
           }
         ],
         "edges": [
           {
-            "subject": "mreB",
-            "predicate": "interacts with",
-            "object": "rod_complex",
-            "description": "MreB filaments interact with the Rod complex that elongates the cell wall.",
+            "subject": "bacillus_shaped_trait",
+            "predicate": "is a",
+            "object": "cell_shape_trait",
+            "description": "The release places this form directly under cell shape.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-010521-010834",
-                "snippet": "MreB filaments interact with Rod complexes",
-                "notes": "Supports MreB-Rod complex interaction in rod-shape regulation."
+                "reference": "https://w3id.org/metpo/1000666",
+                "snippet": "three-dimensional morphological form",
+                "notes": "METPO defines the parent in terms of the form of one cell. The release assigns both broad and more specific geometric descriptions directly to cell shape."
               }
             ],
-            "predicate_id": "biolink:interacts_with"
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "rod_complex",
-            "predicate": "directs",
-            "object": "peptidoglycan_synthesis",
-            "description": "Rod complexes direct sidewall peptidoglycan synthesis.",
+            "subject": "mreb",
+            "predicate": "contributes to",
+            "object": "rod_filament_orientation",
+            "description": "Membrane-associated MreB forms filaments that tend to align around the rod.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-010521-010834",
-                "snippet": "Rod complexes drive cell wall insertion",
-                "notes": "Supports Rod complex contribution to wall insertion."
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "circumferentially oriented",
+                "notes": "The tracking analysis for Figure 1B distinguishes MreB from its paralog Mbl and shows a spread of angles."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "peptidoglycan_synthesis",
+            "subject": "rod_filament_orientation",
+            "predicate": "contributes to",
+            "object": "rod_directed_insertion",
+            "description": "Oriented filaments help direct the movement of wall synthesis complexes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.1203285",
+                "snippet": "moved circumferentially around the cell",
+                "notes": "The particle tracks show motion of both MreB and the elongation machinery. Nearby complexes can move in opposite directions."
+              },
+              {
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "orientation constrains the spatial activity",
+                "notes": "The interpretation is that the orientation of MreB constrains the direction of wall insertion. This leaves the force driving motion open."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rod_directed_insertion",
+            "predicate": "contributes to",
+            "object": "rod_sidewall_geometry",
+            "description": "The pattern of new wall material helps maintain a cylindrical sidewall as the cell grows.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.1203285",
+                "snippet": "radial hoops of new peptidoglycan",
+                "notes": "The authors infer the orientation of the deposited material from motion of the synthesis machinery."
+              },
+              {
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "to reinforce rod shape",
+                "notes": "The later analysis connects orientation to the persistence of rod geometry. The detailed feedback mechanism is a model."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rod_internal_pressure",
+            "predicate": "contributes to",
+            "object": "rod_polar_rounding",
+            "description": "Pressure can deform the wall at the poles.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s10482-021-01590-y",
+                "snippet": "internal pressure was responsible",
+                "notes": "The authors report flat ends on isolated cell walls and pressure-dependent deformation of septa. These observations motivate their model."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rod_polar_rounding",
             "predicate": "has output",
-            "object": "lateral_cell_wall_elongation",
-            "description": "Directed peptidoglycan synthesis supports cylindrical elongation.",
+            "object": "rod_hemispherical_poles",
+            "description": "Rounding can give the polar wall a hemispherical shape.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro2677",
-                "snippet": "peptidoglycan synthesis to bacterial growth and morphology",
-                "notes": "Supports regulated peptidoglycan synthesis as a determinant of bacterial morphology."
+                "reference": "DOI:10.1007/s10482-021-01590-y",
+                "snippet": "transform septa into hemispherical shape",
+                "notes": "The deformation of septa provides a comparison for the proposed origin of a rounded pole."
               }
             ],
             "predicate_id": "RO:0002234"
           },
           {
-            "subject": "lateral_cell_wall_elongation",
-            "predicate": "regulates",
+            "subject": "rod_hemispherical_poles",
+            "predicate": "contributes to",
             "object": "bacillus_shaped_trait",
-            "description": "Lateral wall elongation maintains bacillus-like rod morphology.",
+            "description": "Rounded ends distinguish this outline from a rod with flat ends.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.tim.2011.11.004",
-                "snippet": "restores its rod shape",
-                "notes": "Supports MreB-associated cell-wall synthesis as important for rod shape restoration and maintenance."
+                "reference": "DOI:10.1007/s10482-021-01590-y",
+                "snippet": "shaping the hemispherical poles",
+                "notes": "The authors describe the intact pole geometry and address how it arises."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "ftsZ",
-            "predicate": "coordinates with",
-            "object": "peptidoglycan_synthesis",
-            "description": "FtsZ coordinates division-associated peptidoglycan synthesis with rod-cell growth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro1205",
-                "snippet": "FtsZ collaborates with penicillin binding proteins",
-                "notes": "Supports FtsZ-PBP collaboration in bacterial cell-shape generation."
-              }
-            ]
-          },
-          {
-            "subject": "peptidoglycan_cell_wall",
-            "predicate": "determines",
+            "subject": "rod_sidewall_geometry",
+            "predicate": "contributes to",
             "object": "bacillus_shaped_trait",
-            "description": "The peptidoglycan cell wall protects against osmotic lysis and determines cell shape.",
+            "description": "A cylindrical region gives the elongated body its nearly parallel sides.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "PG protects bacteria against osmotic lysis and determines cell shape."
-              }
-            ]
-          },
-          {
-            "subject": "rodA_pbp2_synthase",
-            "predicate": "required for",
-            "object": "bacterial_elongation",
-            "description": "RodA-PBP2 is the essential synthase responsible for bacterial elongation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "RodA-PBP2 is an essential synthase responsible for bacterial elongation."
-              }
-            ]
-          },
-          {
-            "subject": "circumferential_glycan_insertion",
-            "predicate": "gives rise to",
-            "object": "bacillus_shaped_trait",
-            "description": "Elongasome inserts long glycan strands as barrel-hoop reinforcement, giving rise to a rod-shaped cell.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-49785-x",
-                "notes": "Inserts long glycan strands acting as barrel-hoop-like reinforcing structures, thereby giving rise to a rod-shaped cell."
-              }
-            ]
-          },
-          {
-            "subject": "moenomycin",
-            "predicate": "inhibits",
-            "object": "class_a_pbps",
-            "description": "Moenomycin inhibits class A penicillin-binding proteins, a family of PG synthases.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-41082-3",
-                "notes": "Moenomycin inhibits a family of PG synthases known as Class-A penicillin-binding proteins."
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "rod shape is externally imposed",
+                "notes": "The geometrical comparison examines the cylindrical body. The separate study of the poles supplies evidence for the ends."
               }
             ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "rodZ",
-            "predicate": "causally upstream of, negative effect",
-            "object": "spherical_morphology",
-            "description": "Loss of RodZ causes cells to become spherical, indicating RodZ maintains rod shape.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2024.1400434",
-                "notes": " delta-rodZ cells were spherical (WT cells are rod-shaped); RodZ broadly implicated in rod maintenance."
-              }
-            ]
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -195406,6 +195398,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope bacillus_shaped_rod_elongation=NONMECHANISTIC with scope_notes; marked 4 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (mreB, rod_complex, rodA_pbp2_synthase, class_a_pbps).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T12:53:39Z",
+        "curator": "codex",
+        "action": "SEPARATE_ROUNDED_POLES_FROM_CYLINDRICAL_WALL_GROWTH",
+        "changes": "Use a direct comparison of intact cells, isolated walls and septa for the pressure model of polar rounding. Connect the cylindrical body to MreB orientation and lateral wall growth. Keep the two mechanisms separate and assign the protein example to the sidewall.",
         "llm_assisted": true
       }
     ]
@@ -195798,7 +195797,7 @@
   {
     "identifier": "METPO:1000687",
     "label": "branched shaped",
-    "definition": "A cell shape in which an organism forms lateral branches from filamentous or hyphal cells.",
+    "definition": "A cell shape in which one or more lateral extensions grow from the side of a filament or hypha.",
     "definition_source": "DOI:10.1016/j.mib.2012.10.012",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
@@ -195820,267 +195819,235 @@
     ],
     "evidence": [
       {
+        "reference": "https://w3id.org/metpo/1000687",
+        "snippet": "branched shaped",
+        "notes": "The METPO annotation identifies this class. The definition is a curatorial description of the form documented in the literature."
+      },
+      {
         "reference": "DOI:10.1016/j.mib.2012.10.012",
-        "snippet": "Streptomyces grow by tip extension and through the initiation of new branches",
-        "notes": "Supports branched morphology as a Streptomyces hyphal growth phenotype."
+        "snippet": "initiation of new branches",
+        "notes": "The review describes the formation of branches during growth in Streptomyces. The lateral position is visible in the time series described in the primary article."
+      },
+      {
+        "reference": "DOI:10.1371/journal.pcbi.1002423",
+        "snippet": "lateral wall",
+        "notes": "The authors traced the origin of a new focus on the flank of a pre-existing hypha."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:1681",
-        "taxon_label": "Bifidobacterium bifidum",
-        "note": "Y-shaped / branched (bifid) cell morphology; model gut commensal actinobacterium.",
-        "reference": "PMID:20805404"
+        "taxon_id": "NCBITaxon:100226",
+        "taxon_label": "Streptomyces coelicolor A3(2)",
+        "reference": "DOI:10.1371/journal.pcbi.1002423",
+        "note": "In the time series of Streptomyces coelicolor A3(2) hyphae, a new tip grows out from the side of an extending filament. The imaging strain K112 carries the DivIVA reporter."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "branched_shaped_streptomyces_branching",
-        "title": "Branched-shape Streptomyces branch-site mechanism",
-        "description": "Evidence-backed causal sketch linking branched morphology to DivIVA foci, branch-site selection, polarisome behavior, local peptidoglycan assembly, and lateral branch outgrowth.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "graph_id": "branched_shaped_lateral_tip",
+        "title": "How a new tip emerges from the side of a filament",
+        "description": "In Streptomyces coelicolor a DivIVA cluster can separate from the assembly at an advancing tip. A smaller focus remains behind and can mark a site of new wall growth. A branch then extends along a new axis.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The authors traced 42 of 52 new branches to splitting of the focus at a growing tip. This fraction concerns the origin of branches. It does not estimate how many foci become branches. A proposed threshold for focus size remains a model assumption.",
         "nodes": [
           {
             "node_id": "branched_shaped_trait",
             "label": "branched shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000687",
-            "description": "Filamentous bacterial morphology with lateral branches."
+            "description": "A cell shape in which one or more lateral extensions grow from the side of a filament or hypha.",
+            "grounding": "METPO:1000687"
           },
           {
-            "node_id": "divIVA_foci",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "DivIVA foci",
+            "node_id": "cell_shape_trait",
+            "label": "cell shape",
+            "node_type": "TRAIT",
+            "description": "A phenotype that describes the characteristic three-dimensional morphological form of a microbial cell, determined by cell wall structure, cytoskeletal elements, and environmental factors.",
+            "grounding": "METPO:1000666"
+          },
+          {
+            "node_id": "actino_diviva",
+            "label": "DivIVA",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "DivIVA assemblies marking future Streptomyces branch sites."
+            "description": "A polarity protein that helps organize growth at the tips of actinobacterial filaments.",
+            "gene_symbols": [
+              "divIVA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q9S2X4",
+                "protein_label": "Cell wall synthesis protein Wag31",
+                "gene_symbol": "divIVA",
+                "taxon_id": "NCBITaxon:100226",
+                "taxon_label": "Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000001973",
+                "entry_version": 111,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "DivIVA helps organize local wall growth at the extending end of a filament and at emerging branches.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41467-025-58093-x",
+                    "snippet": "divIVA (SCO2077)",
+                    "notes": "The article names the gene at SCO2077. The unreviewed UniProt entry calls the product Wag31 and gives the ordered locus without a gene symbol. The accession identifies the native reference protein."
+                  },
+                  {
+                    "reference": "DOI:10.1046/j.1365-2958.2003.03660.x",
+                    "snippet": "Streptomyces coelicolor homologue",
+                    "notes": "The functional study identifies the DivIVA homologue in this organism. A fluorescent reporter located the protein near sites of wall assembly."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR007793"
           },
           {
-            "node_id": "branch_site_selection",
-            "label": "branch-site selection",
+            "node_id": "actino_tip_focus_split",
+            "label": "separation of a smaller DivIVA focus at the tip",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Selection of a new site for lateral branch outgrowth."
-          },
-          {
-            "node_id": "polarisome_behavior",
-            "label": "polarisome behavior",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Dynamics of the polar growth machinery that controls branch growth."
-          },
-          {
-            "node_id": "local_cell_wall_assembly",
-            "label": "local cell-wall assembly",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Peptidoglycan assembly at a new growth zone."
-          },
-          {
-            "node_id": "lateral_branch_outgrowth",
-            "label": "lateral branch outgrowth",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Emergence and extension of a new hyphal branch."
-          },
-          {
-            "node_id": "polarisome_splitting",
-            "label": "DivIVA polarisome splitting",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Splitting of polarisomes at growing tips generating daughter polarisomes."
-          },
-          {
-            "node_id": "divIVA_scy_filp_polarisome",
+            "description": "A cluster separates from the DivIVA assembly at an extending tip.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "DivIVA/Scy/FilP polarisome",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Apical polarisome complex of DivIVA with Scy and FilP."
+            "grounding_notes": "GO:0030010 concerns polarity establishment. This event concerns the origin of a particular protein cluster before outgrowth."
           },
           {
-            "node_id": "pg_enzyme_localization",
-            "label": "localization of peptidoglycan synthases and hydrolases to the apex",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Recruitment of cell-wall synthesis enzymes to the growing pole."
-          },
-          {
-            "node_id": "afsk_divIVA_phosphorylation",
-            "label": "AfsK-mediated DivIVA phosphorylation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "AfsK kinase phosphorylation of DivIVA driving new polarisome formation."
-          },
-          {
-            "node_id": "multiple_polarisomes_hyperbranching",
-            "label": "multiple new polarisomes and hyperbranching",
+            "node_id": "actino_side_focus",
+            "label": "lateral concentration of DivIVA",
             "node_type": "STATE",
-            "description": "Formation of extra polarisomes producing a hyperbranching phenotype."
+            "description": "DivIVA remains concentrated in a small region of the lateral membrane as the original tip moves on.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A prospective site with a DivIVA focus can precede visible growth. GO:0030427 describes a site of polarized growth."
           },
           {
-            "node_id": "sppa_divIVA_dephosphorylation",
-            "label": "SppA dephosphorylation of DivIVA",
+            "node_id": "actino_branch_site",
+            "label": "establishment of cell polarity",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "SppA phosphatase reversal of DivIVA phosphorylation opposing hyperbranching."
+            "description": "A new region of the sidewall acquires a direction of growth distinct from the original axis.",
+            "grounding": "GO:0030010"
           },
           {
-            "node_id": "cell_wall_stress",
-            "label": "cell-wall stress (bacitracin/vancomycin)",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Antibiotic-induced cell-wall stress signaling."
-          },
-          {
-            "node_id": "stlp_membrane_microdomains",
-            "label": "StlP membrane microdomain formation",
+            "node_id": "actino_side_extension",
+            "label": "lateral branch extension",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Stomatin-like protein StlP organizing membrane microdomains governing polar growth."
+            "description": "A new growing tip emerges from the side of the filament and extends along a second axis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0009932 covers tip growth at any cell end. Here the new tip develops on the side of an existing hypha. GO:0030448 specifies growth of fungi."
           },
           {
-            "node_id": "proper_polar_growth_branch_spacing",
-            "label": "proper polar growth and normal branch spacing",
-            "node_type": "STATE",
-            "description": "Regulated polar growth yielding normal tip-to-branch distance."
+            "node_id": "actino_branched_outline",
+            "label": "branched",
+            "node_type": "QUALITY",
+            "description": "The outline has a side extension in addition to the original axis.",
+            "grounding": "PATO:0000402"
           }
         ],
         "edges": [
           {
-            "subject": "divIVA_foci",
-            "predicate": "marks",
-            "object": "branch_site_selection",
-            "description": "DivIVA foci mark sites where lateral branches will emerge.",
+            "subject": "branched_shaped_trait",
+            "predicate": "is a",
+            "object": "cell_shape_trait",
+            "description": "METPO places this form directly under cell shape.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.pgen.1002423",
-                "snippet": "mark sites of future branch outgrowth",
-                "notes": "Supports DivIVA foci as branch-site markers."
-              }
-            ]
-          },
-          {
-            "subject": "branch_site_selection",
-            "predicate": "controls",
-            "object": "polarisome_behavior",
-            "description": "Branch-site selection controls where new polar growth machinery is established.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.mib.2012.10.012",
-                "snippet": "principal mechanism of branch site selection",
-                "notes": "Supports branch-site selection as a regulated mechanism."
+                "reference": "https://w3id.org/metpo/1000666",
+                "snippet": "three-dimensional morphological form",
+                "notes": "The June 2026 release defines the parent and gives the subclass relation. The child has a label and related synonym data."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "polarisome_behavior",
-            "predicate": "directs",
-            "object": "local_cell_wall_assembly",
-            "description": "Polarisome behavior directs local wall assembly at the branch site.",
+            "subject": "actino_diviva",
+            "predicate": "participates in",
+            "object": "actino_tip_focus_split",
+            "description": "The cluster that separates contains DivIVA.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.mib.2012.10.012",
-                "snippet": "modulate polar growth and hyphal branching",
-                "notes": "Supports polarisome modulation of polar growth and branching."
+                "reference": "DOI:10.1371/journal.pcbi.1002423",
+                "snippet": "new DivIVA foci break off",
+                "notes": "The reporter study traced 42 of 52 nascent branches back to splitting at an extending tip. Dim foci could escape detection."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "local_cell_wall_assembly",
-            "predicate": "regulates",
-            "object": "lateral_branch_outgrowth",
-            "description": "Local wall assembly drives emergence of the lateral branch.",
+            "subject": "actino_tip_focus_split",
+            "predicate": "has output",
+            "object": "actino_side_focus",
+            "description": "The smaller focus remains behind as the tip advances.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.mib.2012.10.012",
-                "snippet": "apical growth requires the localization of the machinery",
-                "notes": "Supports localized wall-building machinery as needed for apical branch outgrowth."
+                "reference": "DOI:10.1371/journal.pcbi.1002423",
+                "snippet": "remains fixed in place",
+                "notes": "The time series follows the position and increasing intensity of a focus before visible outgrowth."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "RO:0002234"
           },
           {
-            "subject": "lateral_branch_outgrowth",
-            "predicate": "manifests as",
-            "object": "branched_shaped_trait",
-            "description": "Lateral branch outgrowth manifests the branched-shape phenotype.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.mib.2012.10.012",
-                "snippet": "initiation of new branches",
-                "notes": "Supports branched morphology as a Streptomyces growth phenotype."
-              }
-            ],
-            "predicate_id": "METPO:2007400"
-          },
-          {
-            "subject": "polarisome_splitting",
-            "predicate": "causes",
-            "object": "lateral_branch_outgrowth",
-            "description": "Polarisome splitting at growing tips generates daughter polarisomes that coordinate new lateral branch emergence.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsml/uqad020",
-                "notes": "Splitting of polarisomes at growing tips generates daughter polarisomes that coordinate emergence of new lateral branches upon reaching a critical size."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "divIVA_scy_filp_polarisome",
-            "predicate": "localizes",
-            "object": "pg_enzyme_localization",
-            "description": "The DivIVA/Scy/FilP polarisome localizes peptidoglycan synthases and hydrolases to the apex.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.01492-24",
-                "notes": "The polarisome composed of DivIVA with Scy and FilP localizes cell-wall enzymes to one pole, linking polarity establishment to branching."
-              }
-            ]
-          },
-          {
-            "subject": "afsk_divIVA_phosphorylation",
-            "predicate": "stimulates",
-            "object": "multiple_polarisomes_hyperbranching",
-            "description": "AfsK-mediated DivIVA phosphorylation disassembles the apical polarisome and stimulates multiple new polarisomes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsml/uqad020",
-                "notes": "Constitutive AfsK activity/high DivIVA phosphorylation disassembles the apical polarisome and stimulates multiple new polarisomes, producing a hyperbranching phenotype."
-              }
-            ]
-          },
-          {
-            "subject": "sppa_divIVA_dephosphorylation",
-            "predicate": "opposes",
-            "object": "multiple_polarisomes_hyperbranching",
-            "description": "SppA dephosphorylation of DivIVA opposes AfsK-driven hyperbranching, defining a reversible branching-control circuit.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsml/uqad020",
-                "notes": "AfsK phosphorylates DivIVA in response to bacitracin/vancomycin stress, while SppA dephosphorylates DivIVA, defining a reversible branching-control circuit."
-              }
-            ]
-          },
-          {
-            "subject": "cell_wall_stress",
-            "predicate": "activates",
-            "object": "afsk_divIVA_phosphorylation",
-            "description": "Cell-wall stress activates AfsK-dependent DivIVA phosphorylation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsml/uqad020",
-                "notes": "AfsK phosphorylates DivIVA in response to cell-wall stress (e.g., bacitracin, vancomycin)."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "stlp_membrane_microdomains",
+            "subject": "actino_side_focus",
             "predicate": "contributes to",
-            "object": "proper_polar_growth_branch_spacing",
-            "description": "StlP membrane microdomain formation contributes to proper polar growth and normal branch spacing.",
+            "object": "actino_branch_site",
+            "description": "The focus can help establish a new region of wall growth.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-025-58093-x",
-                "notes": "Loss of StlP leads to branching of filaments; constitutive stlP expression notably reduces lateral branching and increases tip-to-branch distance."
+                "reference": "DOI:10.1128/JB.00839-08",
+                "snippet": "new zones of cell wall assembly",
+                "notes": "The authors combine the timing of DivIVA localization with evidence that new assembly sites can form at DivIVA foci. They do not establish that all foci become branches."
               }
             ],
             "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "actino_branch_site",
+            "predicate": "contributes to",
+            "object": "actino_side_extension",
+            "description": "A branch extends from the new growth site.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00839-08",
+                "snippet": "where lateral branches will emerge",
+                "notes": "The imaging report places DivIVA at prospective sites. The later time series follows a new tip at one such site."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1002423",
+                "snippet": "a new branch is formed",
+                "notes": "Figure 1 describes the branch emerging from the position of the focus."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "actino_side_extension",
+            "predicate": "has output",
+            "object": "actino_branched_outline",
+            "description": "The parent filament and its new extension form a forked outline.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.mib.2012.10.012",
+                "snippet": "grow by tip extension",
+                "notes": "The review distinguishes extension of an existing tip from the addition of a branch."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1002423",
+                "snippet": "the original branch",
+                "notes": "The old and new tips both continue to extend in the Figure 1 example."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "actino_branched_outline",
+            "predicate": "confers",
+            "object": "branched_shaped_trait",
+            "description": "A lateral extension from the original filament gives the cell its branched form.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1046/j.1365-2958.2003.03660.x",
+                "snippet": "hyphal tips and lateral branches",
+                "notes": "The localization study distinguishes the lateral extensions from the original ends of the filament."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -196147,6 +196114,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope branched_shaped_streptomyces_branching=NONMECHANISTIC with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (divIVA_foci, divIVA_scy_filp_polarisome).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T12:53:39Z",
+        "curator": "codex",
+        "action": "TRACE_THE_ORIGIN_OF_A_LATERAL_BRANCH",
+        "changes": "Correct the PLOS journal identifier. Distinguish a protein cluster at a prospective site from a new growth axis. Keep the denominator of the published count explicit. Check the DivIVA family, reference locus and strain background.",
         "llm_assisted": true
       }
     ]
@@ -198881,7 +198855,7 @@
     "identifier": "METPO:1000666",
     "label": "cell shape",
     "definition": "A phenotype that describes the characteristic three-dimensional morphological form of a microbial cell, determined by cell wall structure, cytoskeletal elements, and environmental factors.",
-    "definition_source": "DOI:10.1038/nrmicro1205",
+    "definition_source": "https://w3id.org/metpo/1000666",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -198903,282 +198877,197 @@
     "created_by": "Luke Wang",
     "evidence": [
       {
-        "reference": "DOI:10.1038/nrmicro1205",
-        "snippet": "primary role in maintaining cell shape",
-        "notes": "Supports bacterial cell shape as determined by cell wall and cytoskeletal elements."
+        "reference": "https://w3id.org/metpo/1000666",
+        "snippet": "three-dimensional morphological form",
+        "notes": "METPO defines the parent in terms of the form of one cell. The release assigns both broad and more specific geometric descriptions directly to cell shape."
+      },
+      {
+        "reference": "DOI:10.7554/eLife.32471",
+        "snippet": "shape of Bacillus subtilis",
+        "notes": "The authors compare round and rod-shaped cells within one species. METPO defines the more general quality."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:562",
-        "taxon_label": "Escherichia coli",
-        "reference": "DOI:10.1038/nrmicro1205",
-        "note": "Escherichia coli is a source-backed model in which cell-wall and cytoskeletal systems maintain a rod-shaped cellular form; this scopes the example to one branch of the broad shape class."
+        "taxon_id": "NCBITaxon:1423",
+        "taxon_label": "Bacillus subtilis",
+        "reference": "DOI:10.7554/eLife.32471",
+        "note": "The authors followed changes between round and rod-shaped cells within this species. Their observations connect cell geometry to the orientation of MreB motion."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "cell_shape_peptidoglycan_cytoskeleton",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "Cell shape is an upper morphology descriptor spanning distinct rods, cocci, curved cells, and other forms. The graph is retained as contextual background on alternative determinants, not as one mechanism inherited by every child shape.",
-        "title": "Bacterial cell-shape morphogenesis mechanism",
-        "description": "Evidence-backed causal sketch linking cell shape to peptidoglycan synthesis, PBPs, MreB, FtsZ, crescentin, and localized wall growth.",
+        "graph_id": "cell_shape_geometry_and_filament_alignment",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The cycle represents proposed feedback. Recovery of orientation under confinement supports an effect of cell shape on the filaments. The reciprocal effect on wall geometry draws on tracking and the growth model. This example does not impose a bacterial cell wall or a rod shape on the general class.",
+        "title": "Cell geometry and the direction of wall growth",
+        "description": "In Bacillus subtilis, shape influences how MreB filaments align. The filaments help orient wall synthesis, which can reinforce the cylindrical form. A local rod-like region can expand as a cell grows.",
         "nodes": [
           {
             "node_id": "cell_shape_trait",
             "label": "cell shape",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000666",
-            "description": "Characteristic three-dimensional microbial cell morphology."
+            "description": "A phenotype that describes the characteristic three-dimensional morphological form of a microbial cell, determined by cell wall structure, cytoskeletal elements, and environmental factors.",
+            "grounding": "METPO:1000666"
           },
           {
-            "node_id": "peptidoglycan_cell_wall",
-            "label": "peptidoglycan cell wall",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "grounding": "GO:0009274",
-            "description": "Cell-wall polymer network maintaining bacterial shape."
-          },
-          {
-            "node_id": "peptidoglycan_synthesis",
-            "label": "peptidoglycan synthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Biosynthesis and remodeling of the bacterial cell wall.",
-            "grounding": "GO:0009252"
-          },
-          {
-            "node_id": "penicillin_binding_proteins",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This umbrella combines multiple penicillin-binding-protein families with different enzymatic roles, so no single exact family term denotes the node.",
-            "label": "penicillin-binding proteins",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzymes that synthesize and remodel peptidoglycan."
-          },
-          {
-            "node_id": "mreB",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The graph uses MreB generically across divergent bacterial lineages; an exact family term was not verified for this upper-context node.",
+            "node_id": "mreb",
             "label": "MreB",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Actin-like bacterial cytoskeletal protein involved in rod-shape determination."
+            "description": "An actin-like protein whose filaments associate with the membrane and help organize growth of the cell wall.",
+            "gene_symbols": [
+              "mreB"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q01465",
+                "protein_label": "Cell shape-determining protein MreB",
+                "gene_symbol": "mreB",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001570",
+                "entry_version": 149,
+                "sequence_version": 3,
+                "retrieved_on": "2026-12-17",
+                "role": "MreB filaments help orient the machinery that extends the cylindrical wall.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.7554/eLife.57179",
+                    "snippet": "MreB patches rotate perpendicularly",
+                    "notes": "The captions for the first two videos of Figure 4 describe motion across the long axis in a derivative of strain 168. The reference accession identifies native MreB in 168. The geometry study also uses a separate PY79 background."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR004753"
           },
           {
-            "node_id": "ftsZ",
-            "label": "FtsZ",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Tubulin-like bacterial cell-division protein.",
-            "grounding": "InterPro:IPR000158"
-          },
-          {
-            "node_id": "crescentin",
+            "node_id": "rod_filament_orientation",
+            "label": "preferential alignment of MreB around the cell",
+            "node_type": "STATE",
+            "description": "Filament trajectories tend to run around a cylindrical cell. Individual tracks vary in angle and direction.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Crescentin is a lineage-specific curvature determinant retained only as one contextual alternative in this upper shape graph.",
-            "label": "crescentin",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Intermediate-filament-like protein required for curved rod shape in Caulobacter."
+            "grounding_notes": "The distribution of filament orientations relative to the long axis is more specific than filament organization or protein localization."
           },
           {
-            "node_id": "rod_complex",
-            "label": "Rod complex (elongasome)",
-            "node_type": "PATHWAY",
-            "description": "Elongasome machinery that directs lateral peptidoglycan synthesis and architecture."
-          },
-          {
-            "node_id": "peptidoglycan_architecture",
-            "label": "peptidoglycan architecture",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Spatial organization and dense structure of the peptidoglycan wall."
-          },
-          {
-            "node_id": "rod_shape",
-            "label": "rod shape",
-            "node_type": "QUALITY",
-            "description": "Rod (bacillus) cell-shape outcome."
-          },
-          {
-            "node_id": "a22_inhibitor",
-            "label": "A22 (MreB inhibitor)",
-            "node_type": "CHEMICAL",
-            "description": "Small-molecule inhibitor that reduces MreB filament assembly."
-          },
-          {
-            "node_id": "cardiolipin_lipid_order",
-            "label": "cardiolipin / increased lipid order",
-            "node_type": "CHEMICAL",
-            "description": "Membrane lipid composition state with increased lipid order."
-          },
-          {
-            "node_id": "flotillins",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This plural node combines multiple bacterial flotillin paralogues and has no single exact family grounding.",
-            "label": "flotillins",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane microdomain scaffolding proteins."
-          },
-          {
-            "node_id": "cell_wall_synthesis",
-            "label": "cell wall synthesis",
+            "node_id": "rod_directed_insertion",
+            "label": "circumferential insertion of peptidoglycan",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Synthesis of the bacterial cell wall."
+            "description": "Enzyme complexes insert new wall material in a pattern that tends to run around the cell circumference.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0009252 denotes peptidoglycan synthesis in general. The direction of insertion distinguishes this spatial pattern of growth."
+          },
+          {
+            "node_id": "rod_sidewall_geometry",
+            "label": "cylindrical",
+            "node_type": "QUALITY",
+            "description": "The body of the cell has an approximately constant round cross section over the cylindrical region between the poles.",
+            "grounding": "PATO:0001873"
+          },
+          {
+            "node_id": "rod_local_recovery",
+            "label": "local emergence of a cylindrical region",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A small region of the cell surface develops a rod-like outline and continues to elongate.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0000902 covers cell morphogenesis without identifying the local origin of the change in form."
           }
         ],
         "edges": [
           {
-            "subject": "peptidoglycan_cell_wall",
-            "predicate": "regulates",
-            "object": "cell_shape_trait",
-            "description": "The peptidoglycan wall has a primary role in maintaining bacterial cell shape.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro1205",
-                "snippet": "primary role in maintaining cell shape",
-                "notes": "Review supports peptidoglycan wall as central to cell shape."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "penicillin_binding_proteins",
-            "predicate": "catalyzes",
-            "object": "peptidoglycan_synthesis",
-            "description": "PBPs synthesize and remodel peptidoglycan during growth and division.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro1205",
-                "snippet": "carry out the reactions for synthesis and remodelling",
-                "notes": "Supports PBPs in peptidoglycan synthesis/remodeling."
-              }
-            ],
-            "predicate_id": "biolink:catalyzes"
-          },
-          {
-            "subject": "peptidoglycan_synthesis",
-            "predicate": "causes",
-            "object": "cell_shape_trait",
-            "description": "Spatial regulation of wall synthesis determines growth morphology.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2677",
-                "snippet": "peptidoglycan synthesis to bacterial growth and morphology",
-                "notes": "Review supports regulated peptidoglycan synthesis as a determinant of morphology."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "mreB",
-            "predicate": "positions",
-            "object": "peptidoglycan_synthesis",
-            "description": "MreB helps organize or position peptidoglycan synthesis machinery.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2677",
-                "snippet": "positions peptidoglycan biosynthesis machineries",
-                "notes": "Supports MreB in spatial organization of cell-wall synthesis."
-              }
-            ]
-          },
-          {
-            "subject": "ftsZ",
-            "predicate": "regulates",
-            "object": "cell_shape_trait",
-            "description": "FtsZ controls division-associated shape generation and septal wall synthesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro1205",
-                "snippet": "FtsZ is essential for cell division",
-                "notes": "Supports FtsZ as a shape-related cytoskeletal protein through cell division."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "crescentin",
+            "subject": "mreb",
             "predicate": "contributes to",
-            "object": "cell_shape_trait",
-            "description": "Crescentin contributes to curved-rod cell shape in representative bacteria.",
+            "object": "rod_filament_orientation",
+            "description": "Membrane-associated MreB forms filaments that tend to align around the rod.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro1205",
-                "snippet": "crescentin is required for the curved-rod shape",
-                "notes": "Supports crescentin as a cell-shape determinant in Caulobacter."
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "circumferentially oriented",
+                "notes": "The tracking analysis for Figure 1B distinguishes MreB from its paralog Mbl and shows a spread of angles."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "rod_complex",
-            "predicate": "shapes",
-            "object": "peptidoglycan_architecture",
-            "description": "The rod complex (elongasome) determines the overall shape and dense architecture of peptidoglycan.",
+            "subject": "rod_filament_orientation",
+            "predicate": "contributes to",
+            "object": "rod_directed_insertion",
+            "description": "Oriented filaments help direct the movement of wall synthesis complexes.",
             "evidence": [
               {
-                "reference": "DOI:10.1002/mbo3.1385",
-                "notes": "Rod complex may be a determinant for the whole shape of peptidoglycan and its highly dense structure."
+                "reference": "DOI:10.1126/science.1203285",
+                "snippet": "moved circumferentially around the cell",
+                "notes": "The particle tracks show motion of both MreB and the elongation machinery. Nearby complexes can move in opposite directions."
+              },
+              {
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "orientation constrains the spatial activity",
+                "notes": "The interpretation is that the orientation of MreB constrains the direction of wall insertion. This leaves the force driving motion open."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "peptidoglycan_architecture",
-            "predicate": "regulates",
+            "subject": "rod_directed_insertion",
+            "predicate": "contributes to",
+            "object": "rod_sidewall_geometry",
+            "description": "The pattern of new wall material helps maintain a cylindrical sidewall as the cell grows.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.1203285",
+                "snippet": "radial hoops of new peptidoglycan",
+                "notes": "The authors infer the orientation of the deposited material from motion of the synthesis machinery."
+              },
+              {
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "to reinforce rod shape",
+                "notes": "The later analysis connects orientation to the persistence of rod geometry. The detailed feedback mechanism is a model."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rod_sidewall_geometry",
+            "predicate": "contributes to",
+            "object": "rod_filament_orientation",
+            "description": "The cylindrical geometry in turn biases the alignment of the filaments.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "orientation is restored",
+                "notes": "The authors compared isotropic motion in round cells with the return of oriented motion under geometric confinement. This direction of influence has separate experimental support."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rod_local_recovery",
+            "predicate": "has output",
+            "object": "rod_sidewall_geometry",
+            "description": "The new rod-like region begins locally and extends along an axis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "rods begin as small outward bulges",
+                "notes": "The cells did not need to acquire the final shape everywhere at once. The first local protrusions and their elongation were observed during recovery."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "rod_sidewall_geometry",
+            "predicate": "confers",
             "object": "cell_shape_trait",
-            "description": "Peptidoglycan wall architecture underlies cell shape.",
+            "description": "The geometry of the sidewall contributes to the overall three-dimensional form of a cell.",
             "evidence": [
               {
-                "reference": "DOI:10.1002/mbo3.1385",
-                "notes": "Peptidoglycan determines cell shape (broad bacterial claim)."
+                "reference": "DOI:10.1126/science.1203285",
+                "snippet": "Rod-shaped bacteria elongate",
+                "notes": "The bacterial example concerns elongation of the body. The graph leaves the geometry of the ends and the shapes of other microorganisms open."
               }
             ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "mreB",
-            "predicate": "organizes",
-            "object": "rod_shape",
-            "description": "MreB coordinates with PG synthases to organize cell-wall synthesis for rod shape.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1042/bsr20221664",
-                "notes": "MreB coordinates with PG synthases and is linked to rod shape."
-              }
-            ]
-          },
-          {
-            "subject": "a22_inhibitor",
-            "predicate": "disrupts",
-            "object": "rod_shape",
-            "description": "A22 reduces MreB filaments, causing loss of rod shape and lysis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/jb.00433-22",
-                "notes": "A22 reduces MreB filaments leading to loss of rod shape and lysis."
-              }
-            ]
-          },
-          {
-            "subject": "cardiolipin_lipid_order",
-            "predicate": "inhibits",
-            "object": "mreB",
-            "description": "Increased lipid order or cardiolipin interferes with MreB assembly.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/jb.00433-22",
-                "notes": "Increased lipid order or cardiolipin interferes with MreB assembly."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "flotillins",
-            "predicate": "promotes",
-            "object": "cell_wall_synthesis",
-            "description": "Flotillins promote MreB activity and cell-wall synthesis via membrane organization.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/jb.00433-22",
-                "notes": "Absence of flotillins downregulates MreB activity and cell wall synthesis."
-              }
-            ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -199301,6 +199190,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Replaced elliptical record-level evidence[0].snippet on DOI:10.1038/nrmicro1205 with contiguous verbatim snippet already present on causal_graphs[0].edges[0].evidence[0] (Cycle 4 Stage 5 remediation of F-C4S4-DEF-SRC-004 in group G-C4S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T12:53:38Z",
+        "curator": "codex",
+        "action": "TRACE_FEEDBACK_BETWEEN_CELL_SHAPE_AND_WALL_GROWTH",
+        "changes": "Restore METPO as the source of the definition. Follow the local return of rod shape in Bacillus subtilis. Distinguish the effect of geometry on MreB trajectories from the proposed feedback through the growing wall. Use a strain-resolved reference for MreB.",
         "llm_assisted": true
       }
     ]
@@ -201773,8 +201669,8 @@
   {
     "identifier": "METPO:1000670",
     "label": "curved shaped",
-    "definition": "A cell shape in which an organism has a bent or curved cell body rather than a straight rod or sphere.",
-    "definition_source": "DOI:10.1371/journal.pbio.1002565",
+    "definition": "A cell shape in which the long axis of the cell body bends along its length.",
+    "definition_source": "DOI:10.1038/emboj.2009.61",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -201796,198 +201692,200 @@
     "created_by": "Anthea Guo",
     "evidence": [
       {
-        "reference": "DOI:10.1371/journal.pbio.1002565",
-        "snippet": "curved cells appear to be optimized for motility",
-        "notes": "Supports curved cells as a recognized bacterial morphology with possible functional associations."
+        "reference": "https://w3id.org/metpo/1000670",
+        "snippet": "curved shaped",
+        "notes": "The named child and its direct parent occur in METPO. The paper supplies an example of the bend described in the curatorial definition."
+      },
+      {
+        "reference": "DOI:10.1038/emboj.2009.61",
+        "snippet": "curved shape of Caulobacter crescentus",
+        "notes": "The article uses the historical species name. The bend concerns the axis of the cell body, independent of the curvature of a rounded pole."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:666",
-        "taxon_label": "Vibrio cholerae",
-        "note": "comma/curved rod",
-        "reference": "DOI:10.1111/j.1574-6968.2001.tb10629.x"
-      },
-      {
-        "taxon_id": "NCBITaxon:155892",
-        "taxon_label": "Caulobacter vibrioides",
-        "note": "curved (vibrioid) cell",
-        "reference": "PMID:19383443"
+        "taxon_id": "NCBITaxon:565050",
+        "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+        "reference": "DOI:10.1038/emboj.2009.61",
+        "note": "Figure 3A shows a curved CB15N parent. The authors use the name Caulobacter crescentus. The UniProt strain name links CB15N and NA1000."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "curved_shaped_scaffolded_curvature",
-        "title": "Curved-shape scaffolded morphogenesis mechanism",
-        "description": "Evidence-backed causal sketch linking curved bacterial morphology to scaffold-mediated inner curvature and spatially biased peptidoglycan growth.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "graph_id": "curved_shape_unequal_wall_growth",
+        "title": "How unequal growth bends a cell",
+        "description": "Crescentin lies along the concave face of a Caulobacter cell. As new wall accumulates, the two sides extend by different amounts. The resulting length difference accounts for a bend in the long axis.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The graph describes the CB15N lineage. The strongest evidence for unequal extension comes from a comparison of unusually curved and straight walls. The filament need not bend a pre-existing wall directly. Curvature alone cannot identify the protein that produced it.",
         "nodes": [
           {
             "node_id": "curved_shaped_trait",
             "label": "curved shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000670",
-            "description": "Bent or curved bacterial cell-body morphology."
+            "description": "A cell shape in which the long axis of the cell body bends along its length.",
+            "grounding": "METPO:1000670"
           },
           {
-            "node_id": "curvature_scaffold",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "curvature scaffold",
+            "node_id": "cell_shape_trait",
+            "label": "cell shape",
+            "node_type": "TRAIT",
+            "description": "A phenotype that describes the characteristic three-dimensional morphological form of a microbial cell, determined by cell wall structure, cytoskeletal elements, and environmental factors.",
+            "grounding": "METPO:1000666"
+          },
+          {
+            "node_id": "crescentin",
+            "label": "crescentin",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Shape-determining scaffold such as crescentin or CrvA that marks the inner curve."
+            "description": "This intermediate filament-like protein forms an assembly along one side of the cell.",
+            "gene_symbols": [
+              "creS"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0H3CD98",
+                "protein_label": "Crescentin",
+                "gene_symbol": "creS",
+                "taxon_id": "NCBITaxon:565050",
+                "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000001364",
+                "entry_version": 37,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "The native CreS protein forms a filamentous assembly that influences where the growing wall extends.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/emboj.2009.61",
+                    "snippet": "wild-type levels of crescentin",
+                    "notes": "The caption of Figure 3A identifies the CB15N parent. UniProt links creS to the NA1000 or CB15N reference genome. The accession represents the parental protein."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The UniProt entry links IPR043652 to the coiled-coil region and IPR057274 to the N-terminal region. Neither cross-reference denotes the whole protein."
           },
           {
             "node_id": "inner_cell_curvature",
             "label": "inner cell curvature",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Concave region of a curved bacterial cell body."
-          },
-          {
-            "node_id": "peptidoglycan_growth_pattern",
-            "label": "peptidoglycan growth pattern",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Spatial pattern of wall synthesis and remodeling that shapes the cell body."
-          },
-          {
-            "node_id": "cell_body_curvature",
-            "label": "cell-body curvature",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Curving of the bacterial cell body."
-          },
-          {
-            "node_id": "mreb_cytoskeletal_guidance",
+            "description": "The concave side of the bent cell, just inside the envelope.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "MreB cytoskeletal guidance",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Actin-like protein MreB that localizes to curvature regions and directs localized cell-wall synthesis."
+            "grounding_notes": "The concave side is a particular location within a cell. Curvature as a quality would describe the geometry of the surface."
           },
           {
-            "node_id": "zonal_peptidoglycan_remodeling",
-            "label": "spatially constrained (zonal) peptidoglycan remodeling",
+            "node_id": "differential_pg_insertion",
+            "label": "unequal insertion of peptidoglycan around the sidewall",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Spatially constrained (\"zonal\") cell-wall growth and remodeling through which shape determinants act."
+            "description": "The length of new peptidoglycan along the cell axis varies between the two sides of a growing cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0009252 identifies peptidoglycan synthesis. The relevant observation here is a difference in the pattern of insertion across one cell."
           },
           {
-            "node_id": "motility_in_viscous_environments",
-            "label": "motility in viscous environments",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cell motility, especially efficient swimming through viscous solutions."
+            "node_id": "crescent_cell_curvature",
+            "label": "difference in length between the two sides of the cell wall",
+            "node_type": "QUALITY",
+            "description": "The outer arc is longer than the inner arc.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A length term would give a dimension along one side. The graph requires a difference between two lengths in the same cell."
           },
           {
-            "node_id": "surface_colonization_motility_virulence",
-            "label": "surface colonization, motility and virulence",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Fitness-relevant processes (surface colonization, motility in viscous environments, virulence) promoted by curved/helical shape."
+            "node_id": "long_axis_bend",
+            "label": "curved",
+            "node_type": "QUALITY",
+            "description": "A bend in the longitudinal axis of the cell body. This quality does not specify a radius.",
+            "grounding": "PATO:0000406"
           }
         ],
         "edges": [
           {
-            "subject": "curvature_scaffold",
-            "predicate": "localizes to",
-            "object": "inner_cell_curvature",
-            "description": "Curvature scaffolds mark or constrain the inner curve of the cell.",
+            "subject": "curved_shaped_trait",
+            "predicate": "is a",
+            "object": "cell_shape_trait",
+            "description": "The release places this form directly under cell shape.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.pbio.1002565",
-                "snippet": "scaffold-mediated delineation of an inner curvature",
-                "notes": "Supports a common structural theme for curved and helical cells."
+                "reference": "https://w3id.org/metpo/1000666",
+                "snippet": "three-dimensional morphological form of a microbial cell",
+                "notes": "METPO defines the parent in terms of the form of one cell. The release assigns both broad and more specific geometric descriptions directly to cell shape."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "crescentin",
+            "predicate": "localizes to",
+            "object": "inner_cell_curvature",
+            "description": "The crescentin assembly lies on the inside of the bend.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/S0092-8674(03)00935-8",
+                "snippet": "inner cell curvatures beneath the cytoplasmic membrane",
+                "notes": "The initial characterization observed a filament along the concave face."
               }
             ],
             "predicate_id": "biolink:located_in"
           },
           {
-            "subject": "curvature_scaffold",
-            "predicate": "guides",
-            "object": "peptidoglycan_growth_pattern",
-            "description": "Curvature scaffolds bias wall growth or structural constraints along the inner curve.",
+            "subject": "crescentin",
+            "predicate": "contributes to",
+            "object": "differential_pg_insertion",
+            "description": "The assembly at the envelope biases extension of the wall as the cell grows.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.pbio.1002565",
-                "snippet": "guide PG synthesis",
-                "notes": "Supports scaffold-guided peptidoglycan synthesis as a curvature mechanism in representative bacteria."
-              }
-            ]
-          },
-          {
-            "subject": "peptidoglycan_growth_pattern",
-            "predicate": "generates",
-            "object": "cell_body_curvature",
-            "description": "Spatially patterned wall growth or constraint generates cell-body curvature.",
-            "evidence": [
+                "reference": "DOI:10.1128/JB.01371-09",
+                "snippet": "cell envelope-associated cytoskeletal structure",
+                "notes": "A change in the envelope interfered with the association of crescentin and with curvature. This result supports a role for the association."
+              },
               {
-                "reference": "DOI:10.1016/j.cell.2016.12.019",
-                "snippet": "asymmetrically patterns peptidoglycan insertion",
-                "notes": "Vibrio evidence supports asymmetric PG insertion as one concrete route to curved rods."
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "differential peptidoglycan insertion rates",
+                "notes": "The comparison in Figure 3F concerns straight and unusually curved sacculi. The authors attribute the difference between the two sides to the crescentin assembly."
               }
             ],
-            "predicate_id": "biolink:produces"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "cell_body_curvature",
-            "predicate": "confers",
-            "object": "curved_shaped_trait",
-            "description": "Cell-body curvature produces the curved-shape trait.",
+            "subject": "differential_pg_insertion",
+            "predicate": "has output",
+            "object": "crescent_cell_curvature",
+            "description": "Adding more wall along the outer side increases the difference in arc lengths.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.pbio.1002565",
-                "snippet": "vibrioid (curved) morphology",
-                "notes": "Supports curved morphology as a recognized bacterial cell-shape class."
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "longer cleared spaces at the outer curvature",
+                "notes": "In Figure 3F the zone of new wall is wider along the outside of the strongly curved sacculus. The straight comparison has nearly equal lengths."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "crescent_cell_curvature",
+            "predicate": "contributes to",
+            "object": "long_axis_bend",
+            "description": "The length difference gives the growing wall a curved outline.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "longitudinal cell length differential",
+                "notes": "Figure 3E shows the geometry. Isolated walls in Figure 3C retain the differences in curvature."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "long_axis_bend",
+            "predicate": "confers",
+            "object": "curved_shaped_trait",
+            "description": "The bend distinguishes this cell form from a straight rod.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/S0092-8674(03)00935-8",
+                "snippet": "cells adopt a straight-rod morphology",
+                "notes": "The absence of crescentin gives a contrast to the curved parent. Other species can curve through other mechanisms."
               }
             ],
             "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "mreb_cytoskeletal_guidance",
-            "predicate": "directs",
-            "object": "peptidoglycan_growth_pattern",
-            "description": "MreB localizes to specific curvature regions and directs localized cell-wall synthesis, supporting scaffold-guided PG remodeling.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2017.01264",
-                "notes": "the actin-like protein MreB localizes to specific curvature regions and directs localized cell-wall synthesis (broad mechanistic class)."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "peptidoglycan_growth_pattern",
-            "predicate": "occurs via",
-            "object": "zonal_peptidoglycan_remodeling",
-            "description": "Because PG synthesis is constrained in space, all cell-wall growth and remodeling is \"zonal\", the route through which shape determinants act.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1371/journal.pbio.1002565",
-                "notes": "Because PG synthesis is constrained in space, all cell wall growth and remodeling can be described as \"zonal\" growth."
-              }
-            ]
-          },
-          {
-            "subject": "curved_shaped_trait",
-            "predicate": "optimized for",
-            "object": "motility_in_viscous_environments",
-            "description": "Curved/helical morphology appears optimized for motility, especially in viscous solutions (broad expert synthesis).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1371/journal.pbio.1002565",
-                "notes": "helical and curved cells appear to be optimized for motility, especially in viscous solutions."
-              }
-            ]
-          },
-          {
-            "subject": "curved_shaped_trait",
-            "predicate": "promotes",
-            "object": "surface_colonization_motility_virulence",
-            "description": "Curved and helical shapes are widespread among bacteria, promoting surface colonization, motility in viscous environments and virulence.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-51790-z",
-                "notes": "curved and helical cell shapes ... are widespread among bacteria, promoting surface colonization, motility in viscous environments, and virulence."
-              }
-            ],
-            "predicate_id": "RO:0002213"
           }
         ]
       }
@@ -202047,6 +201945,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope curved_shaped_scaffolded_curvature=NONMECHANISTIC with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (curvature_scaffold, mreb_cytoskeletal_guidance).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T12:53:39Z",
+        "curator": "codex",
+        "action": "LINK_LONGITUDINAL_CURVATURE_TO_UNEQUAL_WALL_GROWTH",
+        "changes": "Use the CB15N reference for crescentin and check the measurements in Figure 3 against the cells they represent. Trace the difference in arc lengths to unequal insertion of peptidoglycan. Keep the effect of envelope association distinct from a direct bending force.",
         "llm_assisted": true
       }
     ]
@@ -205033,7 +204938,7 @@
   {
     "identifier": "METPO:1000674",
     "label": "filament shaped",
-    "definition": "A cell shape in which an organism grows as elongated filamentous cells or hypha-like structures.",
+    "definition": "A cell shape in which the cell body forms a long, narrow filament, as in an elongated bacterial hypha.",
     "definition_source": "DOI:10.1016/j.mib.2010.10.002",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
@@ -205061,272 +204966,277 @@
     "created_by": "Luke Wang",
     "evidence": [
       {
+        "reference": "https://w3id.org/metpo/1000674",
+        "snippet": "filament shaped",
+        "notes": "The METPO annotation identifies this class. The definition is a curatorial description of the form documented in the literature."
+      },
+      {
         "reference": "DOI:10.1016/j.mib.2010.10.002",
-        "snippet": "polar growth of Streptomyces",
-        "notes": "Supports filamentous Streptomyces morphology as a polar-growth cell-shape system."
+        "snippet": "wall at one pole",
+        "notes": "The review locates growth at the tip of the bacterial hypha. The record definition describes the resulting filament."
+      },
+      {
+        "reference": "DOI:10.1371/journal.pcbi.1002423",
+        "snippet": "growth mode occurs in filamentous bacteria",
+        "notes": "The authors distinguish a bacterial example of growth by elongation of tips from fungal examples."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:1021",
-        "taxon_label": "Beggiatoa",
-        "note": "Classic filamentous (multicellular trichome) sulfur bacterium; the organism in which gliding filaments were first described.",
-        "reference": "PMID:17760503"
+        "taxon_id": "NCBITaxon:100226",
+        "taxon_label": "Streptomyces coelicolor A3(2)",
+        "reference": "DOI:10.1046/j.1365-2958.2003.03660.x",
+        "note": "Streptomyces coelicolor A3(2) grows as filaments that extend at their tips. The study describes the shape of the growing hyphae and the location of new wall."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "filament_shaped_streptomyces_polar_growth",
-        "title": "Filament-shape Streptomyces polar growth mechanism",
-        "description": "Evidence-backed causal sketch linking filamentous morphology to DivIVA/Scy polarisomes, apical peptidoglycan synthesis, and hyphal tip extension.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "graph_id": "filament_shaped_bacterial_tip_growth",
+        "title": "Growth at a tip lengthens a bacterial filament",
+        "description": "A polar assembly that includes Scy and DivIVA helps organize new wall at a growing end of Streptomyces coelicolor. Extension there gives the hypha a threadlike form.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The Scy comparison supports a role in organizing polarity. Sequestration of DivIVA is one proposed explanation. The focus here is extension along an existing axis. The growth of a side branch can add a second axis, and repeated branching can form a network.",
         "nodes": [
           {
             "node_id": "filament_shaped_trait",
             "label": "filament shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000674",
-            "description": "Elongated filamentous bacterial morphology."
+            "description": "A cell shape in which the cell body forms a long, narrow filament, as in an elongated bacterial hypha.",
+            "grounding": "METPO:1000674"
           },
           {
-            "node_id": "divIVA",
+            "node_id": "cell_shape_trait",
+            "label": "cell shape",
+            "node_type": "TRAIT",
+            "description": "A phenotype that describes the characteristic three-dimensional morphological form of a microbial cell, determined by cell wall structure, cytoskeletal elements, and environmental factors.",
+            "grounding": "METPO:1000666"
+          },
+          {
+            "node_id": "actino_diviva",
             "label": "DivIVA",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Polarity determinant for Streptomyces apical growth.",
+            "description": "A polarity protein that helps organize growth at the tips of actinobacterial filaments.",
+            "gene_symbols": [
+              "divIVA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q9S2X4",
+                "protein_label": "Cell wall synthesis protein Wag31",
+                "gene_symbol": "divIVA",
+                "taxon_id": "NCBITaxon:100226",
+                "taxon_label": "Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000001973",
+                "entry_version": 111,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "DivIVA helps organize local wall growth at the extending end of a filament and at emerging branches.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41467-025-58093-x",
+                    "snippet": "divIVA (SCO2077)",
+                    "notes": "The article names the gene at SCO2077. The unreviewed UniProt entry calls the product Wag31 and gives the ordered locus without a gene symbol. The accession identifies the native reference protein."
+                  },
+                  {
+                    "reference": "DOI:10.1046/j.1365-2958.2003.03660.x",
+                    "snippet": "Streptomyces coelicolor homologue",
+                    "notes": "The functional study identifies the DivIVA homologue in this organism. A fluorescent reporter located the protein near sites of wall assembly."
+                  }
+                ]
+              }
+            ],
             "grounding": "InterPro:IPR007793"
           },
           {
-            "node_id": "scy",
+            "node_id": "actino_scy",
             "label": "Scy",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Streptomyces cytoskeletal element associated with the polarisome.",
+            "description": "A coiled-coil component of an assembly that organizes polarized growth in filamentous bacteria.",
+            "gene_symbols": [
+              "scy"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q9L2C3",
+                "protein_label": "Large Ala/Glu-rich protein",
+                "gene_symbol": "scy",
+                "taxon_id": "NCBITaxon:100226",
+                "taxon_label": "Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000001973",
+                "entry_version": 98,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "Scy contributes to the organization of polarity centers in growing bacterial hyphae.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41467-025-58093-x",
+                    "snippet": "scy (SCO5397)",
+                    "notes": "The published gene list identifies scy at the locus in the unreviewed entry. The neighboring locus SCO5396 encodes FilP."
+                  },
+                  {
+                    "reference": "DOI:10.1073/pnas.1210657110",
+                    "snippet": "Scy (Streptomyces cytoskeletal element)",
+                    "notes": "The paper identifies Scy as a component of the complex at a growing tip. The accession and submitted name come from the native protein entry."
+                  }
+                ]
+              }
+            ],
             "grounding": "InterPro:IPR048240"
           },
           {
-            "node_id": "apical_polarisome",
-            "label": "apical polarisome",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Hyphal-tip organizing center for polar growth."
-          },
-          {
-            "node_id": "apical_peptidoglycan_synthesis",
-            "label": "apical peptidoglycan synthesis",
+            "node_id": "actino_growth_polarity",
+            "label": "establishment of cell polarity",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cell-wall synthesis localized at the hyphal tip."
+            "description": "An extending bacterial hypha organizes growth around a distinct pole.",
+            "grounding": "GO:0030010"
           },
           {
-            "node_id": "hyphal_tip_extension",
-            "label": "hyphal tip extension",
+            "node_id": "actino_polar_wall",
+            "label": "peptidoglycan assembly at the growing tip",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Extension of filamentous hyphae by polar growth."
-          },
-          {
-            "node_id": "dna_damage_sos_response",
-            "label": "RecA/LexA SOS response",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "DNA-damage-triggered RecA/LexA SOS regulon inducing division-inhibitor expression.",
-            "grounding": "GO:0009432"
-          },
-          {
-            "node_id": "sula",
-            "label": "SulA",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "SOS-induced cell-division inhibitor that blocks FtsZ polymerization.",
-            "grounding": "InterPro:IPR004596"
-          },
-          {
-            "node_id": "ftsz_polymerization",
-            "label": "FtsZ polymerization",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Assembly of the FtsZ ring required for septation and cell division."
-          },
-          {
-            "node_id": "apical_growth",
-            "label": "polar hyphal growth",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Tip-localized polar growth of filamentous hyphae mediated by DivIVA/polarisome."
-          },
-          {
-            "node_id": "hyphal_branch_emergence",
-            "label": "hyphal branch emergence",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Emergence of new branches via splitting of polarisomes at hyphal tips."
-          },
-          {
-            "node_id": "cgla",
+            "description": "Cell wall material is assembled at the apex of a bacterial filament.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "CglA",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "LCP-LytR_C domain glycopolymer ligase attaching glycopolymers to the cell wall."
+            "grounding_notes": "GO:0009252 covers peptidoglycan synthesis generally. The restriction to an extending apex matters here. GO:0001411 names the tip of a fungal hypha."
           },
           {
-            "node_id": "cell_wall_glycopolymer_attachment",
-            "label": "cell-wall glycopolymer attachment",
+            "node_id": "actino_tip_growth",
+            "label": "cell tip growth",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Ligation of glycopolymers onto peptidoglycan maintaining hyphal cell shape."
+            "description": "The filament lengthens as the growing end advances.",
+            "grounding": "GO:0009932"
+          },
+          {
+            "node_id": "actino_filament_growth",
+            "label": "filamentous growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A growing cell forms a long, threadlike body.",
+            "grounding": "GO:0030447"
           }
         ],
         "edges": [
           {
-            "subject": "divIVA",
-            "predicate": "localizes to",
-            "object": "apical_polarisome",
-            "description": "DivIVA localizes at hyphal tips as part of the polar growth machinery.",
+            "subject": "filament_shaped_trait",
+            "predicate": "is a",
+            "object": "cell_shape_trait",
+            "description": "METPO places this form directly under cell shape.",
+            "evidence": [
+              {
+                "reference": "https://w3id.org/metpo/1000666",
+                "snippet": "three-dimensional morphological form",
+                "notes": "The June 2026 release defines the parent and gives the subclass relation. The child has a label and related synonym data."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "actino_diviva",
+            "predicate": "contributes to",
+            "object": "actino_polar_wall",
+            "description": "DivIVA helps organize wall assembly at the apex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1046/j.1365-2958.2003.03660.x",
+                "snippet": "apical sites of peptidoglycan assembly",
+                "notes": "DivIVA localized near new wall. Altered DivIVA abundance also affected the positions of assembly sites and the form of the growing ends. The graph assigns an organizational role."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "actino_polar_wall",
+            "predicate": "contributes to",
+            "object": "actino_tip_growth",
+            "description": "Local wall extension advances the growing end.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1046/j.1365-2958.2003.03660.x",
+                "snippet": "cell wall extension at hyphal tips",
+                "notes": "The article connects the position of new wall assembly with polar growth in Streptomyces."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "actino_scy",
+            "predicate": "contributes to",
+            "object": "actino_growth_polarity",
+            "description": "Scy helps organize the sites where polar growth occurs.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1210657110",
+                "snippet": "multiple polarity centers",
+                "notes": "The comparison links altered Scy abundance to multiple centers. The authors propose that Scy helps organize DivIVA assemblies."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "actino_diviva",
+            "predicate": "participates in",
+            "object": "actino_growth_polarity",
+            "description": "DivIVA and Scy are components of an assembly at the growing tip.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1210657110",
+                "snippet": "known polarity determinant DivIVA",
+                "notes": "The authors identify both proteins in the same tip assembly. The evidence does not require every component to contact the cell wall."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "actino_growth_polarity",
+            "predicate": "contributes to",
+            "object": "actino_polar_wall",
+            "description": "The cell concentrates wall growth at the active pole.",
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.mib.2010.10.002",
-                "snippet": "polarity determinant DivIVA",
-                "notes": "Supports DivIVA as a polarity determinant in Streptomyces."
+                "snippet": "building cell wall",
+                "notes": "The review places wall growth at one end of the filament."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1002423",
+                "snippet": "specific localization of cell envelope assembly",
+                "notes": "The introduction identifies spatial restriction of assembly as a basis of extension."
               }
             ],
-            "predicate_id": "biolink:located_in"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "scy",
-            "predicate": "part of",
-            "object": "apical_polarisome",
-            "description": "Scy is a component of the tip-organizing center controlling polar growth.",
+            "subject": "actino_tip_growth",
+            "predicate": "contributes to",
+            "object": "actino_filament_growth",
+            "description": "Repeated extension at the tip lengthens the bacterial filament.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.pgen.1002423",
-                "snippet": "tip organizing center",
-                "notes": "Supports Scy/DivIVA assemblies in Streptomyces polarized growth."
+                "reference": "DOI:10.1073/pnas.1210657110",
+                "snippet": "supporting polarized growth",
+                "notes": "The authors discuss extension at existing tips separately from the establishment of new centers."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1002423",
+                "snippet": "continue to extend in length",
+                "notes": "The Figure 1 caption follows extension of both the original tip and the new one."
               }
             ],
-            "predicate_id": "biolink:part_of"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "apical_polarisome",
-            "predicate": "recruits",
-            "object": "apical_peptidoglycan_synthesis",
-            "description": "The apical polarisome recruits cell-wall synthesis machinery to hyphal tips.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.mib.2012.10.012",
-                "snippet": "polarisome-like complex involving the essential polarity protein DivIVA",
-                "notes": "Supports polarisome-directed apical growth and cell-wall assembly."
-              }
-            ]
-          },
-          {
-            "subject": "apical_peptidoglycan_synthesis",
-            "predicate": "regulates",
-            "object": "hyphal_tip_extension",
-            "description": "Localized wall synthesis at the tip drives filament extension.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41564-025-02080-x",
-                "snippet": "DivIVA drives growth at the hyphal poles",
-                "notes": "Supports DivIVA-recruited PG synthesis at hyphal poles."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "hyphal_tip_extension",
-            "predicate": "manifests as",
+            "subject": "actino_filament_growth",
+            "predicate": "confers",
             "object": "filament_shaped_trait",
-            "description": "Hyphal tip extension manifests filamentous morphology.",
+            "description": "Lengthening at the end gives a threadlike outline.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.mib.2010.10.002",
-                "snippet": "Streptomyces hyphae",
-                "notes": "Supports filamentous hyphal morphology as the trait endpoint."
+                "reference": "DOI:10.1046/j.1365-2958.2003.03660.x",
+                "snippet": "hyphal tip growth and morphogenesis",
+                "notes": "The shape comparison concerns hyphae of Streptomyces coelicolor. A chain of discrete cells calls for separate evidence."
               }
             ],
-            "predicate_id": "METPO:2007400"
-          },
-          {
-            "subject": "dna_damage_sos_response",
-            "predicate": "induces",
-            "object": "sula",
-            "description": "DNA damage activates the RecA/LexA SOS response, inducing the division inhibitor SulA.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/advs.202203260",
-                "notes": "DNA damage activates the RecA/LexA SOS response, leading to expression of sulA."
-              }
-            ]
-          },
-          {
-            "subject": "sula",
-            "predicate": "inhibits",
-            "object": "ftsz_polymerization",
-            "description": "SulA blocks FtsZ polymerization, preventing Z-ring assembly and septation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/advs.202203260",
-                "notes": "A cell division inhibitor, sulA, blocks FtsZ / SulA interferes with FtsZ polymerization."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "ftsz_polymerization",
-            "predicate": "regulates",
-            "object": "filament_shaped_trait",
-            "description": "Inhibited FtsZ polymerization blocks septation, causing non-septate filamentation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/advs.202203260",
-                "notes": "FtsZ inhibition / blocked septation contributes to non-septate cellular filamentation."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "apical_polarisome",
-            "predicate": "enables",
-            "object": "apical_growth",
-            "description": "The DivIVA/polarisome assembly mediates polar growth at hyphal tips.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/jb.00153-23",
-                "notes": "Hyphal growth occurs at the tips of the filamentous cells; this polar growth is mediated by DivIVA."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "apical_polarisome",
-            "predicate": "promotes",
-            "object": "hyphal_branch_emergence",
-            "description": "Splitting of polarisomes at tips produces daughter polarisomes that coordinate new branch emergence.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsml/uqad020",
-                "notes": "DivIVA forms discrete foci at growing tips; splitting of polarisomes produces daughter polarisomes coordinating emergence of new branches."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "cgla",
-            "predicate": "enables",
-            "object": "cell_wall_glycopolymer_attachment",
-            "description": "CglA is the glycopolymer ligase mediating attachment of glycopolymers to the cell wall.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.01492-24",
-                "notes": "Identified the LCP-LytR_C domain protein CglA as a key glycopolymer ligase."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "cell_wall_glycopolymer_attachment",
-            "predicate": "regulates",
-            "object": "filament_shaped_trait",
-            "description": "Reduced glycopolymer attachment results in enlarged vegetative hyphae and loss of hyphal cell shape.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.01492-24",
-                "notes": "Reduced amount of glycopolymers in the cglA mutant results in enlarged vegetative hyphae."
-              }
-            ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -205449,6 +205359,13 @@
         "curator": "codex",
         "action": "GROUND_CAUSAL_NODE",
         "changes": "Grounded the RecA/LexA SOS-response biological-process node to GO:0009432 while adding the organism-level traitmech:000207 SOS response record.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T12:53:39Z",
+        "curator": "codex",
+        "action": "CONNECT_FILAMENTOUS_SHAPE_TO_WALL_GROWTH_AT_ONE_POLE",
+        "changes": "Correct the PLOS journal in the source trail and distinguish the time series from the Scy paper. Link the polarity assembly to apical wall extension. Reconcile both protein names with the genome loci and identify each unreviewed reference entry.",
         "llm_assisted": true
       }
     ]
@@ -217748,8 +217665,8 @@
   {
     "identifier": "traitmech:000074",
     "label": "mycelial growth",
-    "definition": "A morphology trait in which a bacterium grows as branching, filamentous hyphae that form a mycelium, often with subsequent differentiation into aerial hyphae and spores, as in Streptomyces.",
-    "definition_source": "DOI:10.1038/nrmicro1968",
+    "definition": "A bacterial growth pattern in which filaments extend at their tips and branch to form a network called a mycelium.",
+    "definition_source": "DOI:10.1371/journal.pcbi.1002423",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -217770,234 +217687,267 @@
     ],
     "evidence": [
       {
+        "reference": "DOI:10.1371/journal.pcbi.1002423",
+        "snippet": "a mycelial network",
+        "notes": "The introduction connects tip extension and branching to the resulting network. The experiments follow the local events."
+      },
+      {
         "reference": "DOI:10.1038/nrmicro1968",
-        "snippet": "Not only are the bacterial cytoskeleton and the machineries for cell-wall assembly, cell division and chromosome segregation reorganized during sporulation, but the developmental programme of these fascinating organisms also has many unusual elements, including the formation of a sporulating aerial mycelium and the production of a surfactant peptide and a hydrophobic sheath that allow cells to escape from the surface tension of the growth medium.",
-        "notes": "Fl\u00e4rdh & Buttner describe Streptomyces growth as a branching hyphal mycelium with subsequent morphological differentiation."
+        "snippet": "sporulating aerial mycelium",
+        "notes": "The earlier review describes a later stage of differentiation in Streptomyces. Growth of a mycelium does not require this stage."
       },
       {
         "reference": "DOI:10.1038/nrmicro3178",
-        "notes": "Claessen et al. treat filamentous/mycelial growth as a bacterial solution to multicellularity."
+        "snippet": "multicellular structures",
+        "notes": "This review supplies the broader context for the organization of bacterial cells. The more specific account of tip extension and branching supports the definition."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:1902",
-        "taxon_label": "Streptomyces coelicolor",
-        "note": "Model filamentous/mycelial actinomycete; antibiotic-producing developmental model.",
-        "reference": "DOI:10.1038/nrmicro1968"
+        "taxon_id": "NCBITaxon:100226",
+        "taxon_label": "Streptomyces coelicolor A3(2)",
+        "reference": "DOI:10.1371/journal.pcbi.1002423",
+        "note": "The authors describe mycelial growth in Streptomyces coelicolor A3(2) and follow the growth of a branch and the original tip in the same filament."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "mycelial_branching_hyphal_growth",
-        "title": "Branching hyphal growth produces a bacterial mycelium",
-        "description": "Evidence-backed causal sketch linking apical hyphal extension and branching to a multicellular mycelium with subsequent aerial-hypha differentiation.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "graph_id": "mycelial_growth_tip_extension_and_branching",
+        "title": "How growing tips build a bacterial mycelium",
+        "description": "An extending tip adds length to the filament. In Streptomyces coelicolor, a DivIVA focus left behind an existing tip can mark the site of a new branch. The two growing ends can then continue to extend and add to the network.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The network interpretation combines observations at individual tips with the published description of the growth pattern. The graph covers vegetative growth. The later production of aerial structures in some lineages is a separate developmental event.",
         "nodes": [
           {
             "node_id": "mycelial_growth_trait",
             "label": "mycelial growth",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000074",
-            "description": "Branching filamentous hyphal growth forming a mycelium."
+            "description": "A bacterial growth pattern in which filaments extend at their tips and branch to form a network called a mycelium.",
+            "grounding": "traitmech:000074"
           },
           {
-            "node_id": "hyphal_extension",
-            "label": "apical hyphal extension and branching",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Polar tip growth and branch initiation generating a hyphal network."
-          },
-          {
-            "node_id": "aerial_hyphae_differentiation",
-            "label": "aerial hyphae and spore differentiation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Developmental transition to aerial hyphae bearing spores (as in Streptomyces)."
-          },
-          {
-            "node_id": "divIVA_polarisome",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "DivIVA polarisome",
+            "node_id": "actino_diviva",
+            "label": "DivIVA",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "DivIVA-organized polarisome complex marking and driving hyphal tip growth."
+            "description": "A polarity protein that helps organize growth at the tips of actinobacterial filaments.",
+            "gene_symbols": [
+              "divIVA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q9S2X4",
+                "protein_label": "Cell wall synthesis protein Wag31",
+                "gene_symbol": "divIVA",
+                "taxon_id": "NCBITaxon:100226",
+                "taxon_label": "Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000001973",
+                "entry_version": 111,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "DivIVA helps organize local wall growth at the extending end of a filament and at emerging branches.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41467-025-58093-x",
+                    "snippet": "divIVA (SCO2077)",
+                    "notes": "The article names the gene at SCO2077. The unreviewed UniProt entry calls the product Wag31 and gives the ordered locus without a gene symbol. The accession identifies the native reference protein."
+                  },
+                  {
+                    "reference": "DOI:10.1046/j.1365-2958.2003.03660.x",
+                    "snippet": "Streptomyces coelicolor homologue",
+                    "notes": "The functional study identifies the DivIVA homologue in this organism. A fluorescent reporter located the protein near sites of wall assembly."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR007793"
           },
           {
-            "node_id": "polarisome_splitting",
-            "label": "polarisome splitting",
+            "node_id": "actino_polar_wall",
+            "label": "peptidoglycan assembly at the growing tip",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Splitting of polarisomes at growing tips to seed daughter polarisomes and new branches."
-          },
-          {
-            "node_id": "branch_emergence",
-            "label": "new branch emergence",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Initiation of new lateral hyphal branches from daughter polarisomes."
-          },
-          {
-            "node_id": "cglA_ligase",
+            "description": "Cell wall material is assembled at the apex of a bacterial filament.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "CglA glycopolymer ligase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "LCP-family ligase attaching wall teichoic acids/glycopolymers to peptidoglycan."
+            "grounding_notes": "GO:0009252 covers peptidoglycan synthesis generally. The restriction to an extending apex matters here. GO:0001411 names the tip of a fungal hypha."
           },
           {
-            "node_id": "wta_attachment",
-            "label": "wall teichoic acid attachment to peptidoglycan",
+            "node_id": "actino_tip_growth",
+            "label": "cell tip growth",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Covalent attachment of wall teichoic acids/glycopolymers to the peptidoglycan sacculus."
+            "description": "The filament lengthens as the growing end advances.",
+            "grounding": "GO:0009932"
           },
           {
-            "node_id": "hyphal_tip_growth_zones",
-            "label": "hyphal tips and branching points",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Zones of active cell-wall incorporation at hyphal tips and branch sites."
-          },
-          {
-            "node_id": "ftsz_ring_positioning",
-            "label": "FtsZ-ring positioning and septum placement",
+            "node_id": "actino_tip_focus_split",
+            "label": "separation of a smaller DivIVA focus at the tip",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Formation and correct placement of FtsZ rings and division septa in hyphae."
-          },
-          {
-            "node_id": "ftsz_z_ladders",
+            "description": "A cluster separates from the DivIVA assembly at an extending tip.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FtsZ Z-ladder arrays",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Ladder-like arrays of multiple FtsZ rings along sporogenic aerial hyphae."
+            "grounding_notes": "GO:0030010 concerns polarity establishment. This event concerns the origin of a particular protein cluster before outgrowth."
           },
           {
-            "node_id": "sporulation_septation",
-            "label": "sporulation septation and spore-chain formation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Synchronous septation of sporogenic hyphae yielding regular spore chains."
-          },
-          {
-            "node_id": "sapB_chaplins_rodlins",
+            "node_id": "actino_side_focus",
+            "label": "lateral concentration of DivIVA",
+            "node_type": "STATE",
+            "description": "DivIVA remains concentrated in a small region of the lateral membrane as the original tip moves on.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "SapB / chaplins / rodlins",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Surfactant SapB and hydrophobic chaplin/rodlin sheath proteins aiding aerial escape."
+            "grounding_notes": "A prospective site with a DivIVA focus can precede visible growth. GO:0030427 describes a site of polarized growth."
+          },
+          {
+            "node_id": "actino_branch_site",
+            "label": "establishment of cell polarity",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A new region of the sidewall acquires a direction of growth distinct from the original axis.",
+            "grounding": "GO:0030010"
+          },
+          {
+            "node_id": "actino_side_extension",
+            "label": "lateral branch extension",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A new growing tip emerges from the side of the filament and extends along a second axis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0009932 covers tip growth at any cell end. Here the new tip develops on the side of an existing hypha. GO:0030448 specifies growth of fungi."
+          },
+          {
+            "node_id": "actino_vegetative_network",
+            "label": "growth of a branching vegetative network",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Repeated extension of new and established tips expands a connected network of bacterial filaments.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0030447 includes unbranched filaments. GO:0030448 concerns fungal growth. The bacterial network requires both extension and branching."
           }
         ],
         "edges": [
           {
-            "subject": "hyphal_extension",
-            "predicate": "confers",
-            "object": "mycelial_growth_trait",
-            "description": "Sustained apical extension and branching realize mycelial growth.",
+            "subject": "actino_diviva",
+            "predicate": "contributes to",
+            "object": "actino_polar_wall",
+            "description": "DivIVA helps organize wall assembly at the apex.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro1968",
-                "notes": "Fl\u00e4rdh & Buttner describe Streptomyces growth as a branching hyphal mycelium."
+                "reference": "DOI:10.1046/j.1365-2958.2003.03660.x",
+                "snippet": "apical sites of peptidoglycan assembly",
+                "notes": "DivIVA localized near new wall. Altered DivIVA abundance also affected the positions of assembly sites and the form of the growing ends. The graph assigns an organizational role."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "actino_polar_wall",
+            "predicate": "contributes to",
+            "object": "actino_tip_growth",
+            "description": "Local wall extension advances the growing end.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1046/j.1365-2958.2003.03660.x",
+                "snippet": "cell wall extension at hyphal tips",
+                "notes": "The article connects the position of new wall assembly with polar growth in Streptomyces."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "actino_diviva",
+            "predicate": "participates in",
+            "object": "actino_tip_focus_split",
+            "description": "The cluster that separates contains DivIVA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1002423",
+                "snippet": "new DivIVA foci break off",
+                "notes": "The reporter study traced 42 of 52 nascent branches back to splitting at an extending tip. Dim foci could escape detection."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "actino_tip_focus_split",
+            "predicate": "has output",
+            "object": "actino_side_focus",
+            "description": "The smaller focus remains behind as the tip advances.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1002423",
+                "snippet": "remains fixed in place",
+                "notes": "The time series follows the position and increasing intensity of a focus before visible outgrowth."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "actino_side_focus",
+            "predicate": "contributes to",
+            "object": "actino_branch_site",
+            "description": "The focus can help establish a new region of wall growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00839-08",
+                "snippet": "new zones of cell wall assembly",
+                "notes": "The authors combine the timing of DivIVA localization with evidence that new assembly sites can form at DivIVA foci. They do not establish that all foci become branches."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "actino_branch_site",
+            "predicate": "contributes to",
+            "object": "actino_side_extension",
+            "description": "A branch extends from the new growth site.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00839-08",
+                "snippet": "where lateral branches will emerge",
+                "notes": "The imaging report places DivIVA at prospective sites. The later time series follows a new tip at one such site."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1002423",
+                "snippet": "a new branch is formed",
+                "notes": "Figure 1 describes the branch emerging from the position of the focus."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "actino_tip_growth",
+            "predicate": "contributes to",
+            "object": "actino_vegetative_network",
+            "description": "Extension adds length to the existing filaments.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.mib.2012.10.012",
+                "snippet": "grow by tip extension",
+                "notes": "The review identifies extension and initiation of branches as the two components of growth."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "actino_side_extension",
+            "predicate": "contributes to",
+            "object": "actino_vegetative_network",
+            "description": "Each growing branch adds a new axis of extension.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.mib.2012.10.012",
+                "snippet": "initiation of new branches",
+                "notes": "The review describes the addition of new branches in this group."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "actino_vegetative_network",
+            "predicate": "confers",
+            "object": "mycelial_growth_trait",
+            "description": "Growth of a branching filament network constitutes mycelial growth in this bacterium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pcbi.1002423",
+                "snippet": "mycelial actinomycete bacterium",
+                "notes": "The article describes this growth habit in Streptomyces coelicolor. The observations at individual tips explain how a network can expand."
               }
             ],
             "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "mycelial_growth_trait",
-            "predicate": "develops into",
-            "object": "aerial_hyphae_differentiation",
-            "description": "Mycelial colonies differentiate aerial hyphae and spores.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro3178",
-                "notes": "Claessen et al. treat filamentous/mycelial growth as a bacterial solution to multicellularity with developmental differentiation."
-              }
-            ],
-            "predicate_id": "biolink:develops_into"
-          },
-          {
-            "subject": "divIVA_polarisome",
-            "predicate": "directs",
-            "object": "hyphal_extension",
-            "description": "The DivIVA polarisome drives apical (tip) growth of vegetative and aerial hyphae.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/JB.00153-23",
-                "notes": "The DivIVA-polarisome drives the growth of both branching vegetative hyphae and non-branching aerial hyphae."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "polarisome_splitting",
-            "predicate": "causes",
-            "object": "branch_emergence",
-            "description": "Splitting of polarisomes at growing tips gives rise to daughter polarisomes that nucleate new branches.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsml/uqad020",
-                "notes": "Splitting of the polarisomes at growing tips gives rise to daughter polarisomes coordinating branches."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "cglA_ligase",
-            "predicate": "mediates",
-            "object": "wta_attachment",
-            "description": "CglA catalyzes attachment of wall teichoic acids/glycopolymers to peptidoglycan during wall biogenesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.01492-24",
-                "notes": "CglA is an LCP-LytR_C glycopolymer ligase that catalyzes attachment of WTAs to peptidoglycan."
-              }
-            ]
-          },
-          {
-            "subject": "cglA_ligase",
-            "predicate": "localizes to",
-            "object": "hyphal_tip_growth_zones",
-            "description": "CglA localizes to regions of active cell-wall incorporation at hyphal tips and branching points.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.01492-24",
-                "notes": "YPet-CglA localizes to regions of active cell-wall incorporation - hyphal tips and branching points."
-              }
-            ],
-            "predicate_id": "biolink:located_in"
-          },
-          {
-            "subject": "cglA_ligase",
-            "predicate": "enables",
-            "object": "ftsz_ring_positioning",
-            "description": "Loss of CglA/glycopolymers disrupts FtsZ-ring formation/positioning and causes misplaced septa.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.01492-24",
-                "notes": "Loss of CglA causes failures in FtsZ-ring formation and positioning and misplaced division septa."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "ftsz_z_ladders",
-            "predicate": "drives",
-            "object": "sporulation_septation",
-            "description": "Ladder-like arrays of FtsZ rings constrict and separate to yield regular spore chains.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.01492-24",
-                "notes": "FtsZ forms ladder-like arrays whose constriction and separation yields regularly shaped spores."
-              }
-            ]
-          },
-          {
-            "subject": "sapB_chaplins_rodlins",
-            "predicate": "promotes",
-            "object": "aerial_hyphae_differentiation",
-            "description": "SapB surfactant and chaplin/rodlin sheaths overcome surface tension to promote aerial hyphae emergence.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsml/uqad020",
-                "notes": "Aerial development involves chaplin/rodlin hydrophobic sheaths and surfactant SapB to overcome surface tension."
-              }
-            ],
-            "predicate_id": "RO:0002213"
           }
         ]
       }
@@ -218050,6 +218000,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1038/nrmicro1968 (Fl\u00e4rdh & Buttner 2009 Europe PMC abstract, ACT-C10S4-DEF-SRC-007) to record-level evidence[0] to match definition_source (Cycle 10 Stage 5 remediation of F-C10S4-DEF-SRC-007 in group G-C10S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T12:53:40Z",
+        "curator": "codex",
+        "action": "CONNECT_HYPHAL_EXTENSION_AND_BRANCHING_TO_MYCELIAL_GROWTH",
+        "changes": "Keep the local bacterial phenotype and distinguish it from both a single filament and differentiation of an aerial mycelium. Verify the origin of branches, DivIVA identity and reference strain. Separate observations at individual tips from the account of the expanding network.",
         "llm_assisted": true
       }
     ]
@@ -224407,7 +224364,7 @@
     "identifier": "METPO:1000681",
     "label": "rod shaped",
     "definition": "A cell shape in which an organism has an elongated, cylindrical morphology with relatively straight sides and rounded or flat ends.",
-    "definition_source": "DOI:10.1146/annurev-cellbio-010521-010834",
+    "definition_source": "https://w3id.org/metpo/1000681",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -224429,266 +224386,236 @@
     "created_by": "Luke Wang",
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-cellbio-010521-010834",
-        "snippet": "bacterial rod shape formation",
-        "notes": "Supports rod shape as an actively regulated bacterial morphogenesis phenotype."
+        "reference": "https://w3id.org/metpo/1000681",
+        "snippet": "straight sides and rounded or flat ends",
+        "notes": "The definition matches the complete annotation in the June 2026 METPO release. The research report also gives this wording. The authoritative source here is the ontology annotation."
       },
       {
-        "reference": "PMID:7575501",
-        "snippet": "why E. coli is rod-shaped",
-        "notes": "Organism example: Escherichia coli is described as rod-shaped."
+        "reference": "DOI:10.1146/annurev-cellbio-010521-010834",
+        "snippet": "common bacterial shapes is a rod",
+        "notes": "The review discusses the formation and maintenance of a common bacterial shape. The exact description of the sides and ends comes from METPO."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:562",
-        "taxon_label": "Escherichia coli",
-        "note": "Textbook rod (bacillus); the universal Gram-negative model bacterium.",
-        "reference": "PMID:21501250"
+        "taxon_id": "NCBITaxon:1423",
+        "taxon_label": "Bacillus subtilis",
+        "reference": "DOI:10.7554/eLife.32471",
+        "note": "A local cylindrical region extended along its axis during recovery of the rod shape. This example concerns the straight body of the cell."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "rod_shaped_mreB_peptidoglycan",
-        "title": "Rod-shape MreB and peptidoglycan mechanism",
-        "description": "Evidence-backed causal sketch linking rod shape to MreB-guided peptidoglycan synthesis, Rod complex activity, cell-wall elongation, and FtsZ division coupling.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "graph_id": "rod_shape_elongation_and_sidewall",
+        "title": "Elongation of a cylindrical cell body",
+        "description": "MreB filaments orient around the circumference. Wall synthesis along these paths helps keep the sidewall cylindrical as a Bacillus subtilis cell elongates.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The evidence concerns an example of lateral growth. The tracks have a range of angles. The studies support a connection between orientation and form without equating the observed motion with a force generated by MreB. The class includes rods with different ends.",
         "nodes": [
           {
             "node_id": "rod_shaped_trait",
             "label": "rod shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000681",
-            "description": "Elongated cylindrical bacterial morphology."
+            "description": "A cell shape in which an organism has an elongated, cylindrical morphology with relatively straight sides and rounded or flat ends.",
+            "grounding": "METPO:1000681"
           },
           {
-            "node_id": "mreB",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
+            "node_id": "cell_shape_trait",
+            "label": "cell shape",
+            "node_type": "TRAIT",
+            "description": "A phenotype that describes the characteristic three-dimensional morphological form of a microbial cell, determined by cell wall structure, cytoskeletal elements, and environmental factors.",
+            "grounding": "METPO:1000666"
+          },
+          {
+            "node_id": "mreb",
             "label": "MreB",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Actin-like protein involved in rod-shape maintenance."
+            "description": "An actin-like protein whose filaments associate with the membrane and help organize growth of the cell wall.",
+            "gene_symbols": [
+              "mreB"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q01465",
+                "protein_label": "Cell shape-determining protein MreB",
+                "gene_symbol": "mreB",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001570",
+                "entry_version": 149,
+                "sequence_version": 3,
+                "retrieved_on": "2026-12-17",
+                "role": "MreB filaments help orient the machinery that extends the cylindrical wall.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.7554/eLife.57179",
+                    "snippet": "MreB patches rotate perpendicularly",
+                    "notes": "The captions for the first two videos of Figure 4 describe motion across the long axis in a derivative of strain 168. The reference accession identifies native MreB in 168. The geometry study also uses a separate PY79 background."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR004753"
           },
           {
-            "node_id": "rod_complex",
+            "node_id": "rod_filament_orientation",
+            "label": "preferential alignment of MreB around the cell",
+            "node_type": "STATE",
+            "description": "Filament trajectories tend to run around a cylindrical cell. Individual tracks vary in angle and direction.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "Rod complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Cell-wall elongation machinery associated with MreB in rod-shaped bacteria."
+            "grounding_notes": "The distribution of filament orientations relative to the long axis is more specific than filament organization or protein localization."
           },
           {
-            "node_id": "peptidoglycan_synthesis",
-            "label": "peptidoglycan synthesis",
+            "node_id": "rod_directed_insertion",
+            "label": "circumferential insertion of peptidoglycan",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cell-wall synthesis and remodeling process.",
-            "grounding": "GO:0009252"
-          },
-          {
-            "node_id": "lateral_cell_wall_elongation",
-            "label": "lateral cell-wall elongation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Sidewall growth that lengthens rod-shaped cells."
-          },
-          {
-            "node_id": "ftsZ",
-            "label": "FtsZ",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Division-ring protein coordinating septal growth.",
-            "grounding": "InterPro:IPR000158"
-          },
-          {
-            "node_id": "rodA_pbp2_complex",
+            "description": "Enzyme complexes insert new wall material in a pattern that tends to run around the cell circumference.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "RodA-PBP2 complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Elongation synthase complex (RodA glycosyltransferase + PBP2 transpeptidase) of the Rod system."
+            "grounding_notes": "GO:0009252 denotes peptidoglycan synthesis in general. The direction of insertion distinguishes this spatial pattern of growth."
           },
           {
-            "node_id": "pbp2_structural_opening",
-            "label": "PBP2 structural opening",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Open/active conformational state of PBP2 that allosterically activates the elongation synthase."
+            "node_id": "rod_sidewall_geometry",
+            "label": "cylindrical",
+            "node_type": "QUALITY",
+            "description": "The body of the cell has an approximately constant round cross section over the cylindrical region between the poles.",
+            "grounding": "PATO:0001873"
           },
           {
-            "node_id": "rodA_polymerization",
-            "label": "RodA polymerization activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Glycan-strand polymerizing (glycosyltransferase) activity of RodA."
-          },
-          {
-            "node_id": "pg_crosslinking",
-            "label": "peptidoglycan crosslinking",
+            "node_id": "rod_sidewall_extension",
+            "label": "elongation of the cylindrical sidewall",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Transpeptidation crosslinking of peptidoglycan strands during sidewall synthesis."
-          },
-          {
-            "node_id": "mreC",
+            "description": "A locally cylindrical region grows along its long axis.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "MreC",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Periplasmic Rod-system component that activates PBP2 by promoting its open conformation."
+            "grounding_notes": "The spatial restriction to the lateral wall distinguishes this process from growth at the poles or a general increase in size."
           },
           {
-            "node_id": "elongasome_processivity",
-            "label": "elongasome processivity",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Processive circumferential movement of MreB-associated elongasomes during sidewall synthesis."
-          },
-          {
-            "node_id": "sidewall_reinforcement",
-            "label": "rod-shaped sidewall reinforcement",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Mechanical reinforcement of the cylindrical sidewall via long circumferential glycan hoops."
+            "node_id": "rod_axial_elongation",
+            "label": "elongated",
+            "node_type": "QUALITY",
+            "description": "The long axis extends beyond the transverse diameter.",
+            "grounding": "PATO:0001154"
           }
         ],
         "edges": [
           {
-            "subject": "mreB",
-            "predicate": "interacts with",
-            "object": "rod_complex",
-            "description": "MreB filaments interact with the Rod complex that elongates the cell wall.",
+            "subject": "rod_shaped_trait",
+            "predicate": "is a",
+            "object": "cell_shape_trait",
+            "description": "The release places this form directly under cell shape.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-010521-010834",
-                "snippet": "MreB filaments interact with Rod complexes",
-                "notes": "Supports MreB-Rod complex interaction in rod-shape regulation."
+                "reference": "https://w3id.org/metpo/1000666",
+                "snippet": "three-dimensional morphological form",
+                "notes": "METPO defines the parent in terms of the form of one cell. The release assigns both broad and more specific geometric descriptions directly to cell shape."
               }
             ],
-            "predicate_id": "biolink:interacts_with"
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "rod_complex",
-            "predicate": "directs",
-            "object": "peptidoglycan_synthesis",
-            "description": "Rod complexes direct sidewall peptidoglycan synthesis.",
+            "subject": "mreb",
+            "predicate": "contributes to",
+            "object": "rod_filament_orientation",
+            "description": "Membrane-associated MreB forms filaments that tend to align around the rod.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-cellbio-010521-010834",
-                "snippet": "Rod complexes drive cell wall insertion",
-                "notes": "Supports Rod complex contribution to wall insertion."
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "circumferentially oriented",
+                "notes": "The tracking analysis for Figure 1B distinguishes MreB from its paralog Mbl and shows a spread of angles."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "peptidoglycan_synthesis",
+            "subject": "rod_filament_orientation",
+            "predicate": "contributes to",
+            "object": "rod_directed_insertion",
+            "description": "Oriented filaments help direct the movement of wall synthesis complexes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.1203285",
+                "snippet": "moved circumferentially around the cell",
+                "notes": "The particle tracks show motion of both MreB and the elongation machinery. Nearby complexes can move in opposite directions."
+              },
+              {
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "orientation constrains the spatial activity",
+                "notes": "The interpretation is that the orientation of MreB constrains the direction of wall insertion. This leaves the force driving motion open."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rod_directed_insertion",
+            "predicate": "contributes to",
+            "object": "rod_sidewall_geometry",
+            "description": "The pattern of new wall material helps maintain a cylindrical sidewall as the cell grows.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.1203285",
+                "snippet": "radial hoops of new peptidoglycan",
+                "notes": "The authors infer the orientation of the deposited material from motion of the synthesis machinery."
+              },
+              {
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "to reinforce rod shape",
+                "notes": "The later analysis connects orientation to the persistence of rod geometry. The detailed feedback mechanism is a model."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rod_directed_insertion",
+            "predicate": "contributes to",
+            "object": "rod_sidewall_extension",
+            "description": "Wall synthesis permits extension of the rod.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.1203285",
+                "snippet": "action of cell wall synthesis complexes",
+                "notes": "The authors associate elongation with moving enzyme complexes. Arresting synthesis also stops MreB movement."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rod_sidewall_extension",
             "predicate": "has output",
-            "object": "lateral_cell_wall_elongation",
-            "description": "Directed peptidoglycan synthesis elongates rod-shaped cells.",
+            "object": "rod_axial_elongation",
+            "description": "The new cylindrical region lengthens as the rod grows.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro2677",
-                "snippet": "elongation mode of peptidoglycan synthesis",
-                "notes": "Supports peptidoglycan synthesis in cell elongation."
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "rapid elongation into nascent rods",
+                "notes": "The study followed the emergence and elongation of local bulges."
               }
             ],
             "predicate_id": "RO:0002234"
           },
           {
-            "subject": "lateral_cell_wall_elongation",
-            "predicate": "regulates",
-            "object": "rod_shaped_trait",
-            "description": "Lateral wall elongation preserves the cylindrical rod morphology.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.tim.2011.11.004",
-                "snippet": "restores its rod shape",
-                "notes": "Supports MreB-associated cell-wall synthesis as important for rod shape restoration and maintenance."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "ftsZ",
-            "predicate": "coordinates with",
-            "object": "peptidoglycan_synthesis",
-            "description": "FtsZ coordinates division-associated peptidoglycan synthesis with rod cell morphology.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro1205",
-                "snippet": "FtsZ collaborates with penicillin binding proteins",
-                "notes": "Supports FtsZ-PBP collaboration in bacterial cell-shape generation."
-              }
-            ]
-          },
-          {
-            "subject": "rodA_pbp2_complex",
-            "predicate": "positively regulates",
-            "object": "rod_shaped_trait",
-            "description": "The active elongation synthase complex supports proper rod-shaped morphology during growth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "Structural opening couples RodA glycan polymerization and PBP2 crosslinking, a coupling essential in vivo for rod-shaped growth."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "pbp2_structural_opening",
-            "predicate": "activates",
-            "object": "rodA_polymerization",
-            "description": "Conformational opening of PBP2 allosterically stimulates RodA polymerization.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "Structural opening promotes RodA polymerization activity."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "pbp2_structural_opening",
-            "predicate": "enables",
-            "object": "pg_crosslinking",
-            "description": "The open state elevates the PBP2 TP domain toward the PG layer, enabling crosslinking.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "Opening of PBP2 elevates the TP domain, facilitating crosslinking."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "mreC",
-            "predicate": "activates",
-            "object": "rodA_pbp2_complex",
-            "description": "MreC binds the PBP2 pedestal domain and biases RodA-PBP2 into the open, catalytically active conformation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-39037-9",
-                "notes": "MreC is implicated as an activator that promotes the open, catalytically active conformation of PBP2."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "rodA_polymerization",
-            "predicate": "regulates",
-            "object": "elongasome_processivity",
-            "description": "RodA abundance/activity tunes processive dynamics of MreB-associated elongasomes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-49785-x",
-                "notes": "RodA abundance regulates elongasome processivity, reversal frequency, and pausing."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "elongasome_processivity",
+            "subject": "rod_axial_elongation",
             "predicate": "contributes to",
-            "object": "sidewall_reinforcement",
-            "description": "Processive circumferential synthesis lays long glycan hoops that mechanically reinforce the cylinder.",
+            "object": "rod_shaped_trait",
+            "description": "Elongation is one feature of the rod outline.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-49785-x",
-                "notes": "Long glycan strands act as barrel-hoop-like reinforcing structures of the rod sidewall."
+                "reference": "DOI:10.1126/science.1203285",
+                "snippet": "perpendicular to its length",
+                "notes": "The trajectories run across the long axis. Elongation alone does not establish the shape of the cross section."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rod_sidewall_geometry",
+            "predicate": "contributes to",
+            "object": "rod_shaped_trait",
+            "description": "Together with an elongated outline, the cylindrical body gives the observed rod form.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.32471",
+                "snippet": "rod shape forms locally",
+                "notes": "The study follows locally rod-shaped regions through recovery. The record allows either rounded or flat ends."
               }
             ],
             "predicate_id": "RO:0002326"
@@ -224842,6 +224769,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope rod_shaped_mreB_peptidoglycan=NONMECHANISTIC with scope_notes; marked 4 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (mreB, rod_complex, rodA_pbp2_complex, mreC).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T12:53:39Z",
+        "curator": "codex",
+        "action": "CONNECT_ROD_FORM_TO_SIDEWALL_GROWTH_AND_ELONGATION",
+        "changes": "Use METPO for the shape definition and retain the bacterial morphology review. Follow the emergence of a cylindrical region and its extension along one axis. Keep the geometry of the ends open. Record the strain provenance of the MreB example.",
         "llm_assisted": true
       }
     ]
@@ -232892,7 +232826,7 @@
     "identifier": "METPO:1000686",
     "label": "vibrio shaped",
     "definition": "A cell shape in which an organism has a curved rod or comma morphology, characterized by a short curved cylindrical form with a single arc.",
-    "definition_source": "DOI:10.1016/j.cell.2016.12.019",
+    "definition_source": "https://w3id.org/metpo/1000686",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -232914,237 +232848,205 @@
     "created_by": "Jed Dongjin Kim-Ozaeta",
     "evidence": [
       {
-        "reference": "DOI:10.1016/j.cell.2016.12.019",
-        "snippet": "V. cholerae has a characteristic curved rod morphology",
-        "notes": "Supports vibrio/comma morphology and a source-backed curvature mechanism in Vibrio cholerae."
+        "reference": "https://w3id.org/metpo/1000686",
+        "snippet": "cylindrical form with a single arc",
+        "notes": "The definition matches the complete annotation in the June 2026 METPO release. The earlier research report repeats the wording. The ontology annotation provides the source."
+      },
+      {
+        "reference": "DOI:10.1128/JB.01371-09",
+        "snippet": "vibrioid bacterium Caulobacter crescentus",
+        "notes": "The authors explicitly use the morphological term for Caulobacter. The name of a bacterial genus is a separate matter."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:666",
-        "taxon_label": "Vibrio cholerae",
-        "note": "Comma-shaped (curved-rod) vibrio; cholera agent and the canonical Vibrio.",
-        "reference": "PMID:28086090"
+        "taxon_id": "NCBITaxon:565050",
+        "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+        "reference": "DOI:10.1038/emboj.2009.61",
+        "note": "Figure 3A shows the short, curved CB15N wild type with a single bend. The authors use the name Caulobacter crescentus for this bacterium. The vibrioid designation also appears in the independent study of envelope association."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "vibrio_shaped_crvA_curvature",
-        "title": "Vibrio-shape CrvA curvature mechanism",
-        "description": "Evidence-backed causal sketch linking vibrioid curved-rod morphology to periplasmic CrvA polymers and asymmetric peptidoglycan insertion.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "graph_id": "vibrioid_outline_of_caulobacter",
+        "title": "The single bend of a short Caulobacter rod",
+        "description": "Envelope-associated crescentin contributes to unequal extension of the cell wall. A single bend in a short rod gives this bacterium a vibrioid outline.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The graph accounts for the bend in an already short cell. It leaves control of cell length open. The comparison excludes elongated helical cells and does not imply a taxonomic assignment or a common mechanism across all curved rods.",
         "nodes": [
           {
             "node_id": "vibrio_shaped_trait",
             "label": "vibrio shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000686",
-            "description": "Short curved-rod or comma-shaped bacterial morphology."
+            "description": "A cell shape in which an organism has a curved rod or comma morphology, characterized by a short curved cylindrical form with a single arc.",
+            "grounding": "METPO:1000686"
           },
           {
-            "node_id": "crvA",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "CrvA",
+            "node_id": "cell_shape_trait",
+            "label": "cell shape",
+            "node_type": "TRAIT",
+            "description": "A phenotype that describes the characteristic three-dimensional morphological form of a microbial cell, determined by cell wall structure, cytoskeletal elements, and environmental factors.",
+            "grounding": "METPO:1000666"
+          },
+          {
+            "node_id": "crescentin",
+            "label": "crescentin",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Periplasmic polymer-forming curvature determinant in Vibrio."
+            "description": "This intermediate filament-like protein forms an assembly along one side of the cell.",
+            "gene_symbols": [
+              "creS"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0H3CD98",
+                "protein_label": "Crescentin",
+                "gene_symbol": "creS",
+                "taxon_id": "NCBITaxon:565050",
+                "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000001364",
+                "entry_version": 37,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "The native CreS protein forms a filamentous assembly that influences where the growing wall extends.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/emboj.2009.61",
+                    "snippet": "wild-type levels of crescentin",
+                    "notes": "The caption of Figure 3A identifies the CB15N parent. UniProt links creS to the NA1000 or CB15N reference genome. The accession represents the parental protein."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The UniProt entry links IPR043652 to the coiled-coil region and IPR057274 to the N-terminal region. Neither cross-reference denotes the whole protein."
           },
           {
-            "node_id": "periplasmic_filament",
-            "label": "periplasmic filament",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "CrvA polymer structure at the inner curved face of the cell."
+            "node_id": "crescentin_envelope_association",
+            "label": "association of crescentin filaments with the envelope",
+            "node_type": "STATE",
+            "description": "The filamentous assembly lies against the envelope on the inner side of the bend.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This state specifies a particular protein assembly in association with the envelope. A membrane identifier would omit this relationship."
           },
           {
-            "node_id": "asymmetric_peptidoglycan_insertion",
-            "label": "asymmetric peptidoglycan insertion",
+            "node_id": "differential_pg_insertion",
+            "label": "unequal insertion of peptidoglycan around the sidewall",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Unequal cell-wall insertion across inner and outer faces."
-          },
-          {
-            "node_id": "cell_body_curvature",
-            "label": "cell-body curvature",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Curving of an otherwise rod-like cell body."
-          },
-          {
-            "node_id": "crvB",
+            "description": "The length of new peptidoglycan along the cell axis varies between the two sides of a growing cell.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "CrvB",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Periplasmic curvature determinant that co-assembles with CrvA into the inner-curve filament."
+            "grounding_notes": "GO:0009252 identifies peptidoglycan synthesis. The relevant observation here is a difference in the pattern of insertion across one cell."
           },
           {
-            "node_id": "vadR_srna",
-            "label": "VadR sRNA",
-            "node_type": "RNA",
-            "description": "Small RNA that post-transcriptionally represses crvA mRNA to limit curvature."
+            "node_id": "long_axis_bend",
+            "label": "curved",
+            "node_type": "QUALITY",
+            "description": "A bend in the longitudinal axis of the cell body. This quality does not specify a radius.",
+            "grounding": "PATO:0000406"
           },
           {
-            "node_id": "crvA_mrna",
-            "label": "crvA mRNA",
-            "node_type": "RNA",
-            "description": "Messenger RNA encoding the CrvA curvature determinant."
-          },
-          {
-            "node_id": "vxrAB_tcs",
+            "node_id": "vibrioid_short_arc",
+            "label": "short rod with a single bend",
+            "node_type": "QUALITY",
+            "description": "The cell body has one visible arc in a short rod. A longer cell with repeated turns falls outside this description.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "VxrAB two-component system",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Two-component signaling system that activates vadR transcription."
-          },
-          {
-            "node_id": "cyclic_di_gmp",
-            "label": "cyclic di-GMP",
-            "node_type": "CHEMICAL",
-            "description": "Second messenger that, when elevated, decreases cell curvature to generate straight rods.",
-            "grounding": "CHEBI:49537"
+            "grounding_notes": "PATO:0000406 denotes a curved shape in general. The number of bends and the rod geometry distinguish this more specific outline."
           }
         ],
         "edges": [
           {
-            "subject": "crvA",
-            "predicate": "self-assembles into",
-            "object": "periplasmic_filament",
-            "description": "CrvA forms periplasmic filaments at the inner face of cell curvature.",
+            "subject": "vibrio_shaped_trait",
+            "predicate": "is a",
+            "object": "cell_shape_trait",
+            "description": "The release places this form directly under cell shape.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cell.2016.12.019",
-                "snippet": "CrvA self-assembles into filaments at the inner face",
-                "notes": "Supports CrvA as a periplasmic polymer at the inner curvature."
-              }
-            ]
-          },
-          {
-            "subject": "periplasmic_filament",
-            "predicate": "patterns",
-            "object": "asymmetric_peptidoglycan_insertion",
-            "description": "CrvA filaments pattern differential peptidoglycan insertion.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.cell.2016.12.019",
-                "snippet": "asymmetrically patterns peptidoglycan insertion",
-                "notes": "Supports CrvA-dependent spatial patterning of wall insertion."
-              }
-            ]
-          },
-          {
-            "subject": "asymmetric_peptidoglycan_insertion",
-            "predicate": "causes",
-            "object": "cell_body_curvature",
-            "description": "Unequal peptidoglycan insertion creates more material on the outer face than the inner face, curving the cell.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.cell.2016.12.019",
-                "snippet": "causing more material insertions into the outer face",
-                "notes": "Supports asymmetric wall insertion as the proximal cause of curvature."
+                "reference": "https://w3id.org/metpo/1000666",
+                "snippet": "three-dimensional morphological form of a microbial cell",
+                "notes": "METPO defines the parent in terms of the form of one cell. The release assigns both broad and more specific geometric descriptions directly to cell shape."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "cell_body_curvature",
-            "predicate": "confers",
-            "object": "vibrio_shaped_trait",
-            "description": "Curved rod morphology produces the vibrioid/comma-shaped trait.",
+            "subject": "crescentin",
+            "predicate": "contributes to",
+            "object": "crescentin_envelope_association",
+            "description": "Crescentin forms an assembly at the cell envelope.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cell.2016.12.019",
-                "snippet": "characteristic curved rod morphology",
-                "notes": "Supports the observed Vibrio morphology as a curved-rod shape."
+                "reference": "DOI:10.1128/JB.01371-09",
+                "snippet": "cell envelope-associated cytoskeletal structure",
+                "notes": "The authors describe the location of the assembly and distinguish a defect in association from the absence of a normal surface component."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "crescentin_envelope_association",
+            "predicate": "contributes to",
+            "object": "differential_pg_insertion",
+            "description": "The assembly influences where the cell wall extends.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01371-09",
+                "snippet": "controls cell wall growth",
+                "notes": "The envelope comparison links normal association to the shape phenotype."
+              },
+              {
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "gradient of peptidoglycan insertion",
+                "notes": "The comparison of straight and strongly curved walls in Figure 3F supplies the spatial evidence. The role of association in that pattern is an inference across studies."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "differential_pg_insertion",
+            "predicate": "has output",
+            "object": "long_axis_bend",
+            "description": "Unequal extension creates a bend in the growing wall.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "elongation rate gradient",
+                "notes": "The authors explain how the two sides acquire different lengths. The schematic in Figure 3E relates these lengths to the bend."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "long_axis_bend",
+            "predicate": "contributes to",
+            "object": "vibrioid_short_arc",
+            "description": "In the short wild-type cell, the bend gives the rod a single arc.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "with wild-type levels of crescentin (CB15N)",
+                "notes": "The parent in the middle column of Figure 3A has a curved rod outline. The more strongly curved cells in the right column are a separate comparison."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "vibrioid_short_arc",
+            "predicate": "confers",
+            "object": "vibrio_shaped_trait",
+            "description": "This short curved outline is the vibrioid form described for Caulobacter.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/S0092-8674(03)00935-8",
+                "snippet": "vibrioid and helical shapes",
+                "notes": "The original account distinguishes two forms. The single bend in the wild-type example supports the vibrioid assignment."
+              },
+              {
+                "reference": "DOI:10.1128/JB.01371-09",
+                "snippet": "vibrioid bacterium",
+                "notes": "The second paper independently applies the shape term to Caulobacter."
               }
             ],
             "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "crvB",
-            "predicate": "increases",
-            "object": "cell_body_curvature",
-            "description": "CrvB expression increases CrvA assembly and cell curvature in a dose-dependent manner.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1101/2020.02.20.954503",
-                "notes": "crvB expression increased CrvA-GFP assembly as well as cell curvature in a dose-dependent manner."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "crvB",
-            "predicate": "colocalizes with",
-            "object": "periplasmic_filament",
-            "description": "CrvB colocalizes with CrvA in the same periplasmic inner-curve filament structure.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1101/2020.02.20.954503",
-                "notes": "Both proteins localized to the same structure; CrvB-GFP filaments colocalized with periplasmic DsbA-mCherry."
-              }
-            ]
-          },
-          {
-            "subject": "vadR_srna",
-            "predicate": "represses",
-            "object": "crvA_mrna",
-            "description": "VadR sRNA is a post-transcriptional inhibitor of crvA mRNA.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-020-19890-8",
-                "notes": "The VadR small RNA acts as a post-transcriptional inhibitor of the crvA mRNA."
-              }
-            ]
-          },
-          {
-            "subject": "crvA_mrna",
-            "predicate": "translated into",
-            "object": "crvA",
-            "description": "crvA mRNA is translated into the CrvA curvature determinant protein.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-020-19890-8",
-                "notes": "crvA mRNA encodes the periplasmic CrvA protein that determines cell curvature."
-              }
-            ]
-          },
-          {
-            "subject": "vadR_srna",
-            "predicate": "decreases",
-            "object": "cell_body_curvature",
-            "description": "Mutation of vadR increases cell curvature whereas overexpression has the inverse effect, indicating VadR limits curvature.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-020-19890-8",
-                "notes": "Mutation of vadR increases cell curvature, whereas overexpression has the inverse effect."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "vxrAB_tcs",
-            "predicate": "activates transcription of",
-            "object": "vadR_srna",
-            "description": "The VxrAB two-component system activates vadR transcription.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-020-19890-8",
-                "notes": "vadR transcription is activated by the VxrAB two-component system."
-              }
-            ]
-          },
-          {
-            "subject": "cyclic_di_gmp",
-            "predicate": "decreases",
-            "object": "cell_body_curvature",
-            "description": "High c-di-GMP concentrations decrease cell curvature to generate straight rods.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.2010199117",
-                "notes": "High c-di-GMP concentrations decrease cell curvature to generate straight rods."
-              }
-            ],
-            "predicate_id": "RO:0002212"
           }
         ]
       }
@@ -233211,6 +233113,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope vibrio_shaped_crvA_curvature=NONMECHANISTIC with scope_notes; marked 3 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (crvA, crvB, vxrAB_tcs); retyped 2 node(s) (vadR_srna->RNA, crvA_mrna->RNA).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T12:53:39Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_VIBRIOID_SHAPE_FROM_BROADER_CURVATURE",
+        "changes": "Match the METPO definition with the short CB15N cells in Figure 3A. Use the independent vibrioid description and the evidence for an envelope-associated filament. Distinguish the origin of curvature from the separate control of cell length.",
         "llm_assisted": true
       }
     ]

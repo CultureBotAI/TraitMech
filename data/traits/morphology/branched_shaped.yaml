@@ -1,7 +1,7 @@
 identifier: METPO:1000687
 label: branched shaped
-definition: A cell shape in which an organism forms lateral branches from filamentous
-  or hyphal cells.
+definition: A cell shape in which one or more lateral extensions grow from the side
+  of a filament or hypha.
 definition_source: DOI:10.1016/j.mib.2012.10.012
 trait_category: MORPHOLOGY
 term_kind: CLASS
@@ -16,199 +16,194 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: corrected-from-metpo.owl
 evidence:
+- reference: https://w3id.org/metpo/1000687
+  snippet: branched shaped
+  notes: The METPO annotation identifies this class. The definition is a curatorial
+    description of the form documented in the literature.
 - reference: DOI:10.1016/j.mib.2012.10.012
-  snippet: Streptomyces grow by tip extension and through the initiation of new branches
-  notes: Supports branched morphology as a Streptomyces hyphal growth phenotype.
+  snippet: initiation of new branches
+  notes: The review describes the formation of branches during growth in Streptomyces.
+    The lateral position is visible in the time series described in the primary article.
+- reference: DOI:10.1371/journal.pcbi.1002423
+  snippet: lateral wall
+  notes: The authors traced the origin of a new focus on the flank of a pre-existing
+    hypha.
 canonical_examples:
-- taxon_id: NCBITaxon:1681
-  taxon_label: Bifidobacterium bifidum
-  note: Y-shaped / branched (bifid) cell morphology; model gut commensal actinobacterium.
-  reference: PMID:20805404
+- taxon_id: NCBITaxon:100226
+  taxon_label: Streptomyces coelicolor A3(2)
+  reference: DOI:10.1371/journal.pcbi.1002423
+  note: In the time series of Streptomyces coelicolor A3(2) hyphae, a new tip grows
+    out from the side of an extending filament. The imaging strain K112 carries the
+    DivIVA reporter.
 causal_graphs:
-- graph_id: branched_shaped_streptomyces_branching
-  title: Branched-shape Streptomyces branch-site mechanism
-  description: Evidence-backed causal sketch linking branched morphology to DivIVA
-    foci, branch-site selection, polarisome behavior, local peptidoglycan assembly,
-    and lateral branch outgrowth.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: branched_shaped_lateral_tip
+  title: How a new tip emerges from the side of a filament
+  description: In Streptomyces coelicolor a DivIVA cluster can separate from the assembly
+    at an advancing tip. A smaller focus remains behind and can mark a site of new
+    wall growth. A branch then extends along a new axis.
+  scope_status: MECHANISTIC
+  scope_notes: The authors traced 42 of 52 new branches to splitting of the focus
+    at a growing tip. This fraction concerns the origin of branches. It does not estimate
+    how many foci become branches. A proposed threshold for focus size remains a model
+    assumption.
   nodes:
   - node_id: branched_shaped_trait
     label: branched shaped
     node_type: TRAIT
+    description: A cell shape in which one or more lateral extensions grow from the
+      side of a filament or hypha.
     grounding: METPO:1000687
-    description: Filamentous bacterial morphology with lateral branches.
-  - node_id: divIVA_foci
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: DivIVA foci
+  - node_id: cell_shape_trait
+    label: cell shape
+    node_type: TRAIT
+    description: A phenotype that describes the characteristic three-dimensional morphological
+      form of a microbial cell, determined by cell wall structure, cytoskeletal elements,
+      and environmental factors.
+    grounding: METPO:1000666
+  - node_id: actino_diviva
+    label: DivIVA
     node_type: GENE_OR_PROTEIN
-    description: DivIVA assemblies marking future Streptomyces branch sites.
-  - node_id: branch_site_selection
-    label: branch-site selection
+    description: A polarity protein that helps organize growth at the tips of actinobacterial
+      filaments.
+    gene_symbols:
+    - divIVA
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9S2X4
+      protein_label: Cell wall synthesis protein Wag31
+      gene_symbol: divIVA
+      taxon_id: NCBITaxon:100226
+      taxon_label: Streptomyces coelicolor (strain ATCC BAA-471 / A3(2) / M145)
+      entry_status: UNREVIEWED
+      proteome_id: UP000001973
+      entry_version: 111
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: DivIVA helps organize local wall growth at the extending end of a filament
+        and at emerging branches.
+      evidence:
+      - reference: DOI:10.1038/s41467-025-58093-x
+        snippet: divIVA (SCO2077)
+        notes: The article names the gene at SCO2077. The unreviewed UniProt entry
+          calls the product Wag31 and gives the ordered locus without a gene symbol.
+          The accession identifies the native reference protein.
+      - reference: DOI:10.1046/j.1365-2958.2003.03660.x
+        snippet: Streptomyces coelicolor homologue
+        notes: The functional study identifies the DivIVA homologue in this organism.
+          A fluorescent reporter located the protein near sites of wall assembly.
+    grounding: InterPro:IPR007793
+  - node_id: actino_tip_focus_split
+    label: separation of a smaller DivIVA focus at the tip
     node_type: BIOLOGICAL_PROCESS
-    description: Selection of a new site for lateral branch outgrowth.
-  - node_id: polarisome_behavior
-    label: polarisome behavior
-    node_type: BIOLOGICAL_PROCESS
-    description: Dynamics of the polar growth machinery that controls branch growth.
-  - node_id: local_cell_wall_assembly
-    label: local cell-wall assembly
-    node_type: BIOLOGICAL_PROCESS
-    description: Peptidoglycan assembly at a new growth zone.
-  - node_id: lateral_branch_outgrowth
-    label: lateral branch outgrowth
-    node_type: BIOLOGICAL_PROCESS
-    description: Emergence and extension of a new hyphal branch.
-  - node_id: polarisome_splitting
-    label: DivIVA polarisome splitting
-    node_type: BIOLOGICAL_PROCESS
-    description: Splitting of polarisomes at growing tips generating daughter polarisomes.
-  - node_id: divIVA_scy_filp_polarisome
+    description: A cluster separates from the DivIVA assembly at an extending tip.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: DivIVA/Scy/FilP polarisome
-    node_type: GENE_OR_PROTEIN
-    description: Apical polarisome complex of DivIVA with Scy and FilP.
-  - node_id: pg_enzyme_localization
-    label: localization of peptidoglycan synthases and hydrolases to the apex
-    node_type: BIOLOGICAL_PROCESS
-    description: Recruitment of cell-wall synthesis enzymes to the growing pole.
-  - node_id: afsk_divIVA_phosphorylation
-    label: AfsK-mediated DivIVA phosphorylation
-    node_type: BIOLOGICAL_PROCESS
-    description: AfsK kinase phosphorylation of DivIVA driving new polarisome formation.
-  - node_id: multiple_polarisomes_hyperbranching
-    label: multiple new polarisomes and hyperbranching
+    grounding_notes: GO:0030010 concerns polarity establishment. This event concerns
+      the origin of a particular protein cluster before outgrowth.
+  - node_id: actino_side_focus
+    label: lateral concentration of DivIVA
     node_type: STATE
-    description: Formation of extra polarisomes producing a hyperbranching phenotype.
-  - node_id: sppa_divIVA_dephosphorylation
-    label: SppA dephosphorylation of DivIVA
+    description: DivIVA remains concentrated in a small region of the lateral membrane
+      as the original tip moves on.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A prospective site with a DivIVA focus can precede visible growth.
+      GO:0030427 describes a site of polarized growth.
+  - node_id: actino_branch_site
+    label: establishment of cell polarity
     node_type: BIOLOGICAL_PROCESS
-    description: SppA phosphatase reversal of DivIVA phosphorylation opposing hyperbranching.
-  - node_id: cell_wall_stress
-    label: cell-wall stress (bacitracin/vancomycin)
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Antibiotic-induced cell-wall stress signaling.
-  - node_id: stlp_membrane_microdomains
-    label: StlP membrane microdomain formation
+    description: A new region of the sidewall acquires a direction of growth distinct
+      from the original axis.
+    grounding: GO:0030010
+  - node_id: actino_side_extension
+    label: lateral branch extension
     node_type: BIOLOGICAL_PROCESS
-    description: Stomatin-like protein StlP organizing membrane microdomains governing
-      polar growth.
-  - node_id: proper_polar_growth_branch_spacing
-    label: proper polar growth and normal branch spacing
-    node_type: STATE
-    description: Regulated polar growth yielding normal tip-to-branch distance.
+    description: A new growing tip emerges from the side of the filament and extends
+      along a second axis.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0009932 covers tip growth at any cell end. Here the new tip
+      develops on the side of an existing hypha. GO:0030448 specifies growth of fungi.
+  - node_id: actino_branched_outline
+    label: branched
+    node_type: QUALITY
+    description: The outline has a side extension in addition to the original axis.
+    grounding: PATO:0000402
   edges:
-  - subject: divIVA_foci
-    predicate: marks
-    object: branch_site_selection
-    description: DivIVA foci mark sites where lateral branches will emerge.
+  - subject: branched_shaped_trait
+    predicate: is a
+    object: cell_shape_trait
+    description: METPO places this form directly under cell shape.
     evidence:
-    - reference: DOI:10.1371/journal.pgen.1002423
-      snippet: mark sites of future branch outgrowth
-      notes: Supports DivIVA foci as branch-site markers.
-  - subject: branch_site_selection
-    predicate: controls
-    object: polarisome_behavior
-    description: Branch-site selection controls where new polar growth machinery is
-      established.
+    - reference: https://w3id.org/metpo/1000666
+      snippet: three-dimensional morphological form
+      notes: The June 2026 release defines the parent and gives the subclass relation.
+        The child has a label and related synonym data.
+    predicate_id: rdfs:subClassOf
+  - subject: actino_diviva
+    predicate: participates in
+    object: actino_tip_focus_split
+    description: The cluster that separates contains DivIVA.
     evidence:
-    - reference: DOI:10.1016/j.mib.2012.10.012
-      snippet: principal mechanism of branch site selection
-      notes: Supports branch-site selection as a regulated mechanism.
-    predicate_id: RO:0002211
-  - subject: polarisome_behavior
-    predicate: directs
-    object: local_cell_wall_assembly
-    description: Polarisome behavior directs local wall assembly at the branch site.
+    - reference: DOI:10.1371/journal.pcbi.1002423
+      snippet: new DivIVA foci break off
+      notes: The reporter study traced 42 of 52 nascent branches back to splitting
+        at an extending tip. Dim foci could escape detection.
+    predicate_id: biolink:participates_in
+  - subject: actino_tip_focus_split
+    predicate: has output
+    object: actino_side_focus
+    description: The smaller focus remains behind as the tip advances.
     evidence:
-    - reference: DOI:10.1016/j.mib.2012.10.012
-      snippet: modulate polar growth and hyphal branching
-      notes: Supports polarisome modulation of polar growth and branching.
-    predicate_id: RO:0002211
-  - subject: local_cell_wall_assembly
-    predicate: regulates
-    object: lateral_branch_outgrowth
-    description: Local wall assembly drives emergence of the lateral branch.
-    evidence:
-    - reference: DOI:10.1016/j.mib.2012.10.012
-      snippet: apical growth requires the localization of the machinery
-      notes: Supports localized wall-building machinery as needed for apical branch
-        outgrowth.
-    predicate_id: RO:0002211
-  - subject: lateral_branch_outgrowth
-    predicate: manifests as
-    object: branched_shaped_trait
-    description: Lateral branch outgrowth manifests the branched-shape phenotype.
-    evidence:
-    - reference: DOI:10.1016/j.mib.2012.10.012
-      snippet: initiation of new branches
-      notes: Supports branched morphology as a Streptomyces growth phenotype.
-    predicate_id: METPO:2007400
-  - subject: polarisome_splitting
-    predicate: causes
-    object: lateral_branch_outgrowth
-    description: Polarisome splitting at growing tips generates daughter polarisomes
-      that coordinate new lateral branch emergence.
-    evidence:
-    - reference: DOI:10.1093/femsml/uqad020
-      notes: Splitting of polarisomes at growing tips generates daughter polarisomes
-        that coordinate emergence of new lateral branches upon reaching a critical
-        size.
-    predicate_id: biolink:causes
-  - subject: divIVA_scy_filp_polarisome
-    predicate: localizes
-    object: pg_enzyme_localization
-    description: The DivIVA/Scy/FilP polarisome localizes peptidoglycan synthases
-      and hydrolases to the apex.
-    evidence:
-    - reference: DOI:10.1128/mbio.01492-24
-      notes: The polarisome composed of DivIVA with Scy and FilP localizes cell-wall
-        enzymes to one pole, linking polarity establishment to branching.
-  - subject: afsk_divIVA_phosphorylation
-    predicate: stimulates
-    object: multiple_polarisomes_hyperbranching
-    description: AfsK-mediated DivIVA phosphorylation disassembles the apical polarisome
-      and stimulates multiple new polarisomes.
-    evidence:
-    - reference: DOI:10.1093/femsml/uqad020
-      notes: Constitutive AfsK activity/high DivIVA phosphorylation disassembles the
-        apical polarisome and stimulates multiple new polarisomes, producing a hyperbranching
-        phenotype.
-  - subject: sppa_divIVA_dephosphorylation
-    predicate: opposes
-    object: multiple_polarisomes_hyperbranching
-    description: SppA dephosphorylation of DivIVA opposes AfsK-driven hyperbranching,
-      defining a reversible branching-control circuit.
-    evidence:
-    - reference: DOI:10.1093/femsml/uqad020
-      notes: AfsK phosphorylates DivIVA in response to bacitracin/vancomycin stress,
-        while SppA dephosphorylates DivIVA, defining a reversible branching-control
-        circuit.
-  - subject: cell_wall_stress
-    predicate: activates
-    object: afsk_divIVA_phosphorylation
-    description: Cell-wall stress activates AfsK-dependent DivIVA phosphorylation.
-    evidence:
-    - reference: DOI:10.1093/femsml/uqad020
-      notes: AfsK phosphorylates DivIVA in response to cell-wall stress (e.g., bacitracin,
-        vancomycin).
-    predicate_id: RO:0002213
-  - subject: stlp_membrane_microdomains
+    - reference: DOI:10.1371/journal.pcbi.1002423
+      snippet: remains fixed in place
+      notes: The time series follows the position and increasing intensity of a focus
+        before visible outgrowth.
+    predicate_id: RO:0002234
+  - subject: actino_side_focus
     predicate: contributes to
-    object: proper_polar_growth_branch_spacing
-    description: StlP membrane microdomain formation contributes to proper polar growth
-      and normal branch spacing.
+    object: actino_branch_site
+    description: The focus can help establish a new region of wall growth.
     evidence:
-    - reference: DOI:10.1038/s41467-025-58093-x
-      notes: Loss of StlP leads to branching of filaments; constitutive stlP expression
-        notably reduces lateral branching and increases tip-to-branch distance.
+    - reference: DOI:10.1128/JB.00839-08
+      snippet: new zones of cell wall assembly
+      notes: The authors combine the timing of DivIVA localization with evidence that
+        new assembly sites can form at DivIVA foci. They do not establish that all
+        foci become branches.
     predicate_id: RO:0002326
+  - subject: actino_branch_site
+    predicate: contributes to
+    object: actino_side_extension
+    description: A branch extends from the new growth site.
+    evidence:
+    - reference: DOI:10.1128/JB.00839-08
+      snippet: where lateral branches will emerge
+      notes: The imaging report places DivIVA at prospective sites. The later time
+        series follows a new tip at one such site.
+    - reference: DOI:10.1371/journal.pcbi.1002423
+      snippet: a new branch is formed
+      notes: Figure 1 describes the branch emerging from the position of the focus.
+    predicate_id: RO:0002326
+  - subject: actino_side_extension
+    predicate: has output
+    object: actino_branched_outline
+    description: The parent filament and its new extension form a forked outline.
+    evidence:
+    - reference: DOI:10.1016/j.mib.2012.10.012
+      snippet: grow by tip extension
+      notes: The review distinguishes extension of an existing tip from the addition
+        of a branch.
+    - reference: DOI:10.1371/journal.pcbi.1002423
+      snippet: the original branch
+      notes: The old and new tips both continue to extend in the Figure 1 example.
+    predicate_id: RO:0002234
+  - subject: actino_branched_outline
+    predicate: confers
+    object: branched_shaped_trait
+    description: A lateral extension from the original filament gives the cell its
+      branched form.
+    evidence:
+    - reference: DOI:10.1046/j.1365-2958.2003.03660.x
+      snippet: hyphal tips and lateral branches
+      notes: The localization study distinguishes the lateral extensions from the
+        original ends of the filament.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.896783+00:00'
   curator: seed_from_metpo
@@ -273,4 +268,11 @@ curation_history:
     the tranche: set graph scope branched_shaped_streptomyces_branching=NONMECHANISTIC
     with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (divIVA_foci, divIVA_scy_filp_polarisome).'
+  llm_assisted: true
+- timestamp: '2026-12-18T12:53:39Z'
+  curator: codex
+  action: TRACE_THE_ORIGIN_OF_A_LATERAL_BRANCH
+  changes: Correct the PLOS journal identifier. Distinguish a protein cluster at a
+    prospective site from a new growth axis. Keep the denominator of the published
+    count explicit. Check the DivIVA family, reference locus and strain background.
   llm_assisted: true

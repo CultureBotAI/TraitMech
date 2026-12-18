@@ -2,7 +2,7 @@ identifier: METPO:1000667
 label: bacillus shaped
 definition: A cell shape characterized by an elongated, rod cylindrical morphology
   with relatively parallel sides and rounded ends.
-definition_source: DOI:10.1146/annurev-cellbio-010521-010834
+definition_source: https://w3id.org/metpo/1000667
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,194 +14,206 @@ synonyms:
   source: metpo.owl
 created_by: Anthea Guo
 evidence:
-- reference: DOI:10.1146/annurev-cellbio-010521-010834
-  snippet: bacterial rod shape formation
-  notes: Supports bacillus shape as a rod-like bacterial morphogenesis phenotype.
+- reference: https://w3id.org/metpo/1000667
+  snippet: parallel sides and rounded ends
+  notes: The definition matches the complete annotation in the June 2026 METPO release.
+    The research report also gives this wording. The authoritative source here is
+    the ontology annotation.
+- reference: DOI:10.1007/s10482-021-01590-y
+  snippet: a cylinder and two hemispherical poles
+  notes: The authors distinguish the cylindrical body from its rounded ends in Bacillus
+    subtilis. The paper gives a mechanical interpretation of the ends.
 canonical_examples:
 - taxon_id: NCBITaxon:1423
   taxon_label: Bacillus subtilis
-  note: The namesake bacillus (straight rod); model Gram-positive rod-shaped bacterium.
-  reference: PMID:9384377
+  reference: DOI:10.1007/s10482-021-01590-y
+  note: The study distinguishes the cylindrical region of a vegetative cell from its
+    two hemispherical poles. The rounded ends occur in intact cells.
 causal_graphs:
-- graph_id: bacillus_shaped_rod_elongation
-  title: Bacillus-shape rod elongation mechanism
-  description: Evidence-backed causal sketch linking bacillus morphology to MreB-organized
-    Rod complexes, lateral peptidoglycan insertion, and FtsZ-coupled division.
-  scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+- graph_id: bacillus_shape_cylinder_and_poles
+  title: How a rod acquires a cylindrical body and rounded ends
+  description: In Bacillus subtilis, oriented wall growth helps maintain the cylindrical
+    body. A separate physical model attributes the rounding of the ends to pressure
+    inside the cell.
+  scope_status: MECHANISTIC
+  scope_notes: The wall-growth and pole studies address different parts of the cell.
+    Their findings support a species-level comparison. The pressure model does not
+    require MreB to determine pole shape. The class describes an outline and makes
+    no assignment to a genus.
   nodes:
   - node_id: bacillus_shaped_trait
     label: bacillus shaped
     node_type: TRAIT
+    description: A cell shape characterized by an elongated, rod cylindrical morphology
+      with relatively parallel sides and rounded ends.
     grounding: METPO:1000667
-    description: Elongated cylindrical rod-like bacterial morphology.
-  - node_id: mreB
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
+  - node_id: cell_shape_trait
+    label: cell shape
+    node_type: TRAIT
+    description: A phenotype that describes the characteristic three-dimensional morphological
+      form of a microbial cell, determined by cell wall structure, cytoskeletal elements,
+      and environmental factors.
+    grounding: METPO:1000666
+  - node_id: mreb
     label: MreB
     node_type: GENE_OR_PROTEIN
-    description: Actin-like protein involved in rod-shape maintenance.
-  - node_id: rod_complex
+    description: An actin-like protein whose filaments associate with the membrane
+      and help organize growth of the cell wall.
+    gene_symbols:
+    - mreB
+    protein_examples:
+    - uniprot_id: UniProtKB:Q01465
+      protein_label: Cell shape-determining protein MreB
+      gene_symbol: mreB
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      proteome_id: UP000001570
+      entry_version: 149
+      sequence_version: 3
+      retrieved_on: '2026-12-17'
+      role: MreB filaments help orient the machinery that extends the cylindrical
+        wall.
+      evidence:
+      - reference: DOI:10.7554/eLife.57179
+        snippet: MreB patches rotate perpendicularly
+        notes: The captions for the first two videos of Figure 4 describe motion across
+          the long axis in a derivative of strain 168. The reference accession identifies
+          native MreB in 168. The geometry study also uses a separate PY79 background.
+    grounding: InterPro:IPR004753
+  - node_id: rod_filament_orientation
+    label: preferential alignment of MreB around the cell
+    node_type: STATE
+    description: Filament trajectories tend to run around a cylindrical cell. Individual
+      tracks vary in angle and direction.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: Rod complex
-    node_type: GENE_OR_PROTEIN
-    description: MreB-associated cell-wall elongation machinery.
-  - node_id: peptidoglycan_synthesis
-    label: peptidoglycan synthesis
+    grounding_notes: The distribution of filament orientations relative to the long
+      axis is more specific than filament organization or protein localization.
+  - node_id: rod_directed_insertion
+    label: circumferential insertion of peptidoglycan
     node_type: BIOLOGICAL_PROCESS
-    description: Cell-wall synthesis and remodeling.
-    grounding: GO:0009252
-  - node_id: lateral_cell_wall_elongation
-    label: lateral cell-wall elongation
-    node_type: BIOLOGICAL_PROCESS
-    description: Sidewall growth that lengthens rod-shaped cells.
-  - node_id: ftsZ
-    label: FtsZ
-    node_type: GENE_OR_PROTEIN
-    description: Division-ring protein coordinating septal growth.
-    grounding: InterPro:IPR000158
-  - node_id: peptidoglycan_cell_wall
-    label: peptidoglycan cell wall
-    node_type: CELLULAR_LOCALIZATION
-    description: Peptidoglycan sacculus that protects against osmotic lysis and determines
-      cell shape.
-  - node_id: rodA_pbp2_synthase
+    description: Enzyme complexes insert new wall material in a pattern that tends
+      to run around the cell circumference.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: RodA-PBP2 synthase (Rod complex)
-    node_type: GENE_OR_PROTEIN
-    description: Essential elongasome peptidoglycan synthase responsible for bacterial
-      elongation.
-  - node_id: bacterial_elongation
-    label: bacterial cell elongation
+    grounding_notes: GO:0009252 denotes peptidoglycan synthesis in general. The direction
+      of insertion distinguishes this spatial pattern of growth.
+  - node_id: rod_sidewall_geometry
+    label: cylindrical
+    node_type: QUALITY
+    description: The body of the cell has an approximately constant round cross section
+      over the cylindrical region between the poles.
+    grounding: PATO:0001873
+  - node_id: rod_internal_pressure
+    label: pressure
+    node_type: QUALITY
+    description: The pressure inside an intact bacterial cell acting on its wall.
+    grounding: PATO:0001025
+  - node_id: rod_polar_rounding
+    label: rounding of the cell ends
     node_type: BIOLOGICAL_PROCESS
-    description: Lengthwise growth of the rod-shaped cell driven by elongasome synthesis.
-  - node_id: circumferential_glycan_insertion
-    label: circumferential glycan strand insertion
-    node_type: BIOLOGICAL_PROCESS
-    description: Elongasome-mediated insertion of long glycan strands as barrel-hoop-like
-      reinforcing structures.
-  - node_id: moenomycin
-    label: moenomycin
-    node_type: CHEMICAL
-    description: Antibiotic that inhibits class A penicillin-binding proteins (PG
-      glycosyltransferases).
-    grounding: CHEBI:28908
-  - node_id: class_a_pbps
+    description: Deformation of the polar wall can give it a hemispherical contour.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: class A penicillin-binding proteins
-    node_type: GENE_OR_PROTEIN
-    description: Class A PBPs (aPBPs), a family of peptidoglycan synthases.
-  - node_id: rodZ
-    label: RodZ
-    node_type: GENE_OR_PROTEIN
-    description: Membrane protein broadly implicated in rod-shape maintenance.
-    grounding: InterPro:IPR023690
-  - node_id: spherical_morphology
-    label: spherical cell morphology
-    node_type: TRAIT
-    description: Coccus-like spherical cell shape, the phenotype arising from loss
-      of rod-shape determinants.
+    grounding_notes: GO:0000902 describes cell morphogenesis broadly. This observation
+      concerns deformation at the poles.
+  - node_id: rod_hemispherical_poles
+    label: hemispherical poles
+    node_type: QUALITY
+    description: The two poles of the rod have rounded contours.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001499 describes a sphere. Here only the ends of an elongated
+      body approximate hemispheres.
   edges:
-  - subject: mreB
-    predicate: interacts with
-    object: rod_complex
-    description: MreB filaments interact with the Rod complex that elongates the cell
-      wall.
+  - subject: bacillus_shaped_trait
+    predicate: is a
+    object: cell_shape_trait
+    description: The release places this form directly under cell shape.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-010521-010834
-      snippet: MreB filaments interact with Rod complexes
-      notes: Supports MreB-Rod complex interaction in rod-shape regulation.
-    predicate_id: biolink:interacts_with
-  - subject: rod_complex
-    predicate: directs
-    object: peptidoglycan_synthesis
-    description: Rod complexes direct sidewall peptidoglycan synthesis.
+    - reference: https://w3id.org/metpo/1000666
+      snippet: three-dimensional morphological form
+      notes: METPO defines the parent in terms of the form of one cell. The release
+        assigns both broad and more specific geometric descriptions directly to cell
+        shape.
+    predicate_id: rdfs:subClassOf
+  - subject: mreb
+    predicate: contributes to
+    object: rod_filament_orientation
+    description: Membrane-associated MreB forms filaments that tend to align around
+      the rod.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-010521-010834
-      snippet: Rod complexes drive cell wall insertion
-      notes: Supports Rod complex contribution to wall insertion.
-    predicate_id: RO:0002211
-  - subject: peptidoglycan_synthesis
+    - reference: DOI:10.7554/eLife.32471
+      snippet: circumferentially oriented
+      notes: The tracking analysis for Figure 1B distinguishes MreB from its paralog
+        Mbl and shows a spread of angles.
+    predicate_id: RO:0002326
+  - subject: rod_filament_orientation
+    predicate: contributes to
+    object: rod_directed_insertion
+    description: Oriented filaments help direct the movement of wall synthesis complexes.
+    evidence:
+    - reference: DOI:10.1126/science.1203285
+      snippet: moved circumferentially around the cell
+      notes: The particle tracks show motion of both MreB and the elongation machinery.
+        Nearby complexes can move in opposite directions.
+    - reference: DOI:10.7554/eLife.32471
+      snippet: orientation constrains the spatial activity
+      notes: The interpretation is that the orientation of MreB constrains the direction
+        of wall insertion. This leaves the force driving motion open.
+    predicate_id: RO:0002326
+  - subject: rod_directed_insertion
+    predicate: contributes to
+    object: rod_sidewall_geometry
+    description: The pattern of new wall material helps maintain a cylindrical sidewall
+      as the cell grows.
+    evidence:
+    - reference: DOI:10.1126/science.1203285
+      snippet: radial hoops of new peptidoglycan
+      notes: The authors infer the orientation of the deposited material from motion
+        of the synthesis machinery.
+    - reference: DOI:10.7554/eLife.32471
+      snippet: to reinforce rod shape
+      notes: The later analysis connects orientation to the persistence of rod geometry.
+        The detailed feedback mechanism is a model.
+    predicate_id: RO:0002326
+  - subject: rod_internal_pressure
+    predicate: contributes to
+    object: rod_polar_rounding
+    description: Pressure can deform the wall at the poles.
+    evidence:
+    - reference: DOI:10.1007/s10482-021-01590-y
+      snippet: internal pressure was responsible
+      notes: The authors report flat ends on isolated cell walls and pressure-dependent
+        deformation of septa. These observations motivate their model.
+    predicate_id: RO:0002326
+  - subject: rod_polar_rounding
     predicate: has output
-    object: lateral_cell_wall_elongation
-    description: Directed peptidoglycan synthesis supports cylindrical elongation.
+    object: rod_hemispherical_poles
+    description: Rounding can give the polar wall a hemispherical shape.
     evidence:
-    - reference: DOI:10.1038/nrmicro2677
-      snippet: peptidoglycan synthesis to bacterial growth and morphology
-      notes: Supports regulated peptidoglycan synthesis as a determinant of bacterial
-        morphology.
+    - reference: DOI:10.1007/s10482-021-01590-y
+      snippet: transform septa into hemispherical shape
+      notes: The deformation of septa provides a comparison for the proposed origin
+        of a rounded pole.
     predicate_id: RO:0002234
-  - subject: lateral_cell_wall_elongation
-    predicate: regulates
+  - subject: rod_hemispherical_poles
+    predicate: contributes to
     object: bacillus_shaped_trait
-    description: Lateral wall elongation maintains bacillus-like rod morphology.
+    description: Rounded ends distinguish this outline from a rod with flat ends.
     evidence:
-    - reference: DOI:10.1016/j.tim.2011.11.004
-      snippet: restores its rod shape
-      notes: Supports MreB-associated cell-wall synthesis as important for rod shape
-        restoration and maintenance.
-    predicate_id: RO:0002211
-  - subject: ftsZ
-    predicate: coordinates with
-    object: peptidoglycan_synthesis
-    description: FtsZ coordinates division-associated peptidoglycan synthesis with
-      rod-cell growth.
-    evidence:
-    - reference: DOI:10.1038/nrmicro1205
-      snippet: FtsZ collaborates with penicillin binding proteins
-      notes: Supports FtsZ-PBP collaboration in bacterial cell-shape generation.
-  - subject: peptidoglycan_cell_wall
-    predicate: determines
+    - reference: DOI:10.1007/s10482-021-01590-y
+      snippet: shaping the hemispherical poles
+      notes: The authors describe the intact pole geometry and address how it arises.
+    predicate_id: RO:0002326
+  - subject: rod_sidewall_geometry
+    predicate: contributes to
     object: bacillus_shaped_trait
-    description: The peptidoglycan cell wall protects against osmotic lysis and determines
-      cell shape.
+    description: A cylindrical region gives the elongated body its nearly parallel
+      sides.
     evidence:
-    - reference: DOI:10.1038/s41467-023-39037-9
-      notes: PG protects bacteria against osmotic lysis and determines cell shape.
-  - subject: rodA_pbp2_synthase
-    predicate: required for
-    object: bacterial_elongation
-    description: RodA-PBP2 is the essential synthase responsible for bacterial elongation.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-39037-9
-      notes: RodA-PBP2 is an essential synthase responsible for bacterial elongation.
-  - subject: circumferential_glycan_insertion
-    predicate: gives rise to
-    object: bacillus_shaped_trait
-    description: Elongasome inserts long glycan strands as barrel-hoop reinforcement,
-      giving rise to a rod-shaped cell.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-49785-x
-      notes: Inserts long glycan strands acting as barrel-hoop-like reinforcing structures,
-        thereby giving rise to a rod-shaped cell.
-  - subject: moenomycin
-    predicate: inhibits
-    object: class_a_pbps
-    description: Moenomycin inhibits class A penicillin-binding proteins, a family
-      of PG synthases.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-41082-3
-      notes: Moenomycin inhibits a family of PG synthases known as Class-A penicillin-binding
-        proteins.
-    predicate_id: RO:0002212
-  - subject: rodZ
-    predicate: causally upstream of, negative effect
-    object: spherical_morphology
-    description: Loss of RodZ causes cells to become spherical, indicating RodZ maintains
-      rod shape.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2024.1400434
-      notes: ' delta-rodZ cells were spherical (WT cells are rod-shaped); RodZ broadly
-        implicated in rod maintenance.'
+    - reference: DOI:10.7554/eLife.32471
+      snippet: rod shape is externally imposed
+      notes: The geometrical comparison examines the cylindrical body. The separate
+        study of the poles supplies evidence for the ends.
+    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.885522+00:00'
   curator: seed_from_metpo
@@ -346,4 +358,12 @@ curation_history:
     the tranche: set graph scope bacillus_shaped_rod_elongation=NONMECHANISTIC with
     scope_notes; marked 4 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (mreB, rod_complex, rodA_pbp2_synthase, class_a_pbps).'
+  llm_assisted: true
+- timestamp: '2026-12-18T12:53:39Z'
+  curator: codex
+  action: SEPARATE_ROUNDED_POLES_FROM_CYLINDRICAL_WALL_GROWTH
+  changes: Use a direct comparison of intact cells, isolated walls and septa for the
+    pressure model of polar rounding. Connect the cylindrical body to MreB orientation
+    and lateral wall growth. Keep the two mechanisms separate and assign the protein
+    example to the sidewall.
   llm_assisted: true
