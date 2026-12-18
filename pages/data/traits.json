@@ -276176,7 +276176,7 @@
     "identifier": "METPO:1000650",
     "label": "methanotrophic",
     "definition": "A trophic type in which an organism uses methane as the primary carbon and energy source through oxidation of methane to carbon dioxide.",
-    "definition_source": "DOI:10.1039/D3CY00737E",
+    "definition_source": "DOI:10.1021/acs.chemrev.3c00727",
     "trait_category": "PHYSIOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -276193,116 +276193,71 @@
     "created_by": "Luke Wang",
     "evidence": [
       {
-        "reference": "DOI:10.1039/D3CY00737E",
-        "snippet": "convert methane to methanol using methane monooxygenase",
-        "notes": "Review supports methane monooxygenase as the first aerobic methanotrophy step."
+        "reference": "DOI:10.1021/acs.chemrev.3c00727",
+        "snippet": "consume methane gas as their source of energy and carbon",
+        "notes": "The review describes aerobic bacterial oxidation. The first reaction supplies methanol. Further oxidation and assimilation have different outcomes for methane carbon."
+      },
+      {
+        "reference": "DOI:10.1128/msphere.00496-24",
+        "snippet": "transform CH4 into CO2 and multi-carbon compounds",
+        "notes": "Some carbon reaches carbon dioxide and some enters biosynthesis. In strain Bath, inorganic carbon can also enter cell material."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:414",
         "taxon_label": "Methylococcus capsulatus",
-        "note": "Model aerobic methanotroph (gammaproteobacterial; particulate and soluble methane monooxygenase); strain Bath.",
-        "reference": "PMID:15383840"
+        "note": "Enzymes from methane-grown cells convert formaldehyde and ribulose 5-phosphate into fructose 6-phosphate.",
+        "reference": "DOI:10.1042/bj1440465"
       },
       {
         "taxon_id": "NCBITaxon:243233",
         "taxon_label": "Methylococcus capsulatus Bath",
-        "note": "Strain-level aerobic methanotroph paired to reviewed PmoB, the alpha component of its particulate methane monooxygenase.",
+        "note": "Strain Bath has two complete pmoCAB copies. Both contribute to the normal rate of methane oxidation. It can also express a soluble methane monooxygenase.",
         "reference": "DOI:10.1099/13500872-145-5-1235"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "methanotrophic_methane_oxidation",
-        "title": "Aerobic methanotrophic methane oxidation mechanism",
-        "description": "DOI-backed graph for aerobic methane oxidation from methane to methanol, formaldehyde assimilation, and carbon dioxide production.",
+        "title": "How aerobic bacteria oxidize methane and assimilate carbon",
+        "description": "A membrane enzyme or a soluble enzyme converts methane to methanol. A second oxidation yields formaldehyde. Methylococcus capsulatus can incorporate this carbon into sugar phosphates or oxidize it further. Strain Bath also fixes carbon dioxide during growth on methane.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "This graph represents aerobic bacterial methanotrophy and explicitly keeps particulate and soluble methane-monooxygenase alternatives separate. The Bath-strain PmoB accession is an alpha component of pMMO, not the complete three-subunit complex.",
+        "scope_notes": "The graph describes aerobic bacteria. The comparison of the two methane monooxygenases concerns strains that encode both. Copper represses the soluble system more strongly than it induces the particulate system. The peptide uptake experiment concerns Methylosinus trichosporium OB3b. Bath uses other copper acquisition machinery. Its requirement for added carbon dioxide depends on gas exchange. Labeling supports Rubisco activity without resolving every step of carbon regeneration.",
         "nodes": [
           {
             "node_id": "methanotrophic_trait",
             "label": "methanotrophic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000650",
-            "description": "Trophic type using methane as carbon and energy source."
+            "description": "Growth using methane as a major source of both carbon and energy.",
+            "grounding": "METPO:1000650"
           },
           {
             "node_id": "methane",
             "label": "methane",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:16183",
-            "description": "Primary C1 substrate of methanotrophs."
+            "description": "The initial substrate and a source of carbon for cell material.",
+            "grounding": "CHEBI:16183"
           },
           {
             "node_id": "molecular_oxygen",
-            "label": "molecular oxygen",
+            "label": "dioxygen",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:15379",
-            "description": "Oxidant used by aerobic methane monooxygenases."
+            "description": "One oxygen atom enters methanol during aerobic methane oxidation.",
+            "grounding": "CHEBI:15379"
           },
           {
             "node_id": "methane_monooxygenase",
-            "label": "methane monooxygenase",
+            "label": "methane monooxygenase complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme family catalyzing the first methane oxidation step.",
+            "description": "A multisubunit enzyme system catalyzes the first step. The membrane and soluble forms use different metal cofactors.",
             "grounding": "GO:0015050"
           },
           {
-            "node_id": "intracellular_membrane",
-            "label": "intracellular membrane",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Localization associated with particulate methane monooxygenase.",
-            "grounding": "GO:0031090"
-          },
-          {
-            "node_id": "methanol",
-            "label": "methanol",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:17790",
-            "description": "First oxidation product of methane."
-          },
-          {
-            "node_id": "methanol_dehydrogenase",
-            "label": "methanol dehydrogenase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme oxidizing methanol to formaldehyde.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The label spans calcium- and lanthanide-dependent PQQ enzymes and other methanol-dehydrogenase classes; the cited graph does not select one exact family."
-          },
-          {
-            "node_id": "formaldehyde",
-            "label": "formaldehyde",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:16842",
-            "description": "Central C1 intermediate for assimilation or oxidation."
-          },
-          {
-            "node_id": "formaldehyde_assimilation",
-            "label": "formaldehyde assimilation",
-            "node_type": "PATHWAY",
-            "description": "RuMP or serine pathway incorporation of formaldehyde into biomass.",
-            "grounding": "GO:0019649"
-          },
-          {
-            "node_id": "carbon_dioxide",
-            "label": "carbon dioxide",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:16526",
-            "description": "Oxidized C1 product of methane metabolism."
-          },
-          {
-            "node_id": "copper",
-            "label": "copper",
-            "node_type": "CHEMICAL",
-            "description": "Copper availability acts as a regulatory and cofactor lever in methanotrophy."
-          },
-          {
             "node_id": "particulate_methane_monooxygenase",
-            "label": "particulate methane monooxygenase (pMMO)",
+            "label": "particulate methane monooxygenase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane-bound copper-containing methane monooxygenase complex.",
-            "grounding": "GO:0015050",
+            "description": "The membrane complex contains copies of PmoA, PmoB and PmoC and requires copper.",
             "gene_symbols": [
               "pmoA",
               "pmoB",
@@ -276315,79 +276270,235 @@
                 "protein_label": "Particulate methane monooxygenase alpha subunit",
                 "gene_symbol": "pmoB1",
                 "taxon_id": "NCBITaxon:243233",
-                "taxon_label": "Methylococcus capsulatus Bath",
+                "taxon_label": "Methylococcus capsulatus (strain ATCC 33009 / NCIMB 11132 / Bath)",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 77,
+                "retrieved_on": "2026-12-17",
+                "entry_version": 78,
                 "sequence_version": 1,
-                "role": "PmoB alpha component of the Bath-strain pMMO; this accession is not presented as the full PmoABC complex.",
+                "role": "PmoB is the alpha subunit of the particulate enzyme. The Bath entry lists pmoB1 and pmoB2. The activity measurements concern assembled complexes in cells.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1099/13500872-145-5-1235",
-                    "snippet": "multiple pmo gene copies contribute to particulate methane monooxygenase activity",
-                    "notes": "The primary Bath-strain study tests pmo-copy contributions to methane oxidation; UniProt verifies reviewed PmoB G1UBD1 and the strain taxon."
+                    "snippet": "pmoB1 and pmoB2",
+                    "notes": "The study identifies both genes and tests their contributions to whole-cell methane oxidation. It does not locate the catalytic copper site."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0015050 includes both enzyme systems. This node is specific to the copper-dependent complex. The NAD(P)H activity term would also impose a particular electron donor."
           },
           {
             "node_id": "soluble_methane_monooxygenase",
-            "label": "soluble methane monooxygenase (sMMO)",
+            "label": "soluble methane monooxygenase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Cytoplasmic iron-containing methane monooxygenase, expressed under low copper.",
-            "grounding": "GO:0015050",
-            "gene_symbols": [
-              "mmoX",
-              "mmoY",
-              "mmoZ"
-            ],
-            "operon": "mmoXYZ"
+            "description": "The soluble system includes a hydroxylase with a diiron center.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The soluble enzyme system is a specific member of GO:0015050. An activity term for NADH-dependent oxidation would describe the reaction rather than the assembly."
+          },
+          {
+            "node_id": "intracellular_membrane",
+            "label": "intracytoplasmic membrane",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "Internal membrane stacks in cells of Methylococcus capsulatus Bath that produce the particulate enzyme.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The site is the internal bacterial membrane system described in strain Bath. GO:0031090 denotes an organelle membrane and GO:0016020 covers membranes generally."
+          },
+          {
+            "node_id": "cytoplasm",
+            "label": "cytoplasm",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "Compartment containing the alternative soluble enzyme system.",
+            "grounding": "GO:0005737"
+          },
+          {
+            "node_id": "copper",
+            "label": "copper cation",
+            "node_type": "CHEMICAL",
+            "description": "Copper ions support particulate enzyme activity. Their availability also influences expression of the two systems.",
+            "grounding": "CHEBI:23378"
+          },
+          {
+            "node_id": "soluble_mmo_expression",
+            "label": "expression of soluble methane monooxygenase genes",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Expression of the soluble enzyme gene cluster through synthesis of the protein components in strain Bath.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is expression of a specified gene cluster, distinct from the activity of its protein products."
+          },
+          {
+            "node_id": "particulate_mmo_expression",
+            "label": "expression of particulate methane monooxygenase genes",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Expression through production of the membrane enzyme subunits. Basal expression persists even when the soluble system predominates.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The target is the expression of the particulate system. An annotation for general gene expression would lose the distinction between the two systems."
           },
           {
             "node_id": "methanobactin",
-            "label": "methanobactin",
+            "label": "methanobactin from Methylosinus trichosporium OB3b",
             "node_type": "CHEMICAL",
-            "description": "Ribosomally synthesized copper-chelating chalkophore.",
-            "grounding": "CHEBI:222862"
+            "description": "A modified peptide that binds copper outside the cell in the OB3b example.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The evidence identifies the peptide by producer and copper binding. The common name alone does not establish that the full chemical structure in CHEBI:222862 matches the OB3b product."
           },
           {
             "node_id": "cuprous_ion",
-            "label": "Cu(I)",
+            "label": "copper(1+)",
             "node_type": "CHEMICAL",
-            "description": "Cuprous ion bound with high affinity by methanobactin."
+            "description": "Copper in the state observed in the complex with the OB3b peptide.",
+            "grounding": "CHEBI:49552"
+          },
+          {
+            "node_id": "methanobactin_transporter",
+            "label": "MbnT methanobactin transporter",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A TonB-dependent transporter required for uptake of the peptide by OB3b.",
+            "gene_symbols": [
+              "mbnT"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The specificity for methanobactin distinguishes MbnT from other TonB-dependent transporters. Copper ion import describes the process."
           },
           {
             "node_id": "copper_acquisition",
-            "label": "copper acquisition",
+            "label": "copper ion import",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Uptake of copper required for pMMO function."
+            "description": "Copper acquisition through uptake of the copper-bound peptide is one route available to OB3b.",
+            "grounding": "GO:0015677"
+          },
+          {
+            "node_id": "methanol",
+            "label": "methanol",
+            "node_type": "CHEMICAL",
+            "description": "The first product of aerobic methane oxidation.",
+            "grounding": "CHEBI:17790"
+          },
+          {
+            "node_id": "methanol_dehydrogenase",
+            "label": "methanol dehydrogenase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Periplasmic enzymes oxidize methanol in the examples reviewed here.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The cited step can involve a calcium-dependent or a lanthanide-dependent enzyme. No single metal or electron acceptor is specified here."
+          },
+          {
+            "node_id": "formaldehyde",
+            "label": "formaldehyde",
+            "node_type": "CHEMICAL",
+            "description": "An intermediate that can supply carbon to a sugar phosphate or undergo further oxidation.",
+            "grounding": "CHEBI:16842"
+          },
+          {
+            "node_id": "formaldehyde_assimilation",
+            "label": "formaldehyde assimilation",
+            "node_type": "PATHWAY",
+            "description": "In Methylococcus capsulatus the ribulose monophosphate route incorporates formaldehyde into a six-carbon sugar phosphate.",
+            "grounding": "GO:0019649"
+          },
+          {
+            "node_id": "ribulose_5_phosphate",
+            "label": "D-ribulose 5-phosphate",
+            "node_type": "CHEMICAL",
+            "description": "Five-carbon acceptor for the incoming carbon unit.",
+            "grounding": "CHEBI:17363"
+          },
+          {
+            "node_id": "hexulose_phosphate_synthase",
+            "label": "hexulose-6-phosphate synthase activity",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The synthase combines formaldehyde with ribulose 5-phosphate.",
+            "grounding": "GO:0043801"
+          },
+          {
+            "node_id": "hexulose_phosphate",
+            "label": "D-arabino-hex-3-ulose 6-phosphate",
+            "node_type": "CHEMICAL",
+            "description": "First six-carbon condensation product.",
+            "grounding": "CHEBI:27973"
+          },
+          {
+            "node_id": "phosphohexuloisomerase",
+            "label": "6-phospho-3-hexuloisomerase activity",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The isomerase converts the condensation product to fructose 6-phosphate.",
+            "grounding": "GO:0043800"
+          },
+          {
+            "node_id": "fructose_6_phosphate",
+            "label": "D-fructose 6-phosphate",
+            "node_type": "CHEMICAL",
+            "description": "A product available to central sugar phosphate metabolism.",
+            "grounding": "CHEBI:78697"
+          },
+          {
+            "node_id": "carbon_dioxide",
+            "label": "carbon dioxide",
+            "node_type": "CHEMICAL",
+            "description": "A product of complete oxidation. External carbon dioxide can also contribute to biomass in strain Bath.",
+            "grounding": "CHEBI:16526"
+          },
+          {
+            "node_id": "carbon_fixation",
+            "label": "carbon fixation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Incorporation of inorganic carbon during growth of strain Bath on methane.",
+            "grounding": "GO:0015977"
+          },
+          {
+            "node_id": "rubisco",
+            "label": "ribulose-bisphosphate carboxylase activity",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The isotope pattern in strain Bath implicates Rubisco in addition of carbon dioxide to a sugar bisphosphate.",
+            "grounding": "GO:0016984"
+          },
+          {
+            "node_id": "phosphoglycerate",
+            "label": "3-phosphoglycerate",
+            "node_type": "CHEMICAL",
+            "description": "The position of label in amino acids derived from this intermediate supports carboxylation by Rubisco.",
+            "grounding": "CHEBI:132960"
           }
         ],
         "edges": [
           {
             "subject": "methanotrophic_trait",
-            "predicate": "uses substrate",
+            "predicate": "has carbon source",
             "object": "methane",
-            "description": "Methane is the defining carbon and energy source for methanotrophy.",
+            "description": "Methane supplies carbon for biosynthesis.",
             "evidence": [
               {
-                "reference": "DOI:10.1039/D3CY00737E",
-                "snippet": "methane as carbon and energy sources",
-                "notes": "Review places methane among C1 compounds used by methanotrophs."
+                "reference": "DOI:10.1371/journal.pbio.0020303",
+                "snippet": "methane as a sole carbon and energy source for growth",
+                "notes": "The genome study describes the aerobic trophic mode and identifies methane monooxygenase genes. Additional inorganic carbon can contribute in Bath."
               }
-            ]
+            ],
+            "predicate_id": "METPO:2007806"
+          },
+          {
+            "subject": "methanotrophic_trait",
+            "predicate": "has energy source",
+            "object": "methane",
+            "description": "Oxidation of methane supplies energy for growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/mbo3.324",
+                "snippet": "methane or methanol as sole carbon and energy source",
+                "notes": "The authors describe strain Bath. The availability of a second substrate does not preclude growth on methane."
+              }
+            ],
+            "predicate_id": "METPO:2007807"
           },
           {
             "subject": "methane_monooxygenase",
             "predicate": "oxidizes",
             "object": "methane",
-            "description": "Methane monooxygenase catalyzes methane oxidation.",
+            "description": "The enzyme system initiates oxidation of methane.",
             "evidence": [
               {
-                "reference": "DOI:10.1039/D3CY00737E",
-                "snippet": "methane oxidation ... catalyzed by two types of methane monooxygenases",
-                "notes": "Supports MMO as the enzyme for the first oxidation step."
+                "reference": "DOI:10.1039/d0cs01291b",
+                "snippet": "aerobic methanotrophs use methane monooxygenases (MMOs) to activate methane, oxidizing it to methanol",
+                "notes": "The review identifies this as the first reaction in the aerobic pathway."
               }
             ],
             "predicate_id": "METPO:2007803"
@@ -276396,176 +276507,414 @@
             "subject": "methane_monooxygenase",
             "predicate": "uses oxidant",
             "object": "molecular_oxygen",
-            "description": "Aerobic methane monooxygenases activate oxygen during methane oxidation.",
+            "description": "The reaction requires molecular oxygen.",
             "evidence": [
               {
-                "reference": "DOI:10.1039/D3CY00737E",
-                "snippet": "activation of molecular oxygen",
-                "notes": "Supports oxygen involvement in MMO catalysis."
+                "reference": "DOI:10.1128/msphere.00496-24",
+                "snippet": "use molecular oxygen to oxidize CH4",
+                "notes": "This requirement concerns the aerobic route."
               }
             ]
           },
           {
-            "subject": "methane",
-            "predicate": "oxidized to",
+            "subject": "methane_monooxygenase",
+            "predicate": "produces",
             "object": "methanol",
-            "description": "The first aerobic methane oxidation product is methanol.",
+            "description": "Monooxygenation yields methanol.",
             "evidence": [
               {
-                "reference": "DOI:10.1039/D3CY00737E",
-                "snippet": "convert methane to methanol",
-                "notes": "Supports methane-to-methanol conversion by MMO."
+                "reference": "DOI:10.1099/13500872-142-5-1289",
+                "snippet": "Methane is oxidized to methanol",
+                "notes": "One oxygen atom enters the product. Later dehydrogenation is a separate step."
               }
             ],
-            "predicate_id": "METPO:2007405"
+            "predicate_id": "biolink:produces"
           },
           {
-            "subject": "methane_monooxygenase",
-            "predicate": "located in",
-            "object": "intracellular_membrane",
-            "description": "Particulate methane monooxygenase is membrane associated in methanotrophs.",
+            "subject": "particulate_methane_monooxygenase",
+            "predicate": "example of",
+            "object": "methane_monooxygenase",
+            "description": "The membrane complex is one of two alternative enzyme systems.",
             "evidence": [
               {
-                "reference": "DOI:10.1039/D3CY00737E",
-                "snippet": "pMMO is located in the characteristic intracellular membrane",
-                "notes": "Supports subcellular localization for pMMO."
+                "reference": "DOI:10.3109/10409238.2012.697865",
+                "snippet": "three copies each of the pmoB, pmoA, and pmoC subunits",
+                "notes": "This is the assembled complex. The paper discusses competing assignments of the active site."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "soluble_methane_monooxygenase",
+            "predicate": "example of",
+            "object": "methane_monooxygenase",
+            "description": "The alternative soluble system uses iron.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1039/d0cs01291b",
+                "snippet": "sMMO uses a diiron active site",
+                "notes": "The iron center belongs to the hydroxylase component. The two enzyme systems have distinct architectures."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "particulate_methane_monooxygenase",
+            "predicate": "located in",
+            "object": "intracellular_membrane",
+            "description": "In Bath the particulate system occupies internal membrane stacks.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/mbo3.324",
+                "snippet": "stacks of internal membranes",
+                "notes": "The authors identify the particulate enzyme in these membranes."
+              },
+              {
+                "reference": "DOI:10.1074/jbc.273.14.7957",
+                "snippet": "membranes highly enriched in the pMMO",
+                "notes": "The membrane preparation yielded active enzyme with three subunit types."
               }
             ],
             "predicate_id": "biolink:located_in"
           },
           {
-            "subject": "methanol_dehydrogenase",
-            "predicate": "oxidizes",
-            "object": "methanol",
-            "description": "Methanol dehydrogenase converts methanol onward to formaldehyde.",
+            "subject": "soluble_methane_monooxygenase",
+            "predicate": "located in",
+            "object": "cytoplasm",
+            "description": "The soluble system acts in the cytoplasm.",
             "evidence": [
               {
-                "reference": "DOI:10.1039/D3CY00737E",
-                "snippet": "Methanol is oxidized to formaldehyde",
-                "notes": "Supports methanol dehydrogenase as the next step."
+                "reference": "DOI:10.1039/d0cs01291b",
+                "snippet": "soluble, cytoplasmic enzyme (sMMO)",
+                "notes": "This localization distinguishes it from the particulate system."
               }
             ],
-            "predicate_id": "METPO:2007803"
+            "predicate_id": "biolink:located_in"
           },
           {
-            "subject": "formaldehyde",
-            "predicate": "participates in",
-            "object": "formaldehyde_assimilation",
-            "description": "Formaldehyde can be assimilated through RuMP or serine pathways.",
+            "subject": "particulate_methane_monooxygenase",
+            "predicate": "requires cofactor",
+            "object": "copper",
+            "description": "The particulate system depends on copper.",
             "evidence": [
               {
-                "reference": "DOI:10.1039/D3CY00737E",
-                "snippet": "RuMP pathway and the serine pathway",
-                "notes": "Supports formaldehyde assimilation routes in methanotrophs."
+                "reference": "DOI:10.1074/jbc.273.14.7957",
+                "snippet": "shows a requirement for Cu(I) ions",
+                "notes": "The preparation required copper. This result does not establish the number, position or oxidation state of all catalytic metal ions."
               }
-            ],
-            "predicate_id": "biolink:participates_in"
-          },
-          {
-            "subject": "methanotrophic_trait",
-            "predicate": "produces",
-            "object": "carbon_dioxide",
-            "description": "Methane oxidation can continue to carbon dioxide for energy metabolism.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1039/D3CY00737E",
-                "snippet": "methane cycle between ... methane and CO2",
-                "notes": "Supports methane oxidation in the methane-carbon dioxide cycle; graph focuses on aerobic methanotrophy."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "copper",
-            "predicate": "positively regulates",
-            "object": "particulate_methane_monooxygenase",
-            "description": "High copper favors pMMO expression (the copper switch).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1039/D3CY00737E",
-                "notes": "high copper favors pMMO and represses sMMO"
-              }
-            ],
-            "predicate_id": "RO:0002213"
+            ]
           },
           {
             "subject": "copper",
             "predicate": "negatively regulates",
-            "object": "soluble_methane_monooxygenase",
-            "description": "High copper represses sMMO; low copper favors sMMO (the copper switch).",
+            "object": "soluble_mmo_expression",
+            "description": "Available copper strongly represses transcription of the soluble enzyme genes in Bath.",
             "evidence": [
               {
-                "reference": "DOI:10.1039/D3CY00737E",
-                "notes": "high copper favors pMMO and represses sMMO; low copper/biomass favors sMMO"
+                "reference": "DOI:10.1021/acs.chemrev.3c00727",
+                "snippet": "sMMO genes is downregulated by copper",
+                "notes": "The expression response is stronger than for the particulate system. A direct copper sensor is not assigned."
+              },
+              {
+                "reference": "DOI:10.1099/13500872-142-5-1289",
+                "snippet": "a single copper-regulated promoter",
+                "notes": "The transcript analysis in Bath identifies control at the promoter level."
               }
             ],
             "predicate_id": "RO:0002212"
           },
           {
-            "subject": "methanobactin",
-            "predicate": "binds",
-            "object": "cuprous_ion",
-            "description": "Methanobactin binds Cu(I) with high affinity.",
+            "subject": "soluble_mmo_expression",
+            "predicate": "has output",
+            "object": "soluble_methane_monooxygenase",
+            "description": "Expression of the soluble system yields an alternative enzyme under copper limitation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/mbo3.324",
+                "snippet": "sMMO was only produced",
+                "notes": "The authors detected soluble enzyme activity in the comparison without added copper. This is a comparison within the study."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "copper",
+            "predicate": "positively regulates",
+            "object": "particulate_mmo_expression",
+            "description": "Copper can modestly increase expression of the particulate system above its basal level.",
             "evidence": [
               {
                 "reference": "DOI:10.1021/acs.chemrev.3c00727",
-                "notes": "Mbns are ribosomally synthesized ... that bind Cu(I) with particularly high affinity"
+                "snippet": "only mildly upregulated",
+                "notes": "The review reports continued expression and a smaller increase than the decrease in soluble enzyme transcripts."
+              }
+            ],
+            "predicate_id": "RO:0002213"
+          },
+          {
+            "subject": "particulate_mmo_expression",
+            "predicate": "has output",
+            "object": "particulate_methane_monooxygenase",
+            "description": "Two pmoCAB copies contribute subunits to the particulate system in Bath.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/13500872-145-5-1235",
+                "snippet": "both gene copies were necessary for wild-type particulate methane monooxygenase activity",
+                "notes": "Loss of one copy reduced the cellular oxidation rate. The single mutants retained the ability to grow on methane."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "methanobactin",
+            "predicate": "binds",
+            "object": "cuprous_ion",
+            "description": "The OB3b peptide binds copper in the reduced state.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/ja0558140",
+                "snippet": "OB3b methanobactin binds Cu(I)",
+                "notes": "Spectroscopy identifies the oxidation state of the bound metal."
               }
             ]
           },
           {
             "subject": "methanobactin",
-            "predicate": "enables",
+            "predicate": "participates in",
             "object": "copper_acquisition",
-            "description": "Methanobactin-mediated copper chelation enables copper uptake.",
+            "description": "Copper bound by the peptide can enter OB3b cells.",
             "evidence": [
               {
-                "reference": "DOI:10.1039/D3CY00737E",
-                "notes": "some methanotrophs produce methanobactin (high affinity for Cu(I)) for copper collection"
+                "reference": "DOI:10.1128/AEM.03884-15",
+                "snippet": "copper uptake was significantly reduced",
+                "notes": "The reduction occurred when the cells lacked functional MbnT and extracellular methanobactin was present. Other uptake routes remain possible."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "methanobactin_transporter",
+            "predicate": "enables",
+            "object": "copper_acquisition",
+            "description": "MbnT allows uptake of methanobactin carrying copper.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.03884-15",
+                "snippet": "transporter encoded by mbnT is responsible for methanobactin uptake",
+                "notes": "The affected cells still produced the peptide but failed to internalize it. This comparison concerns OB3b."
               }
             ],
             "predicate_id": "RO:0002327"
           },
           {
             "subject": "copper_acquisition",
-            "predicate": "promotes",
-            "object": "particulate_methane_monooxygenase",
-            "description": "Copper acquisition supplies the cofactor required for pMMO activity.",
+            "predicate": "has input",
+            "object": "copper",
+            "description": "This route supplies copper to cells that can take up the peptide complex.",
             "evidence": [
               {
-                "reference": "DOI:10.1021/acs.chemrev.3c00727",
-                "notes": "As a required cofactor for pMMO activity ... copper is central to methanotroph physiology"
+                "reference": "DOI:10.1128/AEM.03884-15",
+                "snippet": "by methanotrophs for copper uptake",
+                "notes": "The peptide carries bound copper. This branch illustrates one uptake route and does not imply that strain Bath produces the OB3b peptide."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "particulate_methane_monooxygenase",
-            "predicate": "example of",
-            "object": "methane_monooxygenase",
-            "description": "Particulate MMO is one of the two methane-monooxygenase enzyme types.",
+            "subject": "methanol_dehydrogenase",
+            "predicate": "oxidizes",
+            "object": "methanol",
+            "description": "Methanol dehydrogenase carries out a second oxidation.",
             "evidence": [
               {
-                "reference": "DOI:10.3109/10409238.2012.697865",
-                "snippet": "There are two types of MMOs. The soluble form (sMMO)",
-                "notes": "Verified in the public full text, which immediately identifies the membrane-bound particulate MMO as the other type."
+                "reference": "DOI:10.1128/msphere.00496-24",
+                "snippet": "CH3OH dehydrogenases",
+                "notes": "The pathway description identifies periplasmic enzymes that can differ in their metal requirements."
               }
             ],
-            "predicate_id": "rdfs:subClassOf"
+            "predicate_id": "METPO:2007803"
           },
           {
             "subject": "methanol_dehydrogenase",
             "predicate": "produces",
             "object": "formaldehyde",
-            "description": "Methanol dehydrogenase converts methanol to formaldehyde, joining methane oxidation to the assimilation branch.",
+            "description": "The reaction yields formaldehyde.",
             "evidence": [
               {
-                "reference": "DOI:10.3109/10409238.2012.697865",
-                "snippet": "Methanol is further converted to formaldehyde by methanol dehydrogenase",
-                "notes": "Verified against the public full text."
+                "reference": "DOI:10.1021/acs.chemrev.3c00727",
+                "snippet": "to formaldehyde by methanol dehydrogenase (MDH)",
+                "notes": "The review assigns this conversion to methanol dehydrogenase."
               }
             ],
-            "predicate_id": "METPO:2007800"
+            "predicate_id": "biolink:produces"
+          },
+          {
+            "subject": "formaldehyde",
+            "predicate": "participates in",
+            "object": "formaldehyde_assimilation",
+            "description": "Some formaldehyde carbon enters the ribulose monophosphate cycle in Methylococcus.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/bj1440465",
+                "snippet": "ribulose monophosphate cycle of formaldehyde fixation",
+                "notes": "The authors distinguish experimentally demonstrated conversions from proposed routes of acceptor regeneration."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "hexulose_phosphate_synthase",
+            "predicate": "participates in",
+            "object": "formaldehyde_assimilation",
+            "description": "The synthase catalyzes the initial condensation reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/bj1440465",
+                "snippet": "3-hexulose phosphate synthase",
+                "notes": "The enzyme came from methane-grown Methylococcus capsulatus."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "ribulose_5_phosphate",
+            "predicate": "participates in",
+            "object": "formaldehyde_assimilation",
+            "description": "A five-carbon sugar phosphate accepts the single carbon of formaldehyde.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/bj1440465",
+                "snippet": "condensation of formaldehyde with ribulose 5-phosphate",
+                "notes": "The combined substrate carbons form a six-carbon sugar phosphate."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "hexulose_phosphate_synthase",
+            "predicate": "produces",
+            "object": "hexulose_phosphate",
+            "description": "The synthase produces a six-carbon ketose phosphate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/bj1440465",
+                "snippet": "d-arabino-3-Hexulose 6-phosphate",
+                "notes": "The authors prepared and characterized the condensation product."
+              }
+            ],
+            "predicate_id": "biolink:produces"
+          },
+          {
+            "subject": "hexulose_phosphate",
+            "predicate": "participates in",
+            "object": "formaldehyde_assimilation",
+            "description": "The isomerase acts on the newly formed hexulose phosphate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/bj1440465",
+                "snippet": "phospho-3-hexuloisomerase",
+                "notes": "Both enzymes were present in the complete conversion experiment."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "phosphohexuloisomerase",
+            "predicate": "participates in",
+            "object": "formaldehyde_assimilation",
+            "description": "The isomerase catalyzes the step following condensation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/bj1440465",
+                "snippet": "synthase and phospho-3-hexuloisomerase",
+                "notes": "The reaction sequence connects the condensation product with central sugar metabolism."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "phosphohexuloisomerase",
+            "predicate": "produces",
+            "object": "fructose_6_phosphate",
+            "description": "Isomerization yields fructose 6-phosphate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1042/bj1440465",
+                "snippet": "d-fructose 6-phosphate",
+                "notes": "The coupled experiment established the net product. It did not resolve every subsequent route of sugar phosphate cleavage."
+              }
+            ],
+            "predicate_id": "biolink:produces"
+          },
+          {
+            "subject": "formaldehyde",
+            "predicate": "oxidized to",
+            "object": "carbon_dioxide",
+            "description": "Further oxidation of formaldehyde can release carbon dioxide.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msphere.00496-24",
+                "snippet": "complete oxidation to carbon dioxide",
+                "notes": "This edge summarizes several reactions. Net carbon dioxide release can be smaller than gross production because cells can also fix carbon dioxide."
+              }
+            ],
+            "predicate_id": "METPO:2007405"
+          },
+          {
+            "subject": "carbon_dioxide",
+            "predicate": "participates in",
+            "object": "carbon_fixation",
+            "description": "Bath cells incorporate supplied inorganic carbon while growing on methane.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00881-21",
+                "snippet": "derived from exogenous CO2",
+                "notes": "Isotope measurements in sealed vials identified carbon from the added gas in both biomass and extracellular material. The plotted fractions refer to different pools."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "rubisco",
+            "predicate": "enables",
+            "object": "carbon_fixation",
+            "description": "Rubisco is the principal carboxylating enzyme implicated in the Bath experiment.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00881-21",
+                "snippet": "RubisCO is the primary enzyme mediating CO2 assimilation",
+                "notes": "The authors combine the positions of labeled carbon atoms in amino acids with a conditional expression study."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "rubisco",
+            "predicate": "produces",
+            "object": "phosphoglycerate",
+            "description": "Carbon dioxide fixation by Rubisco supplies 3-phosphoglycerate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00881-21",
+                "snippet": "responsible for CO2-derived 3PG production",
+                "notes": "The investigators inferred the origin of this intermediate from positional labeling of glycine and serine."
+              }
+            ],
+            "predicate_id": "biolink:produces"
+          },
+          {
+            "subject": "carbon_fixation",
+            "predicate": "contributes to",
+            "object": "methanotrophic_trait",
+            "description": "Rubisco-dependent carbon assimilation supports methane-grown Bath cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.00881-21",
+                "snippet": "absence of RubisCO induction",
+                "notes": "Without induction the authors observed no growth in liquid and reduced growth on solid medium. This result concerns one strain and the reported conditions."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -276710,6 +277059,13 @@
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:G1UBD1 (76 -> 77 on particulate_methane_monooxygenase).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T23:25:00Z",
+        "curator": "codex",
+        "action": "TRACE_AEROBIC_METHANE_OXIDATION_COPPER_RESPONSES_AND_TWO_CARBON_INPUTS",
+        "changes": "Link the Bath particulate enzyme to PmoB and whole-cell oxidation. Separate copper effects on expression from metal dependence and restrict methanobactin uptake to the OB3b example. Trace formaldehyde incorporation into a sugar phosphate and use tracer and growth evidence for the additional fixation of inorganic carbon.",
+        "llm_assisted": true
       }
     ]
   },
@@ -276717,7 +277073,7 @@
     "identifier": "METPO:1000651",
     "label": "methylotrophic",
     "definition": "A trophic type in which an organism obtains energy and carbon from reduced one-carbon compounds.",
-    "definition_source": "DOI:10.3389/fbioe.2021.787791",
+    "definition_source": "DOI:10.1007/s00253-014-6240-3",
     "trait_category": "PHYSIOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -276743,371 +277099,292 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.3389/fbioe.2021.787791",
-        "snippet": "methanol utilization in methylotrophy",
-        "notes": "Review supports methanol oxidation and formaldehyde assimilation as central methylotrophy mechanisms."
+        "reference": "DOI:10.1007/s00253-014-6240-3",
+        "snippet": "use reduced one-carbon compounds, such as methanol, as a single source of carbon and energy",
+        "notes": "The definition concerns growth supported by reduced single-carbon substrates. Oxidation of a compound without assimilation does not establish that capacity."
+      },
+      {
+        "reference": "DOI:10.1371/journal.pone.0013001",
+        "snippet": "methanol as sole carbon source",
+        "notes": "The authors measured enzyme activities in AM1 and compared them with activities during growth on acetate and succinate."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:408",
         "taxon_label": "Methylorubrum extorquens",
-        "note": "Model facultative methylotroph (formerly Methylobacterium extorquens; strain AM1).",
-        "reference": "PMID:12730156"
+        "note": "The literature calls the organism Methylobacterium extorquens. Strain AM1 can grow with methanol or with multicarbon substrates.",
+        "reference": "DOI:10.1007/s00253-014-6240-3"
       },
       {
         "taxon_id": "NCBITaxon:272630",
         "taxon_label": "Methylorubrum extorquens AM1",
-        "note": "Strain-level facultative methylotroph paired to reviewed MxaF, the large catalytic component of its MxaFI methanol dehydrogenase.",
-        "reference": "DOI:10.1016/0378-1119(90)90457-3"
+        "note": "AM1 uses a calcium-dependent methanol dehydrogenase in the absence of lanthanum. Its dependence on the large subunit MxaF changes when lanthanum is available.",
+        "reference": "DOI:10.1128/JB.00937-15"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "methylotrophic_methanol_assimilation",
-        "title": "Methanol-based methylotrophy mechanism",
-        "description": "DOI-backed graph for methanol oxidation to formaldehyde and assimilation through native methylotrophy pathways.",
+        "title": "Two routes from methanol to cell material",
+        "description": "In Methylorubrum extorquens AM1, most methanol carbon passes through formate before entering the serine cycle or undergoing further oxidation. Bacillus methanolicus can instead assimilate formaldehyde through the ribulose monophosphate cycle.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "This graph combines alternative RuMP and serine assimilation branches and several methanol/formaldehyde oxidation enzyme classes. The AM1 MxaF accession anchors only the calcium-dependent MxaFI branch and is one subunit, not the complete heterotetramer.",
+        "scope_notes": "The two routes illustrate methylotrophic growth on methanol. In AM1 the need for MxaF depends on metal availability. Measurements on the formate pathway support a predominant route under the conditions tested, with possible minor flux through direct condensation. The Bacillus isotope study also reports a dissimilatory arm of the ribulose monophosphate cycle. Other substrates and routes fall outside these examples.",
         "nodes": [
           {
             "node_id": "methylotrophic_trait",
             "label": "methylotrophic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000651",
-            "description": "Trophic type using reduced one-carbon compounds for carbon and energy."
+            "description": "Use of a reduced one-carbon compound to supply both carbon and energy for growth.",
+            "grounding": "METPO:1000651"
           },
           {
             "node_id": "methanol",
             "label": "methanol",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:17790",
-            "description": "Reduced C1 substrate used by many methylotrophs."
+            "description": "One example of a reduced single-carbon substrate.",
+            "grounding": "CHEBI:17790"
           },
           {
-            "node_id": "methanol_dehydrogenase",
-            "label": "methanol dehydrogenase",
+            "node_id": "mxa_methanol_dehydrogenase",
+            "label": "alcohol dehydrogenase (cytochrome c(L)) activity",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Primary enzyme oxidizing methanol in methylotrophy.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This umbrella spans unrelated PQQ-dependent and NAD-dependent enzyme families; the graph preserves their alternatives instead of assigning one family term."
+            "description": "The calcium-dependent MxaFI enzyme in AM1 oxidizes methanol and passes electrons to cytochrome cL.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P16027",
+                "protein_label": "Methanol dehydrogenase [cytochrome c] subunit 1",
+                "gene_symbol": "moxF",
+                "taxon_id": "NCBITaxon:272630",
+                "taxon_label": "Methylorubrum extorquens (strain ATCC 14718 / DSM 1338 / JCM 2805 / NCIMB 9133 / AM1)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-17",
+                "entry_version": 181,
+                "sequence_version": 1,
+                "role": "MoxF, also called MxaF, is the large catalytic subunit of MxaFI. The AM1 enzyme contains two large and two small chains.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1016/0378-1119(90)90457-3",
+                    "snippet": "moxF, encoding the 66-kDa subunit of the methanol dehydrogenase",
+                    "notes": "The gene paper uses moxF. The reviewed entry links this sequence to the name mxaF. MoxJ is a separate protein."
+                  }
+                ]
+              }
+            ],
+            "grounding": "GO:0052933"
           },
           {
-            "node_id": "pqq_dependent_mdh",
-            "label": "PQQ-dependent methanol dehydrogenase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Periplasmic methanol dehydrogenase class in Gram-negative methylotrophs.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The node combines MxaFI and XoxF lineages with different subunit and metal requirements, so a single protein-family term would overstate identity."
+            "node_id": "pqq",
+            "label": "pyrroloquinoline quinone",
+            "node_type": "CHEMICAL",
+            "description": "The redox cofactor PQQ binds in the large subunit of MxaFI.",
+            "grounding": "CHEBI:18315"
+          },
+          {
+            "node_id": "calcium_ion",
+            "label": "calcium(2+)",
+            "node_type": "CHEMICAL",
+            "description": "Metal cofactor of MxaFI in the AM1 example.",
+            "grounding": "CHEBI:29108"
           },
           {
             "node_id": "periplasmic_space",
             "label": "periplasmic space",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Cellular compartment where PQQ-dependent MDH oxidizes methanol in Gram-negative methylotrophs.",
+            "description": "Site of methanol oxidation by MxaFI in AM1.",
             "grounding": "GO:0042597"
           },
           {
             "node_id": "formaldehyde",
             "label": "formaldehyde",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:16842",
-            "description": "Central intermediate produced by methanol oxidation."
-          },
-          {
-            "node_id": "rump_cycle",
-            "label": "ribulose monophosphate cycle",
-            "node_type": "PATHWAY",
-            "description": "Prokaryotic formaldehyde assimilation pathway."
-          },
-          {
-            "node_id": "serine_pathway",
-            "label": "serine pathway",
-            "node_type": "PATHWAY",
-            "description": "Prokaryotic formaldehyde assimilation pathway."
-          },
-          {
-            "node_id": "biomass_precursor",
-            "label": "biomass precursor",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Assimilated cellular carbon derived from formaldehyde."
-          },
-          {
-            "node_id": "hexulose_phosphate_synthase",
-            "label": "3-hexulose-6-phosphate synthase (Hps)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Hallmark RuMP-cycle enzyme that condenses formaldehyde for assimilation.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The cited comparative source supports the Hps activity but does not distinguish a single exact family term across all represented methylotrophs."
-          },
-          {
-            "node_id": "serine_glyoxylate_aminotransferase",
-            "label": "serine-glyoxylate aminotransferase (SgaA/SGT)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Conserved serine-cycle enzyme found across methylotroph genomes.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "SgaA/SGT is used here as a comparative functional label across isozymes; the graph source does not justify one exact family grounding."
-          },
-          {
-            "node_id": "hydroxypyruvate_reductase",
-            "label": "hydroxypyruvate reductase (HprA/HPR)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Ubiquitous serine-cycle enzyme reducing hydroxypyruvate.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "HprA/HPR is an activity-level umbrella across homologous reductases; no exact family term was verified for every organism represented by the graph."
-          },
-          {
-            "node_id": "formaldehyde_dehydrogenase",
-            "label": "formaldehyde dehydrogenase (Fld/FDH)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme oxidizing formaldehyde to formate during dissimilation.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The label spans cofactor-distinct formaldehyde oxidation systems; the cited graph does not select one protein family."
+            "description": "The first oxidation product in both examples. The two organisms process its carbon differently.",
+            "grounding": "CHEBI:16842"
           },
           {
             "node_id": "formate",
             "label": "formate",
             "node_type": "CHEMICAL",
-            "description": "C1 intermediate produced by formaldehyde oxidation."
-          },
-          {
-            "node_id": "formate_dehydrogenase",
-            "label": "formate dehydrogenase (Fdh)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme oxidizing formate to CO2 in the dissimilatory branch.",
-            "grounding": "GO:0009326"
+            "description": "The dominant branch point between carbon assimilation and further oxidation in the AM1 study.",
+            "grounding": "CHEBI:15740"
           },
           {
             "node_id": "carbon_dioxide",
             "label": "carbon dioxide",
             "node_type": "CHEMICAL",
-            "description": "Terminal product of C1 dissimilatory oxidation.",
+            "description": "Oxidation of formate releases this inorganic carbon product.",
             "grounding": "CHEBI:16526"
           },
           {
-            "node_id": "mxa_methanol_dehydrogenase",
-            "label": "MxaFI methanol dehydrogenase",
+            "node_id": "formate_dehydrogenase",
+            "label": "formate dehydrogenase complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Calcium-dependent methanol dehydrogenase of the PQQ alcohol dehydrogenase family.",
+            "description": "Four formate dehydrogenase systems were identified in AM1 across two studies. The graph groups them by their shared reaction.",
+            "grounding": "GO:0009326"
+          },
+          {
+            "node_id": "formate_to_methylene_folate",
+            "label": "formate metabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The assimilatory branch transfers formate carbon to a folate carrier and reduces it to a methylene unit.",
+            "grounding": "GO:0015942"
+          },
+          {
+            "node_id": "methylene_folate_carrier",
+            "label": "5,10-methylenetetrahydrofolate polyglutamate macromolecule",
+            "node_type": "CHEMICAL",
+            "description": "The folate carrier supplies a methylene unit. The AM1 enzyme study supports a native form with a chain of four glutamate residues.",
+            "grounding": "CHEBI:60473"
+          },
+          {
+            "node_id": "serine_pathway",
+            "label": "serine cycle",
+            "node_type": "PATHWAY",
+            "description": "In AM1 the cycle assimilates a folate-bound carbon unit and inorganic carbon. Several intermediates supply biosynthesis.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "MxaFI is a multisubunit enzyme assembled from distinct MxaF and MxaI families; no verified complex CURIE was available for the complete node.",
-            "protein_examples": [
-              {
-                "uniprot_id": "UniProtKB:P16027",
-                "protein_label": "Methanol dehydrogenase [cytochrome c] subunit 1",
-                "gene_symbol": "mxaF",
-                "taxon_id": "NCBITaxon:272630",
-                "taxon_label": "Methylorubrum extorquens AM1",
-                "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 180,
-                "sequence_version": 1,
-                "role": "Large catalytic MxaF component of the AM1 MxaFI methanol dehydrogenase; this accession is not presented as the complete enzyme.",
-                "evidence": [
-                  {
-                    "reference": "DOI:10.1016/0378-1119(90)90457-3",
-                    "snippet": "AM1 moxF and moxJ genes are involved in methanol oxidation",
-                    "notes": "The primary sequence study identifies the AM1 moxF/mxaF gene in methanol oxidation; UniProt verifies reviewed P16027 and the strain taxon."
-                  }
-                ]
-              }
-            ]
+            "grounding_notes": "The complete serine cycle includes transfer of a one-carbon unit to glycine, carboxylation and regeneration of the acceptor. An individual enzyme activity or serine biosynthesis alone describes only part of this route."
           },
           {
-            "node_id": "pqq",
-            "label": "pyrroloquinoline quinone (PQQ)",
-            "node_type": "CHEMICAL",
-            "description": "Redox cofactor required by methanol dehydrogenases."
+            "node_id": "serine_glyoxylate_aminotransferase",
+            "label": "L-serine:glyoxylate transaminase activity",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The AM1 enzyme transfers an amino group from serine to glyoxylate, producing hydroxypyruvate and regenerating glycine.",
+            "grounding": "GO:0050281"
           },
           {
-            "node_id": "calcium_ion",
-            "label": "calcium ion (Ca2+)",
+            "node_id": "hydroxypyruvate_reductase",
+            "label": "hydroxypyruvate reductase [NAD(P)H] activity",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The reductase converts hydroxypyruvate into glycerate in the serine cycle. The graph leaves the preferred reductant unspecified.",
+            "grounding": "GO:0016618"
+          },
+          {
+            "node_id": "glyoxylate",
+            "label": "glyoxylate",
             "node_type": "CHEMICAL",
-            "description": "Active-site metal cofactor of MxaFI-type methanol dehydrogenase."
+            "description": "The amino group acceptor in the aminotransferase reaction.",
+            "grounding": "CHEBI:36655"
+          },
+          {
+            "node_id": "serine_transamination_step",
+            "label": "transamination of serine with glyoxylate",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Transfer of the amino group regenerates glycine and converts the carbon skeleton of serine to hydroxypyruvate.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This node describes one reaction in the cycle. GO:0050281 identifies the catalytic activity on its own node."
+          },
+          {
+            "node_id": "hydroxypyruvate_intermediate",
+            "label": "3-hydroxypyruvate",
+            "node_type": "CHEMICAL",
+            "description": "Three-carbon product of the transamination reaction.",
+            "grounding": "CHEBI:17180"
+          },
+          {
+            "node_id": "d_glycerate",
+            "label": "D-glycerate",
+            "node_type": "CHEMICAL",
+            "description": "The serine cycle converts glycerate to a phosphorylated intermediate.",
+            "grounding": "CHEBI:16659"
+          },
+          {
+            "node_id": "rump_cycle",
+            "label": "ribulose monophosphate cycle",
+            "node_type": "PATHWAY",
+            "description": "In Bacillus methanolicus the assimilatory branch incorporates formaldehyde into a sugar phosphate and regenerates the five-carbon acceptor.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0019647 is obsolete. The broader formaldehyde assimilation term does not distinguish this sugar phosphate route from the serine cycle."
+          },
+          {
+            "node_id": "hexulose_phosphate_synthase",
+            "label": "hexulose-6-phosphate synthase activity",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Condensation of formaldehyde with ribulose 5-phosphate produces a six-carbon sugar phosphate.",
+            "grounding": "GO:0043801"
+          },
+          {
+            "node_id": "nad_dependent_methanol_dehydrogenase",
+            "label": "methanol dehydrogenase (NAD+) activity",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A soluble enzyme in Bacillus methanolicus couples methanol oxidation to reduction of NAD+.",
+            "grounding": "GO:0050093"
+          },
+          {
+            "node_id": "glycine",
+            "label": "glycine",
+            "node_type": "CHEMICAL",
+            "description": "The two-carbon acceptor for the folate-bound methylene group.",
+            "grounding": "CHEBI:15428"
+          },
+          {
+            "node_id": "serine_formation_from_glycine",
+            "label": "formation of serine from glycine and a folate-bound carbon unit",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The hydroxymethyltransferase reaction adds a single carbon to the two-carbon acceptor early in the cycle.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is one directional transfer in the serine cycle. GO:0004372 denotes the reversible enzyme activity. The reaction here is represented as a process with specific inputs and output."
+          },
+          {
+            "node_id": "l_serine",
+            "label": "L-serine",
+            "node_type": "CHEMICAL",
+            "description": "The three-carbon amino acid formed when glycine accepts the carbon unit.",
+            "grounding": "CHEBI:17115"
           }
         ],
         "edges": [
           {
             "subject": "methylotrophic_trait",
-            "predicate": "uses substrate",
+            "predicate": "has carbon source",
             "object": "methanol",
-            "description": "Methanol is a representative reduced C1 substrate for methylotrophy.",
+            "description": "Methanol can supply the carbon for methylotrophic growth.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fbioe.2021.787791",
-                "snippet": "methanol utilization in methylotrophy",
-                "notes": "Supports methanol as a methylotrophic substrate; other C1 substrates are not modeled here."
+                "reference": "DOI:10.1002/pmic.201300515",
+                "snippet": "grow on methanol as its sole source of carbon and energy",
+                "notes": "The observed Bacillus phenotype illustrates the broader class. Other methylotrophs can use different substrates."
               }
-            ]
+            ],
+            "predicate_id": "METPO:2007806"
           },
           {
-            "subject": "methanol_dehydrogenase",
+            "subject": "mxa_methanol_dehydrogenase",
             "predicate": "oxidizes",
             "object": "methanol",
-            "description": "Methanol dehydrogenase catalyzes the first methanol oxidation step.",
+            "description": "In the calcium-dependent route MxaFI oxidizes methanol.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fbioe.2021.787791",
-                "snippet": "Mdh is a primary enzyme",
-                "notes": "Supports methanol dehydrogenase as the primary methanol-utilization enzyme."
+                "reference": "DOI:10.1128/JB.00937-15",
+                "snippet": "Strains lacking mxaF were unable to grow",
+                "notes": "The authors tested growth on methanol. This result concerns the comparison without lanthanum. They observed growth without MxaF when lanthanum was present."
               }
             ],
             "predicate_id": "METPO:2007803"
           },
           {
-            "subject": "methanol",
-            "predicate": "oxidized to",
-            "object": "formaldehyde",
-            "description": "Methanol oxidation produces formaldehyde for assimilation or further oxidation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fbioe.2021.787791",
-                "snippet": "converts methanol to formaldehyde",
-                "notes": "Supports methanol-to-formaldehyde conversion."
-              }
-            ],
-            "predicate_id": "METPO:2007405"
-          },
-          {
-            "subject": "pqq_dependent_mdh",
-            "predicate": "located in",
-            "object": "periplasmic_space",
-            "description": "PQQ-dependent MDH oxidizes methanol in the periplasm of Gram-negative methylotrophs.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fbioe.2021.787791",
-                "snippet": "oxidation of methanol occurs in the periplasmic space",
-                "notes": "Supports periplasmic localization of PQQ-dependent methanol oxidation."
-              }
-            ],
-            "predicate_id": "biolink:located_in"
-          },
-          {
-            "subject": "pqq_dependent_mdh",
+            "subject": "mxa_methanol_dehydrogenase",
             "predicate": "produces",
             "object": "formaldehyde",
-            "description": "PQQ-dependent methanol dehydrogenase produces formaldehyde from methanol.",
+            "description": "The oxidation produces formaldehyde.",
             "evidence": [
               {
                 "reference": "DOI:10.3389/fbioe.2021.787791",
-                "snippet": "converts methanol to formaldehyde",
-                "notes": "Source supports formaldehyde as the product of methanol oxidation by methanol dehydrogenases."
+                "snippet": "oxidation of methanol to form formaldehyde",
+                "notes": "The review describes transfer of reducing equivalents in the oxidation. The subsequent chemistry differs across organisms."
               }
             ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "formaldehyde",
-            "predicate": "assimilated by",
-            "object": "rump_cycle",
-            "description": "Formaldehyde can enter the RuMP cycle for growth on methanol.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fbioe.2021.787791",
-                "snippet": "ribulose monophosphate (RuMP) cycle",
-                "notes": "Supports RuMP as a native formaldehyde assimilation pathway."
-              }
-            ]
-          },
-          {
-            "subject": "formaldehyde",
-            "predicate": "assimilated by",
-            "object": "serine_pathway",
-            "description": "Formaldehyde can enter the serine pathway for growth on methanol.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fbioe.2021.787791",
-                "snippet": "serine pathway",
-                "notes": "Supports the serine pathway as a native formaldehyde assimilation route."
-              }
-            ]
-          },
-          {
-            "subject": "rump_cycle",
-            "predicate": "has output",
-            "object": "biomass_precursor",
-            "description": "RuMP assimilation incorporates C1 carbon into cellular material.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fbioe.2021.787791",
-                "snippet": "growth support of microorganisms in methanol",
-                "notes": "Supports assimilation pathways as growth-supporting routes."
-              }
-            ],
-            "predicate_id": "RO:0002234"
-          },
-          {
-            "subject": "hexulose_phosphate_synthase",
-            "predicate": "catalyzes",
-            "object": "rump_cycle",
-            "description": "Hps drives formaldehyde assimilation in the RuMP cycle.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-43610-7",
-                "notes": "The RuMP pathway relies on 3-hexulose 6-phosphate synthase (Hps) and phosphohexose isomerase (Phi) to assimilate formaldehyde."
-              }
-            ],
-            "predicate_id": "biolink:catalyzes"
-          },
-          {
-            "subject": "serine_glyoxylate_aminotransferase",
-            "predicate": "catalyzes",
-            "object": "serine_pathway",
-            "description": "SgaA/SGT is a conserved serine-cycle enzyme.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/msystems.00248-24",
-                "notes": "Serine-glyoxylate transaminase (SGT) occurs in all 75 organisms; strong serine-cycle marker."
-              }
-            ],
-            "predicate_id": "biolink:catalyzes"
-          },
-          {
-            "subject": "hydroxypyruvate_reductase",
-            "predicate": "catalyzes",
-            "object": "serine_pathway",
-            "description": "HprA/HPR is a ubiquitous serine-cycle enzyme.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/msystems.00248-24",
-                "notes": "Hydroxypyruvate reductase (HPR) is ubiquitous (all 75 genomes); strong serine-cycle marker."
-              }
-            ],
-            "predicate_id": "biolink:catalyzes"
-          },
-          {
-            "subject": "formaldehyde_dehydrogenase",
-            "predicate": "oxidizes to",
-            "object": "formate",
-            "description": "Formaldehyde dehydrogenase oxidizes formaldehyde to formate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/msystems.00248-24",
-                "notes": "FDH converts formaldehyde to formate in the dissimilatory oxidation branch."
-              }
-            ]
-          },
-          {
-            "subject": "formate_dehydrogenase",
-            "predicate": "oxidizes to",
-            "object": "carbon_dioxide",
-            "description": "Formate dehydrogenase oxidizes formate to CO2 completing C1 dissimilation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s00284-022-03141-8",
-                "notes": "Oxidation of formaldehyde via H4F/RuMP routes to formate and then to CO2; strong downstream dissimilation edge."
-              }
-            ]
+            "predicate_id": "biolink:produces"
           },
           {
             "subject": "mxa_methanol_dehydrogenase",
             "predicate": "requires cofactor",
             "object": "pqq",
-            "description": "MxaFI methanol dehydrogenase requires the PQQ redox cofactor.",
+            "description": "PQQ acts as the redox cofactor.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/msphere.00685-24",
-                "notes": "Mxa-type MDHs belong to the PQQ-dependent alcohol dehydrogenase family."
+                "reference": "DOI:10.1107/S0907444904026964",
+                "snippet": "pyrroloquinoline quinone (PQQ) cofactor ring",
+                "notes": "The structure resolves the cofactor in methanol dehydrogenase from Methylobacterium extorquens. The AM1 study identifies the subunit that binds it."
               }
             ]
           },
@@ -277115,53 +277392,360 @@
             "subject": "mxa_methanol_dehydrogenase",
             "predicate": "requires cofactor",
             "object": "calcium_ion",
-            "description": "MxaFI methanol dehydrogenase requires a calcium ion in its active site.",
+            "description": "Calcium binds in the active site of the large subunit.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/b978-0-443-13307-7.00014-1",
-                "notes": "MxaF contains a calcium ion in its active site."
+                "reference": "DOI:10.1128/JB.00937-15",
+                "snippet": "Each large subunit (MxaF) contains Ca and PQQ",
+                "notes": "The authors distinguish this enzyme from lanthanide-dependent alternatives. The metal requirement applies to MxaFI."
               }
             ]
           },
           {
             "subject": "mxa_methanol_dehydrogenase",
-            "predicate": "example of",
-            "object": "pqq_dependent_mdh",
-            "description": "The calcium-dependent Mxa enzyme is a PQQ-dependent alcohol dehydrogenase used for methanol oxidation.",
+            "predicate": "located in",
+            "object": "periplasmic_space",
+            "description": "In AM1 the assembled enzyme acts in the periplasm.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/msphere.00685-24",
-                "snippet": "Xox- and Mxa-type MDHs belong to the diverse group of pyrroloquinoline quinone (PQQ)-dependent alcohol dehydrogenases",
-                "notes": "Verified against the open mSphere primary article."
+                "reference": "DOI:10.1128/JB.00937-15",
+                "snippet": "formaldehyde in the periplasmic space",
+                "notes": "This localization applies to the quinoprotein. The Bacillus enzyme is a different class."
               }
             ],
-            "predicate_id": "rdfs:subClassOf"
+            "predicate_id": "biolink:located_in"
           },
           {
             "subject": "formaldehyde",
-            "predicate": "oxidized by",
-            "object": "formaldehyde_dehydrogenase",
-            "description": "Formaldehyde dehydrogenase oxidizes formaldehyde to formate in the dissimilatory branch.",
+            "predicate": "oxidized to",
+            "object": "formate",
+            "description": "In AM1 a series of carrier-dependent reactions oxidizes the one-carbon unit to formate.",
             "evidence": [
               {
-                "reference": "DOI:10.3109/10409238.2012.697865",
-                "snippet": "formaldehyde is then oxidized to formate",
-                "notes": "Verified against the public full text."
+                "reference": "DOI:10.1128/JB.00228-08",
+                "snippet": "formaldehyde to formate via methylene tetrahydromethanopterin-dependent enzymes",
+                "notes": "The graph summarizes several steps. The data favor high flux through this route and allow a minor direct condensation route."
               }
-            ]
+            ],
+            "predicate_id": "METPO:2007405"
           },
           {
-            "subject": "formate",
-            "predicate": "oxidized by",
-            "object": "formate_dehydrogenase",
-            "description": "Formate dehydrogenase continues C1 dissimilation by oxidizing formate to carbon dioxide.",
+            "subject": "formate_dehydrogenase",
+            "predicate": "oxidizes",
+            "object": "formate",
+            "description": "Formate dehydrogenase complexes oxidize part of the formate supply.",
             "evidence": [
               {
-                "reference": "DOI:10.3109/10409238.2012.697865",
-                "snippet": "formate and carbon dioxide by formaldehyde and formate dehydrogenases, respectively",
-                "notes": "Verified against the public full text."
+                "reference": "DOI:10.1128/JB.186.1.22-28.2004",
+                "snippet": "three different formate dehydrogenase systems",
+                "notes": "Cells lacking the three systems tested lost the ability to grow on formate but could still grow on methanol."
+              },
+              {
+                "reference": "DOI:10.1128/JB.01229-07",
+                "snippet": "an important role of FDH4 in methanol metabolism",
+                "notes": "The later study found a fourth system. Loss of its activity impaired methanol growth and increased extracellular formate."
               }
-            ]
+            ],
+            "predicate_id": "METPO:2007803"
+          },
+          {
+            "subject": "formate_dehydrogenase",
+            "predicate": "produces",
+            "object": "carbon_dioxide",
+            "description": "Oxidation of formate yields carbon dioxide and reducing equivalents.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00228-08",
+                "snippet": "dissimilation to CO2",
+                "notes": "This is the energy-yielding branch. The other branch conserves the one-carbon unit for assimilation."
+              },
+              {
+                "reference": "DOI:10.1128/JB.01229-07",
+                "snippet": "production of labeled CO2 in the mutant",
+                "notes": "Carbon from labeled formate still reached carbon dioxide after loss of the three previously recognized systems. The follow-up study identified a fourth enzyme."
+              }
+            ],
+            "predicate_id": "biolink:produces"
+          },
+          {
+            "subject": "formate_to_methylene_folate",
+            "predicate": "has input",
+            "object": "formate",
+            "description": "A folate-dependent pathway accepts formate carbon.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00228-08",
+                "snippet": "conversion of formate to methylene H4F",
+                "notes": "The authors measured little assimilation in the absence of this route. Formate is incorporated first and the bound one-carbon unit is reduced in subsequent reactions."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "formate_to_methylene_folate",
+            "predicate": "has output",
+            "object": "methylene_folate_carrier",
+            "description": "The assimilatory route supplies the methylene derivative of the folate carrier.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0013001",
+                "snippet": "reduced via several enzymatic reactions to methylene-tetrahydrofolate",
+                "notes": "The authors trace the sequence through formylated folate and discuss the native polyglutamylated carrier separately."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "methylene_folate_carrier",
+            "predicate": "participates in",
+            "object": "serine_formation_from_glycine",
+            "description": "A folate derivative donates its methylene group for serine formation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0013001",
+                "snippet": "tetrahydropteroyltetraglutamate acts as the native cofactor",
+                "notes": "Cofactor analysis and assays support a polyglutamylated carrier in AM1. The number of glutamate residues can differ in other organisms."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "glycine",
+            "predicate": "participates in",
+            "object": "serine_formation_from_glycine",
+            "description": "Glycine accepts the one-carbon unit.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0013001",
+                "snippet": "condenses with glycine",
+                "notes": "The two-carbon acceptor and the methylene unit form a three-carbon product."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "serine_formation_from_glycine",
+            "predicate": "has output",
+            "object": "l_serine",
+            "description": "The product is serine.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0013001",
+                "snippet": "to form serine",
+                "notes": "The pathway description identifies the entering one-carbon unit and the acceptor in the same sentence."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "serine_formation_from_glycine",
+            "predicate": "part of",
+            "object": "serine_pathway",
+            "description": "This reaction brings a methanol-derived carbon into the serine cycle.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00228-08",
+                "snippet": "entry point of reduced one-carbon",
+                "notes": "The authors identify methylene tetrahydrofolate as the entry intermediate."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "serine_glyoxylate_aminotransferase",
+            "predicate": "participates in",
+            "object": "serine_pathway",
+            "description": "The aminotransferase helps regenerate the glycine acceptor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.176.7.1957-1968.1994",
+                "snippet": "serine cycle enzyme, serine glyoxylate aminotransferase",
+                "notes": "The authors report loss of growth on one-carbon compounds in cells lacking functional sgaA. AM1 extracts also showed this enzyme activity."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "serine_glyoxylate_aminotransferase",
+            "predicate": "enables",
+            "object": "serine_transamination_step",
+            "description": "The aminotransferase catalyzes the exchange of an amino group between two carbon skeletons.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.00248-24",
+                "snippet": "serine-glyoxylate transaminase",
+                "notes": "The reaction account identifies EC 2.6.1.45. The separate AM1 studies support the gene assignment and activity."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "serine_transamination_step",
+            "predicate": "has input",
+            "object": "l_serine",
+            "description": "Serine donates the amino group.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.00248-24",
+                "snippet": "L-serine undergoes transamination",
+                "notes": "This describes the next reaction after the formation of serine."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "serine_transamination_step",
+            "predicate": "has input",
+            "object": "glyoxylate",
+            "description": "Glyoxylate accepts the amino group.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.00248-24",
+                "snippet": "transamination with glyoxylate",
+                "notes": "The acceptor is regenerated later in the pathway and can be replenished from other carbon intermediates."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "serine_transamination_step",
+            "predicate": "has output",
+            "object": "glycine",
+            "description": "The resulting glycine can accept a new one-carbon unit.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.00248-24",
+                "snippet": "glycine generated can be recycled",
+                "notes": "This returns an acceptor to the first transfer. The graph does not represent a fresh input of glycine for every turn."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "serine_transamination_step",
+            "predicate": "has output",
+            "object": "hydroxypyruvate_intermediate",
+            "description": "The three-carbon product is hydroxypyruvate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.00248-24",
+                "snippet": "production of 3-hydroxypyruvate",
+                "notes": "The other product is glycine."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "hydroxypyruvate_reductase",
+            "predicate": "participates in",
+            "object": "serine_pathway",
+            "description": "Hydroxypyruvate reductase acts downstream of the aminotransferase.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.176.7.1957-1968.1994",
+                "snippet": "serine cycle enzyme hydroxypyruvate reductase",
+                "notes": "The gene study identifies hprA. The enzyme study also reports activity in AM1 extracts. Neither enzyme catalyzes the cycle as a whole."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "hydroxypyruvate_intermediate",
+            "predicate": "participates in",
+            "object": "serine_pathway",
+            "description": "The cycle reduces the three-carbon intermediate to glycerate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.00248-24",
+                "snippet": "hydroxypyruvate is reduced",
+                "notes": "The reductase uses reducing equivalents. Later steps phosphorylate glycerate."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "hydroxypyruvate_reductase",
+            "predicate": "produces",
+            "object": "d_glycerate",
+            "description": "The reductase supplies D-glycerate for the following phosphorylation step.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.00248-24",
+                "snippet": "to D-glycerate by the enzyme",
+                "notes": "The pathway account assigns the reduction to hydroxypyruvate reductase."
+              }
+            ],
+            "predicate_id": "biolink:produces"
+          },
+          {
+            "subject": "serine_pathway",
+            "predicate": "contributes to",
+            "object": "methylotrophic_trait",
+            "description": "Intermediates of the cycle supply carbon for growth in AM1.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00228-08",
+                "snippet": "C1 units into biomass",
+                "notes": "The authors distinguish incorporation through the serine cycle from oxidation to carbon dioxide."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "nad_dependent_methanol_dehydrogenase",
+            "predicate": "oxidizes",
+            "object": "methanol",
+            "description": "A different dehydrogenase initiates methanol oxidation in Bacillus methanolicus.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/pmic.201300515",
+                "snippet": "soluble NAD(+) -dependent methanol dehydrogenase",
+                "notes": "This enzyme uses a different electron acceptor from the periplasmic enzyme of AM1."
+              }
+            ],
+            "predicate_id": "METPO:2007803"
+          },
+          {
+            "subject": "nad_dependent_methanol_dehydrogenase",
+            "predicate": "produces",
+            "object": "formaldehyde",
+            "description": "The soluble enzyme also yields formaldehyde from methanol.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fbioe.2021.787791",
+                "snippet": "that converts methanol to formaldehyde",
+                "notes": "The review describes the NAD-dependent class in the Bacillus example."
+              }
+            ],
+            "predicate_id": "biolink:produces"
+          },
+          {
+            "subject": "formaldehyde",
+            "predicate": "participates in",
+            "object": "rump_cycle",
+            "description": "Bacillus methanolicus can assimilate formaldehyde using a sugar phosphate acceptor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.13200",
+                "snippet": "assimilatory and dissimilatory ribulose monophosphate",
+                "notes": "Isotope labeling supports both functions in strain MGA3. The path shown here follows the assimilatory arm."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "hexulose_phosphate_synthase",
+            "predicate": "participates in",
+            "object": "rump_cycle",
+            "description": "The synthase catalyzes the condensation step in this cycle.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fbioe.2021.787791",
+                "snippet": "RuMP cycle of hexulose-6-phosphate synthases",
+                "notes": "An isomerase acts on the product. The synthase is responsible for one reaction in the cycle."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
           }
         ]
       }
@@ -277298,6 +277882,13 @@
         "curator": "claude",
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:P16027 (179 -> 180 on mxa_methanol_dehydrogenase).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T23:25:02Z",
+        "curator": "codex",
+        "action": "TRACE_CARBON_FROM_METHANOL_THROUGH_FORMATE_OR_SUGAR_PHOSPHATES",
+        "changes": "Resolve the large chain of MxaFI and its metal dependence. Show where formate carbon reaches a folate carrier and where it can be lost as carbon dioxide. Follow serine formation and glycine regeneration. Contrast these steps with the soluble enzyme and sugar phosphate pathway in Bacillus.",
         "llm_assisted": true
       }
     ]
@@ -277512,7 +278103,7 @@
     "identifier": "METPO:1000652",
     "label": "mixotrophic",
     "definition": "A trophic type in which an organism can use both organic and inorganic carbon sources for growth.",
-    "definition_source": "DOI:10.1128/AEM.01559-06",
+    "definition_source": "DOI:10.1186/s12934-022-01790-9",
     "trait_category": "PHYSIOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -277528,164 +278119,183 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1128/AEM.01559-06",
-        "snippet": "Evidence for the ubiquity of mixotrophic bacteria",
-        "notes": "Review supports bacterial mixotrophy as combined metabolic modes in marine systems."
+        "reference": "DOI:10.1186/s12934-022-01790-9",
+        "snippet": "The cyanobacterium consumed glucose and CO2",
+        "notes": "The authors measured growth and substrate use together and used isotope labeling to estimate intracellular carbon flux. This is one instance of growth with two sources of carbon."
       },
       {
-        "reference": "DOI:10.1073/pnas.1305998110",
-        "snippet": "combination of modes by which an organism can obtain its energy and carbon",
-        "notes": "Perspective supports mixotrophy as combined energy and carbon acquisition modes."
+        "reference": "DOI:10.1007/BF00425058",
+        "snippet": "all mannitol was used for assimilation",
+        "notes": "The earlier study distinguishes assimilation of mannitol from the additional use of inorganic carbon when sufficient energy was available."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:1021",
-        "taxon_label": "Beggiatoa",
-        "note": "chemolitho/organo mixotroph",
-        "reference": "DOI:10.3390/microorganisms8060928"
+        "taxon_id": "NCBITaxon:1111708",
+        "taxon_label": "Synechocystis sp. (strain ATCC 27184 / PCC 6803 / Kazusa)",
+        "reference": "DOI:10.1186/s12934-022-01790-9",
+        "note": "Synechocystis PCC 6803 consumed glucose and carbon dioxide in the light. The taxon identifies the Kazusa reference for the large chain. The flux paper reports PCC 6803 without establishing the identity of that substrain."
       },
       {
         "taxon_id": "NCBITaxon:318586",
-        "taxon_label": "Paracoccus denitrificans Pd1222",
-        "note": "facultative mixotroph co-consuming mannitol and methanol with conditional Calvin-cycle CO2 assimilation",
-        "reference": "DOI:10.1128/msystems.01077-23"
+        "taxon_label": "Paracoccus denitrificans (strain Pd 1222)",
+        "reference": "DOI:10.1128/msystems.01077-23",
+        "note": "In a reconstruction for Pd1222, predicted carbon fixation depends on the balance between methanol and mannitol use. The authors compare the prediction with a prior study of Paracoccus denitrificans."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "mixotrophic_dual_carbon_energy_use",
-        "title": "Mixotrophic dual carbon and energy use",
-        "description": "DOI-backed graph linking organic carbon uptake, inorganic carbon fixation, light or chemical energy capture, and biomass production.",
+        "title": "How bacteria use organic carbon and carbon dioxide together",
+        "description": "In the light, Synechocystis takes up glucose and carbon dioxide. Its sugar phosphate reactions feed the Calvin cycle. In Paracoccus, oxidation of methanol can supply the energy for carbon fixation while mannitol supplies organic carbon.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Mixotrophy includes multiple combinations of energy and carbon acquisition; this graph therefore presents alternative modules rather than one universal pathway. The P. denitrificans Pd1222 example anchors conditional RuBisCO-mediated CO2 assimilation during co-consumption of methanol and mannitol.",
+        "scope_notes": "The Synechocystis study estimates fluxes during growth on glucose and carbon dioxide. The Paracoccus example distinguishes energy supply from carbon assimilation. Its Pd1222 reconstruction reuses measurements from an earlier species study. Each example concerns a specific growth regime. Neither illumination nor a particular combination of substrates is required of every mixotroph.",
         "nodes": [
           {
             "node_id": "mixotrophic_trait",
             "label": "mixotrophic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000652",
-            "description": "Trophic type combining organic and inorganic carbon-use modes."
+            "description": "Use of organic and inorganic sources of carbon for growth. The two examples differ in how the cells obtain energy.",
+            "grounding": "METPO:1000652"
           },
           {
-            "node_id": "organic_carbon",
-            "label": "organic carbon",
+            "node_id": "glucose",
+            "label": "glucose",
             "node_type": "CHEMICAL",
-            "description": "Organic compounds assimilated or catabolized by mixotrophs.",
-            "grounding": "CHEBI:50860"
+            "description": "The externally supplied sugar in the Synechocystis study.",
+            "grounding": "CHEBI:17234"
+          },
+          {
+            "node_id": "glucose_metabolism",
+            "label": "glucose metabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Cells process glucose through sugar phosphates shared with the carbon fixation cycle.",
+            "grounding": "GO:0006006"
           },
           {
             "node_id": "carbon_dioxide",
             "label": "carbon dioxide",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:16526",
-            "description": "Inorganic carbon source fixed by autotrophic modules."
-          },
-          {
-            "node_id": "dissolved_organic_matter",
-            "label": "dissolved organic matter",
-            "node_type": "CHEMICAL",
-            "description": "Environmental organic substrate pool available to aquatic microbes."
-          },
-          {
-            "node_id": "phototrophic_energy_capture",
-            "label": "phototrophic energy capture",
-            "node_type": "PATHWAY",
-            "description": "Light-driven energy capture, including rhodopsin or photosynthetic systems."
+            "description": "Inorganic substrate of carboxylation. It can enter from the medium or arise from oxidation inside the cell.",
+            "grounding": "CHEBI:16526"
           },
           {
             "node_id": "co2_fixation_pathway",
-            "label": "CO2-fixation pathway",
+            "label": "carbon fixation",
             "node_type": "PATHWAY",
-            "description": "Autotrophic carbon assimilation route.",
+            "description": "These bacteria use the Calvin cycle to incorporate carbon dioxide into organic intermediates.",
             "grounding": "GO:0015977"
           },
           {
-            "node_id": "biomass",
-            "label": "biomass",
-            "node_type": "CHEMICAL",
-            "description": "Cell material formed from combined carbon acquisition.",
-            "grounding": "METPO:1007501"
-          },
-          {
-            "node_id": "electron_transport_chain",
-            "label": "electron transport chain",
-            "node_type": "PATHWAY",
-            "description": "Membrane redox chain transferring electrons to terminal acceptors.",
-            "grounding": "GO:0022900"
-          },
-          {
-            "node_id": "atp_synthesis",
-            "label": "ATP synthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Formation of ATP coupling energy metabolism to cellular work.",
-            "grounding": "GO:0006754"
-          },
-          {
-            "node_id": "proton_motive_force",
-            "label": "proton motive force",
-            "node_type": "STATE",
-            "description": "Transmembrane proton gradient driving ATP synthase.",
-            "grounding": "METPO:1007500"
-          },
-          {
             "node_id": "rubisco",
-            "label": "RuBisCO",
+            "label": "ribulose-bisphosphate carboxylase activity",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Ribulose-1,5-bisphosphate carboxylase/oxygenase, key CBB enzyme.",
-            "grounding": "InterPro:IPR033966",
+            "description": "Rubisco in its carboxylase role. Each reference protein is a large subunit of a multimeric enzyme.",
             "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P54205",
+                "protein_label": "Ribulose bisphosphate carboxylase large chain",
+                "gene_symbol": "cbbL",
+                "taxon_id": "NCBITaxon:1111708",
+                "taxon_label": "Synechocystis sp. (strain ATCC 27184 / PCC 6803 / Kazusa)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-17",
+                "entry_version": 165,
+                "sequence_version": 1,
+                "role": "The Kazusa reference sequence represents the cyanobacterial large chain, encoded by slr0009. The literature also calls this gene rbcL.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1007/BF00279367",
+                    "snippet": "rbcL gene encoding the large subunit",
+                    "notes": "The authors identified the gene in PCC 6803 and detected the native enzyme after restoration of the locus. The reviewed entry assigns the synonym rbcL to cbbL in the Kazusa genome."
+                  }
+                ]
+              },
               {
                 "uniprot_id": "UniProtKB:A1B2Q2",
                 "protein_label": "Ribulose bisphosphate carboxylase large chain",
                 "gene_symbol": "cbbL",
                 "taxon_id": "NCBITaxon:318586",
-                "taxon_label": "Paracoccus denitrificans Pd1222",
+                "taxon_label": "Paracoccus denitrificans (strain Pd 1222)",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 99,
+                "retrieved_on": "2026-12-17",
+                "entry_version": 100,
                 "sequence_version": 1,
-                "role": "Large-chain component of RuBisCO used for conditional Calvin-cycle CO2 assimilation during mixed methanol and mannitol consumption; it is not the complete multisubunit enzyme.",
+                "role": "CbbL is the large chain of the Pd1222 enzyme. The reconstruction includes a reaction for the assembled carboxylase.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1128/msystems.01077-23",
-                    "snippet": "when grown on a mixture of mannitol and methanol, the enzyme RuBisCO, responsible for the assimilation of C1 compounds via the Calvin cycle, is only expressed over a certain threshold of methanol/mannitol consumption ratio",
-                    "notes": "The strain-specific metabolic study links RuBisCO activity in Pd1222 to mixed-substrate biomass optimization; UniProtKB A1B2Q2 is the reviewed cbbL large-chain entry for that strain."
+                    "snippet": "The metabolic flux of RuBisCO was calculated",
+                    "notes": "The activity is modeled for Pd1222. The reviewed sequence identifies Pden_1699. The paper draws the comparison with measured enzyme activity from an earlier study."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding": "GO:0016984"
           },
           {
-            "node_id": "cbb_cycle",
-            "label": "Calvin-Benson-Bassham cycle",
-            "node_type": "PATHWAY",
-            "description": "Reductive pentose phosphate cycle fixing CO2 into organic carbon."
+            "node_id": "rubisco_carboxylation_step",
+            "label": "carboxylation of ribulose bisphosphate",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A five-carbon acceptor and carbon dioxide give two three-carbon products.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is the carboxylation step within the cycle. GO:0016984 identifies the enzyme activity separately. A term for the complete cycle would also cover later reactions."
           },
           {
-            "node_id": "organic_matter_limitation",
-            "label": "organic matter limitation",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Low availability of organic substrates in the environment."
+            "node_id": "ribulose_bisphosphate",
+            "label": "D-ribulose 1,5-bisphosphate",
+            "node_type": "CHEMICAL",
+            "description": "The five-carbon substrate regenerated during the cycle.",
+            "grounding": "CHEBI:16710"
           },
           {
-            "node_id": "light_limitation",
-            "label": "light limitation",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Low light availability limiting phototrophic energy capture."
+            "node_id": "three_phosphoglycerate",
+            "label": "3-phosphoglycerate",
+            "node_type": "CHEMICAL",
+            "description": "The three-carbon product of the carboxylation reaction.",
+            "grounding": "CHEBI:132960"
+          },
+          {
+            "node_id": "mannitol",
+            "label": "D-mannitol",
+            "node_type": "CHEMICAL",
+            "description": "Organic carbon source in the Paracoccus comparison.",
+            "grounding": "CHEBI:16899"
+          },
+          {
+            "node_id": "methanol",
+            "label": "methanol",
+            "node_type": "CHEMICAL",
+            "description": "Substrate for oxidation in the Paracoccus comparison. It can supply energy even when its carbon does not enter biomass.",
+            "grounding": "CHEBI:17790"
+          },
+          {
+            "node_id": "methanol_oxidation_for_energy",
+            "label": "methanol catabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The Paracoccus model distinguishes energy gained from methanol oxidation from assimilation of the carbon dioxide it yields.",
+            "grounding": "GO:0046170"
+          },
+          {
+            "node_id": "mixed_carbon_assimilation",
+            "label": "assimilation of organic and inorganic carbon",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Building cell material from both carbon sources during the same growth period.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This combines uptake of organic carbon with fixation of inorganic carbon. The carbon fixation term alone covers only one contribution."
           }
         ],
         "edges": [
           {
             "subject": "mixotrophic_trait",
             "predicate": "has carbon source",
-            "object": "organic_carbon",
-            "description": "Mixotrophs can use organic carbon as a carbon source.",
+            "object": "glucose",
+            "description": "Glucose supplies organic carbon to illuminated Synechocystis cells.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.1305998110",
-                "snippet": "organic carbon (C) for their C needs",
-                "notes": "Supports organic carbon use as part of mixotrophic metabolism."
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "photomixotrophic growth on glucose",
+                "notes": "The culture grew while using both carbon sources. The optical density trace documents growth. The substrate measurements and isotope data identify the sources."
               }
             ],
             "predicate_id": "METPO:2007806"
@@ -277694,155 +278304,183 @@
             "subject": "mixotrophic_trait",
             "predicate": "has carbon source",
             "object": "carbon_dioxide",
-            "description": "Mixotrophy can include inorganic carbon acquisition by CO2 fixation.",
+            "description": "Cells take up inorganic carbon while growing with glucose.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.1305998110",
-                "snippet": "obtain its energy and carbon",
-                "notes": "Supports combining autotrophic and heterotrophic carbon-acquisition modes."
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "net uptake of CO2",
+                "notes": "The authors distinguish net uptake from the larger internal fixation flux because some carbon dioxide originates inside the cell."
               }
             ],
             "predicate_id": "METPO:2007806"
           },
           {
-            "subject": "dissolved_organic_matter",
-            "predicate": "supplies",
-            "object": "organic_carbon",
-            "description": "Dissolved organic matter provides organic substrates in aquatic mixotrophy.",
+            "subject": "glucose_metabolism",
+            "predicate": "has input",
+            "object": "glucose",
+            "description": "Assimilated glucose enters the intracellular sugar phosphate pool.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.01559-06",
-                "snippet": "DOM, dissolved organic matter",
-                "notes": "Figure legend identifies dissolved organic matter as a substrate pool in bacterial metabolic modes."
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "glucose uptake",
+                "notes": "Figure 4 shows the route from extracellular glucose into glucose 6-phosphate. The authors normalize the other flux estimates to this entry flux."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "mixotrophic_trait",
-            "predicate": "can use energy capture route",
-            "object": "phototrophic_energy_capture",
-            "description": "Some microbial mixotrophs supplement organic carbon use with light-harvesting energy systems.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/AEM.01559-06",
-                "snippet": "rhodopsin and other pigment",
-                "notes": "Review discusses pigment/rhodopsin-associated bacterial metabolic modes."
-              }
-            ]
-          },
-          {
-            "subject": "carbon_dioxide",
-            "predicate": "fixed by",
+            "subject": "glucose_metabolism",
+            "predicate": "contributes to",
             "object": "co2_fixation_pathway",
-            "description": "Inorganic carbon assimilation converts CO2 into cellular carbon.",
+            "description": "Sugar phosphate reactions supply intermediates to the Calvin cycle.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.02473-10",
-                "snippet": "autotrophic CO2 fixation",
-                "notes": "Supports CO2 fixation as the inorganic-carbon assimilation process."
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "to fuel the CBB cycle",
+                "notes": "The inferred distribution includes the phosphoglucose isomerase and oxidative pentose phosphate routes. Their contributions depend on the light regime."
               }
             ],
-            "predicate_id": "METPO:2007404"
-          },
-          {
-            "subject": "organic_carbon",
-            "predicate": "incorporated into",
-            "object": "biomass",
-            "description": "Organic carbon contributes to cell material in mixotrophic growth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/B978-012373944-5.00083-3",
-                "snippet": "incorporation of a compound into biomass",
-                "notes": "Supports assimilatory conversion of organic compounds into biomass."
-              }
-            ],
-            "predicate_id": "biolink:part_of"
-          },
-          {
-            "subject": "electron_transport_chain",
-            "predicate": "drives",
-            "object": "atp_synthesis",
-            "description": "Electron transport chain activity drives ATP synthesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.00599-24",
-                "notes": "Complete ETC complexes and F-type ATPase support ETC-driven ATP synthesis."
-              }
-            ]
-          },
-          {
-            "subject": "proton_motive_force",
-            "predicate": "drives",
-            "object": "atp_synthesis",
-            "description": "Proton gradient drives ATP synthesis via ATP synthase.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.02177-23",
-                "notes": "A proton gradient drives ATP synthesis (canonical bioenergetic edge)."
-              }
-            ]
-          },
-          {
-            "subject": "phototrophic_energy_capture",
-            "predicate": "generates",
-            "object": "proton_motive_force",
-            "description": "Proton-pump rhodopsin photosystems generate a proton gradient.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.02177-23",
-                "notes": "Proton-pump rhodopsin acts as a photosystem-independent proton pump creating a proton gradient."
-              }
-            ],
-            "predicate_id": "biolink:produces"
+            "predicate_id": "RO:0002326"
           },
           {
             "subject": "rubisco",
             "predicate": "enables",
-            "object": "cbb_cycle",
-            "description": "RuBisCO enables the Calvin-Benson-Bassham cycle.",
+            "object": "rubisco_carboxylation_step",
+            "description": "Rubisco catalyzes the addition of carbon dioxide to the five-carbon substrate.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/aem.00599-24",
-                "notes": "MAGs encode Form II RuBisCO (rbcL/cbbM) and a full CBB cycle."
+                "reference": "DOI:10.1093/jxb/err116",
+                "snippet": "assimilates inorganic carbon",
+                "notes": "Rubisco acts on ribulose bisphosphate. The authors measured enzyme activity in Synechocystis. Changes in catalytic turnover and whole-cell photosynthesis differed in magnitude."
               }
             ],
             "predicate_id": "RO:0002327"
           },
           {
-            "subject": "cbb_cycle",
-            "predicate": "fixes",
+            "subject": "rubisco_carboxylation_step",
+            "predicate": "has input",
+            "object": "ribulose_bisphosphate",
+            "description": "The reaction begins with ribulose bisphosphate as the carbon acceptor.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1093/jxb/err116",
+                "snippet": "ribulose-1,5-bisphosphate (RuBP)",
+                "notes": "The enzyme can also oxygenate this substrate. Only the carboxylation branch is represented here."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "rubisco_carboxylation_step",
+            "predicate": "has input",
             "object": "carbon_dioxide",
-            "description": "The Calvin-Benson-Bassham cycle fixes CO2 into organic carbon.",
+            "description": "Carbon dioxide supplies the additional carbon atom.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/aem.00599-24",
-                "notes": "A full CBB cycle is consistent with CO2 fixation potential."
+                "reference": "DOI:10.1093/jxb/err116",
+                "snippet": "reacts either with CO2",
+                "notes": "Carbon dioxide entering the reaction is distinct from the carbon dioxide involved in activation of the enzyme."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "organic_matter_limitation",
-            "predicate": "promotes switching to",
-            "object": "phototrophic_energy_capture",
-            "description": "When organic matter is limiting, mixotrophs switch to light-based energy and inorganic carbon use.",
+            "subject": "rubisco_carboxylation_step",
+            "predicate": "has output",
+            "object": "three_phosphoglycerate",
+            "description": "Carboxylation yields two molecules of 3-phosphoglycerate per molecule of ribulose bisphosphate.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.01559-06",
-                "notes": "If organic matter is limiting, a mixotroph can switch to using light as an energy source and inorganic carbon as a carbon source."
+                "reference": "DOI:10.1093/jxb/err116",
+                "snippet": "two molecules of 3-phosphoglycerate",
+                "notes": "The authors distinguish this pair from the products of oxygenation. The graph follows carbon and omits proton and water accounting."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
-            "subject": "light_limitation",
-            "predicate": "promotes switching to",
-            "object": "organic_carbon",
-            "description": "When light is limiting, mixotrophs switch back to degradation of organic substances.",
+            "subject": "rubisco_carboxylation_step",
+            "predicate": "part of",
+            "object": "co2_fixation_pathway",
+            "description": "This reaction fixes carbon dioxide during the Calvin cycle.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.01559-06",
-                "notes": "As light gets limiting, the organism can switch back to degradation of organic substances."
+                "reference": "DOI:10.1007/BF00425058",
+                "snippet": "CO2-assimilation via the ribulose-bisphosphate cycle",
+                "notes": "The authors report carboxylase activity in extracts under the conditions in which they infer carbon fixation."
               }
-            ]
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "co2_fixation_pathway",
+            "predicate": "contributes to",
+            "object": "mixed_carbon_assimilation",
+            "description": "Products of carbon fixation supply carbon for biosynthesis alongside organic substrates.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "anabolic fluxes into biomass",
+                "notes": "The figure identifies withdrawals toward biomass at several points. The isotope model does not assign a single source to every product."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "mixed_carbon_assimilation",
+            "predicate": "has input",
+            "object": "mannitol",
+            "description": "In Paracoccus the organic substrate used for biosynthesis is mannitol.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/BF00425058",
+                "snippet": "mannitol used for assimilation purposes",
+                "notes": "The fraction of mannitol available for assimilation depended on how much energy oxidation of methanol supplied."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "methanol_oxidation_for_energy",
+            "predicate": "has input",
+            "object": "methanol",
+            "description": "Paracoccus can oxidize methanol for energy while obtaining biomass carbon from mannitol.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.01077-23",
+                "snippet": "methanol is used as an energy source only",
+                "notes": "This describes the regime below the inferred onset of additional fixation. Growth on two organic substrates alone does not establish use of inorganic carbon."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "methanol_oxidation_for_energy",
+            "predicate": "has output",
+            "object": "carbon_dioxide",
+            "description": "Oxidation supplies carbon dioxide that can enter the fixation reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/msystems.01077-23",
+                "snippet": "CO2 resulting from methanol oxidation",
+                "notes": "The authors explain how an inorganic carbon pool can arise inside the cell. Only some of this carbon need be reassimilated."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "methanol_oxidation_for_energy",
+            "predicate": "contributes to",
+            "object": "co2_fixation_pathway",
+            "description": "Energy from methanol oxidation can support additional carbon fixation in Paracoccus.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/BF00425058",
+                "snippet": "excess energy derived from methanol",
+                "notes": "The observation is conditional. The earlier study compares substrate concentrations, while the reconstruction varies uptake rates. Their numerical thresholds are different."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -277993,6 +278631,13 @@
         "curator": "claude",
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:A1B2Q2 (98 -> 99 on rubisco).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-17T23:25:02Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_SIMULTANEOUS_CARBON_UPTAKE_FROM_CONDITIONAL_FIXATION",
+        "changes": "Anchor mixotrophy in the concurrent uptake and isotope measurements for Synechocystis. Trace the origin of the Paracoccus data, separate energy supply from carbon assimilation, and distinguish each Rubisco large chain from the reaction of the assembled enzyme.",
         "llm_assisted": true
       }
     ]
