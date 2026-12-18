@@ -12,161 +12,360 @@ created_by: Luke Wang
 evidence:
 - reference: DOI:10.1073/pnas.0903507106
   snippet: high (copiotrophic) or low (oligotrophic) nutrient concentrations
-  notes: Comparative genomics paper frames nutrient adaptation as a copiotroph/oligotroph
-    life-history axis.
-- reference: DOI:10.1038/ismej.2014.60
-  snippet: selection for efficient use of nutrients
-  notes: Streamlining review links chronic nutrient regimes to genomic and cellular
-    adaptation.
+  notes: The distinction concerns the supply of nutrients. The identity of the carbon
+    or energy source is a separate question.
+- reference: DOI:10.1038/ismej.2009.52
+  snippet: adapted to heterotrophic growth under nutrient-depleted
+  notes: The study of RB2256 distinguishes growth at low supply from its capacity
+    to take advantage of more abundant resources.
 canonical_examples:
 - taxon_id: NCBITaxon:335992
   taxon_label: Candidatus Pelagibacter ubique HTCC1062
   reference: DOI:10.1038/s41586-024-07924-w
-  note: Genome-wide experimental profiling found picomolar-to-low-nanomolar substrate-binding
-    affinities and linked their systematic increase to adaptation to low substrate
-    concentrations in the oligotrophic ocean.
+  note: This ocean bacterium expresses solute-binding proteins that bind several scarce
+    nutrients at very low concentrations. One protein binds glycine betaine and other
+    osmolytes.
+- taxon_id: NCBITaxon:314292
+  taxon_label: Photobacterium angustum S14
+  reference: DOI:10.1073/pnas.0903507106
+  note: The comparative study identifies S14 as a marine copiotroph that grows rapidly
+    when nutrients are plentiful. Earlier physiology papers call this isolate Vibrio
+    sp. S14.
+- taxon_id: NCBITaxon:317655
+  taxon_label: Sphingopyxis alaskensis RB2256
+  reference: DOI:10.1038/ismej.2009.52
+  note: This marine oligotroph grows under nutrient limitation and can also respond
+    to an increase in nutrient supply.
 causal_graphs:
-- graph_id: nutrient_adaptation_life_history_axis
-  title: Nutrient adaptation life-history axis
-  description: DOI-backed graph linking ambient nutrient availability to sensing,
-    resource-allocation strategy, and the copiotroph/oligotroph life-history phenotypes
-    that fall under nutrient adaptation.
-  scope_status: NONMECHANISTIC
-  scope_notes: This is a comparative life-history classification and association graph,
-    not a concrete molecular mechanism. Its gene nodes are heterogeneous functional-category
-    or relative-abundance signatures rather than individual causal protein families,
-    so canonical-taxon and UniProt-example requirements do not apply.
+- graph_id: nutrient_supply_solute_capture_and_growth_recovery
+  title: How marine bacteria respond to scarce and abundant nutrients
+  description: Pelagibacter binds and takes up a dissolved nutrient at low concentrations.
+    In Photobacterium, stringent control helps growth resume after a shortage, and
+    cells grow rapidly when nutrients are abundant. Sphingopyxis illustrates how growth
+    on dilute substrates can coexist with a response to an increase in supply.
+  scope_status: MECHANISTIC
+  scope_notes: These are complementary examples from three isolates. The binding and
+    uptake measurements do not measure growth. A shorter recovery period is distinct
+    from a higher growth rate. Counts of ribosomes per cell also depend on cell size.
+    The comparison does not establish a concentration threshold, a required gene or
+    a universal trade-off between these traits.
   nodes:
   - node_id: nutrient_adaptation_trait
     label: nutrient adaptation
     node_type: TRAIT
+    description: A trophic type that involves an organism's physiological and metabolic
+      adaptations to specific nutrient availability.
     grounding: METPO:1000731
-    description: Physiological and metabolic adaptation to specific nutrient availability
-      regimes.
-  - node_id: ambient_nutrient_concentration
-    label: ambient nutrient concentration
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Concentration of carbon, nitrogen, and phosphorus available in the
-      habitat.
-  - node_id: nutrient_sensing
-    label: nutrient sensing
-    node_type: BIOLOGICAL_PROCESS
-    description: Cellular detection of nutrient status that adjusts gene expression
-      and growth.
-    grounding: GO:0009594
-  - node_id: resource_allocation
-    label: resource allocation strategy
-    node_type: BIOLOGICAL_PROCESS
-    description: Allocation of cellular resources between rapid growth machinery and
-      high-affinity uptake or stress tolerance.
-  - node_id: copiotrophic_phenotype
-    label: copiotrophic
-    node_type: TRAIT
-    grounding: METPO:1000642
-    description: Adaptation favoring fast growth in nutrient-rich conditions.
-  - node_id: oligotrophic_phenotype
+  - node_id: oligotrophic_trait
     label: oligotrophic
     node_type: TRAIT
+    description: The ability to thrive at low nutrient concentrations.
     grounding: METPO:1000654
-    description: Adaptation favoring efficient growth in nutrient-poor conditions.
-  - node_id: nutrient_limitation
-    label: chronic nutrient limitation
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Persistently low nutrient availability imposing selection for efficient
-      resource use.
-  - node_id: genome_streamlining
-    label: genome streamlining
+  - node_id: copiotrophic_trait
+    label: copiotrophic
+    node_type: TRAIT
+    description: The ability to thrive under conditions of high nutrient supply.
+    grounding: METPO:1000642
+  - node_id: osmolyte_solute_binding_protein
+    label: bacterial solute-binding protein
+    node_type: GENE_OR_PROTEIN
+    description: A member of a broad family of proteins that bind solutes before transport.
+      The example binds several osmolytes.
+    gene_symbols:
+    - potD
+    protein_examples:
+    - uniprot_id: UniProtKB:Q4FKZ8
+      protein_label: Spermidine/putrescine-binding periplasmic protein
+      gene_symbol: potD
+      taxon_id: NCBITaxon:335992
+      taxon_label: Pelagibacter ubique (strain HTCC1062)
+      entry_status: UNREVIEWED
+      proteome_id: UP000002528
+      entry_version: 85
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: The locus SAR11_1336 encodes a protein that binds glycine betaine and
+        other osmolytes. The submitted UniProt name reflects an earlier prediction
+        of polyamine binding.
+      evidence:
+      - reference: DOI:10.1038/s41586-024-07924-w
+        snippet: SAR11_1336 (encoded by potD)
+        notes: The primary study tested this locus. The unreviewed accession identifies
+          the protein in HTCC1062. Its name alone does not establish substrate specificity.
+    grounding: InterPro:IPR006059
+  - node_id: quaternary_ammonium_binding
+    label: quaternary ammonium group binding
+    node_type: MOLECULAR_FUNCTION
+    description: Reversible binding of a quaternary ammonium compound. This example
+      concerns glycine betaine.
+    grounding: GO:0050997
+  - node_id: glycine_betaine
+    label: glycine betaine
+    node_type: CHEMICAL
+    description: A dissolved osmolyte whose binding and cellular uptake were measured
+      separately.
+    grounding: CHEBI:17750
+  - node_id: glycine_betaine_transport
+    label: glycine betaine transport
     node_type: BIOLOGICAL_PROCESS
-    description: Selection-driven reduction of cell and genome size and regulatory
-      complexity under nutrient limitation.
-  - node_id: rrn_copy_number
-    label: rrn operon copy number
-    node_type: QUALITY
-    description: Number of ribosomal RNA operons in a genome, a proxy for growth potential.
-  - node_id: maximum_growth_potential
-    label: maximum growth potential
+    description: Movement of glycine betaine into the cell. The measured uptake reflects
+      the whole transport system.
+    grounding: GO:0031460
+  - node_id: capture_of_dilute_solutes
+    label: acquisition of solutes at low concentrations
     node_type: CAPACITY
-    description: Maximum potential growth rate of an organism or community.
+    description: The cell can take up dilute substrates even when their concentration
+      outside the cell is very low.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This capacity concerns the concentration dependence of uptake.
+      A transport term by itself does not specify the concentrations at which uptake
+      occurs.
+  - node_id: rela_spot_family
+    label: RelA/SpoT family protein
+    node_type: GENE_OR_PROTEIN
+    description: A regulator of bacterial alarmone metabolism. The RelA example contributes
+      to synthesis of ppGpp. Members of the broader family can differ in activity.
+    gene_symbols:
+    - relA
+    protein_examples:
+    - uniprot_id: UniProtKB:P55133
+      protein_label: GTP pyrophosphokinase
+      gene_symbol: relA
+      taxon_id: NCBITaxon:314292
+      taxon_label: Photobacterium angustum (strain S14 / CCUG 15956)
+      entry_status: REVIEWED
+      entry_version: 125
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: RelA participates in the rapid accumulation of ppGpp during nutrient limitation
+        in S14. Other processes can contribute to ppGpp accumulation during carbon
+        starvation.
+      evidence:
+      - reference: DOI:10.1128/jb.176.19.5949-5957.1994
+        snippet: Vibrio sp. strain S14
+        notes: The gene study identifies the original isolate. The reviewed protein
+          entry cites this study and links the S14 sequence to U13769.
+    grounding: InterPro:IPR004811
+  - node_id: stringent_response
+    label: stringent response
+    node_type: BIOLOGICAL_PROCESS
+    description: A coordinated change in bacterial metabolism that can temporarily
+      restrain macromolecule synthesis.
+    grounding: GO:0015968
+  - node_id: resumption_of_growth
+    label: resumption of growth after carbon limitation
+    node_type: BIOLOGICAL_PROCESS
+    description: A population of previously nongrowing cells returns to growth. The
+      lag before growth resumes is distinct from the subsequent rate of growth.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The measured outcome is the end of a lag after carbon limitation.
+      A generic growth term would include uninterrupted growth.
+  - node_id: rapid_growth_under_nutrient_abundance
+    label: rapid growth when nutrients are abundant
+    node_type: QUALITY
+    description: A high growth rate under nutrient-rich conditions, as reported for
+      a marine copiotroph.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation is a growth rate in a specified nutrient regime.
+      It does not set a universal rate threshold or describe the maximum rate in every
+      environment.
+  - node_id: ribosome_count_per_cell
+    label: ribosome count per cell
+    node_type: QUALITY
+    description: The number of ribosomes in a cell. In a very small cell, a low count
+      can coexist with a high concentration per unit volume.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison requires an explicit denominator. A ribosome is
+      a cellular component, while this observation counts particles per cell.
+  - node_id: growth_on_dilute_nutrients
+    label: growth on dilute substrates
+    node_type: BIOLOGICAL_PROCESS
+    description: Sustained growth on dilute substrates, documented for the marine
+      bacterium Sphingopyxis alaskensis.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Growth at low concentrations is distinct from persistence without
+      growth and from a transient response to starvation.
+  - node_id: response_to_nutrient_increase
+    label: cellular response to nutrient levels
+    node_type: BIOLOGICAL_PROCESS
+    description: A change in cellular activity as nutrients become more abundant.
+    grounding: GO:0031669
   edges:
-  - subject: ambient_nutrient_concentration
-    predicate: causes
-    object: nutrient_sensing
-    description: Ambient nutrient levels are detected by cellular sensing systems.
+  - subject: osmolyte_solute_binding_protein
+    predicate: enables
+    object: quaternary_ammonium_binding
+    description: The binding protein recognizes glycine betaine as one of several
+      osmolytes.
+    evidence:
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: specificity for glycine betaine
+      notes: The protein also bound other osmolytes. The binding sites were characterized
+        independently of whole-cell uptake.
+    predicate_id: RO:0002327
+  - subject: quaternary_ammonium_binding
+    predicate: has input
+    object: glycine_betaine
+    description: The protein bound glycine betaine with a dissociation constant of
+      2.0 nM.
+    evidence:
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: SAR11_1336 and glycine betaine
+      notes: The authors report a binding constant for this pair. It describes reversible
+        binding to the isolated protein.
+    predicate_id: RO:0002233
+  - subject: quaternary_ammonium_binding
+    predicate: contributes to
+    object: glycine_betaine_transport
+    description: The measured affinity and substrate range support a role for this
+      binding step in uptake.
+    evidence:
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: matches the transport activity
+      notes: The correspondence supports the assignment to SAR11_1336. The earlier
+        assignment to SAR11_0797 was tentative. The isolated protein does not establish
+        flux across the membrane.
+    predicate_id: RO:0002326
+  - subject: glycine_betaine_transport
+    predicate: has input
+    object: glycine_betaine
+    description: The intact cells took up the same solute.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.14649
+      snippet: affinity for glycine betaine
+      notes: The authors measured uptake in HTCC1062 and HTCC7211.
+    predicate_id: RO:0002233
+  - subject: glycine_betaine_transport
+    predicate: contributes to
+    object: capture_of_dilute_solutes
+    description: Whole-cell uptake reached half its maximum at a glycine betaine concentration
+      of about 1 nM.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.14649
+      snippet: values around 1 nM
+      notes: This is a half-saturation concentration for uptake. It describes a different
+        measurement from the dissociation constant for protein binding.
+    predicate_id: RO:0002326
+  - subject: rela_spot_family
+    predicate: contributes to
+    object: stringent_response
+    description: RelA function was necessary for stringent control in the recovery
+      comparison.
+    evidence:
+    - reference: DOI:10.1128/jb.176.19.5897-5903.1994
+      snippet: abolished stringent control
+      notes: The comparison concerns previously carbon-limited cells, with the response
+        depending on the nutrients available during recovery.
+    predicate_id: RO:0002326
+  - subject: stringent_response
+    predicate: contributes to
+    object: resumption_of_growth
+    description: The regulatory response shortened the delay before growth resumed
+      in one nutrient context.
+    evidence:
+    - reference: DOI:10.1128/jb.176.19.5897-5903.1994
+      snippet: significantly prolonged the lag phase
+      notes: Loss of stringent control prolonged the lag in the carbon-only comparison.
+        The difference disappeared when amino acids were available as well.
+    predicate_id: RO:0002326
+  - subject: resumption_of_growth
+    predicate: associated with
+    object: rapid_growth_under_nutrient_abundance
+    description: Recovery from limitation and rapid growth during abundance occur
+      in the same isolate. The comparison does not assign its high growth rate to
+      RelA.
+    evidence:
+    - reference: DOI:10.1128/jb.176.19.5897-5903.1994
+      snippet: starved cells regrew
+      notes: The time to regrowth was measured in S14.
+    - reference: DOI:10.1073/pnas.0903507106
+      snippet: rapid rates of growth
+      notes: The comparative study describes growth during nutrient abundance in the
+        same strain.
+    predicate_id: biolink:associated_with
+  - subject: rapid_growth_under_nutrient_abundance
+    predicate: confers
+    object: copiotrophic_trait
+    description: Rapid growth under nutrient-rich conditions illustrates the copiotrophic
+      strategy of this marine bacterium.
     evidence:
     - reference: DOI:10.1073/pnas.0903507106
-      snippet: high (copiotrophic) or low (oligotrophic) nutrient concentrations
-      notes: Supports nutrient concentration as the environmental driver of the adaptation
-        axis.
-    predicate_id: biolink:causes
-  - subject: nutrient_sensing
-    predicate: controls
-    object: resource_allocation
-    description: Sensing of nutrient status shifts allocation between growth and maintenance
-      functions.
+      snippet: copiotroph Photobacterium angustum S14
+      notes: The ecological classification concerns the named isolate and its growth
+        when resources are abundant.
+    predicate_id: METPO:2007700
+  - subject: ribosome_count_per_cell
+    predicate: associated with
+    object: growth_on_dilute_nutrients
+    description: In RB2256, relatively few ribosomes per cell accompanied slow growth.
+      The comparison changes when counts are normalized by cell volume.
     evidence:
-    - reference: DOI:10.1038/ismej.2014.60
-      snippet: selection for efficient use of nutrients
-      notes: Supports nutrient regime as a driver of resource-allocation strategy.
-    predicate_id: RO:0002211
-  - subject: resource_allocation
-    predicate: manifests as
-    object: copiotrophic_phenotype
-    description: Allocation favoring rapid growth machinery yields a copiotrophic
-      phenotype under nutrient-rich conditions.
+    - reference: DOI:10.1128/AEM.64.11.4433-4438.1998
+      snippet: appears to correlate with the low rate of growth
+      notes: The authors report an association. They did not establish that a low
+        ribosome count causes adaptation to low supply.
+    predicate_id: biolink:associated_with
+  - subject: ribosome_count_per_cell
+    predicate: associated with
+    object: response_to_nutrient_increase
+    description: RB2256 could still respond to enrichment after its ribosome count
+      fell.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.11.4433-4438.1998
+      snippet: displayed an immediate response
+      notes: A reduced ribosome count did not prevent an immediate response to carbon
+        availability.
+    predicate_id: biolink:associated_with
+  - subject: capture_of_dilute_solutes
+    predicate: contributes to
+    object: oligotrophic_trait
+    description: Uptake at low concentrations helps cells acquire scarce resources.
+    evidence:
+    - reference: DOI:10.1038/s41586-024-07924-w
+      snippet: low substrate concentrations
+      notes: The distribution of affinities across Pelagibacter binding proteins supports
+        this interpretation. The paper does not attribute the entire phenotype to
+        one protein.
+    predicate_id: RO:0002326
+  - subject: growth_on_dilute_nutrients
+    predicate: confers
+    object: oligotrophic_trait
+    description: Growth at low substrate concentrations is an independent example
+      of oligotrophy.
     evidence:
     - reference: DOI:10.1073/pnas.0903507106
-      snippet: high (copiotrophic) nutrient concentrations
-      notes: Supports copiotrophy as one expression of nutrient adaptation.
-    predicate_id: METPO:2007400
-  - subject: resource_allocation
-    predicate: manifests as
-    object: oligotrophic_phenotype
-    description: Allocation favoring high-affinity uptake and streamlining yields
-      an oligotrophic phenotype under nutrient-poor conditions.
+      snippet: on low concentrations
+      notes: The growth observation concerns RB2256, a different marine bacterium
+        from the one used for the binding measurements.
+    predicate_id: METPO:2007700
+  - subject: growth_on_dilute_nutrients
+    predicate: associated with
+    object: response_to_nutrient_increase
+    description: A bacterium able to grow at low nutrient concentrations can also
+      respond to enrichment.
     evidence:
-    - reference: DOI:10.1038/ismej.2014.60
-      snippet: small cells and genomes
-      notes: Supports oligotrophy as a streamlining-driven expression of nutrient
-        adaptation.
-    predicate_id: METPO:2007400
-  - subject: copiotrophic_phenotype
+    - reference: DOI:10.1038/ismej.2009.52
+      snippet: exploit increases in ambient nutrient availability
+      notes: The physiological comparison shows why a response to increased supply
+        alone cannot establish copiotrophy.
+    predicate_id: biolink:associated_with
+  - subject: oligotrophic_trait
     predicate: is a
     object: nutrient_adaptation_trait
-    description: Copiotrophy is a child phenotype of nutrient adaptation.
+    description: Oligotrophy describes adaptation to a low supply of nutrients.
     evidence:
-    - reference: DOI:10.1073/pnas.0903507106
-      snippet: copiotrophic
-      notes: Supports copiotrophy as a recognized nutrient-adaptation phenotype.
+    - reference: DOI:10.1038/ismej.2009.52
+      snippet: nutrient-depleted (oligotrophic) conditions
+      notes: The study identifies RB2256 as an organism adapted to nutrient depletion.
     predicate_id: rdfs:subClassOf
-  - subject: oligotrophic_phenotype
+  - subject: copiotrophic_trait
     predicate: is a
     object: nutrient_adaptation_trait
-    description: Oligotrophy is a child phenotype of nutrient adaptation.
+    description: Copiotrophy describes adaptation to an abundant supply of nutrients.
     evidence:
     - reference: DOI:10.1073/pnas.0903507106
-      snippet: oligotrophic
-      notes: Supports oligotrophy as a recognized nutrient-adaptation phenotype.
+      snippet: in rich media
+      notes: The S14 comparison documents rapid growth when nutrients are plentiful.
     predicate_id: rdfs:subClassOf
-  - subject: nutrient_limitation
-    predicate: selects for
-    object: genome_streamlining
-    description: Chronic nutrient limitation selects for streamlined small cells and
-      genomes.
-    evidence:
-    - reference: DOI:10.1038/ismej.2014.60
-      notes: Streamlining theory attributes small cells and genomes to selection for
-        efficient use of nutrients where nutrients limit; broad across oligotrophic
-        microbes.
-    predicate_id: METPO:2007401
-  - subject: rrn_copy_number
-    predicate: positively correlates with
-    object: maximum_growth_potential
-    description: Higher rrn operon copy number associates with higher maximum growth
-      potential.
-    evidence:
-    - reference: DOI:10.1038/s41564-023-01465-0
-      notes: Secondary life-history dimension correlated with ribosomal gene copy
-        number; positive correlation between potential growth and rrn copy number.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.909957+00:00'
   curator: seed_from_metpo
@@ -240,4 +439,12 @@ curation_history:
   changes: Added Candidatus Pelagibacter ubique HTCC1062 as a directly characterized
     nutrient-adaptation example from DOI:10.1038/s41586-024-07924-w; verified the
     current strain taxon and label through NCBI Taxonomy.
+  llm_assisted: true
+- timestamp: '2026-12-18T18:35:25Z'
+  curator: codex
+  action: COMPARE_NUTRIENT_ACQUISITION_RECOVERY_AND_GROWTH
+  changes: Distinguish dilute solute acquisition in Pelagibacter, recovery after carbon
+    limitation in Photobacterium and growth during nutrient limitation in Sphingopyxis.
+    Record why a response to enrichment or a ribosome count alone cannot define a
+    nutritional strategy.
   llm_assisted: true

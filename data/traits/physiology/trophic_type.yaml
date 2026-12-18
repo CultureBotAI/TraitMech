@@ -1,8 +1,8 @@
 identifier: METPO:1000631
 label: trophic type
-definition: A phenotype that is describing how an organism obtains carbon, energy,
-  and electron donors for growth and metabolism.
-definition_source: DOI:10.1146/annurev.micro.61.080706.093130
+definition: A phenotype describing how an organism obtains energy and carbon for growth
+  and which substances donate electrons to its metabolism.
+definition_source: DOI:10.1002/mlf2.70032
 trait_category: PHYSIOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -20,233 +20,375 @@ synonyms:
   source: metpo.owl
 created_by: Luke Wang
 evidence:
-- reference: DOI:10.1146/annurev.micro.61.080706.093130
-  snippet: carbon source, energy source, and electron donor
-  notes: Microbial physiology review frames trophic type as the joint classification
-    by carbon, energy, and electron-donor source.
-- reference: DOI:10.1073/pnas.0903507106
-  snippet: molecular mechanisms of adaptation
-  notes: Comparative genomics supports the classification of bacteria by trophic strategy
-    from genome-encoded pathways.
+- reference: DOI:10.1002/mlf2.70032
+  snippet: source of energy, carbon source and electron donor
+  notes: The headings of Table 1 distinguish the contributions of energy, carbon and
+    electrons to the description of a trophic type.
+- reference: DOI:10.1186/s12934-022-01790-9
+  snippet: co-utilize sugar and CO2
+  notes: The cyanobacterial example shows that a single organism can use more than
+    one source of carbon.
 canonical_examples:
-- taxon_id: NCBITaxon:562
-  taxon_label: Escherichia coli
-  reference: PMID:9278503
-  note: Escherichia coli exemplifies chemoorganoheterotrophy, one concrete combination
-    of chemical energy, organic electron donors, and organic carbon within the broad
-    trophic-type class.
 - taxon_id: NCBITaxon:1148
   taxon_label: Synechocystis sp. PCC 6803
-  reference: DOI:10.3390/md11082894
-  note: Synechocystis sp. PCC 6803 exemplifies oxygenic photoautotrophy, a contrasting
-    light-energy and inorganic-carbon branch of the broad trophic-type class.
+  reference: DOI:10.1186/s12934-022-01790-9
+  note: Under illumination this cyanobacterium took up glucose and carbon dioxide
+    during the same period of growth. The reference protein comes from the Kazusa
+    substrain.
+- taxon_id: NCBITaxon:317655
+  taxon_label: Sphingopyxis alaskensis RB2256
+  reference: DOI:10.1038/s41564-023-01322-0
+  note: This marine bacterium consumed hydrogen during growth on organic substrates.
+    Its use of hydrogen for energy is inferred from gas consumption and gene expression.
 causal_graphs:
-- graph_id: trophic_type_classification_axes
-  title: Trophic type classification axes
-  description: DOI-backed graph linking the three classification axes (carbon source,
-    energy source, electron donor) to the metabolic pathways an organism encodes,
-    which jointly determine its trophic type.
-  scope_status: NONMECHANISTIC
-  scope_notes: This graph is an ontology and classification scaffold organizing carbon-source,
-    energy-source, and electron-donor axes. The child trophic traits and pathway examples
-    carry the specific biological mechanisms, so a canonical taxon and taxon-paired
-    protein example would be artificial here.
+- graph_id: trophic_type_carbon_inputs_light_and_hydrogen_oxidation
+  title: Where microbes obtain carbon, energy and electrons
+  description: One cyanobacterium uses light energy and takes up both glucose and
+    carbon dioxide. Rubisco incorporates inorganic carbon into organic molecules.
+    A marine bacterium grows on organic substrates and also oxidizes hydrogen, an
+    electron donor that contains no carbon.
+  scope_status: MECHANISTIC
+  scope_notes: These examples illustrate distinct roles for nutrients. The two sources
+    of carbon were measured together in a cyanobacterial population. Hydrogen consumption
+    and hydrogenase expression in the marine bacterium support an inferred contribution
+    to energy supply. They do not establish how much energy was conserved or whether
+    hydrogen was required for growth. The two examples do not exhaust the possible
+    combinations of trophic traits.
   nodes:
   - node_id: trophic_type_trait
     label: trophic type
     node_type: TRAIT
+    description: A phenotype describing how an organism obtains energy and carbon
+      for growth and which substances donate electrons to its metabolism.
     grounding: METPO:1000631
-    description: Classification of how an organism obtains carbon and energy.
-  - node_id: carbon_source_use
-    label: carbon source utilization
-    node_type: BIOLOGICAL_PROCESS
-    description: Use of inorganic (CO2) or organic carbon for biosynthesis.
-  - node_id: energy_source_use
-    label: energy source utilization
-    node_type: BIOLOGICAL_PROCESS
-    description: Use of light (phototrophy) or chemical (chemotrophy) energy.
-  - node_id: electron_donor_use
-    label: electron donor utilization
-    node_type: BIOLOGICAL_PROCESS
-    description: Use of inorganic (lithotrophy) or organic (organotrophy) electron
-      donors.
-  - node_id: encoded_metabolic_pathways
-    label: encoded metabolic pathways
-    node_type: BIOLOGICAL_PROCESS
-    description: The set of biosynthetic, energy-conserving, and electron-transfer
-      pathways present in the genome.
-  - node_id: autotrophic_phenotype
-    label: autotrophic
+  - node_id: mixotrophic_trait
+    label: mixotrophic
     node_type: TRAIT
-    grounding: METPO:1000632
-    description: CO2-fixing trophic phenotype.
-  - node_id: heterotrophic_phenotype
-    label: heterotrophic
+    description: Growth using both organic and inorganic carbon.
+    grounding: METPO:1000652
+  - node_id: lithoheterotrophic_trait
+    label: lithoheterotrophic
     node_type: TRAIT
-    grounding: METPO:1000644
-    description: Organic-carbon-utilizing trophic phenotype.
-  - node_id: phototrophic_phenotype
-    label: phototrophic
+    description: Growth that combines organic carbon assimilation with energy from
+      oxidation of an inorganic compound.
+    grounding: METPO:1000648
+  - node_id: light_supported_dual_carbon_use
+    label: light-supported growth on glucose and carbon dioxide
     node_type: TRAIT
-    grounding: METPO:1000660
-    description: Light-driven energy-acquisition trophic phenotype.
-  - node_id: chemotrophic_phenotype
-    label: chemotrophic
+    description: A mode of growth combining light energy with uptake of both glucose
+      and carbon dioxide.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The broader mixotrophic class does not specify which pair of
+      carbon sources is used or how the cell obtains energy.
+  - node_id: dihydrogen_supported_organic_nutrition
+    label: hydrogen oxidation during growth on organic carbon
     node_type: TRAIT
-    grounding: METPO:1000641
-    description: Chemical-energy-driven trophic phenotype.
-  - node_id: cbb_cycle_rubisco
-    label: Calvin-Benson-Bassham cycle (RuBisCO)
+    description: A mode of nutrition in which a cell growing on organic carbon also
+      oxidizes dihydrogen.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The broader lithoheterotrophic class does not identify the inorganic
+      electron donor. The evidence for a contribution to energy conservation is indirect
+      in this example.
+  - node_id: incident_photon
+    label: photon
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Light supplies energy in the cyanobacterial example. No particular
+      wavelength or intensity is implied.
+    grounding: CHEBI:30212
+  - node_id: glucose
+    label: glucose
+    node_type: CHEMICAL
+    description: An organic carbon source used by the cyanobacterium during growth
+      in the light.
+    grounding: CHEBI:17234
+  - node_id: carbon_dioxide
+    label: carbon dioxide
+    node_type: CHEMICAL
+    description: An inorganic carbon source incorporated through carboxylation.
+    grounding: CHEBI:16526
+  - node_id: ribulose_bisphosphate
+    label: D-ribulose 1,5-bisphosphate
+    node_type: CHEMICAL
+    description: The five-carbon acceptor for carbon dioxide in the carboxylation
+      reaction.
+    grounding: CHEBI:16710
+  - node_id: three_phosphoglycerate
+    label: 3-phosphoglycerate
+    node_type: CHEMICAL
+    description: The three-carbon product of carboxylation. Each turnover produces
+      two molecules.
+    grounding: CHEBI:132960
+  - node_id: rubisco_carboxylation
+    label: ribulose-bisphosphate carboxylase activity
+    node_type: MOLECULAR_FUNCTION
+    description: Rubisco adds carbon dioxide to ribulose bisphosphate, yielding two
+      molecules of 3-phosphoglycerate.
+    grounding: GO:0016984
+  - node_id: rubisco_complex
+    label: ribulose bisphosphate carboxylase complex
+    node_type: GENE_OR_PROTEIN
+    description: The enzyme complex that fixes carbon dioxide. The sequence example
+      identifies the catalytic large chain of the cyanobacterial enzyme.
+    gene_symbols:
+    - rbcL
+    - cbbL
+    protein_examples:
+    - uniprot_id: UniProtKB:P54205
+      protein_label: Ribulose bisphosphate carboxylase large chain
+      gene_symbol: cbbL
+      taxon_id: NCBITaxon:1111708
+      taxon_label: Synechocystis sp. (strain ATCC 27184 / PCC 6803 / Kazusa)
+      entry_status: REVIEWED
+      proteome_id: UP000001425
+      entry_version: 165
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: The Kazusa reference protein is the large chain of Rubisco. In PCC 6803,
+        the large chain is encoded by rbcL. The flux measurements concern the cell
+        population and do not identify a particular substrain sequence.
+      evidence:
+      - reference: DOI:10.1007/BF00279367
+        snippet: rbcL gene encoding the large subunit
+        notes: The PCC 6803 paper identifies the large chain. The reviewed sequence
+          maps rbcL to cbbL at slr0009 in Kazusa.
+    grounding: GO:0048492
+  - node_id: calvin_benson_cycle
+    label: reductive pentose-phosphate cycle
     node_type: PATHWAY
-    description: CO2-fixation pathway encoded by rbcL/cbbM RuBisCO and full CBB cycle
-      genes.
-  - node_id: co2_fixation
-    label: CO2 fixation
+    description: The Calvin–Benson–Bassham cycle incorporates inorganic carbon and
+      regenerates the carbon acceptor.
+    grounding: GO:0019253
+  - node_id: nickel_hydrogenase_large_subunit
+    label: large subunit of a nickel-dependent hydrogenase
+    node_type: GENE_OR_PROTEIN
+    description: The large subunit contributes to hydrogen oxidation by an assembled
+      enzyme. The marine example concerns a group 2a uptake hydrogenase.
+    gene_symbols:
+    - hucL
+    protein_examples:
+    - uniprot_id: UniProtKB:Q1J422
+      protein_label: Nickel-dependent hydrogenase, large subunit
+      gene_symbol: Sala_3198
+      taxon_id: NCBITaxon:317655
+      taxon_label: Sphingopyxis alaskensis (strain DSM 13593 / LMG 18877 / RB2256)
+      entry_status: UNREVIEWED
+      proteome_id: UP000006578
+      entry_version: 99
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: The large subunit of the uptake hydrogenase is encoded by the plasmid
+        locus Sala_3198. The authors measured its transcript and hydrogen consumption
+        by whole cells.
+      evidence:
+      - reference: DOI:10.1038/s41564-023-01322-0
+        snippet: locus Sala_3198
+        notes: Figure 5 connects the gene to this unreviewed sequence. The experiment
+          does not establish that the isolated large subunit oxidizes hydrogen on
+          its own.
+    grounding: InterPro:IPR001501
+  - node_id: hydrogen_donor_activity
+    label: oxidoreductase activity, acting on hydrogen as donor
+    node_type: MOLECULAR_FUNCTION
+    description: An oxidation reaction that takes electrons from molecular hydrogen.
+      The acceptor in this example remains unspecified.
+    grounding: GO:0016695
+  - node_id: molecular_hydrogen
+    label: dihydrogen
+    node_type: CHEMICAL
+    description: Molecular hydrogen can supply electrons without supplying carbon.
+    grounding: CHEBI:18276
+  - node_id: inorganic_energy_conservation
+    label: energy derivation by oxidation of reduced inorganic compounds
     node_type: BIOLOGICAL_PROCESS
-    description: Assimilation of inorganic carbon (CO2) into biomass, the basis of
-      autotrophic carbon use.
-  - node_id: sox_sulfur_oxidation
-    label: SOX sulfur/thiosulfate oxidation
-    node_type: PATHWAY
-    description: Oxidation of thiosulfate/sulfur species via the soxABXYZ/soxCD system
-      as an inorganic electron-donor source.
-  - node_id: sugar_uptake_cazyme_catabolism
-    label: sugar/polysaccharide uptake and CAZyme catabolism
-    node_type: PATHWAY
-    description: Heterotrophic uptake (e.g. gtsABC, frcABC) and CAZyme-mediated degradation
-      of sugars and polysaccharides for organic-carbon use.
-  - node_id: nife_hydrogenase_h2_oxidation
-    label: '[NiFe]-hydrogenase H2 oxidation'
-    node_type: PATHWAY
-    description: Oxidation of molecular hydrogen by [NiFe]-hydrogenases as an inorganic
-      electron donor (hydrogen lithotrophy).
+    description: The cell can conserve energy from the oxidation of inorganic substrates.
+      In the marine example, this role for hydrogen remains an inference.
+    grounding: GO:0015975
   edges:
-  - subject: carbon_source_use
-    predicate: causes
-    object: trophic_type_trait
-    description: Carbon-source utilization defines the auto/heterotrophy axis of the
-      trophic classification.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.61.080706.093130
-      snippet: carbon source
-      notes: Supports carbon-source utilization as a primary trophic-type axis.
-    predicate_id: biolink:causes
-  - subject: energy_source_use
-    predicate: causes
-    object: trophic_type_trait
-    description: Energy-source utilization defines the photo/chemotrophy axis of the
-      trophic classification.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.61.080706.093130
-      snippet: energy source
-      notes: Supports energy-source utilization as a primary trophic-type axis.
-    predicate_id: biolink:causes
-  - subject: electron_donor_use
-    predicate: causes
-    object: trophic_type_trait
-    description: Electron-donor utilization defines the litho/organotrophy axis of
-      the trophic classification.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.61.080706.093130
-      snippet: electron donor
-      notes: Supports electron-donor utilization as a primary trophic-type axis.
-    predicate_id: biolink:causes
-  - subject: encoded_metabolic_pathways
-    predicate: realizes
-    object: trophic_type_trait
-    description: The genome-encoded set of carbon-fixation, energy-conserving, and
-      electron-transfer pathways realizes the organism's trophic type.
-    evidence:
-    - reference: DOI:10.1073/pnas.0903507106
-      snippet: molecular mechanisms of adaptation
-      notes: Supports genome-encoded pathway repertoires as the proximate determinant
-        of trophic phenotypes.
-  - subject: autotrophic_phenotype
-    predicate: is a
-    object: trophic_type_trait
-    description: Autotrophy is a child phenotype of trophic type.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.61.080706.093130
-      snippet: carbon source
-      notes: Supports autotrophy as one carbon-source-defined trophic phenotype.
-    predicate_id: rdfs:subClassOf
-  - subject: heterotrophic_phenotype
-    predicate: is a
-    object: trophic_type_trait
-    description: Heterotrophy is a child phenotype of trophic type.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.61.080706.093130
-      snippet: carbon source
-      notes: Supports heterotrophy as one carbon-source-defined trophic phenotype.
-    predicate_id: rdfs:subClassOf
-  - subject: phototrophic_phenotype
-    predicate: is a
-    object: trophic_type_trait
-    description: Phototrophy is a child phenotype of trophic type.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.61.080706.093130
-      snippet: energy source
-      notes: Supports phototrophy as one energy-source-defined trophic phenotype.
-    predicate_id: rdfs:subClassOf
-  - subject: chemotrophic_phenotype
-    predicate: is a
-    object: trophic_type_trait
-    description: Chemotrophy is a child phenotype of trophic type.
-    evidence:
-    - reference: DOI:10.1146/annurev.micro.61.080706.093130
-      snippet: energy source
-      notes: Supports chemotrophy as one energy-source-defined trophic phenotype.
-    predicate_id: rdfs:subClassOf
-  - subject: cbb_cycle_rubisco
+  - subject: rubisco_complex
     predicate: enables
-    object: co2_fixation
-    description: Form II RuBisCO and a full Calvin-Benson-Bassham cycle enable CO2
-      fixation, marking autotrophic carbon-assimilation potential.
+    object: rubisco_carboxylation
+    description: The assembled enzyme catalyzes carboxylation. The large chain contains
+      the active site.
     evidence:
-    - reference: DOI:10.1128/AEM.00599-24
-      notes: All MAGs encode Form II RuBisCO (rbcL/cbbM) and a full CBB cycle, indicating
-        CO2 fixation potential.
+    - reference: DOI:10.1093/jxb/err116
+      snippet: at the enzyme large subunit
+      notes: The reaction description places an activation step in the large chain
+        of Rubisco.
     predicate_id: RO:0002327
-  - subject: co2_fixation
-    predicate: causes
-    object: carbon_source_use
-    description: CO2 fixation establishes inorganic-carbon (autotrophic) use on the
-      carbon-source axis of trophic type.
+  - subject: rubisco_carboxylation
+    predicate: has input
+    object: ribulose_bisphosphate
+    description: The sugar phosphate accepts carbon dioxide.
     evidence:
-    - reference: DOI:10.1128/AEM.00599-24
-      notes: CBB-driven CO2 fixation defines autotrophic carbon assimilation on the
-        carbon-source classification axis.
-    predicate_id: biolink:causes
-  - subject: sox_sulfur_oxidation
-    predicate: causes
-    object: electron_donor_use
-    description: SOX-mediated thiosulfate/sulfur oxidation supplies inorganic electron
-      donors, defining lithotrophy on the electron-donor axis.
+    - reference: DOI:10.1093/jxb/err116
+      snippet: ribulose-1,5-bisphosphate (RuBP)
+      notes: The same substrate can also undergo oxygenation. This branch represents
+        carboxylation.
+    predicate_id: RO:0002233
+  - subject: rubisco_carboxylation
+    predicate: has input
+    object: carbon_dioxide
+    description: Carbon dioxide supplies inorganic carbon to the reaction.
     evidence:
-    - reference: DOI:10.1128/AEM.00599-24
-      notes: Presence of soxABXYZ (and soxCD) is tied to thiosulfate oxidation, enabling
-        use of sulfur species as electron donors.
-    predicate_id: biolink:causes
-  - subject: sugar_uptake_cazyme_catabolism
-    predicate: causes
-    object: carbon_source_use
-    description: Sugar transporters and CAZyme catabolism enable heterotrophic/organotrophic
-      use of organic carbon on the carbon-source axis.
+    - reference: DOI:10.1093/jxb/err116
+      snippet: reacts either with CO2
+      notes: The source distinguishes the two reactions catalyzed by Rubisco.
+    predicate_id: RO:0002233
+  - subject: rubisco_carboxylation
+    predicate: has output
+    object: three_phosphoglycerate
+    description: Carbon fixation yields two molecules of 3-phosphoglycerate.
     evidence:
-    - reference: DOI:10.1128/AEM.00599-24
-      notes: Sugar transporters (gtsABC, frcABC), maltodextrin import/degradation
-        and CAZy enzymes indicate capacity for heterotrophic use of sugars and polysaccharides.
-    predicate_id: biolink:causes
-  - subject: nife_hydrogenase_h2_oxidation
-    predicate: causes
-    object: electron_donor_use
-    description: '[NiFe]-hydrogenase H2 oxidation supplies an inorganic electron donor,
-      contributing hydrogen lithotrophy to the electron-donor axis.'
+    - reference: DOI:10.1093/jxb/err116
+      snippet: two molecules of 3-phosphoglycerate
+      notes: The graph follows the carbon substrates and product without specifying
+        a proton balance.
+    predicate_id: RO:0002234
+  - subject: rubisco_carboxylation
+    predicate: part of
+    object: calvin_benson_cycle
+    description: Rubisco supplies fixed carbon to the reductive pentose-phosphate
+      cycle.
     evidence:
-    - reference: DOI:10.1128/mSystems.00148-24
-      notes: Hydrogenase genes link hydrogen-based lithotrophy to chemoautotrophic
-        metabolism.
-    predicate_id: biolink:causes
+    - reference: DOI:10.1186/s12934-022-01790-9
+      snippet: CO2-fixing Calvin-Benson-Bassham
+      notes: The study identifies the cycle in the cyanobacterium.
+    - reference: DOI:10.1093/jxb/err116
+      snippet: assimilates inorganic carbon
+      notes: The enzyme paper explains the carbon incorporation step.
+    predicate_id: biolink:part_of
+  - subject: calvin_benson_cycle
+    predicate: contributes to
+    object: light_supported_dual_carbon_use
+    description: The cycle fixes carbon while the cyanobacterium also takes up glucose.
+    evidence:
+    - reference: DOI:10.1186/s12934-022-01790-9
+      snippet: CBB cycle flux
+      notes: The estimate exceeds net carbon dioxide uptake because the cells also
+        produce carbon dioxide internally.
+    predicate_id: RO:0002326
+  - subject: light_supported_dual_carbon_use
+    predicate: has energy source
+    object: incident_photon
+    description: Light supplies energy during the observed mode of growth.
+    evidence:
+    - reference: DOI:10.1186/s12934-022-01790-9
+      snippet: energy from sunlight
+      notes: Light can contribute energy while the cells take up organic carbon.
+    predicate_id: METPO:2007807
+  - subject: light_supported_dual_carbon_use
+    predicate: has carbon source
+    object: glucose
+    description: The population took up glucose during growth in the light.
+    evidence:
+    - reference: DOI:10.1186/s12934-022-01790-9
+      snippet: consumed glucose and CO2
+      notes: The authors measured both carbon inputs in the same population.
+    predicate_id: METPO:2007806
+  - subject: light_supported_dual_carbon_use
+    predicate: has carbon source
+    object: carbon_dioxide
+    description: The cells also took up inorganic carbon from outside.
+    evidence:
+    - reference: DOI:10.1186/s12934-022-01790-9
+      snippet: net uptake of CO2
+      notes: Net uptake and total flux through the fixation cycle are distinct quantities.
+    predicate_id: METPO:2007806
+  - subject: light_supported_dual_carbon_use
+    predicate: is a
+    object: mixotrophic_trait
+    description: The same population used both inorganic and organic carbon for growth.
+    evidence:
+    - reference: DOI:10.1186/s12934-022-01790-9
+      snippet: photomixotrophic steady-state
+      notes: This assignment applies to the reported growth period.
+    predicate_id: rdfs:subClassOf
+  - subject: mixotrophic_trait
+    predicate: is a
+    object: trophic_type_trait
+    description: Mixotrophy specifies the combination of carbon sources used for growth.
+    evidence:
+    - reference: DOI:10.1002/mlf2.70032
+      snippet: Carbon source
+      notes: Table 1 distinguishes the source of carbon from the source of energy.
+    - reference: DOI:10.1186/s12934-022-01790-9
+      snippet: photomixotrophic growth
+      notes: The flux study illustrates a combination of carbon sources.
+    predicate_id: rdfs:subClassOf
+  - subject: nickel_hydrogenase_large_subunit
+    predicate: contributes to
+    object: hydrogen_donor_activity
+    description: The large subunit is a candidate catalyst within the uptake hydrogenase.
+    evidence:
+    - reference: DOI:10.1038/s41564-023-01322-0
+      snippet: plasmid-borne group 2a [NiFe]-hydrogenase
+      notes: The locus, transcript and gas measurements support the enzyme assignment.
+        Whole-cell hydrogen uptake cannot establish the activity of a purified subunit.
+    predicate_id: RO:0002326
+  - subject: hydrogen_donor_activity
+    predicate: has input
+    object: molecular_hydrogen
+    description: The marine bacterium oxidized dihydrogen.
+    evidence:
+    - reference: DOI:10.1038/s41564-023-01322-0
+      snippet: aerobically consumed H2
+      notes: The gas measurement concerns intact cells of RB2256.
+    predicate_id: RO:0002233
+  - subject: hydrogen_donor_activity
+    predicate: contributes to
+    object: inorganic_energy_conservation
+    description: The authors infer that hydrogen oxidation supplements the energy
+      supply of growing cells.
+    evidence:
+    - reference: DOI:10.1038/s41564-023-01322-0
+      snippet: H2 probably supports growth
+      notes: This is an interpretation of the physiological comparison. The study
+        did not quantify the energy yield of this reaction in the isolate.
+    predicate_id: RO:0002326
+  - subject: dihydrogen_supported_organic_nutrition
+    predicate: has electron donor
+    object: molecular_hydrogen
+    description: Hydrogen oxidation supplies electrons while the cells use organic
+      carbon.
+    evidence:
+    - reference: DOI:10.1038/s41564-023-01322-0
+      snippet: H2 was rapidly oxidized
+      notes: The study compared consumption across phases of growth.
+    predicate_id: METPO:2007701
+  - subject: inorganic_energy_conservation
+    predicate: associated with
+    object: dihydrogen_supported_organic_nutrition
+    description: Consumption of hydrogen accompanied active growth on organic substrates.
+    evidence:
+    - reference: DOI:10.1038/s41564-023-01322-0
+      snippet: growth on organic carbon sources
+      notes: The organism consumed little hydrogen during stationary phase.
+    predicate_id: biolink:associated_with
+  - subject: dihydrogen_supported_organic_nutrition
+    predicate: associated with
+    object: lithoheterotrophic_trait
+    description: The observations are consistent with an inorganic energy contribution
+      during growth on organic carbon.
+    evidence:
+    - reference: DOI:10.1038/ismej.2009.52
+      snippet: heterotrophic growth
+      notes: A separate study documents reliance on organic carbon in RB2256.
+    - reference: DOI:10.1038/s41564-023-01322-0
+      snippet: available organic substrates
+      notes: The authors suggest that oxidation of hydrogen contributes to growth
+        alongside organic substrate use.
+    predicate_id: biolink:associated_with
+  - subject: lithoheterotrophic_trait
+    predicate: is a
+    object: trophic_type_trait
+    description: Lithoheterotrophy distinguishes an inorganic electron donor from
+      organic sources of cell carbon.
+    evidence:
+    - reference: DOI:10.1002/mlf2.70032
+      snippet: Chemolithoheterotroph
+      notes: Table 1 classifies this mode by its distinct energy, electron and carbon
+        sources.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-05-05T01:35:46.866871+00:00'
   curator: seed_from_metpo
@@ -305,4 +447,12 @@ curation_history:
     sp. PCC 6803 (NCBITaxon:1148; DOI:10.3390/md11082894). The note retains the measured
     value or scopes broad-class examples to the cited branch; no paid research was
     used.'
+  llm_assisted: true
+- timestamp: '2026-12-18T18:35:27Z'
+  curator: codex
+  action: SEPARATE_ENERGY_CARBON_AND_ELECTRON_SOURCES
+  changes: Replace an unverified definition excerpt with the published classification
+    in Table 1. Distinguish light energy and two carbon inputs in a cyanobacterium
+    from hydrogen oxidation during growth on organic carbon in a marine bacterium.
+    Qualify the inferred energetic contribution of hydrogen.
   llm_assisted: true

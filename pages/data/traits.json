@@ -263299,289 +263299,321 @@
       {
         "reference": "DOI:10.1073/pnas.0903507106",
         "snippet": "high (copiotrophic) or low (oligotrophic) nutrient concentrations",
-        "notes": "Comparative genomics paper defines copiotrophic growth strategy by high-nutrient adaptation."
+        "notes": "The ecological comparison classifies marine bacteria by growth under contrasting nutrient supplies."
       },
       {
-        "reference": "DOI:10.1002/bies.1091",
-        "snippet": "common in environments with greater nutritional opportunities",
-        "notes": "Essay contrasts copiotrophs with oligotrophs in nutrient-rich environments."
+        "reference": "DOI:10.1128/jb.174.21.6780-6788.1992",
+        "snippet": "highly responsive to nutrients",
+        "notes": "The S14 study measures the response to renewed nutrient supply separately from the steady growth rate."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:691",
-        "taxon_label": "Vibrio natriegens",
-        "note": "fast-growing copiotroph",
-        "reference": "PMID:27571549"
-      },
-      {
-        "taxon_id": "NCBITaxon:562",
-        "taxon_label": "Escherichia coli",
-        "note": "nutrient-rich copiotroph",
-        "reference": "PMID:38762599"
+        "taxon_id": "NCBITaxon:314292",
+        "taxon_label": "Photobacterium angustum S14",
+        "reference": "DOI:10.1073/pnas.0903507106",
+        "note": "The comparative study identifies S14 as a marine copiotroph that grows rapidly when nutrients are plentiful. Earlier physiology papers call this isolate Vibrio sp. S14."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "copiotrophic_high_nutrient_fast_growth",
-        "title": "Copiotrophic high-nutrient rapid-growth strategy",
-        "description": "DOI-backed graph linking nutrient-rich environments, regulatory capacity, transport systems, ribosomal capacity, and rapid growth.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This graph summarizes comparative life-history and genomic associations of copiotrophs rather than one concrete molecular mechanism. Its protein-labeled nodes are heterogeneous functional categories or an rRNA copy-number feature, so canonical-taxon and UniProt-example requirements do not apply.",
+        "graph_id": "copiotrophy_growth_and_regulation_during_nutrient_recovery",
+        "title": "How a marine copiotroph resumes growth after carbon limitation",
+        "description": "Photobacterium angustum S14 grows rapidly under nutrient-rich conditions. When carbon returns after a shortage, protein synthesis initially rises. A stringent response then restrains synthesis and can shorten the delay before growth resumes. The cells also retain surplus ribosomes during the shortage.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The ability to grow rapidly when nutrients are abundant defines the ecological example. RelA affects the timing of recovery in one nutrient context. Its contribution depends on amino acid availability. The studies do not show that RelA sets the growth rate or that surplus ribosomes are required for recovery. The range of carbon sources a bacterium can use is a separate observation.",
         "nodes": [
           {
             "node_id": "copiotrophic_trait",
             "label": "copiotrophic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000642",
-            "description": "Nutrient adaptation to high-resource environments."
+            "description": "A nutrient adaptation in which an organism thrives in environments with high nutrient concentrations, typically exhibiting rapid growth rates and utilizing diverse carbon sources.",
+            "grounding": "METPO:1000642"
           },
           {
-            "node_id": "high_nutrient_environment",
-            "label": "high nutrient concentration",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Resource-rich condition favoring copiotrophic growth."
+            "node_id": "nutrient_adaptation_trait",
+            "label": "nutrient adaptation",
+            "node_type": "TRAIT",
+            "description": "Physiological adaptation to the availability of nutrients.",
+            "grounding": "METPO:1000731"
           },
           {
-            "node_id": "diverse_carbon_sources",
-            "label": "diverse carbon sources",
+            "node_id": "rela_spot_family",
+            "label": "RelA/SpoT family protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A regulator of bacterial alarmone metabolism. The RelA example contributes to synthesis of ppGpp. Members of the broader family can differ in activity.",
+            "gene_symbols": [
+              "relA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P55133",
+                "protein_label": "GTP pyrophosphokinase",
+                "gene_symbol": "relA",
+                "taxon_id": "NCBITaxon:314292",
+                "taxon_label": "Photobacterium angustum (strain S14 / CCUG 15956)",
+                "entry_status": "REVIEWED",
+                "entry_version": 125,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "RelA participates in the rapid accumulation of ppGpp during nutrient limitation in S14. Other processes can contribute to ppGpp accumulation during carbon starvation.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.176.19.5949-5957.1994",
+                    "snippet": "Vibrio sp. strain S14",
+                    "notes": "The gene study identifies the original isolate. The reviewed protein entry cites this study and links the S14 sequence to U13769."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR004811"
+          },
+          {
+            "node_id": "guanosine_tetraphosphate_biosynthesis",
+            "label": "guanosine tetraphosphate biosynthetic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Production of the signaling nucleotide ppGpp.",
+            "grounding": "GO:0015970"
+          },
+          {
+            "node_id": "guanosine_tetraphosphate",
+            "label": "guanosine 3',5'-bis(diphosphate)",
             "node_type": "CHEMICAL",
-            "description": "Multiple available organic substrates."
+            "description": "The regulatory nucleotide ppGpp. Its abundance can change during nutrient limitation.",
+            "grounding": "CHEBI:17633"
           },
           {
-            "node_id": "membrane_transporters",
-            "label": "membrane transporters",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Nutrient-acquisition proteins used during resource pulses.",
+            "node_id": "stringent_response",
+            "label": "stringent response",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A coordinated change in bacterial metabolism that can temporarily restrain macromolecule synthesis.",
+            "grounding": "GO:0015968"
+          },
+          {
+            "node_id": "translation",
+            "label": "translation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Production of proteins by ribosomes. Its rate can change before cell division resumes.",
+            "grounding": "GO:0006412"
+          },
+          {
+            "node_id": "increase_in_carbon_supply",
+            "label": "increase in available carbon",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "A rise in available organic carbon following a period of limitation.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This aggregate spans many unrelated transporter families and complexes; the comparative-genomics source does not identify one exact protein entity."
+            "grounding_notes": "This node specifies a change in supply relative to the preceding environment. The identity of one carbon compound would not express that change."
           },
           {
-            "node_id": "regulatory_systems",
-            "label": "transcription and signal regulation",
+            "node_id": "resumption_of_growth",
+            "label": "resumption of growth after carbon limitation",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Regulatory capacity for responding to changing substrates."
-          },
-          {
-            "node_id": "rapid_growth",
-            "label": "rapid growth",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Fast biomass accumulation under nutrient-rich conditions."
-          },
-          {
-            "node_id": "genome_size",
-            "label": "genome size",
-            "node_type": "QUALITY",
-            "description": "Total genome length; copiotrophs tend toward larger genomes."
-          },
-          {
-            "node_id": "motility_functions",
-            "label": "cell motility functions",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Flagellar/motility capacity enriched in copiotrophic genomes."
-          },
-          {
-            "node_id": "chemotaxis",
-            "label": "chemotaxis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Directed movement toward nutrients; enriched in copiotrophs.",
-            "grounding": "GO:0006935"
-          },
-          {
-            "node_id": "outer_membrane_secreted_proteins",
-            "label": "outer membrane and secreted proteins",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Outer-membrane and extracellular proteins enriched in copiotrophic genomes.",
+            "description": "A population of previously nongrowing cells returns to growth. The lag before growth resumes is distinct from the subsequent rate of growth.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This comparative functional category combines many unrelated outer-membrane and secreted protein families and has no single exact grounding."
+            "grounding_notes": "The measured outcome is the end of a lag after carbon limitation. A generic growth term would include uninterrupted growth."
           },
           {
-            "node_id": "catabolite_repression",
-            "label": "catabolite repression / dynamic transcriptional regulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Regulatory mechanism reallocating proteome under nutrient upshift."
-          },
-          {
-            "node_id": "proteome_reallocation",
-            "label": "proteome reallocation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Dynamic reallocation of proteome sectors under changing nutrients."
-          },
-          {
-            "node_id": "ribosome_synthesis",
-            "label": "ribosome synthesis / biogenesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Maximizing ribosome synthesis in favorable conditions for fast growth."
-          },
-          {
-            "node_id": "minimum_doubling_time",
-            "label": "minimum doubling time",
+            "node_id": "rapid_growth_under_nutrient_abundance",
+            "label": "rapid growth when nutrients are abundant",
             "node_type": "QUALITY",
-            "description": "Shortest doubling time; shorter values indicate copiotrophic lifestyle."
+            "description": "A high growth rate under nutrient-rich conditions, as reported for a marine copiotroph.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation is a growth rate in a specified nutrient regime. It does not set a universal rate threshold or describe the maximum rate in every environment."
+          },
+          {
+            "node_id": "ribosome",
+            "label": "ribosome",
+            "node_type": "ORGANELLE",
+            "description": "The cellular machinery that translates messenger RNA into protein. Ribosome abundance and current protein production can change at different rates.",
+            "grounding": "GO:0005840"
+          },
+          {
+            "node_id": "reserve_translation_capacity",
+            "label": "spare capacity for protein synthesis",
+            "node_type": "CAPACITY",
+            "description": "The cell retains more ribosomes than the rate of protein synthesis appears to require during starvation.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Ribosome content and the rate of translation are both needed to infer a reserve. Neither term by itself captures the comparison."
           }
         ],
         "edges": [
           {
-            "subject": "high_nutrient_environment",
-            "predicate": "selects for",
-            "object": "copiotrophic_trait",
-            "description": "Copiotrophs grow optimally in high-nutrient environments.",
+            "subject": "rela_spot_family",
+            "predicate": "participates in",
+            "object": "guanosine_tetraphosphate_biosynthesis",
+            "description": "RelA contributes to the rapid phase of ppGpp synthesis during carbon depletion.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.0903507106",
-                "snippet": "high (copiotrophic) or low (oligotrophic) nutrient concentrations",
-                "notes": "Supports high nutrient concentration as the environmental driver."
+                "reference": "DOI:10.1128/jb.176.19.5949-5957.1994",
+                "snippet": "relA-dependent burst of ppGpp synthesis",
+                "notes": "The study also reports slower accumulation in the absence of RelA."
               }
             ],
-            "predicate_id": "METPO:2007401"
+            "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "copiotrophic_trait",
-            "predicate": "uses substrate pool",
-            "object": "diverse_carbon_sources",
-            "description": "Copiotrophs exploit diverse carbon sources under nutrient-rich conditions.",
+            "subject": "guanosine_tetraphosphate_biosynthesis",
+            "predicate": "has output",
+            "object": "guanosine_tetraphosphate",
+            "description": "The study tracked accumulation of ppGpp in the marine isolate.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.0903507106",
-                "snippet": "grow optimally at either high",
-                "notes": "Supports growth strategy tied to resource-rich habitats."
-              }
-            ]
-          },
-          {
-            "subject": "copiotrophic_trait",
-            "predicate": "associated with",
-            "object": "membrane_transporters",
-            "description": "Copiotrophic genomes encode energetically costly nutrient acquisition systems.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.0903507106",
-                "snippet": "use energetically expensive transporters",
-                "notes": "Supports transporter investment as a genomic feature of copiotrophy."
+                "reference": "DOI:10.1128/jb.176.19.5949-5957.1994",
+                "snippet": "accumulation of ppGpp",
+                "notes": "The measurement establishes the nucleotide identity and its accumulation during carbon limitation."
               }
             ],
-            "predicate_id": "biolink:associated_with"
+            "predicate_id": "RO:0002234"
           },
           {
-            "subject": "copiotrophic_trait",
-            "predicate": "associated with",
-            "object": "regulatory_systems",
-            "description": "Copiotrophs have regulatory capacity to respond to resource pulses.",
+            "subject": "guanosine_tetraphosphate",
+            "predicate": "contributes to",
+            "object": "stringent_response",
+            "description": "The S14 studies implicate ppGpp in the stringent response to changes in nutrient supply.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.0903507106",
-                "snippet": "regulate metabolism",
-                "notes": "Supports regulatory systems as part of copiotrophic adaptation."
-              }
-            ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "rapid_growth",
-            "predicate": "characteristic of",
-            "object": "copiotrophic_trait",
-            "description": "Rapid growth is a characteristic outcome of copiotrophic strategy.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/bies.1091",
-                "snippet": "Bacteria can grow rapidly",
-                "notes": "Supports rapid growth as part of the copiotroph/oligotroph contrast."
-              }
-            ]
-          },
-          {
-            "subject": "genome_size",
-            "predicate": "associated with",
-            "object": "copiotrophic_trait",
-            "description": "Larger genome size is associated with the copiotrophic strategy.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/ismeco/ycae081",
-                "notes": "Copiotrophs had larger genomes versus oligotrophs (curate as association)."
+                "reference": "DOI:10.1128/jb.176.19.5949-5957.1994",
+                "snippet": "failed to accumulate ppGpp",
+                "notes": "Under amino acid limitation, loss of the ppGpp response coincided with loss of stringent control over RNA synthesis."
               },
               {
-                "reference": "DOI:10.1073/pnas.0903507106",
-                "notes": "Comparative genomics: copiotrophs show larger genomes than oligotrophs."
+                "reference": "DOI:10.1128/jb.176.19.5897-5903.1994",
+                "snippet": "ppGpp and the stringent response",
+                "notes": "The recovery study proposes a role for ppGpp in the response to amino acid shortage."
               }
             ],
-            "predicate_id": "biolink:associated_with"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "copiotrophic_trait",
-            "predicate": "associated with",
-            "object": "motility_functions",
-            "description": "Copiotrophic genomes are enriched in cell motility functions.",
+            "subject": "rela_spot_family",
+            "predicate": "contributes to",
+            "object": "stringent_response",
+            "description": "RelA function was necessary for stringent control in the recovery comparison.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.0903507106",
-                "notes": "Cell motility (COG category N) high in copiotrophs vs low in oligotrophs."
+                "reference": "DOI:10.1128/jb.176.19.5897-5903.1994",
+                "snippet": "abolished stringent control",
+                "notes": "The comparison concerns previously carbon-limited cells, with the response depending on the nutrients available during recovery."
               }
             ],
-            "predicate_id": "biolink:associated_with"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "copiotrophic_trait",
-            "predicate": "associated with",
-            "object": "chemotaxis",
-            "description": "Copiotrophic genomes are enriched in chemotaxis genes/proteins.",
+            "subject": "increase_in_carbon_supply",
+            "predicate": "positively regulates",
+            "object": "translation",
+            "description": "The rate of protein synthesis rose soon after carbon became available.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/ismeco/ycae081",
-                "notes": "Oligotrophs under-represented in chemotaxis/motility; copiotrophs enriched."
-              }
-            ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "copiotrophic_trait",
-            "predicate": "associated with",
-            "object": "outer_membrane_secreted_proteins",
-            "description": "Copiotrophic genomes encode more outer-membrane and secreted proteins.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.0903507106",
-                "notes": "More outer-membrane and secreted proteins in copiotrophs."
-              }
-            ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "catabolite_repression",
-            "predicate": "enables",
-            "object": "proteome_reallocation",
-            "description": "Catabolite repression and dynamic transcriptional regulation enable proteome reallocation under nutrient upshift.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-48591-9",
-                "notes": "Strong transcriptional regulation (e.g. catabolite repression) dynamically reallocates proteome sectors."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "ribosome_synthesis",
-            "predicate": "promotes",
-            "object": "rapid_growth",
-            "description": "Proteome allocation maximizing ribosome synthesis in favorable conditions promotes rapid growth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-48591-9",
-                "notes": "Achieve rapid growth via maximizing ribosome synthesis during favorable conditions."
+                "reference": "DOI:10.1128/jb.174.21.6780-6788.1992",
+                "snippet": "increases in the rates of protein synthesis",
+                "notes": "The authors measured a rapid increase in synthesis in cells recovering from carbon starvation."
               }
             ],
             "predicate_id": "RO:0002213"
           },
           {
-            "subject": "minimum_doubling_time",
-            "predicate": "indicates",
-            "object": "copiotrophic_trait",
-            "description": "Shorter minimum doubling time indicates a more copiotrophic lifestyle.",
+            "subject": "stringent_response",
+            "predicate": "negatively regulates",
+            "object": "translation",
+            "description": "Stringent control curtailed the initial increase in protein synthesis.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/ismeco/ycae081",
-                "notes": "Minimum doubling times shorter in genomes from more copiotrophic environments."
+                "reference": "DOI:10.1128/jb.176.19.5897-5903.1994",
+                "snippet": "inhibited 4 to 5 min",
+                "notes": "The initial increase was followed by restraint of both protein and RNA synthesis."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002212"
+          },
+          {
+            "subject": "stringent_response",
+            "predicate": "contributes to",
+            "object": "resumption_of_growth",
+            "description": "The regulatory response shortened the delay before growth resumed in one nutrient context.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.176.19.5897-5903.1994",
+                "snippet": "significantly prolonged the lag phase",
+                "notes": "Loss of stringent control prolonged the lag in the carbon-only comparison. The difference disappeared when amino acids were available as well."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "resumption_of_growth",
+            "predicate": "associated with",
+            "object": "rapid_growth_under_nutrient_abundance",
+            "description": "Recovery from limitation and rapid growth during abundance occur in the same isolate. The comparison does not assign its high growth rate to RelA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.176.19.5897-5903.1994",
+                "snippet": "starved cells regrew",
+                "notes": "The time to regrowth was measured in S14."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.0903507106",
+                "snippet": "rapid rates of growth",
+                "notes": "The comparative study describes growth during nutrient abundance in the same strain."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "rapid_growth_under_nutrient_abundance",
+            "predicate": "confers",
+            "object": "copiotrophic_trait",
+            "description": "Rapid growth under nutrient-rich conditions illustrates the copiotrophic strategy of this marine bacterium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0903507106",
+                "snippet": "copiotroph Photobacterium angustum S14",
+                "notes": "The ecological classification concerns the named isolate and its growth when resources are abundant."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          },
+          {
+            "subject": "ribosome",
+            "predicate": "contributes to",
+            "object": "reserve_translation_capacity",
+            "description": "During starvation, ribosome abundance fell more slowly than protein production.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.174.21.6780-6788.1992",
+                "snippet": "large excess over the apparent demand",
+                "notes": "The study compared counts of ribosomal particles with rates of protein production."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "reserve_translation_capacity",
+            "predicate": "associated with",
+            "object": "translation",
+            "description": "Retained ribosomes could help explain the initial rise in translation. The measurements leave the size of their contribution uncertain.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.174.21.6780-6788.1992",
+                "snippet": "excess protein synthesis capacity",
+                "notes": "The authors propose spare capacity as an explanation for rapid recovery."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "copiotrophic_trait",
+            "predicate": "is a",
+            "object": "nutrient_adaptation_trait",
+            "description": "Copiotrophy describes growth favored by abundant nutrients.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0903507106",
+                "snippet": "in rich media",
+                "notes": "S14 grew rapidly when nutrients were abundant. Its recovery measurements concern a separate transition."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
           }
         ]
       }
@@ -263655,6 +263687,13 @@
         "curator": "claude",
         "action": "GROUND_CAUSAL_NODES",
         "changes": "Grounded 1 causal-node grounding field(s) via mappings/node_grounding.tsv (GO:0006935\u00d71).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T18:35:26Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_GROWTH_RATE_FROM_STRINGENT_CONTROL_DURING_RECOVERY",
+        "changes": "Use the explicitly classified S14 isolate to distinguish growth rate from time to regrowth. Link the stringent response to temporary restraint of translation and to a conditional change in recovery. Treat spare ribosome capacity as a proposed explanation.",
         "llm_assisted": true
       }
     ]
@@ -283243,12 +283282,12 @@
       {
         "reference": "DOI:10.1073/pnas.0903507106",
         "snippet": "high (copiotrophic) or low (oligotrophic) nutrient concentrations",
-        "notes": "Comparative genomics paper frames nutrient adaptation as a copiotroph/oligotroph life-history axis."
+        "notes": "The distinction concerns the supply of nutrients. The identity of the carbon or energy source is a separate question."
       },
       {
-        "reference": "DOI:10.1038/ismej.2014.60",
-        "snippet": "selection for efficient use of nutrients",
-        "notes": "Streamlining review links chronic nutrient regimes to genomic and cellular adaptation."
+        "reference": "DOI:10.1038/ismej.2009.52",
+        "snippet": "adapted to heterotrophic growth under nutrient-depleted",
+        "notes": "The study of RB2256 distinguishes growth at low supply from its capacity to take advantage of more abundant resources."
       }
     ],
     "canonical_examples": [
@@ -283256,191 +283295,418 @@
         "taxon_id": "NCBITaxon:335992",
         "taxon_label": "Candidatus Pelagibacter ubique HTCC1062",
         "reference": "DOI:10.1038/s41586-024-07924-w",
-        "note": "Genome-wide experimental profiling found picomolar-to-low-nanomolar substrate-binding affinities and linked their systematic increase to adaptation to low substrate concentrations in the oligotrophic ocean."
+        "note": "This ocean bacterium expresses solute-binding proteins that bind several scarce nutrients at very low concentrations. One protein binds glycine betaine and other osmolytes."
+      },
+      {
+        "taxon_id": "NCBITaxon:314292",
+        "taxon_label": "Photobacterium angustum S14",
+        "reference": "DOI:10.1073/pnas.0903507106",
+        "note": "The comparative study identifies S14 as a marine copiotroph that grows rapidly when nutrients are plentiful. Earlier physiology papers call this isolate Vibrio sp. S14."
+      },
+      {
+        "taxon_id": "NCBITaxon:317655",
+        "taxon_label": "Sphingopyxis alaskensis RB2256",
+        "reference": "DOI:10.1038/ismej.2009.52",
+        "note": "This marine oligotroph grows under nutrient limitation and can also respond to an increase in nutrient supply."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nutrient_adaptation_life_history_axis",
-        "title": "Nutrient adaptation life-history axis",
-        "description": "DOI-backed graph linking ambient nutrient availability to sensing, resource-allocation strategy, and the copiotroph/oligotroph life-history phenotypes that fall under nutrient adaptation.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This is a comparative life-history classification and association graph, not a concrete molecular mechanism. Its gene nodes are heterogeneous functional-category or relative-abundance signatures rather than individual causal protein families, so canonical-taxon and UniProt-example requirements do not apply.",
+        "graph_id": "nutrient_supply_solute_capture_and_growth_recovery",
+        "title": "How marine bacteria respond to scarce and abundant nutrients",
+        "description": "Pelagibacter binds and takes up a dissolved nutrient at low concentrations. In Photobacterium, stringent control helps growth resume after a shortage, and cells grow rapidly when nutrients are abundant. Sphingopyxis illustrates how growth on dilute substrates can coexist with a response to an increase in supply.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "These are complementary examples from three isolates. The binding and uptake measurements do not measure growth. A shorter recovery period is distinct from a higher growth rate. Counts of ribosomes per cell also depend on cell size. The comparison does not establish a concentration threshold, a required gene or a universal trade-off between these traits.",
         "nodes": [
           {
             "node_id": "nutrient_adaptation_trait",
             "label": "nutrient adaptation",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000731",
-            "description": "Physiological and metabolic adaptation to specific nutrient availability regimes."
+            "description": "A trophic type that involves an organism's physiological and metabolic adaptations to specific nutrient availability.",
+            "grounding": "METPO:1000731"
           },
           {
-            "node_id": "ambient_nutrient_concentration",
-            "label": "ambient nutrient concentration",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Concentration of carbon, nitrogen, and phosphorus available in the habitat."
-          },
-          {
-            "node_id": "nutrient_sensing",
-            "label": "nutrient sensing",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cellular detection of nutrient status that adjusts gene expression and growth.",
-            "grounding": "GO:0009594"
-          },
-          {
-            "node_id": "resource_allocation",
-            "label": "resource allocation strategy",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Allocation of cellular resources between rapid growth machinery and high-affinity uptake or stress tolerance."
-          },
-          {
-            "node_id": "copiotrophic_phenotype",
-            "label": "copiotrophic",
-            "node_type": "TRAIT",
-            "grounding": "METPO:1000642",
-            "description": "Adaptation favoring fast growth in nutrient-rich conditions."
-          },
-          {
-            "node_id": "oligotrophic_phenotype",
+            "node_id": "oligotrophic_trait",
             "label": "oligotrophic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000654",
-            "description": "Adaptation favoring efficient growth in nutrient-poor conditions."
+            "description": "The ability to thrive at low nutrient concentrations.",
+            "grounding": "METPO:1000654"
           },
           {
-            "node_id": "nutrient_limitation",
-            "label": "chronic nutrient limitation",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Persistently low nutrient availability imposing selection for efficient resource use."
+            "node_id": "copiotrophic_trait",
+            "label": "copiotrophic",
+            "node_type": "TRAIT",
+            "description": "The ability to thrive under conditions of high nutrient supply.",
+            "grounding": "METPO:1000642"
           },
           {
-            "node_id": "genome_streamlining",
-            "label": "genome streamlining",
+            "node_id": "osmolyte_solute_binding_protein",
+            "label": "bacterial solute-binding protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A member of a broad family of proteins that bind solutes before transport. The example binds several osmolytes.",
+            "gene_symbols": [
+              "potD"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q4FKZ8",
+                "protein_label": "Spermidine/putrescine-binding periplasmic protein",
+                "gene_symbol": "potD",
+                "taxon_id": "NCBITaxon:335992",
+                "taxon_label": "Pelagibacter ubique (strain HTCC1062)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000002528",
+                "entry_version": 85,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "The locus SAR11_1336 encodes a protein that binds glycine betaine and other osmolytes. The submitted UniProt name reflects an earlier prediction of polyamine binding.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41586-024-07924-w",
+                    "snippet": "SAR11_1336 (encoded by potD)",
+                    "notes": "The primary study tested this locus. The unreviewed accession identifies the protein in HTCC1062. Its name alone does not establish substrate specificity."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR006059"
+          },
+          {
+            "node_id": "quaternary_ammonium_binding",
+            "label": "quaternary ammonium group binding",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Reversible binding of a quaternary ammonium compound. This example concerns glycine betaine.",
+            "grounding": "GO:0050997"
+          },
+          {
+            "node_id": "glycine_betaine",
+            "label": "glycine betaine",
+            "node_type": "CHEMICAL",
+            "description": "A dissolved osmolyte whose binding and cellular uptake were measured separately.",
+            "grounding": "CHEBI:17750"
+          },
+          {
+            "node_id": "glycine_betaine_transport",
+            "label": "glycine betaine transport",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Selection-driven reduction of cell and genome size and regulatory complexity under nutrient limitation."
+            "description": "Movement of glycine betaine into the cell. The measured uptake reflects the whole transport system.",
+            "grounding": "GO:0031460"
           },
           {
-            "node_id": "rrn_copy_number",
-            "label": "rrn operon copy number",
-            "node_type": "QUALITY",
-            "description": "Number of ribosomal RNA operons in a genome, a proxy for growth potential."
-          },
-          {
-            "node_id": "maximum_growth_potential",
-            "label": "maximum growth potential",
+            "node_id": "capture_of_dilute_solutes",
+            "label": "acquisition of solutes at low concentrations",
             "node_type": "CAPACITY",
-            "description": "Maximum potential growth rate of an organism or community."
+            "description": "The cell can take up dilute substrates even when their concentration outside the cell is very low.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This capacity concerns the concentration dependence of uptake. A transport term by itself does not specify the concentrations at which uptake occurs."
+          },
+          {
+            "node_id": "rela_spot_family",
+            "label": "RelA/SpoT family protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A regulator of bacterial alarmone metabolism. The RelA example contributes to synthesis of ppGpp. Members of the broader family can differ in activity.",
+            "gene_symbols": [
+              "relA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P55133",
+                "protein_label": "GTP pyrophosphokinase",
+                "gene_symbol": "relA",
+                "taxon_id": "NCBITaxon:314292",
+                "taxon_label": "Photobacterium angustum (strain S14 / CCUG 15956)",
+                "entry_status": "REVIEWED",
+                "entry_version": 125,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "RelA participates in the rapid accumulation of ppGpp during nutrient limitation in S14. Other processes can contribute to ppGpp accumulation during carbon starvation.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/jb.176.19.5949-5957.1994",
+                    "snippet": "Vibrio sp. strain S14",
+                    "notes": "The gene study identifies the original isolate. The reviewed protein entry cites this study and links the S14 sequence to U13769."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR004811"
+          },
+          {
+            "node_id": "stringent_response",
+            "label": "stringent response",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A coordinated change in bacterial metabolism that can temporarily restrain macromolecule synthesis.",
+            "grounding": "GO:0015968"
+          },
+          {
+            "node_id": "resumption_of_growth",
+            "label": "resumption of growth after carbon limitation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A population of previously nongrowing cells returns to growth. The lag before growth resumes is distinct from the subsequent rate of growth.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The measured outcome is the end of a lag after carbon limitation. A generic growth term would include uninterrupted growth."
+          },
+          {
+            "node_id": "rapid_growth_under_nutrient_abundance",
+            "label": "rapid growth when nutrients are abundant",
+            "node_type": "QUALITY",
+            "description": "A high growth rate under nutrient-rich conditions, as reported for a marine copiotroph.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation is a growth rate in a specified nutrient regime. It does not set a universal rate threshold or describe the maximum rate in every environment."
+          },
+          {
+            "node_id": "ribosome_count_per_cell",
+            "label": "ribosome count per cell",
+            "node_type": "QUALITY",
+            "description": "The number of ribosomes in a cell. In a very small cell, a low count can coexist with a high concentration per unit volume.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The comparison requires an explicit denominator. A ribosome is a cellular component, while this observation counts particles per cell."
+          },
+          {
+            "node_id": "growth_on_dilute_nutrients",
+            "label": "growth on dilute substrates",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Sustained growth on dilute substrates, documented for the marine bacterium Sphingopyxis alaskensis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Growth at low concentrations is distinct from persistence without growth and from a transient response to starvation."
+          },
+          {
+            "node_id": "response_to_nutrient_increase",
+            "label": "cellular response to nutrient levels",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A change in cellular activity as nutrients become more abundant.",
+            "grounding": "GO:0031669"
           }
         ],
         "edges": [
           {
-            "subject": "ambient_nutrient_concentration",
-            "predicate": "causes",
-            "object": "nutrient_sensing",
-            "description": "Ambient nutrient levels are detected by cellular sensing systems.",
+            "subject": "osmolyte_solute_binding_protein",
+            "predicate": "enables",
+            "object": "quaternary_ammonium_binding",
+            "description": "The binding protein recognizes glycine betaine as one of several osmolytes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "specificity for glycine betaine",
+                "notes": "The protein also bound other osmolytes. The binding sites were characterized independently of whole-cell uptake."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "quaternary_ammonium_binding",
+            "predicate": "has input",
+            "object": "glycine_betaine",
+            "description": "The protein bound glycine betaine with a dissociation constant of 2.0 nM.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "SAR11_1336 and glycine betaine",
+                "notes": "The authors report a binding constant for this pair. It describes reversible binding to the isolated protein."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "quaternary_ammonium_binding",
+            "predicate": "contributes to",
+            "object": "glycine_betaine_transport",
+            "description": "The measured affinity and substrate range support a role for this binding step in uptake.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "matches the transport activity",
+                "notes": "The correspondence supports the assignment to SAR11_1336. The earlier assignment to SAR11_0797 was tentative. The isolated protein does not establish flux across the membrane."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "glycine_betaine_transport",
+            "predicate": "has input",
+            "object": "glycine_betaine",
+            "description": "The intact cells took up the same solute.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1462-2920.14649",
+                "snippet": "affinity for glycine betaine",
+                "notes": "The authors measured uptake in HTCC1062 and HTCC7211."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "glycine_betaine_transport",
+            "predicate": "contributes to",
+            "object": "capture_of_dilute_solutes",
+            "description": "Whole-cell uptake reached half its maximum at a glycine betaine concentration of about 1 nM.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1462-2920.14649",
+                "snippet": "values around 1 nM",
+                "notes": "This is a half-saturation concentration for uptake. It describes a different measurement from the dissociation constant for protein binding."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "rela_spot_family",
+            "predicate": "contributes to",
+            "object": "stringent_response",
+            "description": "RelA function was necessary for stringent control in the recovery comparison.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.176.19.5897-5903.1994",
+                "snippet": "abolished stringent control",
+                "notes": "The comparison concerns previously carbon-limited cells, with the response depending on the nutrients available during recovery."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "stringent_response",
+            "predicate": "contributes to",
+            "object": "resumption_of_growth",
+            "description": "The regulatory response shortened the delay before growth resumed in one nutrient context.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.176.19.5897-5903.1994",
+                "snippet": "significantly prolonged the lag phase",
+                "notes": "Loss of stringent control prolonged the lag in the carbon-only comparison. The difference disappeared when amino acids were available as well."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "resumption_of_growth",
+            "predicate": "associated with",
+            "object": "rapid_growth_under_nutrient_abundance",
+            "description": "Recovery from limitation and rapid growth during abundance occur in the same isolate. The comparison does not assign its high growth rate to RelA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.176.19.5897-5903.1994",
+                "snippet": "starved cells regrew",
+                "notes": "The time to regrowth was measured in S14."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.0903507106",
+                "snippet": "rapid rates of growth",
+                "notes": "The comparative study describes growth during nutrient abundance in the same strain."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "rapid_growth_under_nutrient_abundance",
+            "predicate": "confers",
+            "object": "copiotrophic_trait",
+            "description": "Rapid growth under nutrient-rich conditions illustrates the copiotrophic strategy of this marine bacterium.",
             "evidence": [
               {
                 "reference": "DOI:10.1073/pnas.0903507106",
-                "snippet": "high (copiotrophic) or low (oligotrophic) nutrient concentrations",
-                "notes": "Supports nutrient concentration as the environmental driver of the adaptation axis."
+                "snippet": "copiotroph Photobacterium angustum S14",
+                "notes": "The ecological classification concerns the named isolate and its growth when resources are abundant."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "METPO:2007700"
           },
           {
-            "subject": "nutrient_sensing",
-            "predicate": "controls",
-            "object": "resource_allocation",
-            "description": "Sensing of nutrient status shifts allocation between growth and maintenance functions.",
+            "subject": "ribosome_count_per_cell",
+            "predicate": "associated with",
+            "object": "growth_on_dilute_nutrients",
+            "description": "In RB2256, relatively few ribosomes per cell accompanied slow growth. The comparison changes when counts are normalized by cell volume.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/ismej.2014.60",
-                "snippet": "selection for efficient use of nutrients",
-                "notes": "Supports nutrient regime as a driver of resource-allocation strategy."
+                "reference": "DOI:10.1128/AEM.64.11.4433-4438.1998",
+                "snippet": "appears to correlate with the low rate of growth",
+                "notes": "The authors report an association. They did not establish that a low ribosome count causes adaptation to low supply."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "resource_allocation",
-            "predicate": "manifests as",
-            "object": "copiotrophic_phenotype",
-            "description": "Allocation favoring rapid growth machinery yields a copiotrophic phenotype under nutrient-rich conditions.",
+            "subject": "ribosome_count_per_cell",
+            "predicate": "associated with",
+            "object": "response_to_nutrient_increase",
+            "description": "RB2256 could still respond to enrichment after its ribosome count fell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.64.11.4433-4438.1998",
+                "snippet": "displayed an immediate response",
+                "notes": "A reduced ribosome count did not prevent an immediate response to carbon availability."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "capture_of_dilute_solutes",
+            "predicate": "contributes to",
+            "object": "oligotrophic_trait",
+            "description": "Uptake at low concentrations helps cells acquire scarce resources.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "low substrate concentrations",
+                "notes": "The distribution of affinities across Pelagibacter binding proteins supports this interpretation. The paper does not attribute the entire phenotype to one protein."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "growth_on_dilute_nutrients",
+            "predicate": "confers",
+            "object": "oligotrophic_trait",
+            "description": "Growth at low substrate concentrations is an independent example of oligotrophy.",
             "evidence": [
               {
                 "reference": "DOI:10.1073/pnas.0903507106",
-                "snippet": "high (copiotrophic) nutrient concentrations",
-                "notes": "Supports copiotrophy as one expression of nutrient adaptation."
+                "snippet": "on low concentrations",
+                "notes": "The growth observation concerns RB2256, a different marine bacterium from the one used for the binding measurements."
               }
             ],
-            "predicate_id": "METPO:2007400"
+            "predicate_id": "METPO:2007700"
           },
           {
-            "subject": "resource_allocation",
-            "predicate": "manifests as",
-            "object": "oligotrophic_phenotype",
-            "description": "Allocation favoring high-affinity uptake and streamlining yields an oligotrophic phenotype under nutrient-poor conditions.",
+            "subject": "growth_on_dilute_nutrients",
+            "predicate": "associated with",
+            "object": "response_to_nutrient_increase",
+            "description": "A bacterium able to grow at low nutrient concentrations can also respond to enrichment.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/ismej.2014.60",
-                "snippet": "small cells and genomes",
-                "notes": "Supports oligotrophy as a streamlining-driven expression of nutrient adaptation."
+                "reference": "DOI:10.1038/ismej.2009.52",
+                "snippet": "exploit increases in ambient nutrient availability",
+                "notes": "The physiological comparison shows why a response to increased supply alone cannot establish copiotrophy."
               }
             ],
-            "predicate_id": "METPO:2007400"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "copiotrophic_phenotype",
+            "subject": "oligotrophic_trait",
             "predicate": "is a",
             "object": "nutrient_adaptation_trait",
-            "description": "Copiotrophy is a child phenotype of nutrient adaptation.",
+            "description": "Oligotrophy describes adaptation to a low supply of nutrients.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.0903507106",
-                "snippet": "copiotrophic",
-                "notes": "Supports copiotrophy as a recognized nutrient-adaptation phenotype."
+                "reference": "DOI:10.1038/ismej.2009.52",
+                "snippet": "nutrient-depleted (oligotrophic) conditions",
+                "notes": "The study identifies RB2256 as an organism adapted to nutrient depletion."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "oligotrophic_phenotype",
+            "subject": "copiotrophic_trait",
             "predicate": "is a",
             "object": "nutrient_adaptation_trait",
-            "description": "Oligotrophy is a child phenotype of nutrient adaptation.",
+            "description": "Copiotrophy describes adaptation to an abundant supply of nutrients.",
             "evidence": [
               {
                 "reference": "DOI:10.1073/pnas.0903507106",
-                "snippet": "oligotrophic",
-                "notes": "Supports oligotrophy as a recognized nutrient-adaptation phenotype."
+                "snippet": "in rich media",
+                "notes": "The S14 comparison documents rapid growth when nutrients are plentiful."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "nutrient_limitation",
-            "predicate": "selects for",
-            "object": "genome_streamlining",
-            "description": "Chronic nutrient limitation selects for streamlined small cells and genomes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/ismej.2014.60",
-                "notes": "Streamlining theory attributes small cells and genomes to selection for efficient use of nutrients where nutrients limit; broad across oligotrophic microbes."
-              }
-            ],
-            "predicate_id": "METPO:2007401"
-          },
-          {
-            "subject": "rrn_copy_number",
-            "predicate": "positively correlates with",
-            "object": "maximum_growth_potential",
-            "description": "Higher rrn operon copy number associates with higher maximum growth potential.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41564-023-01465-0",
-                "notes": "Secondary life-history dimension correlated with ribosomal gene copy number; positive correlation between potential growth and rrn copy number."
-              }
-            ]
           }
         ]
       }
@@ -283529,6 +283795,13 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Added Candidatus Pelagibacter ubique HTCC1062 as a directly characterized nutrient-adaptation example from DOI:10.1038/s41586-024-07924-w; verified the current strain taxon and label through NCBI Taxonomy.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T18:35:25Z",
+        "curator": "codex",
+        "action": "COMPARE_NUTRIENT_ACQUISITION_RECOVERY_AND_GROWTH",
+        "changes": "Distinguish dilute solute acquisition in Pelagibacter, recovery after carbon limitation in Photobacterium and growth during nutrient limitation in Sphingopyxis. Record why a response to enrichment or a ribosome count alone cannot define a nutritional strategy.",
+        "llm_assisted": true
       }
     ]
   },
@@ -283560,252 +283833,280 @@
       {
         "reference": "DOI:10.1073/pnas.0903507106",
         "snippet": "high (copiotrophic) or low (oligotrophic) nutrient concentrations",
-        "notes": "Comparative genomics paper defines oligotrophy by low-nutrient adaptation."
+        "notes": "The study distinguishes nutritional strategies by the concentration range in which growth is favored."
       },
       {
-        "reference": "DOI:10.1038/ismej.2014.60",
-        "snippet": "nutrients limit growth",
-        "notes": "Streamlining review links nutrient limitation to small-cell/genome adaptation."
-      },
-      {
-        "reference": "PMID:16109880",
-        "snippet": "Pelagibacter ubique",
-        "notes": "Organism example: Pelagibacter ubique HTCC1062 (SAR11 clade) is the archetypal oligotrophic marine bacterium with a streamlined genome adapted to nutrient-poor open-ocean conditions (Giovannoni et al. 2005, Science)."
+        "reference": "DOI:10.1038/s41586-024-07924-w",
+        "snippet": "oligotrophic adaptation",
+        "notes": "A study of an ocean bacterium links solute binding at low concentrations to its nutritional strategy."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:335992",
         "taxon_label": "Candidatus Pelagibacter ubique HTCC1062",
-        "note": "Cosmopolitan genome-streamlined marine heterotroph (SAR11); ~25% of ocean microbial cells; textbook oligotroph.",
-        "reference": "PMID:16109880"
+        "reference": "DOI:10.1038/s41586-024-07924-w",
+        "note": "This ocean bacterium expresses solute-binding proteins that bind several scarce nutrients at very low concentrations. One protein binds glycine betaine and other osmolytes."
+      },
+      {
+        "taxon_id": "NCBITaxon:317655",
+        "taxon_label": "Sphingopyxis alaskensis RB2256",
+        "reference": "DOI:10.1038/ismej.2009.52",
+        "note": "This marine oligotroph grows under nutrient limitation and can also respond to an increase in nutrient supply."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "oligotrophic_low_nutrient_efficiency",
-        "title": "Oligotrophic low-nutrient efficiency strategy",
-        "description": "DOI-backed graph linking nutrient limitation, streamlined genomes, efficient nutrient use, and persistence in low-resource environments.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This graph summarizes comparative life-history, streamlining, and trait-association evidence rather than one concrete molecular mechanism. The solute-binding-protein node aggregates diverse transporter families, so canonical-taxon and UniProt-example requirements do not apply.",
+        "graph_id": "oligotrophy_dilute_solute_capture_and_growth",
+        "title": "How marine oligotrophs acquire scarce nutrients",
+        "description": "In Pelagibacter, a solute-binding protein recognizes glycine betaine at low concentrations. Independent measurements show that intact cells take up this compound at similarly low concentrations. A second marine bacterium, Sphingopyxis alaskensis, illustrates growth on dilute substrates.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Binding, uptake and growth are distinct observations. The protein assignment rests on substrate specificity and affinity. The growth comparison comes from a different organism and supplies no estimate of the effect of the binding protein on growth. Oligotrophy can involve other strategies and does not require narrow substrate specificity or a particular genome size.",
         "nodes": [
           {
             "node_id": "oligotrophic_trait",
             "label": "oligotrophic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000654",
-            "description": "Nutrient adaptation to low-resource environments."
+            "description": "A nutrient adaptation characterized by the ability to thrive in environments with very low nutrient concentrations, typically possessing efficient nutrient uptake and utilization systems.",
+            "grounding": "METPO:1000654"
           },
           {
-            "node_id": "low_nutrient_environment",
-            "label": "low nutrient concentration",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Resource-poor condition favoring oligotrophic growth."
+            "node_id": "nutrient_adaptation_trait",
+            "label": "nutrient adaptation",
+            "node_type": "TRAIT",
+            "description": "Physiological adaptation to the availability of nutrients.",
+            "grounding": "METPO:1000731"
           },
           {
-            "node_id": "nutrient_limitation",
-            "label": "nutrient limitation",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Limiting resource availability that constrains growth."
-          },
-          {
-            "node_id": "streamlined_genome",
-            "label": "streamlined genome",
+            "node_id": "growth_on_dilute_nutrients",
+            "label": "growth on dilute substrates",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Reduced genome architecture associated with efficient resource use."
-          },
-          {
-            "node_id": "small_cell_architecture",
-            "label": "small cell architecture",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cellular architecture minimizing nutrient demand."
-          },
-          {
-            "node_id": "efficient_nutrient_use",
-            "label": "efficient nutrient use",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Growth strategy minimizing resource requirements."
-          },
-          {
-            "node_id": "slow_growth",
-            "label": "slow growth",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Low maximum growth response in chronic nutrient limitation."
-          },
-          {
-            "node_id": "high_affinity_sbp",
-            "label": "high-affinity solute-binding proteins",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Solute-binding proteins with picomolar-nanomolar affinity feeding ABC/TRAP/TTT transporters.",
+            "description": "Growth sustained by low concentrations of available nutrients, as observed in the marine isolate RB2256.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The label spans substrate-specific binding proteins from several unrelated ABC, TRAP, and TTT transporter families; the cited comparative study does not define one exact family or complex."
+            "grounding_notes": "Growth at low substrate concentration is the measured property. The term for nutrient response also includes changes during starvation without growth."
           },
           {
-            "node_id": "substrate_uptake_low_conc",
-            "label": "substrate uptake at low concentration",
+            "node_id": "uptake_of_several_osmolytes",
+            "label": "uptake of several osmolytes by a shared system",
+            "node_type": "CAPACITY",
+            "description": "Whole-cell competition experiments support the uptake of more than one substrate by the same system.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The important observation is that substrates share uptake capacity. A term for the transport of one named compound would omit that comparison."
+          },
+          {
+            "node_id": "response_to_nutrient_increase",
+            "label": "cellular response to nutrient levels",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Uptake of dissolved substrates at picomolar-nanomolar environmental concentrations."
+            "description": "A change in cellular activity in response to an increase in the supply of nutrients.",
+            "grounding": "GO:0031669"
           },
           {
-            "node_id": "metabolic_redundancy",
-            "label": "metabolic redundancy",
+            "node_id": "osmolyte_solute_binding_protein",
+            "label": "bacterial solute-binding protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A member of a broad family of proteins that bind solutes before transport. The example binds several osmolytes.",
+            "gene_symbols": [
+              "potD"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q4FKZ8",
+                "protein_label": "Spermidine/putrescine-binding periplasmic protein",
+                "gene_symbol": "potD",
+                "taxon_id": "NCBITaxon:335992",
+                "taxon_label": "Pelagibacter ubique (strain HTCC1062)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000002528",
+                "entry_version": 85,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "The locus SAR11_1336 encodes a protein that binds glycine betaine and other osmolytes. The submitted UniProt name reflects an earlier prediction of polyamine binding.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41586-024-07924-w",
+                    "snippet": "SAR11_1336 (encoded by potD)",
+                    "notes": "The primary study tested this locus. The unreviewed accession identifies the protein in HTCC1062. Its name alone does not establish substrate specificity."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR006059"
+          },
+          {
+            "node_id": "quaternary_ammonium_binding",
+            "label": "quaternary ammonium group binding",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Reversible binding of a quaternary ammonium compound. This example concerns glycine betaine.",
+            "grounding": "GO:0050997"
+          },
+          {
+            "node_id": "glycine_betaine",
+            "label": "glycine betaine",
+            "node_type": "CHEMICAL",
+            "description": "A dissolved osmolyte whose binding and cellular uptake were measured separately.",
+            "grounding": "CHEBI:17750"
+          },
+          {
+            "node_id": "glycine_betaine_transport",
+            "label": "glycine betaine transport",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Non-essential genes and duplicated metabolic capability, which streamlining removes."
+            "description": "Movement of glycine betaine into the cell. The measured uptake reflects the whole transport system.",
+            "grounding": "GO:0031460"
           },
           {
-            "node_id": "small_cell_volume",
-            "label": "small cell volume",
-            "node_type": "QUALITY",
-            "description": "Very small cell volume (~0.1 um3) characteristic of oligotrophic cells."
+            "node_id": "capture_of_dilute_solutes",
+            "label": "acquisition of solutes at low concentrations",
+            "node_type": "CAPACITY",
+            "description": "The cell can take up dilute substrates even when their concentration outside the cell is very low.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This capacity concerns the concentration dependence of uptake. A transport term by itself does not specify the concentrations at which uptake occurs."
           }
         ],
         "edges": [
           {
-            "subject": "low_nutrient_environment",
-            "predicate": "selects for",
-            "object": "oligotrophic_trait",
-            "description": "Oligotrophs grow optimally at low nutrient concentrations.",
+            "subject": "osmolyte_solute_binding_protein",
+            "predicate": "enables",
+            "object": "quaternary_ammonium_binding",
+            "description": "The binding protein recognizes glycine betaine as one of several osmolytes.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.0903507106",
-                "snippet": "low (oligotrophic) nutrient concentrations",
-                "notes": "Supports low nutrient concentration as the defining environmental context."
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "specificity for glycine betaine",
+                "notes": "The protein also bound other osmolytes. The binding sites were characterized independently of whole-cell uptake."
               }
             ],
-            "predicate_id": "METPO:2007401"
+            "predicate_id": "RO:0002327"
           },
           {
-            "subject": "nutrient_limitation",
-            "predicate": "favors",
-            "object": "streamlined_genome",
-            "description": "Nutrient limitation favors streamlined genomic and cellular architecture.",
+            "subject": "quaternary_ammonium_binding",
+            "predicate": "has input",
+            "object": "glycine_betaine",
+            "description": "The protein bound glycine betaine with a dissociation constant of 2.0 nM.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/ismej.2014.60",
-                "snippet": "selection for efficient use of nutrients",
-                "notes": "Supports streamlining as an adaptation under nutrient limitation."
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "SAR11_1336 and glycine betaine",
+                "notes": "The authors report a binding constant for this pair. It describes reversible binding to the isolated protein."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "streamlined_genome",
+            "subject": "quaternary_ammonium_binding",
             "predicate": "contributes to",
-            "object": "efficient_nutrient_use",
-            "description": "Streamlined genomes reduce resource requirements for cell replication.",
+            "object": "glycine_betaine_transport",
+            "description": "The measured affinity and substrate range support a role for this binding step in uptake.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/ismej.2014.60",
-                "snippet": "minimizes resources required for replication",
-                "notes": "Supports genome streamlining as a resource-efficiency mechanism."
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "matches the transport activity",
+                "notes": "The correspondence supports the assignment to SAR11_1336. The earlier assignment to SAR11_0797 was tentative. The isolated protein does not establish flux across the membrane."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "small_cell_architecture",
-            "predicate": "contributes to",
-            "object": "efficient_nutrient_use",
-            "description": "Small cells reduce resource demand in oligotrophic habitats.",
+            "subject": "glycine_betaine_transport",
+            "predicate": "has input",
+            "object": "glycine_betaine",
+            "description": "The intact cells took up the same solute.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/ismej.2014.60",
-                "snippet": "small cells and genomes",
-                "notes": "Supports small-cell architecture as part of streamlining theory."
+                "reference": "DOI:10.1111/1462-2920.14649",
+                "snippet": "affinity for glycine betaine",
+                "notes": "The authors measured uptake in HTCC1062 and HTCC7211."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "glycine_betaine_transport",
+            "predicate": "contributes to",
+            "object": "capture_of_dilute_solutes",
+            "description": "Whole-cell uptake reached half its maximum at a glycine betaine concentration of about 1 nM.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1462-2920.14649",
+                "snippet": "values around 1 nM",
+                "notes": "This is a half-saturation concentration for uptake. It describes a different measurement from the dissociation constant for protein binding."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "oligotrophic_trait",
+            "subject": "glycine_betaine_transport",
             "predicate": "associated with",
-            "object": "slow_growth",
-            "description": "Oligotrophs are often slow-growing under apparently favorable conditions.",
+            "object": "uptake_of_several_osmolytes",
+            "description": "Competition for uptake points to a system that can carry several solutes.",
             "evidence": [
               {
-                "reference": "DOI:10.1002/bies.1091",
-                "snippet": "grow slowly under apparent optimal conditions",
-                "notes": "Supports slow growth as a characteristic of oligotrophic strategy."
+                "reference": "DOI:10.1111/1462-2920.14649",
+                "snippet": "transporting multiple substrates",
+                "notes": "The competition data support shared transport. Individual compounds need not have identical rates or metabolic fates."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "efficient_nutrient_use",
+            "subject": "capture_of_dilute_solutes",
+            "predicate": "contributes to",
+            "object": "oligotrophic_trait",
+            "description": "High uptake affinity helps explain how an ocean bacterium acquires nutrients when their supply is low.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "to low substrate concentrations",
+                "notes": "The paper relates the distribution of binding affinities across the strain to conditions in the surface ocean."
+              },
+              {
+                "reference": "DOI:10.1111/1462-2920.14649",
+                "snippet": "compete effectively for nutrients",
+                "notes": "The authors propose a competitive advantage. They did not measure relative fitness from this binding protein alone."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "growth_on_dilute_nutrients",
             "predicate": "confers",
             "object": "oligotrophic_trait",
-            "description": "Efficient nutrient use enables persistence and growth in nutrient-poor environments.",
+            "description": "Growth on very dilute substrates illustrates the phenotype independently of the uptake measurements.",
             "evidence": [
               {
                 "reference": "DOI:10.1073/pnas.0903507106",
-                "snippet": "molecular mechanisms of adaptation",
-                "notes": "Supports genomic mechanisms underlying oligotrophic adaptation."
+                "snippet": "on low concentrations",
+                "notes": "The marine comparison describes growth of RB2256. That result concerns a different bacterium from the binding study."
               }
             ],
             "predicate_id": "METPO:2007700"
           },
           {
-            "subject": "low_nutrient_environment",
-            "predicate": "selects for",
-            "object": "streamlined_genome",
-            "description": "Low nutrient availability is a strong selective force driving genome streamlining and low GC content.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-36988-x",
-                "notes": "Nutrient limitation is considered a strong selective force causing genome streamlining in the warm oligotrophic epipelagic ocean (Ngugi et al. 2023)."
-              }
-            ],
-            "predicate_id": "METPO:2007401"
-          },
-          {
-            "subject": "low_nutrient_environment",
-            "predicate": "favors",
-            "object": "high_affinity_sbp",
-            "description": "Oligotrophic conditions favor reliance on extremely high-affinity solute-binding proteins.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41586-024-07924-w",
-                "notes": "Marine bacteria rely heavily on solute-binding proteins with extremely high (picomolar-low nanomolar) binding affinity (Clifton et al. 2024)."
-              }
-            ]
-          },
-          {
-            "subject": "high_affinity_sbp",
-            "predicate": "increases",
-            "object": "substrate_uptake_low_conc",
-            "description": "High-affinity SBPs increase substrate uptake at picomolar-nanomolar concentrations matching ambient levels.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41586-024-07924-w",
-                "notes": "SBP affinities match observed environmental substrate concentrations (picomolar-low nanomolar), enabling uptake at ambient levels (Clifton et al. 2024)."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "streamlined_genome",
-            "predicate": "decreases",
-            "object": "metabolic_redundancy",
-            "description": "Genome streamlining removes non-essential genes and metabolic redundancy.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41586-024-07924-w",
-                "notes": "Oligotrophic adaptation includes extreme genome streamlining with removal of non-essential genes (Clifton et al. 2024)."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "oligotrophic_trait",
+            "subject": "growth_on_dilute_nutrients",
             "predicate": "associated with",
-            "object": "small_cell_volume",
-            "description": "Oligotrophs have very small cell volumes (~0.1 um3) as a recurrent hallmark.",
+            "object": "response_to_nutrient_increase",
+            "description": "Adaptation to low concentrations can coexist with a response to an increased nutrient supply.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-48591-9",
-                "notes": "Oligotrophs have very small cell volumes (~0.1 um3) (Zhu & Dai 2024)."
+                "reference": "DOI:10.1038/ismej.2009.52",
+                "snippet": "exploit increases in ambient nutrient availability",
+                "notes": "RB2256 can use an increase in nutrient supply. Oligotrophy does not require growth to cease when nutrients become more abundant."
               }
             ],
             "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "oligotrophic_trait",
+            "predicate": "is a",
+            "object": "nutrient_adaptation_trait",
+            "description": "Oligotrophy describes the low-nutrient end of a spectrum of growth strategies.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.0903507106",
+                "snippet": "grow optimally",
+                "notes": "The comparison concerns growth in relation to concentration. It gives no universal threshold."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
           }
         ]
       }
@@ -283900,6 +284201,13 @@
         "curator": "claude",
         "action": "RENAME_CAUSAL_NODE",
         "changes": "Renamed causal node reduced_metabolic_redundancy to metabolic_redundancy (label and description updated to match), issue 330. The node named a NEGATED quantity - the loss of redundancy - which was harmless while its in-edge was grounded to METPO:2007802 and simply wrong, but became a well-formed backwards claim once that edge was regrounded to RO:0002212 (negatively regulates): streamlining would have been asserted to prevent the loss of redundancy, the opposite of the edge's own description and of the cited Clifton et al. 2024 evidence. Naming the unnegated quantity makes `streamlined_genome decreases metabolic_redundancy` read correctly. The node is a leaf with one in-edge, so the rename is contained.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T18:35:26Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_DILUTE_SOLUTE_BINDING_FROM_TRANSPORT_AND_GROWTH",
+        "changes": "Connect glycine betaine binding to measured cellular uptake in Pelagibacter. Distinguish a binding constant from a transport half-saturation constant. Use a second strain to illustrate growth at low supply and the capacity to exploit enrichment.",
         "llm_assisted": true
       }
     ]
@@ -301763,8 +302071,8 @@
   {
     "identifier": "METPO:1000631",
     "label": "trophic type",
-    "definition": "A phenotype that is describing how an organism obtains carbon, energy, and electron donors for growth and metabolism.",
-    "definition_source": "DOI:10.1146/annurev.micro.61.080706.093130",
+    "definition": "A phenotype describing how an organism obtains energy and carbon for growth and which substances donate electrons to its metabolism.",
+    "definition_source": "DOI:10.1002/mlf2.70032",
     "trait_category": "PHYSIOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -301791,304 +302099,478 @@
     "created_by": "Luke Wang",
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev.micro.61.080706.093130",
-        "snippet": "carbon source, energy source, and electron donor",
-        "notes": "Microbial physiology review frames trophic type as the joint classification by carbon, energy, and electron-donor source."
+        "reference": "DOI:10.1002/mlf2.70032",
+        "snippet": "source of energy, carbon source and electron donor",
+        "notes": "The headings of Table 1 distinguish the contributions of energy, carbon and electrons to the description of a trophic type."
       },
       {
-        "reference": "DOI:10.1073/pnas.0903507106",
-        "snippet": "molecular mechanisms of adaptation",
-        "notes": "Comparative genomics supports the classification of bacteria by trophic strategy from genome-encoded pathways."
+        "reference": "DOI:10.1186/s12934-022-01790-9",
+        "snippet": "co-utilize sugar and CO2",
+        "notes": "The cyanobacterial example shows that a single organism can use more than one source of carbon."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:562",
-        "taxon_label": "Escherichia coli",
-        "reference": "PMID:9278503",
-        "note": "Escherichia coli exemplifies chemoorganoheterotrophy, one concrete combination of chemical energy, organic electron donors, and organic carbon within the broad trophic-type class."
-      },
-      {
         "taxon_id": "NCBITaxon:1148",
         "taxon_label": "Synechocystis sp. PCC 6803",
-        "reference": "DOI:10.3390/md11082894",
-        "note": "Synechocystis sp. PCC 6803 exemplifies oxygenic photoautotrophy, a contrasting light-energy and inorganic-carbon branch of the broad trophic-type class."
+        "reference": "DOI:10.1186/s12934-022-01790-9",
+        "note": "Under illumination this cyanobacterium took up glucose and carbon dioxide during the same period of growth. The reference protein comes from the Kazusa substrain."
+      },
+      {
+        "taxon_id": "NCBITaxon:317655",
+        "taxon_label": "Sphingopyxis alaskensis RB2256",
+        "reference": "DOI:10.1038/s41564-023-01322-0",
+        "note": "This marine bacterium consumed hydrogen during growth on organic substrates. Its use of hydrogen for energy is inferred from gas consumption and gene expression."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "trophic_type_classification_axes",
-        "title": "Trophic type classification axes",
-        "description": "DOI-backed graph linking the three classification axes (carbon source, energy source, electron donor) to the metabolic pathways an organism encodes, which jointly determine its trophic type.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This graph is an ontology and classification scaffold organizing carbon-source, energy-source, and electron-donor axes. The child trophic traits and pathway examples carry the specific biological mechanisms, so a canonical taxon and taxon-paired protein example would be artificial here.",
+        "graph_id": "trophic_type_carbon_inputs_light_and_hydrogen_oxidation",
+        "title": "Where microbes obtain carbon, energy and electrons",
+        "description": "One cyanobacterium uses light energy and takes up both glucose and carbon dioxide. Rubisco incorporates inorganic carbon into organic molecules. A marine bacterium grows on organic substrates and also oxidizes hydrogen, an electron donor that contains no carbon.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "These examples illustrate distinct roles for nutrients. The two sources of carbon were measured together in a cyanobacterial population. Hydrogen consumption and hydrogenase expression in the marine bacterium support an inferred contribution to energy supply. They do not establish how much energy was conserved or whether hydrogen was required for growth. The two examples do not exhaust the possible combinations of trophic traits.",
         "nodes": [
           {
             "node_id": "trophic_type_trait",
             "label": "trophic type",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000631",
-            "description": "Classification of how an organism obtains carbon and energy."
+            "description": "A phenotype describing how an organism obtains energy and carbon for growth and which substances donate electrons to its metabolism.",
+            "grounding": "METPO:1000631"
           },
           {
-            "node_id": "carbon_source_use",
-            "label": "carbon source utilization",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Use of inorganic (CO2) or organic carbon for biosynthesis."
-          },
-          {
-            "node_id": "energy_source_use",
-            "label": "energy source utilization",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Use of light (phototrophy) or chemical (chemotrophy) energy."
-          },
-          {
-            "node_id": "electron_donor_use",
-            "label": "electron donor utilization",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Use of inorganic (lithotrophy) or organic (organotrophy) electron donors."
-          },
-          {
-            "node_id": "encoded_metabolic_pathways",
-            "label": "encoded metabolic pathways",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "The set of biosynthetic, energy-conserving, and electron-transfer pathways present in the genome."
-          },
-          {
-            "node_id": "autotrophic_phenotype",
-            "label": "autotrophic",
+            "node_id": "mixotrophic_trait",
+            "label": "mixotrophic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000632",
-            "description": "CO2-fixing trophic phenotype."
+            "description": "Growth using both organic and inorganic carbon.",
+            "grounding": "METPO:1000652"
           },
           {
-            "node_id": "heterotrophic_phenotype",
-            "label": "heterotrophic",
+            "node_id": "lithoheterotrophic_trait",
+            "label": "lithoheterotrophic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000644",
-            "description": "Organic-carbon-utilizing trophic phenotype."
+            "description": "Growth that combines organic carbon assimilation with energy from oxidation of an inorganic compound.",
+            "grounding": "METPO:1000648"
           },
           {
-            "node_id": "phototrophic_phenotype",
-            "label": "phototrophic",
+            "node_id": "light_supported_dual_carbon_use",
+            "label": "light-supported growth on glucose and carbon dioxide",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000660",
-            "description": "Light-driven energy-acquisition trophic phenotype."
+            "description": "A mode of growth combining light energy with uptake of both glucose and carbon dioxide.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The broader mixotrophic class does not specify which pair of carbon sources is used or how the cell obtains energy."
           },
           {
-            "node_id": "chemotrophic_phenotype",
-            "label": "chemotrophic",
+            "node_id": "dihydrogen_supported_organic_nutrition",
+            "label": "hydrogen oxidation during growth on organic carbon",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000641",
-            "description": "Chemical-energy-driven trophic phenotype."
+            "description": "A mode of nutrition in which a cell growing on organic carbon also oxidizes dihydrogen.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The broader lithoheterotrophic class does not identify the inorganic electron donor. The evidence for a contribution to energy conservation is indirect in this example."
           },
           {
-            "node_id": "cbb_cycle_rubisco",
-            "label": "Calvin-Benson-Bassham cycle (RuBisCO)",
+            "node_id": "incident_photon",
+            "label": "photon",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Light supplies energy in the cyanobacterial example. No particular wavelength or intensity is implied.",
+            "grounding": "CHEBI:30212"
+          },
+          {
+            "node_id": "glucose",
+            "label": "glucose",
+            "node_type": "CHEMICAL",
+            "description": "An organic carbon source used by the cyanobacterium during growth in the light.",
+            "grounding": "CHEBI:17234"
+          },
+          {
+            "node_id": "carbon_dioxide",
+            "label": "carbon dioxide",
+            "node_type": "CHEMICAL",
+            "description": "An inorganic carbon source incorporated through carboxylation.",
+            "grounding": "CHEBI:16526"
+          },
+          {
+            "node_id": "ribulose_bisphosphate",
+            "label": "D-ribulose 1,5-bisphosphate",
+            "node_type": "CHEMICAL",
+            "description": "The five-carbon acceptor for carbon dioxide in the carboxylation reaction.",
+            "grounding": "CHEBI:16710"
+          },
+          {
+            "node_id": "three_phosphoglycerate",
+            "label": "3-phosphoglycerate",
+            "node_type": "CHEMICAL",
+            "description": "The three-carbon product of carboxylation. Each turnover produces two molecules.",
+            "grounding": "CHEBI:132960"
+          },
+          {
+            "node_id": "rubisco_carboxylation",
+            "label": "ribulose-bisphosphate carboxylase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Rubisco adds carbon dioxide to ribulose bisphosphate, yielding two molecules of 3-phosphoglycerate.",
+            "grounding": "GO:0016984"
+          },
+          {
+            "node_id": "rubisco_complex",
+            "label": "ribulose bisphosphate carboxylase complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The enzyme complex that fixes carbon dioxide. The sequence example identifies the catalytic large chain of the cyanobacterial enzyme.",
+            "gene_symbols": [
+              "rbcL",
+              "cbbL"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P54205",
+                "protein_label": "Ribulose bisphosphate carboxylase large chain",
+                "gene_symbol": "cbbL",
+                "taxon_id": "NCBITaxon:1111708",
+                "taxon_label": "Synechocystis sp. (strain ATCC 27184 / PCC 6803 / Kazusa)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001425",
+                "entry_version": 165,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "The Kazusa reference protein is the large chain of Rubisco. In PCC 6803, the large chain is encoded by rbcL. The flux measurements concern the cell population and do not identify a particular substrain sequence.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1007/BF00279367",
+                    "snippet": "rbcL gene encoding the large subunit",
+                    "notes": "The PCC 6803 paper identifies the large chain. The reviewed sequence maps rbcL to cbbL at slr0009 in Kazusa."
+                  }
+                ]
+              }
+            ],
+            "grounding": "GO:0048492"
+          },
+          {
+            "node_id": "calvin_benson_cycle",
+            "label": "reductive pentose-phosphate cycle",
             "node_type": "PATHWAY",
-            "description": "CO2-fixation pathway encoded by rbcL/cbbM RuBisCO and full CBB cycle genes."
+            "description": "The Calvin\u2013Benson\u2013Bassham cycle incorporates inorganic carbon and regenerates the carbon acceptor.",
+            "grounding": "GO:0019253"
           },
           {
-            "node_id": "co2_fixation",
-            "label": "CO2 fixation",
+            "node_id": "nickel_hydrogenase_large_subunit",
+            "label": "large subunit of a nickel-dependent hydrogenase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The large subunit contributes to hydrogen oxidation by an assembled enzyme. The marine example concerns a group 2a uptake hydrogenase.",
+            "gene_symbols": [
+              "hucL"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q1J422",
+                "protein_label": "Nickel-dependent hydrogenase, large subunit",
+                "gene_symbol": "Sala_3198",
+                "taxon_id": "NCBITaxon:317655",
+                "taxon_label": "Sphingopyxis alaskensis (strain DSM 13593 / LMG 18877 / RB2256)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000006578",
+                "entry_version": 99,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "The large subunit of the uptake hydrogenase is encoded by the plasmid locus Sala_3198. The authors measured its transcript and hydrogen consumption by whole cells.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41564-023-01322-0",
+                    "snippet": "locus Sala_3198",
+                    "notes": "Figure 5 connects the gene to this unreviewed sequence. The experiment does not establish that the isolated large subunit oxidizes hydrogen on its own."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR001501"
+          },
+          {
+            "node_id": "hydrogen_donor_activity",
+            "label": "oxidoreductase activity, acting on hydrogen as donor",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "An oxidation reaction that takes electrons from molecular hydrogen. The acceptor in this example remains unspecified.",
+            "grounding": "GO:0016695"
+          },
+          {
+            "node_id": "molecular_hydrogen",
+            "label": "dihydrogen",
+            "node_type": "CHEMICAL",
+            "description": "Molecular hydrogen can supply electrons without supplying carbon.",
+            "grounding": "CHEBI:18276"
+          },
+          {
+            "node_id": "inorganic_energy_conservation",
+            "label": "energy derivation by oxidation of reduced inorganic compounds",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Assimilation of inorganic carbon (CO2) into biomass, the basis of autotrophic carbon use."
-          },
-          {
-            "node_id": "sox_sulfur_oxidation",
-            "label": "SOX sulfur/thiosulfate oxidation",
-            "node_type": "PATHWAY",
-            "description": "Oxidation of thiosulfate/sulfur species via the soxABXYZ/soxCD system as an inorganic electron-donor source."
-          },
-          {
-            "node_id": "sugar_uptake_cazyme_catabolism",
-            "label": "sugar/polysaccharide uptake and CAZyme catabolism",
-            "node_type": "PATHWAY",
-            "description": "Heterotrophic uptake (e.g. gtsABC, frcABC) and CAZyme-mediated degradation of sugars and polysaccharides for organic-carbon use."
-          },
-          {
-            "node_id": "nife_hydrogenase_h2_oxidation",
-            "label": "[NiFe]-hydrogenase H2 oxidation",
-            "node_type": "PATHWAY",
-            "description": "Oxidation of molecular hydrogen by [NiFe]-hydrogenases as an inorganic electron donor (hydrogen lithotrophy)."
+            "description": "The cell can conserve energy from the oxidation of inorganic substrates. In the marine example, this role for hydrogen remains an inference.",
+            "grounding": "GO:0015975"
           }
         ],
         "edges": [
           {
-            "subject": "carbon_source_use",
-            "predicate": "causes",
-            "object": "trophic_type_trait",
-            "description": "Carbon-source utilization defines the auto/heterotrophy axis of the trophic classification.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev.micro.61.080706.093130",
-                "snippet": "carbon source",
-                "notes": "Supports carbon-source utilization as a primary trophic-type axis."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "energy_source_use",
-            "predicate": "causes",
-            "object": "trophic_type_trait",
-            "description": "Energy-source utilization defines the photo/chemotrophy axis of the trophic classification.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev.micro.61.080706.093130",
-                "snippet": "energy source",
-                "notes": "Supports energy-source utilization as a primary trophic-type axis."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "electron_donor_use",
-            "predicate": "causes",
-            "object": "trophic_type_trait",
-            "description": "Electron-donor utilization defines the litho/organotrophy axis of the trophic classification.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev.micro.61.080706.093130",
-                "snippet": "electron donor",
-                "notes": "Supports electron-donor utilization as a primary trophic-type axis."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "encoded_metabolic_pathways",
-            "predicate": "realizes",
-            "object": "trophic_type_trait",
-            "description": "The genome-encoded set of carbon-fixation, energy-conserving, and electron-transfer pathways realizes the organism's trophic type.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.0903507106",
-                "snippet": "molecular mechanisms of adaptation",
-                "notes": "Supports genome-encoded pathway repertoires as the proximate determinant of trophic phenotypes."
-              }
-            ]
-          },
-          {
-            "subject": "autotrophic_phenotype",
-            "predicate": "is a",
-            "object": "trophic_type_trait",
-            "description": "Autotrophy is a child phenotype of trophic type.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev.micro.61.080706.093130",
-                "snippet": "carbon source",
-                "notes": "Supports autotrophy as one carbon-source-defined trophic phenotype."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "heterotrophic_phenotype",
-            "predicate": "is a",
-            "object": "trophic_type_trait",
-            "description": "Heterotrophy is a child phenotype of trophic type.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev.micro.61.080706.093130",
-                "snippet": "carbon source",
-                "notes": "Supports heterotrophy as one carbon-source-defined trophic phenotype."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "phototrophic_phenotype",
-            "predicate": "is a",
-            "object": "trophic_type_trait",
-            "description": "Phototrophy is a child phenotype of trophic type.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev.micro.61.080706.093130",
-                "snippet": "energy source",
-                "notes": "Supports phototrophy as one energy-source-defined trophic phenotype."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "chemotrophic_phenotype",
-            "predicate": "is a",
-            "object": "trophic_type_trait",
-            "description": "Chemotrophy is a child phenotype of trophic type.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev.micro.61.080706.093130",
-                "snippet": "energy source",
-                "notes": "Supports chemotrophy as one energy-source-defined trophic phenotype."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "cbb_cycle_rubisco",
+            "subject": "rubisco_complex",
             "predicate": "enables",
-            "object": "co2_fixation",
-            "description": "Form II RuBisCO and a full Calvin-Benson-Bassham cycle enable CO2 fixation, marking autotrophic carbon-assimilation potential.",
+            "object": "rubisco_carboxylation",
+            "description": "The assembled enzyme catalyzes carboxylation. The large chain contains the active site.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.00599-24",
-                "notes": "All MAGs encode Form II RuBisCO (rbcL/cbbM) and a full CBB cycle, indicating CO2 fixation potential."
+                "reference": "DOI:10.1093/jxb/err116",
+                "snippet": "at the enzyme large subunit",
+                "notes": "The reaction description places an activation step in the large chain of Rubisco."
               }
             ],
             "predicate_id": "RO:0002327"
           },
           {
-            "subject": "co2_fixation",
-            "predicate": "causes",
-            "object": "carbon_source_use",
-            "description": "CO2 fixation establishes inorganic-carbon (autotrophic) use on the carbon-source axis of trophic type.",
+            "subject": "rubisco_carboxylation",
+            "predicate": "has input",
+            "object": "ribulose_bisphosphate",
+            "description": "The sugar phosphate accepts carbon dioxide.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.00599-24",
-                "notes": "CBB-driven CO2 fixation defines autotrophic carbon assimilation on the carbon-source classification axis."
+                "reference": "DOI:10.1093/jxb/err116",
+                "snippet": "ribulose-1,5-bisphosphate (RuBP)",
+                "notes": "The same substrate can also undergo oxygenation. This branch represents carboxylation."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "sox_sulfur_oxidation",
-            "predicate": "causes",
-            "object": "electron_donor_use",
-            "description": "SOX-mediated thiosulfate/sulfur oxidation supplies inorganic electron donors, defining lithotrophy on the electron-donor axis.",
+            "subject": "rubisco_carboxylation",
+            "predicate": "has input",
+            "object": "carbon_dioxide",
+            "description": "Carbon dioxide supplies inorganic carbon to the reaction.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.00599-24",
-                "notes": "Presence of soxABXYZ (and soxCD) is tied to thiosulfate oxidation, enabling use of sulfur species as electron donors."
+                "reference": "DOI:10.1093/jxb/err116",
+                "snippet": "reacts either with CO2",
+                "notes": "The source distinguishes the two reactions catalyzed by Rubisco."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "RO:0002233"
           },
           {
-            "subject": "sugar_uptake_cazyme_catabolism",
-            "predicate": "causes",
-            "object": "carbon_source_use",
-            "description": "Sugar transporters and CAZyme catabolism enable heterotrophic/organotrophic use of organic carbon on the carbon-source axis.",
+            "subject": "rubisco_carboxylation",
+            "predicate": "has output",
+            "object": "three_phosphoglycerate",
+            "description": "Carbon fixation yields two molecules of 3-phosphoglycerate.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.00599-24",
-                "notes": "Sugar transporters (gtsABC, frcABC), maltodextrin import/degradation and CAZy enzymes indicate capacity for heterotrophic use of sugars and polysaccharides."
+                "reference": "DOI:10.1093/jxb/err116",
+                "snippet": "two molecules of 3-phosphoglycerate",
+                "notes": "The graph follows the carbon substrates and product without specifying a proton balance."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "RO:0002234"
           },
           {
-            "subject": "nife_hydrogenase_h2_oxidation",
-            "predicate": "causes",
-            "object": "electron_donor_use",
-            "description": "[NiFe]-hydrogenase H2 oxidation supplies an inorganic electron donor, contributing hydrogen lithotrophy to the electron-donor axis.",
+            "subject": "rubisco_carboxylation",
+            "predicate": "part of",
+            "object": "calvin_benson_cycle",
+            "description": "Rubisco supplies fixed carbon to the reductive pentose-phosphate cycle.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mSystems.00148-24",
-                "notes": "Hydrogenase genes link hydrogen-based lithotrophy to chemoautotrophic metabolism."
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "CO2-fixing Calvin-Benson-Bassham",
+                "notes": "The study identifies the cycle in the cyanobacterium."
+              },
+              {
+                "reference": "DOI:10.1093/jxb/err116",
+                "snippet": "assimilates inorganic carbon",
+                "notes": "The enzyme paper explains the carbon incorporation step."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "calvin_benson_cycle",
+            "predicate": "contributes to",
+            "object": "light_supported_dual_carbon_use",
+            "description": "The cycle fixes carbon while the cyanobacterium also takes up glucose.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "CBB cycle flux",
+                "notes": "The estimate exceeds net carbon dioxide uptake because the cells also produce carbon dioxide internally."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "light_supported_dual_carbon_use",
+            "predicate": "has energy source",
+            "object": "incident_photon",
+            "description": "Light supplies energy during the observed mode of growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "energy from sunlight",
+                "notes": "Light can contribute energy while the cells take up organic carbon."
+              }
+            ],
+            "predicate_id": "METPO:2007807"
+          },
+          {
+            "subject": "light_supported_dual_carbon_use",
+            "predicate": "has carbon source",
+            "object": "glucose",
+            "description": "The population took up glucose during growth in the light.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "consumed glucose and CO2",
+                "notes": "The authors measured both carbon inputs in the same population."
+              }
+            ],
+            "predicate_id": "METPO:2007806"
+          },
+          {
+            "subject": "light_supported_dual_carbon_use",
+            "predicate": "has carbon source",
+            "object": "carbon_dioxide",
+            "description": "The cells also took up inorganic carbon from outside.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "net uptake of CO2",
+                "notes": "Net uptake and total flux through the fixation cycle are distinct quantities."
+              }
+            ],
+            "predicate_id": "METPO:2007806"
+          },
+          {
+            "subject": "light_supported_dual_carbon_use",
+            "predicate": "is a",
+            "object": "mixotrophic_trait",
+            "description": "The same population used both inorganic and organic carbon for growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "photomixotrophic steady-state",
+                "notes": "This assignment applies to the reported growth period."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "mixotrophic_trait",
+            "predicate": "is a",
+            "object": "trophic_type_trait",
+            "description": "Mixotrophy specifies the combination of carbon sources used for growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/mlf2.70032",
+                "snippet": "Carbon source",
+                "notes": "Table 1 distinguishes the source of carbon from the source of energy."
+              },
+              {
+                "reference": "DOI:10.1186/s12934-022-01790-9",
+                "snippet": "photomixotrophic growth",
+                "notes": "The flux study illustrates a combination of carbon sources."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "nickel_hydrogenase_large_subunit",
+            "predicate": "contributes to",
+            "object": "hydrogen_donor_activity",
+            "description": "The large subunit is a candidate catalyst within the uptake hydrogenase.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-023-01322-0",
+                "snippet": "plasmid-borne group 2a [NiFe]-hydrogenase",
+                "notes": "The locus, transcript and gas measurements support the enzyme assignment. Whole-cell hydrogen uptake cannot establish the activity of a purified subunit."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "hydrogen_donor_activity",
+            "predicate": "has input",
+            "object": "molecular_hydrogen",
+            "description": "The marine bacterium oxidized dihydrogen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-023-01322-0",
+                "snippet": "aerobically consumed H2",
+                "notes": "The gas measurement concerns intact cells of RB2256."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "hydrogen_donor_activity",
+            "predicate": "contributes to",
+            "object": "inorganic_energy_conservation",
+            "description": "The authors infer that hydrogen oxidation supplements the energy supply of growing cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-023-01322-0",
+                "snippet": "H2 probably supports growth",
+                "notes": "This is an interpretation of the physiological comparison. The study did not quantify the energy yield of this reaction in the isolate."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "dihydrogen_supported_organic_nutrition",
+            "predicate": "has electron donor",
+            "object": "molecular_hydrogen",
+            "description": "Hydrogen oxidation supplies electrons while the cells use organic carbon.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-023-01322-0",
+                "snippet": "H2 was rapidly oxidized",
+                "notes": "The study compared consumption across phases of growth."
+              }
+            ],
+            "predicate_id": "METPO:2007701"
+          },
+          {
+            "subject": "inorganic_energy_conservation",
+            "predicate": "associated with",
+            "object": "dihydrogen_supported_organic_nutrition",
+            "description": "Consumption of hydrogen accompanied active growth on organic substrates.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41564-023-01322-0",
+                "snippet": "growth on organic carbon sources",
+                "notes": "The organism consumed little hydrogen during stationary phase."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "dihydrogen_supported_organic_nutrition",
+            "predicate": "associated with",
+            "object": "lithoheterotrophic_trait",
+            "description": "The observations are consistent with an inorganic energy contribution during growth on organic carbon.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/ismej.2009.52",
+                "snippet": "heterotrophic growth",
+                "notes": "A separate study documents reliance on organic carbon in RB2256."
+              },
+              {
+                "reference": "DOI:10.1038/s41564-023-01322-0",
+                "snippet": "available organic substrates",
+                "notes": "The authors suggest that oxidation of hydrogen contributes to growth alongside organic substrate use."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "lithoheterotrophic_trait",
+            "predicate": "is a",
+            "object": "trophic_type_trait",
+            "description": "Lithoheterotrophy distinguishes an inorganic electron donor from organic sources of cell carbon.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/mlf2.70032",
+                "snippet": "Chemolithoheterotroph",
+                "notes": "Table 1 classifies this mode by its distinct energy, electron and carbon sources."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
           }
         ]
       }
@@ -302155,6 +302637,13 @@
         "curator": "codex",
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 2 direct source-backed canonical example(s): Escherichia coli (NCBITaxon:562; PMID:9278503), Synechocystis sp. PCC 6803 (NCBITaxon:1148; DOI:10.3390/md11082894). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T18:35:27Z",
+        "curator": "codex",
+        "action": "SEPARATE_ENERGY_CARBON_AND_ELECTRON_SOURCES",
+        "changes": "Replace an unverified definition excerpt with the published classification in Table 1. Distinguish light energy and two carbon inputs in a cyanobacterium from hydrogen oxidation during growth on organic carbon in a marine bacterium. Qualify the inferred energetic contribution of hydrogen.",
         "llm_assisted": true
       }
     ]
