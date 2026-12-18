@@ -1,9 +1,9 @@
 identifier: traitmech:000040
 label: symbiosis
-definition: An ecological lifestyle in which a microorganism lives in persistent physical
-  association with a host or partner organism. It encompasses mutualism, commensalism,
-  and parasitism, which form an evolutionary continuum.
-definition_source: DOI:10.1073/pnas.1218525110
+definition: A microbial lifestyle in which the microorganism lives in sustained close
+  association with an organism of another species. The effects on the two partners
+  can differ.
+definition_source: DOI:10.1093/femsle/fnz148
 trait_category: ECOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,16 +14,14 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: DOI:10.1073/pnas.1218525110
 evidence:
-- reference: DOI:10.1073/pnas.1218525110
-  snippet: This review examines how a growing knowledge of the vast range of animal-bacterial
-    interactions, whether in shared ecosystems or intimate symbioses, is fundamentally
-    altering our understanding of animal biology.
-  notes: McFall-Ngai et al., "Animals in a bacterial world", supports persistent host-microbe
-    association (symbiosis) as a pervasive microbial lifestyle; parent of the mutualism/commensalism/parasitism
-    sub-variants.
-- reference: DOI:10.1038/s41579-021-00550-7
-  notes: Drew et al. frame symbioses as a parasite-mutualist continuum, supporting
-    symbiosis as the umbrella lifestyle for these interaction modes.
+- reference: DOI:10.1093/femsle/fnz148
+  snippet: a broad range of species interactions
+  notes: The review includes parasitism and mutualism within symbiosis. A benefit
+    to both partners is one possible outcome.
+- reference: DOI:10.1073/pnas.0608136104
+  snippet: symbiosis is terminated
+  notes: The example distinguishes persistence of a fungus in a root from a brief
+    encounter.
 canonical_examples:
 - taxon_id: NCBITaxon:9
   taxon_label: Buchnera aphidicola
@@ -34,190 +32,248 @@ canonical_examples:
   note: legume root-nodule symbiont
   reference: PMID:12620125
 causal_graphs:
-- graph_id: symbiosis_host_interaction
-  title: Symbiosis as persistent host-microbe interaction
-  scope_status: NONMECHANISTIC
-  scope_notes: This broad ecological, host-relationship, habitat, or hazard classification
-    spans multiple taxa and mechanisms; contextual protein nodes do not receive token
-    UniProt examples.
-  description: Evidence-backed causal sketch linking host-microbe interaction to persistent
-    symbiotic association along the parasite-mutualist continuum.
+- graph_id: root_fungus_persistence_and_host_phosphate_transport
+  title: How phosphate uptake by a root helps sustain a fungal association
+  scope_status: MECHANISTIC
+  scope_notes: The trait covers persistent associations with different effects on
+    the partners. This example concerns maintenance of an arbuscular mycorrhiza after
+    the fungus reaches the root. PT4 belongs to the plant. Nitrogen deprivation can
+    preserve arbuscules in its absence. The experiments leave open how nutrient transport
+    influences turnover of the fungal structures.
+  description: Fungal arbuscules deliver phosphate to plant cells. A transporter in
+    the surrounding plant membrane takes up the nutrient. In Medicago truncatula,
+    loss of this transporter can shorten arbuscule life and interrupt fungal growth
+    in the root. The outcome depends on the nitrogen supply to the plant.
   nodes:
   - node_id: symbiosis_trait
     label: symbiosis
     node_type: TRAIT
+    description: A microbial lifestyle in which the microorganism lives in sustained
+      close association with an organism of another species. The effects on the two
+      partners can differ.
     grounding: traitmech:000040
-    description: Persistent physical association with a host or partner.
-  - node_id: host_organism
-    label: host organism
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Eukaryotic or microbial partner with which the focal microbe persistently
-      interacts.
-  - node_id: symbiotic_interaction
-    label: biological process involved in symbiotic interaction
+  - node_id: arbuscular_mycorrhiza
+    label: arbuscular mycorrhizal association
     node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0044403
-    description: Persistent biological interaction between organisms living together.
-  - node_id: host_metabolites
-    label: host metabolites / exudates
-    node_type: CHEMICAL
-    description: Host-produced primary and specialized metabolites that act as chemoattractants
-      and nutrients.
-  - node_id: chemotaxis_machinery
-    label: chemotaxis machinery
-    node_type: PATHWAY
-    description: Bacterial chemosensing and chemotaxis system that senses and follows
-      host-derived gradients.
-  - node_id: host_colonization
-    label: host colonization
+    description: A fungus and a plant maintain an association in which fungal branches
+      form a surface for exchange with root cells.
+    grounding: GO:0036377
+  - node_id: intraradical_fungal_growth
+    label: continued growth of the fungus within the root
     node_type: BIOLOGICAL_PROCESS
-    description: Establishment of bacteria on or within host tissues, broadly required
-      across mutualists and pathogens.
-  - node_id: biofilm_formation
-    label: biofilm formation
-    node_type: BIOLOGICAL_PROCESS
-    description: Aggregated surface-associated bacterial community that protects from
-      host stresses and supports persistence.
-    grounding: GO:0042710
-  - node_id: o_antigen
-    label: O-antigen
-    node_type: CHEMICAL
-    description: LPS O-antigen polysaccharide that cloaks MAMPs at the cell envelope.
-  - node_id: immune_evasion
-    label: immune evasion
-    node_type: BIOLOGICAL_PROCESS
-    description: Avoidance of host innate immune detection during host association.
-  - node_id: host_cues
-    label: host-associated cues
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Host-niche signals such as iron, acidic pH, cationic peptides, divalent
-      metals, and oxygen depletion.
-  - node_id: two_component_systems
-    label: two-component systems
-    node_type: PATHWAY
-    description: Sensor-regulator signaling systems that detect host-associated cues
-      and trigger gene regulatory programs.
-  - node_id: outer_membrane_modification
-    label: outer-membrane modification
-    node_type: BIOLOGICAL_PROCESS
-    description: Remodeling of the bacterial cell envelope in response to host-associated
-      cues.
-  - node_id: adhesins
+    description: The fungus proliferates inside the host root after it has established
+      contact.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Contextual protein family or multiprotein aggregate reviewed
-      for this nonmechanistic classification; no single semantic family captures it.
-    label: adhesins
+    grounding_notes: The readout is continued intraradical growth. A generic fungal
+      growth term would also include growth outside the host.
+  - node_id: arbuscule
+    label: arbuscule
+    node_type: CELLULAR_LOCALIZATION
+    description: A branching fungal structure inside a root cortical cell. The host
+      membrane separates it from the surrounding plant cytosol.
+    grounding: GO:0085041
+  - node_id: periarbuscular_membrane
+    label: periarbuscular membrane
+    node_type: CELLULAR_LOCALIZATION
+    description: The plant membrane that surrounds the fungal branches.
+    grounding: GO:0085042
+  - node_id: pt4_permease
+    label: phosphate permease
     node_type: GENE_OR_PROTEIN
-    description: Bacterial surface adhesins binding host receptors, a prerequisite
-      for long-term colonization.
+    description: A phosphate permease in the host membrane facing the arbuscule. The
+      family also includes transporters outside symbioses.
+    gene_symbols:
+    - PT4
+    protein_examples:
+    - uniprot_id: UniProtKB:Q8GSG4
+      protein_label: Low affinity inorganic phosphate transporter 4
+      gene_symbol: PT4
+      taxon_id: NCBITaxon:3880
+      taxon_label: Medicago truncatula
+      entry_status: REVIEWED
+      proteome_id: UP000002051
+      entry_version: 117
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: The host transporter MtPT4 takes up phosphate supplied by the fungus.
+        It acts in the plant membrane facing the fungal arbuscule.
+      evidence:
+      - reference: DOI:10.1105/tpc.004861
+        snippet: phosphate transporter from M. truncatula, MtPT4
+        notes: The primary study identifies a plant protein. The reviewed entry links
+          the gene and the two nucleotide accessions in that study.
+    grounding: InterPro:IPR004738
+  - node_id: phosphate_transport_activity
+    label: phosphate transmembrane transporter activity
+    node_type: MOLECULAR_FUNCTION
+    description: Movement of phosphate across a membrane by a transport protein.
+    grounding: GO:0005315
+  - node_id: phosphate_ion_transport
+    label: phosphate ion transmembrane transport
+    node_type: BIOLOGICAL_PROCESS
+    description: The host cell takes up phosphate across the membrane that surrounds
+      the fungal branches.
+    grounding: GO:0035435
+  - node_id: phosphate_ion
+    label: phosphate ion
+    node_type: CHEMICAL
+    description: The transported inorganic nutrient. No particular protonation state
+      is assumed.
+    grounding: CHEBI:35780
+  - node_id: premature_arbuscule_degeneration
+    label: premature degeneration of arbuscules
+    node_type: BIOLOGICAL_PROCESS
+    description: The branching structures break down earlier than in the comparison
+      roots.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Timing relative to the normal arbuscule life span is the measured
+      distinction. Degeneration of one branch need not terminate the entire association.
+  - node_id: host_nitrogen_deprivation
+    label: nitrogen deprivation of the host plant
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Low nitrogen supply to the plant changes the dependence of arbuscule
+      survival on phosphate uptake.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This condition concerns nitrogen availability to the plant. It
+      does not specify one dissolved nitrogen source or measure the nitrogen content
+      of the fungus.
   edges:
-  - subject: host_organism
-    predicate: causes
-    object: symbiotic_interaction
-    description: Presence of a host or partner organism establishes the symbiotic
-      interaction.
+  - subject: pt4_permease
+    predicate: enables
+    object: phosphate_transport_activity
+    description: A transport assay identified a phosphate uptake function for the
+      plant protein.
     evidence:
-    - reference: DOI:10.1073/pnas.1218525110
-      notes: McFall-Ngai et al. document host-microbe association as a pervasive feature
-        of animal biology.
-    predicate_id: biolink:causes
-  - subject: symbiotic_interaction
+    - reference: DOI:10.1105/tpc.004861
+      snippet: MtPT4 functions as a phosphate transporter
+      notes: Complementation supported transport activity. The authors estimated a
+        relatively low affinity.
+    predicate_id: RO:0002327
+  - subject: pt4_permease
+    predicate: located in
+    object: periarbuscular_membrane
+    description: MtPT4 localizes to the region of the host membrane surrounding fungal
+      branches.
+    evidence:
+    - reference: DOI:10.1105/tpc.004861
+      snippet: MtPT4 colocalizes with the arbuscules
+      notes: The authors used immunolocalization and membrane fractionation. The reviewed
+        protein entry also assigns this host membrane.
+    predicate_id: biolink:located_in
+  - subject: pt4_permease
+    predicate: transports
+    object: phosphate_ion
+    description: The plant protein mediates the uptake of inorganic phosphate.
+    evidence:
+    - reference: DOI:10.1105/tpc.114.131144
+      snippet: required for symbiotic Pi transport
+      notes: The comparison concerns transfer of phosphate from a fungus to the plant.
+    predicate_id: METPO:2007812
+  - subject: phosphate_transport_activity
+    predicate: part of
+    object: phosphate_ion_transport
+    description: The transporter contributes to phosphate uptake from the symbiotic
+      interface.
+    evidence:
+    - reference: DOI:10.1073/pnas.0608136104
+      snippet: acquisition of P(i)
+      notes: The investigators followed phosphate supplied by the fungal partner.
+    predicate_id: biolink:part_of
+  - subject: phosphate_ion_transport
+    predicate: occurs in
+    object: periarbuscular_membrane
+    description: Phosphate crosses the plant membrane into the root cell.
+    evidence:
+    - reference: DOI:10.1105/tpc.004861
+      snippet: across a symbiotic membrane
+      notes: The paper identifies this membrane as the periarbuscular membrane.
+    predicate_id: biolink:occurs_in
+  - subject: arbuscule
+    predicate: contributes to
+    object: phosphate_ion_transport
+    description: The arbuscule supplies phosphate to the surface at which the plant
+      takes it up.
+    evidence:
+    - reference: DOI:10.1073/pnas.0608136104
+      snippet: specialized hyphae called arbuscules
+      notes: The fungus supplies the nutrient. This edge leaves the identity of its
+        export system open.
+    predicate_id: RO:0002326
+  - subject: arbuscule
+    predicate: part of
+    object: arbuscular_mycorrhiza
+    description: The branching hyphae form the fungal side of the interface.
+    evidence:
+    - reference: DOI:10.1105/tpc.114.131144
+      snippet: branched hyphae called arbuscules
+      notes: The authors locate the nutrient exchange at the interface with root cortical
+        cells.
+    predicate_id: biolink:part_of
+  - subject: periarbuscular_membrane
+    predicate: part of
+    object: arbuscular_mycorrhiza
+    description: The plant encloses the fungal branches in a specialized membrane.
+    evidence:
+    - reference: DOI:10.1073/pnas.1200407109
+      snippet: specialized host membrane that surrounds the microbes
+      notes: The authors distinguish formation of the interface from root colonization.
+    predicate_id: biolink:part_of
+  - subject: phosphate_ion_transport
+    predicate: inhibits
+    object: premature_arbuscule_degeneration
+    description: Uptake through the plant transporter helps prevent early arbuscule
+      loss under the conditions of the original study.
+    evidence:
+    - reference: DOI:10.1073/pnas.0608136104
+      snippet: premature death of the arbuscules
+      notes: This phenotype followed loss of transporter function. The molecular signal
+        connecting transport and life span remains uncertain.
+    predicate_id: RO:0002212
+  - subject: host_nitrogen_deprivation
+    predicate: inhibits
+    object: premature_arbuscule_degeneration
+    description: With little nitrogen, arbuscules can persist even when the plant
+      lacks PT4.
+    evidence:
+    - reference: DOI:10.1105/tpc.114.131144
+      snippet: suppressed when pt4 mutants are nitrogen-deprived
+      notes: In this comparison the protective effect also depended on the plant AMT2;3
+        protein. The observation does not imply a general benefit of nitrogen deprivation.
+    predicate_id: RO:0002212
+  - subject: premature_arbuscule_degeneration
+    predicate: associated with
+    object: intraradical_fungal_growth
+    description: Earlier degeneration accompanied loss of fungal proliferation in
+      the root. The comparison does not isolate the effect of degeneration on growth.
+    evidence:
+    - reference: DOI:10.1073/pnas.0608136104
+      snippet: unable to proliferate within the root
+      notes: The direction of the change in growth was negative. Both phenotypes followed
+        the same loss of PT4 function.
+    predicate_id: biolink:associated_with
+  - subject: intraradical_fungal_growth
+    predicate: contributes to
+    object: arbuscular_mycorrhiza
+    description: Continued growth within the root sustains the association as fungal
+      branches turn over.
+    evidence:
+    - reference: DOI:10.1105/tpc.114.131144
+      snippet: symbiosis is not maintained
+      notes: The early loss phenotype coincides with a failure to maintain the association.
+    predicate_id: RO:0002326
+  - subject: arbuscular_mycorrhiza
     predicate: confers
     object: symbiosis_trait
-    description: Sustained symbiotic interaction realizes the symbiotic lifestyle.
+    description: Sustained residence of the fungus in the plant root exemplifies symbiosis.
     evidence:
-    - reference: DOI:10.1038/s41579-021-00550-7
-      notes: Drew et al. frame symbioses as a parasite-mutualist continuum of persistent
-        interactions.
+    - reference: DOI:10.1093/femsle/fnz148
+      snippet: the living together of unlike organisms
+      notes: The review gives the general meaning. The plant mechanism illustrates
+        one way in which an association persists.
+    - reference: DOI:10.1073/pnas.1200407109
+      snippet: arbuscular mycorrhizal symbiosis
+      notes: The comparison identifies the association in the root.
     predicate_id: METPO:2007700
-  - subject: host_metabolites
-    predicate: sensed by
-    object: chemotaxis_machinery
-    description: Host-produced metabolites diffuse to create concentration gradients
-      sensed by bacterial chemotaxis machinery.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuac048
-      notes: Host-produced metabolites act as chemoattractants; diffusion creates
-        concentration gradients that bacteria sense and follow. Broad cross-system
-        review (Wiesmann et al. 2023).
-  - subject: chemotaxis_machinery
-    predicate: promotes
-    object: host_colonization
-    description: Chemotaxis and motility direct bacteria toward host surfaces, promoting
-      colonization across lifestyles.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuac048
-      notes: Chemotaxis and motility are broadly required across mutualists and pathogens;
-        general edge spanning pathogenic, commensal, and mutualist lifestyles.
-    predicate_id: RO:0002213
-  - subject: adhesins
-    predicate: required for
-    object: host_colonization
-    description: Binding of bacterial adhesins to host receptors is a prerequisite
-      for long-term host colonization.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12051026
-      notes: Binding of bacterial adhesins to host receptors is a prerequisite for
-        the long-term colonization of bacteria; broad colonization review (Lin et
-        al. 2024). Curated as a general adhesin node per report warning.
-  - subject: biofilm_formation
-    predicate: supports
-    object: symbiotic_interaction
-    description: Biofilm formation protects bacteria from host-secreted antimicrobials
-      and stresses, supporting persistent host association.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuac048
-      notes: After colonization, biofilm formation protects bacteria from host-secreted
-        antimicrobial peptides and other stresses, supporting persistence. Strong
-        conserved persistence edge.
-  - subject: o_antigen
-    predicate: contributes to
-    object: immune_evasion
-    description: O-antigen presence contributes to immune evasion, partly by cloaking
-      MAMPs from host recognition.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuac048
-      notes: O-antigen presence contributes to immune evasion, partly by cloaking
-        MAMPs; strong envelope-modification edge across host systems.
-    predicate_id: RO:0002326
-  - subject: immune_evasion
-    predicate: promotes
-    object: host_colonization
-    description: Evading host innate immune detection enables sustained colonization.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuac048
-      notes: Loss of O-antigen induces TLR4 activation and ROS bursts, impairing colonization;
-        conversely immune evasion supports colonization (Wiesmann et al. 2023).
-    predicate_id: RO:0002213
-  - subject: host_cues
-    predicate: sensed by
-    object: two_component_systems
-    description: Two-component systems sense host-associated cues such as iron, acidic
-      pH, cationic peptides, and oxygen depletion.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuac048
-      notes: Two-component systems sense host-associated cues (iron, acidic pH, cationic
-        peptides, divalent metals, oxygen depletion). Strong regulatory edge with
-        generic node.
-  - subject: two_component_systems
-    predicate: triggers
-    object: outer_membrane_modification
-    description: Two-component systems trigger gene regulatory programs leading to
-      outer-membrane modification and biofilm formation.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuac048
-      notes: TCSs trigger gene regulatory programs that causally lead to specialized
-        metabolism, outer-membrane modification, and biofilm formation. High-level
-        mechanistic umbrella edge.
-  - subject: two_component_systems
-    predicate: triggers
-    object: biofilm_formation
-    description: Two-component system signaling promotes biofilm formation as part
-      of host-cue-triggered programs.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuac048
-      notes: TCSs trigger gene regulatory programs that causally lead to outer-membrane
-        modification and biofilm formation.
 curation_history:
 - timestamp: '2026-06-02T00:00:00Z'
   curator: claude
@@ -285,4 +341,11 @@ curation_history:
     et al. 2013, already present on causal_graphs[0].edges[0].evidence[0]) to record-level
     evidence[0] to match definition_source (Cycle 8 Stage 5 remediation of F-C8S4-DEF-SRC-012
     in group G-C8S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-18T17:12:19Z'
+  curator: codex
+  action: LINK_ROOT_FUNGUS_PERSISTENCE_TO_HOST_PHOSPHATE_UPTAKE
+  changes: Separate the meaning of symbiosis from a benefit to either partner. Distinguish
+    the fungal arbuscule from the plant membrane that surrounds it. Show how plant
+    nitrogen status qualifies the evidence for a role of phosphate uptake in persistence.
   llm_assisted: true

@@ -303,7 +303,7 @@ window.searchData = [
  },
  {
   "discussion_id": "kgscan-a6758e26f5a6",
-  "prompt": "Two edges reach genome reduction here: confined habitat through metabolic gene loss, and the trait itself, whose description bundles drift in as `with small Ne`. The nodes that would give drift a mechanism -- transmission bottleneck, limited recombination -- connect to neither. Should they feed the drift edge, and which mechanism dominates?",
+  "prompt": "In lineages with reduced genomes, how much do transmission bottlenecks and host provision of metabolites each contribute to gene loss?",
   "kind": "CONTROVERSY",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -311,12 +311,9 @@ window.searchData = [
   "source_id": "traitmech:000045",
   "source_file": "endosymbiosis.yaml",
   "attaches_to": [
-   "causal_graphs#reductive_genome_evolution",
-   "causal_graphs#transmission_bottleneck",
-   "causal_graphs#limited_recombination",
-   "causal_graphs#metabolic_gene_loss"
+   "causal_graphs#endosymbiosis_trait"
   ],
-  "rationale": "The record asserts both mechanisms but at different resolutions, which is what makes them impossible to weigh. Drift arrives bundled into a trait-level edge as a parenthetical -- `with small Ne` inside a description -- while selection is spelled out as a two-step path through metabolic_gene_loss. transmission_bottleneck and limited_recombination attach to each other and to nothing else, so the drift claim has no mechanism under it, and host_symbiont_aa_complementarity -> nutritional_compensation is likewise its own disconnected pair, so compensation is not wired into reduction either. The two predict opposite loss spectra -- drift removes genes roughly regardless of function, compensation removes exactly the genes whose products the host supplies -- so until they are stated at the same resolution the graph cannot say what a newly sequenced symbiont will have lost, which is most of what a reduction model is for.",
+  "rationale": "Residence within a host is observable even when its evolutionary consequences remain unknown. Comparative evidence would be needed to separate drift during transmission from changes in selection on metabolic functions. The cellular examples in this graph cannot decide their relative contributions.",
   "num_experiments": 1,
   "num_evidence": 0,
   "evidence_refs": [],

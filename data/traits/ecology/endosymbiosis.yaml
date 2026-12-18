@@ -1,9 +1,8 @@
 identifier: traitmech:000045
 label: endosymbiosis
-definition: A symbiosis in which the microorganism lives inside the cells or tissues
-  of its host. Obligate intracellular endosymbionts (e.g. of insects) frequently undergo
-  extreme genome reduction.
-definition_source: DOI:10.1038/nrmicro2670
+definition: A symbiosis in which a microorganism lives within the cells or tissues
+  of its host.
+definition_source: DOI:10.1073/pnas.1200407109
 trait_category: ECOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,17 +13,17 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: DOI:10.1038/nrmicro2670
 evidence:
-- reference: DOI:10.1038/nrmicro2670
-  snippet: Since 2006, numerous cases of bacterial symbionts with extraordinarily
-    small genomes have been reported. These organisms represent independent lineages
-    from diverse bacterial groups. They have diminutive gene sets that rival some
-    mitochondria and chloroplasts in terms of gene numbers and lack genes that are
-    considered to be essential in other bacteria.
-  notes: McCutcheon & Moran, "Extreme genome reduction in symbiotic bacteria", characterize
-    intracellular endosymbionts and their diminished genomes.
-- reference: DOI:10.1038/nrmicro.2017.171
-  notes: Poole et al. describe rhizobia as plant-cell endosymbionts within root nodules,
-    an example of the endosymbiotic lifestyle.
+- reference: DOI:10.1073/pnas.1200407109
+  snippet: in an intracellular manner
+  notes: The study of two root associations describes membrane compartments within
+    host cells. The graph illustrates this intracellular form of the broader trait.
+- reference: DOI:10.1099/mic.0.001127
+  snippet: obligate endosymbiont of aphids
+  notes: Buchnera aphidicola illustrates long-term residence in an animal host.
+- reference: DOI:10.1099/mic.0.001127
+  snippet: genomes are highly reduced
+  notes: Genome reduction occurs in the aphid example. It is an evolutionary outcome
+    in some lineages and does not define the location of the symbiont.
 canonical_examples:
 - taxon_id: NCBITaxon:9
   taxon_label: Buchnera aphidicola
@@ -32,132 +31,271 @@ canonical_examples:
     transmitted).
   reference: https://www.microbiologyresearch.org/content/journal/micro/10.1099/mic.0.001127
 causal_graphs:
-- graph_id: endosymbiosis_intracellular_genome_reduction
-  title: Intracellular endosymbiosis drives extreme genome reduction
-  scope_status: NONMECHANISTIC
-  scope_notes: This broad ecological, host-relationship, habitat, or hazard classification
-    spans multiple taxa and mechanisms; contextual protein nodes do not receive token
-    UniProt examples.
-  description: Evidence-backed causal sketch linking intracellular host localization
-    to long-term genome reduction in obligate endosymbionts.
+- graph_id: intracellular_residence_in_nodule_cells_and_ciliates
+  title: How bacteria and algae live inside host cells
+  scope_status: MECHANISTIC
+  scope_notes: The two examples explain different aspects of intracellular residence.
+    The Medicago proteins belong to the host. Chlorella clone A1 illustrates turnover
+    and NC64A provides an independent observation of persistence. The graph makes
+    no general claim about genome loss, inheritance, dependence or benefits to either
+    partner.
+  description: In a legume nodule, plant membrane encloses released rhizobia and the
+    host secretory machinery supports bacterial development. In a ciliate, an algal
+    population can persist while some cells divide and others are digested.
   nodes:
   - node_id: endosymbiosis_trait
     label: endosymbiosis
     node_type: TRAIT
+    description: A symbiosis in which a microorganism lives within the cells or tissues
+      of its host.
     grounding: traitmech:000045
-    description: Symbiosis with intracellular or intra-tissue localization.
+  - node_id: symbiosis_trait
+    label: symbiosis
+    node_type: TRAIT
+    description: The microbial partner lives in sustained close association with an
+      organism of another species.
+    grounding: traitmech:000040
   - node_id: intracellular_localization
-    label: intracellular host localization
-    node_type: CELLULAR_LOCALIZATION
-    description: Persistent residence inside host cells or tissues.
-  - node_id: reductive_genome_evolution
-    label: reductive genome evolution
-    node_type: BIOLOGICAL_PROCESS
-    description: Long-term loss of genomic content under relaxed selection and small
-      effective population sizes.
-    grounding: METPO:1007721
-  - node_id: confined_intracellular_habitat
-    label: confined intracellular habitat
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Spatially restricted, host-cell-confined niche occupied by endosymbionts.
-  - node_id: metabolic_gene_loss
-    label: metabolic gene loss
-    node_type: BIOLOGICAL_PROCESS
-    description: Loss of metabolic genes under relaxed selection in confined intracellular
-      life.
-  - node_id: transmission_bottleneck
-    label: transmission bottleneck
-    node_type: BIOLOGICAL_PROCESS
-    description: Few founding cells transmitted between host generations, reducing
-      effective population size.
-  - node_id: limited_recombination
-    label: limited recombination
-    node_type: BIOLOGICAL_PROCESS
-    description: Reduced genetic recombination resulting from colonies originating
-      from few ancestors.
-  - node_id: host_symbiont_aa_complementarity
-    label: host-symbiont amino-acid pathway complementarity
-    node_type: BIOLOGICAL_PROCESS
-    description: Complementarity in amino-acid metabolic pathways shared between host
-      and endosymbiont.
-  - node_id: nutritional_compensation
-    label: nutritional compensation
-    node_type: BIOLOGICAL_PROCESS
-    description: Provision of biosynthetic capacity (amino acids/cofactors) compensating
-      host nutritional needs.
-  - node_id: intracellular_dependence
-    label: dependence on the intracellular environment
+    label: sustained residence inside a host cell
     node_type: STATE
-    description: Obligate reliance of the reduced-genome symbiont on the host intracellular
-      environment.
+    description: A host cell contains a resident microbial population. A host membrane
+      can separate the microbes from the cytosol.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Location inside a cell and persistence both matter. A generic
+      intracellular location would also include a recently ingested particle.
+  - node_id: host_vesicle_transport
+    label: vesicle-mediated transport
+    node_type: BIOLOGICAL_PROCESS
+    description: Host vesicle traffic contributes to formation of a membrane interface
+      in root nodules.
+    grounding: GO:0016192
+  - node_id: rhizobial_enclosure
+    label: enclosure of rhizobia by the host membrane
+    node_type: BIOLOGICAL_PROCESS
+    description: In developing Medicago nodules, plant membrane encloses bacteria
+      released from an infection thread.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The transition from a thread to individually enclosed bacteria
+      is narrower than entry into a host. GO:0044409 also covers entry into tissues
+      without formation of this compartment.
+  - node_id: nodule_symbiosome
+    label: symbiosome
+    node_type: CELLULAR_LOCALIZATION
+    description: The compartment comprises an intracellular symbiont and the outer
+      membrane supplied by the host.
+    grounding: GO:0043659
+  - node_id: dnf1_signal_peptidase_subunit
+    label: signal peptidase complex subunit 3
+    node_type: GENE_OR_PROTEIN
+    description: A host subunit of the signal peptidase complex. The plant gene in
+      this example is DNF1.
+    gene_symbols:
+    - DNF1
+    protein_examples:
+    - uniprot_id: UniProtKB:G7IWJ5
+      protein_label: Signal peptidase complex subunit 3
+      taxon_id: NCBITaxon:3880
+      taxon_label: Medicago truncatula
+      entry_status: UNREVIEWED
+      proteome_id: UP000002051
+      entry_version: 62
+      sequence_version: 1
+      retrieved_on: '2026-12-17'
+      role: The plant DNF1 protein is a subunit of the signal peptidase complex. The
+        developmental comparison concerns rhizobia inside root nodule cells.
+      evidence:
+      - reference: DOI:10.1126/science.1184096
+        snippet: DNF1 gene as encoding a subunit
+        notes: The developmental study identifies a component of the host complex.
+          It does not assign the entire reaction to this subunit.
+      - reference: DOI:10.1038/srep46264
+        snippet: Medtr3g027890 (dnf1)
+        notes: The locus connects the published gene name to MTR_3g027890 in the Medicago
+          truncatula proteome. The sequence record is unreviewed.
+    grounding: InterPro:IPR007653
+  - node_id: plant_signal_peptidase_complex
+    label: signal peptidase complex
+    node_type: GENE_OR_PROTEIN
+    description: An endoplasmic reticulum complex that cleaves signal sequences from
+      protein precursors.
+    grounding: GO:0005787
+  - node_id: bacteroid_development
+    label: development of symbiont in host
+    node_type: BIOLOGICAL_PROCESS
+    description: In this nodule, a bacterial symbiont differentiates into a bacteroid
+      after release into a plant cell.
+    grounding: GO:0044114
+  - node_id: perialgal_vacuole
+    label: perialgal vacuole in a ciliate
+    node_type: CELLULAR_LOCALIZATION
+    description: A membrane of Paramecium bursaria encloses a resident Chlorella cell.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation identifies a host membrane around an alga. GO:0020003
+      additionally specifies a membrane derived from both partners.
+  - node_id: division_of_resident_algae
+    label: proliferation of algae inside a ciliate
+    node_type: BIOLOGICAL_PROCESS
+    description: Division within the host adds new cells to the resident algal population.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This observation specifies algal proliferation within a particular
+      host compartment, independently of division of the ciliate.
+  - node_id: host_digestion_of_algae
+    label: digestion of resident algae by the ciliate
+    node_type: BIOLOGICAL_PROCESS
+    description: The host digests a fraction of its intracellular algae.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The host is unicellular. GO:0007586 describes digestion by multicellular
+      organisms. Here the material consumed consists of resident symbionts.
+  - node_id: maintenance_of_resident_algae
+    label: maintenance of algal numbers per host
+    node_type: STATE
+    description: Algal division and losses can balance as the resident population
+      turns over.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is the net change in abundance per ciliate. A stable count
+      allows turnover of individual cells.
   edges:
+  - subject: endosymbiosis_trait
+    predicate: is a
+    object: symbiosis_trait
+    description: Endosymbiosis specifies where a partner lives within a symbiotic
+      association.
+    evidence:
+    - reference: DOI:10.1093/femsle/fnz148
+      snippet: the living together of unlike organisms
+      notes: The broader term describes the association.
+    - reference: DOI:10.1073/pnas.1200407109
+      snippet: Endosymbiotic interactions
+      notes: The root study describes microbes living in membrane compartments.
+    predicate_id: rdfs:subClassOf
+  - subject: host_vesicle_transport
+    predicate: contributes to
+    object: rhizobial_enclosure
+    description: A host exocytotic pathway helps establish the membrane interface.
+      Microbes can colonize roots without completing this step.
+    evidence:
+    - reference: DOI:10.1073/pnas.1200407109
+      snippet: MtVAMP721d/e-regulated exocytotic pathway
+      notes: The two plant proteins were assessed together. The compartment phenotype
+        was observed in a subset of nodules.
+    predicate_id: RO:0002326
+  - subject: rhizobial_enclosure
+    predicate: has output
+    object: nodule_symbiosome
+    description: Individual bacteria become enclosed as they leave infection threads
+      in the developing nodule.
+    evidence:
+    - reference: DOI:10.1073/pnas.1200407109
+      snippet: surrounded by a host membrane
+      notes: The membrane surrounds bacteria within a plant cell.
+    - reference: DOI:10.1126/science.1184096
+      snippet: compartment termed a symbiosome
+      notes: The developmental study specifies the host origin of the compartment.
+    predicate_id: RO:0002234
+  - subject: dnf1_signal_peptidase_subunit
+    predicate: part of
+    object: plant_signal_peptidase_complex
+    description: DNF1 forms one part of a plant complex involved in protein secretion.
+    evidence:
+    - reference: DOI:10.1038/srep46264
+      snippet: core unit of this complex
+      notes: The authors identify the complex and give the DNF1 locus in the same
+        paragraph.
+    - reference: DOI:10.1126/science.1184096
+      snippet: a signal peptidase complex
+      notes: The primary study identifies the plant protein class.
+    predicate_id: biolink:part_of
+  - subject: plant_signal_peptidase_complex
+    predicate: contributes to
+    object: bacteroid_development
+    description: The DNF1 comparison implicates the plant secretory machinery in bacterial
+      differentiation. The comparison leaves the relevant cargo open.
+    evidence:
+    - reference: DOI:10.1126/science.1184096
+      snippet: bacteroid and symbiosome development are blocked
+      notes: The phenotype concerns development. It does not show that DNF1 controls
+        the first contact between partners.
+    predicate_id: RO:0002326
+  - subject: bacteroid_development
+    predicate: occurs in
+    object: nodule_symbiosome
+    description: Released bacteria develop within a membrane compartment of the plant
+      cell.
+    evidence:
+    - reference: DOI:10.1139/m81-006
+      snippet: nodule cells containing tightly packed bacteroids
+      notes: Microscopy in alfalfa locates mature bacteroids in nodule cells.
+    - reference: DOI:10.1073/pnas.1200407109
+      snippet: symbiosomes divide and differentiate
+      notes: The Medicago study distinguishes symbiosome formation from later differentiation.
+    predicate_id: biolink:occurs_in
+  - subject: nodule_symbiosome
+    predicate: contributes to
+    object: intracellular_localization
+    description: The plant compartment accommodates an intracellular population of
+      bacterial symbionts.
+    evidence:
+    - reference: DOI:10.1073/pnas.1200407109
+      snippet: despite their intracellular nature
+      notes: Enclosure by host membrane is compatible with residence inside the cell.
+        The bacteria need not enter the cytosol.
+    predicate_id: RO:0002326
+  - subject: division_of_resident_algae
+    predicate: occurs in
+    object: perialgal_vacuole
+    description: The resident algae proliferate inside the ciliate. Individual algal
+      cells occupy membrane compartments.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adz0004
+      snippet: perialgal vacuolar membrane
+      notes: The location describes resident algae. The study also observed their
+        division inside hosts.
+    predicate_id: biolink:occurs_in
+  - subject: division_of_resident_algae
+    predicate: contributes to
+    object: maintenance_of_resident_algae
+    description: New algal cells can replace cells lost to digestion.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adz0004
+      snippet: continue to proliferate in the light
+      notes: The authors followed Chlorella in illuminated ciliates without prey.
+    predicate_id: RO:0002326
+  - subject: host_digestion_of_algae
+    predicate: associated with
+    object: maintenance_of_resident_algae
+    description: Algal numbers per host can remain stable while the ciliate consumes
+      some of the algae.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adz0004
+      snippet: is consumed by the host
+      notes: The authors infer that the number digested was approximately the number
+        added by proliferation.
+    predicate_id: biolink:associated_with
+  - subject: maintenance_of_resident_algae
+    predicate: contributes to
+    object: intracellular_localization
+    description: The population can persist inside a host even as individuals turn
+      over.
+    evidence:
+    - reference: DOI:10.1126/sciadv.adz0004
+      snippet: maintaining their number per host cell
+      notes: These observations concern Chlorella variabilis clone A1 in Paramecium
+        bursaria NIES-2891.
+    predicate_id: RO:0002326
   - subject: intracellular_localization
     predicate: confers
     object: endosymbiosis_trait
-    description: Sustained residence inside host cells defines endosymbiosis.
+    description: Sustained intracellular residence is one form of endosymbiosis.
     evidence:
-    - reference: DOI:10.1038/nrmicro.2017.171
-      notes: Poole et al. describe rhizobia as plant-cell endosymbionts within root
-        nodules.
+    - reference: DOI:10.1007/s00709-016-1073-9
+      snippet: for more than 1 year
+      notes: An independent study recovered C. variabilis NC64A from P. bursaria after
+        this period. The observation concerns persistence of the population.
+    - reference: DOI:10.1007/s00709-016-1073-9
+      snippet: is an endosymbiont
+      notes: The NC64A study identifies the alga and ciliate. It does not test the
+        membrane mechanism studied in legumes.
     predicate_id: METPO:2007700
-  - subject: endosymbiosis_trait
-    predicate: causes
-    object: reductive_genome_evolution
-    description: Long-term intracellular life with small Ne drives extreme genome
-      reduction in obligate endosymbionts.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2670
-      notes: McCutcheon & Moran review extreme genome reduction in obligate symbiotic
-        bacteria.
-    predicate_id: biolink:causes
-  - subject: confined_intracellular_habitat
-    predicate: drives
-    object: metabolic_gene_loss
-    description: Selective pressures in confined intracellular habitats drive metabolic
-      gene loss and genome shrinkage.
-    evidence:
-    - reference: DOI:10.1093/ismejo/wrae117
-      notes: 'Song 2024: selective pressures in confined habitats drive metabolic
-        gene loss and genome shrinkage (free-living 2-10 Mb vs obligate endosymbionts
-        often <1.5 Mb).'
-  - subject: metabolic_gene_loss
-    predicate: contributes to
-    object: reductive_genome_evolution
-    description: Metabolic gene loss in confined intracellular life feeds long-term
-      reductive genome evolution.
-    evidence:
-    - reference: DOI:10.1093/ismejo/wrae117
-      notes: 'Song 2024: confined-habitat metabolic gene loss underlies genome shrinkage
-        characteristic of obligate endosymbionts.'
-    predicate_id: RO:0002326
-  - subject: transmission_bottleneck
-    predicate: associated with
-    object: limited_recombination
-    description: Colonies originate from few ancestors, producing limited recombination
-      in obligate endosymbionts.
-    evidence:
-    - reference: DOI:10.1093/ismejo/wrae117
-      notes: 'Song 2024: colonies originate from few ancestors, limited recombination.'
-    predicate_id: biolink:associated_with
-  - subject: host_symbiont_aa_complementarity
-    predicate: supports
-    object: nutritional_compensation
-    description: Complementarity in amino-acid metabolic pathways between host and
-      symbiont supports nutritional compensation.
-    evidence:
-    - reference: DOI:10.1093/ismejo/wrae052
-      notes: 'Bai 2024: a comprehensive analysis demonstrated complementarity in amino
-        acid metabolic pathways between host and symbiont, supporting nutritional
-        compensation.'
-  - subject: reductive_genome_evolution
-    predicate: leads to
-    object: intracellular_dependence
-    description: Severe genome reduction leads to obligate dependence on the host
-      intracellular environment.
-    evidence:
-    - reference: DOI:10.3390/ijms25084228
-      notes: 'Silva 2024: has undergone severe genome reduction leading to dependence
-        on the intracellular environment.'
 curation_history:
 - timestamp: '2026-06-02T00:00:00Z'
   curator: claude
@@ -222,32 +360,26 @@ curation_history:
     evidence[0] to match definition_source (Cycle 8 Stage 5 remediation of F-C8S4-DEF-SRC-003
     in group G-C8S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
   llm_assisted: true
+- timestamp: '2026-12-18T17:12:20Z'
+  curator: codex
+  action: DISTINGUISH_INTRACELLULAR_RESIDENCE_FROM_GENOME_REDUCTION
+  changes: Trace membrane enclosure and development of rhizobia in nodules and the
+    balance of algal division and digestion in a ciliate. Identify the plant DNF1
+    subunit by locus. Keep the question of genome reduction open and attach it to
+    the trait. Clarify what each outcome of the existing comparison would mean.
+  llm_assisted: true
 discussions:
 - discussion_id: kgscan-a6758e26f5a6
-  prompt: 'Two edges reach genome reduction here: confined habitat through metabolic
-    gene loss, and the trait itself, whose description bundles drift in as `with small
-    Ne`. The nodes that would give drift a mechanism -- transmission bottleneck, limited
-    recombination -- connect to neither. Should they feed the drift edge, and which
-    mechanism dominates?'
+  prompt: In lineages with reduced genomes, how much do transmission bottlenecks and
+    host provision of metabolites each contribute to gene loss?
   kind: CONTROVERSY
   status: OPEN
-  rationale: The record asserts both mechanisms but at different resolutions, which
-    is what makes them impossible to weigh. Drift arrives bundled into a trait-level
-    edge as a parenthetical -- `with small Ne` inside a description -- while selection
-    is spelled out as a two-step path through metabolic_gene_loss. transmission_bottleneck
-    and limited_recombination attach to each other and to nothing else, so the drift
-    claim has no mechanism under it, and host_symbiont_aa_complementarity -> nutritional_compensation
-    is likewise its own disconnected pair, so compensation is not wired into reduction
-    either. The two predict opposite loss spectra -- drift removes genes roughly regardless
-    of function, compensation removes exactly the genes whose products the host supplies
-    -- so until they are stated at the same resolution the graph cannot say what a
-    newly sequenced symbiont will have lost, which is most of what a reduction model
-    is for.
+  rationale: Residence within a host is observable even when its evolutionary consequences
+    remain unknown. Comparative evidence would be needed to separate drift during
+    transmission from changes in selection on metabolic functions. The cellular examples
+    in this graph cannot decide their relative contributions.
   attaches_to:
-  - causal_graphs#reductive_genome_evolution
-  - causal_graphs#transmission_bottleneck
-  - causal_graphs#limited_recombination
-  - causal_graphs#metabolic_gene_loss
+  - causal_graphs#endosymbiosis_trait
   posed_by: claude
   notes: 'Scan provenance (#409). The kg-microbe-kgscan pass raised this discussion
     with the prompt ''Knowledge gap for endosymbiosis: Growth anomalies (GAs) are
@@ -269,7 +401,10 @@ discussions:
     with other cellular compartments, and highlights key unanswered questions in these
     areas.''; PMID:41764142 ''Detritivorous E. murphyi larvae can increase soil nitrogen
     levels by up to five times compared with similar uncolonized substrates, although
-    the mechanisms involved remain unknown.''.'
+    the mechanisms involved remain unknown.''. The original question concerned an
+    earlier graph that linked intracellular residence directly to genome reduction.
+    The question remains open. Its former anchors were reductive_genome_evolution,
+    transmission_bottleneck, limited_recombination and metabolic_gene_loss.'
   proposed_experiments:
   - experiment_id: x-endosymbiont-drift-vs-selection
     name: Comparative loss spectra across symbionts of differing bottleneck severity
@@ -285,9 +420,10 @@ discussions:
     - pseudogene load as a marker of ongoing reduction
     decision_criterion: whether genome size still tracks bottleneck severity once
       host complementation of the lost functions is controlled for
-    would_support: reduction tracks bottleneck severity independently of complementation
-      -- the bottleneck pair belongs under the trait-level drift edge, as its mechanism
-    would_refute: loss is enriched for host-complemented functions with no residual
-      bottleneck effect -- selection dominates, and the dangling pair is context rather
-      than cause
+    would_support: An association between bottleneck severity and gene loss after
+      accounting for host provision of metabolites would support a contribution from
+      drift.
+    would_refute: Losses concentrated in functions supplied by the host, with no residual
+      association with bottleneck severity, would weigh against a separate effect
+      of drift in this comparison.
   posed_date: '2026-08-17'

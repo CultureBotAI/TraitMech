@@ -1,8 +1,8 @@
 identifier: traitmech:000041
 label: mutualism
-definition: A symbiosis in which both the microorganism and its host or partner benefit
-  from the association, often through exchange of nutrients or services.
-definition_source: DOI:10.1073/pnas.1218525110
+definition: A symbiosis in which each partner gains a fitness benefit from the association
+  under the conditions considered.
+definition_source: DOI:10.1093/femsle/fnz148
 trait_category: ECOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,16 +13,14 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: DOI:10.1073/pnas.1218525110
 evidence:
-- reference: DOI:10.1073/pnas.1218525110
-  snippet: This review examines how a growing knowledge of the vast range of animal-bacterial
-    interactions, whether in shared ecosystems or intimate symbioses, is fundamentally
-    altering our understanding of animal biology.
-  notes: McFall-Ngai et al. document widespread mutually beneficial host-microbe associations
-    across animals.
-- reference: DOI:10.1126/science.1104816
-  notes: Bäckhed et al., "Host-bacterial mutualism in the human intestine", supports
-    reciprocal benefit (nutrient harvest for the host, habitat for the microbes) as
-    the defining feature of mutualism.
+- reference: DOI:10.1093/femsle/fnz148
+  snippet: mutualism (+/+ fitness interactions)
+  notes: The sign of the effect on each partner distinguishes mutualism from other
+    symbioses.
+- reference: DOI:10.1016/j.cub.2019.07.074
+  snippet: both host ciliate and the endosymbiotic algae gain fitness benefits
+  notes: The microcosm study measured both sides of a Paramecium–Chlorella association
+    in the presence of another alga.
 canonical_examples:
 - taxon_id: NCBITaxon:382
   taxon_label: Sinorhizobium meliloti
@@ -33,130 +31,254 @@ canonical_examples:
   note: squid light-organ mutualist
   reference: PMID:10941780
 causal_graphs:
-- graph_id: mutualism_reciprocal_benefit
-  title: Mutualism delivers reciprocal benefit to host and microbe
-  scope_status: NONMECHANISTIC
-  scope_notes: This broad ecological, host-relationship, habitat, or hazard classification
-    spans multiple taxa and mechanisms; contextual protein nodes do not receive token
-    UniProt examples.
-  description: Evidence-backed causal sketch linking nutrient/service exchange to
-    reciprocal-benefit symbiosis.
+- graph_id: mutualism_plant_growth_and_rhizobial_reproduction
+  title: Who benefits when rhizobia fix nitrogen for alfalfa?
+  scope_status: MECHANISTIC
+  scope_notes: The plant dry mass comparison used Sinorhizobium meliloti Rm1021. The
+    viable cell comparison used MP6 and tested the consequence of fixation within
+    nodules. These studies measure different components of fitness and use different
+    controls. They support a mutualistic interpretation of effective alfalfa symbiosis.
+    They cannot establish a net gain for every strain, host or individual bacterium.
+  description: The plant supplies carbon to bacteroids and uses their fixed nitrogen.
+    The differentiated bacteroids have little reproductive potential. Their undifferentiated
+    relatives can benefit when the nodule fixes nitrogen.
   nodes:
   - node_id: mutualism_trait
     label: mutualism
     node_type: TRAIT
+    description: A symbiosis in which each partner gains a fitness benefit from the
+      association under the conditions considered.
     grounding: traitmech:000041
-    description: Symbiosis with positive fitness effects for both partners.
-  - node_id: nutrient_exchange
-    label: nutrient and service exchange
+  - node_id: symbiosis_trait
+    label: symbiosis
+    node_type: TRAIT
+    description: The microbial partner lives in sustained close association with an
+      organism of another species.
+    grounding: traitmech:000040
+  - node_id: nifh_fe_protein
+    label: NifH (Fe protein)
+    node_type: GENE_OR_PROTEIN
+    description: The iron protein of nitrogenase functions with the catalytic component
+      during nitrogen fixation.
+    gene_symbols:
+    - nifH
+    protein_examples:
+    - uniprot_id: UniProtKB:P00460
+      protein_label: Nitrogenase iron protein
+      gene_symbol: nifH
+      taxon_id: NCBITaxon:266834
+      taxon_label: Rhizobium meliloti (strain 1021)
+      entry_status: REVIEWED
+      proteome_id: UP000001976
+      entry_version: 160
+      sequence_version: 2
+      retrieved_on: '2026-12-17'
+      role: NifH provides the iron protein of nitrogenase in strain 1021. It supports
+        the fixation step. The protein alone cannot determine the benefit to either
+        partner.
+      evidence:
+      - reference: DOI:10.1094/MPMI-06-25-0074-R
+        snippet: nifH gene that encodes nitrogenase iron protein
+        notes: The paper identifies the component in the 1021 strain background. The
+          comparison of viable bacterial counts used MP6.
+    grounding: InterPro:IPR005977
+  - node_id: plant_carbon_supply
+    label: supply of photosynthetic carbon to rhizobia
     node_type: BIOLOGICAL_PROCESS
-    description: Bidirectional transfer of metabolites or functions between host and
-      microbe.
-  - node_id: reciprocal_benefit
-    label: reciprocal fitness benefit
-    node_type: QUALITY
-    description: Positive net fitness change for both host and microbe.
-  - node_id: host_control_mechanisms
-    label: host control mechanisms
+    description: The plant supplies carbon compounds to bacteria in its root nodules.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This process specifies the partners and the direction of transfer.
+      It includes a mixture of compounds, so a term for transport of one substrate
+      would be too narrow.
+  - node_id: nitrogen_fixation
+    label: nitrogen fixation
     node_type: BIOLOGICAL_PROCESS
-    description: Host-imposed controls (immunity, barrier function, homeostasis, transit)
-      that shape symbionts.
-  - node_id: host_beneficial_microbial_traits
-    label: microbial traits beneficial to host
-    node_type: QUALITY
-    description: Microbial traits selected because they benefit the host.
-  - node_id: cross_feeding_architecture
-    label: co-auxotrophy / cross-feeding architecture
-    node_type: BIOLOGICAL_PROCESS
-    description: Reciprocal metabolite dependence where each member supplies a nutrient
-      another cannot make.
-  - node_id: obligate_mutualism_syntrophy
-    label: obligate mutualism (syntrophy)
-    node_type: STATE
-    description: Mutualism in which partners are metabolically dependent on one another.
-  - node_id: micronutrient_exchange
-    label: vitamin/N-source/micronutrient exchange
-    node_type: BIOLOGICAL_PROCESS
-    description: Provision of metabolites such as N-sources, vitamins, and micronutrients
-      between partners.
-  - node_id: metabolite_secretion_profile
-    label: metabolite secretion profile
+    description: Bacteroids reduce atmospheric nitrogen to a biologically available
+      form.
+    grounding: GO:0009399
+  - node_id: ammonia
+    label: ammonia
     node_type: CHEMICAL
-    description: The set of metabolites secreted by an interacting partner.
-  - node_id: interaction_outcome_state
-    label: mutualism vs antagonism outcome
+    description: An early product of nitrogen fixation in alfalfa bacteroids. The
+      form that crosses each membrane is left open.
+    grounding: CHEBI:16134
+  - node_id: alfalfa_nitrogen_assimilation
+    label: assimilation of fixed nitrogen by alfalfa
+    node_type: BIOLOGICAL_PROCESS
+    description: The plant incorporates nitrogen from the bacteroids into organic
+      compounds including asparagine.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The source of the nitrogen and the receiving partner are both
+      part of the process. A generic nitrogen assimilation term omits that transfer.
+  - node_id: plant_growth_benefit
+    label: greater dry mass of the host plant
+    node_type: QUALITY
+    description: The host growth comparison uses plant dry mass with effective rhizobia
+      and without rhizobia.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is a difference between two host groups. It measures vegetative
+      growth and leaves reproductive output unmeasured.
+  - node_id: reproductive_clonemates
+    label: reproductive relatives of bacteroids in the nodule
     node_type: STATE
-    description: Context-dependent interaction state ranging from mutualistic to antagonistic.
+    description: Undifferentiated rhizobia coexist with terminally differentiated
+      nitrogen fixers of the same clone.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A bacterial cell type term would omit the clonal relationship
+      and the difference in reproductive state within one nodule.
+  - node_id: rhizobial_reproductive_benefit
+    label: more viable rhizobia per fixing nodule
+    node_type: QUALITY
+    description: The bacterial outcome is the number of viable cells associated with
+      a nodule that fixes nitrogen compared with one prevented from fixing it.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This comparison concerns the number of reproductive cells per
+      nodule. It distinguishes the bacterial lineage from the individual bacteroid.
+  - node_id: reciprocal_benefit
+    label: benefit to both partners
+    node_type: STATE
+    description: A positive outcome for each partner in the ecological context under
+      consideration.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison requires separate evidence for two beneficiaries.
+      Neither exchange of a nutrient nor an increase in one population alone establishes
+      this outcome.
   edges:
-  - subject: nutrient_exchange
-    predicate: causes
-    object: reciprocal_benefit
-    description: Exchange of nutrients or services yields positive fitness for both
-      partners.
+  - subject: mutualism_trait
+    predicate: is a
+    object: symbiosis_trait
+    description: Mutualism is one possible outcome of living in close association.
     evidence:
-    - reference: DOI:10.1126/science.1104816
-      notes: Bäckhed et al. document reciprocal nutrient-harvest benefits in the gut-microbiota
-        mutualism.
-    predicate_id: biolink:causes
+    - reference: DOI:10.1093/femsle/fnz148
+      snippet: including both parasitism (+/– fitness interactions) and mutualism
+      notes: The review uses symbiosis broadly. TraitMech gives the two lifestyles
+        separate identifiers.
+    predicate_id: rdfs:subClassOf
+  - subject: nifh_fe_protein
+    predicate: participates in
+    object: nitrogen_fixation
+    description: The iron protein forms part of the nitrogenase machinery in the bacterial
+      partner.
+    evidence:
+    - reference: DOI:10.1128/jb.156.3.1025-1034.1983
+      snippet: nitrogenase operon (nifHDK genes)
+      notes: The study identified nitrogenase polypeptides in alfalfa nodules.
+    - reference: DOI:10.1094/MPMI-06-25-0074-R
+      snippet: cannot fix N_{2} due to a null mutation
+      notes: The strain comparison identifies loss of nifH function as the cause of
+        the fixation defect.
+    predicate_id: biolink:participates_in
+  - subject: plant_carbon_supply
+    predicate: contributes to
+    object: nitrogen_fixation
+    description: Rhizobia use plant carbon to support the reduction of dinitrogen.
+    evidence:
+    - reference: DOI:10.1073/pnas.0808048105
+      snippet: provide carbon compounds
+      notes: The host supplies photosynthetic carbon.
+    - reference: DOI:10.1098/rspb.2010.2193
+      snippet: plant carbon that fuels nitrogen (N2) fixation
+      notes: The energy investment comes from the plant.
+    predicate_id: RO:0002326
+  - subject: nitrogen_fixation
+    predicate: has output
+    object: ammonia
+    description: Newly fixed nitrogen first appears prominently in the bacteroid ammonia
+      pool.
+    evidence:
+    - reference: DOI:10.1104/pp.80.4.1002
+      snippet: greatest flow of (15)N was to NH(3)
+      notes: The investigators followed nitrogen from labeled dinitrogen into bacteroid
+        metabolites.
+    predicate_id: RO:0002234
+  - subject: ammonia
+    predicate: contributes to
+    object: alfalfa_nitrogen_assimilation
+    description: The host assimilates nitrogen released by the bacterial partner.
+    evidence:
+    - reference: DOI:10.1073/pnas.0808048105
+      snippet: release this ammonia to the plant
+      notes: The study describes transfer to the host.
+    - reference: DOI:10.1104/pp.80.4.1002
+      snippet: more (15)N was incorporated into Asn
+      notes: Label accumulated in asparagine in the plant cytosol.
+    predicate_id: RO:0002326
+  - subject: alfalfa_nitrogen_assimilation
+    predicate: contributes to
+    object: plant_growth_benefit
+    description: An effective association can support plant growth. Fixation without
+      effective use of the nitrogen gave much less growth.
+    evidence:
+    - reference: DOI:10.1073/pnas.0808048105
+      snippet: Plant dry mass, mg
+      notes: Table 1 reports 12.1 mg for plants with Rm1021 and 4.3 mg for the comparison
+        without rhizobia. These are group means.
+    - reference: DOI:10.1073/pnas.0808048105
+      snippet: not effective (Eff(-))
+      notes: The ineffective comparison shows why fixation alone cannot establish
+        benefit.
+    predicate_id: RO:0002326
+  - subject: reproductive_clonemates
+    predicate: contributes to
+    object: rhizobial_reproductive_benefit
+    description: Undifferentiated bacteria account for the reproductive fraction of
+      the nodule population.
+    evidence:
+    - reference: DOI:10.1094/MPMI-06-25-0074-R
+      snippet: capable of resuming free-living growth
+      notes: The differentiated bacteroids themselves have little or no reproductive
+        future.
+    - reference: DOI:10.1098/rspb.2010.2193
+      snippet: undifferentiated and reproductive
+      notes: The authors distinguish reproductive relatives from fixing bacteroids.
+    predicate_id: RO:0002326
+  - subject: nitrogen_fixation
+    predicate: contributes to
+    object: rhizobial_reproductive_benefit
+    description: When fixation stopped in alfalfa nodules, fewer viable relatives
+      remained. The effect could involve survival, reproduction or both.
+    evidence:
+    - reference: DOI:10.1098/rspb.2010.2193
+      snippet: 27% of controls
+      notes: The comparison in Figure 4a concerns strain MP6. The study varied access
+        to dinitrogen and measured viability at the nodule level.
+    predicate_id: RO:0002326
+  - subject: plant_growth_benefit
+    predicate: contributes to
+    object: reciprocal_benefit
+    description: The increase in plant dry mass supports the host side of this interpretation.
+    evidence:
+    - reference: DOI:10.1073/pnas.0808048105
+      snippet: a form of nitrogen the plants can use
+      notes: The higher mean plant mass with Rm1021 in Table 1 supports a nutritional
+        benefit. The comparison does not measure seed production.
+    predicate_id: RO:0002326
+  - subject: rhizobial_reproductive_benefit
+    predicate: contributes to
+    object: reciprocal_benefit
+    description: A larger pool of viable relatives supports a benefit at the bacterial
+      lineage level.
+    evidence:
+    - reference: DOI:10.1098/rspb.2010.2193
+      snippet: reproductive rhizobia per nodule
+      notes: The measure is a proxy for rhizobial fitness. It does not measure lifetime
+        reproduction outside the root.
+    predicate_id: RO:0002326
   - subject: reciprocal_benefit
     predicate: confers
     object: mutualism_trait
-    description: Sustained mutual benefit realizes the mutualistic lifestyle.
+    description: A mutualistic interpretation requires a benefit to each partner in
+      the context specified.
     evidence:
-    - reference: DOI:10.1073/pnas.1218525110
-      notes: McFall-Ngai et al. document mutually beneficial host-microbe associations
-        across animals.
+    - reference: DOI:10.1093/femsle/fnz148
+      snippet: +/+ fitness interactions
+      notes: The two observations in alfalfa come from separate comparisons. They
+        support this interpretation with different measures and strains.
+    - reference: DOI:10.1016/j.cub.2019.07.074
+      snippet: when another alga C. reinhardtii is present
+      notes: In the independent ciliate example, the authors compared outcomes for
+        both partners in the same system.
     predicate_id: METPO:2007700
-  - subject: host_control_mechanisms
-    predicate: selects for
-    object: host_beneficial_microbial_traits
-    description: Host control mechanisms generate selection for microbial traits that
-      benefit the host.
-    evidence:
-    - reference: DOI:10.1126/science.adi3338
-      notes: 'Wilde et al. 2024: host controls (immunity, barrier, homeostasis, transit)
-        generate natural selection for microbial traits that benefit the host.'
-    predicate_id: METPO:2007401
-  - subject: host_beneficial_microbial_traits
-    predicate: confers
-    object: mutualism_trait
-    description: Selection for host-beneficial microbial traits sustains the mutualistic
-      relationship.
-    evidence:
-    - reference: DOI:10.1126/science.adi3338
-      notes: Host control selecting for host-beneficial microbial traits underpins
-        stable host-microbe mutualism.
-    predicate_id: METPO:2007700
-  - subject: cross_feeding_architecture
-    predicate: creates
-    object: obligate_mutualism_syntrophy
-    description: Reciprocal metabolite dependence (co-auxotrophy) generates obligate
-      mutualism / syntrophy.
-    evidence:
-    - reference: DOI:10.1038/s41564-023-01596-4
-      notes: 'Peng et al. 2024: in co-auxotrophic consortia each member depends on
-        others supplying a nutrient it cannot synthesize, defining syntrophy/obligate
-        mutualism.'
-    predicate_id: biolink:produces
-  - subject: micronutrient_exchange
-    predicate: confers
-    object: mutualism_trait
-    description: Exchange of N-sources, vitamins, and micronutrients supports mutualistic
-      associations.
-    evidence:
-    - reference: DOI:10.3390/plants13060829
-      notes: 'Burgunter-Delamare et al. 2024: mutualistic benefits are framed as provision
-        of metabolites (N-sources, vitamins, micronutrients).'
-    predicate_id: METPO:2007700
-  - subject: metabolite_secretion_profile
-    predicate: determines
-    object: interaction_outcome_state
-    description: The secreted metabolite profile shifts the interaction between mutualism
-      and antagonism.
-    evidence:
-    - reference: DOI:10.3390/plants13060829
-      notes: 'Burgunter-Delamare et al. 2024: the same partner pair can be mutualistic
-        or antagonistic depending on the metabolites secreted.'
 curation_history:
 - timestamp: '2026-06-02T00:00:00Z'
   curator: claude
@@ -205,4 +327,12 @@ curation_history:
     et al. 2013, already present on causal_graphs[0].edges[5].evidence[0]) to record-level
     evidence[0] to match definition_source (Cycle 8 Stage 5 remediation of F-C8S4-DEF-SRC-006
     in group G-C8S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-18T17:12:20Z'
+  curator: codex
+  action: SEPARATE_HOST_AND_MICROBIAL_BENEFITS_IN_MUTUALISM
+  changes: Connect nitrogen fixation and plant assimilation to growth of alfalfa.
+    Distinguish the fixing bacteroids from viable relatives in the same nodule. Identify
+    the strains, the controls and the limits of each fitness measure. Include a ciliate
+    example that assesses both partners in the same study.
   llm_assisted: true
