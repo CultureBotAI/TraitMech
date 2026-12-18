@@ -66,6 +66,7 @@ Network-dependent, so it is NOT part of `just qc` -- same placement as
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -83,7 +84,11 @@ TRAITS_DIR = REPO_ROOT / "data" / "traits"
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 
 DEFAULT_THRESHOLD = 0.75
-TAG_RE = re.compile(r"<[^>]+>")
+# A bare angle bracket may introduce a comparison, or be part of a
+# reaction arrow. Only strip elements with tag names and optional attributes.
+TAG_RE = re.compile(
+    r"""</?[A-Za-z][\w.:-]*(?:\s+[\w.:-]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>]+))*\s*/?>"""
+)
 WS_RE = re.compile(r"\s+")
 SENT_RE = re.compile(r"(?<=[.!?])\s+")
 # A fragment ending in one of these is NOT a sentence end: `vs.`, `et al.`,
@@ -98,12 +103,12 @@ ABBREV_RE = re.compile(
 
 
 def normalise(text: str) -> str:
-    """Strip markup and collapse whitespace so YAML folding cannot cause a miss.
+    """Remove element markup, decode character references and fold whitespace.
 
-    Abstracts arrive with `<i>`/`<sub>` markup; snippets arrive folded across
-    lines by the YAML writer. Neither difference is a real one.
+    Compare the visible text. Decode entities last so escaped comparison signs
+    are never reinterpreted as markup.
     """
-    return WS_RE.sub(" ", TAG_RE.sub("", text)).strip()
+    return WS_RE.sub(" ", html.unescape(TAG_RE.sub("", text))).strip()
 
 
 class LookupFailed(Exception):
