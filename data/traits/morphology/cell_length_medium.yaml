@@ -2,7 +2,7 @@ identifier: METPO:1000885
 label: cell length medium
 definition: A cell-length phenotype in which the longer cell dimension lies approximately
   between 2 and 3 micrometers.
-definition_source: DOI:10.1126/science.aaa1313
+definition_source: https://w3id.org/metpo/1000885
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,167 +13,72 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1126/science.aaa1313
-  snippet: cell size scales with growth rate
-  notes: Growth-rate-dependent size law supports medium cell length as a typical outcome
-    at moderate growth rates.
+- reference: https://w3id.org/metpo/1000885
+  snippet: cell length medium
+  notes: METPO records the length code L_2_3. The cell measurements span the interval
+    from 2 to 3 µm. The lower endpoint also meets the small class and the upper endpoint
+    also meets the large class.
+- reference: DOI:10.1007/s00203-023-03627-4
+  snippet: 1.0-1.5 µm wide, and 2.0-3.0 µm long
+  notes: Strain AK27 has rods 2.0 to 3.0 µm long. The diameter in millimeters reported
+    in the same description refers to colonies.
 canonical_examples:
 - taxon_id: NCBITaxon:1232683
   taxon_label: Marinobacterium lacunae
   reference: DOI:10.1007/s00203-023-03627-4
-  note: Marinobacterium lacunae AK27T cells measured 2.0-3.0 micrometres long in the
-    primary species description, matching this bin.
+  note: Strain AK27 has rods 2.0 to 3.0 µm long. The diameter in millimeters reported
+    in the same description refers to colonies.
 causal_graphs:
 - graph_id: cell_length_medium_growth_rate
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a numerical cell-length bin. Its graph illustrates contextual
-    growth and division factors but is not a single protein-mediated causal mechanism.
-  title: Medium cell-length under moderate growth
-  description: DOI-backed graph linking moderate elongation rate and the growth-rate
-    size law to a medium cell-length range (2–3 μm).
+  scope_notes: This graph classifies an observed length. The reported range does not
+    establish a particular growth rate or a common division schedule.
+  title: Cell lengths of 2.0 to 3.0 µm in Marinobacterium lacunae
+  description: Strain AK27 has rods 2.0 to 3.0 µm long. The diameter in millimeters
+    reported in the same description refers to colonies. The cell measurements span
+    the interval from 2 to 3 µm. The lower endpoint also meets the small class and
+    the upper endpoint also meets the large class.
   nodes:
   - node_id: cell_length_medium_trait
     label: cell length medium
     node_type: TRAIT
+    description: A cell-length phenotype in which the longer cell dimension lies approximately
+      between 2 and 3 micrometers.
     grounding: METPO:1000885
-    description: Cell length approximately 2–3 μm.
   - node_id: cell_length_trait
     label: cell length
     node_type: TRAIT
+    description: A phenotype that inheres in a cell by virtue of its longer dimension
+      when viewed on a plane.
     grounding: METPO:1000881
-    description: Regulated longer cellular dimension.
-  - node_id: moderate_growth_rate
-    label: moderate growth rate
-    node_type: BIOLOGICAL_PROCESS
-    description: Moderate exponential growth rate typical of common bacterial culture.
-  - node_id: growth_rate_size_law
-    label: growth-rate size law
-    node_type: BIOLOGICAL_PROCESS
-    description: Empirical scaling of average cell size with growth rate.
-  - node_id: rod_complex
-    label: Rod complex (elongasome)
-    node_type: PATHWAY
-    description: Elongasome machinery (MreB/MreC/MreD/RodA/PBP2) directing lateral
-      peptidoglycan synthesis.
-  - node_id: rodA_pbp2_complex
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: RodA and PBP2 are distinct proteins grouped as a contextual synthase
-      complex; one family identifier cannot represent both components.
-    label: RodA-PBP2 complex
-    node_type: GENE_OR_PROTEIN
-    description: SEDS glycosyltransferase RodA paired with transpeptidase PBP2, the
-      core PG-synthesizing pair of the elongasome.
-  - node_id: pg_insertion_elongation
-    label: peptidoglycan insertion during elongation
-    node_type: BIOLOGICAL_PROCESS
-    description: Insertion of new peptidoglycan along the cell cylinder driving elongation.
-  - node_id: mreC_mreD_balance
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This node denotes a balance between distinct MreC and MreD proteins,
-      not one semantically groundable protein entity.
-    label: MreC/MreD balance
-    node_type: GENE_OR_PROTEIN
-    description: Relative levels of MreC and MreD that tune elongasome transpeptidase
-      activity.
-  - node_id: pbp2_activity
-    label: PBP2 transpeptidase activity
-    node_type: MOLECULAR_FUNCTION
-    description: Essential elongation transpeptidase activity of penicillin-binding
-      protein 2.
-  - node_id: pg_density
-    label: peptidoglycan density / mechanical strength
+  - node_id: lenmid_long_dimension
+    label: measured length of 2.0 to 3.0 µm
     node_type: QUALITY
-    description: Density and mechanical integrity of the peptidoglycan sacculus.
-  - node_id: rod_shape
-    label: rod shape
-    node_type: TRAIT
-    description: Elongated cylindrical (rod) cell morphology.
-  - node_id: membrane_synthesis
-    label: membrane synthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Synthesis of membrane lipids (fatty acid/phospholipid synthesis).
-  - node_id: envelope_balance_state
-    label: PG-membrane envelope balance
-    node_type: STATE
-    description: Balanced synthesis of peptidoglycan cell wall and cell membrane required
-      for normal growth and shape.
+    description: The reported long dimension of Marinobacterium lacunae AK27.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation includes a specific isolate and an interval in
+      micrometers. A general term for length would omit that context.
   edges:
-  - subject: moderate_growth_rate
-    predicate: feeds into
-    object: growth_rate_size_law
-    description: Moderate exponential growth rates engage the growth-rate size law.
-    evidence:
-    - reference: DOI:10.1126/science.aaa1313
-      snippet: cell size scales with growth rate
-      notes: Supports growth rate as the input to the size-scaling relationship.
-  - subject: growth_rate_size_law
-    predicate: confers
-    object: cell_length_medium_trait
-    description: At moderate growth rates the size law produces medium cell length.
-    evidence:
-    - reference: DOI:10.1126/science.aaa1313
-      snippet: cell size scales with growth rate
-      notes: Supports medium length as the expected size at moderate growth rates.
-    predicate_id: METPO:2007700
   - subject: cell_length_medium_trait
     predicate: is a
     object: cell_length_trait
-    description: Medium cell length is a quantitative bin of the cell-length phenotype.
+    description: This category narrows the range of the longer cell dimension.
     evidence:
-    - reference: DOI:10.1016/j.cub.2014.07.022
-      snippet: cell size is tightly controlled
-      notes: Supports medium length as a value within the regulated cell-length distribution.
+    - reference: https://w3id.org/metpo/1000881
+      snippet: longer dimension when viewed on a plane
+      notes: The direct parent is METPO:1000881. Its definition specifies which cell
+        dimension to compare with the limits.
     predicate_id: rdfs:subClassOf
-  - subject: rodA_pbp2_complex
-    predicate: enables
-    object: pg_insertion_elongation
-    description: RodA glycosyltransferase and PBP2 transpeptidase together enable
-      peptidoglycan insertion that drives elongation.
+  - subject: lenmid_long_dimension
+    predicate: confers
+    object: cell_length_medium_trait
+    description: The observed length range of AK27 falls within this category.
     evidence:
-    - reference: DOI:10.1002/mbo3.1385
-      notes: RodA is a glycosyltransferase and PBP2 a transpeptidase required for
-        cell elongation; Rod-complex rotation supports even PG insertion along the
-        cylinder (broadly curatable general rod-bacterium mechanism).
-    predicate_id: RO:0002327
-  - subject: mreC_mreD_balance
-    predicate: modulates
-    object: pbp2_activity
-    description: The balance between MreC and MreD modulates PBP2, the essential elongation
-      transpeptidase.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1385
-      notes: '"the balance between MreC and MreD modulates PBP2 activity" - mechanistic
-        edge for elongation control.'
-    predicate_id: RO:0002211
-  - subject: rod_complex
-    predicate: increases
-    object: pg_density
-    description: An intact Rod complex builds dense peptidoglycan; loss yields PG
-      with large holes and reduced mechanical strength.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1385
-      notes: '"The Rod complex may be a determinant not only for the whole shape of
-        peptidoglycan but also for its highly dense structure."'
-    predicate_id: RO:0002213
-  - subject: pg_density
-    predicate: maintains
-    object: rod_shape
-    description: Dense peptidoglycan produced by the elongation machinery maintains
-      rod shape, the morphology context for medium cell length.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1385
-      notes: '"PG determines bacterial cell shape" - elongation machinery and dense
-        PG determine whole-cell rod shape.'
-  - subject: membrane_synthesis
-    predicate: balances with PG synthesis to maintain
-    object: envelope_balance_state
-    description: Balanced membrane and peptidoglycan synthesis is critical; reducing
-      membrane synthesis restores balance when PG capacity is limited.
-    evidence:
-    - reference: DOI:10.1128/mbio.00475-23
-      notes: '"Balanced synthesis of the peptidoglycan cell wall and the cell membrane
-        is critical" - broader envelope-balance mechanism affecting elongation and
-        shape.'
+    - reference: DOI:10.1007/s00203-023-03627-4
+      snippet: 2.0-3.0 µm long
+      notes: The cell measurements span the interval from 2 to 3 µm. The lower endpoint
+        also meets the small class and the upper endpoint also meets the large class.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.920338+00:00'
   curator: seed_from_metpo
@@ -233,4 +138,13 @@ curation_history:
     canonical example(s): Marinobacterium lacunae (NCBITaxon:1232683; DOI:10.1007/s00203-023-03627-4).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-18T10:04:33Z'
+  curator: codex
+  action: CLASSIFY_CELL_LENGTH_MEDIUM_BY_MEASUREMENT
+  changes: Strain AK27 has rods 2.0 to 3.0 µm long. The diameter in millimeters reported
+    in the same description refers to colonies. The cell measurements span the interval
+    from 2 to 3 µm. The lower endpoint also meets the small class and the upper endpoint
+    also meets the large class. The reported range does not establish a particular
+    growth rate or a common division schedule.
   llm_assisted: true

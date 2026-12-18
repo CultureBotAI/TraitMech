@@ -197922,7 +197922,7 @@
     "identifier": "METPO:1000881",
     "label": "cell length",
     "definition": "A phenotype that inheres in a cell by virtue of its longer dimension when viewed on a plane.",
-    "definition_source": "DOI:10.1016/j.cub.2014.07.022",
+    "definition_source": "https://w3id.org/metpo/1000881",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -197931,14 +197931,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1016/j.cub.2014.07.022",
-        "snippet": "cell size is tightly controlled",
-        "notes": "Review establishes cell size as an actively regulated phenotype, supporting length as a controlled cellular dimension."
+        "reference": "https://w3id.org/metpo/1000881",
+        "snippet": "longer dimension when viewed on a plane",
+        "notes": "METPO distinguishes the longer dimension of a cell from its width."
       },
       {
         "reference": "DOI:10.1016/j.cell.2014.11.022",
-        "snippet": "cells grow by a fixed amount between divisions",
-        "notes": "Adder-model paper supports an inter-divisional length increment underlying cell-length distributions."
+        "snippet": "on average, the same amount between divisions",
+        "notes": "The study compared Escherichia coli and Caulobacter crescentus. The mean increment was similar across groups with different birth lengths. Individual increments varied."
       }
     ],
     "canonical_examples": [
@@ -197946,252 +197946,208 @@
         "taxon_id": "NCBITaxon:562",
         "taxon_label": "Escherichia coli",
         "reference": "DOI:10.1016/j.cell.2014.11.022",
-        "note": "Escherichia coli is the organism in the cited single-cell adder study, which directly measures and models inter-division cell-length control; this is a family-level, not bin-level, exemplar."
+        "note": "Single-cell observations in Escherichia coli relate the length at birth to the growth increment before the next division. The result describes a mean over cells and supplies no numerical category."
+      },
+      {
+        "taxon_id": "NCBITaxon:83333",
+        "taxon_label": "Escherichia coli (strain K12)",
+        "reference": "DOI:10.1016/j.cub.2019.04.062",
+        "note": "The experiments that varied FtsZ over time used derivatives of K-12 MG1655. Supplementary Figure S4A distinguishes length at division from cell width."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cell_length_division_growth_control",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "Cell length is a quantitative measurement descriptor rather than one conserved protein-mediated mechanism. The graph is retained only as contextual background on factors that can influence the measured dimension.",
-        "title": "Cell-length control by growth and division timing",
-        "description": "DOI-backed graph linking growth rate, division-site placement, and the adder size-control principle to the observed cell-length phenotype.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The experiments address Escherichia coli under particular growth conditions. The relationship between FtsZ abundance and cell length weakened at slow growth. Peak fluorescence at the division site is consistent with a threshold model. Other factors can also limit division. This example explains variation in length without assigning a mechanism to any numerical length category.",
+        "title": "How division timing affects rod length in Escherichia coli",
+        "description": "A rod elongates between birth and division. The amount of FtsZ can influence when septal constriction begins and how long growth continues before the cell divides.",
         "nodes": [
           {
             "node_id": "cell_length_trait",
             "label": "cell length",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000881",
-            "description": "Longer dimension of the rod-like or elongated cell body."
+            "description": "A phenotype that inheres in a cell by virtue of its longer dimension when viewed on a plane.",
+            "grounding": "METPO:1000881"
           },
           {
-            "node_id": "growth_rate",
-            "label": "elongation rate",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Rate at which the cell elongates between divisions."
-          },
-          {
-            "node_id": "adder_principle",
-            "label": "adder size control",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Mechanism by which cells add a fixed length increment between consecutive divisions."
-          },
-          {
-            "node_id": "ftsz_ring",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This contextual node denotes an assembled FtsZ structure rather than one exact protein-family entity.",
-            "label": "FtsZ ring (divisome)",
+            "node_id": "ftsz",
+            "label": "FtsZ",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Tubulin-like FtsZ-based contractile ring that organizes division."
+            "description": "FtsZ assembles at the future division site. Its abundance can limit when a growing cell starts to divide.",
+            "gene_symbols": [
+              "ftsZ"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P0A9A6",
+                "protein_label": "Cell division protein FtsZ",
+                "gene_symbol": "ftsZ",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-17",
+                "entry_version": 163,
+                "sequence_version": 1,
+                "role": "Native K-12 protein that accumulates at the division site. Fluorescent fusions in derivatives of this strain background served as reporters.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1016/j.cub.2019.04.062",
+                    "snippet": "K-12 NCM3722 or K-12 MG1655",
+                    "notes": "The strain section specifies MG1655 derivatives for the oscillation experiments. The entry represents the native K-12 protein. It does not encode the fluorescent tag."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR000158"
           },
           {
-            "node_id": "division_site_placement",
-            "label": "division-site placement",
+            "node_id": "length_septal_accumulation",
+            "label": "accumulation of FtsZ at midcell",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Spatial selection of the midcell division site."
-          },
-          {
-            "node_id": "cytokinesis",
-            "label": "cytokinesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cell division that resets cell length each generation.",
-            "grounding": "GO:0000910"
-          },
-          {
-            "node_id": "elongasome",
+            "description": "The amount of FtsZ at an existing ring increases as the cell grows.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The elongasome is a variable multisubunit assembly; no verified single complex term exactly represents this contextual node.",
-            "label": "Rod complex (elongasome)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "MreB/RodA/PBP2-based multiprotein complex driving cell elongation."
+            "grounding_notes": "The observation tracks recruitment to a detectable ring over time. Ring assembly alone would also include the first appearance of the ring."
           },
           {
-            "node_id": "sidewall_pg_synthesis",
-            "label": "sidewall peptidoglycan synthesis",
+            "node_id": "length_constriction_start",
+            "label": "onset of septal constriction",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Lateral/sidewall PG insertion that lengthens the cell prior to division."
-          },
-          {
-            "node_id": "ftsa_zipa",
+            "description": "The cell envelope begins to narrow at the division site.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "FtsA and ZipA are distinct protein families grouped for contextual explanation, so one family grounding would be incorrect.",
-            "label": "FtsA and ZipA (proto-ring tethers)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane tethers that attach FtsZ to the membrane forming the proto-ring."
+            "grounding_notes": "The comparison distinguishes the beginning of constriction from the earlier appearance of a ring and the later completion of cytokinesis."
           },
           {
-            "node_id": "ftswi_septal_synthase",
+            "node_id": "length_cytokinesis",
+            "label": "FtsZ-dependent cytokinesis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "In these rods the septum separates the growing cell into two daughters.",
+            "grounding": "GO:0043093"
+          },
+          {
+            "node_id": "length_extension",
+            "label": "length added between divisions",
+            "node_type": "QUALITY",
+            "description": "The difference between length at division and length at birth measures how much an individual rod elongated.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "FtsW and FtsI are distinct components grouped as a septal synthase module; one protein-family term cannot denote both.",
-            "label": "FtsWI septal PG synthase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "FtsW/FtsI complex that drives septal peptidoglycan synthesis."
-          },
-          {
-            "node_id": "septum_synthesis",
-            "label": "septum synthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Septal PG synthesis driving division constriction."
-          },
-          {
-            "node_id": "min_nucleoid_occlusion",
-            "label": "Min system and nucleoid occlusion",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Spatial regulators acting as localized negative regulators of FtsZ polymerization."
+            "grounding_notes": "This difference requires two measurements on the same cell. A single length or a growth rate would describe a different quantity."
           }
         ],
         "edges": [
           {
-            "subject": "growth_rate",
-            "predicate": "contributes to",
-            "object": "cell_length_trait",
-            "description": "Elongation rate sets how rapidly a cell extends along its long axis between divisions.",
+            "subject": "ftsz",
+            "predicate": "participates in",
+            "object": "length_septal_accumulation",
+            "description": "FtsZ accumulates in a ring at the center of the growing rod.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cub.2014.07.022",
-                "snippet": "cell size is tightly controlled",
-                "notes": "Supports growth/elongation rate as a determinant of cell size."
+                "reference": "DOI:10.1016/j.cub.2019.04.062",
+                "snippet": "FtsZ accumulates at the Z ring",
+                "notes": "Figure 5 and Supplementary Figure S5 distinguish the signal at the ring from total cellular fluorescence."
               }
             ],
-            "predicate_id": "RO:0002326"
+            "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "adder_principle",
-            "predicate": "regulates",
-            "object": "cell_length_trait",
-            "description": "Adder size control sets the inter-division length increment that determines average cell length.",
+            "subject": "length_septal_accumulation",
+            "predicate": "associated with",
+            "object": "length_constriction_start",
+            "description": "Constriction began near the maximum signal at the ring.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cell.2014.11.022",
-                "snippet": "cells grow by a fixed amount between divisions",
-                "notes": "Supports the adder principle as the size-control rule producing the length distribution."
+                "reference": "DOI:10.1016/j.cub.2019.04.062",
+                "snippet": "reaches its max value",
+                "notes": "The authors relate the timing of constriction to peak ring fluorescence. A threshold in molecule number is a model for this observation."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "ftsz",
+            "predicate": "regulates",
+            "object": "length_constriction_start",
+            "description": "The amount of FtsZ can limit when constriction starts during moderately fast growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-024-54242-w",
+                "snippet": "one of the rate-limiting factors",
+                "notes": "The delay after ring formation shortened transiently. The length response plateaued even as the concentration rose further. Other processes can limit division."
               }
             ],
             "predicate_id": "RO:0002211"
           },
           {
-            "subject": "ftsz_ring",
-            "predicate": "assembles at",
-            "object": "division_site_placement",
-            "description": "FtsZ assembles at the future division site to initiate cytokinesis.",
+            "subject": "length_constriction_start",
+            "predicate": "part of",
+            "object": "length_cytokinesis",
+            "description": "Septal wall synthesis begins as the cell starts to constrict.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro2671",
-                "snippet": "FtsZ ring at the future division site",
-                "notes": "Supports FtsZ-ring assembly as the proximate divisome event."
-              }
-            ]
-          },
-          {
-            "subject": "division_site_placement",
-            "predicate": "causes",
-            "object": "cytokinesis",
-            "description": "Division-site placement directs constriction and cytokinesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2671",
-                "snippet": "directs cell division",
-                "notes": "Supports division-site placement as the trigger for cytokinesis."
+                "reference": "DOI:10.1038/s41467-024-54242-w",
+                "snippet": "when the septal peptidoglycan synthesis starts",
+                "notes": "The opening of the abstract defines this checkpoint. The timing measurements distinguish it from initial detection of a ring."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "biolink:part_of"
           },
           {
-            "subject": "cytokinesis",
-            "predicate": "resets",
+            "subject": "ftsz",
+            "predicate": "regulates",
+            "object": "length_cytokinesis",
+            "description": "An increase in FtsZ temporarily shortened the interval between divisions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-024-54242-w",
+                "snippet": "transient decrease in doubling time",
+                "notes": "In Figure 1f the interval runs from birth to the next division. The authors observed this response at moderately fast growth."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "length_cytokinesis",
+            "predicate": "regulates",
+            "object": "length_extension",
+            "description": "When division occurs later, a rod that continues to grow has more time to elongate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2019.04.062",
+                "snippet": "elongate longer to reach division",
+                "notes": "Figure 6B compares cells at different phases of the variation in FtsZ abundance. The authors interpret the longer period of elongation as slower progress toward a threshold."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "length_extension",
+            "predicate": "contributes to",
             "object": "cell_length_trait",
-            "description": "Cytokinesis halves the mother cell, resetting daughter cell length.",
+            "description": "The length a cell adds to its birth length determines its length at division.",
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.cell.2014.11.022",
-                "snippet": "cells grow by a fixed amount between divisions",
-                "notes": "Supports division as the event that resets length each generation."
-              }
-            ]
-          },
-          {
-            "subject": "elongasome",
-            "predicate": "mediates",
-            "object": "sidewall_pg_synthesis",
-            "description": "The Rod complex/elongasome drives sidewall peptidoglycan synthesis.",
-            "evidence": [
+                "snippet": "irrespective of cell length at birth",
+                "notes": "The comparison concerns the mean increment at different birth lengths. A similar mean increment allows variation in final length."
+              },
               {
-                "reference": "DOI:10.3389/fcimb.2023.1205488",
-                "notes": "elongasome drives sidewall peptidoglycan synthesis necessary for rod shape and lengthening of the cell prior to division."
-              }
-            ]
-          },
-          {
-            "subject": "sidewall_pg_synthesis",
-            "predicate": "contributes to",
-            "object": "cell_length_trait",
-            "description": "Sidewall PG synthesis lengthens the cell prior to division.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fcimb.2023.1205488",
-                "notes": "sidewall peptidoglycan synthesis necessary for the lengthening of the cell prior to division."
+                "reference": "DOI:10.1016/j.cub.2019.04.062",
+                "snippet": "division length (\u00b5m)",
+                "notes": "Supplementary Figure S4A labels the endpoint separately from width, growth rate, generation time and the measurement at replication initiation."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "elongasome",
-            "predicate": "mediates",
-            "object": "growth_rate",
-            "description": "The Rod complex/elongasome mediates cell elongation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s42003-024-07279-y",
-                "notes": "elongation is mediated by the Rod complex (the elongasome)."
-              }
-            ]
-          },
-          {
-            "subject": "ftsa_zipa",
-            "predicate": "attaches",
-            "object": "ftsz_ring",
-            "description": "FtsA and ZipA tether FtsZ to the membrane forming the proto-ring.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41579-023-00942-x",
-                "notes": "FtsZ membrane attachment depends on tethers FtsA and ZipA (the proto-ring)."
-              }
-            ]
-          },
-          {
-            "subject": "ftswi_septal_synthase",
-            "predicate": "drives",
-            "object": "septum_synthesis",
-            "description": "FtsWI septal PG synthases drive septum synthesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41579-023-00942-x",
-                "notes": "essential septal peptidoglycan synthases FtsW and FtsI (FtsWI) that drive septum synthesis."
-              }
-            ]
-          },
-          {
-            "subject": "septum_synthesis",
-            "predicate": "contributes to",
-            "object": "cytokinesis",
-            "description": "Septum synthesis drives division constriction completing cytokinesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41579-023-00942-x",
-                "notes": "inactivation of essential divisome proteins blocks division, altering cell length; septum synthesis drives division constriction."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "min_nucleoid_occlusion",
+            "subject": "ftsz",
             "predicate": "regulates",
-            "object": "division_site_placement",
-            "description": "Min system and nucleoid occlusion determine division site placement via localized negative regulation of FtsZ polymerization.",
+            "object": "cell_length_trait",
+            "description": "Cells became shorter after FtsZ abundance increased during moderately fast growth.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41579-023-00942-x",
-                "notes": "the Min system and nucleoid occlusion act as localized negative regulators of FtsZ polymerization and thus determine division site placement."
+                "reference": "DOI:10.1038/s41467-024-54242-w",
+                "snippet": "decrease in cell length by about 8%",
+                "notes": "Figure 1e shows the length response. In the slow-growth comparison in Supplementary Figure 3, the authors detected no significant change in length or cell cycle timing."
               }
             ],
             "predicate_id": "RO:0002211"
@@ -198269,6 +198225,13 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Escherichia coli (NCBITaxon:562; DOI:10.1016/j.cell.2014.11.022). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T10:04:32Z",
+        "curator": "codex",
+        "action": "RELATE_DIVISION_TIMING_TO_MEASURED_CELL_LENGTH",
+        "changes": "Use the METPO definition and distinguish length at division from initiation and width. Connect the timing of constriction to changes in FtsZ abundance in growing rods. Separate the single-cell measurements from the threshold model and retain the weak response at slow growth.",
+        "llm_assisted": true
       }
     ]
   },
@@ -198276,7 +198239,7 @@
     "identifier": "METPO:1000886",
     "label": "cell length large",
     "definition": "A cell-length phenotype in which the longer cell dimension exceeds approximately 3 micrometers.",
-    "definition_source": "DOI:10.1126/science.aaa1313",
+    "definition_source": "https://w3id.org/metpo/1000886",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -198292,14 +198255,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1126/science.aaa1313",
-        "snippet": "cell size scales with growth rate",
-        "notes": "Growth-rate-dependent size law supports large cell length under fast-growth or division-delayed regimes."
+        "reference": "https://w3id.org/metpo/1000886",
+        "snippet": "cell length large",
+        "notes": "METPO records the length code L_>3. The formal METPO restriction includes 3 \u00b5m. The related synonym L_>3 excludes it. Every length reported for this isolate exceeds 3 \u00b5m under either reading."
       },
       {
-        "reference": "DOI:10.1038/nrmicro2671",
-        "snippet": "directs cell division",
-        "notes": "FtsZ-divisome review supports division-site timing as a control point governing whether cells reach larger lengths before constriction."
+        "reference": "DOI:10.1099/ijs.0.65862-0",
+        "snippet": "0.23 x 8.0-18.0 mum",
+        "notes": "The helical cells of strain ASpC2 are 8 to 18 \u00b5m long and only 0.23 \u00b5m wide."
       }
     ],
     "canonical_examples": [
@@ -198307,209 +198270,68 @@
         "taxon_id": "NCBITaxon:324679",
         "taxon_label": "Spirochaeta dissipatitropha",
         "reference": "DOI:10.1099/ijs.0.65862-0",
-        "note": "Spirochaeta dissipatitropha ASpC2T cells measured 8-18 micrometres long, wholly above the approximately 3-micrometre threshold."
+        "note": "The helical cells of strain ASpC2 are 8 to 18 \u00b5m long and only 0.23 \u00b5m wide."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cell_length_large_division_delay",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a numerical cell-length bin. Its graph illustrates possible regulators of measured length but is not a single inheritable causal mechanism requiring a protein/taxon exemplar.",
-        "title": "Large cell-length via FtsZ division delay",
-        "description": "DOI-backed graph linking fast elongation, SOS/SulA-mediated FtsZ inhibition, FtsZ Z-ring control, and delayed constriction to large cell length (>3 \u03bcm).",
+        "scope_notes": "This graph classifies an observed length. The dimensions do not establish delayed division or explain why this spirochete has a long, narrow body.",
+        "title": "Cell lengths of 8 to 18 \u00b5m in Spirochaeta dissipatitropha",
+        "description": "The helical cells of strain ASpC2 are 8 to 18 \u00b5m long and only 0.23 \u00b5m wide. The formal METPO restriction includes 3 \u00b5m. The related synonym L_>3 excludes it. Every length reported for this isolate exceeds 3 \u00b5m under either reading.",
         "nodes": [
           {
             "node_id": "cell_length_large_trait",
             "label": "cell length large",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000886",
-            "description": "Cell length exceeding approximately 3 \u03bcm."
+            "description": "A cell-length phenotype in which the longer cell dimension exceeds approximately 3 micrometers.",
+            "grounding": "METPO:1000886"
           },
           {
             "node_id": "cell_length_trait",
             "label": "cell length",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000881",
-            "description": "Regulated longer cellular dimension."
+            "description": "A phenotype that inheres in a cell by virtue of its longer dimension when viewed on a plane.",
+            "grounding": "METPO:1000881"
           },
           {
-            "node_id": "fast_elongation",
-            "label": "fast elongation rate",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Rapid axial elongation between divisions."
-          },
-          {
-            "node_id": "division_timing_delay",
-            "label": "division-timing delay",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Postponement of FtsZ-ring constriction extending elongation."
-          },
-          {
-            "node_id": "sos_response",
-            "label": "SOS response",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "DNA-damage/stress-activated regulatory program that induces division inhibitors.",
-            "grounding": "GO:0009432"
-          },
-          {
-            "node_id": "sula_division_inhibition",
-            "label": "SulA-mediated division inhibition",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Inhibition of cell division mediated by the SOS-induced inhibitor SulA."
-          },
-          {
-            "node_id": "sula_protein",
-            "label": "SulA",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "SOS-induced cell-division inhibitor protein that blocks FtsZ assembly.",
-            "grounding": "InterPro:IPR004596"
-          },
-          {
-            "node_id": "ftsz_zring",
-            "label": "FtsZ Z-ring",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Assembly of the FtsZ ring at midcell that initiates cytokinesis."
-          },
-          {
-            "node_id": "ftsz_protein",
-            "label": "FtsZ",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Bacterial tubulin homolog whose abundance is rate-limiting for division.",
-            "grounding": "InterPro:IPR000158"
-          },
-          {
-            "node_id": "constriction_onset",
-            "label": "onset of constriction",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Initiation of septal constriction during cytokinesis."
+            "node_id": "lenlarge_long_dimension",
+            "label": "measured length of 8 to 18 \u00b5m",
+            "node_type": "QUALITY",
+            "description": "The reported long dimension of Spirochaeta dissipatitropha ASpC2.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation includes a specific isolate and an interval in micrometers. A general term for length would omit that context."
           }
         ],
         "edges": [
           {
-            "subject": "fast_elongation",
-            "predicate": "contributes to",
-            "object": "cell_length_large_trait",
-            "description": "Fast elongation between divisions yields longer cells.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1126/science.aaa1313",
-                "snippet": "cell size scales with growth rate",
-                "notes": "Supports fast growth as a producer of larger cell sizes."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "division_timing_delay",
-            "predicate": "contributes to",
-            "object": "cell_length_large_trait",
-            "description": "Delaying division allows continued elongation past the typical size.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2671",
-                "snippet": "directs cell division",
-                "notes": "Supports division timing as a control point for cell length."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
             "subject": "cell_length_large_trait",
             "predicate": "is a",
             "object": "cell_length_trait",
-            "description": "Large cell length is a quantitative bin of the cell-length phenotype.",
+            "description": "This category narrows the range of the longer cell dimension.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cub.2014.07.022",
-                "snippet": "cell size is tightly controlled",
-                "notes": "Supports large length as a value within the regulated cell-length distribution."
+                "reference": "https://w3id.org/metpo/1000881",
+                "snippet": "longer dimension when viewed on a plane",
+                "notes": "The direct parent is METPO:1000881. Its definition specifies which cell dimension to compare with the limits."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "sos_response",
-            "predicate": "positively regulates",
-            "object": "sula_division_inhibition",
-            "description": "The SOS response increases SulA-mediated division inhibition after DNA damage or replication stress.",
+            "subject": "lenlarge_long_dimension",
+            "predicate": "confers",
+            "object": "cell_length_large_trait",
+            "description": "The observed length range of ASpC2 falls within this category.",
             "evidence": [
               {
-                "reference": "DOI:10.1002/advs.202203260",
-                "snippet": "the SOS response is activated through the binding of recA with single stranded DNA and the self-cleavage of the lexA repressor, enabling expression of SOS regulon genes",
-                "notes": "Verified against the open Wiley full text; DNA damage activates the RecA/LexA SOS response and enables expression of SOS regulon genes, including sulA."
+                "reference": "DOI:10.1099/ijs.0.65862-0",
+                "snippet": "8.0-18.0 mum",
+                "notes": "The formal METPO restriction includes 3 \u00b5m. The related synonym L_>3 excludes it. Every length reported for this isolate exceeds 3 \u00b5m under either reading."
               }
             ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "sula_protein",
-            "predicate": "negatively regulates",
-            "object": "ftsz_zring",
-            "description": "SulA inhibits FtsZ polymerization, blocking productive Z-ring assembly.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/advs.202203260",
-                "snippet": "cell division inhibitor, sulA, blocks FtsZ (a master regulator of bacterial cell division and responsible for the Z ring formation at mid-cell) polymerization",
-                "notes": "Verified against the open Wiley full text; the source links SOS activation to SulA blocking FtsZ polymerization."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "ftsz_protein",
-            "predicate": "positively regulates",
-            "object": "constriction_onset",
-            "description": "FtsZ accumulation in the Z-ring is a rate-limiting driver for onset of constriction at faster growth rates.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-54242-w",
-                "snippet": "rate limit the onset of constriction",
-                "notes": "Verified against the open Nature Communications full text; FtsZ numbers were rate-limiting for constriction onset in moderately fast E. coli growth."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "sula_protein",
-            "predicate": "contributes to",
-            "object": "sula_division_inhibition",
-            "description": "SOS-induced SulA is the inhibitory protein mediating this division-arrest branch.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/advs.202203260",
-                "snippet": "As a result, a cell division inhibitor, sulA, blocks FtsZ",
-                "notes": "Verified against the open Wiley full text; the source frames SulA as the SOS-linked inhibitor that blocks FtsZ polymerization."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "sula_division_inhibition",
-            "predicate": "contributes to",
-            "object": "division_timing_delay",
-            "description": "SulA-mediated inhibition of septation contributes to delayed division and continued elongation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/advs.202203260",
-                "snippet": "contributes to non-septate cellular filamentation",
-                "notes": "Verified against the open Wiley full text; SulA-mediated FtsZ inhibition is linked to blocked septation and filamentation."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "ftsz_zring",
-            "predicate": "positively regulates",
-            "object": "constriction_onset",
-            "description": "FtsZ bundles promote the FtsA/FtsN/core-divisome transition that starts constriction.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-54242-w",
-                "snippet": "starts the onset of constriction",
-                "notes": "Verified against the open Nature Communications full text; the proposed model routes FtsZ bundles through FtsA antiparallel filaments, FtsN recruitment, and core-divisome activation."
-              }
-            ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -198612,6 +198434,13 @@
         "action": "ADVERSARIAL_REVIEW_REPAIR",
         "changes": "Addressed PR #664 adversarial review issue #696: expanded the SOS-to-SulA division-inhibition evidence so the snippet carries SOS-regulon expression instead of only naming SOS activation.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T10:04:33Z",
+        "curator": "codex",
+        "action": "CLASSIFY_CELL_LENGTH_LARGE_BY_MEASUREMENT",
+        "changes": "The helical cells of strain ASpC2 are 8 to 18 \u00b5m long and only 0.23 \u00b5m wide. The formal METPO restriction includes 3 \u00b5m. The related synonym L_>3 excludes it. Every length reported for this isolate exceeds 3 \u00b5m under either reading. The dimensions do not establish delayed division or explain why this spirochete has a long, narrow body.",
+        "llm_assisted": true
       }
     ]
   },
@@ -198619,7 +198448,7 @@
     "identifier": "METPO:1000885",
     "label": "cell length medium",
     "definition": "A cell-length phenotype in which the longer cell dimension lies approximately between 2 and 3 micrometers.",
-    "definition_source": "DOI:10.1126/science.aaa1313",
+    "definition_source": "https://w3id.org/metpo/1000885",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -198635,9 +198464,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1126/science.aaa1313",
-        "snippet": "cell size scales with growth rate",
-        "notes": "Growth-rate-dependent size law supports medium cell length as a typical outcome at moderate growth rates."
+        "reference": "https://w3id.org/metpo/1000885",
+        "snippet": "cell length medium",
+        "notes": "METPO records the length code L_2_3. The cell measurements span the interval from 2 to 3 \u00b5m. The lower endpoint also meets the small class and the upper endpoint also meets the large class."
+      },
+      {
+        "reference": "DOI:10.1007/s00203-023-03627-4",
+        "snippet": "1.0-1.5 \u00b5m wide, and 2.0-3.0 \u00b5m long",
+        "notes": "Strain AK27 has rods 2.0 to 3.0 \u00b5m long. The diameter in millimeters reported in the same description refers to colonies."
       }
     ],
     "canonical_examples": [
@@ -198645,206 +198479,68 @@
         "taxon_id": "NCBITaxon:1232683",
         "taxon_label": "Marinobacterium lacunae",
         "reference": "DOI:10.1007/s00203-023-03627-4",
-        "note": "Marinobacterium lacunae AK27T cells measured 2.0-3.0 micrometres long in the primary species description, matching this bin."
+        "note": "Strain AK27 has rods 2.0 to 3.0 \u00b5m long. The diameter in millimeters reported in the same description refers to colonies."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cell_length_medium_growth_rate",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a numerical cell-length bin. Its graph illustrates contextual growth and division factors but is not a single protein-mediated causal mechanism.",
-        "title": "Medium cell-length under moderate growth",
-        "description": "DOI-backed graph linking moderate elongation rate and the growth-rate size law to a medium cell-length range (2\u20133 \u03bcm).",
+        "scope_notes": "This graph classifies an observed length. The reported range does not establish a particular growth rate or a common division schedule.",
+        "title": "Cell lengths of 2.0 to 3.0 \u00b5m in Marinobacterium lacunae",
+        "description": "Strain AK27 has rods 2.0 to 3.0 \u00b5m long. The diameter in millimeters reported in the same description refers to colonies. The cell measurements span the interval from 2 to 3 \u00b5m. The lower endpoint also meets the small class and the upper endpoint also meets the large class.",
         "nodes": [
           {
             "node_id": "cell_length_medium_trait",
             "label": "cell length medium",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000885",
-            "description": "Cell length approximately 2\u20133 \u03bcm."
+            "description": "A cell-length phenotype in which the longer cell dimension lies approximately between 2 and 3 micrometers.",
+            "grounding": "METPO:1000885"
           },
           {
             "node_id": "cell_length_trait",
             "label": "cell length",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000881",
-            "description": "Regulated longer cellular dimension."
+            "description": "A phenotype that inheres in a cell by virtue of its longer dimension when viewed on a plane.",
+            "grounding": "METPO:1000881"
           },
           {
-            "node_id": "moderate_growth_rate",
-            "label": "moderate growth rate",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Moderate exponential growth rate typical of common bacterial culture."
-          },
-          {
-            "node_id": "growth_rate_size_law",
-            "label": "growth-rate size law",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Empirical scaling of average cell size with growth rate."
-          },
-          {
-            "node_id": "rod_complex",
-            "label": "Rod complex (elongasome)",
-            "node_type": "PATHWAY",
-            "description": "Elongasome machinery (MreB/MreC/MreD/RodA/PBP2) directing lateral peptidoglycan synthesis."
-          },
-          {
-            "node_id": "rodA_pbp2_complex",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "RodA and PBP2 are distinct proteins grouped as a contextual synthase complex; one family identifier cannot represent both components.",
-            "label": "RodA-PBP2 complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "SEDS glycosyltransferase RodA paired with transpeptidase PBP2, the core PG-synthesizing pair of the elongasome."
-          },
-          {
-            "node_id": "pg_insertion_elongation",
-            "label": "peptidoglycan insertion during elongation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Insertion of new peptidoglycan along the cell cylinder driving elongation."
-          },
-          {
-            "node_id": "mreC_mreD_balance",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This node denotes a balance between distinct MreC and MreD proteins, not one semantically groundable protein entity.",
-            "label": "MreC/MreD balance",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Relative levels of MreC and MreD that tune elongasome transpeptidase activity."
-          },
-          {
-            "node_id": "pbp2_activity",
-            "label": "PBP2 transpeptidase activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Essential elongation transpeptidase activity of penicillin-binding protein 2."
-          },
-          {
-            "node_id": "pg_density",
-            "label": "peptidoglycan density / mechanical strength",
+            "node_id": "lenmid_long_dimension",
+            "label": "measured length of 2.0 to 3.0 \u00b5m",
             "node_type": "QUALITY",
-            "description": "Density and mechanical integrity of the peptidoglycan sacculus."
-          },
-          {
-            "node_id": "rod_shape",
-            "label": "rod shape",
-            "node_type": "TRAIT",
-            "description": "Elongated cylindrical (rod) cell morphology."
-          },
-          {
-            "node_id": "membrane_synthesis",
-            "label": "membrane synthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Synthesis of membrane lipids (fatty acid/phospholipid synthesis)."
-          },
-          {
-            "node_id": "envelope_balance_state",
-            "label": "PG-membrane envelope balance",
-            "node_type": "STATE",
-            "description": "Balanced synthesis of peptidoglycan cell wall and cell membrane required for normal growth and shape."
+            "description": "The reported long dimension of Marinobacterium lacunae AK27.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation includes a specific isolate and an interval in micrometers. A general term for length would omit that context."
           }
         ],
         "edges": [
           {
-            "subject": "moderate_growth_rate",
-            "predicate": "feeds into",
-            "object": "growth_rate_size_law",
-            "description": "Moderate exponential growth rates engage the growth-rate size law.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1126/science.aaa1313",
-                "snippet": "cell size scales with growth rate",
-                "notes": "Supports growth rate as the input to the size-scaling relationship."
-              }
-            ]
-          },
-          {
-            "subject": "growth_rate_size_law",
-            "predicate": "confers",
-            "object": "cell_length_medium_trait",
-            "description": "At moderate growth rates the size law produces medium cell length.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1126/science.aaa1313",
-                "snippet": "cell size scales with growth rate",
-                "notes": "Supports medium length as the expected size at moderate growth rates."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
             "subject": "cell_length_medium_trait",
             "predicate": "is a",
             "object": "cell_length_trait",
-            "description": "Medium cell length is a quantitative bin of the cell-length phenotype.",
+            "description": "This category narrows the range of the longer cell dimension.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cub.2014.07.022",
-                "snippet": "cell size is tightly controlled",
-                "notes": "Supports medium length as a value within the regulated cell-length distribution."
+                "reference": "https://w3id.org/metpo/1000881",
+                "snippet": "longer dimension when viewed on a plane",
+                "notes": "The direct parent is METPO:1000881. Its definition specifies which cell dimension to compare with the limits."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "rodA_pbp2_complex",
-            "predicate": "enables",
-            "object": "pg_insertion_elongation",
-            "description": "RodA glycosyltransferase and PBP2 transpeptidase together enable peptidoglycan insertion that drives elongation.",
+            "subject": "lenmid_long_dimension",
+            "predicate": "confers",
+            "object": "cell_length_medium_trait",
+            "description": "The observed length range of AK27 falls within this category.",
             "evidence": [
               {
-                "reference": "DOI:10.1002/mbo3.1385",
-                "notes": "RodA is a glycosyltransferase and PBP2 a transpeptidase required for cell elongation; Rod-complex rotation supports even PG insertion along the cylinder (broadly curatable general rod-bacterium mechanism)."
+                "reference": "DOI:10.1007/s00203-023-03627-4",
+                "snippet": "2.0-3.0 \u00b5m long",
+                "notes": "The cell measurements span the interval from 2 to 3 \u00b5m. The lower endpoint also meets the small class and the upper endpoint also meets the large class."
               }
             ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "mreC_mreD_balance",
-            "predicate": "modulates",
-            "object": "pbp2_activity",
-            "description": "The balance between MreC and MreD modulates PBP2, the essential elongation transpeptidase.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/mbo3.1385",
-                "notes": "\"the balance between MreC and MreD modulates PBP2 activity\" - mechanistic edge for elongation control."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "rod_complex",
-            "predicate": "increases",
-            "object": "pg_density",
-            "description": "An intact Rod complex builds dense peptidoglycan; loss yields PG with large holes and reduced mechanical strength.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/mbo3.1385",
-                "notes": "\"The Rod complex may be a determinant not only for the whole shape of peptidoglycan but also for its highly dense structure.\""
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "pg_density",
-            "predicate": "maintains",
-            "object": "rod_shape",
-            "description": "Dense peptidoglycan produced by the elongation machinery maintains rod shape, the morphology context for medium cell length.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/mbo3.1385",
-                "notes": "\"PG determines bacterial cell shape\" - elongation machinery and dense PG determine whole-cell rod shape."
-              }
-            ]
-          },
-          {
-            "subject": "membrane_synthesis",
-            "predicate": "balances with PG synthesis to maintain",
-            "object": "envelope_balance_state",
-            "description": "Balanced membrane and peptidoglycan synthesis is critical; reducing membrane synthesis restores balance when PG capacity is limited.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.00475-23",
-                "notes": "\"Balanced synthesis of the peptidoglycan cell wall and the cell membrane is critical\" - broader envelope-balance mechanism affecting elongation and shape."
-              }
-            ]
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -198905,6 +198601,13 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Marinobacterium lacunae (NCBITaxon:1232683; DOI:10.1007/s00203-023-03627-4). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T10:04:33Z",
+        "curator": "codex",
+        "action": "CLASSIFY_CELL_LENGTH_MEDIUM_BY_MEASUREMENT",
+        "changes": "Strain AK27 has rods 2.0 to 3.0 \u00b5m long. The diameter in millimeters reported in the same description refers to colonies. The cell measurements span the interval from 2 to 3 \u00b5m. The lower endpoint also meets the small class and the upper endpoint also meets the large class. The reported range does not establish a particular growth rate or a common division schedule.",
+        "llm_assisted": true
       }
     ]
   },
@@ -198912,7 +198615,7 @@
     "identifier": "METPO:1000884",
     "label": "cell length small",
     "definition": "A cell-length phenotype in which the longer cell dimension lies approximately between 1.3 and 2 micrometers.",
-    "definition_source": "DOI:10.1016/j.cell.2014.11.022",
+    "definition_source": "https://w3id.org/metpo/1000884",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -198928,9 +198631,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1016/j.cell.2014.11.022",
-        "snippet": "cells grow by a fixed amount between divisions",
-        "notes": "Adder-model paper supports a defined inter-divisional length increment that produces a narrow length distribution at standard growth conditions."
+        "reference": "https://w3id.org/metpo/1000884",
+        "snippet": "cell length small",
+        "notes": "METPO records the length code L_1.3_2. The reported range lies within the inclusive limits of 1.3 and 2 \u00b5m. A cell measuring exactly 2 \u00b5m also meets the lower limit of the medium class."
+      },
+      {
+        "reference": "DOI:10.1007/s10482-024-01948-y",
+        "snippet": "0.5-0.6 \u00b5m in width and 1.8-2.0 \u03bcm in length",
+        "notes": "The rods of strain NTOU-MSR1 measured approximately 1.8 to 2.0 \u00b5m in length and 0.5 to 0.6 \u00b5m in width."
       }
     ],
     "canonical_examples": [
@@ -198938,242 +198646,68 @@
         "taxon_id": "NCBITaxon:3028314",
         "taxon_label": "Oceanimonas pelagia",
         "reference": "DOI:10.1007/s10482-024-01948-y",
-        "note": "Oceanimonas pelagia NTOU-MSR1T cells measured approximately 1.8-2.0 micrometres long, within the approximately 1.3-2.0-micrometre bin."
+        "note": "The rods of strain NTOU-MSR1 measured approximately 1.8 to 2.0 \u00b5m in length and 0.5 to 0.6 \u00b5m in width."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cell_length_small_size_setpoint",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a numerical cell-length bin. Its graph provides contextual examples of division control but does not define a single causal mechanism for every cell in the bin.",
-        "title": "Small cell-length size setpoint",
-        "description": "DOI-backed graph linking adder-controlled size homeostasis to a small cell-length range (1.3\u20132 \u03bcm).",
+        "scope_notes": "This graph classifies an observed length. The description does not measure increments between divisions or establish a protein mechanism for this interval.",
+        "title": "Cell lengths of 1.8 to 2.0 \u00b5m in Oceanimonas pelagia",
+        "description": "The rods of strain NTOU-MSR1 measured approximately 1.8 to 2.0 \u00b5m in length and 0.5 to 0.6 \u00b5m in width. The reported range lies within the inclusive limits of 1.3 and 2 \u00b5m. A cell measuring exactly 2 \u00b5m also meets the lower limit of the medium class.",
         "nodes": [
           {
             "node_id": "cell_length_small_trait",
             "label": "cell length small",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000884",
-            "description": "Cell length approximately 1.3\u20132 \u03bcm."
+            "description": "A cell-length phenotype in which the longer cell dimension lies approximately between 1.3 and 2 micrometers.",
+            "grounding": "METPO:1000884"
           },
           {
             "node_id": "cell_length_trait",
             "label": "cell length",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000881",
-            "description": "Regulated longer cellular dimension."
+            "description": "A phenotype that inheres in a cell by virtue of its longer dimension when viewed on a plane.",
+            "grounding": "METPO:1000881"
           },
           {
-            "node_id": "adder_principle",
-            "label": "adder size control",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Fixed inter-division length increment underlying size homeostasis."
-          },
-          {
-            "node_id": "standard_growth_conditions",
-            "label": "standard growth conditions",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Routine laboratory growth conditions producing typical bacterial cell sizes."
-          },
-          {
-            "node_id": "ftsz_abundance",
-            "label": "FtsZ abundance",
+            "node_id": "lensmall_long_dimension",
+            "label": "measured length of 1.8 to 2.0 \u00b5m",
             "node_type": "QUALITY",
-            "description": "Relative cellular level of the tubulin-like division protein FtsZ."
-          },
-          {
-            "node_id": "division_timing",
-            "label": "cell division timing",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Timing/onset of septal constriction and cell division."
-          },
-          {
-            "node_id": "ftsz_ring_formation",
-            "label": "FtsZ ring formation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Assembly of the cytokinetic Z ring at the division site."
-          },
-          {
-            "node_id": "ftsn",
+            "description": "The reported long dimension of Oceanimonas pelagia NTOU-MSR1.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "The contextual source supports the FtsN label, but an exact semantic family term was not verified in this review.",
-            "label": "FtsN",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Divisome protein that allosterically activates septal PG synthesis."
-          },
-          {
-            "node_id": "ftswi_complex",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "FtsW and FtsI are distinct components grouped as a complex; one protein-family identifier cannot denote the pair.",
-            "label": "FtsWI septal PG synthase complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "FtsWI (within FtsQLBWI) septal peptidoglycan synthase complex."
-          },
-          {
-            "node_id": "septal_pg_synthesis",
-            "label": "septal peptidoglycan synthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Synthesis of septal peptidoglycan during cytokinesis."
-          },
-          {
-            "node_id": "zring_condensation",
-            "label": "Z-ring condensation and stability",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Condensation and stabilization of the FtsZ ring."
-          },
-          {
-            "node_id": "ftsz_protoring",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This denotes an assembled FtsZ proto-ring structure rather than one exact protein-family entity.",
-            "label": "FtsZ proto-ring (with FtsA/ZipA)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "FtsZ proto-ring tethered by FtsA/ZipA initiating divisome assembly."
-          },
-          {
-            "node_id": "divisome_assembly",
-            "label": "divisome assembly",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Assembly of the division machinery and septal synthesis."
-          },
-          {
-            "node_id": "min_nucleoid_occlusion",
-            "label": "Min system and nucleoid occlusion",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Spatial regulators positioning FtsZ at midcell."
-          },
-          {
-            "node_id": "ftsz_midcell_positioning",
-            "label": "FtsZ positioning at midcell",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Correct placement of FtsZ at the cell midpoint for symmetric division."
+            "grounding_notes": "The observation includes a specific isolate and an interval in micrometers. A general term for length would omit that context."
           }
         ],
         "edges": [
           {
-            "subject": "standard_growth_conditions",
-            "predicate": "enables",
-            "object": "adder_principle",
-            "description": "Standard nutrient/temperature regimes maintain adder size control.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.cell.2014.11.022",
-                "snippet": "cells grow by a fixed amount between divisions",
-                "notes": "Supports adder control under typical growth regimes."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "adder_principle",
-            "predicate": "confers",
-            "object": "cell_length_small_trait",
-            "description": "Adder homeostasis under standard conditions yields a narrow length distribution in the small range.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.cell.2014.11.022",
-                "snippet": "cells grow by a fixed amount between divisions",
-                "notes": "Supports small length as a typical adder-controlled outcome."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
             "subject": "cell_length_small_trait",
             "predicate": "is a",
             "object": "cell_length_trait",
-            "description": "Small cell length is a quantitative bin of the cell-length phenotype.",
+            "description": "This category narrows the range of the longer cell dimension.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cub.2014.07.022",
-                "snippet": "cell size is tightly controlled",
-                "notes": "Supports small length as a value within the regulated cell-length distribution."
+                "reference": "https://w3id.org/metpo/1000881",
+                "snippet": "longer dimension when viewed on a plane",
+                "notes": "The direct parent is METPO:1000881. Its definition specifies which cell dimension to compare with the limits."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "ftsz_abundance",
-            "predicate": "contributes to",
-            "object": "division_timing",
-            "description": "FtsZ abundance is a rate-limiting factor for E. coli cell division timing.",
+            "subject": "lensmall_long_dimension",
+            "predicate": "confers",
+            "object": "cell_length_small_trait",
+            "description": "The observed length range of NTOU-MSR1 falls within this category.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-54242-w",
-                "snippet": "FtsZ numbers in the cell are one of the rate-limiting factors for cell divisions in E. coli",
-                "notes": "Verified against the public Nature Communications abstract; M\u00e4nnik et al. identify FtsZ number as a rate-limiting factor for E. coli cell division."
+                "reference": "DOI:10.1007/s10482-024-01948-y",
+                "snippet": "1.8-2.0 \u03bcm in length",
+                "notes": "The reported range lies within the inclusive limits of 1.3 and 2 \u00b5m. A cell measuring exactly 2 \u00b5m also meets the lower limit of the medium class."
               }
             ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "ftsz_ring_formation",
-            "predicate": "modulates",
-            "object": "cell_length_trait",
-            "description": "Delayed FtsZ ring formation delays division until the cell reaches a larger size, increasing cell length.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-41487-0",
-                "snippet": "delays the FtsZ ring formation, which in turn allows the cell to grow for a longer time",
-                "notes": "Verified against the open Nature Communications introduction; Vashistha et al. describe Min-imbalance delaying FtsZ ring formation and giving cells more time to grow before division."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "ftsn",
-            "predicate": "activates",
-            "object": "ftswi_complex",
-            "description": "FtsN allosterically activates the FtsWI septal PG synthase complex.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-52217-5",
-                "snippet": "FtsN activates sPG synthesis by switching FtsA and the FtsQLBWI complex to the active state",
-                "notes": "Verified against the open Nature Communications full text; Gong et al. route FtsN-mediated septal peptidoglycan synthesis through the active FtsQLBWI complex that contains FtsW and FtsI."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "septal_pg_synthesis",
-            "predicate": "promotes",
-            "object": "zring_condensation",
-            "description": "Septal peptidoglycan synthesis feeds back to promote Z-ring condensation and stability.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-52217-5",
-                "snippet": "sPG synthesis in turn promotes Z ring condensation and stability",
-                "notes": "Verified against the open Nature Communications full text; Gong et al. show a positive-feedback loop from septal peptidoglycan synthesis to the Z ring."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "ftsz_protoring",
-            "predicate": "enables",
-            "object": "divisome_assembly",
-            "description": "The FtsZ proto-ring with FtsA/ZipA localizes and organizes divisome assembly at midcell.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41579-023-00942-x",
-                "snippet": "FtsZ, to localize and organize the cell division machinery, the divisome",
-                "notes": "Verified against the public PubMed abstract for the Nature Reviews Microbiology article; Cameron and Margolin review FtsZ as the tubulin homolog that organizes the divisome."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "min_nucleoid_occlusion",
-            "predicate": "regulates",
-            "object": "ftsz_midcell_positioning",
-            "description": "Min and nucleoid-occlusion systems regulate FtsZ placement at midcell for proper division-site selection.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s42003-024-07279-y",
-                "snippet": "Min or nucleoid occlusion systems for positioning FtsZ at mid cell division sites",
-                "notes": "Verified against the public Communications Biology abstract; Hayashi et al. require at least one of the Min or nucleoid-occlusion systems for midcell FtsZ positioning in E. coli L-forms."
-              }
-            ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -199269,6 +198803,13 @@
         "action": "REVIEW_CAUSAL_EVIDENCE",
         "changes": "Reviewed the cell_length_small_size_setpoint graph for issue #183: added exact snippets to 6 FtsZ/divisome evidence items, grounded 3 residual predicates, and retyped FtsZ abundance as a QUALITY node. The METPO 1.3-2 micrometre length bin remains a nonmechanistic classification. No paid research service was called.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T10:04:33Z",
+        "curator": "codex",
+        "action": "CLASSIFY_CELL_LENGTH_SMALL_BY_MEASUREMENT",
+        "changes": "The rods of strain NTOU-MSR1 measured approximately 1.8 to 2.0 \u00b5m in length and 0.5 to 0.6 \u00b5m in width. The reported range lies within the inclusive limits of 1.3 and 2 \u00b5m. A cell measuring exactly 2 \u00b5m also meets the lower limit of the medium class. The description does not measure increments between divisions or establish a protein mechanism for this interval.",
+        "llm_assisted": true
       }
     ]
   },
@@ -199276,7 +198817,7 @@
     "identifier": "METPO:1000883",
     "label": "cell length very small",
     "definition": "A cell-length phenotype in which the longer cell dimension is at most approximately 1.3 micrometers.",
-    "definition_source": "DOI:10.1038/ismej.2014.60",
+    "definition_source": "https://w3id.org/metpo/1000883",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -199292,9 +198833,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1038/ismej.2014.60",
-        "snippet": "small cells and genomes",
-        "notes": "Streamlining review links very small cell sizes to oligotrophic lifestyle and reduced cellular material requirements."
+        "reference": "https://w3id.org/metpo/1000883",
+        "snippet": "cell length very small",
+        "notes": "METPO records the length code L_<=1.3. The full range lies below the shared limit of 1.3 \u00b5m. METPO includes that endpoint in both the very small and small classes."
+      },
+      {
+        "reference": "DOI:10.1099/ijsem.0.003839",
+        "snippet": "0.5-0.7 \u00b5m wide and 1.0-1.2 \u00b5m long",
+        "notes": "The description gives a length of 1.0 to 1.2 \u00b5m and a width of 0.5 to 0.7 \u00b5m for strain ALS 84."
       }
     ],
     "canonical_examples": [
@@ -199302,180 +198848,68 @@
         "taxon_id": "NCBITaxon:2585141",
         "taxon_label": "Flavicella sediminum",
         "reference": "DOI:10.1099/ijsem.0.003839",
-        "note": "Flavicella sediminum ALS 84T cells measured 1.0-1.2 micrometres long in the primary species description, wholly inside the at-most-1.3-micrometre bin."
+        "note": "The description gives a length of 1.0 to 1.2 \u00b5m and a width of 0.5 to 0.7 \u00b5m for strain ALS 84."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "cell_length_very_small_streamlining",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a numerical cell-length bin. Its streamlined-cell graph is contextual background, not a universal protein-mediated mechanism for the measured size class.",
-        "title": "Very-small cell-length streamlining",
-        "description": "DOI-backed graph linking strong nutrient limitation and streamlining selection to very-small cell length (\u22641.3 \u03bcm).",
+        "scope_notes": "This graph classifies an observed length. Cell length alone does not establish genome streamlining or adaptation to low nutrient availability.",
+        "title": "Cell lengths of 1.0 to 1.2 \u00b5m in Flavicella sediminum",
+        "description": "The description gives a length of 1.0 to 1.2 \u00b5m and a width of 0.5 to 0.7 \u00b5m for strain ALS 84. The full range lies below the shared limit of 1.3 \u00b5m. METPO includes that endpoint in both the very small and small classes.",
         "nodes": [
           {
             "node_id": "cell_length_very_small_trait",
             "label": "cell length very small",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000883",
-            "description": "Cell length at most ~1.3 \u03bcm."
+            "description": "A cell-length phenotype in which the longer cell dimension is at most approximately 1.3 micrometers.",
+            "grounding": "METPO:1000883"
           },
           {
             "node_id": "cell_length_trait",
             "label": "cell length",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000881",
-            "description": "Longer cellular dimension under shared size regulation."
+            "description": "A phenotype that inheres in a cell by virtue of its longer dimension when viewed on a plane.",
+            "grounding": "METPO:1000881"
           },
           {
-            "node_id": "streamlining_selection",
-            "label": "streamlining selection",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Selection for reduced cellular and genomic material under chronic nutrient limitation."
-          },
-          {
-            "node_id": "oligotrophic_environment",
-            "label": "oligotrophic environment",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Persistent low-nutrient setting that favors miniaturized cells."
-          },
-          {
-            "node_id": "genome_streamlining",
-            "label": "genome streamlining",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Adaptive reduction of genome size and cellular material, characterized by small cells (~1 um) and small genomes."
-          },
-          {
-            "node_id": "carbon_limitation",
-            "label": "carbon limitation",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Low carbon availability, an ecological driver associated with streamlining."
-          },
-          {
-            "node_id": "nitrogen_limitation",
-            "label": "nitrogen limitation",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Low nitrogen availability, an ecological driver associated with streamlining."
-          },
-          {
-            "node_id": "reduced_transcriptional_regulation",
-            "label": "reduced transcriptional regulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Reduction of transcriptional regulatory machinery in oligotrophic microorganisms."
-          },
-          {
-            "node_id": "nutrient_poor_environment",
-            "label": "nutrient-poor environment",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Environment with low nutrient availability favoring low-regulation, streamlined strategies."
+            "node_id": "lentiny_long_dimension",
+            "label": "measured length of 1.0 to 1.2 \u00b5m",
+            "node_type": "QUALITY",
+            "description": "The reported long dimension of Flavicella sediminum ALS 84.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation includes a specific isolate and an interval in micrometers. A general term for length would omit that context."
           }
         ],
         "edges": [
           {
-            "subject": "oligotrophic_environment",
-            "predicate": "regulates",
-            "object": "streamlining_selection",
-            "description": "Persistent oligotrophy selects for streamlined cells and genomes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/ismej.2014.60",
-                "snippet": "small cells and genomes",
-                "notes": "Supports oligotrophic regimes as drivers of cell miniaturization."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "streamlining_selection",
-            "predicate": "confers",
-            "object": "cell_length_very_small_trait",
-            "description": "Streamlining selection produces very small cell length values.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/ismej.2014.60",
-                "snippet": "small cells",
-                "notes": "Supports very small length as an outcome of streamlining selection."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
             "subject": "cell_length_very_small_trait",
             "predicate": "is a",
             "object": "cell_length_trait",
-            "description": "Very small cell length is a quantitative bin of the cell-length phenotype.",
+            "description": "This category narrows the range of the longer cell dimension.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cub.2014.07.022",
-                "snippet": "cell size is tightly controlled",
-                "notes": "Supports very small cell length as a value within the regulated cell-length distribution."
+                "reference": "https://w3id.org/metpo/1000881",
+                "snippet": "longer dimension when viewed on a plane",
+                "notes": "The direct parent is METPO:1000881. Its definition specifies which cell dimension to compare with the limits."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "oligotrophic_environment",
-            "predicate": "selects for",
-            "object": "genome_streamlining",
-            "description": "Oligotrophic environments select for genome streamlining.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mSphereDirect.00011-19",
-                "notes": "Genome streamlining is characterized by small cells (~1 um), small genomes (~1-2 Mbp), and is strongly associated with carbon and nitrogen limitation."
-              }
-            ],
-            "predicate_id": "METPO:2007401"
-          },
-          {
-            "subject": "carbon_limitation",
-            "predicate": "associated with",
-            "object": "genome_streamlining",
-            "description": "Carbon limitation is associated with genome streamlining.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mSphereDirect.00011-19",
-                "notes": "Streamlining is strongly associated with carbon and nitrogen limitation."
-              }
-            ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "nitrogen_limitation",
-            "predicate": "associated with",
-            "object": "genome_streamlining",
-            "description": "Nitrogen limitation is associated with genome streamlining.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mSphereDirect.00011-19",
-                "notes": "Streamlining is strongly associated with carbon and nitrogen limitation."
-              }
-            ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "genome_streamlining",
-            "predicate": "contributes to",
+            "subject": "lentiny_long_dimension",
+            "predicate": "confers",
             "object": "cell_length_very_small_trait",
-            "description": "Genome streamlining contributes to very small cell size.",
+            "description": "The observed length range of ALS 84 falls within this category.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-48591-9",
-                "notes": "Prominent oligotrophic taxa (SAR11, Prochlorococcus) have streamlined genomes (~1.5 Mb) and extremely small cell volumes (~0.1 um3)."
+                "reference": "DOI:10.1099/ijsem.0.003839",
+                "snippet": "1.0-1.2 \u00b5m long",
+                "notes": "The full range lies below the shared limit of 1.3 \u00b5m. METPO includes that endpoint in both the very small and small classes."
               }
             ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "reduced_transcriptional_regulation",
-            "predicate": "enhances fitness in",
-            "object": "nutrient_poor_environment",
-            "description": "Reduced transcriptional regulation enhances fitness in nutrient-poor environments, a companion of streamlining.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/MMBR.00124-22",
-                "notes": "A reduction of transcriptional regulation in aquatic oligotrophic microorganisms enhances fitness in nutrient-poor environments."
-              }
-            ]
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -199549,6 +198983,13 @@
         "curator": "codex",
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Flavicella sediminum (NCBITaxon:2585141; DOI:10.1099/ijsem.0.003839). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T10:04:33Z",
+        "curator": "codex",
+        "action": "CLASSIFY_CELL_LENGTH_VERY_SMALL_BY_MEASUREMENT",
+        "changes": "The description gives a length of 1.0 to 1.2 \u00b5m and a width of 0.5 to 0.7 \u00b5m for strain ALS 84. The full range lies below the shared limit of 1.3 \u00b5m. METPO includes that endpoint in both the very small and small classes. Cell length alone does not establish genome streamlining or adaptation to low nutrient availability.",
         "llm_assisted": true
       }
     ]
