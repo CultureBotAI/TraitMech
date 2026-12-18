@@ -1,177 +1,92 @@
 identifier: METPO:1000432
 label: GC high
-definition: A GC-content phenotype with genome-wide GC composition at or below approximately
-  42.65% (the METPO `GC_<=42.65` bin; note that the upstream label 'high' does not
-  match this numeric threshold, but the synonym is preserved as the authoritative
-  bin definition).
-definition_source: DOI:10.1038/nrg2358
+definition: A genomic GC content of 66.3% or more under the formal METPO restriction.
+  The lower endpoint also belongs to GC mid2.
+definition_source: https://w3id.org/metpo/1000432
 trait_category: GENOMICS
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000127
 synonyms:
-- synonym_text: GC_<=42.65
+- synonym_text: GC_>66.3
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrg2358
-  snippet: GC content
-  notes: Bacterial-genome review supports the lower end of GC content as a distinct
-    genomic-composition phenotype.
+- reference: https://w3id.org/metpo/1000432
+  snippet: GC_>66.3 GC high
+  notes: The synonym and label appear together in the METPO release. The reported
+    value exceeds 66.3%. The formal minimum includes 66.3%, despite the strict inequality
+    in the related synonym GC_>66.3.
+- reference: DOI:10.1038/417141a
+  snippet: 8,667,507 base pair linear chromosome
+  notes: The primary paper identifies the chromosome. Table 1 of the comparative review
+    cites that paper and lists the same chromosome length.
+- reference: DOI:10.1093/femsre/fuw028
+  snippet: Streptomyces coelicolor
+  notes: Table 1 gives 72.1 in the GC content column. The adjacent 88.9 is the coding
+    density.
 canonical_examples:
-- taxon_id: NCBITaxon:243273
-  taxon_label: Mycoplasmoides genitalium G37
-  reference: DOI:10.1126/science.270.5235.397
-  note: The complete Mycoplasmoides genitalium G37 genome is approximately 31.7% GC,
-    wholly below this record's authoritative 42.65% threshold.
+- taxon_id: NCBITaxon:100226
+  taxon_label: Streptomyces coelicolor A3(2)
+  reference: DOI:10.1038/417141a
+  note: Bentley and colleagues describe the 8,667,507 bp chromosome of A3(2). Table
+    1 of the comparative review (DOI:10.1093/femsre/fuw028) attributes 72.1% GC to
+    this genome.
 causal_graphs:
-- graph_id: gc_high_low_gc_bin
-  title: GC-high (METPO ≤42.65%) low-GC bin
+- graph_id: gc_high_streptomyces_chromosome
+  title: The 72.1% GC chromosome of Streptomyces coelicolor A3(2)
   scope_status: NONMECHANISTIC
-  scope_notes: This genomics record is a measurement, genomic-element classification,
-    or population-level descriptor rather than one taxon-specific protein mechanism;
-    contextual protein nodes do not receive token UniProt examples.
-  description: DOI-backed graph linking AT-biased mutation pressure to a GC content
-    at or below ~42.65% (the threshold encoded by the METPO synonym GC_<=42.65 on
-    this record).
+  scope_notes: The formal minimum and the synonym agree on this example. At exactly
+    66.3%, the formal definitions include both GC mid2 and GC high.
+  description: The comparative table lists 72.1% GC for the Streptomyces coelicolor
+    chromosome described by Bentley and colleagues. The reported value exceeds 66.3%.
+    The formal minimum includes 66.3%, despite the strict inequality in the related
+    synonym GC_>66.3.
   nodes:
   - node_id: gc_high_trait
     label: GC high
     node_type: TRAIT
+    description: A genomic GC content of 66.3% or more under the formal METPO restriction.
+      The lower endpoint also belongs to GC mid2.
     grounding: METPO:1000432
-    description: GC content at or below ~42.65% (per METPO synonym GC_<=42.65).
-  - node_id: gc_content
+  - node_id: gc_content_trait
     label: GC content
     node_type: TRAIT
+    description: A quality that is describing the percentage of guanine and cytosine
+      nucleotides in genomic DNA, calculated as the ratio of GC base pairs to total
+      base pairs.
     grounding: METPO:1000127
-    description: Percentage of guanine and cytosine nucleotides in genomic DNA.
-  - node_id: at_mutation_bias
-    label: AT-biased mutation pressure
-    node_type: BIOLOGICAL_PROCESS
-    description: Mutational bias favoring AT base pairs that lowers genome-wide GC
-      content.
-  - node_id: cytosine_deamination
-    label: Cytosine deamination
-    node_type: BIOLOGICAL_PROCESS
-    description: Spontaneous conversion of cytosine to uracil, read as thymine at
-      replication, causing GC-eroding G->A transitions.
-  - node_id: udg_loss
-    label: Loss of uracil-DNA glycosylase (UDG family)
-    node_type: BIOLOGICAL_PROCESS
-    description: Loss of UDG-family base-excision repair activity, leaving deaminated
-      cytosine (uracil) unrepaired.
-  - node_id: ber_glycosylase_loss
-    label: Loss of BER glycosylases (Tag/AlkA/MPG/Nei)
-    node_type: BIOLOGICAL_PROCESS
-    description: Concerted loss of base-excision-repair glycosylases removing defenses
-      against GC-eroding small-base lesions.
-  - node_id: mutt_loss
-    label: Loss of MutT nucleotide-pool sanitization
-    node_type: BIOLOGICAL_PROCESS
-    description: Loss of MutT-family dNTP-pool sanitizing activity, contributing to
-      mutational dysregulation.
-  - node_id: hypermutator_state
-    label: Hypermutator phenotype
-    node_type: STATE
-    description: Elevated genome-wide mutation rate with GC-eroding mutation spectra
-      arising from repair-gene loss.
-  - node_id: gc3_at_enrichment
-    label: Third-codon-position AT enrichment
-    node_type: BIOLOGICAL_PROCESS
-    description: Preferential substitution of synonymous third codon positions toward
-      AT-rich nucleotides.
-  - node_id: purifying_selection_bgc
-    label: Purifying selection and biased gene conversion
-    node_type: BIOLOGICAL_PROCESS
-    description: Selection and GC-biased gene conversion that counteract AT mutation
-      bias and resist GC decline.
+  - node_id: gc_high_genome_value
+    label: 72.1% genomic GC in Streptomyces coelicolor A3(2)
+    node_type: QUALITY
+    description: The comparative table lists 72.1% GC for the Streptomyces coelicolor
+      chromosome described by Bentley and colleagues.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation includes a particular published value and organism.
+      METPO:1000127 describes the measured quality in general.
   edges:
-  - subject: at_mutation_bias
-    predicate: confers
-    object: gc_high_trait
-    description: AT-biased mutation pressure produces low genome-wide GC composition.
-    evidence:
-    - reference: DOI:10.1186/1471-2148-10-374
-      snippet: mutation bias
-      notes: Supports mutation bias as the primary driver of low-GC composition.
-    predicate_id: METPO:2007700
   - subject: gc_high_trait
     predicate: is a
-    object: gc_content
-    description: GC high is a quantitative bin of the GC-content phenotype.
+    object: gc_content_trait
+    description: The class restricts the percentage of genomic DNA made up of guanine
+      and cytosine.
     evidence:
-    - reference: DOI:10.1038/nrg2358
-      snippet: GC content
-      notes: Supports the ≤42.65% bin as a value within the GC-content distribution.
+    - reference: https://w3id.org/metpo/1000127
+      snippet: percentage of guanine and cytosine nucleotides in genomic DNA
+      notes: The release places this class directly under GC content. The numerical
+        limits restrict the value of this quality.
     predicate_id: rdfs:subClassOf
-  - subject: cytosine_deamination
-    predicate: contributes to
+  - subject: gc_high_genome_value
+    predicate: confers
     object: gc_high_trait
-    description: Cytosine deamination drives AT-enriching G->A transitions lowering
-      genome-wide GC.
+    description: The published percentage falls inside this interval.
     evidence:
-    - reference: DOI:10.1038/s41467-026-71228-y
-      notes: Spontaneous cytosine deamination produces unrepaired uracil read as thymine,
-        causing G->A transitions (pages 6-7).
-    predicate_id: RO:0002326
-  - subject: udg_loss
-    predicate: causally promotes
-    object: gc_high_trait
-    description: Loss of UDG repair leaves deaminated cytosine unrepaired, promoting
-      GC erosion.
-    evidence:
-    - reference: DOI:10.1038/s41467-026-71228-y
-      notes: Absence of DNA glycosylases compromises repair of deaminated cytosine
-        (uracil), causing G->A transitions (pages 6-7).
-  - subject: ber_glycosylase_loss
-    predicate: causally promotes
-    object: gc_high_trait
-    description: Concerted loss of BER glycosylases biases mutation spectra toward
-      GC-eroding changes.
-    evidence:
-    - reference: DOI:10.1038/s41467-026-71228-y
-      notes: Concerted loss of Tag/AlkA/MPG, UDG, Nei, MutT removed defenses against
-        small-base lesions; mutation spectra biased toward GC-eroding changes (pages
-        8-9).
-  - subject: mutt_loss
-    predicate: causally promotes
-    object: gc_high_trait
-    description: Loss of MutT nucleotide-pool sanitization contributes to GC-eroding
-      mutational dysregulation.
-    evidence:
-    - reference: DOI:10.1038/s41467-026-71228-y
-      notes: Concerted loss of sanitizing enzymes including MutT removed defenses;
-        analogues showed mutation spectra biased toward GC-eroding changes (pages
-        8-9).
-  - subject: hypermutator_state
-    predicate: causally promotes
-    object: gc_high_trait
-    description: Hypermutator state provides a mechanistic path to genome-wide AT
-      enrichment.
-    evidence:
-    - reference: DOI:10.1038/s41467-026-71228-y
-      notes: Mutator phenotypes (10- to 1e4-fold) with GC-eroding mutation spectra
-        provide a mechanistic path to AT-enrichment (pages 8-9).
-  - subject: gc3_at_enrichment
-    predicate: contributes to
-    object: gc_high_trait
-    description: AT-rich substitution at third codon positions is a principal driver
-      of decreased GC.
-    evidence:
-    - reference: DOI:10.1038/s41467-026-71228-y
-      notes: Substitution of third codon positions with AT-rich nucleotides identified
-        as a principal driver of decreased GC (pages 9-10).
-    predicate_id: RO:0002326
-  - subject: purifying_selection_bgc
-    predicate: opposes
-    object: gc_high_trait
-    description: Purifying selection and biased gene conversion counteract AT bias,
-      resisting GC decline.
-    evidence:
-    - reference: DOI:10.63635/mrj.v1i4.188
-      notes: Purifying selection and biased gene conversion can counteract AT bias
-        (pages 3-5).
+    - reference: DOI:10.1093/femsre/fuw028
+      snippet: Bentley et al. (2002)
+      notes: The row linked to this publication gives 72.1% GC. This exceeds both
+        the formal minimum and the threshold in the related synonym.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.818260+00:00'
   curator: seed_from_metpo
@@ -230,4 +145,12 @@ curation_history:
     canonical example(s): Mycoplasmoides genitalium G37 (NCBITaxon:243273; DOI:10.1126/science.270.5235.397).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-18T14:03:26Z'
+  curator: codex
+  action: RESTORE_THE_HIGH_GC_INTERVAL_AND_DOCUMENT_THE_SYNONYM_CONFLICT
+  changes: Correct the inverted synonym and definition. Preserve the release synonym
+    GC_>66.3 with an explicit note that the formal minimum is inclusive. Reconcile
+    the genome paper with the chromosome length, gene count and GC percentage in Table
+    1 of the comparative review.
   llm_assisted: true
