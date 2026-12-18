@@ -212730,8 +212730,8 @@
   {
     "identifier": "METPO:1000676",
     "label": "helical shaped",
-    "definition": "A cell shape in which an organism has a corkscrew-like helical cell body with curvature and twist along its long axis.",
-    "definition_source": "DOI:10.1016/j.cell.2010.03.046",
+    "definition": "A cell shape in which the long axis of the cell body winds around an axis as it advances, giving the cell a corkscrew form.",
+    "definition_source": "DOI:10.1128/mBio.01557-19",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -212748,214 +212748,250 @@
     "created_by": "Jed Dongjin Kim-Ozaeta",
     "evidence": [
       {
-        "reference": "DOI:10.1016/j.cell.2010.03.046",
-        "snippet": "coordinated action of multiple proteins relaxes peptidoglycan crosslinking",
-        "notes": "Supports a mechanistic basis for helical bacterial cell curvature and twist in Helicobacter pylori."
+        "reference": "https://w3id.org/metpo/1000676",
+        "snippet": "helical shaped",
+        "notes": "The release provides the class label and parent. The definition describes the cell body in the published example."
+      },
+      {
+        "reference": "DOI:10.1128/mBio.01557-19",
+        "snippet": "subpopulation of helical filamentous cells",
+        "notes": "The authors describe the form of long cells and identify NA1000 in Figure 1A. The shape of the whole cell is the defining observation."
+      },
+      {
+        "reference": "DOI:10.1046/j.1365-2958.1998.00959.x",
+        "snippet": "elongated helical morphology",
+        "notes": "The earlier account reports the appearance of this shape during stationary phase."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:210",
-        "taxon_label": "Helicobacter pylori",
-        "note": "Textbook helical bacterium; helical shape aids gastric mucus colonisation.",
-        "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6597387/"
+        "taxon_id": "NCBITaxon:565050",
+        "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+        "reference": "DOI:10.1128/mBio.01557-19",
+        "note": "Figure 1A identifies strain NA1000. A subset of the cells in late stationary phase forms long helical filaments. The authors also identify NA1000 as CB15N and use the name Caulobacter crescentus."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "helical_shaped_pg_relaxation",
-        "title": "Helical-shape peptidoglycan relaxation mechanism",
-        "description": "Evidence-backed causal sketch linking helical cell shape to H. pylori shape proteins, peptidoglycan crosslink relaxation, and curvature plus twist.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "graph_id": "helical_form_of_long_caulobacter_cells",
+        "title": "How crescentin contributes to the helical form of long Caulobacter cells",
+        "description": "Crescentin biases wall extension and helps bend the cell. Some long cells in stationary phase wind into helices. The protein is required for this shape, but length alone does not predict which cells will coil.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The sidewall measurements explain a bend in the CB15N lineage. They do not establish how the plane of bending changes along a filament. The study of NA1000 leaves the influence of cell width open. The graph describes the cell body and excludes the flagellum and individual intracellular filaments.",
         "nodes": [
           {
             "node_id": "helical_shaped_trait",
             "label": "helical shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000676",
-            "description": "Corkscrew-like bacterial morphology with curvature and twist."
+            "description": "A cell shape in which the long axis of the cell body winds around an axis as it advances, giving the cell a corkscrew form.",
+            "grounding": "METPO:1000676"
           },
           {
-            "node_id": "csd_shape_proteins",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "Csd shape proteins",
+            "node_id": "cell_shape_trait",
+            "label": "cell shape",
+            "node_type": "TRAIT",
+            "description": "A phenotype that describes the characteristic three-dimensional morphological form of a microbial cell, determined by cell wall structure, cytoskeletal elements, and environmental factors.",
+            "grounding": "METPO:1000666"
+          },
+          {
+            "node_id": "crescentin",
+            "label": "crescentin",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "H. pylori Csd1-Csd3 peptidoglycan endopeptidase homologs."
-          },
-          {
-            "node_id": "ccmA",
+            "description": "This intermediate filament-like protein forms an assembly along one side of the cell.",
+            "gene_symbols": [
+              "creS"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0H3CD98",
+                "protein_label": "Crescentin",
+                "gene_symbol": "creS",
+                "taxon_id": "NCBITaxon:565050",
+                "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000001364",
+                "entry_version": 37,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "The native CreS protein forms a filamentous assembly that influences where the growing wall extends.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/emboj.2009.61",
+                    "snippet": "wild-type levels of crescentin",
+                    "notes": "The caption of Figure 3A identifies the CB15N parent. UniProt links creS to the NA1000 or CB15N reference genome. The accession represents the parental protein."
+                  }
+                ]
+              }
+            ],
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "CcmA",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Bactofilin-like protein implicated in H. pylori helical shape."
+            "grounding_notes": "The UniProt entry links IPR043652 to the coiled-coil region and IPR057274 to the N-terminal region. Neither cross-reference denotes the whole protein."
           },
           {
-            "node_id": "peptidoglycan_crosslink_relaxation",
-            "label": "peptidoglycan crosslink relaxation",
+            "node_id": "inner_cell_curvature",
+            "label": "inner cell curvature",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "The concave side of the bent cell, just inside the envelope.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The concave side is a particular location within a cell. Curvature as a quality would describe the geometry of the surface."
+          },
+          {
+            "node_id": "differential_pg_insertion",
+            "label": "unequal insertion of peptidoglycan around the sidewall",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Local reduction or remodeling of peptidoglycan crosslinks."
+            "description": "The length of new peptidoglycan along the cell axis varies between the two sides of a growing cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0009252 identifies peptidoglycan synthesis. The relevant observation here is a difference in the pattern of insertion across one cell."
           },
           {
-            "node_id": "helical_curvature_twist",
-            "label": "helical curvature and twist",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cell-wall geometry that produces a helical cell body."
-          },
-          {
-            "node_id": "pg_dl_carboxypeptidase_activity",
-            "label": "peptidoglycan DL-carboxypeptidase activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Enzymatic cleavage of monomeric tripeptides to dipeptides in the peptidoglycan stem."
-          },
-          {
-            "node_id": "pg_stem_peptide_trimming",
-            "label": "peptidoglycan stem peptide trimming",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Conversion of monomeric tripeptides to dipeptides, altering peptidoglycan stem composition."
-          },
-          {
-            "node_id": "pg_modifying_enzyme_loss",
-            "label": "loss of peptidoglycan-modifying enzyme",
-            "node_type": "STATE",
-            "description": "Absence or inactivation of a peptidoglycan-remodeling enzyme required for helical shape."
-          },
-          {
-            "node_id": "rod_shaped_morphology",
-            "label": "rod-shaped morphology",
+            "node_id": "crescent_cell_curvature",
+            "label": "difference in length between the two sides of the cell wall",
             "node_type": "QUALITY",
-            "description": "Straight rod cell shape resulting from loss of helical curvature."
+            "description": "The outer arc is longer than the inner arc.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A length term would give a dimension along one side. The graph requires a difference between two lengths in the same cell."
           },
           {
-            "node_id": "pg_crosslink_hydrolysis",
-            "label": "localized peptidoglycan crosslink hydrolysis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Localized hydrolysis/relaxation of peptidoglycan crosslinks generating helical geometry."
+            "node_id": "long_axis_bend",
+            "label": "curved",
+            "node_type": "QUALITY",
+            "description": "A bend in the longitudinal axis of the cell body. This quality does not specify a radius.",
+            "grounding": "PATO:0000406"
+          },
+          {
+            "node_id": "helical_body_winding",
+            "label": "rotational curvature",
+            "node_type": "QUALITY",
+            "description": "The longitudinal axis of the cell curves around a common axis. In this example the cell also extends along that axis.",
+            "grounding": "PATO:0001787"
           }
         ],
         "edges": [
           {
-            "subject": "csd_shape_proteins",
-            "predicate": "promotes",
-            "object": "peptidoglycan_crosslink_relaxation",
-            "description": "Csd peptidoglycan endopeptidase homologs contribute to reduced crosslinking in helical-shape generation.",
+            "subject": "helical_shaped_trait",
+            "predicate": "is a",
+            "object": "cell_shape_trait",
+            "description": "The release places this form directly under cell shape.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cell.2010.03.046",
-                "snippet": "three LytM peptidoglycan endopeptidase homologs",
-                "notes": "Supports Csd proteins as required genes in the H. pylori helical shape pathway."
+                "reference": "https://w3id.org/metpo/1000666",
+                "snippet": "three-dimensional morphological form of a microbial cell",
+                "notes": "METPO gives both the spiral and the helical class a direct cell shape parent. Their overlap in this bacterium does not establish a hierarchy between them."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "ccmA",
-            "predicate": "contributes to",
-            "object": "peptidoglycan_crosslink_relaxation",
-            "description": "CcmA contributes to the shape-generating pathway for helical morphology.",
+            "subject": "crescentin",
+            "predicate": "localizes to",
+            "object": "inner_cell_curvature",
+            "description": "The crescentin assembly lies on the inside of the bend.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cell.2010.03.046",
-                "snippet": "three LytM peptidoglycan endopeptidase homologs ... and a ccmA homolog",
-                "notes": "Supports CcmA as one of the proteins required for helical shape."
+                "reference": "DOI:10.1016/S0092-8674(03)00935-8",
+                "snippet": "inner cell curvatures beneath the cytoplasmic membrane",
+                "notes": "The initial characterization observed a filament along the concave face."
+              }
+            ],
+            "predicate_id": "biolink:located_in"
+          },
+          {
+            "subject": "crescentin",
+            "predicate": "contributes to",
+            "object": "differential_pg_insertion",
+            "description": "The assembly at the envelope biases extension of the wall as the cell grows.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.01371-09",
+                "snippet": "cell envelope-associated cytoskeletal structure",
+                "notes": "A change in the envelope interfered with the association of crescentin and with curvature. This result supports a role for the association."
+              },
+              {
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "differential peptidoglycan insertion rates",
+                "notes": "The comparison in Figure 3F concerns straight and unusually curved sacculi. The authors attribute the difference between the two sides to the crescentin assembly."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "peptidoglycan_crosslink_relaxation",
-            "predicate": "enables",
-            "object": "helical_curvature_twist",
-            "description": "Relaxed peptidoglycan crosslinking enables curvature and twist.",
+            "subject": "differential_pg_insertion",
+            "predicate": "has output",
+            "object": "crescent_cell_curvature",
+            "description": "Adding more wall along the outer side increases the difference in arc lengths.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cell.2010.03.046",
-                "snippet": "relaxes peptidoglycan crosslinking, enabling helical cell curvature and twist",
-                "notes": "Direct evidence for PG crosslink relaxation causing helical geometry."
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "longer cleared spaces at the outer curvature",
+                "notes": "In Figure 3F the zone of new wall is wider along the outside of the strongly curved sacculus. The straight comparison has nearly equal lengths."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "RO:0002234"
           },
           {
-            "subject": "helical_curvature_twist",
-            "predicate": "confers",
-            "object": "helical_shaped_trait",
-            "description": "Helical curvature and twist produce the helical-shaped trait.",
+            "subject": "crescent_cell_curvature",
+            "predicate": "contributes to",
+            "object": "long_axis_bend",
+            "description": "The length difference gives the growing wall a curved outline.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cell.2010.03.046",
-                "snippet": "helical cell curvature and twist",
-                "notes": "Supports the morphology endpoint of the graph."
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "longitudinal cell length differential",
+                "notes": "Figure 3E shows the geometry. Isolated walls in Figure 3C retain the differences in curvature."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "long_axis_bend",
+            "predicate": "contributes to",
+            "object": "helical_body_winding",
+            "description": "A bend is one component of the helix. Other long cells can bend without winding around an axis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/S0092-8674(03)00935-8",
+                "snippet": "vibrioid and helical shapes",
+                "notes": "The authors observed two forms. A short curved cell can have a single bend. The proposed dependence on length alone cannot explain all later observations."
+              },
+              {
+                "reference": "DOI:10.1128/mBio.01557-19",
+                "snippet": "neither of which has a helical shape",
+                "notes": "The discussion compares helical filaments with long cells of other types. The authors leave the origin of the helical geometry open."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "crescentin",
+            "predicate": "contributes to",
+            "object": "helical_body_winding",
+            "description": "The long cells require crescentin for their helical form. The measurements leave open what sets the twist.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/S0092-8674(03)00935-8",
+                "snippet": "Without crescentin, the cells adopt a straight-rod morphology",
+                "notes": "This comparison supports a requirement for the protein in Caulobacter. The helical shape of the protein assembly is a separate observation."
+              },
+              {
+                "reference": "DOI:10.1128/mBio.01557-19",
+                "snippet": "did not observe an increased abundance of CreS",
+                "notes": "The proteomic comparison gives no evidence that the helical cells contain a higher abundance of crescentin."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "helical_body_winding",
+            "predicate": "confers",
+            "object": "helical_shaped_trait",
+            "description": "Winding along the length of the cell gives the filament its corkscrew form.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mBio.01557-19",
+                "snippet": "long, helical filaments",
+                "notes": "The introductory description names the visible form also shown in Figure 1A."
               }
             ],
             "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "pg_dl_carboxypeptidase_activity",
-            "predicate": "causes",
-            "object": "pg_stem_peptide_trimming",
-            "description": "DL-carboxypeptidase activity trims monomeric tripeptides to dipeptides in the peptidoglycan stem.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1371/journal.ppat.1002602",
-                "notes": "Pgp1 is a novel peptidoglycan DL-carboxypeptidase cleaving monomeric tripeptides to dipeptides."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "pg_stem_peptide_trimming",
-            "predicate": "promotes",
-            "object": "helical_shaped_trait",
-            "description": "Peptidoglycan stem peptide trimming supports generation of the helical cell shape.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1371/journal.ppat.1002602",
-                "notes": "Pgp1 DL-carboxypeptidase activity on peptidoglycan stem peptides is required for helical cell shape."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "pg_modifying_enzyme_loss",
-            "predicate": "causes",
-            "object": "rod_shaped_morphology",
-            "description": "Loss of a peptidoglycan-modifying enzyme produces a straight rod-shaped morphology.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1371/journal.ppat.1002602",
-                "notes": "Deletion of pgp1 resulted in a striking, rod-shaped morphology."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "rod_shaped_morphology",
-            "predicate": "negatively regulates",
-            "object": "helical_shaped_trait",
-            "description": "Rod-shaped morphology represents loss of the helical-shaped trait.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1371/journal.ppat.1002602",
-                "notes": "pgp1 deletion converts helical cells to rod-shaped cells, i.e., loss of helical shape."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "pg_crosslink_hydrolysis",
-            "predicate": "enables",
-            "object": "helical_curvature_twist",
-            "description": "Localized peptidoglycan crosslink hydrolysis generates the curvature and twist underlying helical shape.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.cell.2010.03.046",
-                "notes": "Coordinated action of multiple proteins relaxes peptidoglycan crosslinking, enabling helical cell curvature and twist."
-              }
-            ],
-            "predicate_id": "RO:0002327"
           }
         ]
       }
@@ -213036,6 +213072,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope helical_shaped_pg_relaxation=NONMECHANISTIC with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (csd_shape_proteins, ccmA).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T14:54:40Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_HELICAL_CELLS_FROM_CELL_BENDING_AND_FILAMENTATION",
+        "changes": "Trace the bend to unequal wall extension and distinguish the requirement for crescentin from the open question of how the cell twists. Relate the helical cells in Figure 1A to the native protein of NA1000 and distinguish them from elongated comparison cells.",
         "llm_assisted": true
       }
     ]
@@ -225775,8 +225818,8 @@
   {
     "identifier": "METPO:1000684",
     "label": "spiral shaped",
-    "definition": "A cell shape in which an organism has a spiral or helically curved morphology rather than a straight rod or sphere.",
-    "definition_source": "DOI:10.1371/journal.pbio.1002565",
+    "definition": "A cell shape in which the body follows a coiled path. The term includes long cells that wind into a helix.",
+    "definition_source": "DOI:10.1128/MMBR.00001-06",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -225803,227 +225846,256 @@
     "created_by": "Luke Wang",
     "evidence": [
       {
-        "reference": "DOI:10.1371/journal.pbio.1002565",
-        "snippet": "spirillar types",
-        "notes": "Supports spiral/spirillar morphology as a recognized bacterial cell-shape class within broader bacterial morphology diversity."
+        "reference": "https://w3id.org/metpo/1000684",
+        "snippet": "spiral shaped",
+        "notes": "The release provides the class label and parent. The definition describes the cell body in the published example."
+      },
+      {
+        "reference": "DOI:10.1128/MMBR.00001-06",
+        "snippet": "spiral filament in stationary phase",
+        "notes": "Young uses spiral for the long Caulobacter cell. The term in this record describes a cell body."
+      },
+      {
+        "reference": "DOI:10.4056/sigs.1804360",
+        "snippet": "vibrioid to short spiral-shaped",
+        "notes": "The species description gives a second example and allows variation in shape. Table 1 records the spiral form."
       }
     ],
     "canonical_examples": [
       {
+        "taxon_id": "NCBITaxon:565050",
+        "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+        "reference": "DOI:10.1128/mBio.01557-19",
+        "note": "Figure 1A identifies strain NA1000. A subset of the cells in late stationary phase forms long helical filaments. The authors also identify NA1000 as CB15N and use the name Caulobacter crescentus."
+      },
+      {
         "taxon_id": "NCBITaxon:1085",
         "taxon_label": "Rhodospirillum rubrum",
-        "note": "Classic spiral (helically twisted) bacterium; purple non-sulfur photosynthesis model.",
-        "reference": "PMID:21886856"
+        "note": "The species description accompanying Figure 2 includes a short spiral form as well as a vibrioid form. Table 1 describes the type strain S1 as spiral. The Caulobacter mechanism remains specific to the other example.",
+        "reference": "DOI:10.4056/sigs.1804360"
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "spiral_shaped_curvature_mechanisms",
-        "title": "Spiral-shape curvature and cell-wall mechanism",
-        "description": "Evidence-backed causal sketch linking spiral morphology to scaffold-mediated curvature, peptidoglycan remodeling, and helical/spiral cell geometry.",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "graph_id": "spiral_outline_of_filamentous_caulobacter",
+        "title": "The spiral outline of a long Caulobacter cell",
+        "description": "Crescentin contributes to the bend of the growing cell and is required for the spiral form observed in a subset of long cells. The outline of a short spiral in Rhodospirillum provides a separate example of the term.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This graph covers one cellular example. The measurements of unequal wall extension address bending. They leave open how a long cell winds around an axis. The term includes this particular helix without making every spiral equivalent to a helix. The record describes one cell, excluding the shape of a multicellular chain or an internal protein.",
         "nodes": [
           {
             "node_id": "spiral_shaped_trait",
             "label": "spiral shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000684",
-            "description": "Spiral or helically curved bacterial morphology."
+            "description": "A cell shape in which the body follows a coiled path. The term includes long cells that wind into a helix.",
+            "grounding": "METPO:1000684"
           },
           {
-            "node_id": "peptidoglycan_remodeling",
-            "label": "peptidoglycan remodeling",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Local cell-wall synthesis, relaxation, or crosslink remodeling."
+            "node_id": "cell_shape_trait",
+            "label": "cell shape",
+            "node_type": "TRAIT",
+            "description": "A phenotype that describes the characteristic three-dimensional morphological form of a microbial cell, determined by cell wall structure, cytoskeletal elements, and environmental factors.",
+            "grounding": "METPO:1000666"
           },
           {
-            "node_id": "curvature_scaffold",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "curvature scaffold",
+            "node_id": "crescentin",
+            "label": "crescentin",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Protein scaffold or shape complex that biases cell curvature."
+            "description": "This intermediate filament-like protein forms an assembly along one side of the cell.",
+            "gene_symbols": [
+              "creS"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0H3CD98",
+                "protein_label": "Crescentin",
+                "gene_symbol": "creS",
+                "taxon_id": "NCBITaxon:565050",
+                "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000001364",
+                "entry_version": 37,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "The native CreS protein forms a filamentous assembly that influences where the growing wall extends.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/emboj.2009.61",
+                    "snippet": "wild-type levels of crescentin",
+                    "notes": "The caption of Figure 3A identifies the CB15N parent. UniProt links creS to the NA1000 or CB15N reference genome. The accession represents the parental protein."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The UniProt entry links IPR043652 to the coiled-coil region and IPR057274 to the N-terminal region. Neither cross-reference denotes the whole protein."
           },
           {
-            "node_id": "helical_curvature",
-            "label": "helical curvature",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Curved and twisted cell-wall geometry."
-          },
-          {
-            "node_id": "viscous_motility_environment",
-            "label": "viscous motility environment",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Viscous surroundings where curved or helical morphology can affect movement."
-          },
-          {
-            "node_id": "pg_crosslink_relaxation",
-            "label": "peptidoglycan crosslinking relaxation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Reduction in peptidoglycan crosslinking density that loosens the sacculus."
-          },
-          {
-            "node_id": "biased_outer_curve_pg_biosynthesis",
-            "label": "biased outer-curve peptidoglycan biosynthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "A longitudinal zone of elevated peptidoglycan insertion along the outer cell curve."
-          },
-          {
-            "node_id": "cell_curvature",
-            "label": "cell curvature",
-            "node_type": "QUALITY",
-            "description": "Bending of the cell-wall cylinder producing a curved or helical cell axis."
-          },
-          {
-            "node_id": "elongasome_entrapment",
-            "label": "elongasome entrapment",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Caging of the cell-elongation machinery that restricts where peptidoglycan is inserted."
-          },
-          {
-            "node_id": "periplasmic_flagella",
-            "label": "periplasmic flagella",
-            "node_type": "ORGANELLE",
-            "description": "Endoflagella running within the periplasm of spirochetes that mechanically couple to the cell body."
-          },
-          {
-            "node_id": "cell_body",
-            "label": "cell body",
+            "node_id": "inner_cell_curvature",
+            "label": "inner cell curvature",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "The bacterial cell body (protoplasmic cylinder) whose shape is mechanically constrained."
+            "description": "The concave side of the bent cell, just inside the envelope.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The concave side is a particular location within a cell. Curvature as a quality would describe the geometry of the surface."
+          },
+          {
+            "node_id": "differential_pg_insertion",
+            "label": "unequal insertion of peptidoglycan around the sidewall",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The length of new peptidoglycan along the cell axis varies between the two sides of a growing cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0009252 identifies peptidoglycan synthesis. The relevant observation here is a difference in the pattern of insertion across one cell."
+          },
+          {
+            "node_id": "crescent_cell_curvature",
+            "label": "difference in length between the two sides of the cell wall",
+            "node_type": "QUALITY",
+            "description": "The outer arc is longer than the inner arc.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A length term would give a dimension along one side. The graph requires a difference between two lengths in the same cell."
+          },
+          {
+            "node_id": "long_axis_bend",
+            "label": "curved",
+            "node_type": "QUALITY",
+            "description": "A bend in the longitudinal axis of the cell body. This quality does not specify a radius.",
+            "grounding": "PATO:0000406"
+          },
+          {
+            "node_id": "spiral_outline_of_cell_body",
+            "label": "coiled",
+            "node_type": "QUALITY",
+            "description": "The cell body winds into a coil. A long helical filament is one instance of this broader shape.",
+            "grounding": "PATO:0000404"
           }
         ],
         "edges": [
           {
-            "subject": "curvature_scaffold",
-            "predicate": "regulates",
-            "object": "peptidoglycan_remodeling",
-            "description": "Shape scaffolds or complexes bias wall remodeling to create curved and spiral forms.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1371/journal.pbio.1002565",
-                "snippet": "cytoplasmic scaffolding proteins ... participate in helical morphogenesis",
-                "notes": "Supports scaffold involvement in helical or spiral morphogenesis."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "peptidoglycan_remodeling",
-            "predicate": "enables",
-            "object": "helical_curvature",
-            "description": "Peptidoglycan remodeling enables helical curvature and twist.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.cell.2010.03.046",
-                "snippet": "relaxes peptidoglycan crosslinking, enabling helical cell curvature and twist",
-                "notes": "H. pylori provides a source-backed concrete mechanism for spiral-like helical morphology."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "helical_curvature",
-            "predicate": "confers",
-            "object": "spiral_shaped_trait",
-            "description": "Helical curvature produces a spiral-shaped cell body.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1371/journal.pbio.1002565",
-                "snippet": "helical cells",
-                "notes": "Supports helical/spiral cell shape as a recurring bacterial morphology."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
             "subject": "spiral_shaped_trait",
-            "predicate": "associated with",
-            "object": "viscous_motility_environment",
-            "description": "Spiral and curved morphologies can be associated with motility in viscous media.",
+            "predicate": "is a",
+            "object": "cell_shape_trait",
+            "description": "The release places this form directly under cell shape.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.pbio.1002565",
-                "snippet": "helical and curved cells appear to be optimized for motility",
-                "notes": "Functional association is broad and marked as an association, not as a universal cause of the trait."
+                "reference": "https://w3id.org/metpo/1000666",
+                "snippet": "three-dimensional morphological form of a microbial cell",
+                "notes": "METPO gives both the spiral and the helical class a direct cell shape parent. Their overlap in this bacterium does not establish a hierarchy between them."
               }
             ],
-            "predicate_id": "biolink:associated_with"
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "pg_crosslink_relaxation",
-            "predicate": "promotes",
-            "object": "helical_curvature",
-            "description": "Relaxation of peptidoglycan crosslinking promotes helical/spiral shape.",
+            "subject": "crescentin",
+            "predicate": "localizes to",
+            "object": "inner_cell_curvature",
+            "description": "The crescentin assembly lies on the inside of the bend.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2023.1162806",
-                "notes": "Peptidoglycan crosslinking relaxation promotes helical shape and colonization."
+                "reference": "DOI:10.1016/S0092-8674(03)00935-8",
+                "snippet": "inner cell curvatures beneath the cytoplasmic membrane",
+                "notes": "The initial characterization observed a filament along the concave face."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:located_in"
           },
           {
-            "subject": "elongasome_entrapment",
-            "predicate": "biases",
-            "object": "biased_outer_curve_pg_biosynthesis",
-            "description": "Caging/entrapment of the elongasome biases peptidoglycan insertion toward the outer curve.",
+            "subject": "crescentin",
+            "predicate": "contributes to",
+            "object": "differential_pg_insertion",
+            "description": "The assembly at the envelope biases extension of the wall as the cell grows.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-51790-z",
-                "notes": "Porin-PapS assemblies entrap the cell elongation machinery, biasing peptidoglycan insertion toward the outer curve."
+                "reference": "DOI:10.1128/JB.01371-09",
+                "snippet": "cell envelope-associated cytoskeletal structure",
+                "notes": "A change in the envelope interfered with the association of crescentin and with curvature. This result supports a role for the association."
+              },
+              {
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "differential peptidoglycan insertion rates",
+                "notes": "The comparison in Figure 3F concerns straight and unusually curved sacculi. The authors attribute the difference between the two sides to the crescentin assembly."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "biased_outer_curve_pg_biosynthesis",
-            "predicate": "establishes",
-            "object": "cell_curvature",
-            "description": "A zone of elevated outer-curve peptidoglycan biosynthesis distorts the wall cylinder and establishes curvature.",
+            "subject": "differential_pg_insertion",
+            "predicate": "has output",
+            "object": "crescent_cell_curvature",
+            "description": "Adding more wall along the outer side increases the difference in arc lengths.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-51790-z",
-                "notes": "Creating a longitudinal zone of elevated peptidoglycan biosynthesis distorts the cell-wall cylinder and establishes curvature; ~15% bias suffices."
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "longer cleared spaces at the outer curvature",
+                "notes": "In Figure 3F the zone of new wall is wider along the outside of the strongly curved sacculus. The straight comparison has nearly equal lengths."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
-            "subject": "cell_curvature",
+            "subject": "crescent_cell_curvature",
+            "predicate": "contributes to",
+            "object": "long_axis_bend",
+            "description": "The length difference gives the growing wall a curved outline.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/emboj.2009.61",
+                "snippet": "longitudinal cell length differential",
+                "notes": "Figure 3E shows the geometry. Isolated walls in Figure 3C retain the differences in curvature."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "long_axis_bend",
+            "predicate": "contributes to",
+            "object": "spiral_outline_of_cell_body",
+            "description": "A bend contributes to the coiled outline of the long filament. A single arc also occurs in shorter cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/MMBR.00001-06",
+                "snippet": "slightly curved cell that elongates",
+                "notes": "The same species illustrates both descriptions. A single curved rod need not coil."
+              },
+              {
+                "reference": "DOI:10.1128/mBio.01557-19",
+                "snippet": "subpopulation of helical filamentous cells",
+                "notes": "The primary study restricts the helical outline to a subset of cells."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "crescentin",
+            "predicate": "contributes to",
+            "object": "spiral_outline_of_cell_body",
+            "description": "The native filament system is required for the spiral form of this bacterium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/S0092-8674(03)00935-8",
+                "snippet": "required for the vibrioid and helical shapes",
+                "notes": "The primary study establishes a requirement for both forms in Caulobacter."
+              },
+              {
+                "reference": "DOI:10.1128/MMBR.00001-06",
+                "snippet": "straight rods and filaments instead of vibrioids and spirals",
+                "notes": "The review explicitly describes the long form as a spiral and relates its absence to loss of crescentin."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "spiral_outline_of_cell_body",
             "predicate": "confers",
             "object": "spiral_shaped_trait",
-            "description": "Sustained cell curvature produces a spiral/helically curved cell.",
+            "description": "In this example the long cell itself coils into a spiral.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-51790-z",
-                "notes": "Curvature established by biased outer-curve growth yields curved/helical cell morphology."
+                "reference": "DOI:10.1128/mBio.01557-19",
+                "snippet": "long, helical filaments",
+                "notes": "The authors refer to filamentous cells in late stationary phase. The classification concerns the outline of one cell."
               }
             ],
             "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "periplasmic_flagella",
-            "predicate": "maintains",
-            "object": "spiral_shaped_trait",
-            "description": "Periplasmic flagella serve as a cytoskeleton that maintains the spiral-shaped cell body.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/biom14121488",
-                "notes": "The periplasmic flagella serves as a cytoskeleton to maintain a spiral-shaped cell body."
-              }
-            ]
-          },
-          {
-            "subject": "periplasmic_flagella",
-            "predicate": "distorts",
-            "object": "cell_body",
-            "description": "Periplasmic flagellar filaments distort and push the cell body to shape it.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/pnasnexus/pgad349",
-                "notes": "Spirochete flagella inside the periplasm distort and push the cell body."
-              }
-            ]
           }
         ]
       }
@@ -226111,6 +226183,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope spiral_shaped_curvature_mechanisms=NONMECHANISTIC with scope_notes; marked 1 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (curvature_scaffold).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T14:54:41Z",
+        "curator": "codex",
+        "action": "CONNECT_SPIRAL_CELL_SHAPE_TO_A_DOCUMENTED_COILED_CELL_BODY",
+        "changes": "Use the observed spiral filament of Caulobacter for the mechanistic example. Relate unequal wall extension to bending and limit the role of crescentin to that system. Recheck the separate Rhodospirillum example against the species description and its table.",
         "llm_assisted": true
       }
     ]
