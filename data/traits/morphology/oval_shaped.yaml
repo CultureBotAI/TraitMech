@@ -2,7 +2,7 @@ identifier: METPO:1000678
 label: oval shaped
 definition: A cell shape characterized by an ellipsoidal morphology with rounded ends,
   resembling an elongated sphere.
-definition_source: DOI:10.1089/mdr.2014.0032
+definition_source: DOI:10.1073/pnas.1620608114
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,198 +14,313 @@ synonyms:
   source: metpo.owl
 created_by: Anthea Guo
 evidence:
-- reference: DOI:10.1089/mdr.2014.0032
-  snippet: ovococci that are ellipsoid
-  notes: Supports oval/ellipsoidal morphology as an ovococcal bacterial shape class.
+- reference: DOI:10.1073/pnas.1620608114
+  snippet: oval-shaped, symmetrically dividing
+  notes: The paper uses the oval designation in the introduction to its division model.
+- reference: DOI:10.1371/journal.pgen.1004275
+  snippet: characteristic ellipsoid-cell shape
+  notes: The ellipsoidal description identifies the geometry of this example.
 canonical_examples:
 - taxon_id: NCBITaxon:171101
   taxon_label: Streptococcus pneumoniae R6
-  note: Strain-level oval pneumococcal model paired to reviewed PBP2b, whose depletion
-    directly alters peripheral wall synthesis and cell morphology.
+  note: R6 is the reference background for the PBP2b morphology study. The microscopy
+    and growth comparisons in the other studies have their own scope.
   reference: DOI:10.1128/JB.00184-13
 causal_graphs:
 - graph_id: oval_shaped_ovococcal_pg_synthesis
-  title: Oval-shape ovococcal peptidoglycan mechanism
-  description: Evidence-backed causal sketch linking oval morphology to peripheral
-    and septal peptidoglycan synthesis, PBP2b-associated elongation, MapZ/FtsZ division
-    positioning, and rounded ellipsoidal geometry.
+  title: How the division plane and peripheral growth relate to an oval cell
+  description: At midcell, the septum grows inward while the peripheral wall grows
+    outward. PBP2b participates in the peripheral branch. MapZ contributes to the
+    orientation of the division ring. Evidence on chromosome position addresses a
+    different question about where the cell will divide.
   scope_status: MECHANISTIC
-  scope_notes: The graph represents the pneumococcal septal/peripheral peptidoglycan
-    mechanism. The R6 PBP2b example anchors a protein in the elongation branch; aggregate
-    systems remain semantic or reviewed label-only nodes.
+  scope_notes: These examples concern growth in ovococci. The R6 accession refers
+    to PBP2b alone. A cue for ring alignment does not by itself explain elongation.
+    The observations do not establish that MapZ sets the longitudinal coordinate of
+    every septum or that one pole is wider than the other.
   nodes:
   - node_id: oval_shaped_trait
     label: oval shaped
     node_type: TRAIT
+    description: An elongated cell outline with rounded ends.
     grounding: METPO:1000678
-    description: Rounded ellipsoidal bacterial cell morphology.
-  - node_id: peripheral_peptidoglycan_synthesis
-    label: peripheral peptidoglycan synthesis
+  - node_id: mapZ
+    label: MapZ
+    node_type: GENE_OR_PROTEIN
+    description: Equatorial protein that interacts with the bacterial division protein
+      FtsZ.
+    gene_symbols:
+    - mapZ
+    grounding: InterPro:IPR030858
+  - node_id: nascent_division_ring
+    label: FtsZ
+    node_type: GENE_OR_PROTEIN
+    description: Protein that assembles into a ring at a future division site.
+    gene_symbols:
+    - ftsZ
+    grounding: InterPro:IPR000158
+  - node_id: division_ring_alignment
+    label: FtsZ ring alignment
     node_type: BIOLOGICAL_PROCESS
-    description: Peripheral wall synthesis contributing to ovococcal elongation.
-  - node_id: septal_peptidoglycan_synthesis
+    description: Organization of the ring and orientation of the division plane.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Ring orientation is distinct from selection of a point along
+      the long axis.
+  - node_id: chromosome_origin_position
+    label: chromosome origin localization
+    node_type: BIOLOGICAL_PROCESS
+    description: Movement of origin regions to positions that anticipate the next
+      sites of division.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The timing and destination of these chromosomal regions are specific
+      to the division model.
+  - node_id: division_site_placement
+    label: division septum site selection
+    node_type: BIOLOGICAL_PROCESS
+    description: Marking where the cross-wall will form.
+    grounding: GO:0000918
+  - node_id: septum_formation
+    label: division septum assembly
+    node_type: BIOLOGICAL_PROCESS
+    description: Formation of the partition between daughter cells.
+    grounding: GO:0000917
+  - node_id: septal_pg_synthesis
     label: septal peptidoglycan synthesis
     node_type: BIOLOGICAL_PROCESS
-    description: Division-site wall synthesis.
+    description: Cell wall synthesis on the inner side of the annular growth zone.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This process is confined to the inward-growing septum.
   - node_id: pbp2b
     label: PBP2b
     node_type: GENE_OR_PROTEIN
-    description: Peptidoglycan synthase associated with elongation in ovococci.
-    grounding: InterPro:IPR047982
+    description: The transpeptidase in the peripheral synthase pair.
+    gene_symbols:
+    - penA
+    - pbp2b
     protein_examples:
     - uniprot_id: UniProtKB:P0A3M6
       protein_label: Penicillin-binding protein 2B
       gene_symbol: penA
       taxon_id: NCBITaxon:171101
-      taxon_label: Streptococcus pneumoniae R6
+      taxon_label: Streptococcus pneumoniae (strain ATCC BAA-255 / R6)
       entry_status: REVIEWED
-      retrieved_on: '2026-10-22'
-      entry_version: 111
+      retrieved_on: '2026-12-17'
+      entry_version: 112
       sequence_version: 1
-      role: R6 PBP2b supplies the peripheral peptidoglycan transpeptidase activity
-        required to maintain elongated oval pneumococcal morphology.
+      role: PBP2b cross-links peripheral wall material. In the R6 study, cells with
+        less PBP2b were shorter along the long axis.
       evidence:
       - reference: DOI:10.1128/JB.00184-13
-        snippet: PBP2b is essential for peripheral peptidoglycan synthesis
-        notes: The R6-derived depletion study directly connects PBP2b levels to cell
-          morphology; UniProt verifies the reviewed strain-level protein entry.
-  - node_id: mapZ_ftsZ_system
-    label: MapZ/FtsZ division-positioning system
+        snippet: compressed in the direction of the long axis
+        notes: The R6 study associates PBP2b with longitudinal wall growth. The protein
+          entry links penA to the name pbp2b.
+    grounding: InterPro:IPR047982
+  - node_id: roda_pbp2b
+    label: RodA and PBP2b peripheral synthase
     node_type: GENE_OR_PROTEIN
-    description: Proteins involved in positioning and organizing ovococcal division.
+    description: Synthase pair in the elongasome at the outer edge of the septal region.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: MapZ and FtsZ are distinct protein families, so this two-protein
-      positioning-system aggregate has no single exact family grounding.
-  - node_id: ellipsoidal_geometry
-    label: ellipsoidal geometry
-    node_type: BIOLOGICAL_PROCESS
-    description: Rounded elongated cell-body geometry.
-  - node_id: rod_complex_elongasome
-    label: Rod complex (elongasome) peptidoglycan synthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Conserved peripheral/sidewall peptidoglycan synthesis machinery (RodA,
-      MreC, PBP2b) driving cell elongation.
+    grounding_notes: InterPro identifies the individual components. The pair is a
+      specific assembly within the elongasome.
   - node_id: mreC
     label: MreC
     node_type: GENE_OR_PROTEIN
-    description: Elongasome scaffolding protein required for peripheral peptidoglycan
-      synthesis and elongated cell shape.
+    description: Regulator associated with the peripheral wall machinery.
+    gene_symbols:
+    - mreC
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Retained label-only because the evidence supports pneumococcal
-      MreC but no exact semantic family identifier was verified in this review.
-  - node_id: rodA
-    label: RodA
-    node_type: GENE_OR_PROTEIN
-    description: SEDS-family peptidoglycan glycosyltransferase of the Rod complex
-      driving sidewall/peripheral elongation.
-    grounding: InterPro:IPR001182
-  - node_id: division_site_placement
-    label: correct septum placement / division-site marking
+    grounding_notes: The observation concerns the MreC component of the ovococcal
+      elongasome. A family identifier specific to this component has not been verified
+      here.
+  - node_id: outer_zone_movement
+    label: circumferential motion of the elongasome
     node_type: BIOLOGICAL_PROCESS
-    description: Spatial marking and placement of the division site ensuring correct
-      septum positioning.
+    description: Processive motion of the peripheral machinery around the midcell
+      region.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The motion depends on the synthesis of wall material in this
+      region.
+  - node_id: peripheral_pg_synthesis
+    label: peripheral peptidoglycan synthesis
+    node_type: BIOLOGICAL_PROCESS
+    description: Outward growth of the wall at the outer edge of the division zone.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is the peripheral component of cell wall synthesis in an
+      ovococcus.
+  - node_id: midcell_pg_assembly
+    label: midcell wall growth
+    node_type: BIOLOGICAL_PROCESS
+    description: Septal and peripheral synthesis proceed concurrently at midcell.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The two spatially restricted components of growth are considered
+      together.
+  - node_id: ellipsoidal_geometry
+    label: ellipsoidal cell outline
+    node_type: QUALITY
+    description: A rounded outline extended along one axis.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The term describes a shape without specifying a quantitative
+      ratio or exact surface.
   edges:
+  - subject: mapZ
+    predicate: regulates
+    object: division_ring_alignment
+    description: MapZ helps align the division ring through its interaction with FtsZ.
+    evidence:
+    - reference: DOI:10.1038/nature13966
+      snippet: positions the FtsZ ring through direct protein-protein interactions
+      notes: This study connects MapZ with the placement of the division machinery.
+    - reference: DOI:10.1073/pnas.1620608114
+      snippet: proper division plane selection
+      notes: The follow-up study distinguishes orientation from longitudinal position.
+    predicate_id: RO:0002211
+  - subject: nascent_division_ring
+    predicate: participates in
+    object: division_ring_alignment
+    description: Assembly of FtsZ provides the ring whose orientation is controlled.
+    evidence:
+    - reference: DOI:10.1038/nature13966
+      snippet: assembly and placement of the FtsZ ring
+      notes: The polymer forms the core of the ring.
+    predicate_id: biolink:participates_in
+  - subject: chromosome_origin_position
+    predicate: associated with
+    object: division_site_placement
+    description: Origin regions localize at future division sites before FtsZ appears
+      there.
+    evidence:
+    - reference: DOI:10.1073/pnas.1620608114
+      snippet: origin regions localize to the future cell division sites
+      notes: The temporal association supports a spatial cue without establishing
+        a unique molecular pathway.
+    predicate_id: biolink:associated_with
+  - subject: division_site_placement
+    predicate: causally upstream of
+    object: septum_formation
+    description: The selected site specifies where the septum forms.
+    evidence:
+    - reference: DOI:10.1038/nature13966
+      snippet: guides septum positioning
+      notes: Positioning is an early step in division.
+    predicate_id: RO:0002411
+  - subject: division_ring_alignment
+    predicate: contributes to
+    object: septum_formation
+    description: The orientation of the ring contributes to the plane of the new septum.
+    evidence:
+    - reference: DOI:10.1038/nature13966
+      snippet: locates at the division site before FtsZ
+      notes: The landmark appears before the ring at this site.
+    predicate_id: RO:0002326
+  - subject: septal_pg_synthesis
+    predicate: contributes to
+    object: septum_formation
+    description: An inward-moving synthesis zone builds the septum.
+    evidence:
+    - reference: DOI:10.1073/pnas.2401831121
+      snippet: bPBP2x:FtsW closes the septum
+      notes: The inner synthase is associated with septal growth.
+    predicate_id: RO:0002326
   - subject: pbp2b
-    predicate: enables
-    object: peripheral_peptidoglycan_synthesis
-    description: PBP2b supports peripheral peptidoglycan synthesis in ovococcal elongation.
+    predicate: part of
+    object: roda_pbp2b
+    description: PBP2b is the cross-linking component of the peripheral synthase.
     evidence:
-    - reference: DOI:10.1089/mdr.2014.0032
-      snippet: PBP2b of ovococci
-      notes: Supports PBP2b as a key ovococcal elongation factor.
-    predicate_id: RO:0002327
-  - subject: mapZ_ftsZ_system
-    predicate: positions
-    object: septal_peptidoglycan_synthesis
-    description: MapZ/FtsZ positioning organizes the division-associated wall synthesis
-      zone.
+    - reference: DOI:10.1073/pnas.2401831121
+      snippet: PG synthase bPBP2b:RodA
+      notes: The pair functions in the elongasome.
+    predicate_id: biolink:part_of
+  - subject: roda_pbp2b
+    predicate: participates in
+    object: peripheral_pg_synthesis
+    description: The synthase inserts wall material at the outer edge of the septal
+      region.
     evidence:
-    - reference: DOI:10.1016/j.mib.2016.07.014
-      snippet: relies on the membrane protein MapZ
-      notes: Supports MapZ/FtsZ involvement in S. pneumoniae cell division.
-  - subject: peripheral_peptidoglycan_synthesis
-    predicate: combines with
-    object: septal_peptidoglycan_synthesis
-    description: Peripheral and septal synthesis together generate the ovococcal growth
-      pattern.
+    - reference: DOI:10.1073/pnas.2401831121
+      snippet: synthesizes peripheral PG outward
+      notes: The paper distinguishes the peripheral synthase from the septal one.
+    predicate_id: biolink:participates_in
+  - subject: mreC
+    predicate: contributes to
+    object: outer_zone_movement
+    description: MreC contributes to the movement of the peripheral machinery around
+      midcell.
+    evidence:
+    - reference: DOI:10.1073/pnas.2401831121
+      snippet: loss of circumferential movement of bPBP2b
+      notes: The MreC comparison concerns synthase motion.
+    predicate_id: RO:0002326
+  - subject: peripheral_pg_synthesis
+    predicate: causally upstream of
+    object: outer_zone_movement
+    description: Peripheral synthesis drives the observed movement of the complex.
+    evidence:
+    - reference: DOI:10.1073/pnas.2401831121
+      snippet: at midcell, driven by PG synthesis
+      notes: Concerted motion is confined to the midcell zone.
+    predicate_id: RO:0002411
+  - subject: outer_zone_movement
+    predicate: associated with
+    object: midcell_pg_assembly
+    description: The movement marks the active peripheral portion of midcell growth.
+    evidence:
+    - reference: DOI:10.1111/mmi.14659
+      snippet: PBP2b and FtsX remain in the outer ring
+      notes: Labeling localizes the peripheral branch of the machinery.
+    - reference: DOI:10.1073/pnas.2401831121
+      snippet: move circumferentially
+      notes: The imaging study followed components of the outer complex.
+    predicate_id: biolink:associated_with
+  - subject: septum_formation
+    predicate: part of
+    object: midcell_pg_assembly
+    description: A septum develops while the cell continues to elongate.
+    evidence:
+    - reference: DOI:10.1111/mmi.14659
+      snippet: occur simultaneously at midcell
+      notes: The two kinds of synthesis overlap in time.
+    predicate_id: biolink:part_of
+  - subject: peripheral_pg_synthesis
+    predicate: part of
+    object: midcell_pg_assembly
+    description: Peripheral synthesis is the second component of the midcell pattern.
     evidence:
     - reference: DOI:10.1016/j.cub.2021.04.041
-      snippet: dynamics of peptidoglycan assembly
-      notes: Supports nanometer-scale PG synthesis dynamics in ovoid bacteria.
-  - subject: septal_peptidoglycan_synthesis
-    predicate: causes
-    object: ellipsoidal_geometry
-    description: Coordinated septal and peripheral synthesis shapes an ellipsoidal
-      cell body.
-    evidence:
-    - reference: DOI:10.1089/mdr.2014.0032
-      snippet: ovococci that are ellipsoid
-      notes: Supports the ellipsoidal ovococcal morphology endpoint.
-    predicate_id: biolink:causes
-  - subject: ellipsoidal_geometry
-    predicate: manifests as
-    object: oval_shaped_trait
-    description: Rounded ellipsoidal geometry manifests the oval-shaped trait.
-    evidence:
-    - reference: DOI:10.1089/mdr.2014.0032
-      snippet: ellipsoid
-      notes: Supports oval shape as an ellipsoidal bacterial morphology.
-    predicate_id: METPO:2007400
-  - subject: peripheral_peptidoglycan_synthesis
-    predicate: positively influences
-    object: oval_shaped_trait
-    description: Peripheral PG synthesis extends the cell prior to septal synthesis,
-      producing elongated ovoid geometry.
-    evidence:
-    - reference: DOI:10.1128/spectrum.04750-22
-      notes: 'Ovococcal division model: "the cell synthesizes peripheral PG alone
-        for a short time to extend the cell before septal PG synthesis is initiated".'
-  - subject: mreC
-    predicate: positively influences
-    object: oval_shaped_trait
-    description: Loss of mreC yields smaller, more spherical cells, indicating MreC
-      promotes elongated ovoid shape.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-38904-9
-      notes: '"cells lacking mreC, pbp2B, and rodA appeared smaller and more spherical"
-        - MreC supports ovoid elongation.'
-  - subject: rodA
-    predicate: positively influences
-    object: oval_shaped_trait
-    description: Loss of rodA yields smaller, more spherical cells, indicating RodA
-      promotes elongated ovoid shape.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-38904-9
-      notes: '"cells lacking mreC, pbp2B, and rodA appeared smaller and more spherical"
-        - RodA supports ovoid elongation.'
-  - subject: pbp2b
-    predicate: positively influences
-    object: oval_shaped_trait
-    description: Loss of pbp2B yields smaller, more spherical cells, indicating PBP2b
-      promotes elongated ovoid shape.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-38904-9
-      notes: '"cells lacking mreC, pbp2B, and rodA appeared smaller and more spherical"
-        - PBP2b supports ovoid elongation.'
-  - subject: rodA
-    predicate: part of
-    object: rod_complex_elongasome
-    description: RodA together with MreC and PBP2b forms the Rod complex driving peripheral
-      elongation PG synthesis.
-    evidence:
-    - reference: DOI:10.1038/s41467-023-38904-9
-      notes: mreC, pbp2B, and rodA act together in the elongation machinery whose
-        loss makes cells spherical.
+      snippet: two concentric regions
+      notes: Spatial separation becomes evident later in the cycle.
     predicate_id: biolink:part_of
-  - subject: mapZ_ftsZ_system
-    predicate: positively regulates
-    object: division_site_placement
-    description: MapZ/LocZ mark division sites and ensure correct septum placement.
+  - subject: peripheral_pg_synthesis
+    predicate: contributes to
+    object: ellipsoidal_geometry
+    description: Peripheral growth extends the cell along its long axis.
     evidence:
-    - reference: DOI:10.1042/bsr20221664
-      notes: '"MapZ and LocZ are reported as proteins that mark division sites and
-        ensure correct septum placement, respectively".'
-    predicate_id: RO:0002213
+    - reference: DOI:10.1111/j.1365-2958.2010.07483.x
+      snippet: slight longitudinal expansion
+      notes: The authors identify a longitudinal contribution of peripheral growth.
+    - reference: DOI:10.1128/JB.00184-13
+      snippet: synthesis of the lateral cell wall
+      notes: The R6 phenotype supports a role for PBP2b in this branch.
+    predicate_id: RO:0002326
+  - subject: midcell_pg_assembly
+    predicate: contributes to
+    object: ellipsoidal_geometry
+    description: The combined growth pattern helps generate an ellipsoidal outline.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1004275
+      snippet: pneumococcal ellipsoid cell shape
+      notes: The study relates the resulting shape to coordinated peripheral and septal
+        growth.
+    predicate_id: RO:0002326
+  - subject: ellipsoidal_geometry
+    predicate: confers
+    object: oval_shaped_trait
+    description: The shape qualifies as oval in this model.
+    evidence:
+    - reference: DOI:10.1111/j.1365-2958.2010.07483.x
+      snippet: generates their ovoid shape
+      notes: The ovococcal outline results from modest longitudinal growth. The division
+        study describes this organism as oval.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.891705+00:00'
   curator: seed_from_metpo
@@ -295,4 +410,12 @@ curation_history:
   action: REFRESH_UNIPROT_ENTRY_VERSION
   changes: 'Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22:
     UniProtKB:P0A3M6 (110 -> 111 on pbp2b).'
+  llm_assisted: true
+- timestamp: '2026-12-18T07:35:11Z'
+  curator: codex
+  action: SEPARATE_DIVISION_PLANE_ORIENTATION_FROM_OVAL_CELL_ELONGATION
+  changes: Separate the position along the long axis from orientation of the ring.
+    Link the septal and peripheral synthases to their respective regions and restrict
+    the MreC observation to movement of the peripheral complex. Verify PBP2b against
+    the R6 record.
   llm_assisted: true

@@ -203764,7 +203764,7 @@
     "identifier": "METPO:1000673",
     "label": "ellipsoidal",
     "definition": "A cell shape in which an organism has an oval or ellipse morphology, elongated along one axis with rounded ends, intermediate between spherical and rod-shaped.",
-    "definition_source": "DOI:10.1089/mdr.2014.0032",
+    "definition_source": "DOI:10.1371/journal.pgen.1004275",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -203774,290 +203774,389 @@
     "created_by": "Luke Wang",
     "evidence": [
       {
-        "reference": "DOI:10.1089/mdr.2014.0032",
-        "snippet": "ovococci that are ellipsoid",
-        "notes": "Supports ellipsoidal bacterial morphology as a named ovococcal shape class."
+        "reference": "DOI:10.1371/journal.pgen.1004275",
+        "snippet": "characteristic ellipsoid-cell shape",
+        "notes": "The study describes the pneumococcal outline and reports shortening and rounding when elongation is impaired."
+      },
+      {
+        "reference": "DOI:10.1111/j.1365-2958.2010.07483.x",
+        "snippet": "slight longitudinal expansion",
+        "notes": "Ovococci add wall material along one axis. This produces an oblong outline in the example."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:171101",
         "taxon_label": "Streptococcus pneumoniae R6",
-        "note": "Strain-level ovococcal model paired to reviewed PBP2b, an essential peripheral peptidoglycan transpeptidase whose depletion alters pneumococcal morphology.",
+        "note": "R6 is the reference background for the PBP2b morphology study. The microscopy and growth comparisons in other strains and in Lactococcus have their own scope.",
         "reference": "DOI:10.1128/JB.00184-13"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "ellipsoidal_ovococcal_elongation",
-        "title": "Ellipsoidal ovococcal elongation mechanism",
-        "description": "Evidence-backed causal sketch linking ellipsoidal morphology to ovococcal peripheral peptidoglycan insertion, septal synthesis, PBP2b, and DivIVA-regulated elongation.",
+        "title": "How septal wall material contributes to the long axis of an ovococcus",
+        "description": "As the divisome builds a cross-wall, splitting at its edge creates a new lateral surface. Peripheral peptidoglycan synthesis expands that surface and lengthens the cell. DivIVA helps distribute both processes around the septum.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph represents the pneumococcal septal/peripheral peptidoglycan mechanism. The R6 PBP2b example anchors one protein in the elongasome and is not presented as an accession for the whole protein complex.",
+        "scope_notes": "The protein example identifies PBP2b in the R6 background. Studies in other ovococci illuminate the geometry of wall growth. Synthesis and cleavage overlap in time. The evidence supports an ellipsoid-like outline without establishing the exact curvature of either pole.",
         "nodes": [
           {
             "node_id": "ellipsoidal_trait",
             "label": "ellipsoidal",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000673",
-            "description": "Ellipse-like bacterial cell morphology."
-          },
-          {
-            "node_id": "peripheral_peptidoglycan",
-            "label": "peripheral peptidoglycan",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Lateral wall material generated during ovococcal elongation."
+            "description": "A rounded cell with a longer and a shorter axis.",
+            "grounding": "METPO:1000673"
           },
           {
             "node_id": "pbp2b",
             "label": "PBP2b",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Peptidoglycan synthase implicated in ovococcal elongation.",
-            "grounding": "InterPro:IPR047982",
+            "description": "Transpeptidase in the machinery for peripheral wall growth.",
+            "gene_symbols": [
+              "penA",
+              "pbp2b"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P0A3M6",
                 "protein_label": "Penicillin-binding protein 2B",
                 "gene_symbol": "penA",
                 "taxon_id": "NCBITaxon:171101",
-                "taxon_label": "Streptococcus pneumoniae R6",
+                "taxon_label": "Streptococcus pneumoniae (strain ATCC BAA-255 / R6)",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 111,
+                "retrieved_on": "2026-12-17",
+                "entry_version": 112,
                 "sequence_version": 1,
-                "role": "R6 PBP2b catalyzes transpeptidation in peripheral peptidoglycan synthesis, contributing to ovococcal elongation and ellipsoidal geometry.",
+                "role": "PBP2b cross-links peripheral wall material. In the R6 study, cells with less PBP2b were shorter along the long axis.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1128/JB.00184-13",
-                    "snippet": "PBP2b is essential for peripheral peptidoglycan synthesis",
-                    "notes": "The depletion experiments used R6-derived pneumococcal strains and directly connect PBP2b abundance to cell morphology; UniProt verifies the reviewed R6 entry."
+                    "snippet": "compressed in the direction of the long axis",
+                    "notes": "The R6 study associates PBP2b with longitudinal wall growth. The protein entry links penA to the name pbp2b."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding": "InterPro:IPR047982"
           },
           {
-            "node_id": "divIVA",
-            "label": "DivIVA",
+            "node_id": "roda_pbp2b",
+            "label": "RodA and PBP2b peripheral synthase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Morphogenetic protein coordinating septum splitting and elongation.",
-            "grounding": "InterPro:IPR007793"
-          },
-          {
-            "node_id": "septal_and_peripheral_synthesis",
-            "label": "septal and peripheral peptidoglycan synthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Coordinated wall synthesis pattern in ovococci."
-          },
-          {
-            "node_id": "ellipsoid_geometry",
-            "label": "ellipsoid geometry",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Rounded cell geometry elongated along one axis."
+            "description": "The elongasome contains a synthase pair that moves along the outer part of the division zone.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PBP2b has a family identifier on its own node. The synthase pair is a specific assembly within the elongasome."
           },
           {
             "node_id": "divisome",
-            "label": "divisome (FtsZ/PBP2x/FtsW)",
+            "label": "divisome complex",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Inner septal PG synthesis machine including FtsZ, bPBP2x and FtsW.",
+            "description": "Division machinery that assembles the cross-wall.",
             "grounding": "GO:1990586"
           },
           {
             "node_id": "septal_pg_synthesis",
             "label": "septal peptidoglycan synthesis",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Constriction-associated PG synthesis at the division septum."
+            "description": "Addition of cell wall material across the division plane.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The septal component is spatially narrower than peptidoglycan biosynthesis."
           },
           {
-            "node_id": "elongasome",
-            "label": "elongasome (PBP2b/RodA)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Outer peripheral PG synthesis machine including bPBP2b and RodA.",
+            "node_id": "septum_splitting",
+            "label": "septum splitting",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Cleavage of material at the edge of the growing septum.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This aggregate denotes the pneumococcal multiprotein elongasome; no single protein-family term represents the complete PBP2b/RodA machinery."
+            "grounding_notes": "The specific remodeling step occurs during growth. It need not wait for completion of cytokinesis."
+          },
+          {
+            "node_id": "ovococcal_side_wall",
+            "label": "new lateral wall",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "Part of the wall exposed as the septum splits.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This region has a specific origin at the edge of the cross-wall."
+          },
+          {
+            "node_id": "divIVA",
+            "label": "DivIVA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A protein on either side of the septum that coordinates wall growth and cleavage.",
+            "gene_symbols": [
+              "divIVA"
+            ],
+            "grounding": "InterPro:IPR007793"
           },
           {
             "node_id": "peripheral_pg_synthesis",
             "label": "peripheral peptidoglycan synthesis",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Elongation-associated lateral PG synthesis."
+            "description": "Insertion of peptidoglycan into the expanding side wall.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The term refers to the peripheral portion of synthesis at midcell."
           },
           {
-            "node_id": "spatial_ring_separation",
-            "label": "spatial separation of septal and peripheral PG rings",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Concentric inner sPG and outer pPG rings at midcell."
-          },
-          {
-            "node_id": "undecaprenyl_phosphate",
-            "label": "undecaprenyl phosphate (Und-P)",
-            "node_type": "CHEMICAL",
-            "description": "Lipid carrier delivering cell wall precursors; limiting for PG synthesis."
-          },
-          {
-            "node_id": "combined_septal_peripheral",
-            "label": "combined septal and peripheral PG synthesis",
+            "node_id": "lateral_wall_expansion",
+            "label": "lateral wall expansion",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Joint use of septal and peripheral PG synthesis characteristic of ovococci."
+            "description": "New material extends the surface created by splitting of the cross-wall.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This expansion includes the action of the peripheral synthesis machinery on newly exposed wall."
+          },
+          {
+            "node_id": "ovococcal_wall_architecture",
+            "label": "peptidoglycan-based cell wall organization",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The arrangement of the peptidoglycan network during growth and division.",
+            "grounding": "GO:0031504"
+          },
+          {
+            "node_id": "axial_cell_expansion",
+            "label": "longitudinal expansion of an ovococcus",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Modest extension along the long cell axis accompanies growth of the cross-wall.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is the axial component of growth of an ovococcus."
+          },
+          {
+            "node_id": "ellipsoid_geometry",
+            "label": "ellipsoidal cell outline",
+            "node_type": "QUALITY",
+            "description": "The long axis exceeds the short axis while both ends remain rounded.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This qualitative description specifies no numerical axis ratio or exact mathematical surface."
           }
         ],
         "edges": [
           {
             "subject": "pbp2b",
-            "predicate": "promotes",
-            "object": "peripheral_peptidoglycan",
-            "description": "PBP2b promotes peripheral wall synthesis in ovococcal elongation.",
+            "predicate": "part of",
+            "object": "roda_pbp2b",
+            "description": "The peripheral synthase includes PBP2b and RodA.",
             "evidence": [
               {
-                "reference": "DOI:10.1089/mdr.2014.0032",
-                "snippet": "PBP2b of ovococci",
-                "notes": "Supports PBP2b as part of the ovococcal elongation system."
+                "reference": "DOI:10.1073/pnas.2401831121",
+                "snippet": "PG synthase bPBP2b:RodA",
+                "notes": "The pair belongs to the pneumococcal elongasome."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:part_of"
           },
           {
-            "subject": "divIVA",
-            "predicate": "regulates",
-            "object": "septal_and_peripheral_synthesis",
-            "description": "DivIVA regulates septal cleavage and peripheral peptidoglycan synthesis during ovococcal morphogenesis.",
+            "subject": "roda_pbp2b",
+            "predicate": "participates in",
+            "object": "peripheral_pg_synthesis",
+            "description": "The peripheral synthase works at the outer edge of the septal region.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mbio.01311-24",
-                "snippet": "peripheral peptidoglycan synthesis",
-                "notes": "Supports DivIVA control of ovococcal wall remodeling and elongation."
+                "reference": "DOI:10.1073/pnas.2401831121",
+                "snippet": "synthesizes peripheral PG outward",
+                "notes": "The authors distinguish the role of the elongasome from closure of the septum."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.14659",
+                "snippet": "PBP2b and FtsX remain in the outer ring",
+                "notes": "This spatial observation is consistent with the peripheral assignment."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "peripheral_peptidoglycan",
+            "subject": "pbp2b",
             "predicate": "contributes to",
-            "object": "ellipsoid_geometry",
-            "description": "Peripheral wall insertion contributes to elongation of the ellipsoidal cell body.",
+            "object": "peripheral_pg_synthesis",
+            "description": "PBP2b activity supports peripheral wall synthesis in the R6 background.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mbio.01311-24",
-                "snippet": "septum cleavage and peripheral peptidoglycan synthesis",
-                "notes": "Supports peripheral PG as a remodeling event for ovococcal elongation."
+                "reference": "DOI:10.1128/JB.00184-13",
+                "snippet": "PBP2b is essential for peripheral peptidoglycan synthesis",
+                "notes": "The authors draw this conclusion from a comparison of wall and cell morphology."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "septal_and_peripheral_synthesis",
-            "predicate": "causes",
-            "object": "ellipsoid_geometry",
-            "description": "Coordinated septal and peripheral synthesis shapes the ellipsoidal cell body.",
+            "subject": "divisome",
+            "predicate": "participates in",
+            "object": "septal_pg_synthesis",
+            "description": "The division machinery builds a peptidoglycan cross-wall.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.01311-24",
+                "snippet": "cross-wall synthesized by the divisome",
+                "notes": "The paper distinguishes synthesis from remodeling of the wall."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "septal_pg_synthesis",
+            "predicate": "causally upstream of",
+            "object": "septum_splitting",
+            "description": "New septal material supplies the substrate for cleavage during growth.",
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.cub.2021.04.041",
-                "snippet": "dynamics of peptidoglycan assembly",
-                "notes": "Supports PG assembly dynamics in ovoid bacteria."
+                "snippet": "remodeled through cleavage",
+                "notes": "The processes overlap in time. A fully closed septum is not a prerequisite."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "RO:0002411"
           },
           {
-            "subject": "ellipsoid_geometry",
-            "predicate": "manifests as",
-            "object": "ellipsoidal_trait",
-            "description": "Ellipsoid cell-body geometry manifests the ellipsoidal trait.",
+            "subject": "divIVA",
+            "predicate": "regulates",
+            "object": "septum_splitting",
+            "description": "DivIVA helps distribute cleavage around the division site.",
             "evidence": [
               {
-                "reference": "DOI:10.1089/mdr.2014.0032",
-                "snippet": "ovococci that are ellipsoid",
-                "notes": "Supports the morphology endpoint."
+                "reference": "DOI:10.1128/mbio.01311-24",
+                "snippet": "homogeneous septum cleavage",
+                "notes": "This is a regulatory role. The study does not assign cleavage activity to DivIVA."
               }
             ],
-            "predicate_id": "METPO:2007400"
+            "predicate_id": "RO:0002211"
           },
           {
-            "subject": "divisome",
-            "predicate": "carries out",
-            "object": "septal_pg_synthesis",
-            "description": "The divisome (FtsZ/bPBP2x/FtsW) carries out septal PG synthesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1111/mmi.14659",
-                "notes": "an inner sPG machine (bPBP2x TP with FtsW GT)"
-              }
-            ]
-          },
-          {
-            "subject": "elongasome",
-            "predicate": "carries out",
+            "subject": "divIVA",
+            "predicate": "regulates",
             "object": "peripheral_pg_synthesis",
-            "description": "The elongasome (bPBP2b/RodA plus Rod complex) carries out peripheral PG synthesis.",
+            "description": "DivIVA helps maintain peripheral wall addition around the septum.",
             "evidence": [
               {
-                "reference": "DOI:10.1111/mmi.14659",
-                "notes": "an outer pPG machine (bPBP2b TP with RodA GT plus Rod complex proteins)"
-              }
-            ]
-          },
-          {
-            "subject": "pbp2b",
-            "predicate": "required for",
-            "object": "peripheral_pg_synthesis",
-            "description": "PBP2b is indispensable for lateral/peripheral PG synthesis and elongasome function.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1111/mmi.13543",
-                "notes": "PBP2b is identified as indispensable for lateral PG synthesis and is a key component of the elongasome"
-              }
-            ]
-          },
-          {
-            "subject": "spatial_ring_separation",
-            "predicate": "enables",
-            "object": "combined_septal_peripheral",
-            "description": "Spatial separation of inner sPG and outer pPG rings enables concurrent septal and peripheral synthesis underlying ellipsoidal shape.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1111/mmi.14659",
-                "notes": "septal and peripheral peptidoglycan synthesis are spatially separated at midcell into two concentric structures"
+                "reference": "DOI:10.1128/mbio.01311-24",
+                "snippet": "peripheral peptidoglycan synthesis around the division site",
+                "notes": "The conclusion concerns the distribution and persistence of synthesis."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "RO:0002211"
           },
           {
-            "subject": "undecaprenyl_phosphate",
-            "predicate": "preferentially required for",
-            "object": "septal_pg_synthesis",
-            "description": "Septal PG synthesis is more sensitive to Und-P limitation than peripheral synthesis, so Und-P limitation favors elongation.",
+            "subject": "septum_splitting",
+            "predicate": "has output",
+            "object": "ovococcal_side_wall",
+            "description": "Splitting the cross-wall creates a lateral surface.",
             "evidence": [
               {
-                "reference": "DOI:10.7554/eLife.75607",
-                "notes": "septal peptidoglycan synthesis is more sensitive to reduced Und-P levels than peripheral peptidoglycan synthesis"
+                "reference": "DOI:10.1128/mbio.01311-24",
+                "snippet": "split to generate a lateral wall",
+                "notes": "The new surface can expand by insertion of wall material."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002234"
           },
           {
-            "subject": "combined_septal_peripheral",
-            "predicate": "results in",
-            "object": "ellipsoidal_trait",
-            "description": "Ovococcal/ellipsoidal shape results from combined use of septal and peripheral PG synthesis.",
+            "subject": "lateral_wall_expansion",
+            "predicate": "occurs in",
+            "object": "ovococcal_side_wall",
+            "description": "The side wall expands where peripheral material is incorporated.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro3088",
-                "notes": "Ovococcal cells, with an ellipsoid shape... ovococci use both septal and peripheral peptidoglycan synthesis"
+                "reference": "DOI:10.1016/j.cub.2021.04.041",
+                "snippet": "insertion of material at its periphery",
+                "notes": "The authors place this remodeling at the edge of the septal material."
               }
-            ]
+            ],
+            "predicate_id": "biolink:occurs_in"
+          },
+          {
+            "subject": "peripheral_pg_synthesis",
+            "predicate": "contributes to",
+            "object": "lateral_wall_expansion",
+            "description": "Peripheral synthesis adds material to the expanding lateral wall.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00184-13",
+                "snippet": "synthesis of the lateral cell wall",
+                "notes": "The R6 study connects this step to the protein on the peripheral branch."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           },
           {
             "subject": "septal_pg_synthesis",
             "predicate": "part of",
-            "object": "combined_septal_peripheral",
-            "description": "Septal peptidoglycan synthesis is one arm of the simultaneous septal and peripheral synthesis program at ovococcal midcell.",
+            "object": "ovococcal_wall_architecture",
+            "description": "Septal wall growth contributes to the architecture of the peptidoglycan network.",
             "evidence": [
               {
-                "reference": "DOI:10.1111/mmi.14659",
-                "snippet": "septal and peripheral (elongation) PG synthesis occur simultaneously at midcell",
-                "notes": "Verified against the open primary article abstract; the connector does not imply that the two synthesis machines are identical."
+                "reference": "DOI:10.1111/j.1365-2958.2011.07871.x",
+                "snippet": "distinct architectural features associated with septal and peripheral wall synthesis",
+                "notes": "The authors used atomic force microscopy to study wall organization."
               }
             ],
             "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "lateral_wall_expansion",
+            "predicate": "part of",
+            "object": "ovococcal_wall_architecture",
+            "description": "Expansion of the side wall helps organize the cell surface as the cell grows.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.2011.07871.x",
+                "snippet": "peptidoglycan network parallel to the short axis",
+                "notes": "A preferred orientation was observed. Its precise mechanical effect was not measured."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "lateral_wall_expansion",
+            "predicate": "contributes to",
+            "object": "axial_cell_expansion",
+            "description": "Peripheral growth supplies the longitudinal component of expansion.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.2010.07483.x",
+                "snippet": "peripheral growth, which is responsible of the slight longitudinal expansion",
+                "notes": "The authors relate axial extension to the ovoid outline."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "axial_cell_expansion",
+            "predicate": "contributes to",
+            "object": "ellipsoid_geometry",
+            "description": "Axial extension gives the rounded cell unequal axes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pgen.1004275",
+                "snippet": "hindered cell elongation and resulted in cell shortening and rounding",
+                "notes": "Reduced extension accompanied a rounder outline in the DivIVA comparison."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "ovococcal_wall_architecture",
+            "predicate": "contributes to",
+            "object": "ellipsoid_geometry",
+            "description": "The combined pattern of wall insertion and cleavage supports an ellipsoidal outline.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2021.04.041",
+                "snippet": "relative dynamics between peptidoglycan synthesis and cleavage",
+                "notes": "The authors propose a model from spatially resolved observations."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "ellipsoid_geometry",
+            "predicate": "confers",
+            "object": "ellipsoidal_trait",
+            "description": "This rounded, elongated outline meets the ellipsoidal shape description.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pgen.1004275",
+                "snippet": "pneumococcal ellipsoid cell shape",
+                "notes": "The shape designation is qualitative."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -204180,6 +204279,13 @@
         "curator": "claude",
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:P0A3M6 (110 -> 111 on pbp2b).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T07:35:09Z",
+        "curator": "codex",
+        "action": "CONNECT_SEPTUM_SPLITTING_TO_ELLIPSOIDAL_WALL_GROWTH",
+        "changes": "Trace the newly exposed side wall to splitting of the septum. Connect peripheral growth to longitudinal expansion and distinguish direct observations of cell shape from the proposed role of wall architecture. Recheck the R6 transpeptidase.",
         "llm_assisted": true
       }
     ]
@@ -219189,7 +219295,7 @@
     "identifier": "METPO:1000678",
     "label": "oval shaped",
     "definition": "A cell shape characterized by an ellipsoidal morphology with rounded ends, resembling an elongated sphere.",
-    "definition_source": "DOI:10.1089/mdr.2014.0032",
+    "definition_source": "DOI:10.1073/pnas.1620608114",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -219206,258 +219312,420 @@
     "created_by": "Anthea Guo",
     "evidence": [
       {
-        "reference": "DOI:10.1089/mdr.2014.0032",
-        "snippet": "ovococci that are ellipsoid",
-        "notes": "Supports oval/ellipsoidal morphology as an ovococcal bacterial shape class."
+        "reference": "DOI:10.1073/pnas.1620608114",
+        "snippet": "oval-shaped, symmetrically dividing",
+        "notes": "The paper uses the oval designation in the introduction to its division model."
+      },
+      {
+        "reference": "DOI:10.1371/journal.pgen.1004275",
+        "snippet": "characteristic ellipsoid-cell shape",
+        "notes": "The ellipsoidal description identifies the geometry of this example."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:171101",
         "taxon_label": "Streptococcus pneumoniae R6",
-        "note": "Strain-level oval pneumococcal model paired to reviewed PBP2b, whose depletion directly alters peripheral wall synthesis and cell morphology.",
+        "note": "R6 is the reference background for the PBP2b morphology study. The microscopy and growth comparisons in the other studies have their own scope.",
         "reference": "DOI:10.1128/JB.00184-13"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "oval_shaped_ovococcal_pg_synthesis",
-        "title": "Oval-shape ovococcal peptidoglycan mechanism",
-        "description": "Evidence-backed causal sketch linking oval morphology to peripheral and septal peptidoglycan synthesis, PBP2b-associated elongation, MapZ/FtsZ division positioning, and rounded ellipsoidal geometry.",
+        "title": "How the division plane and peripheral growth relate to an oval cell",
+        "description": "At midcell, the septum grows inward while the peripheral wall grows outward. PBP2b participates in the peripheral branch. MapZ contributes to the orientation of the division ring. Evidence on chromosome position addresses a different question about where the cell will divide.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph represents the pneumococcal septal/peripheral peptidoglycan mechanism. The R6 PBP2b example anchors a protein in the elongation branch; aggregate systems remain semantic or reviewed label-only nodes.",
+        "scope_notes": "These examples concern growth in ovococci. The R6 accession refers to PBP2b alone. A cue for ring alignment does not by itself explain elongation. The observations do not establish that MapZ sets the longitudinal coordinate of every septum or that one pole is wider than the other.",
         "nodes": [
           {
             "node_id": "oval_shaped_trait",
             "label": "oval shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000678",
-            "description": "Rounded ellipsoidal bacterial cell morphology."
+            "description": "An elongated cell outline with rounded ends.",
+            "grounding": "METPO:1000678"
           },
           {
-            "node_id": "peripheral_peptidoglycan_synthesis",
-            "label": "peripheral peptidoglycan synthesis",
+            "node_id": "mapZ",
+            "label": "MapZ",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Equatorial protein that interacts with the bacterial division protein FtsZ.",
+            "gene_symbols": [
+              "mapZ"
+            ],
+            "grounding": "InterPro:IPR030858"
+          },
+          {
+            "node_id": "nascent_division_ring",
+            "label": "FtsZ",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Protein that assembles into a ring at a future division site.",
+            "gene_symbols": [
+              "ftsZ"
+            ],
+            "grounding": "InterPro:IPR000158"
+          },
+          {
+            "node_id": "division_ring_alignment",
+            "label": "FtsZ ring alignment",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Peripheral wall synthesis contributing to ovococcal elongation."
+            "description": "Organization of the ring and orientation of the division plane.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Ring orientation is distinct from selection of a point along the long axis."
           },
           {
-            "node_id": "septal_peptidoglycan_synthesis",
+            "node_id": "chromosome_origin_position",
+            "label": "chromosome origin localization",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Movement of origin regions to positions that anticipate the next sites of division.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The timing and destination of these chromosomal regions are specific to the division model."
+          },
+          {
+            "node_id": "division_site_placement",
+            "label": "division septum site selection",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Marking where the cross-wall will form.",
+            "grounding": "GO:0000918"
+          },
+          {
+            "node_id": "septum_formation",
+            "label": "division septum assembly",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Formation of the partition between daughter cells.",
+            "grounding": "GO:0000917"
+          },
+          {
+            "node_id": "septal_pg_synthesis",
             "label": "septal peptidoglycan synthesis",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Division-site wall synthesis."
+            "description": "Cell wall synthesis on the inner side of the annular growth zone.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This process is confined to the inward-growing septum."
           },
           {
             "node_id": "pbp2b",
             "label": "PBP2b",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Peptidoglycan synthase associated with elongation in ovococci.",
-            "grounding": "InterPro:IPR047982",
+            "description": "The transpeptidase in the peripheral synthase pair.",
+            "gene_symbols": [
+              "penA",
+              "pbp2b"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P0A3M6",
                 "protein_label": "Penicillin-binding protein 2B",
                 "gene_symbol": "penA",
                 "taxon_id": "NCBITaxon:171101",
-                "taxon_label": "Streptococcus pneumoniae R6",
+                "taxon_label": "Streptococcus pneumoniae (strain ATCC BAA-255 / R6)",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 111,
+                "retrieved_on": "2026-12-17",
+                "entry_version": 112,
                 "sequence_version": 1,
-                "role": "R6 PBP2b supplies the peripheral peptidoglycan transpeptidase activity required to maintain elongated oval pneumococcal morphology.",
+                "role": "PBP2b cross-links peripheral wall material. In the R6 study, cells with less PBP2b were shorter along the long axis.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1128/JB.00184-13",
-                    "snippet": "PBP2b is essential for peripheral peptidoglycan synthesis",
-                    "notes": "The R6-derived depletion study directly connects PBP2b levels to cell morphology; UniProt verifies the reviewed strain-level protein entry."
+                    "snippet": "compressed in the direction of the long axis",
+                    "notes": "The R6 study associates PBP2b with longitudinal wall growth. The protein entry links penA to the name pbp2b."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding": "InterPro:IPR047982"
           },
           {
-            "node_id": "mapZ_ftsZ_system",
-            "label": "MapZ/FtsZ division-positioning system",
+            "node_id": "roda_pbp2b",
+            "label": "RodA and PBP2b peripheral synthase",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Proteins involved in positioning and organizing ovococcal division.",
+            "description": "Synthase pair in the elongasome at the outer edge of the septal region.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "MapZ and FtsZ are distinct protein families, so this two-protein positioning-system aggregate has no single exact family grounding."
-          },
-          {
-            "node_id": "ellipsoidal_geometry",
-            "label": "ellipsoidal geometry",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Rounded elongated cell-body geometry."
-          },
-          {
-            "node_id": "rod_complex_elongasome",
-            "label": "Rod complex (elongasome) peptidoglycan synthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Conserved peripheral/sidewall peptidoglycan synthesis machinery (RodA, MreC, PBP2b) driving cell elongation."
+            "grounding_notes": "InterPro identifies the individual components. The pair is a specific assembly within the elongasome."
           },
           {
             "node_id": "mreC",
             "label": "MreC",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Elongasome scaffolding protein required for peripheral peptidoglycan synthesis and elongated cell shape.",
+            "description": "Regulator associated with the peripheral wall machinery.",
+            "gene_symbols": [
+              "mreC"
+            ],
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Retained label-only because the evidence supports pneumococcal MreC but no exact semantic family identifier was verified in this review."
+            "grounding_notes": "The observation concerns the MreC component of the ovococcal elongasome. A family identifier specific to this component has not been verified here."
           },
           {
-            "node_id": "rodA",
-            "label": "RodA",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "SEDS-family peptidoglycan glycosyltransferase of the Rod complex driving sidewall/peripheral elongation.",
-            "grounding": "InterPro:IPR001182"
-          },
-          {
-            "node_id": "division_site_placement",
-            "label": "correct septum placement / division-site marking",
+            "node_id": "outer_zone_movement",
+            "label": "circumferential motion of the elongasome",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Spatial marking and placement of the division site ensuring correct septum positioning."
+            "description": "Processive motion of the peripheral machinery around the midcell region.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The motion depends on the synthesis of wall material in this region."
+          },
+          {
+            "node_id": "peripheral_pg_synthesis",
+            "label": "peripheral peptidoglycan synthesis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Outward growth of the wall at the outer edge of the division zone.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is the peripheral component of cell wall synthesis in an ovococcus."
+          },
+          {
+            "node_id": "midcell_pg_assembly",
+            "label": "midcell wall growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Septal and peripheral synthesis proceed concurrently at midcell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The two spatially restricted components of growth are considered together."
+          },
+          {
+            "node_id": "ellipsoidal_geometry",
+            "label": "ellipsoidal cell outline",
+            "node_type": "QUALITY",
+            "description": "A rounded outline extended along one axis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The term describes a shape without specifying a quantitative ratio or exact surface."
           }
         ],
         "edges": [
           {
-            "subject": "pbp2b",
-            "predicate": "enables",
-            "object": "peripheral_peptidoglycan_synthesis",
-            "description": "PBP2b supports peripheral peptidoglycan synthesis in ovococcal elongation.",
+            "subject": "mapZ",
+            "predicate": "regulates",
+            "object": "division_ring_alignment",
+            "description": "MapZ helps align the division ring through its interaction with FtsZ.",
             "evidence": [
               {
-                "reference": "DOI:10.1089/mdr.2014.0032",
-                "snippet": "PBP2b of ovococci",
-                "notes": "Supports PBP2b as a key ovococcal elongation factor."
+                "reference": "DOI:10.1038/nature13966",
+                "snippet": "positions the FtsZ ring through direct protein-protein interactions",
+                "notes": "This study connects MapZ with the placement of the division machinery."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.1620608114",
+                "snippet": "proper division plane selection",
+                "notes": "The follow-up study distinguishes orientation from longitudinal position."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "RO:0002211"
           },
           {
-            "subject": "mapZ_ftsZ_system",
-            "predicate": "positions",
-            "object": "septal_peptidoglycan_synthesis",
-            "description": "MapZ/FtsZ positioning organizes the division-associated wall synthesis zone.",
+            "subject": "nascent_division_ring",
+            "predicate": "participates in",
+            "object": "division_ring_alignment",
+            "description": "Assembly of FtsZ provides the ring whose orientation is controlled.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.mib.2016.07.014",
-                "snippet": "relies on the membrane protein MapZ",
-                "notes": "Supports MapZ/FtsZ involvement in S. pneumoniae cell division."
-              }
-            ]
-          },
-          {
-            "subject": "peripheral_peptidoglycan_synthesis",
-            "predicate": "combines with",
-            "object": "septal_peptidoglycan_synthesis",
-            "description": "Peripheral and septal synthesis together generate the ovococcal growth pattern.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.cub.2021.04.041",
-                "snippet": "dynamics of peptidoglycan assembly",
-                "notes": "Supports nanometer-scale PG synthesis dynamics in ovoid bacteria."
-              }
-            ]
-          },
-          {
-            "subject": "septal_peptidoglycan_synthesis",
-            "predicate": "causes",
-            "object": "ellipsoidal_geometry",
-            "description": "Coordinated septal and peripheral synthesis shapes an ellipsoidal cell body.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1089/mdr.2014.0032",
-                "snippet": "ovococci that are ellipsoid",
-                "notes": "Supports the ellipsoidal ovococcal morphology endpoint."
+                "reference": "DOI:10.1038/nature13966",
+                "snippet": "assembly and placement of the FtsZ ring",
+                "notes": "The polymer forms the core of the ring."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "biolink:participates_in"
           },
           {
-            "subject": "ellipsoidal_geometry",
-            "predicate": "manifests as",
-            "object": "oval_shaped_trait",
-            "description": "Rounded ellipsoidal geometry manifests the oval-shaped trait.",
+            "subject": "chromosome_origin_position",
+            "predicate": "associated with",
+            "object": "division_site_placement",
+            "description": "Origin regions localize at future division sites before FtsZ appears there.",
             "evidence": [
               {
-                "reference": "DOI:10.1089/mdr.2014.0032",
-                "snippet": "ellipsoid",
-                "notes": "Supports oval shape as an ellipsoidal bacterial morphology."
+                "reference": "DOI:10.1073/pnas.1620608114",
+                "snippet": "origin regions localize to the future cell division sites",
+                "notes": "The temporal association supports a spatial cue without establishing a unique molecular pathway."
               }
             ],
-            "predicate_id": "METPO:2007400"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "peripheral_peptidoglycan_synthesis",
-            "predicate": "positively influences",
-            "object": "oval_shaped_trait",
-            "description": "Peripheral PG synthesis extends the cell prior to septal synthesis, producing elongated ovoid geometry.",
+            "subject": "division_site_placement",
+            "predicate": "causally upstream of",
+            "object": "septum_formation",
+            "description": "The selected site specifies where the septum forms.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/spectrum.04750-22",
-                "notes": "Ovococcal division model: \"the cell synthesizes peripheral PG alone for a short time to extend the cell before septal PG synthesis is initiated\"."
+                "reference": "DOI:10.1038/nature13966",
+                "snippet": "guides septum positioning",
+                "notes": "Positioning is an early step in division."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002411"
           },
           {
-            "subject": "mreC",
-            "predicate": "positively influences",
-            "object": "oval_shaped_trait",
-            "description": "Loss of mreC yields smaller, more spherical cells, indicating MreC promotes elongated ovoid shape.",
+            "subject": "division_ring_alignment",
+            "predicate": "contributes to",
+            "object": "septum_formation",
+            "description": "The orientation of the ring contributes to the plane of the new septum.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-023-38904-9",
-                "notes": "\"cells lacking mreC, pbp2B, and rodA appeared smaller and more spherical\" - MreC supports ovoid elongation."
+                "reference": "DOI:10.1038/nature13966",
+                "snippet": "locates at the division site before FtsZ",
+                "notes": "The landmark appears before the ring at this site."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "rodA",
-            "predicate": "positively influences",
-            "object": "oval_shaped_trait",
-            "description": "Loss of rodA yields smaller, more spherical cells, indicating RodA promotes elongated ovoid shape.",
+            "subject": "septal_pg_synthesis",
+            "predicate": "contributes to",
+            "object": "septum_formation",
+            "description": "An inward-moving synthesis zone builds the septum.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-023-38904-9",
-                "notes": "\"cells lacking mreC, pbp2B, and rodA appeared smaller and more spherical\" - RodA supports ovoid elongation."
+                "reference": "DOI:10.1073/pnas.2401831121",
+                "snippet": "bPBP2x:FtsW closes the septum",
+                "notes": "The inner synthase is associated with septal growth."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002326"
           },
           {
             "subject": "pbp2b",
-            "predicate": "positively influences",
-            "object": "oval_shaped_trait",
-            "description": "Loss of pbp2B yields smaller, more spherical cells, indicating PBP2b promotes elongated ovoid shape.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-38904-9",
-                "notes": "\"cells lacking mreC, pbp2B, and rodA appeared smaller and more spherical\" - PBP2b supports ovoid elongation."
-              }
-            ]
-          },
-          {
-            "subject": "rodA",
             "predicate": "part of",
-            "object": "rod_complex_elongasome",
-            "description": "RodA together with MreC and PBP2b forms the Rod complex driving peripheral elongation PG synthesis.",
+            "object": "roda_pbp2b",
+            "description": "PBP2b is the cross-linking component of the peripheral synthase.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-023-38904-9",
-                "notes": "mreC, pbp2B, and rodA act together in the elongation machinery whose loss makes cells spherical."
+                "reference": "DOI:10.1073/pnas.2401831121",
+                "snippet": "PG synthase bPBP2b:RodA",
+                "notes": "The pair functions in the elongasome."
               }
             ],
             "predicate_id": "biolink:part_of"
           },
           {
-            "subject": "mapZ_ftsZ_system",
-            "predicate": "positively regulates",
-            "object": "division_site_placement",
-            "description": "MapZ/LocZ mark division sites and ensure correct septum placement.",
+            "subject": "roda_pbp2b",
+            "predicate": "participates in",
+            "object": "peripheral_pg_synthesis",
+            "description": "The synthase inserts wall material at the outer edge of the septal region.",
             "evidence": [
               {
-                "reference": "DOI:10.1042/bsr20221664",
-                "notes": "\"MapZ and LocZ are reported as proteins that mark division sites and ensure correct septum placement, respectively\"."
+                "reference": "DOI:10.1073/pnas.2401831121",
+                "snippet": "synthesizes peripheral PG outward",
+                "notes": "The paper distinguishes the peripheral synthase from the septal one."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "mreC",
+            "predicate": "contributes to",
+            "object": "outer_zone_movement",
+            "description": "MreC contributes to the movement of the peripheral machinery around midcell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2401831121",
+                "snippet": "loss of circumferential movement of bPBP2b",
+                "notes": "The MreC comparison concerns synthase motion."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "peripheral_pg_synthesis",
+            "predicate": "causally upstream of",
+            "object": "outer_zone_movement",
+            "description": "Peripheral synthesis drives the observed movement of the complex.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2401831121",
+                "snippet": "at midcell, driven by PG synthesis",
+                "notes": "Concerted motion is confined to the midcell zone."
+              }
+            ],
+            "predicate_id": "RO:0002411"
+          },
+          {
+            "subject": "outer_zone_movement",
+            "predicate": "associated with",
+            "object": "midcell_pg_assembly",
+            "description": "The movement marks the active peripheral portion of midcell growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.14659",
+                "snippet": "PBP2b and FtsX remain in the outer ring",
+                "notes": "Labeling localizes the peripheral branch of the machinery."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.2401831121",
+                "snippet": "move circumferentially",
+                "notes": "The imaging study followed components of the outer complex."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "septum_formation",
+            "predicate": "part of",
+            "object": "midcell_pg_assembly",
+            "description": "A septum develops while the cell continues to elongate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.14659",
+                "snippet": "occur simultaneously at midcell",
+                "notes": "The two kinds of synthesis overlap in time."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "peripheral_pg_synthesis",
+            "predicate": "part of",
+            "object": "midcell_pg_assembly",
+            "description": "Peripheral synthesis is the second component of the midcell pattern.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2021.04.041",
+                "snippet": "two concentric regions",
+                "notes": "Spatial separation becomes evident later in the cycle."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "peripheral_pg_synthesis",
+            "predicate": "contributes to",
+            "object": "ellipsoidal_geometry",
+            "description": "Peripheral growth extends the cell along its long axis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.2010.07483.x",
+                "snippet": "slight longitudinal expansion",
+                "notes": "The authors identify a longitudinal contribution of peripheral growth."
+              },
+              {
+                "reference": "DOI:10.1128/JB.00184-13",
+                "snippet": "synthesis of the lateral cell wall",
+                "notes": "The R6 phenotype supports a role for PBP2b in this branch."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "midcell_pg_assembly",
+            "predicate": "contributes to",
+            "object": "ellipsoidal_geometry",
+            "description": "The combined growth pattern helps generate an ellipsoidal outline.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pgen.1004275",
+                "snippet": "pneumococcal ellipsoid cell shape",
+                "notes": "The study relates the resulting shape to coordinated peripheral and septal growth."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "ellipsoidal_geometry",
+            "predicate": "confers",
+            "object": "oval_shaped_trait",
+            "description": "The shape qualifies as oval in this model.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.2010.07483.x",
+                "snippet": "generates their ovoid shape",
+                "notes": "The ovococcal outline results from modest longitudinal growth. The division study describes this organism as oval."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -219560,6 +219828,13 @@
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:P0A3M6 (110 -> 111 on pbp2b).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T07:35:11Z",
+        "curator": "codex",
+        "action": "SEPARATE_DIVISION_PLANE_ORIENTATION_FROM_OVAL_CELL_ELONGATION",
+        "changes": "Separate the position along the long axis from orientation of the ring. Link the septal and peripheral synthases to their respective regions and restrict the MreC observation to movement of the peripheral complex. Verify PBP2b against the R6 record.",
+        "llm_assisted": true
       }
     ]
   },
@@ -219591,285 +219866,525 @@
       {
         "reference": "DOI:10.1016/j.cub.2021.04.041",
         "snippet": "ovoid bacterium Streptococcus pneumoniae",
-        "notes": "Supports ovoid bacterial morphology as a recognized ovococcal shape."
+        "notes": "The study describes ovoid cells with a narrow band of wall synthesis at midcell."
+      },
+      {
+        "reference": "DOI:10.1371/journal.pone.0198014",
+        "snippet": "Lactococcus lactis is an ovoid bacterium",
+        "notes": "The term applies to a second ovococcus. Neither description requires a measured difference between the poles."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:171101",
         "taxon_label": "Streptococcus pneumoniae R6",
-        "note": "Strain-level ovoid pneumococcal model paired to reviewed PBP2b, a component of the RodA-PBP2b peripheral peptidoglycan machinery.",
+        "note": "R6 is the reference background for the PBP2b morphology study. The microscopy and growth comparisons in other strains and in Lactococcus have their own scope.",
         "reference": "DOI:10.1128/JB.00184-13"
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "ovoid_shaped_midcell_pg_assembly",
-        "title": "Ovoid-shape midcell peptidoglycan mechanism",
-        "description": "Evidence-backed causal sketch linking ovoid morphology to midcell peptidoglycan assembly, MapZ division-site placement, DivIVA-associated growth, and rounded ovoid geometry.",
+        "title": "How growth at the division site gives ovococci their shape",
+        "description": "In the pneumococcal model, new wall material enters two zones near midcell. Cleavage of the septum exposes lateral wall, and peripheral synthesis allows lengthening. In Lactococcus lactis, cell proportions and septum position can vary independently.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph represents pneumococcal midcell wall assembly. The R6 PBP2b example is explicitly one protein component of the RodA-PBP2b elongasome, not an accession for the full protein complex.",
+        "scope_notes": "The two branches concern different ovococci. The sequence example is pneumococcal. The Lactococcus comparison measures length and width, without comparing the widths of the two poles. The relation between FtsZ motion and synthesis rate is specific to the pneumococcal study.",
         "nodes": [
           {
             "node_id": "ovoid_shaped_trait",
             "label": "ovoid shaped",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000677",
-            "description": "Rounded ovoid bacterial morphology."
-          },
-          {
-            "node_id": "midcell_pg_assembly",
-            "label": "midcell peptidoglycan assembly",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Wall synthesis and assembly in an annular midcell region."
+            "description": "Cells with a rounded, egg-like outline.",
+            "grounding": "METPO:1000677"
           },
           {
             "node_id": "mapZ",
             "label": "MapZ",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane protein involved in division-site placement in S. pneumoniae.",
+            "description": "Membrane landmark associated with the developing division ring.",
+            "gene_symbols": [
+              "mapZ"
+            ],
             "grounding": "InterPro:IPR030858"
           },
           {
-            "node_id": "divIVA",
-            "label": "DivIVA",
+            "node_id": "ftsz_filament_ring",
+            "label": "FtsZ ring",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Protein involved in septum splitting and elongation in ovococci.",
-            "grounding": "InterPro:IPR007793"
+            "description": "Assembly of FtsZ filaments and associated division proteins at nascent and mature sites.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This ring is a protein assembly. A family identifier for FtsZ would identify one component, and the whole divisome includes additional machinery."
           },
           {
-            "node_id": "septum_splitting",
-            "label": "septum splitting",
+            "node_id": "ftsz_dynamics",
+            "label": "FtsZ dynamics",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Separation and remodeling of the division septum."
+            "description": "Movement and reorganization of FtsZ filaments during division.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The motion is distinct from the synthesis of cell wall material."
           },
           {
-            "node_id": "ovoid_geometry",
-            "label": "ovoid geometry",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Rounded, egg-like cell-body geometry."
+            "node_id": "ftsw_pbp2x",
+            "label": "FtsW and PBP2x septal synthase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Pair of proteins that build the septal wall.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The pair is a functional subset of the divisome. Grounding either subunit alone would misidentify the pair."
           },
           {
             "node_id": "septal_pg_synthesis",
             "label": "septal peptidoglycan synthesis",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Mode of PG synthesis building the division septum in ovococci."
-          },
-          {
-            "node_id": "peripheral_pg_synthesis",
-            "label": "peripheral peptidoglycan synthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Mode of PG synthesis elongating the cell wall, producing ovoid aspect ratio."
-          },
-          {
-            "node_id": "ftsz_treadmilling",
-            "label": "FtsZ treadmilling",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Treadmilling dynamics of the FtsZ cytoskeletal ring guiding septal synthesis."
-          },
-          {
-            "node_id": "ftsw_pbp2x",
-            "label": "FtsW-PBP2x complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Divisome PG synthase complex that builds the division septum.",
+            "description": "New wall formation at the inner edge of the division region.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "FtsW and PBP2x are distinct protein families; no single semantic family term represents this two-protein complex."
+            "grounding_notes": "The spatial restriction distinguishes this process from peripheral synthesis."
           },
           {
-            "node_id": "roda_pbp2b",
-            "label": "RodA-PBP2b elongasome",
+            "node_id": "pbp2b",
+            "label": "PBP2b",
             "node_type": "GENE_OR_PROTEIN",
-            "description": "Elongasome PG synthase pair driving peripheral wall elongation.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "RodA and PBP2b are distinct protein families; no single semantic family term represents the pair.",
+            "description": "Transpeptidase associated with longitudinal growth in ovococci. The sequence example is from strain R6.",
+            "gene_symbols": [
+              "penA",
+              "pbp2b"
+            ],
             "protein_examples": [
               {
                 "uniprot_id": "UniProtKB:P0A3M6",
                 "protein_label": "Penicillin-binding protein 2B",
                 "gene_symbol": "penA",
                 "taxon_id": "NCBITaxon:171101",
-                "taxon_label": "Streptococcus pneumoniae R6",
+                "taxon_label": "Streptococcus pneumoniae (strain ATCC BAA-255 / R6)",
                 "entry_status": "REVIEWED",
-                "retrieved_on": "2026-10-22",
-                "entry_version": 111,
+                "retrieved_on": "2026-12-17",
+                "entry_version": 112,
                 "sequence_version": 1,
-                "role": "R6 PBP2b is the transpeptidase component of the RodA-PBP2b elongasome that performs peripheral peptidoglycan synthesis.",
+                "role": "PBP2b cross-links peripheral wall material. In the R6 study, cells with less PBP2b were shorter along the long axis.",
                 "evidence": [
                   {
                     "reference": "DOI:10.1128/JB.00184-13",
-                    "snippet": "PBP2b is essential for peripheral peptidoglycan synthesis",
-                    "notes": "The R6-derived depletion study establishes the protein's peripheral-wall and morphology role; UniProt verifies the reviewed R6 accession."
+                    "snippet": "compressed in the direction of the long axis",
+                    "notes": "The R6 study associates PBP2b with longitudinal wall growth. The protein entry links penA to the name pbp2b."
                   }
                 ]
               }
-            ]
+            ],
+            "grounding": "InterPro:IPR047982"
           },
           {
-            "node_id": "ftsz_ring",
-            "label": "FtsZ ring",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "The Z-ring division apparatus positioned at midcell."
+            "node_id": "roda_pbp2b",
+            "label": "RodA and PBP2b peripheral synthase",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The protein pair that inserts material at the outside of the division zone.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The cited study distinguishes the synthase from the rest of the elongasome."
+          },
+          {
+            "node_id": "peripheral_pg_synthesis",
+            "label": "peripheral peptidoglycan synthesis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Wall addition around the periphery of the pneumococcal septum.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is the outer branch of synthesis in the imaged growth zone."
           },
           {
             "node_id": "concentric_midcell_rings",
-            "label": "concentric midcell rings",
+            "label": "concentric sites of wall synthesis",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Organization of septal and peripheral PG machineries into concentric midcell rings."
+            "description": "Two annular zones of activity visible as division proceeds.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This spatial arrangement of active synthesis zones changes during the cell cycle."
+          },
+          {
+            "node_id": "midcell_pg_assembly",
+            "label": "midcell wall growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Wall growth by simultaneous septal and peripheral synthesis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The term distinguishes a growth pattern in ovococci from general cell wall synthesis."
+          },
+          {
+            "node_id": "divIVA",
+            "label": "DivIVA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Protein that coordinates wall expansion and cleavage at the division site.",
+            "gene_symbols": [
+              "divIVA"
+            ],
+            "grounding": "InterPro:IPR007793"
+          },
+          {
+            "node_id": "septum_splitting",
+            "label": "septum splitting",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Cleavage of the septal wall as the two cells grow.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation concerns the formation of side wall during division."
+          },
+          {
+            "node_id": "lateral_wall",
+            "label": "lateral cell wall",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "The newly exposed side wall that can grow along the long axis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The new lateral surface is a portion of the cell wall."
+          },
+          {
+            "node_id": "axial_cell_expansion",
+            "label": "longitudinal expansion",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Lengthening of the cell along its major axis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The axis of expansion, in relation to the septum, is central to this model."
+          },
+          {
+            "node_id": "lactococcal_peripheral_growth",
+            "label": "peripheral growth in Lactococcus",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Contribution of the lactococcal PBP2b protein to elongation.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Separate branch for the growth comparison in Lactococcus lactis. The R6 protein is an example for the family only."
+          },
+          {
+            "node_id": "lactococcal_cell_proportions",
+            "label": "cell proportions in Lactococcus",
+            "node_type": "QUALITY",
+            "description": "Length relative to width in the reported microscopy comparison.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Aspect ratio describes the two axes of the cell. It does not compare the widths of the poles."
+          },
+          {
+            "node_id": "ovoid_geometry",
+            "label": "ovoid cell outline",
+            "node_type": "QUALITY",
+            "description": "A rounded cell with modest extension along one axis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observed outline does not specify an exact ellipse or a required degree of asymmetry."
           }
         ],
         "edges": [
           {
             "subject": "mapZ",
-            "predicate": "positions",
-            "object": "midcell_pg_assembly",
-            "description": "MapZ participates in division-site placement for ovoid growth.",
+            "predicate": "contributes to",
+            "object": "ftsz_filament_ring",
+            "description": "MapZ helps position the nascent ring during pneumococcal division.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.mib.2016.07.014",
-                "snippet": "relies on the membrane protein MapZ",
-                "notes": "Supports MapZ as a division-positioning factor in S. pneumoniae."
+                "reference": "DOI:10.1038/nature13966",
+                "snippet": "positions the FtsZ ring through direct protein-protein interactions",
+                "notes": "The interaction positions the ring."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.1816018116",
+                "snippet": "coincident with MapZ rings",
+                "notes": "The developing rings move together."
               }
-            ]
+            ],
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "midcell_pg_assembly",
-            "predicate": "causes",
-            "object": "ovoid_geometry",
-            "description": "Midcell peptidoglycan assembly shapes ovoid cell geometry.",
+            "subject": "ftsz_dynamics",
+            "predicate": "contributes to",
+            "object": "ftsz_filament_ring",
+            "description": "FtsZ filaments redistribute as new rings form.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1816018116",
+                "snippet": "nascent rings of FtsZ",
+                "notes": "Microscopy follows ring movement early in the division cycle."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "ftsz_filament_ring",
+            "predicate": "associated with",
+            "object": "concentric_midcell_rings",
+            "description": "FtsZ preferentially localizes to the inner of the two zones as division proceeds.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.14659",
+                "snippet": "FtsZ locate primarily to the inner",
+                "notes": "Localization identifies the inner zone. This observation concerns the mature division site."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "ftsz_dynamics",
+            "predicate": "contributes to",
+            "object": "septal_pg_synthesis",
+            "description": "FtsZ movement helps distribute septal synthesis. Its speed does not set the rate of synthesis in this organism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1816018116",
+                "snippet": "organize and distribute septal PG synthesis",
+                "notes": "The authors propose a spatial role for FtsZ."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.1816018116",
+                "snippet": "do not control its rate",
+                "notes": "This result limits the causal claim about the rate of wall synthesis."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "ftsw_pbp2x",
+            "predicate": "participates in",
+            "object": "septal_pg_synthesis",
+            "description": "The septal synthase builds the inward-growing cross-wall.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2401831121",
+                "snippet": "bPBP2x:FtsW closes the septum",
+                "notes": "This pair carries out septal growth."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "pbp2b",
+            "predicate": "part of",
+            "object": "roda_pbp2b",
+            "description": "PBP2b forms part of the peripheral synthase.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2401831121",
+                "snippet": "PG synthase bPBP2b:RodA",
+                "notes": "The protein pair belongs to the elongasome."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "roda_pbp2b",
+            "predicate": "participates in",
+            "object": "peripheral_pg_synthesis",
+            "description": "The peripheral synthase adds material at the outer edge of the septum.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2401831121",
+                "snippet": "synthesizes peripheral PG outward",
+                "notes": "The peripheral branch differs spatially from the septal branch."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "peripheral_pg_synthesis",
+            "predicate": "occurs in",
+            "object": "concentric_midcell_rings",
+            "description": "Peripheral synthesis occupies the outer zone of the concentric pattern.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.14659",
+                "snippet": "PBP2b and FtsX remain in the outer ring",
+                "notes": "Protein localization corresponds to the peripheral activity."
+              }
+            ],
+            "predicate_id": "biolink:occurs_in"
+          },
+          {
+            "subject": "septal_pg_synthesis",
+            "predicate": "part of",
+            "object": "midcell_pg_assembly",
+            "description": "Septal wall formation occurs while the cell elongates.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.14659",
+                "snippet": "occur simultaneously at midcell",
+                "notes": "The two activities overlap in time."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "peripheral_pg_synthesis",
+            "predicate": "part of",
+            "object": "midcell_pg_assembly",
+            "description": "Peripheral synthesis contributes to the same growth region.",
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.cub.2021.04.041",
-                "snippet": "peptidoglycan synthesis ... in the ovoid bacterium",
-                "notes": "Supports PG assembly dynamics in ovoid S. pneumoniae."
+                "snippet": "two concentric regions",
+                "notes": "The initial activity band resolves into two zones."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "midcell_pg_assembly",
+            "predicate": "occurs in",
+            "object": "concentric_midcell_rings",
+            "description": "The paired zones mark distinct portions of the growth region during division.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.14659",
+                "snippet": "pair of concentric rings",
+                "notes": "The spatial pattern changes over the cell cycle."
+              }
+            ],
+            "predicate_id": "biolink:occurs_in"
+          },
+          {
+            "subject": "septal_pg_synthesis",
+            "predicate": "causally upstream of",
+            "object": "septum_splitting",
+            "description": "The septal wall supplies the material that is split.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2021.04.041",
+                "snippet": "remodeled through cleavage",
+                "notes": "Synthesis and remodeling can overlap."
+              }
+            ],
+            "predicate_id": "RO:0002411"
           },
           {
             "subject": "divIVA",
-            "predicate": "controls",
+            "predicate": "regulates",
             "object": "septum_splitting",
-            "description": "DivIVA controls septum splitting and elongation dynamics.",
+            "description": "DivIVA promotes an even distribution of cleavage around the septum.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/mbio.01311-24",
-                "snippet": "DivIVA controls the dynamics of septum splitting and cell elongation",
-                "notes": "Supports DivIVA in ovococcal cell morphogenesis."
+                "snippet": "homogeneous septum cleavage",
+                "notes": "The evidence supports regulation of the process."
               }
             ],
             "predicate_id": "RO:0002211"
           },
           {
             "subject": "septum_splitting",
-            "predicate": "contributes to",
-            "object": "ovoid_geometry",
-            "description": "Septum splitting and elongation dynamics contribute to ovoid morphology.",
+            "predicate": "has output",
+            "object": "lateral_wall",
+            "description": "Splitting the septum generates new lateral wall.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/mbio.01311-24",
-                "snippet": "how ovoid bacteria proliferate",
-                "notes": "Supports septum/elongation dynamics as relevant to ovoid bacterial proliferation."
+                "snippet": "split to generate a lateral wall",
+                "notes": "The new surface participates in elongation."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "axial_cell_expansion",
+            "predicate": "occurs in",
+            "object": "lateral_wall",
+            "description": "Longitudinal expansion involves the lateral wall.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.00184-13",
+                "snippet": "synthesis of the lateral cell wall",
+                "notes": "A change in axial length accompanies disruption of peripheral wall synthesis."
+              }
+            ],
+            "predicate_id": "biolink:occurs_in"
+          },
+          {
+            "subject": "peripheral_pg_synthesis",
+            "predicate": "contributes to",
+            "object": "axial_cell_expansion",
+            "description": "Peripheral wall synthesis allows the cell to lengthen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.2010.07483.x",
+                "snippet": "peripheral growth, which is responsible of the slight longitudinal expansion",
+                "notes": "This is the elongating component of growth in the ovococcal model."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "midcell_pg_assembly",
+            "predicate": "contributes to",
+            "object": "ovoid_geometry",
+            "description": "In the proposed model, insertion at the septal periphery and cleavage of the wall help establish the ovoid outline.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2021.04.041",
+                "snippet": "insertion of material at its periphery",
+                "notes": "The study identifies this site of wall addition. Its contribution to the outline comes from a model based on the measured geometry."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "axial_cell_expansion",
+            "predicate": "contributes to",
+            "object": "ovoid_geometry",
+            "description": "A modest increase in length gives a rounded cell its elongated outline.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.2010.07483.x",
+                "snippet": "slight longitudinal expansion",
+                "notes": "The authors relate longitudinal expansion to the resulting shape."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "pbp2b",
+            "predicate": "contributes to",
+            "object": "lactococcal_peripheral_growth",
+            "description": "The lactococcal member of this family supports peripheral growth in Lactococcus lactis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0198014",
+                "snippet": "defective in peripheral growth",
+                "notes": "The functional comparison concerns lactococcal PBP2b. The R6 accession illustrates the pneumococcal member only."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "lactococcal_peripheral_growth",
+            "predicate": "contributes to",
+            "object": "lactococcal_cell_proportions",
+            "description": "Reduced peripheral growth accompanied a lower length-to-width ratio. Most cells in the complementation comparison recovered their usual shape.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0198014",
+                "snippet": "significantly lower length to width",
+                "notes": "The length-to-width distribution shifts toward rounder cells."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pone.0198014",
+                "snippet": "recovered their wild-type shape",
+                "notes": "The recovery of shape supports a contribution of this protein to elongation."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "lactococcal_cell_proportions",
+            "predicate": "contributes to",
+            "object": "ovoid_geometry",
+            "description": "Longitudinal growth distinguishes the usual lactococcal outline from a rounder cell. A change in shape can occur with normal septum placement.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0198014",
+                "snippet": "nearly spherical but without mis-positioned septa",
+                "notes": "The second comparison separates shape from the positioning of the septum."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
             "subject": "ovoid_geometry",
-            "predicate": "manifests as",
+            "predicate": "confers",
             "object": "ovoid_shaped_trait",
-            "description": "Ovoid cell-body geometry manifests the ovoid-shaped trait.",
+            "description": "The modestly elongated, rounded outline is described as ovoid.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.cub.2021.04.041",
-                "snippet": "ovoid-shaped bacteria",
-                "notes": "Supports the trait endpoint."
+                "reference": "DOI:10.1111/j.1365-2958.2010.07483.x",
+                "snippet": "generates their ovoid shape",
+                "notes": "The evidence does not distinguish the relative widths of the two ends."
               }
             ],
-            "predicate_id": "METPO:2007400"
-          },
-          {
-            "subject": "midcell_pg_assembly",
-            "predicate": "has component",
-            "object": "septal_pg_synthesis",
-            "description": "Ovococcal midcell growth includes a distinct septal PG synthesis mode.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1042/BSR20221664",
-                "notes": "There are two spatially distinct modes of PG synthesis: septal and peripheral."
-              }
-            ]
-          },
-          {
-            "subject": "midcell_pg_assembly",
-            "predicate": "has component",
-            "object": "peripheral_pg_synthesis",
-            "description": "Ovococcal midcell growth includes a distinct peripheral PG synthesis mode.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1042/BSR20221664",
-                "notes": "There are two spatially distinct modes of PG synthesis: septal and peripheral."
-              }
-            ]
-          },
-          {
-            "subject": "ftsz_treadmilling",
-            "predicate": "drives",
-            "object": "septal_pg_synthesis",
-            "description": "FtsZ treadmilling drives septal PG synthesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1042/BSR20221664",
-                "notes": "FtsZ treadmilling drives septal PG synthesis together with the FtsW-PBP2x complex."
-              }
-            ]
-          },
-          {
-            "subject": "ftsw_pbp2x",
-            "predicate": "synthesizes",
-            "object": "septal_pg_synthesis",
-            "description": "The FtsW-PBP2x complex synthesizes the division septum.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1042/BSR20221664",
-                "notes": "Septal PG synthesis is driven by the FtsW-PBP2x complex to synthesize the division septum."
-              }
-            ]
-          },
-          {
-            "subject": "roda_pbp2b",
-            "predicate": "drives",
-            "object": "peripheral_pg_synthesis",
-            "description": "The RodA-PBP2b elongasome drives peripheral PG synthesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1042/BSR20221664",
-                "notes": "Peripheral (elongation) activity is carried out by the elongasome, driven by the RodA-PBP2b pair."
-              }
-            ]
-          },
-          {
-            "subject": "mapZ",
-            "predicate": "positions",
-            "object": "ftsz_ring",
-            "description": "MapZ guides movement and positioning of the FtsZ ring.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1042/BSR20221664",
-                "notes": "MapZ guides movement of FtsZ and associated proteins from the septal ring to the equatorial ring."
-              }
-            ]
-          },
-          {
-            "subject": "midcell_pg_assembly",
-            "predicate": "assembles as",
-            "object": "concentric_midcell_rings",
-            "description": "Septal and peripheral PG machineries assemble at midcell into concentric rings.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1042/BSR20221664",
-                "notes": "Septal and peripheral PG-synthesis machineries assemble at mid-cell into concentric rings (inner septal, outer peripheral)."
-              }
-            ]
+            "predicate_id": "METPO:2007700"
           }
         ]
       }
@@ -219950,6 +220465,13 @@
         "curator": "claude",
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:P0A3M6 (110 -> 111 on roda_pbp2b).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T07:35:11Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_OVOID_GROWTH_FROM_SEPTAL_RATE_CONTROL",
+        "changes": "Replace the claim that treadmilling drives septal synthesis with the spatial role supported in pneumococci. Compare the two synthases with the measured shape and septum phenotypes in Lactococcus. Keep the R6 protein separate from the lactococcal comparison. Give the assembled FtsZ ring a distinct identifier because existing records use the older identifier for both a protein assembly and a location.",
         "llm_assisted": true
       }
     ]
