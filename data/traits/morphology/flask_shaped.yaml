@@ -1,8 +1,7 @@
 identifier: METPO:1000675
 label: flask shaped
-definition: A cell shape in which an organism has a bulbous body with a narrower neck-like
-  extension at one pole.
-definition_source: DOI:10.1146/annurev-cellbio-101011-155745
+definition: A cell shape with a broad body and a distinct, narrower neck at one end.
+definition_source: https://www.nies.go.jp/chiiki1/protoz/morpho/ciliopho/lacrymar.htm
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -16,148 +15,198 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-cellbio-101011-155745
-  snippet: polar growth
-  notes: Cell-shape review supports polarized peptidoglycan growth as a mechanism
-    producing asymmetric flask-like morphology.
+- reference: https://www.nies.go.jp/chiiki1/protoz/morpho/ciliopho/lacrymar.htm
+  snippet: Body elongated, flask-shaped with a long and highly contractile proboscis
+    anteriorly
+  notes: The species description places a distinct neck at the front of the cell.
+    It identifies the outline as flask-shaped.
+- reference: DOI:10.1016/j.cub.2019.09.034
+  snippet: tip of a slender "neck"
+  notes: Single-cell observations distinguish the thin mobile neck from the cell body.
+    A taper alone would not establish a neck.
 canonical_examples:
-- taxon_id: NCBITaxon:521674
-  taxon_label: Planctopirus limnophila DSM 3776
-  note: Pear-shaped planctomycete whose body narrows toward one pole; the cited functional
-    study distinguishes this cell shape from its polar budding division mode.
-  reference: DOI:10.1038/s41564-019-0588-1
+- taxon_id: NCBITaxon:185695
+  taxon_label: Lacrymaria olor
+  reference: DOI:10.1126/science.adk5511
+  note: In this ciliate the front of the cell extends into a long thin neck. The outline
+    varies as the neck extends and retracts.
 causal_graphs:
-- graph_id: flask_shaped_asymmetric_polar_growth
-  title: Flask-shape asymmetric polar growth
-  description: DOI-backed graph linking unipolar peptidoglycan growth and tapered
-    neck extension to flask-shaped cell morphology.
+- graph_id: flask_outline_and_reversible_ciliate_neck_extension
+  title: A narrow mobile neck gives a ciliate its flask outline
+  description: In Lacrymaria olor the folded surface opens as a narrow neck extends
+    from the wider cell body. Ciliary activity and contraction rearrange the helical
+    cytoskeleton as the neck lengthens and shortens.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a morphology classification. The cited studies establish
-    polar or prosthecate growth and bactofilin-dependent compartment control, but
-    do not establish an exact protein mechanism for the asserted bulb-plus-neck flask
-    geometry; no token protein example is assigned.
+  scope_notes: The class describes the relative widths of two regions of a cell. The
+    ciliate example explains how an existing neck can change length. It leaves the
+    origin of that neck open. A polar bud, a stalk or a pear outline alone does not
+    establish the geometry, and no common protein mechanism is implied.
   nodes:
   - node_id: flask_shaped_trait
     label: flask shaped
     node_type: TRAIT
+    description: A cell shape with a broad body and a distinct, narrower neck at one
+      end.
     grounding: METPO:1000675
-    description: Bulbous cell body with a narrower polar neck.
-  - node_id: unipolar_pg_growth
-    label: unipolar peptidoglycan growth
-    node_type: BIOLOGICAL_PROCESS
-    description: Peptidoglycan synthesis localized to a single cell pole.
-  - node_id: polar_neck_extension
-    label: polar neck extension
-    node_type: BIOLOGICAL_PROCESS
-    description: Tapered extension of one pole producing the flask neck.
-  - node_id: bulbous_body
-    label: bulbous body
-    node_type: BIOLOGICAL_PROCESS
-    description: Wider rounded body region opposite the neck.
-  - node_id: zonal_polar_pg_synthesis
-    label: zonal polar peptidoglycan synthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Localized cell-wall (peptidoglycan) insertion at a cell pole.
-  - node_id: polar_outgrowth
-    label: polar envelope outgrowth
-    node_type: BIOLOGICAL_PROCESS
-    description: Asymmetric extension of one pole producing a stalk/prostheca-like
-      neck.
-  - node_id: pg_growth_zone_position
-    label: position of polar PG growth zone
+  - node_id: narrow_neck_and_broad_body
+    label: narrow neck on a broader body
     node_type: QUALITY
-    description: Spatial location of the localized cell-wall growth zone on the cell.
-  - node_id: appendage_position_shape
-    label: appendage position and shape
-    node_type: QUALITY
-    description: Where and how a polar neck-like extension forms on the cell.
-  - node_id: bactofilin_lmdc_module
-    label: bactofilin-M23 endopeptidase module
-    node_type: PATHWAY
-    description: Conserved scaffold/hydrolase morphogenetic module driving local cell-wall
-      remodeling.
-  - node_id: cell_wall_biosynthesis
-    label: cell wall biosynthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Synthesis and remodeling of the peptidoglycan cell wall.
-  - node_id: bactofilin_cytoskeleton
-    label: bactofilin cytoskeleton
-    node_type: GENE_OR_PROTEIN
-    description: Bactofilin polymer scaffold marking sites of asymmetric wall growth.
+    description: A narrow extension at one end is distinct from the broader part of
+      the same cell.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: The contextual node spans different bactofilin paralogues across
-      prosthecate taxa, so no one family or instance precisely denotes it.
-  - node_id: asymmetric_compartment_growth
-    label: asymmetric compartment growth
+    grounding_notes: PATO:0005002 describes a pear and PATO:0001500 describes tapering.
+      Neither requires a distinct neck.
+  - node_id: extension_of_ciliate_neck
+    label: extension of the ciliate neck
     node_type: BIOLOGICAL_PROCESS
-    description: Outgrowth of stalk/bud-like compartments at a cell pole.
+    description: A flexible anterior region lengthens relative to the cell body.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0048858 covers formation of a projection. Here an existing
+      neck changes length repeatedly.
+  - node_id: neck_retraction
+    label: retraction of the ciliate neck
+    node_type: BIOLOGICAL_PROCESS
+    description: The same anterior extension shortens again.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0008360 does not specify the direction or the region that
+      shortens.
+  - node_id: cell_cortex
+    label: cell cortex
+    node_type: CELLULAR_LOCALIZATION
+    description: The peripheral region beneath the surface of the ciliate.
+    grounding: GO:0005938
+  - node_id: microtubule_cytoskeleton
+    label: microtubule cytoskeleton
+    node_type: CELLULAR_LOCALIZATION
+    description: A microtubule network in the cortex of Lacrymaria.
+    grounding: GO:0015630
+  - node_id: cortical_membrane_folds
+    label: unfolding of the ciliate surface
+    node_type: BIOLOGICAL_PROCESS
+    description: Folds in the layered surface open as the neck extends.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Unfolding here describes a geometric change in the cell surface
+      and cortex. It is distinct from unfolding of a protein.
+  - node_id: cell_projection
+    label: cell projection
+    node_type: CELLULAR_LOCALIZATION
+    description: The anterior protrusion of the ciliate body.
+    grounding: GO:0042995
+  - node_id: cilium_movement
+    label: cilium movement
+    node_type: BIOLOGICAL_PROCESS
+    description: Movement of cilia during cycles of extension and contraction.
+    grounding: GO:0003341
+  - node_id: rearrangement_of_helical_cytoskeleton
+    label: rearrangement of the helical cytoskeleton
+    node_type: BIOLOGICAL_PROCESS
+    description: The helical support of the cell changes configuration during neck
+      movements.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0000226 specifies microtubules. The observations cover rearrangement
+      of the entire helical support during a cycle.
   edges:
-  - subject: unipolar_pg_growth
-    predicate: regulates
-    object: polar_neck_extension
-    description: Unipolar PG growth extends one pole into a narrower neck.
+  - subject: microtubule_cytoskeleton
+    predicate: located in
+    object: cell_cortex
+    description: Cortical microtubules form one of the two networks described in Lacrymaria.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: polar growth
-      notes: Supports unipolar growth as the mechanism for asymmetric pole extension.
-    predicate_id: RO:0002211
-  - subject: polar_neck_extension
-    predicate: combines with
-    object: bulbous_body
-    description: A narrow polar neck adjoining a wider body yields flask geometry.
+    - reference: DOI:10.1016/j.cub.2024.09.003
+      snippet: in the cortex of the Lacrymaria cell
+      notes: The authors distinguish the microtubule network from a separate contractile
+        system.
+    - reference: DOI:10.1016/j.cub.2024.09.003
+      snippet: the microtubule cytoskeleton
+      notes: The named network is one component of the cortex.
+    predicate_id: biolink:located_in
+  - subject: cortical_membrane_folds
+    predicate: occurs in
+    object: cell_cortex
+    description: The layered cortex and membrane unfold together.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: cell shape is genetically determined
-      notes: Supports asymmetric growth as a genetically determined shape program.
-  - subject: bulbous_body
-    predicate: manifests as
+    - reference: DOI:10.1126/science.adk5511
+      snippet: layered cortical cytoskeleton and membrane architecture
+      notes: The study relates the folds to the architecture of this cell surface.
+    predicate_id: biolink:occurs_in
+  - subject: cortical_membrane_folds
+    predicate: contributes to
+    object: extension_of_ciliate_neck
+    description: Opening the surface folds allows a large increase in neck length.
+    evidence:
+    - reference: DOI:10.1126/science.adk5511
+      snippet: enables hyperextensions through the folding and unfolding
+      notes: The fold geometry provides a physical explanation for repeatable extension.
+    predicate_id: RO:0002326
+  - subject: cilium_movement
+    predicate: contributes to
+    object: rearrangement_of_helical_cytoskeleton
+    description: Ciliary activity alternates with contraction as the helical support
+      changes configuration.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2019.09.034
+      snippet: alternating sub-cellular ciliary and contractile activities
+      notes: The authors describe contributions from both kinds of activity.
+    predicate_id: RO:0002326
+  - subject: rearrangement_of_helical_cytoskeleton
+    predicate: contributes to
+    object: extension_of_ciliate_neck
+    description: Rearrangement of the helical support accompanies lengthening of the
+      neck.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2019.09.034
+      snippet: helical cytoskeleton to extend
+      notes: The observations relate cytoskeletal rearrangement to both directions
+        of movement.
+    predicate_id: RO:0002326
+  - subject: rearrangement_of_helical_cytoskeleton
+    predicate: contributes to
+    object: neck_retraction
+    description: The same support can also change configuration as the neck shortens.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2019.09.034
+      snippet: or retract the neck
+      notes: The reverse movement belongs to the same cycle.
+    predicate_id: RO:0002326
+  - subject: extension_of_ciliate_neck
+    predicate: occurs in
+    object: cell_projection
+    description: The anterior projection lengthens repeatedly.
+    evidence:
+    - reference: DOI:10.1126/science.adk5511
+      snippet: extending its necklike protrusion
+      notes: The neck belongs to the ciliate body.
+    predicate_id: biolink:occurs_in
+  - subject: neck_retraction
+    predicate: occurs in
+    object: cell_projection
+    description: The extended neck can shorten again.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2024.09.003
+      snippet: repeatedly extends and contracts its neck
+      notes: The projection can change length within the lifetime of one cell.
+    predicate_id: biolink:occurs_in
+  - subject: cell_projection
+    predicate: contributes to
+    object: narrow_neck_and_broad_body
+    description: The projection forms a narrow neck relative to the larger body.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2024.09.003
+      snippet: length of its body
+      notes: Figure 1 distinguishes the wider body from the long mobile neck.
+    - reference: https://www.nies.go.jp/chiiki1/protoz/morpho/ciliopho/lacrymar.htm
+      snippet: long anterior extensible neck
+      notes: The genus account identifies the projecting region as an anterior neck.
+    predicate_id: RO:0002326
+  - subject: narrow_neck_and_broad_body
+    predicate: confers
     object: flask_shaped_trait
-    description: The combined neck+body geometry manifests flask morphology.
+    description: The contrast between neck and body identifies the flask outline.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: polar growth
-      notes: Supports the trait endpoint via asymmetric polar growth.
-    predicate_id: METPO:2007400
-  - subject: zonal_polar_pg_synthesis
-    predicate: has output
-    object: polar_outgrowth
-    description: Polarized cell-wall insertion is a general mechanism producing asymmetric
-      bulb-plus-neck outgrowths.
-    evidence:
-    - reference: DOI:10.1371/journal.pbio.1002565
-      notes: Caulobacter prostheca arises from zonal growth at the pole; general mechanism
-        for asymmetric morphologies.
-    predicate_id: RO:0002234
-  - subject: pg_growth_zone_position
-    predicate: regulates
-    object: appendage_position_shape
-    description: Moving the localized growth zone changes where neck-like extensions
-      form.
-    evidence:
-    - reference: DOI:10.1371/journal.pbio.1002565
-      notes: Asticcacaulis prosthecate variants result from repositioning growth zones
-        to subpolar/bilateral sites.
-    predicate_id: RO:0002211
-  - subject: bactofilin_lmdc_module
-    predicate: regulates
-    object: cell_wall_biosynthesis
-    description: Conserved scaffold/hydrolase module promotes local changes in the
-      mode of cell wall biosynthesis underlying complex shapes.
-    evidence:
-    - reference: DOI:10.7554/elife.86577.2
-      notes: Bactofilins and M23 peptidases form a conserved functional module that
-        promotes local changes in cell wall biosynthesis.
-    predicate_id: RO:0002211
-  - subject: bactofilin_cytoskeleton
-    predicate: regulates
-    object: asymmetric_compartment_growth
-    description: Bactofilin scaffold constrains polar compartment growth; its loss
-      causes unconstrained asymmetric outgrowth.
-    evidence:
-    - reference: DOI:10.7554/elife.86577.2
-      notes: Loss of bactofilins causes unconstrained growth of the stalk and bud
-        compartments.
-    predicate_id: RO:0002211
+    - reference: https://www.nies.go.jp/chiiki1/protoz/morpho/ciliopho/lacrymar.htm
+      snippet: flask-like with long anterior extensible neck
+      notes: The outline is clearest when the neck projects beyond the rest of the
+        cell.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.890141+00:00'
   curator: seed_from_metpo
@@ -228,4 +277,12 @@ curation_history:
   changes: Added Planctopirus limnophila DSM 3776 as a strain-level pear/flask-shaped
     exemplar from this record's own research artifact; NCBITaxon:521674 and its current
     label were verified against NCBI.
+  llm_assisted: true
+- timestamp: '2026-12-18T21:54:45Z'
+  curator: codex
+  action: REVIEW_FLASK_OUTLINE_AND_CILIATE_NECK_MOVEMENT
+  changes: Pair a species description of the flask outline with direct studies of
+    reversible neck extension. Distinguish the observed folding and contraction from
+    the origin of the neck. Remove the unrelated definition citation and the inference
+    of bacterial wall growth from a pear-shaped cell.
   llm_assisted: true

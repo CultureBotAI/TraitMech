@@ -1,8 +1,9 @@
 identifier: METPO:1000691
 label: irregular shaped
-definition: A cell shape lacking a consistent geometric form across individual cells
-  of a population.
-definition_source: DOI:10.1146/annurev-cellbio-101011-155745
+definition: A cell shape in which the outline of an individual cell lacks a uniform
+  geometric pattern, for example because parts of its boundary differ in curvature
+  or extent.
+definition_source: DOI:10.1038/nature13983
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,169 +14,207 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-cellbio-101011-155745
-  snippet: cell shape is genetically determined
-  notes: Cell-shape review supports loss of cytoskeletal/wall-patterning control as
-    the basis for irregular morphology.
-- reference: DOI:10.1111/j.1574-6976.2011.00298.x
-  snippet: coryneform morphology
-  notes: Corynebacterineae review supports irregular and coryneform morphologies associated
-    with apical polar growth and reduced lateral wall patterning.
+- reference: DOI:10.1038/nature13983
+  snippet: irregular plate-shaped cells
+  notes: The authors apply the description to individual archaeal cells before rod
+    development. The definition follows the sense of irregularity in PATO:0005020.
+- reference: DOI:10.1128/mbio.00854-26
+  snippet: rod cell development and elongation
+  notes: The authors distinguish elongation from maintenance of plates. Length alone
+    does not determine whether a shape is irregular.
 canonical_examples:
-- taxon_id: NCBITaxon:1718
-  taxon_label: Corynebacterium glutamicum
-  reference: DOI:10.1111/j.1574-6976.2011.00298.x
-  note: Corynebacterium glutamicum exhibits coryneform, irregular cell arrangements
-    produced by apical growth and snapping division; the note scopes the example to
-    that natural morphology.
+- taxon_id: NCBITaxon:2246
+  taxon_label: Haloferax volcanii
+  reference: DOI:10.1038/nature13983
+  note: This species can have irregular plate outlines. A separate study observed
+    narrow extensions at one pole of some cells. The shape of an individual cell is
+    distinct from the arrangement of neighboring cells.
 causal_graphs:
-- graph_id: irregular_shaped_loss_of_patterning
-  title: Irregular-shape loss of wall patterning
-  description: DOI-backed graph linking reduced or stochastic cell-wall patterning
-    to inconsistent, irregular cell geometry.
-  scope_status: NONMECHANISTIC
-  scope_notes: Irregular shape is a residual morphology classification with no single
-    taxon-independent protein mechanism in the cited evidence.
+- graph_id: irregular_plate_outlines_and_polar_extensions
+  title: Two kinds of uneven outline in Haloferax volcanii
+  description: Some elongated cells narrow near the middle and then divide near one
+    end, leaving a thin polar extension. CetZ1 supports the formation of these unusual
+    cells. The protein also helps irregular plates become rods.
+  scope_status: MECHANISTIC
+  scope_notes: A projection can break the regularity of an individual outline. This
+    interpretation uses the observed geometry. The studies do not define a numerical
+    cutoff for irregularity or identify what makes the initial plates irregular. The
+    requirement for CetZ1 in shape changes does not establish that it directs cell
+    division. Arrangement in a group and variation in shape across cells describe
+    separate properties.
   nodes:
   - node_id: irregular_shaped_trait
     label: irregular shaped
     node_type: TRAIT
+    description: A cell shape in which the outline of an individual cell lacks a uniform
+      geometric pattern, for example because parts of its boundary differ in curvature
+      or extent.
     grounding: METPO:1000691
-    description: Inconsistent cell geometry across a population.
-  - node_id: reduced_wall_patterning
-    label: reduced cell-wall patterning
+  - node_id: tubulin_like_cetz1
+    label: tubulin-like protein CetZ1
+    node_type: GENE_OR_PROTEIN
+    description: A cytoskeletal protein that promotes rod development in a haloarchaeon.
+    gene_symbols:
+    - cetZ1
+    protein_examples:
+    - uniprot_id: UniProtKB:D4GVD7
+      protein_label: Tubulin-like protein CetZ1
+      gene_symbol: cetZ1
+      taxon_id: NCBITaxon:309800
+      taxon_label: Haloferax volcanii (strain DS2)
+      entry_status: REVIEWED
+      proteome_id: UP000008243
+      retrieved_on: '2026-12-17'
+      entry_version: 77
+      sequence_version: 1
+      role: The DS2 sequence identifies the tubulin relative implicated in the development
+        of rods and polar extensions in Haloferax volcanii.
+      evidence:
+      - reference: DOI:10.1038/nature13983
+        snippet: CetZ1 formed dynamic cytoskeletal structures
+        notes: The study links the protein to cell shape in this species. The reviewed
+          DS2 entry identifies the corresponding gene and distinguishes it from cetZ2.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR032907 includes CetZ1 and CetZ2. These paralogues have different
+      effects on cell shape, so the family alone would be ambiguous.
+  - node_id: cell_morphogenesis
+    label: cell morphogenesis
     node_type: BIOLOGICAL_PROCESS
-    description: Diminished spatial control of peptidoglycan synthesis.
-  - node_id: stochastic_growth
-    label: stochastic growth
+    description: The cell develops a particular form as its surface changes.
+    grounding: GO:0000902
+  - node_id: irregular_plate_contour
+    label: irregular plate outline
+    node_type: QUALITY
+    description: A broad plate can have a perimeter with uneven curvature.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Plate geometry and a nonuniform outline together distinguish
+      this shape from a rounded disc. The general irregular shape term covers both
+      flat and elongated examples.
+  - node_id: midcell_narrowing
+    label: local narrowing near the middle of a cell
     node_type: BIOLOGICAL_PROCESS
-    description: Cell-by-cell variation in growth-zone placement and extent.
-  - node_id: variable_geometry
-    label: variable cell geometry
+    description: The central part of an elongated cell becomes narrower than the adjoining
+      regions.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The images distinguish a narrow central region before division.
+      A general cell division term would merge distinct events.
+  - node_id: division_near_one_end
+    label: division near one end of the narrowed cell
     node_type: BIOLOGICAL_PROCESS
-    description: Population-level variability in cell shape.
-  - node_id: mreb_cytoskeleton_function
-    label: MreB cytoskeletal function
+    description: Division occurs near one end of the cell in the observed sequence.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The location relative to a preexisting constriction is part of
+      the observation. A general term for asymmetric division may imply different
+      daughter cell fates.
+  - node_id: one_pole_extension
+    label: narrow extension at one pole
+    node_type: QUALITY
+    description: One end of a broader cell extends into a much narrower projection.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The evidence distinguishes the projection from a cell with a
+      uniformly narrow body. It does not identify an appendage with a particular molecular
+      composition.
+  - node_id: plate_to_rod_development
+    label: development of rods from plates
     node_type: BIOLOGICAL_PROCESS
-    description: MreB-mediated curvature sensing and spatial direction of lateral
-      peptidoglycan insertion that maintains regular cell shape.
-  - node_id: mreb_loss
-    label: loss of MreB function
-    node_type: BIOLOGICAL_PROCESS
-    description: Inhibition or depletion of MreB cytoskeletal activity removing localized
-      wall-insertion control.
-  - node_id: synthase_hydrolase_imbalance
-    label: peptidoglycan synthase-hydrolase imbalance
-    node_type: BIOLOGICAL_PROCESS
-    description: Disrupted coordination between peptidoglycan synthases and hydrolases
-      destabilizing the cell wall.
-  - node_id: polar_growth_organization
-    label: polarized growth organization
-    node_type: BIOLOGICAL_PROCESS
-    description: Apical tip-organizing machinery that focuses cell-wall synthesis
-      for ordered polar growth.
-  - node_id: polar_growth_perturbation
-    label: perturbation of polar growth determinants
-    node_type: BIOLOGICAL_PROCESS
-    description: Disruption of apical polar growth determinants leading to mispatterned
-      wall synthesis.
-  - node_id: wall_less_state
-    label: wall-less (L-form) state
-    node_type: STATE
-    description: Absence of a rigid peptidoglycan wall removing canonical cell-shape
-      constraints.
+    description: Broad cells become elongated during an early phase of growth.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The direction of change between two specific forms distinguishes
+      this event from general cell morphogenesis.
+  - node_id: irregularly_shaped
+    label: irregularly shaped
+    node_type: QUALITY
+    description: Parts of a single outline differ in curvature or dimensions in a
+      way that disrupts its regularity.
+    grounding: PATO:0005020
   edges:
-  - subject: reduced_wall_patterning
-    predicate: enables
-    object: stochastic_growth
-    description: Reduced patterning permits stochastic growth-zone placement.
+  - subject: tubulin_like_cetz1
+    predicate: participates in
+    object: cell_morphogenesis
+    description: CetZ1 is involved in the development of complex elongated cells.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: cell shape is genetically determined
-      notes: Supports patterning loss as a driver of inconsistent shapes.
-    predicate_id: RO:0002327
-  - subject: stochastic_growth
+    - reference: DOI:10.1099/mic.0.001012
+      snippet: pleomorphic rods and tubules were dependent
+      notes: The dependence concerns rod and tubule development. The authors do not
+        attribute every nonuniform outline to this protein.
+    predicate_id: biolink:participates_in
+  - subject: cell_morphogenesis
     predicate: has output
-    object: variable_geometry
-    description: Stochastic growth produces variable cell geometry.
+    object: one_pole_extension
+    description: Some elongated cells develop a narrow projection at one pole.
     evidence:
-    - reference: DOI:10.1111/j.1574-6976.2011.00298.x
-      snippet: coryneform morphology
-      notes: Supports irregular coryneform-like morphology arising from polar/apical
-        growth without strong lateral patterning.
+    - reference: DOI:10.1099/mic.0.001012
+      snippet: a substantial tubule
+      notes: The authors also observed extensions at both poles less often.
     predicate_id: RO:0002234
-  - subject: variable_geometry
-    predicate: manifests as
-    object: irregular_shaped_trait
-    description: Variable geometry across cells manifests the irregular-shaped trait.
+  - subject: midcell_narrowing
+    predicate: associated with
+    object: division_near_one_end
+    description: The observed cells first developed a narrow central region and then
+      divided near one end.
     evidence:
-    - reference: DOI:10.1146/annurev-cellbio-101011-155745
-      snippet: cell shape is genetically determined
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: mreb_loss
-    predicate: disrupts
-    object: mreb_cytoskeleton_function
-    description: Inhibition or depletion of MreB removes curvature sensing and localized
-      cell-wall insertion control.
-    evidence:
-    - reference: DOI:10.1101/2024.11.22.624946
-      notes: MreB filaments sense curvature and direct localized cell-wall insertion;
-        A22 inhibition of MreB polymerization alters width and causes rounding/loss
-        of rod shape.
-  - subject: mreb_loss
-    predicate: causes
-    object: irregular_shaped_trait
-    description: Loss of MreB-mediated localized PG insertion removes rod-shape maintenance,
-      yielding rounding and heterogeneous morphologies.
-    evidence:
-    - reference: DOI:10.1101/2024.11.22.624946
-      notes: Inhibition of MreB polymerization causes rounding/loss of rod shape across
-        model bacteria; a broadly conserved shape-maintenance module.
-    predicate_id: biolink:causes
-  - subject: synthase_hydrolase_imbalance
+    - reference: DOI:10.1099/mic.0.001012
+      snippet: mid-cell narrowing
+      notes: The order of events comes from observations of cells forming polar tubules.
+    predicate_id: biolink:associated_with
+  - subject: division_near_one_end
     predicate: contributes to
-    object: reduced_wall_patterning
-    description: Loss of coordination between peptidoglycan synthases and hydrolases
-      degrades spatial control of wall synthesis.
+    object: one_pole_extension
+    description: The position of the division leaves a narrow segment at one pole.
     evidence:
-    - reference: DOI:10.1038/s41467-023-41082-3
-      notes: Coordinated peptidoglycan synthases and hydrolases stabilize the bacterial
-        cell wall; uncoupling them (e.g. excess hydrolase activity) accelerates loss
-        of regular shape as a general loss-of-patterning mechanism.
+    - reference: DOI:10.1099/mic.0.001012
+      snippet: division towards one end
+      notes: The sequence provides a geometric explanation for a one-sided extension.
+        It does not identify a molecular determinant of the division site.
     predicate_id: RO:0002326
-  - subject: polar_growth_perturbation
-    predicate: disrupts
-    object: polar_growth_organization
-    description: Disruption of apical polar growth determinants disorganizes the tip-organizing
-      center and wall-synthesis focusing.
+  - subject: one_pole_extension
+    predicate: contributes to
+    object: irregularly_shaped
+    description: A narrow projection opposite a broad cell body gives an uneven outline.
     evidence:
-    - reference: DOI:10.21203/rs.3.rs-3811693/v1
-      notes: Apical determinants stabilize the tip-organizing center; their perturbation
-        is associated with abnormal branching and mispatterned wall synthesis in filamentous
-        bacteria.
-  - subject: polar_growth_perturbation
-    predicate: has output
-    object: variable_geometry
-    description: Mispatterned apical wall synthesis from disrupted polar growth produces
-      irregular, branched/bulged geometry.
+    - reference: DOI:10.1099/mic.0.001012
+      snippet: at one or less frequently both poles
+      notes: The interpretation concerns the one-ended examples. The study did not
+        establish a numerical threshold for irregularity.
+    predicate_id: RO:0002326
+  - subject: irregular_plate_contour
+    predicate: contributes to
+    object: irregularly_shaped
+    description: The study explicitly describes the plate outline as irregular.
     evidence:
-    - reference: DOI:10.21203/rs.3.rs-3811693/v1
-      notes: Partial depletion of the polar scaffold DivIVA causes hyphal bulging
-        and irregular branching, an irregular-shape outcome of disorganized polar
-        growth.
-    predicate_id: RO:0002234
-  - subject: wall_less_state
-    predicate: manifests as
+    - reference: DOI:10.1038/nature13983
+      snippet: irregular plate-shaped
+      notes: This classification is independent of the later ability to become a rod.
+    predicate_id: RO:0002326
+  - subject: irregular_plate_contour
+    predicate: associated with
+    object: plate_to_rod_development
+    description: Irregular plates can precede the appearance of rods.
+    evidence:
+    - reference: DOI:10.1038/nature13983
+      snippet: into a rod-shaped cell type
+      notes: In this comparison, the irregular form was the starting state.
+    predicate_id: biolink:associated_with
+  - subject: tubulin_like_cetz1
+    predicate: contributes to
+    object: plate_to_rod_development
+    description: CetZ1 helps these cells become rods.
+    evidence:
+    - reference: DOI:10.1128/mbio.00854-26
+      snippet: CetZ1 is required for the transformation
+      notes: The comparison supports a role in the transition away from irregular
+        plates. It leaves the origin of the irregular plate unresolved.
+    predicate_id: RO:0002326
+  - subject: irregularly_shaped
+    predicate: confers
     object: irregular_shaped_trait
-    description: Absence of a cylindrical wall removes canonical shape constraints,
-      yielding irregular, amoeboid morphology.
+    description: An uneven outline of one cell meets the definition used here.
     evidence:
-    - reference: DOI:10.1038/s42003-024-07279-y
-      notes: Wall-less L-form cells have heterogeneous, amoeboid morphology; loss
-        of the rigid wall removes shape constraints, a general consequence of wall
-        absence.
-    predicate_id: METPO:2007400
+    - reference: DOI:10.1038/nature13983
+      snippet: differentiation of the irregular
+      notes: The description applies to the shape of individual cells. No observation
+        of a chain, cluster or mixture of forms is necessary.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.898746+00:00'
   curator: seed_from_metpo
@@ -240,4 +279,12 @@ curation_history:
     canonical example(s): Corynebacterium glutamicum (NCBITaxon:1718; DOI:10.1111/j.1574-6976.2011.00298.x).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-18T21:54:45Z'
+  curator: codex
+  action: SEPARATE_IRREGULAR_OUTLINES_FROM_CELL_ARRANGEMENTS
+  changes: Distinguish the geometry of a single cell from variation in a population.
+    Replace unrelated citations with evidence for irregular plates and for elongated
+    cells that develop a narrow extension at one pole. Identify CetZ1 and retain the
+    distinction between shape control and division site choice.
   llm_assisted: true
