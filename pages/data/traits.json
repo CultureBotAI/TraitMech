@@ -100033,8 +100033,8 @@
   {
     "identifier": "traitmech:000098",
     "label": "genome size",
-    "definition": "A quantitative genomics property describing the total length of an organism's genome (typically expressed in megabase pairs), which varies widely across prokaryotes and reflects lifestyle and evolutionary forces.",
-    "definition_source": "DOI:10.1038/nrmicro3331",
+    "definition": "The total length of one copy of a specified genome, expressed in base pairs.",
+    "definition_source": "DOI:10.7554/eLife.19090",
     "trait_category": "GENOMICS",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -100050,189 +100050,552 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1038/nrmicro3331",
-        "notes": "Batut et al. review reductive genome evolution, linking genome size to population size and lifestyle across prokaryotes."
+        "reference": "DOI:10.7554/eLife.19090",
+        "snippet": "157 Mb MIC genome",
+        "notes": "The germline genome assembly of Tetrahymena thermophila SB210 is longer than the somatic assembly from the same strain."
       },
       {
-        "reference": "DOI:10.1038/ismej.2014.60",
-        "notes": "Giovannoni et al. discuss streamlining theory and the small genomes of abundant free-living microbes."
+        "reference": "DOI:10.1073/pnas.1733211100",
+        "snippet": "single circular chromosome of 1,751,080 bp",
+        "notes": "The complete chromosome sequence of the cyanobacterium Prochlorococcus marinus SS120 provides a bacterial measurement."
+      },
+      {
+        "reference": "DOI:10.1038/nrmicro3331",
+        "snippet": "substantial variations in size",
+        "notes": "Bacterial lineages with very different population sizes can evolve small genomes."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:243273",
-        "taxon_label": "Mycoplasmoides genitalium G37",
-        "reference": "DOI:10.1126/science.270.5235.397",
-        "note": "The complete Mycoplasmoides genitalium G37 genome contains 580,070 base pairs, a directly sequenced compact-genome example."
+        "taxon_id": "NCBITaxon:312017",
+        "taxon_label": "Tetrahymena thermophila SB210",
+        "reference": "DOI:10.7554/eLife.19090",
+        "note": "The germline assembly spans 157 megabases and the somatic assembly spans 103 megabases. These lengths refer to distinct genomes in one strain."
+      },
+      {
+        "taxon_id": "NCBITaxon:1219",
+        "taxon_label": "Prochlorococcus marinus",
+        "reference": "DOI:10.1073/pnas.1733211100",
+        "note": "The genome of strain SS120 consists of one circular chromosome of 1,751,080 base pairs."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "genome_size_population_lifestyle",
-        "title": "Genome size reflects effective population size and lifestyle",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This genomics record is a measurement, genomic-element classification, or population-level descriptor rather than one taxon-specific protein mechanism; contextual protein nodes do not receive token UniProt examples.",
-        "description": "Evidence-backed causal sketch linking effective population size and lifestyle to reductive evolution shaping prokaryotic genome length.",
+        "graph_id": "genome_length_after_developmental_and_evolutionary_dna_loss",
+        "title": "How DNA loss changes the length of a microbial genome",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "A genome length refers to one copy of a specified genome. The ciliate comparison concerns two nuclear genomes in one strain. The studies distinguish loss of whole chromosomes from the excision of internal segments. They implicate Pdd1p in normal DNA elimination without attributing every deletion to this protein. In bacteria, a small genome alone does not identify the evolutionary process responsible. Environmental associations refer to community means. They cannot identify a mechanism that changes genome length in one cell.",
+        "description": "Tetrahymena removes internal segments and loses some small chromosomes while forming its somatic genome. In marine bacteria, comparisons among lineages trace smaller genomes to losses of coding sequences and short intervals between genes.",
         "nodes": [
           {
             "node_id": "genome_size_trait",
             "label": "genome size",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000098",
-            "description": "Total genomic length of an organism."
+            "description": "The total length of one copy of a specified genome, expressed in base pairs.",
+            "grounding": "traitmech:000098"
           },
           {
-            "node_id": "effective_population_size",
-            "label": "effective population size",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Long-term breeding population size shaping selection efficiency."
+            "node_id": "programmed_dna_degradation_protein",
+            "label": "chromatin protein Pdd1p",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A chromatin protein associated with germline sequences that the developing somatic nucleus removes.",
+            "gene_symbols": [
+              "PDD1"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:I7M1A7",
+                "protein_label": "Chromodomain protein",
+                "taxon_id": "NCBITaxon:312017",
+                "taxon_label": "Tetrahymena thermophila (strain SB210)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000009168",
+                "entry_version": 51,
+                "sequence_version": 2,
+                "retrieved_on": "2026-12-17",
+                "role": "The SB210 reference protein at the PDD1 locus. Pdd1p participates in the removal of germline DNA during macronuclear development.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1371/journal.pone.0004429",
+                    "snippet": "The gene ID of PDD1, DCL1, TWI1, EMA1 and CjnB are TTHERM_00125280, TTHERM_00284230, TTHERM_01161040, TTHERM_ 00088150 and TTHERM_01091290 respectively.",
+                    "notes": "Table 9, note c pairs the five names and identifiers in order. The first pair identifies PDD1. The SB210 reference has 26 additional residues compared with the older PDD1 record Q94996."
+                  },
+                  {
+                    "reference": "DOI:10.1016/s1097-2765(00)80396-2",
+                    "snippet": "protein Pdd1p",
+                    "notes": "The functional study implicates Pdd1p in DNA elimination. It does not establish the sequence of the protein in the SB210 reference proteome."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The verified InterPro match IPR023780 describes a chromodomain found in many proteins. It does not identify the full Pdd1p protein or its role in DNA elimination."
           },
           {
-            "node_id": "reductive_genome_evolution",
-            "label": "reductive genome evolution",
+            "node_id": "heterochromatin",
+            "label": "heterochromatin",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "Condensed chromatin associated with sequences destined for elimination in the developing nucleus.",
+            "grounding": "GO:0000792"
+          },
+          {
+            "node_id": "internal_eliminated_sequences",
+            "label": "internal eliminated sequences",
+            "node_type": "GENETIC_ELEMENT",
+            "description": "Segments present in germline chromosomes that the developing macronucleus excises.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The matched GO term describes the process that removes these sequences. The sequences themselves are DNA segments."
+          },
+          {
+            "node_id": "elimination_of_internal_sequences",
+            "label": "programmed DNA elimination by elimination of internal DNA segments",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Selective and drift-driven loss of genomic content.",
-            "grounding": "METPO:1007721"
+            "description": "The developing nucleus excises internal DNA segments and joins the flanking retained sequences.",
+            "grounding": "GO:0140763"
+          },
+          {
+            "node_id": "germline_nucleus",
+            "label": "micronucleus",
+            "node_type": "ORGANELLE",
+            "description": "The micronucleus contains the germline genome in this ciliate.",
+            "grounding": "GO:0031040"
+          },
+          {
+            "node_id": "somatic_nucleus",
+            "label": "macronucleus",
+            "node_type": "ORGANELLE",
+            "description": "The macronucleus contains multiple copies of the rearranged somatic genome.",
+            "grounding": "GO:0031039"
+          },
+          {
+            "node_id": "programmed_chromosome_breakage",
+            "label": "programmed DNA elimination by chromosome breakage",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Chromosomes break at specific sites and the resulting ends acquire telomeres.",
+            "grounding": "GO:0031052"
+          },
+          {
+            "node_id": "selective_chromosome_loss",
+            "label": "selective loss of somatic minichromosomes",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A subset of the newly formed chromosomes disappears before the somatic genome reaches its mature state.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Programmed DNA elimination includes loss of internal segments as well as whole chromosomes. The observation concerns a subset of the products of breakage."
+          },
+          {
+            "node_id": "small_somatic_chromosomes",
+            "label": "somatic minichromosomes",
+            "node_type": "GENETIC_ELEMENT",
+            "description": "The small chromosomes that form when the ciliate partitions its developing somatic genome.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A generic chromosome term includes intact germline chromosomes and does not distinguish the short somatic products."
+          },
+          {
+            "node_id": "streamlining_trait",
+            "label": "genome streamlining",
+            "node_type": "TRAIT",
+            "description": "Selection for efficient nutrient use is one proposed explanation for small genomes in some free-living bacteria.",
+            "grounding": "traitmech:000099"
+          },
+          {
+            "node_id": "evolutionary_gene_loss",
+            "label": "evolutionary loss of coding sequences",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A lineage loses genes across generations. The genomic comparison focuses on marine cyanobacteria.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The comparison infers loss over evolutionary time. The DNA excision terms concern changes during development."
+          },
+          {
+            "node_id": "intergenic_spacer_length",
+            "label": "length of intergenic regions",
+            "node_type": "QUALITY",
+            "description": "The amount of sequence separating neighboring genes in a genome.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "An annotation to an intergenic region would identify a piece of DNA. The measurement here is its length."
+          },
+          {
+            "node_id": "genomic_gene_count",
+            "label": "number of protein-coding genes",
+            "node_type": "QUALITY",
+            "description": "The count of protein-coding genes predicted in one genome assembly.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The count describes the coding repertoire of a single genome. Ploidy describes the number of chromosome sets in a cell."
+          },
+          {
+            "node_id": "estimated_community_mean_genome_size",
+            "label": "estimated community mean genome size",
+            "node_type": "QUALITY",
+            "description": "An estimate of average genome length across organisms represented in an environmental sample.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The genome size trait concerns an individual genome. The community statistic also depends on the organisms present and the method used to estimate it."
           },
           {
             "node_id": "ocean_depth",
             "label": "ocean depth",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Depth layer in the marine water column (epipelagic to bathypelagic)."
+            "description": "Depth in the water column where the marine community was sampled.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Depth alone could refer to the dimensions of an object. This measure refers to the position of a sample below the ocean surface."
           },
           {
             "node_id": "soil_ph",
-            "label": "soil pH",
+            "label": "acidity of soil",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Acidity/alkalinity of soil habitat.",
+            "description": "The studies report soil acidity on the pH scale. Higher pH corresponds to lower acidity.",
             "grounding": "ENVO:09200010"
-          },
-          {
-            "node_id": "horizontal_gene_transfer",
-            "label": "horizontal gene transfer",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Acquisition of genetic material between organisms, expanding gene content.",
-            "grounding": "GO:0009292"
-          },
-          {
-            "node_id": "mobile_genetic_elements",
-            "label": "mobile genetic elements",
-            "node_type": "CHEMICAL",
-            "description": "Plasmids, phages, ICEs, transposons and insertion sequences that move DNA between genomes."
-          },
-          {
-            "node_id": "gene_loss",
-            "label": "gene loss",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Loss of protein-coding genes leading to genome reduction."
           },
           {
             "node_id": "metabolic_versatility",
             "label": "metabolic versatility",
             "node_type": "CAPACITY",
-            "description": "Breadth of metabolic functions encoded by a genome."
+            "description": "The breadth of metabolic functions that the genomes of a community can encode.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation concerns the range of possible functions in a community. A single metabolic process does not capture this breadth."
+          },
+          {
+            "node_id": "genome_size_estimator",
+            "label": "method for estimating mean genome size",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "An estimate obtained from metagenomic sequence data can differ from one inferred from marker genes and reference genomes.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The comparison concerns how a community statistic was calculated. A sequencing assay alone does not specify the estimator."
+          },
+          {
+            "node_id": "horizontal_gene_transfer",
+            "label": "horizontal gene transfer",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Acquisition of genetic information outside the line of descent can change which genes a genome carries.",
+            "grounding": "GO:0009292"
           }
         ],
         "edges": [
           {
-            "subject": "effective_population_size",
-            "predicate": "regulates",
-            "object": "reductive_genome_evolution",
-            "description": "Large Ne strengthens selection against superfluous DNA; small Ne permits drift-driven loss in symbionts.",
+            "subject": "programmed_dna_degradation_protein",
+            "predicate": "located in",
+            "object": "heterochromatin",
+            "description": "Pdd1p localizes to condensed chromatin in the developing macronucleus.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro3331",
-                "notes": "Batut et al. compare reductive genome evolution at both ends of the population-size spectrum."
+                "reference": "DOI:10.1016/s0092-8674(00)81324-0",
+                "snippet": "Pdd1p localizes to electron-dense, heterochromatic structures",
+                "notes": "The investigators examined nuclei during somatic differentiation."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:located_in"
           },
           {
-            "subject": "reductive_genome_evolution",
-            "predicate": "causes",
+            "subject": "internal_eliminated_sequences",
+            "predicate": "located in",
+            "object": "heterochromatin",
+            "description": "These chromatin structures contain the DNA segments destined for removal.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/s0092-8674(00)81324-0",
+                "snippet": "contain germline-specific deletion elements",
+                "notes": "This observation places the protein and eliminated sequences in the same structures."
+              }
+            ],
+            "predicate_id": "biolink:located_in"
+          },
+          {
+            "subject": "programmed_dna_degradation_protein",
+            "predicate": "contributes to",
+            "object": "elimination_of_internal_sequences",
+            "description": "Normal DNA elimination requires an early contribution from Pdd1p.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/s1097-2765(00)80396-2",
+                "snippet": "defects in DNA elimination",
+                "notes": "Later expression did not compensate for loss of the early parental contribution."
+              },
+              {
+                "reference": "DOI:10.1016/s1097-2765(00)80396-2",
+                "snippet": "chromatin structure required for DNA elimination",
+                "notes": "The authors propose that Pdd1p helps establish the appropriate chromatin structure. They do not assign it DNA cleavage activity."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "elimination_of_internal_sequences",
+            "predicate": "has input",
+            "object": "internal_eliminated_sequences",
+            "description": "Excision removes germline-specific DNA segments from the developing somatic genome.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/s0092-8674(00)81324-0",
+                "snippet": "germline-specific deletion elements are removed",
+                "notes": "The study distinguishes this event from degradation of the old parental nucleus."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "internal_eliminated_sequences",
+            "predicate": "located in",
+            "object": "germline_nucleus",
+            "description": "Germline chromosomes retain the internal sequences.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.19090",
+                "snippet": "internal eliminated sequences (IES)",
+                "notes": "Figure 1 contrasts the micronuclear DNA segments with the somatic junctions."
+              }
+            ],
+            "predicate_id": "biolink:located_in"
+          },
+          {
+            "subject": "elimination_of_internal_sequences",
+            "predicate": "occurs in",
+            "object": "somatic_nucleus",
+            "description": "The developing macronucleus loses DNA as the somatic genome forms.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/s0092-8674(00)81324-0",
+                "snippet": "developing somatic macronucleus",
+                "notes": "The relevant compartment is the new macronucleus."
+              }
+            ],
+            "predicate_id": "biolink:occurs_in"
+          },
+          {
+            "subject": "elimination_of_internal_sequences",
+            "predicate": "contributes to",
             "object": "genome_size_trait",
-            "description": "Reductive evolution sets the observed genome length.",
+            "description": "Removing internal segments and joining the retained DNA shortens the somatic genome relative to the germline genome.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.19090",
+                "snippet": "flanking MAC-destined sequences",
+                "notes": "The retained sequences join across the deletion sites. The authors estimate that internal eliminated sequences account for roughly a third of the germline genome."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "somatic_nucleus",
+            "predicate": "associated with",
+            "object": "genome_size_trait",
+            "description": "The somatic assembly of SB210 spans about 103 megabases, regardless of the number of copies in the macronucleus.",
+            "evidence": [
+              {
+                "reference": "DOI:10.7554/eLife.19090",
+                "snippet": "103 Mb MAC genome",
+                "notes": "The assembly and the germline assembly come from the same strain."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "programmed_chromosome_breakage",
+            "predicate": "has output",
+            "object": "small_somatic_chromosomes",
+            "description": "Programmed breakage of the developing genome produces hundreds of smaller chromosomes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pgen.1006403",
+                "snippet": "five germline chromosomes are fragmented",
+                "notes": "The resulting minichromosomes have different fates."
+              },
+              {
+                "reference": "DOI:10.7554/eLife.19090",
+                "snippet": "Breakage and addition of telomeres",
+                "notes": "The new chromosome ends receive telomeres."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "selective_chromosome_loss",
+            "predicate": "has input",
+            "object": "small_somatic_chromosomes",
+            "description": "Some minichromosomes are transient components of the developing genome.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pgen.1006403",
+                "snippet": "326 somatic minichromosomes",
+                "notes": "The investigators counted chromosome products separately from those retained in the mature genome."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "selective_chromosome_loss",
+            "predicate": "contributes to",
+            "object": "genome_size_trait",
+            "description": "Loss of entire minichromosomes also changes which sequences remain in the mature genome.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pgen.1006403",
+                "snippet": "50 are selectively eliminated",
+                "notes": "Counting the fragments alone does not establish a change in total length. The study documents subsequent loss of specific chromosomes."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "evolutionary_gene_loss",
+            "predicate": "contributes to",
+            "object": "genome_size_trait",
+            "description": "A reconstruction of early Prochlorococcus evolution attributes much of the reduction in genome size to gene loss.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0088837",
+                "snippet": "loss of many genes",
+                "notes": "The authors inferred losses in several functional categories early in the lineage."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "evolutionary_gene_loss",
+            "predicate": "associated with",
+            "object": "genomic_gene_count",
+            "description": "The comparative reconstruction identifies a reduction in the coding repertoire.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0088837",
+                "snippet": "different functional categories",
+                "notes": "Losses affected genes in many parts of the genome."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "genomic_gene_count",
+            "predicate": "associated with",
+            "object": "genome_size_trait",
+            "description": "The SS120 genome contains 1,884 predicted protein-coding genes. Their number alone does not give the full length.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1733211100",
+                "snippet": "1,884 predicted protein-coding genes",
+                "notes": "The authors report gene count, mean gene length and chromosome length separately."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "intergenic_spacer_length",
+            "predicate": "contributes to",
+            "object": "genome_size_trait",
+            "description": "Shorter spaces between genes leave less noncoding DNA in a compact genome.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.1114057",
+                "snippet": "the shortest intergenic spacers",
+                "notes": "The comparison concerns Pelagibacter and the genomes available at the time of publication."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "streamlining_trait",
+            "predicate": "associated with",
+            "object": "genome_size_trait",
+            "description": "Some free-living marine bacteria have small genomes consistent with selection for nutrient economy.",
             "evidence": [
               {
                 "reference": "DOI:10.1038/ismej.2014.60",
-                "notes": "Giovannoni et al. link streamlining theory to small genomes in abundant free-living microbes."
+                "snippet": "small cells and genomes",
+                "notes": "This explanation concerns one route to genome reduction."
+              },
+              {
+                "reference": "DOI:10.1038/nrmicro3331",
+                "snippet": "small effective population sizes",
+                "notes": "Reductive evolution in symbionts can produce similar lengths for different reasons."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "ocean_depth",
-            "predicate": "positively associated with",
-            "object": "genome_size_trait",
-            "description": "Average genome size of marine communities increases with ocean depth.",
+            "subject": "genome_size_trait",
+            "predicate": "associated with",
+            "object": "estimated_community_mean_genome_size",
+            "description": "The mean summarizes lengths across genomes in a sample. Community composition can change the mean even if individual genome lengths remain constant.",
             "evidence": [
               {
                 "reference": "DOI:10.1038/s41467-023-36988-x",
-                "notes": "Ngugi 2023: AGS increases with depth across epipelagic, mesopelagic and bathypelagic metagenomes."
+                "snippet": "average genome size of uncultured planktonic prokaryotes",
+                "notes": "The authors used 364 metagenomes to compare marine communities."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "ocean_depth",
+            "predicate": "associated with",
+            "object": "estimated_community_mean_genome_size",
+            "description": "The marine survey found variation with depth. Temperature had the stronger association in the upper 200 metres.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-023-36988-x",
+                "snippet": "16-fold higher than with depth",
+                "notes": "This comparison concerns rates of change in community averages in the upper water column. It does not establish one depth trend for the entire ocean."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
           },
           {
             "subject": "soil_ph",
-            "predicate": "negatively associated with",
-            "object": "genome_size_trait",
-            "description": "Low-pH soils host communities with larger average genomes.",
+            "predicate": "associated with",
+            "object": "estimated_community_mean_genome_size",
+            "description": "The estimated mean fell from acidic to neutral soils and rose again as soils became more alkaline.",
             "evidence": [
               {
-                "reference": "DOI:10.1101/2021.11.17.469016",
-                "notes": "Chuckran 2023: negative AGS-pH relationship in soil; strengthened after microbial-DNA correction (R2 0.32->0.57)."
-              }
-            ]
-          },
-          {
-            "subject": "horizontal_gene_transfer",
-            "predicate": "increases",
-            "object": "genome_size_trait",
-            "description": "HGT is a driving force behind genome expansion, adding accessory gene content.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41559-024-02357-0",
-                "notes": "Dmitrijeva 2024: HGT described as driving force behind genome expansion; ~42.5% of genes affected by HGT per species."
+                "reference": "DOI:10.1002/advs.77591",
+                "snippet": "U-shaped relationship between soil pH and AGS",
+                "notes": "The study spans a broad pH range. A trend over acidic soils alone misses the alkaline part of the relationship."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "mobile_genetic_elements",
-            "predicate": "mediates",
-            "object": "horizontal_gene_transfer",
-            "description": "MGEs (plasmids, phages, ICEs, transposons, insertion sequences) carry out HGT.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1111/1462-2920.16630",
-                "notes": "Kogay 2024: MGEs crucial for horizontal gene transfer, including plasmids, ICEs, transposons, IS and phages."
-              }
-            ]
-          },
-          {
-            "subject": "gene_loss",
-            "predicate": "decreases",
-            "object": "genome_size_trait",
-            "description": "Loss of protein-coding genes reduces genome length.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-50368-z",
-                "notes": "Dong 2024: KO-abundance changes track genome size, indicating protein-coding gene loss and genome reduction."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "metabolic_versatility",
-            "predicate": "positively associated with",
-            "object": "genome_size_trait",
-            "description": "Greater metabolic versatility is correlated with larger genomes.",
+            "subject": "estimated_community_mean_genome_size",
+            "predicate": "associated with",
+            "object": "metabolic_versatility",
+            "description": "Across soil communities, larger genomes tended to accompany a broader range of metabolic functions.",
             "evidence": [
               {
                 "reference": "DOI:10.1038/s41564-023-01465-0",
-                "notes": "Piton 2023: soil bacterial trait axis of metabolic versatility strongly positively correlated with genome size (R2=0.64)."
+                "snippet": "larger genomes and expanded metabolic capacities",
+                "notes": "This is a comparison of genetic potential across terrestrial communities. It does not establish the actual rates of metabolic reactions."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "genome_size_estimator",
+            "predicate": "associated with",
+            "object": "estimated_community_mean_genome_size",
+            "description": "Different estimates for the same gradient can diverge, especially when reference genomes poorly represent the sampled community.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1002/advs.77591",
+                "snippet": "estimates of AGS diverge markedly among common methods",
+                "notes": "The authors compared metagenomic estimates with estimates from marker genes."
+              },
+              {
+                "reference": "DOI:10.1002/advs.77591",
+                "snippet": "sparse reference coverage",
+                "notes": "Coverage was particularly relevant in extreme environments."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "horizontal_gene_transfer",
+            "predicate": "associated with",
+            "object": "genomic_gene_count",
+            "description": "Historical gene exchange contributes to differences in genome content. The effect on the total number of genes depends on subsequent retention, replacement and loss.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41559-024-02357-0",
+                "snippet": "most genes transferred are part of the accessory genome",
+                "notes": "The study infers past exchange by comparing gene trees with the species tree. It does not report a net gain in sequence length for every event."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -100300,13 +100663,20 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Mycoplasmoides genitalium G37 (NCBITaxon:243273; DOI:10.1126/science.270.5235.397). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T20:21:01Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_DEVELOPMENTAL_DNA_LOSS_FROM_EVOLUTION_AND_COMMUNITY_MEANS",
+        "changes": "Compare the SB210 germline and somatic genome assemblies. Link Pdd1p to removal of internal DNA segments and distinguish the subsequent loss of whole minichromosomes. Add the SS120 chromosome as a bacterial measurement and connect it to gene loss and spacing between genes. Qualify environmental comparisons by the level of aggregation, sampling range and estimation method.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "traitmech:000099",
     "label": "genome streamlining",
-    "definition": "A genomics trait describing selective reduction of genome size and gene content in free-living microbes with very large effective population sizes, minimizing the cellular cost of replication and biosynthesis.",
+    "definition": "An evolutionary reduction in genome size and gene content attributed to selection for efficient nutrient use in a large population of free-living microbes.",
     "definition_source": "DOI:10.1038/ismej.2014.60",
     "trait_category": "GENOMICS",
     "term_kind": "CLASS",
@@ -100324,174 +100694,478 @@
     "evidence": [
       {
         "reference": "DOI:10.1038/ismej.2014.60",
-        "snippet": "minimizes resources required for replication",
-        "notes": "Giovannoni et al. set out streamlining theory, explaining small streamlined genomes of abundant oligotrophic microbes."
+        "snippet": "selection for efficient use of nutrients",
+        "notes": "Streamlining theory proposes a particular selective explanation for small genomes in large populations under nutrient limitation."
       },
       {
-        "reference": "DOI:10.1038/nrmicro3331",
-        "notes": "Batut et al. compare reductive genome evolution at both ends of the bacterial population-size spectrum."
+        "reference": "DOI:10.1126/science.1114057",
+        "snippet": "few paralogs",
+        "notes": "A free-living marine bacterium has few duplicate genes and very little DNA between genes."
+      },
+      {
+        "reference": "DOI:10.1038/ismej.2014.61",
+        "snippet": "attributed to streamlining selection",
+        "notes": "The article presents this interpretation of genome reduction separately from the observed nutrient requirement."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1219",
         "taxon_label": "Prochlorococcus marinus",
-        "note": "Paradigm of genome streamlining: the most abundant photoautotroph, with one of the smallest genomes of any free-living phototroph.",
-        "reference": "PMID:12917486"
+        "reference": "DOI:10.1073/pnas.1733211100",
+        "note": "The SS120 chromosome spans 1,751,080 base pairs. A separate phylogenetic comparison places extensive gene loss early in the history of this genus."
+      },
+      {
+        "taxon_id": "NCBITaxon:335992",
+        "taxon_label": "Candidatus Pelagibacter ubique HTCC1062",
+        "reference": "DOI:10.1038/ismej.2014.61",
+        "note": "This free-living marine bacterium has a compact genome. It depends on an external source of the pyrimidine precursor of thiamin."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "streamlining_oligotrophic_selection",
-        "title": "Oligotrophic environments select for streamlined genomes",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This genomics record is a measurement, genomic-element classification, or population-level descriptor rather than one taxon-specific protein mechanism; contextual protein nodes do not receive token UniProt examples.",
-        "description": "Evidence-backed causal sketch linking oligotrophic, high-Ne lifestyles to selective reduction of genome content.",
+        "graph_id": "streamlining_gene_content_and_precursor_dependence",
+        "title": "What a streamlined marine bacterium loses and retains",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Selection for efficient nutrient use is an evolutionary explanation. The genome comparison establishes compactness and the physiological studies establish particular dependencies. Neither establishes a selective advantage for losing thiC. The HMP uptake study proposes ThiV as a candidate. The entry for SAR11_0811 in HTCC1062 assigns only a broad transporter family. The binding protein shown here acts on osmolytes and has no assigned role in HMP uptake. Most binding proteins in the survey recognized a narrower range of substrates.",
+        "description": "Pelagibacter has short stretches of DNA between genes and lacks the usual route to make the pyrimidine part of thiamin. One strain depends on an external source of that precursor, and another takes it up from solution. A separate uptake system in the first strain recognizes several osmolytes.",
         "nodes": [
+          {
+            "node_id": "metabolic_cross_feeding",
+            "label": "predicted metabolic cross-feeding",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Marine community models predict that some organisms use metabolites released by others.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The evidence describes predicted exchange of metabolites between community members. A term for uptake alone omits the proposed origin in a partner."
+          },
+          {
+            "node_id": "streamlined_signaling_repertoire",
+            "label": "reduced repertoire of signaling proteins",
+            "node_type": "STATE",
+            "description": "The SS120 cyanobacterial genome encodes relatively few components of signal transduction systems.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The genomic comparison concerns the number of signaling components. A term for signal transduction describes a process that can still take place."
+          },
           {
             "node_id": "streamlining_trait",
             "label": "genome streamlining",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000099",
-            "description": "Selective reduction of genome size and gene content."
+            "description": "An evolutionary reduction in genome size and gene content attributed to selection for efficient nutrient use in a large population of free-living microbes.",
+            "grounding": "traitmech:000099"
           },
           {
-            "node_id": "oligotrophic_environment",
-            "label": "oligotrophic environment",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Low-nutrient habitat supporting large free-living populations."
+            "node_id": "genome_size_trait",
+            "label": "genome size",
+            "node_type": "TRAIT",
+            "description": "Sequence length of one copy of the genome. A small value can have several evolutionary causes.",
+            "grounding": "traitmech:000098"
           },
           {
-            "node_id": "reductive_genome_evolution",
-            "label": "reductive genome evolution",
+            "node_id": "selection_for_nutrient_economy",
+            "label": "selection for efficient nutrient use",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Selective and drift-driven loss of genomic content.",
-            "grounding": "METPO:1007721"
+            "description": "Under nutrient limitation, selection can favor traits that reduce cellular nutrient requirements in large populations.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The proposed selective advantage concerns nutrient economy. A cellular response to nutrient availability does not describe selection across generations."
           },
           {
-            "node_id": "smaller_microbial_genome",
-            "label": "smaller microbial genome size",
-            "node_type": "QUALITY",
-            "description": "Reduced genome size in free-living microbes."
+            "node_id": "short_intergenic_spacers",
+            "label": "short intergenic regions",
+            "node_type": "GENETIC_ELEMENT",
+            "description": "Little DNA separates adjacent coding regions in the compact genome.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation concerns the lengths of the intervening sequences. An intergenic region alone does not specify how long it is."
           },
           {
-            "node_id": "depletion_metabolic_genes",
-            "label": "depletion of metabolic genes",
-            "node_type": "QUALITY",
-            "description": "Generalizable signature: loss of metabolic gene content in streamlined genomes."
-          },
-          {
-            "node_id": "metabolic_cross_feeding",
-            "label": "metabolic cross-feeding",
+            "node_id": "loss_of_coding_potential",
+            "label": "reduction in gene content",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Community-level exchange of metabolites among auxotrophic members."
+            "description": "A lineage retains fewer coding sequences. Changes in intergenic length can occur independently.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation concerns the number of genes retained over evolutionary time. Programmed DNA elimination within a cell describes a different process."
           },
           {
-            "node_id": "reduced_cofactor_biosynthesis",
-            "label": "reduced cofactor/vitamin biosynthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Loss of cofactor and vitamin biosynthetic capacity."
+            "node_id": "absence_of_pyrimidine_synthesis",
+            "label": "absence of the usual route to the thiamin pyrimidine",
+            "node_type": "STATE",
+            "description": "The surveyed HTCC1062 genome lacks thiC, and the authors found no alternative route to produce the required pyrimidine.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The finding is a missing capability in the surveyed genome. A positive annotation to the synthase activity would reverse its meaning."
           },
           {
-            "node_id": "exogenous_bvitamin_dependence",
-            "label": "dependence on exogenous B-vitamin precursors",
+            "node_id": "requirement_for_external_hmp",
+            "label": "dependence on an external source of HMP",
+            "node_type": "STATE",
+            "description": "This bacterium requires 4-amino-5-hydroxymethyl-2-methylpyrimidine (HMP) from its surroundings.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The requirement is for the pyrimidine precursor. A general requirement for thiamin would include organisms that can use the intact vitamin."
+          },
+          {
+            "node_id": "pyrimidine_precursor",
+            "label": "4-amino-5-hydroxymethyl-2-methylpyrimidine",
+            "node_type": "CHEMICAL",
+            "description": "The pyrimidine precursor HMP occurs dissolved in seawater.",
+            "grounding": "CHEBI:16892"
+          },
+          {
+            "node_id": "pyrimidine_transport",
+            "label": "pyrimidine-containing compound transmembrane transport",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Reliance on externally supplied B1/B12 precursors and products."
+            "description": "Transport of HMP across the cell membrane, measured in another SAR11 isolate.",
+            "grounding": "GO:0072531"
+          },
+          {
+            "node_id": "thiamine_synthesis",
+            "label": "thiamine biosynthetic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The retained part of thiamin biosynthesis can use the imported pyrimidine.",
+            "grounding": "GO:0009228"
+          },
+          {
+            "node_id": "osmolyte_solute_binding_protein",
+            "label": "bacterial solute-binding protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "One member of a family of extracellular solute-binding proteins recognizes several osmolytes.",
+            "gene_symbols": [
+              "potD"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q4FKZ8",
+                "protein_label": "Spermidine/putrescine-binding periplasmic protein",
+                "gene_symbol": "potD",
+                "taxon_id": "NCBITaxon:335992",
+                "taxon_label": "Pelagibacter ubique (strain HTCC1062)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000002528",
+                "entry_version": 85,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "The locus SAR11_1336 encodes a protein that binds glycine betaine and other osmolytes. The submitted UniProt name reflects an earlier prediction of polyamine binding.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1038/s41586-024-07924-w",
+                    "snippet": "SAR11_1336 (encoded by potD)",
+                    "notes": "The primary study tested this locus. The unreviewed accession identifies the protein in HTCC1062. Its name alone does not establish substrate specificity."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR006059"
+          },
+          {
+            "node_id": "quaternary_ammonium_binding",
+            "label": "quaternary ammonium group binding",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Binding of a compound with a quaternary ammonium group, here glycine betaine.",
+            "grounding": "GO:0050997"
+          },
+          {
+            "node_id": "glycine_betaine",
+            "label": "glycine betaine",
+            "node_type": "CHEMICAL",
+            "description": "An osmolyte recognized by the binding protein and taken up by intact cells.",
+            "grounding": "CHEBI:17750"
+          },
+          {
+            "node_id": "glycine_betaine_transport",
+            "label": "glycine betaine transport",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Movement of glycine betaine into the cell.",
+            "grounding": "GO:0031460"
+          },
+          {
+            "node_id": "use_of_a_shared_osmolyte_transporter",
+            "label": "shared uptake of several osmolytes",
+            "node_type": "CAPACITY",
+            "description": "A single transport system can recognize more than one osmolyte.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The comparison concerns overlap among the substrates recognized by one system. A term for the uptake of one solute does not express that overlap."
           }
         ],
         "edges": [
           {
-            "subject": "oligotrophic_environment",
-            "predicate": "selects for",
-            "object": "streamlining_trait",
-            "description": "Resource limitation and large Ne favor minimizing cellular cost via genome reduction.",
+            "subject": "loss_of_coding_potential",
+            "predicate": "contributes to",
+            "object": "genome_size_trait",
+            "description": "The inferred loss of many coding sequences accounts for much of the early reduction in genome size in Prochlorococcus.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/ismej.2014.60",
-                "notes": "Giovannoni et al. articulate streamlining theory for abundant oligotrophic microbes."
+                "reference": "DOI:10.1371/journal.pone.0088837",
+                "snippet": "loss of many genes",
+                "notes": "The reconstruction compared Prochlorococcus with marine Synechococcus and placed much of the change before the later diversification of Prochlorococcus."
               }
             ],
-            "predicate_id": "METPO:2007401"
+            "predicate_id": "RO:0002326"
           },
           {
-            "subject": "reductive_genome_evolution",
-            "predicate": "causes",
-            "object": "streamlining_trait",
-            "description": "Reductive evolution is the population-genetic process realizing the streamlined-genome phenotype.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro3331",
-                "notes": "Batut et al. compare reductive genome evolution across the bacterial population-size spectrum."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "oligotrophic_environment",
-            "predicate": "selects for",
-            "object": "smaller_microbial_genome",
-            "description": "Resource-poor oligotrophic waters select for smaller microbial genomes across free-living marine microbes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-023-36988-x",
-                "notes": "Ngugi 2023: \"small microbial genomes in the resource-poor photic ocean\"; broad comparative support across 364 marine metagenomes."
-              }
-            ],
-            "predicate_id": "METPO:2007401"
-          },
-          {
-            "subject": "streamlining_trait",
+            "subject": "loss_of_coding_potential",
             "predicate": "associated with",
-            "object": "depletion_metabolic_genes",
-            "description": "Streamlined genomes show a generalizable depletion of metabolic genes.",
+            "object": "streamlined_signaling_repertoire",
+            "description": "The SS120 genome illustrates uneven reduction across functional categories.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-50368-z",
-                "notes": "Dong 2024: \"reduced genome sizes associated with a depletion of metabolic genes\"; generalizable signature of streamlined genomes under stress."
+                "reference": "DOI:10.1073/pnas.1733211100",
+                "snippet": "particularly drastic reduction",
+                "notes": "The genome retains many basic biosynthetic genes despite the small number of signal transduction components."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
             "subject": "streamlining_trait",
-            "predicate": "promotes",
-            "object": "metabolic_cross_feeding",
-            "description": "Streamlining and resulting auxotrophies promote metabolic cross-feeding in bacterioplankton communities.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-46374-w",
-                "notes": "Giordano 2024: \"genome streamlining and metabolic auxotrophies as central joint mechanisms shaping bacterioplankton community assembly\"."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "reduced_cofactor_biosynthesis",
-            "predicate": "increases dependence on",
-            "object": "exogenous_bvitamin_dependence",
-            "description": "Loss of cofactor/vitamin biosynthesis increases reliance on exogenous B-vitamin precursors and products.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-46374-w",
-                "notes": "Giordano 2024: \"reliance ... on exogenous B1 and B12 precursors/products\"; Black Queen-like public-goods dependency."
-              }
-            ]
-          },
-          {
-            "subject": "streamlining_trait",
             "predicate": "associated with",
-            "object": "exogenous_bvitamin_dependence",
-            "description": "Community metabolic modelling associates genome streamlining and auxotrophy with predicted exchange of B vitamins; this is a model-supported association, not a universal causal consequence of streamlining.",
+            "object": "metabolic_cross_feeding",
+            "description": "Community models link streamlining and nutrient dependencies to possible exchanges between plankton.",
             "evidence": [
               {
                 "reference": "DOI:10.1038/s41467-024-46374-w",
                 "snippet": "genome streamlining and metabolic auxotrophies may act as joint mechanisms",
-                "notes": "The authors explicitly frame the streamlining-auxotrophy relationship as a model-supported possibility."
+                "notes": "The authors infer a possible role in community assembly."
               },
               {
                 "reference": "DOI:10.1038/s41467-024-46374-w",
                 "snippet": "conserved metabolic cross-feedings, in particular of specific amino acids and group B vitamins",
-                "notes": "The same community models predict B-vitamin exchange among co-active bacterioplankton communities."
+                "notes": "These are model predictions. They do not show which organism supplied HMP to a particular cell."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "selection_for_nutrient_economy",
+            "predicate": "contributes to",
+            "object": "streamlining_trait",
+            "description": "Streamlining theory predicts that selection for nutrient economy favors compact genomes when nutrients limit growth and the effective population is large.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/ismej.2014.60",
+                "snippet": "nutrients limit growth",
+                "notes": "This is a prediction about selection. Genetic drift can also leave a lineage with a small genome."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pone.0088837",
+                "snippet": "selection favored a streamlined genome",
+                "notes": "The authors infer selection for nutrient economy in Prochlorococcus."
+              },
+              {
+                "reference": "DOI:10.1038/nrmicro3331",
+                "snippet": "small effective population sizes",
+                "notes": "This comparative review describes similar reductions in small and very large populations."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "streamlining_trait",
+            "predicate": "associated with",
+            "object": "genome_size_trait",
+            "description": "Small genome size is one feature of the proposed evolutionary strategy.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/ismej.2014.60",
+                "snippet": "small cells and genomes",
+                "notes": "Sequence length alone cannot identify the process that produced the genome."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "short_intergenic_spacers",
+            "predicate": "contributes to",
+            "object": "genome_size_trait",
+            "description": "Short intervals between genes reduce the amount of noncoding DNA in the genome.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1126/science.1114057",
+                "snippet": "the shortest intergenic spacers",
+                "notes": "This comparison concerns the genomes available when the study appeared."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "streamlining_trait",
+            "predicate": "associated with",
+            "object": "loss_of_coding_potential",
+            "description": "Some streamlined genomes have lost coding functions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/ismej.2014.60",
+                "snippet": "lost coding potential",
+                "notes": "The review describes consequences of gene loss regardless of whether selection or drift predominates."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "loss_of_coding_potential",
+            "predicate": "associated with",
+            "object": "absence_of_pyrimidine_synthesis",
+            "description": "The missing thiamin gene illustrates a specific gap in the gene complement of a streamlined bacterium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/ismej.2014.61",
+                "snippet": "HMP synthase (thiC) are absent",
+                "notes": "The survey established absence in the genomes examined. It did not reconstruct when the gene was lost or why."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "absence_of_pyrimidine_synthesis",
+            "predicate": "contributes to",
+            "object": "requirement_for_external_hmp",
+            "description": "The missing pathway explains why HTCC1062 depends on an external pyrimidine source.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/ismej.2014.61",
+                "snippet": "auxotrophic for the thiamin precursor HMP",
+                "notes": "The growth requirement independently supports the genomic prediction."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "requirement_for_external_hmp",
+            "predicate": "associated with",
+            "object": "pyrimidine_precursor",
+            "description": "The required compound is HMP. The intact vitamin did not meet this requirement.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/ismej.2014.61",
+                "snippet": "thiamin and AmMP were not used",
+                "notes": "This conclusion applies to the named isolate and the compounds compared."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "pyrimidine_transport",
+            "predicate": "has input",
+            "object": "pyrimidine_precursor",
+            "description": "Cells of the related isolate HTCC7211 take up HMP.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1758-2229.70023",
+                "snippet": "transport specificity for HMP",
+                "notes": "The authors measured uptake by intact cells."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "pyrimidine_transport",
+            "predicate": "contributes to",
+            "object": "thiamine_synthesis",
+            "description": "Import supplies the pyrimidine needed for the remaining biosynthetic steps.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1758-2229.70023",
+                "snippet": "must acquire this compound",
+                "notes": "This inference combines the missing pathway with the observed uptake. It does not identify the protein responsible."
+              },
+              {
+                "reference": "DOI:10.1111/1758-2229.70023",
+                "snippet": "likely candidate for HMP transport",
+                "notes": "Comparative evidence points to ThiV. The study distinguishes uptake by HTCC7211 from the proposed function of SAR11_0811 in HTCC1062."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "thiamine_synthesis",
+            "predicate": "has input",
+            "object": "pyrimidine_precursor",
+            "description": "HMP supplies the pyrimidine portion of thiamin.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/ismej.2014.61",
+                "snippet": "thiamin biosynthetic pathway",
+                "notes": "The other components of the pathway were predicted from the genome."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "osmolyte_solute_binding_protein",
+            "predicate": "enables",
+            "object": "quaternary_ammonium_binding",
+            "description": "The protein recognizes several osmolytes including glycine betaine.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "specificity for glycine betaine",
+                "notes": "The experiment resolves the binding specificity despite a different annotation for the sequence."
+              }
+            ],
+            "predicate_id": "RO:0002327"
+          },
+          {
+            "subject": "quaternary_ammonium_binding",
+            "predicate": "has input",
+            "object": "glycine_betaine",
+            "description": "Glycine betaine is one measured ligand.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "SAR11_1336 + glycine betaine",
+                "notes": "The study measured binding to the protein."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "quaternary_ammonium_binding",
+            "predicate": "contributes to",
+            "object": "glycine_betaine_transport",
+            "description": "Agreement between binding and uptake supports a role for this protein in glycine betaine acquisition.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "matches the transport activity",
+                "notes": "The protein assignment rests on a comparison with uptake by whole cells."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "glycine_betaine_transport",
+            "predicate": "has input",
+            "object": "glycine_betaine",
+            "description": "The intact bacterium takes up the same osmolyte.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1462-2920.14649",
+                "snippet": "affinity for glycine betaine",
+                "notes": "The uptake comparison concerns HTCC1062 and HTCC7211."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "glycine_betaine_transport",
+            "predicate": "associated with",
+            "object": "use_of_a_shared_osmolyte_transporter",
+            "description": "Competition between osmolytes supports a shared uptake system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/1462-2920.14649",
+                "snippet": "transporting multiple substrates",
+                "notes": "The data support substrate overlap without requiring every substrate to have the same fate."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "use_of_a_shared_osmolyte_transporter",
+            "predicate": "associated with",
+            "object": "streamlining_trait",
+            "description": "Broad recognition lets a small set of transporters cover several substrates in this example.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41586-024-07924-w",
+                "snippet": "limited number of transporters",
+                "notes": "The authors tested this hypothesis and found that most binding proteins actually showed narrow specificity."
               }
             ],
             "predicate_id": "biolink:associated_with"
@@ -100554,6 +101228,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1038/ismej.2014.60 (already present on oligotrophic.yaml causal_graphs[0].edges[2].evidence[0]) to record-level evidence[0] to match definition_source (Cycle 5 Stage 5 remediation of F-C5S4-DEF-SRC-003 in group G-C5S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T20:20:59Z",
+        "curator": "codex",
+        "action": "SEPARATE_STREAMLINING_SELECTION_FROM_MEASURED_NUTRIENT_DEPENDENCIES",
+        "changes": "Separate the evolutionary hypothesis from direct observations in SAR11 and Prochlorococcus. Distinguish HMP dependence in HTCC1062 from transport in HTCC7211. Assign the verified HTCC1062 binding protein to osmolytes and keep ThiV tentative. Retain the model evidence for metabolic exchange with its inferential limits.",
         "llm_assisted": true
       }
     ]
@@ -121586,7 +122267,7 @@
   {
     "identifier": "traitmech:000100",
     "label": "ploidy",
-    "definition": "A genomics trait describing the number of complete genome copies per cell; many bacteria and archaea are polyploid, maintaining many chromosome copies that support survival, repair, and large cell size.",
+    "definition": "The number of complete chromosome sets in a cell or in a specified chromosome-containing compartment of that cell.",
     "definition_source": "DOI:10.1159/000368855",
     "trait_category": "GENOMICS",
     "term_kind": "CLASS",
@@ -121607,177 +122288,425 @@
     "evidence": [
       {
         "reference": "DOI:10.1159/000368855",
-        "notes": "Soppa reviews polyploidy in archaea and bacteria and its links to desiccation resistance, giant cell size, and long-term survival."
+        "snippet": "copies of their chromosome",
+        "notes": "The review describes variation in ploidy across bacteria and archaea. A polyploid cell carries multiple chromosome sets."
       },
       {
         "reference": "DOI:10.1073/pnas.0707522105",
-        "notes": "Mendell et al. document extreme polyploidy (tens of thousands of genome copies) in the large bacterium Epulopiscium."
+        "snippet": "tens of thousands of copies of its genome",
+        "notes": "Estimates in the giant bacterium Epulopiscium illustrate how widely chromosome copy numbers can vary."
+      },
+      {
+        "reference": "DOI:10.1128/jb.176.13.3911-3919.1994",
+        "snippet": "ploidy changes during the A. vinelandii growth cycle",
+        "notes": "The authors estimated chromosome equivalents from cellular DNA content. They caution against assuming the same range in nature."
       }
     ],
     "canonical_examples": [
       {
+        "taxon_id": "NCBITaxon:1140",
+        "taxon_label": "Synechococcus elongatus PCC 7942",
+        "reference": "DOI:10.1128/mBio.00510-19",
+        "note": "Cells contain multiple chromosome copies. Usually only a small subset is undergoing replication at a given time."
+      },
+      {
         "taxon_id": "NCBITaxon:354",
         "taxon_label": "Azotobacter vinelandii",
-        "note": "Model of bacterial polyploidy (accumulates up to ~100 genome copies per cell in stationary phase).",
-        "reference": "PMID:8021173"
+        "reference": "DOI:10.1128/jb.176.13.3911-3919.1994",
+        "note": "In one laboratory growth cycle the estimated DNA content exceeded 100 chromosome equivalents per cell late in stationary phase. The investigators also observed cells with low ploidy."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "ploidy_repair_survival",
-        "title": "Polyploidy supports DNA repair and long-term survival",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This genomics record is a measurement, genomic-element classification, or population-level descriptor rather than one taxon-specific protein mechanism; contextual protein nodes do not receive token UniProt examples.",
-        "description": "Evidence-backed causal sketch linking multiple genome copies to homologous-recombination repair templates and survival under desiccation and starvation.",
+        "graph_id": "ploidy_replication_partition_and_phosphate_reserves",
+        "title": "Replication and partition of multiple chromosome copies",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The two routes come from different organisms. The DnaA mechanism applies to Synechococcus elongatus. The evidence for phosphate storage comes from Haloferax volcanii and comparative observations in other polyploid microbes. Counts of chromosomes undergoing replication, estimates from DNA mass and counts of complete chromosome sets answer different questions. Neither large size nor a particular growth rate follows from ploidy alone.",
+        "description": "In a polyploid cyanobacterium, DnaA helps restrict replication to a few chromosome copies at a time. In a haloarchaeon, cells distribute existing copies to their daughters and break down some of the DNA when phosphate is scarce. Both processes change the number of copies per cell.",
         "nodes": [
           {
             "node_id": "ploidy_trait",
             "label": "ploidy",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000100",
-            "description": "Number of complete genome copies per cell."
+            "description": "The number of complete chromosome sets in a cell or in a specified chromosome-containing compartment of that cell.",
+            "grounding": "traitmech:000100"
           },
           {
-            "node_id": "dna_recombinational_repair",
-            "label": "recombinational repair of damaged DNA",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0000725",
-            "description": "Homologous recombination using sister chromosome as repair template."
+            "node_id": "dna_replication_initiator",
+            "label": "chromosomal replication initiator DnaA",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A bacterial initiator that binds DNA at the origin of replication.",
+            "gene_symbols": [
+              "dnaA"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q31P89",
+                "protein_label": "Chromosomal replication initiator protein DnaA",
+                "gene_symbol": "dnaA",
+                "taxon_id": "NCBITaxon:1140",
+                "taxon_label": "Synechococcus elongatus (strain ATCC 33912 / PCC 7942 / FACHB-805)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000889800",
+                "entry_version": 134,
+                "sequence_version": 1,
+                "retrieved_on": "2026-12-17",
+                "role": "Binds the origin of replication and helps control how many chromosome copies replicate at the same time.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/mBio.00510-19",
+                    "snippet": "Synechococcus elongatus PCC 7942",
+                    "notes": "The study concerns DnaA in the PCC 7942 lineage. The reference sequence corresponds to Synpcc7942_1100."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR001957"
           },
           {
-            "node_id": "long_term_survival",
-            "label": "long-term survival",
-            "node_type": "QUALITY",
-            "description": "Persistence under desiccation, starvation, and damage."
-          },
-          {
-            "node_id": "phosphate_starvation",
-            "label": "phosphate starvation",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Absence or limitation of environmental phosphate."
-          },
-          {
-            "node_id": "genome_copy_number",
-            "label": "genome copy number per cell",
-            "node_type": "QUALITY",
-            "description": "Number of chromosomal genome copies maintained per cell."
-          },
-          {
-            "node_id": "dna_phosphate_storage",
-            "label": "genomic DNA as phosphate storage polymer",
+            "node_id": "replication_origin_binding",
+            "label": "DNA replication origin binding",
             "node_type": "MOLECULAR_FUNCTION",
-            "description": "Use of genomic DNA copies as an intracellular phosphate reservoir."
+            "description": "Binding of DnaA to the chromosomal origin, oriC.",
+            "grounding": "GO:0003688"
           },
           {
-            "node_id": "growth_without_phosphate",
-            "label": "growth in absence of environmental phosphate",
-            "node_type": "TRAIT",
-            "description": "Ability to grow when external phosphate is unavailable."
-          },
-          {
-            "node_id": "segregational_drift",
-            "label": "segregational drift",
+            "node_id": "replication_initiation",
+            "label": "DNA replication initiation",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Stochastic segregation of alleles on polyploid replicons during cell division."
+            "description": "A new round of replication starts on one chromosome copy.",
+            "grounding": "GO:0006270"
           },
           {
-            "node_id": "beneficial_allele_loss",
-            "label": "loss of beneficial resistance alleles",
+            "node_id": "asynchronous_initiation",
+            "label": "asynchronous initiation on chromosome copies",
+            "node_type": "STATE",
+            "description": "Different copies in a single cell begin replication at different times.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A general initiation term leaves out the relative timing among multiple chromosomes in one cell."
+          },
+          {
+            "node_id": "chromosome_replication",
+            "label": "DNA replication",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Stochastic loss of beneficial alleles carried on multicopy replicons."
+            "description": "Completion of replication produces another copy of the chromosome.",
+            "grounding": "GO:0006260"
+          },
+          {
+            "node_id": "cell_division",
+            "label": "cell division",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The cell divides and apportions its contents to daughter cells.",
+            "grounding": "GO:0051301"
+          },
+          {
+            "node_id": "number_replicating",
+            "label": "number of chromosomes undergoing replication",
+            "node_type": "QUALITY",
+            "description": "A count of the chromosome copies that a cell is actively replicating at one time.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A replication fork is a structure. The count here refers to chromosomes, each of which can carry more than one fork."
+          },
+          {
+            "node_id": "cell_size",
+            "label": "cell size",
+            "node_type": "QUALITY",
+            "description": "The physical magnitude of the cell. The cyanobacterial study measured cell volume.",
+            "grounding": "PATO:0000117"
+          },
+          {
+            "node_id": "phosphate_response",
+            "label": "cellular response to phosphate starvation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Changes in chromosome use when cells lack an external source of phosphate.",
+            "grounding": "GO:0016036"
+          },
+          {
+            "node_id": "chromosome_partition",
+            "label": "chromosome segregation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Distribution of existing chromosome copies to daughter cells.",
+            "grounding": "GO:0007059"
+          },
+          {
+            "node_id": "chromosome_breakdown",
+            "label": "breakdown of some chromosome copies",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Cells degrade part of their chromosomal DNA while retaining other copies.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The substrate is a subset of the chromosome copies in a polyploid cell. A general DNA degradation term would include extracellular DNA."
+          },
+          {
+            "node_id": "phosphate_reserve",
+            "label": "phosphate stored in genomic DNA",
+            "node_type": "CAPACITY",
+            "description": "Phosphate in the DNA backbone can serve as an internal reserve in some polyploid cells.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The proposed reserve consists of phosphate bound in chromosomal DNA. A free phosphate ion is a different chemical species."
+          },
+          {
+            "node_id": "growth_phase",
+            "label": "stage of the population growth cycle",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The stage at which investigators measured DNA content in a bacterial population.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Population growth phase describes the sampling context. Cell division refers to an individual event."
           }
         ],
         "edges": [
           {
-            "subject": "ploidy_trait",
+            "subject": "dna_replication_initiator",
             "predicate": "enables",
-            "object": "dna_recombinational_repair",
-            "description": "Extra genome copies provide templates for recombinational repair of DNA damage.",
+            "object": "replication_origin_binding",
+            "description": "DnaA binds the origin in the cyanobacterial chromosome.",
             "evidence": [
               {
-                "reference": "DOI:10.1159/000368855",
-                "notes": "Soppa reviews polyploidy supporting damage tolerance via redundant chromosomes."
+                "reference": "DOI:10.1128/mBio.00510-19",
+                "snippet": "oriC-binding activity",
+                "notes": "The investigators measured origin binding separately from the amount of DnaA."
               }
             ],
             "predicate_id": "RO:0002327"
           },
           {
-            "subject": "ploidy_trait",
+            "subject": "replication_origin_binding",
             "predicate": "contributes to",
-            "object": "long_term_survival",
-            "description": "Polyploidy underpins desiccation resistance and large cell sizes observed in extreme polyploid lineages.",
+            "object": "replication_initiation",
+            "description": "Recognition of the origin helps initiate replication in Synechococcus elongatus.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.0707522105",
-                "notes": "Mendell et al. document extreme polyploidy in Epulopiscium supporting giant cell size."
+                "reference": "DOI:10.1128/mBio.00510-19",
+                "snippet": "replication requires DnaA",
+                "notes": "The authors identify oriC as the initiation site."
+              },
+              {
+                "reference": "DOI:10.1111/j.1365-2958.2012.07971.x",
+                "snippet": "replication starts bidirectionally from a single ori",
+                "notes": "Mapping of newly synthesized DNA places the origin upstream of dnaN in a PCC 7942 derivative."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "phosphate_starvation",
-            "predicate": "decreases",
-            "object": "genome_copy_number",
-            "description": "Polyploid prokaryotes reduce chromosomal copy number under phosphate starvation.",
+            "subject": "replication_initiation",
+            "predicate": "part of",
+            "object": "chromosome_replication",
+            "description": "Initiation marks the start of DNA synthesis on a particular chromosome copy.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms11092267",
-                "notes": "All five characterized polyploid prokaryotic species grow without environmental phosphate by reducing genome copy numbers."
+                "reference": "DOI:10.1111/j.1365-2958.2012.07971.x",
+                "snippet": "replication is initiated asynchronously",
+                "notes": "The analysis distinguished initiation on individual chromosome copies."
               }
             ],
-            "predicate_id": "RO:0002212"
+            "predicate_id": "biolink:part_of"
           },
           {
-            "subject": "genome_copy_number",
-            "predicate": "confers",
-            "object": "growth_without_phosphate",
-            "description": "Consuming extra genome copies as a phosphate source confers growth in the absence of external phosphate; monoploid E. coli cannot.",
+            "subject": "replication_initiation",
+            "predicate": "associated with",
+            "object": "asynchronous_initiation",
+            "description": "Initiation times differ even among the chromosomes of one cell.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms11092267",
-                "notes": "Multiple polyploid prokaryotes grow without external phosphate by reducing intracellular genome copy number; monoploid E. coli showed no growth without phosphate."
+                "reference": "DOI:10.1111/j.1365-2958.2012.07971.x",
+                "snippet": "among the multi-copy chromosomes",
+                "notes": "The authors distinguish variation within a single cell from variation between cells."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "genome_copy_number",
-            "predicate": "has function",
-            "object": "dna_phosphate_storage",
-            "description": "Genomic DNA copies act as a phosphate storage polymer that can be consumed under starvation.",
+            "subject": "dna_replication_initiator",
+            "predicate": "regulates",
+            "object": "number_replicating",
+            "description": "The activity of DnaA limits how many copies replicate at once in this cyanobacterium.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms11092267",
-                "notes": "Genomic DNA acts as a phosphate storage polymer in polyploid prokaryotes."
+                "reference": "DOI:10.1128/mBio.00510-19",
+                "snippet": "regulated by DnaA",
+                "notes": "The study distinguishes the number of replicating chromosomes from the number already present."
               }
             ],
-            "predicate_id": "RO:0000085"
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "asynchronous_initiation",
+            "predicate": "associated with",
+            "object": "number_replicating",
+            "description": "A cell with several chromosome copies usually replicates only one or a few of them at a time.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mBio.00510-19",
+                "snippet": "only one or two chromosomes",
+                "notes": "The observation concerns the subset undergoing replication."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "chromosome_replication",
+            "predicate": "contributes to",
+            "object": "ploidy_trait",
+            "description": "Completed rounds of replication add copies. Ploidy also depends on how many copies a daughter cell inherits.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mBio.00510-19",
+                "snippet": "chromosomal copy number per cell",
+                "notes": "The authors link an increase in the number of replicating chromosomes to a subsequent increase in total copy number."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "chromosome_replication",
+            "predicate": "associated with",
+            "object": "cell_division",
+            "description": "In the cyanobacterial population, the peak of DNA synthesis preceded the peak of cell division.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1365-2958.2012.07971.x",
+                "snippet": "precedes that of cell division",
+                "notes": "The peaks describe the population. They do not imply synchronous replication of the copies within a cell."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
           },
           {
             "subject": "ploidy_trait",
-            "predicate": "increases",
-            "object": "segregational_drift",
-            "description": "Higher ploidy increases stochastic segregation of alleles on polyploid replicons during division.",
+            "predicate": "associated with",
+            "object": "cell_size",
+            "description": "Larger cells often contain more chromosome copies. An increase in copy number alone need not enlarge a cell.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.pgen.1010829",
-                "notes": "Alleles on polyploid replicons segregate stochastically during cell division, termed segregational drift; shown with experiments and modeling."
+                "reference": "DOI:10.1073/pnas.0707522105",
+                "snippet": "positively correlated with Epulopiscium cell size",
+                "notes": "The single-cell measurements establish a correlation. The authors propose that peripheral genomes might aid local responses."
+              },
+              {
+                "reference": "DOI:10.1128/mBio.00510-19",
+                "snippet": "similar growth rates",
+                "notes": "The cyanobacterial comparison found similar cell volumes and growth rates despite different chromosome counts."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "segregational_drift",
-            "predicate": "causes",
-            "object": "beneficial_allele_loss",
-            "description": "Segregational drift drives frequent loss of beneficial resistance alleles on multicopy replicons.",
+            "subject": "growth_phase",
+            "predicate": "associated with",
+            "object": "ploidy_trait",
+            "description": "The estimated number of chromosome equivalents varied during the growth cycle of Azotobacter vinelandii.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.pgen.1010829",
-                "notes": "Resistance alleles in polyploid elements are lost frequently versus monoploid elements due to segregational drift."
+                "reference": "DOI:10.1128/jb.176.13.3911-3919.1994",
+                "snippet": "probably over 100 chromosome equivalents per cell",
+                "notes": "This estimate concerns late stationary phase. A DNA content measurement can include partially replicated chromosomes."
+              },
+              {
+                "reference": "DOI:10.1128/jb.176.13.3911-3919.1994",
+                "snippet": "may not exist outside the laboratory",
+                "notes": "The extent of the change depended on the growth environment."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "chromosome_partition",
+            "predicate": "part of",
+            "object": "cell_division",
+            "description": "Haloferax volcanii can apportion its existing chromosome copies among daughter cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0094819",
+                "snippet": "cells multiply by distributing",
+                "notes": "The authors distinguish partition of chromosomes from their degradation."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "chromosome_partition",
+            "predicate": "contributes to",
+            "object": "ploidy_trait",
+            "description": "Partitioning existing copies during successive divisions reduces the number per cell when replication does not keep pace.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/microorganisms11092267",
+                "snippet": "reducing the genome copy number per cell",
+                "notes": "This interpretation concerns multiplication without an external phosphate supply."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pone.0094819",
+                "snippet": "distributing as well as by degrading",
+                "notes": "Both processes contributed to chromosome depletion in the archaeon."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "chromosome_breakdown",
+            "predicate": "part of",
+            "object": "phosphate_response",
+            "description": "Haloferax volcanii degrades some chromosomal DNA during phosphate starvation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0094819",
+                "snippet": "degrading their chromosomes",
+                "notes": "Measurements distinguished loss of chromosomal material from redistribution of existing ribosomes."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "chromosome_breakdown",
+            "predicate": "contributes to",
+            "object": "ploidy_trait",
+            "description": "Breakdown reduces the pool of chromosome copies available to the cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0094819",
+                "snippet": "chromosome depleted cells",
+                "notes": "The authors observed a return to higher ploidy when phosphate was available again."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "chromosome_breakdown",
+            "predicate": "associated with",
+            "object": "phosphate_reserve",
+            "description": "The authors propose that DNA breakdown releases stored phosphate for other uses.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0094819",
+                "snippet": "stored in DNA",
+                "notes": "The phosphate source is an inference from the measurements of DNA and ribosomes."
+              },
+              {
+                "reference": "DOI:10.1159/000368855",
+                "snippet": "DNA as a phosphate storage polymer",
+                "notes": "The review describes a possible use of genomic DNA beyond its genetic function."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "phosphate_reserve",
+            "predicate": "contributes to",
+            "object": "cell_division",
+            "description": "Phosphate from genomic DNA may help sustain a limited number of cell divisions without an external supply.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3390/microorganisms11092267",
+                "snippet": "absence of an external phosphate source",
+                "notes": "The comparative study links continued multiplication to a fall in copy number."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pone.0094819",
+                "snippet": "under phosphate starvation",
+                "notes": "The archaeal measurements support the proposed role of DNA as a reserve."
+              }
+            ],
+            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -121830,6 +122759,13 @@
         "curator": "codex",
         "action": "ADD_EXACT_ONTOLOGY_MATCH",
         "changes": "Ontology exact-match review (2026-08-25): approved exact xref(s): PATO:0001374. Evidence is predicate-scoped in the versioned ontology snapshots; OAK cross-checked direct data, and OLS4 spot-checked release deltas and disputed hits.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T20:21:01Z",
+        "curator": "codex",
+        "action": "TRACE_PLOIDY_THROUGH_REPLICATION_PARTITION_AND_CHROMOSOME_LOSS",
+        "changes": "Connect DnaA binding and asynchronous initiation to chromosome copy number in a cyanobacterium. Use independent evidence for the contributions of partition and DNA breakdown in a haloarchaeon. Correct the interpretation of cell size and of DNA content estimates at different stages of growth.",
         "llm_assisted": true
       }
     ]
@@ -126073,7 +127009,7 @@
   {
     "identifier": "traitmech:000101",
     "label": "rRNA operon copy number",
-    "definition": "A quantitative genomics property describing the number of ribosomal RNA (rrn) operons encoded in a genome, which correlates with maximal growth rate and ecological strategy.",
+    "definition": "The number of ribosomal RNA (rrn) operons encoded in one copy of a genome.",
     "definition_source": "DOI:10.1128/AEM.66.4.1328-1333.2000",
     "trait_category": "GENOMICS",
     "term_kind": "CLASS",
@@ -126090,157 +127026,484 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1128/AEM.66.4.1328-1333.2000",
-        "notes": "Klappenbach, Dunbar & Schmidt show rRNA operon copy number reflects ecological strategies, with fast responders carrying more copies."
+        "reference": "DOI:10.1038/nmicrobiol.2016.160",
+        "snippet": "number of ribosomal RNA operons (rrn) in bacterial genomes",
+        "notes": "The authors compare the number of operons in each genome with growth measurements in bacteria."
       },
       {
-        "reference": "DOI:10.1038/nmicrobiol.2016.160",
-        "notes": "Roller, Stoddard & Schmidt link rrn copy number to bacterial growth rate and growth efficiency."
+        "reference": "DOI:10.1128/AEM.66.4.1328-1333.2000",
+        "snippet": "small subunit rRNA gene",
+        "notes": "The comparison in soil bacteria used the number of copies of a constituent gene as a proxy for the operon count."
+      },
+      {
+        "reference": "DOI:10.1073/pnas.1733211100",
+        "snippet": "a single rRNA operon",
+        "notes": "The complete chromosome sequence of Prochlorococcus marinus SS120 provides a direct genomic count."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:691",
-        "taxon_label": "Vibrio natriegens",
-        "note": "high rRNA-operon copy number (fast growth)",
-        "reference": "PMID:23969053"
+        "taxon_id": "NCBITaxon:1423",
+        "taxon_label": "Bacillus subtilis",
+        "reference": "DOI:10.1128/JB.185.7.2346-2353.2003",
+        "note": "The chromosome in the localization study contains ten rRNA operons. The study distinguished individual loci within this set."
       },
       {
-        "taxon_id": "NCBITaxon:562",
-        "taxon_label": "Escherichia coli",
-        "note": "seven rRNA operons",
-        "reference": "PMID:15528533"
+        "taxon_id": "NCBITaxon:1219",
+        "taxon_label": "Prochlorococcus marinus",
+        "reference": "DOI:10.1073/pnas.1733211100",
+        "note": "The single circular chromosome of strain SS120 contains one rRNA operon."
+      },
+      {
+        "taxon_id": "NCBITaxon:317655",
+        "taxon_label": "Sphingopyxis alaskensis RB2256",
+        "reference": "DOI:10.1128/AEM.64.11.4433-4438.1998",
+        "note": "The isolate reported as Sphingomonas sp. RB2256 has one operon and few ribosomes per cell. Its small volume gives it a high ribosome concentration."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "rrn_copy_growth_rate",
-        "title": "rRNA operon copy number sets ribosome biogenesis and growth rate",
-        "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This genomics record is a measurement, genomic-element classification, or population-level descriptor rather than one taxon-specific protein mechanism; contextual protein nodes do not receive token UniProt examples.",
-        "description": "Evidence-backed causal sketch linking rrn copy number to ribosome biogenesis capacity and maximal growth rate.",
+        "graph_id": "rrn_genomic_count_promoter_activity_and_ribosome_abundance",
+        "title": "Why operon count and ribosome abundance can differ",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The mechanistic evidence concerns transcription from existing operons. It does not show that the genomic count alone determines transcription, ribosome concentration or growth. Counts of one component gene are a proxy for operon number. The molecular observations in Bacillus subtilis and the physiological measurements in RB2256 come from separate studies. The strain 168 subunit is a sequence reference for the species. The growth and efficiency relationships compare many species.",
+        "description": "An rRNA operon supplies a template for RNA polymerase. In Bacillus subtilis, the activity of two promoters tracks the available GTP pool, and only some loci appear in transcription foci. In a marine bacterium with a single operon, ribosome abundance changes during growth.",
         "nodes": [
           {
             "node_id": "rrna_copy_trait",
             "label": "rRNA operon copy number",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000101",
-            "description": "Number of rrn operons encoded per genome."
+            "description": "The number of ribosomal RNA (rrn) operons encoded in one copy of a genome.",
+            "grounding": "traitmech:000101"
           },
           {
-            "node_id": "ribosome_biogenesis",
-            "label": "ribosome biogenesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0042254",
-            "description": "Assembly of ribosomal RNA and proteins into functional ribosomes."
+            "node_id": "ribosomal_rna_operon",
+            "label": "ribosomal RNA operon",
+            "node_type": "GENETIC_ELEMENT",
+            "description": "A transcription unit in chromosomal DNA that encodes ribosomal RNA. A genome may contain several such units.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The ChEBI entry for ribosomal RNA describes the product. The genomic measurement counts the DNA units that encode it."
           },
           {
-            "node_id": "maximal_growth_rate",
-            "label": "maximal growth rate",
-            "node_type": "QUALITY",
-            "description": "Upper bound on per-cell exponential growth rate."
+            "node_id": "rrna_transcription_focus",
+            "label": "rRNA transcription focus",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "A region of the bacterial nucleoid where RNA polymerase concentrates during active ribosomal RNA synthesis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observed focus occupies part of the nucleoid. It can contain polymerases associated with several loci."
           },
           {
             "node_id": "rrna_transcription",
             "label": "rRNA transcription",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Synthesis of ribosomal RNA from rrn operons by RNA polymerase.",
+            "description": "RNA polymerase transcribes a DNA template to make ribosomal RNA.",
             "grounding": "GO:0009303"
           },
           {
+            "node_id": "ribosomal_rna",
+            "label": "ribosomal RNA",
+            "node_type": "RNA",
+            "description": "The RNA component of ribosomes, produced by transcription of ribosomal RNA genes.",
+            "grounding": "CHEBI:18111"
+          },
+          {
+            "node_id": "initiating_gtp",
+            "label": "GTP",
+            "node_type": "CHEMICAL",
+            "description": "The initiating nucleotide at the Bacillus subtilis rRNA promoters examined.",
+            "grounding": "CHEBI:15996"
+          },
+          {
+            "node_id": "rrna_promoter_activity",
+            "label": "activity of ribosomal RNA promoters",
+            "node_type": "STATE",
+            "description": "The extent of transcription initiation at an rRNA operon promoter.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Promoter activity can change while the count of promoters stays fixed. A DNA promoter term identifies a sequence."
+          },
+          {
+            "node_id": "bacterial_rna_polymerase",
+            "label": "DNA-directed RNA polymerase complex",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The multisubunit RNA polymerase that transcribes bacterial genes, including rRNA genes.",
+            "grounding": "GO:0000428"
+          },
+          {
+            "node_id": "polymerase_beta_prime_subunit",
+            "label": "bacterial RNA polymerase beta prime subunit",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "The beta prime subunit forms part of the polymerase core.",
+            "gene_symbols": [
+              "rpoC"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P37871",
+                "protein_label": "DNA-directed RNA polymerase subunit beta'",
+                "gene_symbol": "rpoC",
+                "taxon_id": "NCBITaxon:224308",
+                "taxon_label": "Bacillus subtilis (strain 168)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001570",
+                "entry_version": 165,
+                "sequence_version": 4,
+                "retrieved_on": "2026-12-17",
+                "role": "The beta prime subunit joins other subunits to form the core of bacterial RNA polymerase. This is the native reference for strain 168.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1016/j.jbc.2026.111478",
+                    "snippet": "\u03b12\u03b2' intermediates in B. subtilis",
+                    "notes": "The study identifies beta prime in an assembly intermediate in this species. The reference entry assigns the subunit to rpoC in strain 168. It does not identify the protein sequence in the microscopy study."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR012754"
+          },
+          {
+            "node_id": "ribosome_count_per_cell",
+            "label": "ribosome count per cell",
+            "node_type": "QUALITY",
+            "description": "The number of ribosomes within a cell at a given stage of growth.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The measurement counts ribosomes. A ribosome term describes the particle itself."
+          },
+          {
+            "node_id": "ribosome_concentration_per_volume",
+            "label": "ribosome concentration per cell volume",
+            "node_type": "QUALITY",
+            "description": "The number of ribosomes divided by cell volume.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Normalization by volume distinguishes concentration from the total number of particles in a cell."
+          },
+          {
+            "node_id": "resource_response_time",
+            "label": "time to respond to available resources",
+            "node_type": "QUALITY",
+            "description": "The interval before cells resume activity or form colonies following a change in resource supply. The two observations use different endpoints.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A growth rate describes a rate during growth. Response time describes the interval before a measured change."
+          },
+          {
+            "node_id": "maximal_growth_rate",
+            "label": "maximum reproductive rate",
+            "node_type": "QUALITY",
+            "description": "The highest rate of population growth reported under the conditions compared.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The maximum across measurements differs from a rate measured at one resource concentration."
+          },
+          {
             "node_id": "growth_efficiency",
-            "label": "growth efficiency",
+            "label": "carbon use efficiency",
             "node_type": "QUALITY",
-            "description": "Carbon/substrate use efficiency of biomass production."
+            "description": "The fraction of consumed carbon allocated to growth in the bacterial comparison.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Carbon uptake and carbon assimilation are processes. The efficiency is a ratio."
           },
           {
-            "node_id": "chemotactic_motility",
-            "label": "chemotactic motility",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Directed cell movement in response to chemical gradients."
+            "node_id": "rate_and_yield_of_protein_synthesis",
+            "label": "rate and yield of protein synthesis",
+            "node_type": "QUALITY",
+            "description": "The comparative study measured how fast bacteria make protein and how much protein they produce for a given input.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The comparison considers both rate and yield. Translation denotes the process whose performance was compared."
           },
           {
-            "node_id": "genome_size",
-            "label": "genome size",
-            "node_type": "QUALITY",
-            "description": "Total genome length of an organism."
+            "node_id": "streamlining_trait",
+            "label": "genome streamlining",
+            "node_type": "TRAIT",
+            "description": "The comparative study found that genome streamlining covaries with rrn copy number across species.",
+            "grounding": "traitmech:000099"
+          },
+          {
+            "node_id": "chemotaxis_trait",
+            "label": "chemotaxis",
+            "node_type": "TRAIT",
+            "description": "The ability to bias movement along a chemical gradient was one of the other traits associated with rrn copy number.",
+            "grounding": "traitmech:000086"
           }
         ],
         "edges": [
           {
             "subject": "rrna_copy_trait",
-            "predicate": "enables",
-            "object": "ribosome_biogenesis",
-            "description": "Higher rrn copy number raises rRNA transcription capacity for ribosome assembly.",
+            "predicate": "associated with",
+            "object": "ribosomal_rna_operon",
+            "description": "The genomic count refers to the number of distinct rrn operons on one copy of the genome.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.66.4.1328-1333.2000",
-                "notes": "Klappenbach et al. tie rrn copy number to copiotrophic strategies with fast ribosome assembly."
+                "reference": "DOI:10.1128/JB.185.7.2346-2353.2003",
+                "snippet": "10 rRNA (rrn) operons",
+                "notes": "Bacillus subtilis illustrates a chromosome carrying multiple copies."
+              },
+              {
+                "reference": "DOI:10.1128/AEM.64.11.4433-4438.1998",
+                "snippet": "a single copy of the rRNA operon",
+                "notes": "The marine isolate RB2256 illustrates a lower count."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "ribosomal_rna_operon",
+            "predicate": "associated with",
+            "object": "rrna_transcription_focus",
+            "description": "The origin-proximal rrnO locus was part of a transcription focus. Two more distant operons did not show this association.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/JB.185.7.2346-2353.2003",
+                "snippet": "origin-proximal operon rrnO",
+                "notes": "The study distinguished rrnO from rrnE and rrnD. It inferred the composition of the larger group of operons near the origin."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "polymerase_beta_prime_subunit",
+            "predicate": "part of",
+            "object": "bacterial_rna_polymerase",
+            "description": "The beta prime subunit joins the core enzyme during assembly.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.jbc.2026.111478",
+                "snippet": "\u03b12, \u03b2, \u03b2', and \u03c9",
+                "notes": "The subunit composition of the polymerase distinguishes beta prime from beta."
+              }
+            ],
+            "predicate_id": "biolink:part_of"
+          },
+          {
+            "subject": "bacterial_rna_polymerase",
+            "predicate": "enables",
+            "object": "rrna_transcription",
+            "description": "RNA polymerase synthesizes rRNA from the operon template.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.jbc.2026.111478",
+                "snippet": "core enzyme, responsible for transcription",
+                "notes": "The complex carries out transcription."
+              },
+              {
+                "reference": "DOI:10.1128/JB.185.7.2346-2353.2003",
+                "snippet": "sites of rRNA synthesis",
+                "notes": "The localization study links polymerase foci to rRNA production."
               }
             ],
             "predicate_id": "RO:0002327"
           },
           {
-            "subject": "rrna_copy_trait",
-            "predicate": "associated with",
-            "object": "maximal_growth_rate",
-            "description": "rrn copy number correlates with maximal growth rate across bacteria.",
+            "subject": "bacterial_rna_polymerase",
+            "predicate": "located in",
+            "object": "rrna_transcription_focus",
+            "description": "Some RNA polymerase molecules concentrate in nucleoid regions during rapid growth.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nmicrobiol.2016.160",
-                "notes": "Roller et al. link rrn copy number to bacterial growth rate and growth efficiency."
+                "reference": "DOI:10.1128/JB.185.7.2346-2353.2003",
+                "snippet": "RNA polymerase becomes concentrated",
+                "notes": "The localization concerns the complex. It does not assign a separate role in focus formation to the beta prime subunit."
+              }
+            ],
+            "predicate_id": "biolink:located_in"
+          },
+          {
+            "subject": "rrna_transcription",
+            "predicate": "associated with",
+            "object": "ribosomal_rna_operon",
+            "description": "The ribosomal RNA genes in an operon provide a template for transcription. Initiation depends on promoter activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/sj.emboj.7600423",
+                "snippet": "transcription from B. subtilis rRNA promoters",
+                "notes": "These promoter measurements concern existing operons. They do not establish the effect of adding an operon."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "rrna_transcription",
+            "predicate": "has output",
+            "object": "ribosomal_rna",
+            "description": "The transcript supplies ribosomal RNA.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/sj.emboj.7600423",
+                "snippet": "rRNA synthesis in Gram-positive bacteria",
+                "notes": "The study investigated transcription from two promoters in Bacillus subtilis."
+              }
+            ],
+            "predicate_id": "RO:0002234"
+          },
+          {
+            "subject": "rrna_transcription",
+            "predicate": "has input",
+            "object": "initiating_gtp",
+            "description": "The rrnB and rrnO promoter data support GTP as the first nucleotide of the transcript.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/sj.emboj.7600423",
+                "snippet": "rRNA promoters is GTP",
+                "notes": "This result concerns the promoters examined in Bacillus subtilis."
+              }
+            ],
+            "predicate_id": "RO:0002233"
+          },
+          {
+            "subject": "initiating_gtp",
+            "predicate": "associated with",
+            "object": "rrna_promoter_activity",
+            "description": "Promoter activity tracked intracellular GTP concentration.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/sj.emboj.7600423",
+                "snippet": "intracellular GTP concentration",
+                "notes": "The authors propose regulation through the available pool of initiating nucleotides."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "rrna_promoter_activity",
+            "predicate": "regulates",
+            "object": "rrna_transcription",
+            "description": "Initiation at rRNA promoters helps control the amount of rRNA produced from existing templates.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/sj.emboj.7600423",
+                "snippet": "rrnB and rrnO rRNA promoters",
+                "notes": "The study distinguishes changes in promoter activity from the number of operons in the genome."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "rrna_copy_trait",
+            "predicate": "associated with",
+            "object": "ribosome_count_per_cell",
+            "description": "A single operon in RB2256 accompanied a relatively low ribosome count per cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.64.11.4433-4438.1998",
+                "snippet": "low number of ribosomes per cell",
+                "notes": "The number of ribosomes varied during growth despite the same genomic count."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "ribosome_count_per_cell",
+            "predicate": "associated with",
+            "object": "ribosome_concentration_per_volume",
+            "description": "RB2256 had fewer ribosomes per cell than the comparison organism but a higher concentration per unit volume.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.64.11.4433-4438.1998",
+                "snippet": "higher concentration of ribosomes",
+                "notes": "The normalization changes the comparison because the cells differ in size."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "ribosome_count_per_cell",
+            "predicate": "associated with",
+            "object": "resource_response_time",
+            "description": "RB2256 responded promptly to a rise in nutrient supply even after its ribosome count had fallen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/AEM.64.11.4433-4438.1998",
+                "snippet": "displayed an immediate response",
+                "notes": "The number of ribosomes per cell did not by itself explain slow growth."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
             "subject": "rrna_copy_trait",
-            "predicate": "increases capacity for",
-            "object": "rrna_transcription",
-            "description": "Multiple rrn operons increase capacity to raise rRNA transcription and ribosome synthesis rapidly.",
+            "predicate": "associated with",
+            "object": "resource_response_time",
+            "description": "In soil bacteria, isolates that formed colonies sooner tended to have more copies of a ribosomal RNA gene.",
             "evidence": [
               {
                 "reference": "DOI:10.1128/AEM.66.4.1328-1333.2000",
-                "notes": "rrn transcription can account for up to ~70% of cellular transcription during rapid growth; multiple operons increase ability to raise ribosome synthesis rapidly."
-              }
-            ]
-          },
-          {
-            "subject": "rrna_copy_trait",
-            "predicate": "decreases",
-            "object": "growth_efficiency",
-            "description": "Higher rrn copy number is associated with lower growth (carbon use) efficiency.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nmicrobiol.2016.160",
-                "notes": "Roller et al.: growth efficiency is inversely related to maximal growth rate and rrn copy number."
+                "snippet": "rate at which phylogenetically diverse bacteria respond",
+                "notes": "This is a group comparison. An early metabolic response in RB2256 and the appearance of colonies are distinct endpoints."
               }
             ],
-            "predicate_id": "RO:0002212"
+            "predicate_id": "biolink:associated_with"
           },
           {
             "subject": "rrna_copy_trait",
-            "predicate": "positively associated with",
-            "object": "chemotactic_motility",
-            "description": "Higher rrn copy number is associated with greater probability of chemotactic motility across genomes.",
+            "predicate": "associated with",
+            "object": "maximal_growth_rate",
+            "description": "Bacteria with more rrn operons tended to have higher maximum reproductive rates.",
             "evidence": [
               {
                 "reference": "DOI:10.1038/nmicrobiol.2016.160",
-                "notes": "Chemotactic motility shows a positive relationship with log2-rrn (up to +41.25% non-phylogenetic, +10.60% phylogenetic) across 1,167 genomes."
+                "snippet": "maximum reproductive rate",
+                "notes": "The reported scaling describes variation across bacteria."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
           },
           {
             "subject": "rrna_copy_trait",
-            "predicate": "positively correlates with",
-            "object": "genome_size",
-            "description": "rrn copy number positively correlates with genome size across bacteria.",
+            "predicate": "associated with",
+            "object": "growth_efficiency",
+            "description": "The same study found lower carbon use efficiency at higher copy numbers.",
             "evidence": [
               {
                 "reference": "DOI:10.1038/nmicrobiol.2016.160",
-                "notes": "Genome size and rrn copy number show a positive logarithmic relationship; ~+0.66 Mbp phylogenetically for 15 vs 1 rrn."
+                "snippet": "efficiency of carbon use",
+                "notes": "The association does not imply that each extra operon consumes a fixed share of cellular carbon."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "maximal_growth_rate",
+            "predicate": "associated with",
+            "object": "rate_and_yield_of_protein_synthesis",
+            "description": "The authors propose that differences in protein production help explain the growth comparison.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nmicrobiol.2016.160",
+                "snippet": "yield of protein synthesis",
+                "notes": "The correspondence between measurements suggests an explanation for the observed trade-off."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "rrna_copy_trait",
+            "predicate": "associated with",
+            "object": "chemotaxis_trait",
+            "description": "Chemotaxis was among the traits that covaried with copy number across bacterial species.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nmicrobiol.2016.160",
+                "snippet": "including chemotaxis",
+                "notes": "The comparative result does not establish direct control of motility by rRNA genes."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "rrna_copy_trait",
+            "predicate": "associated with",
+            "object": "streamlining_trait",
+            "description": "Genome streamlining also covaried with operon count across species.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nmicrobiol.2016.160",
+                "snippet": "genome streamlining",
+                "notes": "The analysis compared more than a thousand species."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.1733211100",
+                "snippet": "1,884 predicted protein-coding genes",
+                "notes": "The small SS120 genome provides an example with one rrn operon."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -126293,6 +127556,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope rrn_copy_growth_rate=NONMECHANISTIC with scope_notes.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-18T20:21:01Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_RRNA_OPERON_COUNTS_FROM_TRANSCRIPTION_AND_RIBOSOME_CONTENT",
+        "changes": "Separate complete operon counts from estimates based on one ribosomal gene. Use the Bacillus subtilis studies to distinguish the polymerase complex, its beta prime subunit and the contribution of distinct loci to transcription foci. Compare counts per cell and concentrations per volume in RB2256. Preserve ecological comparisons as associations.",
         "llm_assisted": true
       }
     ]

@@ -1,8 +1,6 @@
 identifier: traitmech:000101
 label: rRNA operon copy number
-definition: A quantitative genomics property describing the number of ribosomal RNA
-  (rrn) operons encoded in a genome, which correlates with maximal growth rate and
-  ecological strategy.
+definition: The number of ribosomal RNA (rrn) operons encoded in one copy of a genome.
 definition_source: DOI:10.1128/AEM.66.4.1328-1333.2000
 trait_category: GENOMICS
 term_kind: CLASS
@@ -14,119 +12,390 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: DOI:10.1128/AEM.66.4.1328-1333.2000
 evidence:
-- reference: DOI:10.1128/AEM.66.4.1328-1333.2000
-  notes: Klappenbach, Dunbar & Schmidt show rRNA operon copy number reflects ecological
-    strategies, with fast responders carrying more copies.
 - reference: DOI:10.1038/nmicrobiol.2016.160
-  notes: Roller, Stoddard & Schmidt link rrn copy number to bacterial growth rate
-    and growth efficiency.
+  snippet: number of ribosomal RNA operons (rrn) in bacterial genomes
+  notes: The authors compare the number of operons in each genome with growth measurements
+    in bacteria.
+- reference: DOI:10.1128/AEM.66.4.1328-1333.2000
+  snippet: small subunit rRNA gene
+  notes: The comparison in soil bacteria used the number of copies of a constituent
+    gene as a proxy for the operon count.
+- reference: DOI:10.1073/pnas.1733211100
+  snippet: a single rRNA operon
+  notes: The complete chromosome sequence of Prochlorococcus marinus SS120 provides
+    a direct genomic count.
 canonical_examples:
-- taxon_id: NCBITaxon:691
-  taxon_label: Vibrio natriegens
-  note: high rRNA-operon copy number (fast growth)
-  reference: PMID:23969053
-- taxon_id: NCBITaxon:562
-  taxon_label: Escherichia coli
-  note: seven rRNA operons
-  reference: PMID:15528533
+- taxon_id: NCBITaxon:1423
+  taxon_label: Bacillus subtilis
+  reference: DOI:10.1128/JB.185.7.2346-2353.2003
+  note: The chromosome in the localization study contains ten rRNA operons. The study
+    distinguished individual loci within this set.
+- taxon_id: NCBITaxon:1219
+  taxon_label: Prochlorococcus marinus
+  reference: DOI:10.1073/pnas.1733211100
+  note: The single circular chromosome of strain SS120 contains one rRNA operon.
+- taxon_id: NCBITaxon:317655
+  taxon_label: Sphingopyxis alaskensis RB2256
+  reference: DOI:10.1128/AEM.64.11.4433-4438.1998
+  note: The isolate reported as Sphingomonas sp. RB2256 has one operon and few ribosomes
+    per cell. Its small volume gives it a high ribosome concentration.
 causal_graphs:
-- graph_id: rrn_copy_growth_rate
-  title: rRNA operon copy number sets ribosome biogenesis and growth rate
-  scope_status: NONMECHANISTIC
-  scope_notes: This genomics record is a measurement, genomic-element classification,
-    or population-level descriptor rather than one taxon-specific protein mechanism;
-    contextual protein nodes do not receive token UniProt examples.
-  description: Evidence-backed causal sketch linking rrn copy number to ribosome biogenesis
-    capacity and maximal growth rate.
+- graph_id: rrn_genomic_count_promoter_activity_and_ribosome_abundance
+  title: Why operon count and ribosome abundance can differ
+  scope_status: MECHANISTIC
+  scope_notes: The mechanistic evidence concerns transcription from existing operons.
+    It does not show that the genomic count alone determines transcription, ribosome
+    concentration or growth. Counts of one component gene are a proxy for operon number.
+    The molecular observations in Bacillus subtilis and the physiological measurements
+    in RB2256 come from separate studies. The strain 168 subunit is a sequence reference
+    for the species. The growth and efficiency relationships compare many species.
+  description: An rRNA operon supplies a template for RNA polymerase. In Bacillus
+    subtilis, the activity of two promoters tracks the available GTP pool, and only
+    some loci appear in transcription foci. In a marine bacterium with a single operon,
+    ribosome abundance changes during growth.
   nodes:
   - node_id: rrna_copy_trait
     label: rRNA operon copy number
     node_type: TRAIT
+    description: The number of ribosomal RNA (rrn) operons encoded in one copy of
+      a genome.
     grounding: traitmech:000101
-    description: Number of rrn operons encoded per genome.
-  - node_id: ribosome_biogenesis
-    label: ribosome biogenesis
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0042254
-    description: Assembly of ribosomal RNA and proteins into functional ribosomes.
-  - node_id: maximal_growth_rate
-    label: maximal growth rate
-    node_type: QUALITY
-    description: Upper bound on per-cell exponential growth rate.
+  - node_id: ribosomal_rna_operon
+    label: ribosomal RNA operon
+    node_type: GENETIC_ELEMENT
+    description: A transcription unit in chromosomal DNA that encodes ribosomal RNA.
+      A genome may contain several such units.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The ChEBI entry for ribosomal RNA describes the product. The
+      genomic measurement counts the DNA units that encode it.
+  - node_id: rrna_transcription_focus
+    label: rRNA transcription focus
+    node_type: CELLULAR_LOCALIZATION
+    description: A region of the bacterial nucleoid where RNA polymerase concentrates
+      during active ribosomal RNA synthesis.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observed focus occupies part of the nucleoid. It can contain
+      polymerases associated with several loci.
   - node_id: rrna_transcription
     label: rRNA transcription
     node_type: BIOLOGICAL_PROCESS
-    description: Synthesis of ribosomal RNA from rrn operons by RNA polymerase.
+    description: RNA polymerase transcribes a DNA template to make ribosomal RNA.
     grounding: GO:0009303
+  - node_id: ribosomal_rna
+    label: ribosomal RNA
+    node_type: RNA
+    description: The RNA component of ribosomes, produced by transcription of ribosomal
+      RNA genes.
+    grounding: CHEBI:18111
+  - node_id: initiating_gtp
+    label: GTP
+    node_type: CHEMICAL
+    description: The initiating nucleotide at the Bacillus subtilis rRNA promoters
+      examined.
+    grounding: CHEBI:15996
+  - node_id: rrna_promoter_activity
+    label: activity of ribosomal RNA promoters
+    node_type: STATE
+    description: The extent of transcription initiation at an rRNA operon promoter.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Promoter activity can change while the count of promoters stays
+      fixed. A DNA promoter term identifies a sequence.
+  - node_id: bacterial_rna_polymerase
+    label: DNA-directed RNA polymerase complex
+    node_type: GENE_OR_PROTEIN
+    description: The multisubunit RNA polymerase that transcribes bacterial genes,
+      including rRNA genes.
+    grounding: GO:0000428
+  - node_id: polymerase_beta_prime_subunit
+    label: bacterial RNA polymerase beta prime subunit
+    node_type: GENE_OR_PROTEIN
+    description: The beta prime subunit forms part of the polymerase core.
+    gene_symbols:
+    - rpoC
+    protein_examples:
+    - uniprot_id: UniProtKB:P37871
+      protein_label: DNA-directed RNA polymerase subunit beta'
+      gene_symbol: rpoC
+      taxon_id: NCBITaxon:224308
+      taxon_label: Bacillus subtilis (strain 168)
+      entry_status: REVIEWED
+      proteome_id: UP000001570
+      entry_version: 165
+      sequence_version: 4
+      retrieved_on: '2026-12-17'
+      role: The beta prime subunit joins other subunits to form the core of bacterial
+        RNA polymerase. This is the native reference for strain 168.
+      evidence:
+      - reference: DOI:10.1016/j.jbc.2026.111478
+        snippet: α2β' intermediates in B. subtilis
+        notes: The study identifies beta prime in an assembly intermediate in this
+          species. The reference entry assigns the subunit to rpoC in strain 168.
+          It does not identify the protein sequence in the microscopy study.
+    grounding: InterPro:IPR012754
+  - node_id: ribosome_count_per_cell
+    label: ribosome count per cell
+    node_type: QUALITY
+    description: The number of ribosomes within a cell at a given stage of growth.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The measurement counts ribosomes. A ribosome term describes the
+      particle itself.
+  - node_id: ribosome_concentration_per_volume
+    label: ribosome concentration per cell volume
+    node_type: QUALITY
+    description: The number of ribosomes divided by cell volume.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Normalization by volume distinguishes concentration from the
+      total number of particles in a cell.
+  - node_id: resource_response_time
+    label: time to respond to available resources
+    node_type: QUALITY
+    description: The interval before cells resume activity or form colonies following
+      a change in resource supply. The two observations use different endpoints.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A growth rate describes a rate during growth. Response time describes
+      the interval before a measured change.
+  - node_id: maximal_growth_rate
+    label: maximum reproductive rate
+    node_type: QUALITY
+    description: The highest rate of population growth reported under the conditions
+      compared.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The maximum across measurements differs from a rate measured
+      at one resource concentration.
   - node_id: growth_efficiency
-    label: growth efficiency
+    label: carbon use efficiency
     node_type: QUALITY
-    description: Carbon/substrate use efficiency of biomass production.
-  - node_id: chemotactic_motility
-    label: chemotactic motility
-    node_type: BIOLOGICAL_PROCESS
-    description: Directed cell movement in response to chemical gradients.
-  - node_id: genome_size
-    label: genome size
+    description: The fraction of consumed carbon allocated to growth in the bacterial
+      comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Carbon uptake and carbon assimilation are processes. The efficiency
+      is a ratio.
+  - node_id: rate_and_yield_of_protein_synthesis
+    label: rate and yield of protein synthesis
     node_type: QUALITY
-    description: Total genome length of an organism.
+    description: The comparative study measured how fast bacteria make protein and
+      how much protein they produce for a given input.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison considers both rate and yield. Translation denotes
+      the process whose performance was compared.
+  - node_id: streamlining_trait
+    label: genome streamlining
+    node_type: TRAIT
+    description: The comparative study found that genome streamlining covaries with
+      rrn copy number across species.
+    grounding: traitmech:000099
+  - node_id: chemotaxis_trait
+    label: chemotaxis
+    node_type: TRAIT
+    description: The ability to bias movement along a chemical gradient was one of
+      the other traits associated with rrn copy number.
+    grounding: traitmech:000086
   edges:
   - subject: rrna_copy_trait
+    predicate: associated with
+    object: ribosomal_rna_operon
+    description: The genomic count refers to the number of distinct rrn operons on
+      one copy of the genome.
+    evidence:
+    - reference: DOI:10.1128/JB.185.7.2346-2353.2003
+      snippet: 10 rRNA (rrn) operons
+      notes: Bacillus subtilis illustrates a chromosome carrying multiple copies.
+    - reference: DOI:10.1128/AEM.64.11.4433-4438.1998
+      snippet: a single copy of the rRNA operon
+      notes: The marine isolate RB2256 illustrates a lower count.
+    predicate_id: biolink:associated_with
+  - subject: ribosomal_rna_operon
+    predicate: associated with
+    object: rrna_transcription_focus
+    description: The origin-proximal rrnO locus was part of a transcription focus.
+      Two more distant operons did not show this association.
+    evidence:
+    - reference: DOI:10.1128/JB.185.7.2346-2353.2003
+      snippet: origin-proximal operon rrnO
+      notes: The study distinguished rrnO from rrnE and rrnD. It inferred the composition
+        of the larger group of operons near the origin.
+    predicate_id: biolink:associated_with
+  - subject: polymerase_beta_prime_subunit
+    predicate: part of
+    object: bacterial_rna_polymerase
+    description: The beta prime subunit joins the core enzyme during assembly.
+    evidence:
+    - reference: DOI:10.1016/j.jbc.2026.111478
+      snippet: α2, β, β', and ω
+      notes: The subunit composition of the polymerase distinguishes beta prime from
+        beta.
+    predicate_id: biolink:part_of
+  - subject: bacterial_rna_polymerase
     predicate: enables
-    object: ribosome_biogenesis
-    description: Higher rrn copy number raises rRNA transcription capacity for ribosome
-      assembly.
+    object: rrna_transcription
+    description: RNA polymerase synthesizes rRNA from the operon template.
+    evidence:
+    - reference: DOI:10.1016/j.jbc.2026.111478
+      snippet: core enzyme, responsible for transcription
+      notes: The complex carries out transcription.
+    - reference: DOI:10.1128/JB.185.7.2346-2353.2003
+      snippet: sites of rRNA synthesis
+      notes: The localization study links polymerase foci to rRNA production.
+    predicate_id: RO:0002327
+  - subject: bacterial_rna_polymerase
+    predicate: located in
+    object: rrna_transcription_focus
+    description: Some RNA polymerase molecules concentrate in nucleoid regions during
+      rapid growth.
+    evidence:
+    - reference: DOI:10.1128/JB.185.7.2346-2353.2003
+      snippet: RNA polymerase becomes concentrated
+      notes: The localization concerns the complex. It does not assign a separate
+        role in focus formation to the beta prime subunit.
+    predicate_id: biolink:located_in
+  - subject: rrna_transcription
+    predicate: associated with
+    object: ribosomal_rna_operon
+    description: The ribosomal RNA genes in an operon provide a template for transcription.
+      Initiation depends on promoter activity.
+    evidence:
+    - reference: DOI:10.1038/sj.emboj.7600423
+      snippet: transcription from B. subtilis rRNA promoters
+      notes: These promoter measurements concern existing operons. They do not establish
+        the effect of adding an operon.
+    predicate_id: biolink:associated_with
+  - subject: rrna_transcription
+    predicate: has output
+    object: ribosomal_rna
+    description: The transcript supplies ribosomal RNA.
+    evidence:
+    - reference: DOI:10.1038/sj.emboj.7600423
+      snippet: rRNA synthesis in Gram-positive bacteria
+      notes: The study investigated transcription from two promoters in Bacillus subtilis.
+    predicate_id: RO:0002234
+  - subject: rrna_transcription
+    predicate: has input
+    object: initiating_gtp
+    description: The rrnB and rrnO promoter data support GTP as the first nucleotide
+      of the transcript.
+    evidence:
+    - reference: DOI:10.1038/sj.emboj.7600423
+      snippet: rRNA promoters is GTP
+      notes: This result concerns the promoters examined in Bacillus subtilis.
+    predicate_id: RO:0002233
+  - subject: initiating_gtp
+    predicate: associated with
+    object: rrna_promoter_activity
+    description: Promoter activity tracked intracellular GTP concentration.
+    evidence:
+    - reference: DOI:10.1038/sj.emboj.7600423
+      snippet: intracellular GTP concentration
+      notes: The authors propose regulation through the available pool of initiating
+        nucleotides.
+    predicate_id: biolink:associated_with
+  - subject: rrna_promoter_activity
+    predicate: regulates
+    object: rrna_transcription
+    description: Initiation at rRNA promoters helps control the amount of rRNA produced
+      from existing templates.
+    evidence:
+    - reference: DOI:10.1038/sj.emboj.7600423
+      snippet: rrnB and rrnO rRNA promoters
+      notes: The study distinguishes changes in promoter activity from the number
+        of operons in the genome.
+    predicate_id: RO:0002211
+  - subject: rrna_copy_trait
+    predicate: associated with
+    object: ribosome_count_per_cell
+    description: A single operon in RB2256 accompanied a relatively low ribosome count
+      per cell.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.11.4433-4438.1998
+      snippet: low number of ribosomes per cell
+      notes: The number of ribosomes varied during growth despite the same genomic
+        count.
+    predicate_id: biolink:associated_with
+  - subject: ribosome_count_per_cell
+    predicate: associated with
+    object: ribosome_concentration_per_volume
+    description: RB2256 had fewer ribosomes per cell than the comparison organism
+      but a higher concentration per unit volume.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.11.4433-4438.1998
+      snippet: higher concentration of ribosomes
+      notes: The normalization changes the comparison because the cells differ in
+        size.
+    predicate_id: biolink:associated_with
+  - subject: ribosome_count_per_cell
+    predicate: associated with
+    object: resource_response_time
+    description: RB2256 responded promptly to a rise in nutrient supply even after
+      its ribosome count had fallen.
+    evidence:
+    - reference: DOI:10.1128/AEM.64.11.4433-4438.1998
+      snippet: displayed an immediate response
+      notes: The number of ribosomes per cell did not by itself explain slow growth.
+    predicate_id: biolink:associated_with
+  - subject: rrna_copy_trait
+    predicate: associated with
+    object: resource_response_time
+    description: In soil bacteria, isolates that formed colonies sooner tended to
+      have more copies of a ribosomal RNA gene.
     evidence:
     - reference: DOI:10.1128/AEM.66.4.1328-1333.2000
-      notes: Klappenbach et al. tie rrn copy number to copiotrophic strategies with
-        fast ribosome assembly.
-    predicate_id: RO:0002327
+      snippet: rate at which phylogenetically diverse bacteria respond
+      notes: This is a group comparison. An early metabolic response in RB2256 and
+        the appearance of colonies are distinct endpoints.
+    predicate_id: biolink:associated_with
   - subject: rrna_copy_trait
     predicate: associated with
     object: maximal_growth_rate
-    description: rrn copy number correlates with maximal growth rate across bacteria.
+    description: Bacteria with more rrn operons tended to have higher maximum reproductive
+      rates.
     evidence:
     - reference: DOI:10.1038/nmicrobiol.2016.160
-      notes: Roller et al. link rrn copy number to bacterial growth rate and growth
-        efficiency.
+      snippet: maximum reproductive rate
+      notes: The reported scaling describes variation across bacteria.
     predicate_id: biolink:associated_with
   - subject: rrna_copy_trait
-    predicate: increases capacity for
-    object: rrna_transcription
-    description: Multiple rrn operons increase capacity to raise rRNA transcription
-      and ribosome synthesis rapidly.
-    evidence:
-    - reference: DOI:10.1128/AEM.66.4.1328-1333.2000
-      notes: rrn transcription can account for up to ~70% of cellular transcription
-        during rapid growth; multiple operons increase ability to raise ribosome synthesis
-        rapidly.
-  - subject: rrna_copy_trait
-    predicate: decreases
+    predicate: associated with
     object: growth_efficiency
-    description: Higher rrn copy number is associated with lower growth (carbon use)
-      efficiency.
+    description: The same study found lower carbon use efficiency at higher copy numbers.
     evidence:
     - reference: DOI:10.1038/nmicrobiol.2016.160
-      notes: 'Roller et al.: growth efficiency is inversely related to maximal growth
-        rate and rrn copy number.'
-    predicate_id: RO:0002212
+      snippet: efficiency of carbon use
+      notes: The association does not imply that each extra operon consumes a fixed
+        share of cellular carbon.
+    predicate_id: biolink:associated_with
+  - subject: maximal_growth_rate
+    predicate: associated with
+    object: rate_and_yield_of_protein_synthesis
+    description: The authors propose that differences in protein production help explain
+      the growth comparison.
+    evidence:
+    - reference: DOI:10.1038/nmicrobiol.2016.160
+      snippet: yield of protein synthesis
+      notes: The correspondence between measurements suggests an explanation for the
+        observed trade-off.
+    predicate_id: biolink:associated_with
   - subject: rrna_copy_trait
-    predicate: positively associated with
-    object: chemotactic_motility
-    description: Higher rrn copy number is associated with greater probability of
-      chemotactic motility across genomes.
+    predicate: associated with
+    object: chemotaxis_trait
+    description: Chemotaxis was among the traits that covaried with copy number across
+      bacterial species.
     evidence:
     - reference: DOI:10.1038/nmicrobiol.2016.160
-      notes: Chemotactic motility shows a positive relationship with log2-rrn (up
-        to +41.25% non-phylogenetic, +10.60% phylogenetic) across 1,167 genomes.
+      snippet: including chemotaxis
+      notes: The comparative result does not establish direct control of motility
+        by rRNA genes.
+    predicate_id: biolink:associated_with
   - subject: rrna_copy_trait
-    predicate: positively correlates with
-    object: genome_size
-    description: rrn copy number positively correlates with genome size across bacteria.
+    predicate: associated with
+    object: streamlining_trait
+    description: Genome streamlining also covaried with operon count across species.
     evidence:
     - reference: DOI:10.1038/nmicrobiol.2016.160
-      notes: Genome size and rrn copy number show a positive logarithmic relationship;
-        ~+0.66 Mbp phylogenetically for 15 vs 1 rrn.
+      snippet: genome streamlining
+      notes: The analysis compared more than a thousand species.
+    - reference: DOI:10.1073/pnas.1733211100
+      snippet: 1,884 predicted protein-coding genes
+      notes: The small SS120 genome provides an example with one rrn operon.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-06-05T00:00:00Z'
   curator: claude
@@ -175,4 +444,13 @@ curation_history:
   changes: 'Backfilled provenance (review issue 517) for the codex protein-taxon review
     tranche of 2026-08-24/25, which shipped without a per-record event. In this record
     the tranche: set graph scope rrn_copy_growth_rate=NONMECHANISTIC with scope_notes.'
+  llm_assisted: true
+- timestamp: '2026-12-18T20:21:01Z'
+  curator: codex
+  action: DISTINGUISH_RRNA_OPERON_COUNTS_FROM_TRANSCRIPTION_AND_RIBOSOME_CONTENT
+  changes: Separate complete operon counts from estimates based on one ribosomal gene.
+    Use the Bacillus subtilis studies to distinguish the polymerase complex, its beta
+    prime subunit and the contribution of distinct loci to transcription foci. Compare
+    counts per cell and concentrations per volume in RB2256. Preserve ecological comparisons
+    as associations.
   llm_assisted: true
