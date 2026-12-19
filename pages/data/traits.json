@@ -66454,8 +66454,8 @@
   {
     "identifier": "traitmech:000096",
     "label": "codon usage bias",
-    "definition": "A genome-sequence property describing non-uniform usage of synonymous codons across a genome, shaped by mutational bias and translational selection and correlated with gene expression level.",
-    "definition_source": "DOI:10.1038/nrg2899",
+    "definition": "Unequal use of alternative codons for the same amino acid in a gene, a set of genes or a genome.",
+    "definition_source": "DOI:10.1146/annurev.genet.42.110807.091442",
     "trait_category": "GENOMICS",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -66471,150 +66471,174 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1038/nrg2899",
-        "notes": "Plotkin & Kudla review the causes and consequences of synonymous codon bias."
+        "reference": "DOI:10.1146/annurev.genet.42.110807.091442",
+        "snippet": "synonymous codons are used with different frequencies",
+        "notes": "The definition compares codons encoding the same amino acid."
       },
       {
-        "reference": "DOI:10.1146/annurev.genet.42.110807.091442",
-        "notes": "Hershberg & Petrov review selection on codon bias across genomes."
+        "reference": "DOI:10.1038/nrg2899",
+        "snippet": "natural synonymous variation",
+        "notes": "The review places codon bias in the context of natural sequence variation."
+      },
+      {
+        "reference": "DOI:10.1093/nar/15.19.8023",
+        "snippet": "56 Bacillus subtilis genes",
+        "notes": "The comparison concerned a sample of genes from B. subtilis."
+      },
+      {
+        "reference": "DOI:10.1093/oxfordjournals.molbev.a025646",
+        "snippet": "independent of either expression level, gene length",
+        "notes": "The authors also found variation independent of amino acid composition and chromosome location."
+      },
+      {
+        "reference": "DOI:10.1093/nar/gki242",
+        "snippet": "For 24 species (i.e. 30% of the total)",
+        "notes": "In 24 of 80 genomes the test did not detect significant evidence for the form of selection studied. A nonsignificant result can coexist with unequal use of synonyms."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:562",
         "taxon_label": "Escherichia coli",
-        "note": "Reference organism for codon usage bias (translational selection on synonymous codons in highly expressed genes).",
-        "reference": "PMID:6175758"
+        "reference": "DOI:10.1093/oxfordjournals.molbev.a025646",
+        "note": "Among genes thought to have similar expression, synonymous codon bias correlated with gene length. Some variation remained unexplained."
+      },
+      {
+        "taxon_id": "NCBITaxon:1423",
+        "taxon_label": "Bacillus subtilis",
+        "reference": "DOI:10.1093/nar/15.19.8023",
+        "note": "A comparison of 56 genes found different degrees of synonymous codon bias within the species."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "codon_bias_translation_efficiency",
-        "title": "Codon usage bias shapes translation efficiency and gene expression",
+        "graph_id": "synonymous_codon_frequencies_in_bacterial_genes",
+        "title": "Synonymous codon frequencies within and across bacterial genomes",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This genomics record is a measurement, genomic-element classification, or population-level descriptor rather than one taxon-specific protein mechanism; contextual protein nodes do not receive token UniProt examples.",
-        "description": "Evidence-backed causal sketch linking biased synonymous-codon usage to translation rates and gene expression level.",
+        "scope_notes": "The graph describes frequencies in naturally occurring genes. The evidence for selection differs across bacterial species. A frequency difference by itself establishes neither its evolutionary cause nor its effect on translation.",
+        "description": "The relative frequencies of synonymous codons vary among genes and among species. In bacterial comparisons, expression level and gene length account for only part of the observed variation.",
         "nodes": [
           {
             "node_id": "codon_bias_trait",
             "label": "codon usage bias",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000096",
-            "description": "Non-uniform use of synonymous codons across a genome."
+            "description": "Unequal use of alternative codons for the same amino acid in a gene, a set of genes or a genome.",
+            "grounding": "traitmech:000096"
           },
           {
-            "node_id": "translation",
-            "label": "translation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0006412",
-            "description": "Ribosome-mediated decoding of mRNA into protein."
+            "node_id": "synonymous_codon_proportion",
+            "label": "ratio",
+            "node_type": "QUALITY",
+            "description": "The proportion of occurrences of an amino acid represented by a particular synonymous codon in the genes under study.",
+            "grounding": "PATO:0001470"
           },
           {
-            "node_id": "gene_expression_level",
+            "node_id": "codon_usage_variability",
+            "label": "variability",
+            "node_type": "QUALITY",
+            "description": "Variation in the relative use of synonymous codons between genes or between species.",
+            "grounding": "PATO:0001303"
+          },
+          {
+            "node_id": "codon_sample_expression_level",
             "label": "gene expression level",
             "node_type": "QUALITY",
-            "description": "Steady-state protein output per gene."
+            "description": "The expression level assigned to the genes compared in the Bacillus subtilis study.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a magnitude assigned to genes in the comparison. The process of gene expression would denote a different entity."
           },
           {
-            "node_id": "trna_abundance",
-            "label": "tRNA abundance",
+            "node_id": "codon_sample_gene_length",
+            "label": "gene length in nucleotides",
             "node_type": "QUALITY",
-            "description": "Cellular pool / gene copy number of tRNAs available for decoding codons."
+            "description": "The length of the coding region compared across Escherichia coli genes.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This sequence count is distinct from the physical size of a cell and from the amount of a gene product."
           },
           {
-            "node_id": "mrna_5prime_secondary_structure",
-            "label": "5' mRNA secondary structure",
+            "node_id": "inferred_synonymous_selection",
+            "label": "evidence for selection on synonymous codons",
             "node_type": "QUALITY",
-            "description": "Strength of RNA folding near the translation start site."
-          },
-          {
-            "node_id": "translation_initiation",
-            "label": "translation initiation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Ribosome assembly and start-codon recognition that begins protein synthesis.",
-            "grounding": "GO:0006413"
+            "description": "The component of bias attributed to selection in a comparative population genetic model.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The estimate is specific to the model and the sampling distribution. It does not represent the molecular process of translation."
           }
         ],
         "edges": [
           {
-            "subject": "codon_bias_trait",
-            "predicate": "regulates",
-            "object": "translation",
-            "description": "Biased codon usage tunes elongation rate via tRNA availability.",
+            "subject": "synonymous_codon_proportion",
+            "predicate": "defines",
+            "object": "codon_bias_trait",
+            "description": "Differences between the proportions of alternative codons for one amino acid define synonymous codon bias.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrg2899",
-                "notes": "Plotkin & Kudla review how synonymous codon bias modulates translation."
+                "reference": "DOI:10.1146/annurev.genet.42.110807.091442",
+                "snippet": "different frequencies, a phenomenon known as codon bias",
+                "notes": "The denominator concerns synonymous alternatives. Differences in amino acid abundance are a separate issue."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "METPO:2007500"
           },
           {
             "subject": "codon_bias_trait",
             "predicate": "associated with",
-            "object": "gene_expression_level",
-            "description": "Codon bias is strongest in highly expressed genes.",
+            "object": "codon_usage_variability",
+            "description": "The relative use of synonyms varies between species and between genes in a genome.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev.genet.42.110807.091442",
-                "notes": "Hershberg & Petrov review translational selection on codon bias correlating with expression level."
+                "reference": "DOI:10.1093/nar/gki242",
+                "snippet": "varies among species, and often also among genes from a single genome",
+                "notes": "The article distinguishes variation within a species from variation between species."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "gene_expression_level",
-            "predicate": "strengthens selection for",
-            "object": "codon_bias_trait",
-            "description": "Selection on synonymous codons scales with protein production; highly expressed genes show stronger codon preferences.",
+            "subject": "codon_bias_trait",
+            "predicate": "associated with",
+            "object": "codon_sample_expression_level",
+            "description": "In the B. subtilis sample, lower expression tended to accompany weaker bias.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev.genet.42.110807.091442",
-                "notes": "Hershberg & Petrov: codon bias correlates most strongly with gene expression level."
+                "reference": "DOI:10.1093/nar/15.19.8023",
+                "snippet": "codon bias across genes seems to correspond to decreasing expression level",
+                "notes": "The study describes a trend among the genes examined."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "codon_bias_trait",
+            "predicate": "associated with",
+            "object": "codon_sample_gene_length",
+            "description": "The E. coli comparison found a positive association with gene length in a set of genes thought to have similar expression.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1093/oxfordjournals.molbev.a025646",
+                "snippet": "positively correlated to gene length in Escherichia coli genes",
+                "notes": "The comparison inferred similar expression from the roles of the gene products."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "codon_bias_trait",
+            "predicate": "associated with",
+            "object": "inferred_synonymous_selection",
+            "description": "The extent of bias attributed to selection varied across the 80 bacterial genomes. Mutation and drift also affect the frequencies.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1093/nar/gki242",
+                "snippet": "vary substantially among species",
+                "notes": "The authors report a comparison of the selected component of bias."
               },
               {
-                "reference": "DOI:10.32942/x2802v",
-                "notes": "Cope et al.: codon-specific selection scales with per-gene protein production rate (ROC-SEMPPR)."
-              }
-            ]
-          },
-          {
-            "subject": "trna_abundance",
-            "predicate": "influences",
-            "object": "codon_bias_trait",
-            "description": "Synonymous codons decoded by more abundant tRNAs tend to be more adapted and often preferred.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrg2899",
-                "notes": "Plotkin & Kudla define tAI from relative tRNA gene copy numbers; the more abundant the decoding tRNA, the more adapted the codon."
-              }
-            ]
-          },
-          {
-            "subject": "mrna_5prime_secondary_structure",
-            "predicate": "inhibits",
-            "object": "translation_initiation",
-            "description": "Start-region RNA folding can limit ribosome access and dominate expression effects of synonymous codons.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrg2899",
-                "notes": "Plotkin & Kudla: 5' structure generally disadvantageous; GFP expression in E. coli strongly inhibited when 5' folding energy below ~-10 kcal/mol (RBS/SD/start-codon occlusion)."
+                "reference": "DOI:10.1146/annurev.genet.42.110807.091442",
+                "snippet": "selection, mutation, and genetic drift",
+                "notes": "The review describes three evolutionary influences on the observed distribution."
               }
             ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "translation_initiation",
-            "predicate": "part of",
-            "object": "translation",
-            "description": "Initiation is the first stage of translation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrg2899",
-                "notes": "Plotkin & Kudla discuss translation initiation as a major mechanism linking 5' sequence features to expression."
-              }
-            ],
-            "predicate_id": "biolink:part_of"
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -66660,6 +66684,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope codon_bias_translation_efficiency=NONMECHANISTIC with scope_notes.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T11:07:55Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_OBSERVED_CODON_USAGE_FROM_SELECTION",
+        "changes": "Define codon bias by unequal frequencies. Cite primary comparisons for the two bacterial examples and replace the proposed universal path to translation with the associations measured in those studies.",
         "llm_assisted": true
       }
     ]
@@ -94169,8 +94200,8 @@
   {
     "identifier": "traitmech:000097",
     "label": "GC skew",
-    "definition": "A genome-sequence property describing strand asymmetry in guanine versus cytosine content between the leading and lagging replication strands, commonly used to locate the replication origin and terminus.",
-    "definition_source": "DOI:10.1093/oxfordjournals.molbev.a025626",
+    "definition": "The relative excess of guanine over cytosine on one DNA strand in a defined region, expressed as the difference in their counts divided by their sum.",
+    "definition_source": "DOI:10.1038/s41597-022-01179-8",
     "trait_category": "GENOMICS",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -94186,12 +94217,29 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/oxfordjournals.molbev.a025626",
-        "notes": "Lobry first described asymmetric substitution patterns between the two DNA strands of bacteria, the basis of GC skew that marks replication boundaries."
+        "reference": "DOI:10.1038/s41597-022-01179-8",
+        "snippet": "GC skew is computed as (G\u2212C)/(G + C)",
+        "notes": "The counts refer to guanine and cytosine on one strand in the same window. A negative value means cytosine is more abundant."
       },
       {
-        "reference": "DOI:10.1016/S0378-1119(99)00297-8",
-        "notes": "Frank & Lobry review the mutational and selective mechanisms underlying strand compositional asymmetry."
+        "reference": "DOI:10.1093/oxfordjournals.molbev.a025626",
+        "snippet": "departure from intrastrand equifrequency",
+        "notes": "Lobry compared base frequencies in three prokaryotic genomes. The GC comparison concerns unequal frequencies on the same strand."
+      },
+      {
+        "reference": "DOI:10.1016/s0378-1119(99)00297-8",
+        "snippet": "local and systematic deviations",
+        "notes": "Whole-genome parity can obscure local differences. Strand compositional asymmetry also includes differences between A and T."
+      },
+      {
+        "reference": "DOI:10.1002/jobm.201200252",
+        "snippet": "one with strong GC skew and the other with weak GC skew",
+        "notes": "Five within-genus comparisons illustrate variation in magnitude. The pairs were chosen for that contrast."
+      },
+      {
+        "reference": "DOI:10.1016/j.jtbi.2008.04.004",
+        "snippet": "model based on mutation bias alone does not predict any positive correlation",
+        "notes": "The authors found a positive correlation between strands in their comparison of coding sequences across 339 prokaryotic genomes. The simpler model missed that feature."
       }
     ],
     "canonical_examples": [
@@ -94204,173 +94252,168 @@
     ],
     "causal_graphs": [
       {
-        "graph_id": "gc_skew_replication_strand_asymmetry",
-        "title": "GC skew arises from replication-strand mutational asymmetry",
+        "graph_id": "bacterial_gc_skew_and_replication_boundaries",
+        "title": "GC skew across bacterial chromosome regions",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This genomics record is a measurement, genomic-element classification, or population-level descriptor rather than one taxon-specific protein mechanism; contextual protein nodes do not receive token UniProt examples.",
-        "description": "Evidence-backed causal sketch linking DNA replication to leading-versus-lagging strand compositional asymmetry that marks the replication origin and terminus.",
+        "scope_notes": "GC skew is a sequence statistic. The comparisons concern particular bacterial genomes, regions and classes of sites. Neither the sign of the skew nor a change of sign identifies a unique biochemical cause.",
+        "description": "GC skew can change sign near a replication boundary. Its value also depends on which sites are compared. Similar strand compositions can accompany different substitution patterns.",
         "nodes": [
           {
             "node_id": "gc_skew_trait",
             "label": "GC skew",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000097",
-            "description": "Strand asymmetry in guanine versus cytosine content along the replichores."
+            "description": "The relative excess of guanine over cytosine on one DNA strand in a defined region, expressed as the difference in their counts divided by their sum.",
+            "grounding": "traitmech:000097"
+          },
+          {
+            "node_id": "local_gc_count_ratio",
+            "label": "ratio",
+            "node_type": "QUALITY",
+            "description": "The difference between G and C counts on a single strand divided by their sum in the same region. The ratio requires at least one G or C.",
+            "grounding": "PATO:0001470"
+          },
+          {
+            "node_id": "local_strand_base_composition",
+            "label": "composition",
+            "node_type": "QUALITY",
+            "description": "The local base composition of one DNA strand, including the relative abundance of G and C.",
+            "grounding": "PATO:0000025"
           },
           {
             "node_id": "dna_replication",
             "label": "DNA replication",
             "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0006260",
-            "description": "Semiconservative duplication of the chromosome."
+            "description": "Chromosome replication gives the local direction used to compare strand composition.",
+            "grounding": "GO:0006260"
           },
           {
-            "node_id": "replication_boundary",
-            "label": "replication origin / terminus",
+            "node_id": "gc_skew_replication_boundary",
+            "label": "replication boundary",
             "node_type": "QUALITY",
-            "description": "Genomic position where leading/lagging strand identity switches."
+            "description": "A chromosomal position at the origin or terminus of replication.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The GO terms for initiation and termination refer to processes. The observation concerns their positions on the chromosome."
           },
           {
-            "node_id": "lagging_strand_ssdna",
-            "label": "lagging-strand single-stranded DNA exposure",
-            "node_type": "STATE",
-            "description": "Transient ssDNA exposure of the lagging strand during replication."
-          },
-          {
-            "node_id": "cytosine_deamination",
-            "label": "cytosine deamination at replication forks",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cytosine-to-thymine conversion favored on transiently single-stranded DNA at forks."
-          },
-          {
-            "node_id": "gene_strand_bias",
-            "label": "leading-strand gene density / gene strand bias",
+            "node_id": "gc_skew_site_class",
+            "label": "site class used for the comparison",
             "node_type": "QUALITY",
-            "description": "Biased distribution of genes toward the leading strand of replichores."
+            "description": "The set of positions counted, such as third codon positions or all genomic sites.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The comparison is between two sets of positions in a sequence. Neither the molecular process of translation nor a rate per unit time identifies that choice."
           },
           {
-            "node_id": "translational_selection",
-            "label": "translational selection and genetic code constraints",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Codon usage and genetic-code constraints shaping asymmetric base composition."
-          },
-          {
-            "node_id": "third_codon_mutational_bias",
-            "label": "third-codon-position mutational bias",
+            "node_id": "strand_substitution_asymmetry",
+            "label": "asymmetry of nucleotide substitutions",
             "node_type": "QUALITY",
-            "description": "Mutational bias detectable at the degenerate third codon position."
-          },
-          {
-            "node_id": "strand_specific_repair",
-            "label": "strand-specific DNA repair",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "MutSL-dependent mismatch repair and transcription-coupled NER acting asymmetrically on strands."
+            "description": "A difference between the substitution patterns inferred for the two strands.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Substitution patterns summarize a comparison. Assigning a specific deamination or repair process would assume the explanation at issue."
           }
         ],
         "edges": [
           {
-            "subject": "dna_replication",
-            "predicate": "causes",
+            "subject": "local_gc_count_ratio",
+            "predicate": "defines",
             "object": "gc_skew_trait",
-            "description": "Asymmetric mutation between leading and lagging strands during replication produces strand-specific G/C bias.",
+            "description": "The signed ratio compares G with C within the region. Their combined fraction of all bases measures GC content.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/oxfordjournals.molbev.a025626",
-                "notes": "Lobry first described replication-linked asymmetric substitution patterns between the two DNA strands."
+                "reference": "DOI:10.1038/s41597-022-01179-8",
+                "snippet": "number of guanines and C the number of cytosines",
+                "notes": "Both counts come from the same window."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "METPO:2007500"
           },
           {
             "subject": "gc_skew_trait",
             "predicate": "associated with",
-            "object": "replication_boundary",
-            "description": "GC skew inversions mark the replication origin and terminus.",
+            "object": "local_strand_base_composition",
+            "description": "Within-strand differences between G and C vary among chromosomal regions.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/S0378-1119(99)00297-8",
-                "notes": "Frank & Lobry review strand-asymmetry signatures used to locate replication boundaries."
+                "reference": "DOI:10.1093/oxfordjournals.molbev.a025626",
+                "snippet": "between C and G",
+                "notes": "The study describes distinct regions of base composition."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "lagging_strand_ssdna",
-            "predicate": "increases",
-            "object": "cytosine_deamination",
-            "description": "Single-stranded exposure of the lagging strand increases cytosine deamination.",
+            "subject": "dna_replication",
+            "predicate": "associated with",
+            "object": "local_strand_base_composition",
+            "description": "On the E. coli K-12 chromosome, guanine distribution follows the local direction of replication.",
             "evidence": [
               {
-                "reference": "DOI:10.1101/2023.11.15.567178",
-                "notes": "Lagging strand exposed as ssDNA, increasing cytosine-to-thymine mutations and thus contributing to GC skew."
+                "reference": "DOI:10.1126/science.277.5331.1453",
+                "snippet": "local direction of replication; guanines",
+                "notes": "Blattner and colleagues describe how guanines are distributed along the chromosome."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "cytosine_deamination",
-            "predicate": "contributes to",
-            "object": "gc_skew_trait",
-            "description": "Cytosine deamination at the replication fork generates strand-specific G/C bias.",
+            "subject": "local_strand_base_composition",
+            "predicate": "associated with",
+            "object": "gc_skew_replication_boundary",
+            "description": "The regions of distinct composition in the three-genome comparison met at the origin and terminus.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2026.1727296",
-                "notes": "Cytosine deamination at the replication fork is explicitly implicated in generating GC skew."
+                "reference": "DOI:10.1093/oxfordjournals.molbev.a025626",
+                "snippet": "coincide with the origin and terminus of chromosome replication",
+                "notes": "The authors located boundaries in base composition at the two replication landmarks."
               }
             ],
-            "predicate_id": "RO:0002326"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "gene_strand_bias",
-            "predicate": "contributes to",
-            "object": "gc_skew_trait",
-            "description": "Biased gene density on leading versus lagging strands contributes to skew.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1101/2023.11.15.567178",
-                "notes": "Biased gene density on leading vs lagging strands is highlighted as a major contributor to skew."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "translational_selection",
-            "predicate": "contributes to",
-            "object": "gc_skew_trait",
-            "description": "Translational selection and genetic-code constraints shape asymmetric G/C distributions.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2026.1727296",
-                "notes": "Translational selection and the nature of the genetic code are universal determinants of asymmetric G/C distributions."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "third_codon_mutational_bias",
-            "predicate": "contributes to",
-            "object": "gc_skew_trait",
-            "description": "Mutational bias at the degenerate third codon position contributes to strand compositional asymmetry.",
+            "subject": "gc_skew_trait",
+            "predicate": "associated with",
+            "object": "gc_skew_replication_boundary",
+            "description": "GC and AT skew at third codon positions changed sign at the origin in eight of the nine bacteria examined.",
             "evidence": [
               {
                 "reference": "DOI:10.1007/pl00006428",
-                "notes": "Third-position skews probably reflect mutational biases, separating mutational from protein-coding constraints."
+                "snippet": "change sign at the origin of replication",
+                "notes": "The count concerns the bacterial subset of the comparison."
               }
             ],
-            "predicate_id": "RO:0002326"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "strand_specific_repair",
-            "predicate": "contributes to",
-            "object": "gc_skew_trait",
-            "description": "Strand-specific MMR and transcription-coupled NER contribute to strand compositional asymmetry.",
+            "subject": "gc_skew_trait",
+            "predicate": "associated with",
+            "object": "gc_skew_site_class",
+            "description": "In some of the genomes, the sign of skew across all bases differed from the sign at third codon positions.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2026.1727296",
-                "notes": "Strand-specific DNA repair pathways (MutSL-dependent MMR, transcription-coupled NER) contribute to asymmetry."
+                "reference": "DOI:10.1007/pl00006428",
+                "snippet": "opposite to that for codon position 3",
+                "notes": "The authors compare positions within the same species."
               }
             ],
-            "predicate_id": "RO:0002326"
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "strand_substitution_asymmetry",
+            "predicate": "associated with",
+            "object": "gc_skew_trait",
+            "description": "All seven taxa in the substitution study had more G than C on the leading strand, but the inferred substitution asymmetries varied.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1101/gr.5525106",
+                "snippet": "overrepresentation of G relative to C on the leading strand",
+                "notes": "The comparison used selected nearly neutral sites."
+              },
+              {
+                "reference": "DOI:10.1101/gr.5525106",
+                "snippet": "none were universally biased in all taxa",
+                "notes": "No single type of substitution showed significant asymmetry in every taxon."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -94416,6 +94459,13 @@
         "curator": "codex",
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Escherichia coli (NCBITaxon:562; PMID:9278503). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T11:07:57Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_GC_SKEW_FROM_REPLICATION_LANDMARKS",
+        "changes": "Define local GC skew with its numerator and denominator. Relate the distribution of G and C to the observed chromosome regions, specify the sites in each comparison and document the limits of explanations based on a single type of mutation.",
         "llm_assisted": true
       }
     ]
@@ -109032,8 +109082,8 @@
   {
     "identifier": "traitmech:000102",
     "label": "pangenome openness",
-    "definition": "A genomics trait describing the structure of a species' pangenome \u2014 the balance of core versus accessory genes and whether the pangenome is open (continually acquiring new genes across genomes) or closed.",
-    "definition_source": "DOI:10.1073/pnas.0506758102",
+    "definition": "The extent to which the number of distinct genes or gene families observed in a taxon continues to increase as additional genomes of that taxon are sampled.",
+    "definition_source": "DOI:10.1093/bioadv/vbag069",
     "trait_category": "GENOMICS",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -109049,211 +109099,205 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1073/pnas.0506758102",
-        "notes": "Tettelin et al. introduced the microbial pan-genome concept, distinguishing core and dispensable genes and open versus closed pangenomes."
+        "reference": "DOI:10.1093/bioadv/vbag069",
+        "snippet": "total gene repertoire changes as more genomes are sampled",
+        "notes": "Openness concerns the growth of a repertoire as the sample expands."
       },
       {
-        "reference": "DOI:10.1038/nmicrobiol.2017.40",
-        "notes": "McInerney, McNally & O'Connell review why prokaryotes have pangenomes and what drives their openness."
+        "reference": "DOI:10.1073/pnas.0506758102",
+        "snippet": "Mathematical extrapolation of the data",
+        "notes": "The original forecast of continued discovery went beyond the genomes observed."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2018.01499",
+        "snippet": "5,792 genes (2,389 core and 3,403 accessory genes)",
+        "notes": "The eight-strain comparison reports a total as well as the number added per genome."
+      },
+      {
+        "reference": "DOI:10.3390/microorganisms12050986",
+        "snippet": "ranging from 0.090 to 0.253",
+        "notes": "In the Bacillus subtilis group, the fitted exponents differed even among species the authors assigned to the same open category."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:562",
-        "taxon_label": "Escherichia coli",
-        "note": "Textbook open pan-genome: enormous accessory-genome diversity across strains relative to the core genome.",
-        "reference": "PMID:20623278"
+        "taxon_id": "NCBITaxon:146919",
+        "taxon_label": "Salinibacter ruber",
+        "reference": "DOI:10.3389/fmicb.2018.01499",
+        "note": "Across eight strains the authors counted 5,792 genes in the pangenome. Each additional genome contributed about 300 genes that were new to the comparison."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "pangenome_openness_hgt",
-        "title": "Horizontal gene transfer drives open pangenomes",
+        "graph_id": "gene_discovery_across_sampled_bacterial_genomes",
+        "title": "Newly observed genes as more genomes enter a comparison",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This genomics record is a measurement, genomic-element classification, or population-level descriptor rather than one taxon-specific protein mechanism; contextual protein nodes do not receive token UniProt examples.",
-        "description": "Evidence-backed causal sketch linking HGT and ecological breadth to open versus closed pangenome structure.",
+        "scope_notes": "Openness describes the accumulation of distinct genes across genomes. A count of accessory genes at a single sample size is insufficient. Finding a gene for the first time in a comparison does not establish when or how it entered a lineage.",
+        "description": "The accumulation curve for Salinibacter ruber continued to rise across the genomes examined. Its shape describes gene discovery in a sample. Which genomes enter the sample and how genes are counted affect the estimate.",
         "nodes": [
           {
             "node_id": "pangenome_openness_trait",
             "label": "pangenome openness",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000102",
-            "description": "Open versus closed structure of a species' pangenome."
+            "description": "The extent to which the number of distinct genes or gene families observed in a taxon continues to increase as additional genomes of that taxon are sampled.",
+            "grounding": "traitmech:000102"
           },
           {
-            "node_id": "horizontal_gene_transfer",
-            "label": "horizontal gene transfer",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Acquisition of genes between lineages outside vertical descent.",
-            "grounding": "GO:0009292"
-          },
-          {
-            "node_id": "accessory_gene_pool",
-            "label": "accessory gene pool",
+            "node_id": "pangenome_gene_cluster_count",
+            "label": "number of distinct gene clusters",
             "node_type": "QUALITY",
-            "description": "Strain-variable genes outside the species core."
+            "description": "The count of different clusters in the union of genes observed in a sample.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This count depends on the sample and the grouping rule. Neither an individual gene nor a genome denotes the count."
           },
           {
-            "node_id": "plasmid",
-            "label": "plasmid",
-            "node_type": "GENETIC_ELEMENT",
-            "description": "Mobile genetic element acting as a vehicle for accessory genes."
-          },
-          {
-            "node_id": "prophage",
-            "label": "prophage",
-            "node_type": "GENETIC_ELEMENT",
-            "description": "Integrated bacteriophage genome contributing to gene flux."
-          },
-          {
-            "node_id": "gene_gain_loss_dynamics",
-            "label": "gene gain and loss dynamics",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Ongoing acquisition and loss of genes across sampled lineages."
-          },
-          {
-            "node_id": "core_gene_fraction",
-            "label": "core gene fraction",
+            "node_id": "pangenome_accumulation_curve",
+            "label": "gene accumulation curve",
             "node_type": "QUALITY",
-            "description": "Proportion of genes conserved across all genomes in the species."
+            "description": "The cumulative number of distinct gene families as a function of the number of genomes examined.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The curve represents a series of counts across sample sizes. A single count or a temporal growth rate would lose that distinction."
           },
           {
-            "node_id": "rare_gene_fraction",
-            "label": "rare gene fraction",
+            "node_id": "previously_unseen_genes_per_genome",
+            "label": "newly observed genes per additional genome",
             "node_type": "QUALITY",
-            "description": "Proportion of genes present in only a few genomes."
+            "description": "The increase in the number of distinct genes as a genome enters a comparison in the Salinibacter study.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This increment is measured across sampled genomes. It has no time unit and is distinct from a fraction of gene content."
           },
           {
-            "node_id": "sampling_bias",
-            "label": "sampling bias",
-            "node_type": "EXPERIMENTAL_FACTOR",
-            "description": "Bias in which genomes are sampled, distorting openness estimates."
-          },
-          {
-            "node_id": "annotation_error",
-            "label": "annotation error",
-            "node_type": "EXPERIMENTAL_FACTOR",
-            "description": "Misannotation of genes that distorts presence/absence calls."
-          },
-          {
-            "node_id": "apparent_pangenome_openness",
-            "label": "apparent pangenome openness",
+            "node_id": "pangenome_sample_composition",
+            "label": "composition",
             "node_type": "QUALITY",
-            "description": "Estimated openness that may reflect artifacts rather than true HGT dynamics."
+            "description": "The representation of different lineages in the sample of genomes.",
+            "grounding": "PATO:0000025"
+          },
+          {
+            "node_id": "gene_annotation_and_clustering_errors",
+            "label": "errors in gene calls or family assignment",
+            "node_type": "QUALITY",
+            "description": "Spurious calls or assignments can introduce apparent gene families.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "These are possible errors in a comparison. They are distinct from sequence changes in a cell."
+          },
+          {
+            "node_id": "pangenome_openness_estimate",
+            "label": "estimated exponent of the accumulation curve",
+            "node_type": "QUALITY",
+            "description": "A power law fit summarizes how the pangenome count depends on the number of genomes.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The exponent depends on the fitted model and sample. It is distinct from a biological rate or a measured ratio of gene counts."
           }
         ],
         "edges": [
           {
-            "subject": "horizontal_gene_transfer",
-            "predicate": "causes",
-            "object": "pangenome_openness_trait",
-            "description": "HGT continually adds new accessory genes, keeping the pangenome open.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1073/pnas.0506758102",
-                "notes": "Tettelin et al. introduce the pan-genome concept distinguishing open vs closed pangenomes."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "pangenome_openness_trait",
+            "subject": "gene_annotation_and_clustering_errors",
             "predicate": "associated with",
-            "object": "accessory_gene_pool",
-            "description": "Open pangenomes accumulate large accessory gene pools across strains.",
+            "object": "pangenome_gene_cluster_count",
+            "description": "Errors in gene calls or clustering can inflate the apparent number of distinct clusters.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nmicrobiol.2017.40",
-                "notes": "McInerney et al. review the ecological and population drivers of pangenome openness."
+                "reference": "DOI:10.1101/gr.277340.122",
+                "snippet": "substantial numbers of erroneous gene clusters",
+                "notes": "The authors discuss both annotation and grouping errors."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "plasmid",
-            "predicate": "enables",
-            "object": "horizontal_gene_transfer",
-            "description": "Plasmids are mobile vehicles for accessory genes, increasing opportunity for gene acquisition.",
+            "subject": "pangenome_gene_cluster_count",
+            "predicate": "part of",
+            "object": "pangenome_accumulation_curve",
+            "description": "The ordinate of each point on the curve counts distinct gene clusters at that sample size.",
             "evidence": [
               {
-                "reference": "DOI:10.1099/mgen.0.001021",
-                "notes": "Gene gain and loss mediated by mobile genetic elements including plasmids."
+                "reference": "DOI:10.1101/gr.277340.122",
+                "snippet": "unique gene clusters identified is plotted against the number of genomes",
+                "notes": "The authors specify both axes."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "biolink:part_of"
           },
           {
-            "subject": "prophage",
-            "predicate": "promotes",
-            "object": "pangenome_openness_trait",
-            "description": "Prophage-associated gene flux contributes to recent gain/loss and accessory genome expansion.",
+            "subject": "pangenome_sample_composition",
+            "predicate": "associated with",
+            "object": "pangenome_accumulation_curve",
+            "description": "Repeated sampling of closely related genomes can conceal diversity in the wider population.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms12050986",
-                "notes": "Prophages, integrases, and transfer/mobile elements identified as main drivers of pangenome openness."
+                "reference": "DOI:10.1093/bioadv/vbag069",
+                "snippet": "phylogenetically redundant or highly similar genomes",
+                "notes": "The review explains why sample composition can affect the apparent extent of gene discovery."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "gene_gain_loss_dynamics",
-            "predicate": "shapes",
-            "object": "pangenome_openness_trait",
-            "description": "Open/closed behavior reflects balance of ongoing gene gain versus loss across sampled lineages.",
+            "subject": "pangenome_accumulation_curve",
+            "predicate": "associated with",
+            "object": "previously_unseen_genes_per_genome",
+            "description": "In the eight-strain comparison, the cumulative count rose by about 300 genes per additional genome.",
             "evidence": [
               {
-                "reference": "DOI:10.1101/2022.04.23.489244",
-                "notes": "HGT and resultant gene gain and loss dynamics are central drivers of pangenome composition."
+                "reference": "DOI:10.3389/fmicb.2018.01499",
+                "snippet": "each newly sequenced genome contributing about 300 new genes",
+                "notes": "The authors report an approximate increment in this sample."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "core_gene_fraction",
-            "predicate": "negatively associated with",
+            "subject": "previously_unseen_genes_per_genome",
+            "predicate": "defines",
             "object": "pangenome_openness_trait",
-            "description": "A larger conserved core leaves less flexible accessory fraction; empirically anticorrelated with openness.",
+            "description": "Continued discovery supports an open pangenome. Few new genes as sampling increases suggest an approach to saturation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2018.01499",
+                "snippet": "S. ruber has an open pangenome",
+                "notes": "The authors interpret the observed increase in this way."
+              },
+              {
+                "reference": "DOI:10.1093/bioadv/vbag069",
+                "snippet": "minimal or no gene discovery",
+                "notes": "The review describes the limiting case at the other end of the range."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "pangenome_accumulation_curve",
+            "predicate": "associated with",
+            "object": "pangenome_openness_estimate",
+            "description": "The fitted exponent summarizes the shape of the gene accumulation curve.",
             "evidence": [
               {
                 "reference": "DOI:10.3390/microorganisms12050986",
-                "notes": "Strong inverse correlation between core gene percentage and openness coefficient (corr = -0.910)."
+                "snippet": "The exponent \u03bb is indicative of the pangenome\u2019s openness",
+                "notes": "The model relates the number of genomes to the number of distinct genes."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "rare_gene_fraction",
-            "predicate": "positively associated with",
+            "subject": "pangenome_openness_estimate",
+            "predicate": "associated with",
             "object": "pangenome_openness_trait",
-            "description": "A higher proportion of rare genes indicates continued acquisition and non-saturation of the pangenome.",
+            "description": "The Bacillus comparison used positive exponents as its criterion. Other interpretations recognize degrees of openness.",
             "evidence": [
               {
                 "reference": "DOI:10.3390/microorganisms12050986",
-                "notes": "Positive correlation between rare gene percentage and openness coefficient (corr = 0.742)."
-              }
-            ]
-          },
-          {
-            "subject": "sampling_bias",
-            "predicate": "biases estimate of",
-            "object": "apparent_pangenome_openness",
-            "description": "Apparent openness can reflect which genomes were sampled rather than true HGT dynamics.",
-            "evidence": [
+                "snippet": "open pangenomes (\u03bb > 0)",
+                "notes": "The criterion is specific to this comparison."
+              },
               {
-                "reference": "DOI:10.1101/2022.04.23.489244",
-                "notes": "Gene accumulation curves can be misleading because they may reflect sampling temporal/diversity bias."
+                "reference": "DOI:10.1093/bioadv/vbag069",
+                "snippet": "openness is a spectrum",
+                "notes": "The review describes a continuum."
               }
-            ]
-          },
-          {
-            "subject": "annotation_error",
-            "predicate": "biases estimate of",
-            "object": "apparent_pangenome_openness",
-            "description": "Misannotation inflates or deflates presence/absence calls and can misclassify open/closed status.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1101/2022.04.23.489244",
-                "notes": "Higher rates of annotation error can lead to incorrect estimates of whether a pangenome is open or closed."
-              }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -109299,6 +109343,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope pangenome_openness_hgt=NONMECHANISTIC with scope_notes; retyped 2 node(s) (plasmid->GENETIC_ELEMENT, prophage->GENETIC_ELEMENT).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T11:07:57Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_PANGENOME_DISCOVERY_FROM_GENE_TRANSFER",
+        "changes": "Separate the addition of previously unseen genes to a sample from gene acquisition in a lineage. Use a comparison with reported counts per additional genome and document how sampling, annotation and the choice of model limit the interpretation.",
         "llm_assisted": true
       }
     ]

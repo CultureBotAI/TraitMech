@@ -1,9 +1,8 @@
 identifier: traitmech:000102
 label: pangenome openness
-definition: A genomics trait describing the structure of a species' pangenome — the
-  balance of core versus accessory genes and whether the pangenome is open (continually
-  acquiring new genes across genomes) or closed.
-definition_source: DOI:10.1073/pnas.0506758102
+definition: The extent to which the number of distinct genes or gene families observed
+  in a taxon continues to increase as additional genomes of that taxon are sampled.
+definition_source: DOI:10.1093/bioadv/vbag069
 trait_category: GENOMICS
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,158 +13,167 @@ synonyms:
   synonym_type: NARROW_SYNONYM
   source: DOI:10.1073/pnas.0506758102
 evidence:
+- reference: DOI:10.1093/bioadv/vbag069
+  snippet: total gene repertoire changes as more genomes are sampled
+  notes: Openness concerns the growth of a repertoire as the sample expands.
 - reference: DOI:10.1073/pnas.0506758102
-  notes: Tettelin et al. introduced the microbial pan-genome concept, distinguishing
-    core and dispensable genes and open versus closed pangenomes.
-- reference: DOI:10.1038/nmicrobiol.2017.40
-  notes: McInerney, McNally & O'Connell review why prokaryotes have pangenomes and
-    what drives their openness.
+  snippet: Mathematical extrapolation of the data
+  notes: The original forecast of continued discovery went beyond the genomes observed.
+- reference: DOI:10.3389/fmicb.2018.01499
+  snippet: 5,792 genes (2,389 core and 3,403 accessory genes)
+  notes: The eight-strain comparison reports a total as well as the number added per
+    genome.
+- reference: DOI:10.3390/microorganisms12050986
+  snippet: ranging from 0.090 to 0.253
+  notes: In the Bacillus subtilis group, the fitted exponents differed even among
+    species the authors assigned to the same open category.
 canonical_examples:
-- taxon_id: NCBITaxon:562
-  taxon_label: Escherichia coli
-  note: 'Textbook open pan-genome: enormous accessory-genome diversity across strains
-    relative to the core genome.'
-  reference: PMID:20623278
+- taxon_id: NCBITaxon:146919
+  taxon_label: Salinibacter ruber
+  reference: DOI:10.3389/fmicb.2018.01499
+  note: Across eight strains the authors counted 5,792 genes in the pangenome. Each
+    additional genome contributed about 300 genes that were new to the comparison.
 causal_graphs:
-- graph_id: pangenome_openness_hgt
-  title: Horizontal gene transfer drives open pangenomes
+- graph_id: gene_discovery_across_sampled_bacterial_genomes
+  title: Newly observed genes as more genomes enter a comparison
   scope_status: NONMECHANISTIC
-  scope_notes: This genomics record is a measurement, genomic-element classification,
-    or population-level descriptor rather than one taxon-specific protein mechanism;
-    contextual protein nodes do not receive token UniProt examples.
-  description: Evidence-backed causal sketch linking HGT and ecological breadth to
-    open versus closed pangenome structure.
+  scope_notes: Openness describes the accumulation of distinct genes across genomes.
+    A count of accessory genes at a single sample size is insufficient. Finding a
+    gene for the first time in a comparison does not establish when or how it entered
+    a lineage.
+  description: The accumulation curve for Salinibacter ruber continued to rise across
+    the genomes examined. Its shape describes gene discovery in a sample. Which genomes
+    enter the sample and how genes are counted affect the estimate.
   nodes:
   - node_id: pangenome_openness_trait
     label: pangenome openness
     node_type: TRAIT
+    description: The extent to which the number of distinct genes or gene families
+      observed in a taxon continues to increase as additional genomes of that taxon
+      are sampled.
     grounding: traitmech:000102
-    description: Open versus closed structure of a species' pangenome.
-  - node_id: horizontal_gene_transfer
-    label: horizontal gene transfer
-    node_type: BIOLOGICAL_PROCESS
-    description: Acquisition of genes between lineages outside vertical descent.
-    grounding: GO:0009292
-  - node_id: accessory_gene_pool
-    label: accessory gene pool
+  - node_id: pangenome_gene_cluster_count
+    label: number of distinct gene clusters
     node_type: QUALITY
-    description: Strain-variable genes outside the species core.
-  - node_id: plasmid
-    label: plasmid
-    node_type: GENETIC_ELEMENT
-    description: Mobile genetic element acting as a vehicle for accessory genes.
-  - node_id: prophage
-    label: prophage
-    node_type: GENETIC_ELEMENT
-    description: Integrated bacteriophage genome contributing to gene flux.
-  - node_id: gene_gain_loss_dynamics
-    label: gene gain and loss dynamics
-    node_type: BIOLOGICAL_PROCESS
-    description: Ongoing acquisition and loss of genes across sampled lineages.
-  - node_id: core_gene_fraction
-    label: core gene fraction
+    description: The count of different clusters in the union of genes observed in
+      a sample.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This count depends on the sample and the grouping rule. Neither
+      an individual gene nor a genome denotes the count.
+  - node_id: pangenome_accumulation_curve
+    label: gene accumulation curve
     node_type: QUALITY
-    description: Proportion of genes conserved across all genomes in the species.
-  - node_id: rare_gene_fraction
-    label: rare gene fraction
+    description: The cumulative number of distinct gene families as a function of
+      the number of genomes examined.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The curve represents a series of counts across sample sizes.
+      A single count or a temporal growth rate would lose that distinction.
+  - node_id: previously_unseen_genes_per_genome
+    label: newly observed genes per additional genome
     node_type: QUALITY
-    description: Proportion of genes present in only a few genomes.
-  - node_id: sampling_bias
-    label: sampling bias
-    node_type: EXPERIMENTAL_FACTOR
-    description: Bias in which genomes are sampled, distorting openness estimates.
-  - node_id: annotation_error
-    label: annotation error
-    node_type: EXPERIMENTAL_FACTOR
-    description: Misannotation of genes that distorts presence/absence calls.
-  - node_id: apparent_pangenome_openness
-    label: apparent pangenome openness
+    description: The increase in the number of distinct genes as a genome enters a
+      comparison in the Salinibacter study.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This increment is measured across sampled genomes. It has no
+      time unit and is distinct from a fraction of gene content.
+  - node_id: pangenome_sample_composition
+    label: composition
     node_type: QUALITY
-    description: Estimated openness that may reflect artifacts rather than true HGT
-      dynamics.
+    description: The representation of different lineages in the sample of genomes.
+    grounding: PATO:0000025
+  - node_id: gene_annotation_and_clustering_errors
+    label: errors in gene calls or family assignment
+    node_type: QUALITY
+    description: Spurious calls or assignments can introduce apparent gene families.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: These are possible errors in a comparison. They are distinct
+      from sequence changes in a cell.
+  - node_id: pangenome_openness_estimate
+    label: estimated exponent of the accumulation curve
+    node_type: QUALITY
+    description: A power law fit summarizes how the pangenome count depends on the
+      number of genomes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The exponent depends on the fitted model and sample. It is distinct
+      from a biological rate or a measured ratio of gene counts.
   edges:
-  - subject: horizontal_gene_transfer
-    predicate: causes
-    object: pangenome_openness_trait
-    description: HGT continually adds new accessory genes, keeping the pangenome open.
-    evidence:
-    - reference: DOI:10.1073/pnas.0506758102
-      notes: Tettelin et al. introduce the pan-genome concept distinguishing open
-        vs closed pangenomes.
-    predicate_id: biolink:causes
-  - subject: pangenome_openness_trait
+  - subject: gene_annotation_and_clustering_errors
     predicate: associated with
-    object: accessory_gene_pool
-    description: Open pangenomes accumulate large accessory gene pools across strains.
+    object: pangenome_gene_cluster_count
+    description: Errors in gene calls or clustering can inflate the apparent number
+      of distinct clusters.
     evidence:
-    - reference: DOI:10.1038/nmicrobiol.2017.40
-      notes: McInerney et al. review the ecological and population drivers of pangenome
-        openness.
+    - reference: DOI:10.1101/gr.277340.122
+      snippet: substantial numbers of erroneous gene clusters
+      notes: The authors discuss both annotation and grouping errors.
     predicate_id: biolink:associated_with
-  - subject: plasmid
-    predicate: enables
-    object: horizontal_gene_transfer
-    description: Plasmids are mobile vehicles for accessory genes, increasing opportunity
-      for gene acquisition.
+  - subject: pangenome_gene_cluster_count
+    predicate: part of
+    object: pangenome_accumulation_curve
+    description: The ordinate of each point on the curve counts distinct gene clusters
+      at that sample size.
     evidence:
-    - reference: DOI:10.1099/mgen.0.001021
-      notes: Gene gain and loss mediated by mobile genetic elements including plasmids.
-    predicate_id: RO:0002327
-  - subject: prophage
-    predicate: promotes
+    - reference: DOI:10.1101/gr.277340.122
+      snippet: unique gene clusters identified is plotted against the number of genomes
+      notes: The authors specify both axes.
+    predicate_id: biolink:part_of
+  - subject: pangenome_sample_composition
+    predicate: associated with
+    object: pangenome_accumulation_curve
+    description: Repeated sampling of closely related genomes can conceal diversity
+      in the wider population.
+    evidence:
+    - reference: DOI:10.1093/bioadv/vbag069
+      snippet: phylogenetically redundant or highly similar genomes
+      notes: The review explains why sample composition can affect the apparent extent
+        of gene discovery.
+    predicate_id: biolink:associated_with
+  - subject: pangenome_accumulation_curve
+    predicate: associated with
+    object: previously_unseen_genes_per_genome
+    description: In the eight-strain comparison, the cumulative count rose by about
+      300 genes per additional genome.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2018.01499
+      snippet: each newly sequenced genome contributing about 300 new genes
+      notes: The authors report an approximate increment in this sample.
+    predicate_id: biolink:associated_with
+  - subject: previously_unseen_genes_per_genome
+    predicate: defines
     object: pangenome_openness_trait
-    description: Prophage-associated gene flux contributes to recent gain/loss and
-      accessory genome expansion.
+    description: Continued discovery supports an open pangenome. Few new genes as
+      sampling increases suggest an approach to saturation.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2018.01499
+      snippet: S. ruber has an open pangenome
+      notes: The authors interpret the observed increase in this way.
+    - reference: DOI:10.1093/bioadv/vbag069
+      snippet: minimal or no gene discovery
+      notes: The review describes the limiting case at the other end of the range.
+    predicate_id: METPO:2007500
+  - subject: pangenome_accumulation_curve
+    predicate: associated with
+    object: pangenome_openness_estimate
+    description: The fitted exponent summarizes the shape of the gene accumulation
+      curve.
     evidence:
     - reference: DOI:10.3390/microorganisms12050986
-      notes: Prophages, integrases, and transfer/mobile elements identified as main
-        drivers of pangenome openness.
-    predicate_id: RO:0002213
-  - subject: gene_gain_loss_dynamics
-    predicate: shapes
+      snippet: The exponent λ is indicative of the pangenome’s openness
+      notes: The model relates the number of genomes to the number of distinct genes.
+    predicate_id: biolink:associated_with
+  - subject: pangenome_openness_estimate
+    predicate: associated with
     object: pangenome_openness_trait
-    description: Open/closed behavior reflects balance of ongoing gene gain versus
-      loss across sampled lineages.
-    evidence:
-    - reference: DOI:10.1101/2022.04.23.489244
-      notes: HGT and resultant gene gain and loss dynamics are central drivers of
-        pangenome composition.
-  - subject: core_gene_fraction
-    predicate: negatively associated with
-    object: pangenome_openness_trait
-    description: A larger conserved core leaves less flexible accessory fraction;
-      empirically anticorrelated with openness.
+    description: The Bacillus comparison used positive exponents as its criterion.
+      Other interpretations recognize degrees of openness.
     evidence:
     - reference: DOI:10.3390/microorganisms12050986
-      notes: Strong inverse correlation between core gene percentage and openness
-        coefficient (corr = -0.910).
-  - subject: rare_gene_fraction
-    predicate: positively associated with
-    object: pangenome_openness_trait
-    description: A higher proportion of rare genes indicates continued acquisition
-      and non-saturation of the pangenome.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12050986
-      notes: Positive correlation between rare gene percentage and openness coefficient
-        (corr = 0.742).
-  - subject: sampling_bias
-    predicate: biases estimate of
-    object: apparent_pangenome_openness
-    description: Apparent openness can reflect which genomes were sampled rather than
-      true HGT dynamics.
-    evidence:
-    - reference: DOI:10.1101/2022.04.23.489244
-      notes: Gene accumulation curves can be misleading because they may reflect sampling
-        temporal/diversity bias.
-  - subject: annotation_error
-    predicate: biases estimate of
-    object: apparent_pangenome_openness
-    description: Misannotation inflates or deflates presence/absence calls and can
-      misclassify open/closed status.
-    evidence:
-    - reference: DOI:10.1101/2022.04.23.489244
-      notes: Higher rates of annotation error can lead to incorrect estimates of whether
-        a pangenome is open or closed.
+      snippet: open pangenomes (λ > 0)
+      notes: The criterion is specific to this comparison.
+    - reference: DOI:10.1093/bioadv/vbag069
+      snippet: openness is a spectrum
+      notes: The review describes a continuum.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-06-05T00:00:00Z'
   curator: claude
@@ -204,4 +212,12 @@ curation_history:
     tranche of 2026-08-24/25, which shipped without a per-record event. In this record
     the tranche: set graph scope pangenome_openness_hgt=NONMECHANISTIC with scope_notes;
     retyped 2 node(s) (plasmid->GENETIC_ELEMENT, prophage->GENETIC_ELEMENT).'
+  llm_assisted: true
+- timestamp: '2026-12-19T11:07:57Z'
+  curator: codex
+  action: DISTINGUISH_PANGENOME_DISCOVERY_FROM_GENE_TRANSFER
+  changes: Separate the addition of previously unseen genes to a sample from gene
+    acquisition in a lineage. Use a comparison with reported counts per additional
+    genome and document how sampling, annotation and the choice of model limit the
+    interpretation.
   llm_assisted: true

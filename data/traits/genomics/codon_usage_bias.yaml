@@ -1,9 +1,8 @@
 identifier: traitmech:000096
 label: codon usage bias
-definition: A genome-sequence property describing non-uniform usage of synonymous
-  codons across a genome, shaped by mutational bias and translational selection and
-  correlated with gene expression level.
-definition_source: DOI:10.1038/nrg2899
+definition: Unequal use of alternative codons for the same amino acid in a gene, a
+  set of genes or a genome.
+definition_source: DOI:10.1146/annurev.genet.42.110807.091442
 trait_category: GENOMICS
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -14,114 +13,146 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: DOI:10.1038/nrg2899
 evidence:
-- reference: DOI:10.1038/nrg2899
-  notes: Plotkin & Kudla review the causes and consequences of synonymous codon bias.
 - reference: DOI:10.1146/annurev.genet.42.110807.091442
-  notes: Hershberg & Petrov review selection on codon bias across genomes.
+  snippet: synonymous codons are used with different frequencies
+  notes: The definition compares codons encoding the same amino acid.
+- reference: DOI:10.1038/nrg2899
+  snippet: natural synonymous variation
+  notes: The review places codon bias in the context of natural sequence variation.
+- reference: DOI:10.1093/nar/15.19.8023
+  snippet: 56 Bacillus subtilis genes
+  notes: The comparison concerned a sample of genes from B. subtilis.
+- reference: DOI:10.1093/oxfordjournals.molbev.a025646
+  snippet: independent of either expression level, gene length
+  notes: The authors also found variation independent of amino acid composition and
+    chromosome location.
+- reference: DOI:10.1093/nar/gki242
+  snippet: For 24 species (i.e. 30% of the total)
+  notes: In 24 of 80 genomes the test did not detect significant evidence for the
+    form of selection studied. A nonsignificant result can coexist with unequal use
+    of synonyms.
 canonical_examples:
 - taxon_id: NCBITaxon:562
   taxon_label: Escherichia coli
-  note: Reference organism for codon usage bias (translational selection on synonymous
-    codons in highly expressed genes).
-  reference: PMID:6175758
+  reference: DOI:10.1093/oxfordjournals.molbev.a025646
+  note: Among genes thought to have similar expression, synonymous codon bias correlated
+    with gene length. Some variation remained unexplained.
+- taxon_id: NCBITaxon:1423
+  taxon_label: Bacillus subtilis
+  reference: DOI:10.1093/nar/15.19.8023
+  note: A comparison of 56 genes found different degrees of synonymous codon bias
+    within the species.
 causal_graphs:
-- graph_id: codon_bias_translation_efficiency
-  title: Codon usage bias shapes translation efficiency and gene expression
+- graph_id: synonymous_codon_frequencies_in_bacterial_genes
+  title: Synonymous codon frequencies within and across bacterial genomes
   scope_status: NONMECHANISTIC
-  scope_notes: This genomics record is a measurement, genomic-element classification,
-    or population-level descriptor rather than one taxon-specific protein mechanism;
-    contextual protein nodes do not receive token UniProt examples.
-  description: Evidence-backed causal sketch linking biased synonymous-codon usage
-    to translation rates and gene expression level.
+  scope_notes: The graph describes frequencies in naturally occurring genes. The evidence
+    for selection differs across bacterial species. A frequency difference by itself
+    establishes neither its evolutionary cause nor its effect on translation.
+  description: The relative frequencies of synonymous codons vary among genes and
+    among species. In bacterial comparisons, expression level and gene length account
+    for only part of the observed variation.
   nodes:
   - node_id: codon_bias_trait
     label: codon usage bias
     node_type: TRAIT
+    description: Unequal use of alternative codons for the same amino acid in a gene,
+      a set of genes or a genome.
     grounding: traitmech:000096
-    description: Non-uniform use of synonymous codons across a genome.
-  - node_id: translation
-    label: translation
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0006412
-    description: Ribosome-mediated decoding of mRNA into protein.
-  - node_id: gene_expression_level
+  - node_id: synonymous_codon_proportion
+    label: ratio
+    node_type: QUALITY
+    description: The proportion of occurrences of an amino acid represented by a particular
+      synonymous codon in the genes under study.
+    grounding: PATO:0001470
+  - node_id: codon_usage_variability
+    label: variability
+    node_type: QUALITY
+    description: Variation in the relative use of synonymous codons between genes
+      or between species.
+    grounding: PATO:0001303
+  - node_id: codon_sample_expression_level
     label: gene expression level
     node_type: QUALITY
-    description: Steady-state protein output per gene.
-  - node_id: trna_abundance
-    label: tRNA abundance
+    description: The expression level assigned to the genes compared in the Bacillus
+      subtilis study.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is a magnitude assigned to genes in the comparison. The
+      process of gene expression would denote a different entity.
+  - node_id: codon_sample_gene_length
+    label: gene length in nucleotides
     node_type: QUALITY
-    description: Cellular pool / gene copy number of tRNAs available for decoding
-      codons.
-  - node_id: mrna_5prime_secondary_structure
-    label: 5' mRNA secondary structure
+    description: The length of the coding region compared across Escherichia coli
+      genes.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This sequence count is distinct from the physical size of a cell
+      and from the amount of a gene product.
+  - node_id: inferred_synonymous_selection
+    label: evidence for selection on synonymous codons
     node_type: QUALITY
-    description: Strength of RNA folding near the translation start site.
-  - node_id: translation_initiation
-    label: translation initiation
-    node_type: BIOLOGICAL_PROCESS
-    description: Ribosome assembly and start-codon recognition that begins protein
-      synthesis.
-    grounding: GO:0006413
+    description: The component of bias attributed to selection in a comparative population
+      genetic model.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The estimate is specific to the model and the sampling distribution.
+      It does not represent the molecular process of translation.
   edges:
-  - subject: codon_bias_trait
-    predicate: regulates
-    object: translation
-    description: Biased codon usage tunes elongation rate via tRNA availability.
+  - subject: synonymous_codon_proportion
+    predicate: defines
+    object: codon_bias_trait
+    description: Differences between the proportions of alternative codons for one
+      amino acid define synonymous codon bias.
     evidence:
-    - reference: DOI:10.1038/nrg2899
-      notes: Plotkin & Kudla review how synonymous codon bias modulates translation.
-    predicate_id: RO:0002211
+    - reference: DOI:10.1146/annurev.genet.42.110807.091442
+      snippet: different frequencies, a phenomenon known as codon bias
+      notes: The denominator concerns synonymous alternatives. Differences in amino
+        acid abundance are a separate issue.
+    predicate_id: METPO:2007500
   - subject: codon_bias_trait
     predicate: associated with
-    object: gene_expression_level
-    description: Codon bias is strongest in highly expressed genes.
+    object: codon_usage_variability
+    description: The relative use of synonyms varies between species and between genes
+      in a genome.
     evidence:
-    - reference: DOI:10.1146/annurev.genet.42.110807.091442
-      notes: Hershberg & Petrov review translational selection on codon bias correlating
-        with expression level.
+    - reference: DOI:10.1093/nar/gki242
+      snippet: varies among species, and often also among genes from a single genome
+      notes: The article distinguishes variation within a species from variation between
+        species.
     predicate_id: biolink:associated_with
-  - subject: gene_expression_level
-    predicate: strengthens selection for
-    object: codon_bias_trait
-    description: Selection on synonymous codons scales with protein production; highly
-      expressed genes show stronger codon preferences.
+  - subject: codon_bias_trait
+    predicate: associated with
+    object: codon_sample_expression_level
+    description: In the B. subtilis sample, lower expression tended to accompany weaker
+      bias.
     evidence:
+    - reference: DOI:10.1093/nar/15.19.8023
+      snippet: codon bias across genes seems to correspond to decreasing expression
+        level
+      notes: The study describes a trend among the genes examined.
+    predicate_id: biolink:associated_with
+  - subject: codon_bias_trait
+    predicate: associated with
+    object: codon_sample_gene_length
+    description: The E. coli comparison found a positive association with gene length
+      in a set of genes thought to have similar expression.
+    evidence:
+    - reference: DOI:10.1093/oxfordjournals.molbev.a025646
+      snippet: positively correlated to gene length in Escherichia coli genes
+      notes: The comparison inferred similar expression from the roles of the gene
+        products.
+    predicate_id: biolink:associated_with
+  - subject: codon_bias_trait
+    predicate: associated with
+    object: inferred_synonymous_selection
+    description: The extent of bias attributed to selection varied across the 80 bacterial
+      genomes. Mutation and drift also affect the frequencies.
+    evidence:
+    - reference: DOI:10.1093/nar/gki242
+      snippet: vary substantially among species
+      notes: The authors report a comparison of the selected component of bias.
     - reference: DOI:10.1146/annurev.genet.42.110807.091442
-      notes: 'Hershberg & Petrov: codon bias correlates most strongly with gene expression
-        level.'
-    - reference: DOI:10.32942/x2802v
-      notes: 'Cope et al.: codon-specific selection scales with per-gene protein production
-        rate (ROC-SEMPPR).'
-  - subject: trna_abundance
-    predicate: influences
-    object: codon_bias_trait
-    description: Synonymous codons decoded by more abundant tRNAs tend to be more
-      adapted and often preferred.
-    evidence:
-    - reference: DOI:10.1038/nrg2899
-      notes: Plotkin & Kudla define tAI from relative tRNA gene copy numbers; the
-        more abundant the decoding tRNA, the more adapted the codon.
-  - subject: mrna_5prime_secondary_structure
-    predicate: inhibits
-    object: translation_initiation
-    description: Start-region RNA folding can limit ribosome access and dominate expression
-      effects of synonymous codons.
-    evidence:
-    - reference: DOI:10.1038/nrg2899
-      notes: 'Plotkin & Kudla: 5'' structure generally disadvantageous; GFP expression
-        in E. coli strongly inhibited when 5'' folding energy below ~-10 kcal/mol
-        (RBS/SD/start-codon occlusion).'
-    predicate_id: RO:0002212
-  - subject: translation_initiation
-    predicate: part of
-    object: translation
-    description: Initiation is the first stage of translation.
-    evidence:
-    - reference: DOI:10.1038/nrg2899
-      notes: Plotkin & Kudla discuss translation initiation as a major mechanism linking
-        5' sequence features to expression.
-    predicate_id: biolink:part_of
+      snippet: selection, mutation, and genetic drift
+      notes: The review describes three evolutionary influences on the observed distribution.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-06-05T00:00:00Z'
   curator: claude
@@ -161,4 +192,11 @@ curation_history:
     tranche of 2026-08-24/25, which shipped without a per-record event. In this record
     the tranche: set graph scope codon_bias_translation_efficiency=NONMECHANISTIC
     with scope_notes.'
+  llm_assisted: true
+- timestamp: '2026-12-19T11:07:55Z'
+  curator: codex
+  action: DISTINGUISH_OBSERVED_CODON_USAGE_FROM_SELECTION
+  changes: Define codon bias by unequal frequencies. Cite primary comparisons for
+    the two bacterial examples and replace the proposed universal path to translation
+    with the associations measured in those studies.
   llm_assisted: true
