@@ -1,9 +1,8 @@
 identifier: METPO:1000453
 label: temperature range mid4
-definition: A temperature range phenotype in which the growth-supporting ambient temperature
-  range spans approximately 34–40 °C, characteristic of warm-mesophilic physiology
-  (including many mammalian host-associated bacteria).
-definition_source: DOI:10.1146/annurev-micro-091313-103612
+definition: A temperature range phenotype in which growth occurs at ambient temperatures
+  between approximately 34 and 40 °C.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -20,242 +19,92 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: https://w3id.org/metpo/releases/2026-06-12/metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports the 34–40 °C range as the warm-mesophile
-    (mammalian-host) growth range.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 7 categories (<10, ≥10-22, ≥22-27, ≥27-30, ≥30-34, ≥34-40, ≥40)
+  notes: Table 1, row Temp_range. This classification concerns the temperatures at
+    which growth occurs. The adjoining Temp_delta row describes a difference between
+    temperatures.
+- reference: DOI:10.1007/s13205-017-0985-1
+  snippet: K. marxianus strain 6C17
+  notes: The authors identify the strain selected from the five dairy yeasts they
+    compared.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of the temperature range
+  notes: The later BactoTraits release still treats the extent of the interval as
+    a separate measurement. Its thresholds differ from the earlier classification.
 canonical_examples:
-- taxon_id: NCBITaxon:3028314
-  taxon_label: Oceanimonas pelagia
-  reference: DOI:10.1007/s10482-024-01948-y
-  note: Oceanimonas pelagia NTOU-MSR1T grew from 10 to 45 degrees C, a directly reported
-    35-degree breadth within the approximately 34-40-degree bin.
+- taxon_id: NCBITaxon:4911
+  taxon_label: Kluyveromyces marxianus
+  reference: DOI:10.1007/s13205-017-0985-1
+  note: Kluyveromyces marxianus 6C17 grew at 37 °C. Its maximum specific growth rate
+    was 0.34 per hour in minimal medium and 0.37 per hour in complex medium.
 causal_graphs:
-- graph_id: temperature_range_mid4_warm_mesophile
-  title: Temperature-range-mid4 warm-mesophile context
+- graph_id: growth_of_kluyveromyces_marxianus_at_37_degrees
+  title: Growth of the dairy yeast Kluyveromyces marxianus 6C17 at 37 °C
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed nonmechanistic graph annotating warm-mesophile growth-range
-    context, Fab-mediated homeoviscous membrane adaptation, compensatory membrane-fluidity
-    restoration, high-temperature protein damage, and RpoH-governed heat-shock protection
-    branches.
+  scope_notes: The maximum rate in either medium does not locate the best temperature
+    for growth. The comparison at 37 °C does not establish the lower or upper growth
+    limit of strain 6C17.
+  description: The authors measured growth in two media at 37 °C. The maximum specific
+    growth rates were 0.34 per hour in minimal medium and 0.37 per hour in complex
+    medium. Each measurement establishes growth at a temperature inside the 34–40
+    °C class.
   nodes:
-  - node_id: temperature_range_mid4_trait
+  - node_id: temperature_range_mid4
     label: temperature range mid4
     node_type: TRAIT
+    description: A temperature range phenotype in which growth occurs at ambient temperatures
+      between approximately 34 and 40 °C.
     grounding: METPO:1000453
-    description: Temperature growth-supporting range approximately 34–40 °C.
   - node_id: temperature_range
     label: temperature range
     node_type: TRAIT
+    description: The range of ambient temperatures at which a microorganism grows.
     grounding: METPO:1000306
-    description: Span of ambient temperatures supporting growth.
-  - node_id: warm_mesophile_adaptation
-    label: warm-mesophile adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Membrane and enzyme repertoires tuned for warm host-body temperatures.
-  - node_id: fab_branchpoint_valve
-    label: FabI/FabB fatty-acid branchpoint valve
-    node_type: BIOLOGICAL_PROCESS
-    description: Temperature-sensitive metabolic valve at the fatty-acid branchpoint
-      reallocating flux between saturated and unsaturated synthesis via FabI and FabB.
-  - node_id: homeoviscous_adaptation
-    label: homeoviscous adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Compensatory adjustment of membrane lipid composition to maintain
-      optimal fluidity across temperatures.
-    grounding: METPO:1016200
-  - node_id: fab_c10_competition
-    label: FabA/FabI/FabB competition for C10:1 pool
-    node_type: BIOLOGICAL_PROCESS
-    description: FabA, FabI and FabB compete for a common C10:1 acyl-ACP pool, shifting
-      flux between saturated and unsaturated fatty acids.
-  - node_id: saturated_unsaturated_membrane_lipid_composition
-    label: saturated/unsaturated membrane lipid composition
-    node_type: QUALITY
-    description: Saturated/unsaturated phospholipid makeup of the cell membrane.
-  - node_id: membrane_fluidity_restoration
-    label: membrane fluidity restoration
-    node_type: BIOLOGICAL_PROCESS
-    description: Restoration of optimal membrane fluidity within a single generation
-      after a temperature shock via the valve and transcriptional feedback.
-  - node_id: growth_after_temperature_shock
-    label: growth after temperature shock
-    node_type: BIOLOGICAL_PROCESS
-    description: Continued growth following a rapid change in ambient temperature.
-  - node_id: heat_stress
-    label: heat stress
+  - node_id: temperature
+    label: temperature
     node_type: ENVIRONMENTAL_FACTOR
-    description: Elevated ambient temperature near or above the warm-mesophile upper
-      growth limit.
-  - node_id: protein_unfolding_aggregation
-    label: protein unfolding and aggregation
-    node_type: BIOLOGICAL_PROCESS
-    description: Loss of native protein structure and formation of aggregates caused
-      by high temperature.
-  - node_id: mesophile_growth_impairment
-    label: impaired mesophile growth
-    node_type: BIOLOGICAL_PROCESS
-    description: Reduction of growth in warm-mesophiles unless protein-damage is compensated.
-  - node_id: membrane_fluidity
-    label: membrane fluidity
+    description: The common temperature of the two measurements in the dairy yeast.
+    grounding: PATO:0000146
+  - node_id: measured_growth_rate
+    label: growth rate
     node_type: QUALITY
-    description: Physical fluidity of the lipid bilayer, increased by high temperature.
-    grounding: METPO:1007505
-  - node_id: compensatory_adaptation
-    label: compensatory membrane adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Adaptive response required to counter temperature-driven membrane
-      fluidity changes.
-  - node_id: rpoh_regulon
-    label: sigma-32 (RpoH) heat-shock regulon
-    node_type: BIOLOGICAL_PROCESS
-    description: Heat-shock regulon driven by the alternative sigma factor sigma-32/RpoH.
-  - node_id: heat_shock_chaperone_systems
-    label: DnaK/DnaJ/GrpE and GroES/GroEL chaperone systems
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Protective heat-shock chaperone systems that refold stress-damaged
-      proteins.
-  - node_id: heat_stress_protection
-    label: protection against heat stress
-    node_type: BIOLOGICAL_PROCESS
-    description: Cellular protection against heat-induced protein damage.
+    description: The highest specific growth rate observed for yeast strain 6C17 in
+      each medium.
+    grounding: PATO:0001492
   edges:
-  - subject: warm_mesophile_adaptation
-    predicate: confers
-    object: temperature_range_mid4_trait
-    description: Warm-mesophile adaptation enables growth across 34–40 °C.
+  - subject: temperature
+    predicate: associated with
+    object: measured_growth_rate
+    description: The authors report growth of strain 6C17 at 37 °C in two different
+      media.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports warm-mesophile homeoviscous adaptation as the range mechanism.
-    predicate_id: METPO:2007700
-  - subject: temperature_range_mid4_trait
+    - reference: DOI:10.1007/s13205-017-0985-1
+      snippet: galactose (50 g/L) at 37 °C
+      notes: Both rate measurements in this comparison refer to the same temperature.
+    predicate_id: biolink:associated_with
+  - subject: measured_growth_rate
+    predicate: associated with
+    object: temperature_range_mid4
+    description: Rates of 0.34 and 0.37 per hour confirm growth at a temperature inside
+      the 34–40 °C class.
+    evidence:
+    - reference: DOI:10.1007/s13205-017-0985-1
+      snippet: maximum specific growth rate of 0.34 and 0.37
+      notes: The first rate applies to minimal medium and the second to complex medium.
+        The comparison holds temperature constant.
+    predicate_id: biolink:associated_with
+  - subject: temperature_range_mid4
     predicate: is a
     object: temperature_range
-    description: Temperature range mid4 is a quantitative bin of the temperature-range
-      phenotype.
+    description: Growth at 37 °C places this observation in the 34–40 °C class of
+      growth temperatures.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the 34–40 °C range as a value within the temperature-range distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: Range of temperature where a strain can grow
+      notes: Table 1 gives seven classes for growth temperatures. A separate row covers
+        their difference.
     predicate_id: rdfs:subClassOf
-  - subject: fab_branchpoint_valve
-    predicate: enables
-    object: homeoviscous_adaptation
-    description: The FabI/FabB branchpoint valve reallocates flux between saturated
-      and unsaturated fatty acid synthesis, enabling homeoviscous adaptation.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-53677-5
-      snippet: A first element of this regulatory system is a temperature-sensitive
-        metabolic valve that allocates flux between the saturated and unsaturated
-        fatty acid synthesis pathways via the branchpoint enzymes FabI and FabB
-      notes: Verified against the open Hoogerland et al. abstract; the E. coli temperature-sensitive
-        metabolic valve allocates fatty-acid synthesis flux through FabI and FabB.
-    predicate_id: RO:0002327
-  - subject: fab_c10_competition
-    predicate: regulates
-    object: saturated_unsaturated_membrane_lipid_composition
-    description: Competition of FabA/FabI/FabB for the common C10:1 pool shifts flux
-      between saturated and unsaturated fatty acids, changing saturated/unsaturated
-      membrane lipid composition.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-53677-5
-      snippet: compete for a common pool of substrates
-      notes: Verified against the open Hoogerland et al. Figure 1 legend; FabA interconverts
-        the C10:1 acyl-ACP substrates used by FabI and FabB, making the enzymes indirectly
-        compete for one pool.
-    predicate_id: RO:0002211
-  - subject: membrane_fluidity_restoration
-    predicate: contributes to
-    object: growth_after_temperature_shock
-    description: Valve plus transcriptional feedback restores optimal membrane fluidity
-      within a single generation, contributing to growth after a temperature shock.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-53677-5
-      snippet: restores optimal membrane fluidity within a single generation
-      notes: Verified against the open Hoogerland et al. abstract; the measured E.
-        coli fatty-acid and phospholipid pathway connects membrane-fluidity restoration
-        to recovery from temperature shock.
-    predicate_id: RO:0002326
-  - subject: heat_stress
-    predicate: causes
-    object: protein_unfolding_aggregation
-    description: High temperatures cause protein unfolding and aggregation.
-    evidence:
-    - reference: DOI:10.1186/s12864-023-09266-9
-      snippet: unfold or misfold proteins
-      notes: Verified against the open McGuire and Nano introduction; the review context
-        lists unfolding, misfolding, and aggregation among the high-temperature cellular
-        problems near TMAX.
-    predicate_id: biolink:causes
-  - subject: protein_unfolding_aggregation
-    predicate: contributes to
-    object: mesophile_growth_impairment
-    description: Protein unfolding and aggregation contributes to mesophile growth
-      impairment unless compensated.
-    evidence:
-    - reference: DOI:10.1186/s12864-023-09266-9
-      notes: Verified against the open McGuire and Nano introduction; the paper frames
-        high-temperature RNA, protein, lipid, and DNA effects as cellular problems
-        near the maximum growth temperature.
-    predicate_id: RO:0002326
-  - subject: heat_stress
-    predicate: positively regulates
-    object: membrane_fluidity
-    description: High temperatures increase membrane fluidity, requiring compensatory
-      adaptation.
-    evidence:
-    - reference: DOI:10.1186/s12864-023-09266-9
-      snippet: cause increased membrane fluidity
-      notes: Verified against the open McGuire and Nano introduction; increased membrane
-        fluidity is listed as a high-temperature effect on cells.
-    predicate_id: RO:0002213
-  - subject: compensatory_adaptation
-    predicate: regulates
-    object: membrane_fluidity
-    description: Compensatory membrane adaptation regulates temperature-driven membrane-fluidity
-      changes.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-53677-5
-      snippet: hard-wired parameters calibrate the system to generate membrane compositions
-        that maintain constant fluidity
-      notes: Verified against the open Hoogerland et al. introduction; homeoviscous
-        adaptation counteracts temperature by varying unsaturated, branched-chain,
-        or chain-length lipid features to stabilize viscosity.
-    predicate_id: RO:0002211
-  - subject: rpoh_regulon
-    predicate: positively regulates
-    object: heat_shock_chaperone_systems
-    description: The sigma-32/RpoH regulon positively regulates the DnaK/DnaJ/GrpE
-      and GroES/GroEL chaperone systems.
-    evidence:
-    - reference: DOI:10.1128/mbio.03105-23
-      snippet: the alternative sigma factor σ32 (RpoH) that drives the expression
-        of protective heat shock proteins (HSPs), such as the molecular chaperone
-        systems DnaK/DnaJ/GrpE and GroES/GroEL
-      notes: Verified against the open Berdejo et al. introduction; RpoH is described
-        as the main governor of the Salmonella Typhimurium heat-shock response and
-        as driving protective heat-shock-protein expression.
-    predicate_id: RO:0002213
-  - subject: heat_shock_chaperone_systems
-    predicate: enables
-    object: heat_stress_protection
-    description: The DnaK/DnaJ/GrpE and GroES/GroEL chaperone systems protect against
-      heat stress.
-    evidence:
-    - reference: DOI:10.1128/mbio.03105-23
-      snippet: protective heat shock proteins
-      notes: Verified against the open Berdejo et al. introduction; DnaK/DnaJ/GrpE
-        and GroES/GroEL are named as molecular chaperone systems in the protective
-        heat-shock-protein response.
-    predicate_id: RO:0002327
 curation_history:
 - timestamp: '2026-05-05T01:35:46.825319+00:00'
   curator: seed_from_metpo
@@ -391,4 +240,10 @@ curation_history:
   action: GROUND_CAUSAL_NODES
   changes: Grounded 1 causal-node grounding field(s) via mappings/node_grounding.tsv
     (METPO:1016200×1).
+  llm_assisted: true
+- timestamp: '2026-12-19T05:23:10Z'
+  curator: codex
+  action: VERIFY_GROWTH_OF_A_DAIRY_YEAST_AT_37_DEGREES
+  changes: Link the 34–40 °C class to a direct observation of growth at 37 °C. Keep
+    the two growth rates associated with their respective media.
   llm_assisted: true

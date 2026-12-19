@@ -1,8 +1,8 @@
 identifier: METPO:1000454
 label: temperature range high
-definition: A temperature range phenotype in which the growth-supporting ambient temperature
-  range extends above approximately 40 °C, characteristic of thermophilic physiology.
-definition_source: DOI:10.1016/s0300-9629(97)00003-0
+definition: A temperature range phenotype in which growth occurs at ambient temperatures
+  above approximately 40 °C.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -16,174 +16,93 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1016/s0300-9629(97)00003-0
-  snippet: adapted to environments of high temperature
-  notes: Thermophile-adaptation review supports growth ranges extending above 40 °C
-    as the thermophile category.
-- reference: DOI:10.1128/MMBR.65.1.1-43.2001
-  snippet: resistant to irreversible inactivation at high temperatures
-  notes: Thermostable-protein review supports thermostability as the mechanism extending
-    growth into thermophilic temperatures.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 7 categories (<10, ≥10-22, ≥22-27, ≥27-30, ≥30-34, ≥34-40, ≥40)
+  notes: Table 1, row Temp_range. This classification concerns the temperatures at
+    which growth occurs. The adjoining Temp_delta row describes a difference between
+    temperatures.
+- reference: DOI:10.1099/ijsem.0.001160
+  snippet: designated NCB100T
+  notes: The temperature comparison concerns a hydrothermal vent isolate identified
+    as Pyrococcus kukulkanii.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of the temperature range
+  notes: The later BactoTraits release still treats the extent of the interval as
+    a separate measurement. Its thresholds differ from the earlier classification.
 canonical_examples:
-- taxon_id: NCBITaxon:2261
-  taxon_label: Pyrococcus furiosus
-  reference: DOI:10.1007/s00792-017-0929-z
-  note: Hyperthermophilic archaeon growing above 90 degrees C; the strongest taxon-specific
-    evidence in this trait's research artifact, where a reverse gyrase deletion abolishes
-    growth at 95-100 degrees C while lower temperatures stay permissive.
-- taxon_id: NCBITaxon:2285
-  taxon_label: Sulfolobus acidocaldarius
-  reference: DOI:10.1128/mbio.03593-22
-  note: Thermoacidophilic crenarchaeon used as the model for the heat-shock response
-    at the upper end of the growth range.
-- taxon_id: NCBITaxon:43080
-  taxon_label: Saccharolobus islandicus
-  reference: DOI:10.1128/mbio.02174-23
-  note: Hyperthermophile whose thermal-stress regulatory network is characterised
-    by transcriptomics and proteomics.
+- taxon_id: NCBITaxon:1609559
+  taxon_label: Pyrococcus kukulkanii
+  reference: DOI:10.1099/ijsem.0.001160
+  note: The authors report growth of Pyrococcus kukulkanii NCB100 from 70 to 112 °C.
+    Both limits lie above 40 °C. The optimum of 105 °C falls between them.
 causal_graphs:
-- graph_id: temperature_range_high_thermophile
-  title: Temperature-range-high thermophile range
+- graph_id: high_temperature_growth_interval_of_pyrococcus_kukulkanii
+  title: Growth of Pyrococcus kukulkanii NCB100 from 70 to 112 °C
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking thermophile thermostability to a temperature
-    growth range extending above 40 °C.
+  scope_notes: The width of this interval also exceeds 40 °C. The temperature class
+    depends on where growth occurred. The observations do not identify the molecular
+    processes that set either limit.
+  description: The hydrothermal vent isolate NCB100 grew over a reported interval
+    of 70–112 °C. Best growth occurred at 105 °C. The two limits place the full interval
+    in the high temperature class.
   nodes:
-  - node_id: temperature_range_high_trait
+  - node_id: temperature_range_high
     label: temperature range high
     node_type: TRAIT
+    description: A temperature range phenotype in which growth occurs at ambient temperatures
+      above approximately 40 °C.
     grounding: METPO:1000454
-    description: Temperature growth-supporting range extending above ~40 °C.
   - node_id: temperature_range
     label: temperature range
     node_type: TRAIT
+    description: The range of ambient temperatures at which a microorganism grows.
     grounding: METPO:1000306
-    description: Span of ambient temperatures supporting growth.
-  - node_id: thermophile_thermostability
-    label: thermophile thermostability
-    node_type: BIOLOGICAL_PROCESS
-    description: Heat-stable membrane lipids and proteins that retain function at
-      elevated temperatures.
-  - node_id: reverse_gyrase
-    label: reverse gyrase (TopR/rgy)
-    node_type: GENE_OR_PROTEIN
-    description: Topoisomerase that introduces positive supercoils into DNA in thermophiles.
-    grounding: GO:0160097
-  - node_id: dna_positive_supercoiling
-    label: DNA positive supercoiling
-    node_type: BIOLOGICAL_PROCESS
-    description: Positively supercoiled DNA topology generated by reverse gyrase.
-  - node_id: dna_melting
-    label: DNA melting
-    node_type: BIOLOGICAL_PROCESS
-    description: Thermal denaturation/strand separation of DNA at elevated temperature.
-  - node_id: dnak_dnaj
-    label: DnaK-DnaJ chaperone
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Hsp70 chaperone system assisting ATP-dependent protein folding.
-  - node_id: protein_folding
-    label: protein folding
-    node_type: BIOLOGICAL_PROCESS
-    description: Folding of nascent and unfolded polypeptides into native conformation.
-    grounding: GO:0006457
-  - node_id: groel_groes_htpg
-    label: GroEL-GroES / HtpG chaperone
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This aggregate combines GroEL-GroES and HtpG, distinct chaperone
-      systems, as context for a quantitative temperature-range bin.
-    description: Chaperonin and Hsp90 systems assisting protein folding under heat
-      stress.
-  - node_id: proteostasis_high_temp
-    label: proteostasis at high temperature
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of protein homeostasis (folding/refolding/degradation)
-      at elevated temperature.
+  - node_id: temperature
+    label: temperature
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Ambient temperatures at which growth was reported for the archaeal
+      isolate NCB100.
+    grounding: PATO:0000146
+  - node_id: temperature_optimum
+    label: temperature optimum
+    node_type: TRAIT
+    description: The temperature at which the authors observed best growth within
+      the broader interval.
+    grounding: METPO:1000304
   edges:
-  - subject: thermophile_thermostability
-    predicate: confers
-    object: temperature_range_high_trait
-    description: Thermophile thermostability enables growth at > 40 °C.
+  - subject: temperature
+    predicate: associated with
+    object: temperature_optimum
+    description: The authors report best growth at 105 °C. The upper growth limit
+      lies seven degrees above this value.
     evidence:
-    - reference: DOI:10.1128/MMBR.65.1.1-43.2001
-      snippet: resistant to irreversible inactivation at high temperatures
-      notes: Supports thermostability as the range mechanism for thermophile physiology.
-    predicate_id: METPO:2007700
-  - subject: temperature_range_high_trait
+    - reference: DOI:10.1099/ijsem.0.001160
+      snippet: optimum 105 °C
+      notes: The authors report a temperature optimum separately from the pressure
+        optimum.
+    predicate_id: biolink:associated_with
+  - subject: temperature
+    predicate: associated with
+    object: temperature_range_high
+    description: The entire observed growth interval from 70 to 112 °C is above 40
+      °C.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.001160
+      snippet: Growth was recorded at temperatures between 70 and 112 °C
+      notes: Both limits refer to strain NCB100. Subtracting them would give a width
+        of 42 °C.
+    predicate_id: biolink:associated_with
+  - subject: temperature_range_high
     predicate: is a
     object: temperature_range
-    description: Temperature range high is a quantitative bin of the temperature-range
-      phenotype.
+    description: This class describes growth above approximately 40 °C. Both observed
+      limits exceed the threshold.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the >40 °C range as a value within the temperature-range distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: Range of temperature where a strain can grow
+      notes: Table 1 gives seven classes for growth temperatures. A separate row covers
+        their difference.
     predicate_id: rdfs:subClassOf
-  - subject: reverse_gyrase
-    predicate: introduces
-    object: dna_positive_supercoiling
-    description: Reverse gyrase introduces positive supercoils into DNA.
-    evidence:
-    - reference: DOI:10.1264/jsme2.me23087
-      notes: reverse gyrase, a unique topoisomerase that introduces positive supercoils
-        into DNA; broadly applicable to thermophiles.
-  - subject: dna_positive_supercoiling
-    predicate: limits
-    object: dna_melting
-    description: Positive DNA supercoiling limits thermal melting of DNA.
-    evidence:
-    - reference: DOI:10.1264/jsme2.me23087
-      notes: maintain the genome integrity of thermophiles by limiting DNA melting;
-        general for reverse-gyrase-bearing thermophiles.
-    predicate_id: RO:0002212
-  - subject: reverse_gyrase
-    predicate: confers
-    object: temperature_range_high_trait
-    description: Reverse gyrase activity supports growth at high temperature via genome
-      stabilization.
-    evidence:
-    - reference: DOI:10.1128/mbio.02174-23
-      notes: Reverse gyrase reported as essential for growth at very high temperature,
-        maintaining DNA stability.
-    predicate_id: METPO:2007700
-  - subject: dnak_dnaj
-    predicate: assists
-    object: protein_folding
-    description: DnaK-DnaJ assists ATP-dependent folding of nascent and unfolded proteins.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: DnaK-DnaJ assist ATP-dependent folding of nascent and unfolded peptides;
-        bacterial high-temperature response.
-  - subject: groel_groes_htpg
-    predicate: assists
-    object: protein_folding
-    description: GroEL-GroES and HtpG assist protein folding under heat stress.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: GroEL-GroES, HtpG assist protein folding under heat stress; broadly relevant
-        heat response.
-  - subject: protein_folding
-    predicate: maintains
-    object: proteostasis_high_temp
-    description: Chaperone-assisted folding maintains proteostasis at high temperature.
-    evidence:
-    - reference: DOI:10.1128/mbio.02174-23
-      notes: refolding/degradation systems counter protein denaturation, aggregation
-        and loss of function during heat shock.
-  - subject: proteostasis_high_temp
-    predicate: confers
-    object: temperature_range_high_trait
-    description: Proteostasis at high temperature supports growth above 40 C.
-    evidence:
-    - reference: DOI:10.1128/mbio.02174-23
-      notes: proteostasis machinery supports thermophile survival/growth at high temperature.
-    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.825852+00:00'
   curator: seed_from_metpo
@@ -272,4 +191,10 @@ curation_history:
     the tranche: set graph scope temperature_range_high_thermophile=NONMECHANISTIC
     with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (dnak_dnaj, groel_groes_htpg).'
+  llm_assisted: true
+- timestamp: '2026-12-19T05:23:10Z'
+  curator: codex
+  action: VERIFY_THE_TEMPERATURE_INTERVAL_OF_PYROCOCCUS_KUKULKANII
+  changes: Replace broad examples of thermal stress with a species description that
+    reports the complete growth interval of NCB100. Keep the observed optimum separate.
   llm_assisted: true

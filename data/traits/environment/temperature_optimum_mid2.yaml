@@ -1,8 +1,8 @@
 identifier: METPO:1000444
 label: temperature optimum mid2
-definition: A temperature optimum phenotype with the best-growth ambient temperature
-  between approximately 27 and 30 °C, characteristic of mesophilic physiology.
-definition_source: DOI:10.1146/annurev-micro-091313-103612
+definition: A temperature optimum phenotype in which the reported temperature of best
+  growth falls between approximately 27 and 30 °C.
+definition_source: DOI:10.1099/ijsem.0.006018
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -19,144 +19,67 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: https://w3id.org/metpo/releases/2026-06-12/metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports a 27–30 °C optimum as a typical mesophile
-    setpoint maintained by homoviscous membrane composition.
+- reference: DOI:10.1099/ijsem.0.006018
+  snippet: grew at 20-35 °C (optimum, 28 °C)
+  notes: The optimum is a single temperature within the reported growth interval.
+- reference: DOI:10.3389/fmicb.2021.642811
+  snippet: grew best at 15 and 20°C
+  notes: In a separate diatom comparison Melosira nummuloides had two best temperatures.
+    The bacterial report gives one.
 canonical_examples:
 - taxon_id: NCBITaxon:2781979
   taxon_label: Pontibacterium sinense
   reference: DOI:10.1099/ijsem.0.006018
-  note: Pontibacterium sinense N1Y112T had a measured optimum of 28 degrees C, wholly
-    within the approximately 27-30-degree bin; growth occurred at 20-35 degrees C.
+  note: The coastal sediment isolate N1Y112 grew best at 28 °C within its reported
+    growth interval of 20–35 °C.
 causal_graphs:
-- graph_id: temperature_optimum_mid2_mesophile
-  title: Temperature-optimum-mid2 mesophile setpoint
+- graph_id: best_growth_temperature_of_pontibacterium_sinense
+  title: Best growth at 28 °C for Pontibacterium sinense N1Y112
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking baseline mesophile adaptation to a temperature
-    optimum between 27 and 30 °C.
+  scope_notes: The growth interval also gives a width of 15 °C. That difference belongs
+    on the temperature delta axis. The species description does not show what sets
+    the location of the peak.
+  description: For N1Y112 the species description gives two growth limits, 20 and
+    35 °C, and a single best temperature of 28 °C. The best temperature determines
+    the class.
   nodes:
-  - node_id: temperature_optimum_mid2_trait
+  - node_id: temperature_optimum_mid2
     label: temperature optimum mid2
     node_type: TRAIT
+    description: A temperature optimum phenotype in which the reported temperature
+      of best growth falls between approximately 27 and 30 °C.
     grounding: METPO:1000444
-    description: Temperature optimum approximately 27–30 °C.
   - node_id: temperature_optimum
     label: temperature optimum
     node_type: TRAIT
+    description: The temperature at which growth is best in a comparison.
     grounding: METPO:1000304
-    description: Ambient temperature supporting maximal growth.
-  - node_id: mesophilic_environment
-    label: mesophilic environment
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Habitat ambient temperature in the 27–30 °C range.
-  - node_id: baseline_mesophile_adaptation
-    label: baseline mesophile adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Standard mesophile membrane and enzyme repertoire matching a moderate
-      ambient-temperature setpoint.
-  - node_id: temperature_decrease
-    label: temperature decrease
-    node_type: ENVIRONMENTAL_FACTOR
-    description: A drop in ambient temperature below the growth setpoint.
-  - node_id: membrane_rigidity
-    label: membrane rigidification
-    node_type: QUALITY
-    description: Increased bilayer order/thickness and liquid-crystalline to gel transition
-      of the cytoplasmic membrane.
-  - node_id: unsaturated_fatty_acids
-    label: unsaturated fatty acids
-    node_type: CHEMICAL
-    description: Membrane fatty acyl chains bearing one or more double bonds (CHEBI:27208).
-    grounding: CHEBI:27208
-  - node_id: membrane_fluidity
-    label: membrane fluidity
-    node_type: QUALITY
-    description: Physical fluidity/disorder state of the cytoplasmic membrane.
-    grounding: METPO:1007505
-  - node_id: mesophile_category
-    label: mesophile category
-    node_type: STATE
-    description: Organisms growing between approximately 20 and 45 degrees C ambient
-      temperature.
+  - node_id: growth_temperature_interval
+    label: temperature range
+    node_type: TRAIT
+    description: The interval of temperatures reported to support growth of this isolate.
+    grounding: METPO:1000306
   edges:
-  - subject: mesophilic_environment
-    predicate: engages
-    object: baseline_mesophile_adaptation
-    description: Mesophilic environments engage baseline mesophile adaptation.
+  - subject: growth_temperature_interval
+    predicate: associated with
+    object: temperature_optimum_mid2
+    description: The reported optimum of 28 °C falls between the two growth limits
+      of N1Y112.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports mesophile homoviscous adaptation at moderate ambient temperature.
-  - subject: baseline_mesophile_adaptation
-    predicate: confers
-    object: temperature_optimum_mid2_trait
-    description: Baseline mesophile adaptation yields a 27–30 °C optimum.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports the 27–30 °C optimum as the baseline-mesophile outcome.
-    predicate_id: METPO:2007700
-  - subject: temperature_optimum_mid2_trait
+    - reference: DOI:10.1099/ijsem.0.006018
+      snippet: The strain grew at 20-35 °C
+      notes: The growth limits refer to the same strain as the optimum.
+    predicate_id: biolink:associated_with
+  - subject: temperature_optimum_mid2
     predicate: is a
     object: temperature_optimum
-    description: Temperature optimum mid2 is a quantitative bin of the temperature-optimum
-      phenotype.
+    description: At 28 °C this observation belongs to the 27–30 °C class of growth
+      optima.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the 27–30 °C optimum as a value within the temperature-optimum
-        distribution.
+    - reference: DOI:10.1099/ijsem.0.006018
+      snippet: optimum, 28 °C
+      notes: The temperature entry precedes the separate optima for pH and NaCl.
     predicate_id: rdfs:subClassOf
-  - subject: temperature_decrease
-    predicate: causes
-    object: membrane_rigidity
-    description: A temperature drop rigidifies and thickens the cytoplasmic membrane.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03925-23
-      notes: Temperature drops cause membrane rigidification and thickening and can
-        induce a liquid-crystalline to gel phase change; general bacterial mechanism.
-    predicate_id: biolink:causes
-  - subject: unsaturated_fatty_acids
-    predicate: increases
-    object: membrane_fluidity
-    description: Higher unsaturated fatty acid content fluidizes and thins the bilayer.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Increasing the saturated/unsaturated ratio toward UFAs increases fluidity;
-        UFAs are central membrane fluidizers.
-    predicate_id: RO:0002213
-  - subject: baseline_mesophile_adaptation
-    predicate: increases
-    object: unsaturated_fatty_acids
-    description: Homeoviscous mesophile adaptation raises unsaturated fatty acid content
-      to offset cooling.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Homeoviscous adaptation adjusts the saturated/unsaturated fatty-acid
-        ratio to maintain membrane fluidity at the growth temperature.
-    predicate_id: RO:0002213
-  - subject: membrane_fluidity
-    predicate: enables
-    object: baseline_mesophile_adaptation
-    description: Maintained membrane fluidity supports the baseline mesophile physiological
-      state.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03925-23
-      notes: Cells sense and correct membrane fluidity via desaturation to keep the
-        bilayer functional at the ambient temperature.
-    predicate_id: RO:0002327
-  - subject: temperature_optimum_mid2_trait
-    predicate: subclass of
-    object: mesophile_category
-    description: The 27-30 C optimum falls within the mesophile growth range.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Mesophiles grow between about 20 C and 45 C; 27-30 C lies inside this
-        range, making mid2 a mesophile subset.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.820411+00:00'
   curator: seed_from_metpo
@@ -242,4 +165,11 @@ curation_history:
     canonical example(s): Pontibacterium sinense (NCBITaxon:2781979; DOI:10.1099/ijsem.0.006018).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T05:23:08Z'
+  curator: codex
+  action: VERIFY_BEST_GROWTH_AT_28_DEGREES_IN_PONTIBACTERIUM_SINENSE
+  changes: Retain the coastal sediment isolate N1Y112 and give its reported temperature
+    optimum a separate place from its growth interval. Remove the unsupported causal
+    link from mesophilic adaptation to this narrow class.
   llm_assisted: true

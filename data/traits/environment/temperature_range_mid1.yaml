@@ -1,8 +1,8 @@
 identifier: METPO:1000450
 label: temperature range mid1
-definition: A temperature range phenotype in which the growth-supporting ambient temperature
-  range spans approximately 22–27 °C, characteristic of mesophilic physiology.
-definition_source: DOI:10.1146/annurev-micro-091313-103612
+definition: A temperature range phenotype in which growth occurs at ambient temperatures
+  between approximately 22 and 27 °C.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -19,165 +19,91 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: https://w3id.org/metpo/releases/2026-06-12/metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports the 22–27 °C range as a lower mesophile
-    growth range.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 7 categories (<10, ≥10-22, ≥22-27, ≥27-30, ≥30-34, ≥34-40, ≥40)
+  notes: Table 1, row Temp_range. This classification concerns the temperatures at
+    which growth occurs. The adjoining Temp_delta row describes a difference between
+    temperatures.
+- reference: DOI:10.1016/j.jphotobiol.2016.07.025
+  snippet: Chlorella vulgaris cultivated
+  notes: The authors name the green alga and compare growth under different amounts
+    of light.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of the temperature range
+  notes: The later BactoTraits release still treats the extent of the interval as
+    a separate measurement. Its thresholds differ from the earlier classification.
 canonical_examples:
-- taxon_id: NCBITaxon:1656892
-  taxon_label: Nakamurella aerolata
-  reference: DOI:10.1007/s00284-020-02274-y
-  note: Nakamurella aerolata DB0629T grew from 10 to 35 degrees C, a directly reported
-    25-degree breadth within the approximately 22-27-degree bin.
+- taxon_id: NCBITaxon:3077
+  taxon_label: Chlorella vulgaris
+  reference: DOI:10.1016/j.jphotobiol.2016.07.025
+  note: Chlorella vulgaris grew at 25 °C in a comparison of light levels. The highest
+    mean specific growth rate over the first week was 0.79 per day. The abstract does
+    not specify an isolate code.
 causal_graphs:
-- graph_id: temperature_range_mid1_lower_mesophile
-  title: Temperature-range-mid1 lower-mesophile range
+- graph_id: growth_of_chlorella_vulgaris_at_25_degrees
+  title: Growth of Chlorella vulgaris at 25 °C across a light comparison
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking lower-mesophile adaptation to a temperature
-    growth range of approximately 22–27 °C.
+  scope_notes: Light varied in this study. The data do not show that 25 °C was the
+    best temperature or identify either limit of the growth interval. The abstract
+    gives the species name without an isolate code.
+  description: The temperature was 25 °C throughout the comparison. The highest average
+    specific growth rate over the first week was 0.79 per day. The rate establishes
+    growth at a temperature inside the 22–27 °C class.
   nodes:
-  - node_id: temperature_range_mid1_trait
+  - node_id: temperature_range_mid1
     label: temperature range mid1
     node_type: TRAIT
+    description: A temperature range phenotype in which growth occurs at ambient temperatures
+      between approximately 22 and 27 °C.
     grounding: METPO:1000450
-    description: Temperature growth-supporting range approximately 22–27 °C.
   - node_id: temperature_range
     label: temperature range
     node_type: TRAIT
+    description: The range of ambient temperatures at which a microorganism grows.
     grounding: METPO:1000306
-    description: Span of ambient temperatures supporting growth.
-  - node_id: lower_mesophile_adaptation
-    label: lower-mesophile adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Mesophile membrane and enzyme adaptation sustaining growth at modest
-      ambient temperatures.
-  - node_id: temperature_decrease
-    label: temperature decrease
+  - node_id: temperature
+    label: temperature
     node_type: ENVIRONMENTAL_FACTOR
-    description: A drop in ambient growth temperature within or toward the mesophilic
-      range.
-  - node_id: membrane_rigidity
-    label: membrane rigidification/thickening
+    description: The ambient temperature held constant across the six light treatments.
+    grounding: PATO:0000146
+  - node_id: measured_growth_rate
+    label: growth rate
     node_type: QUALITY
-    description: Cooling-induced reduction of membrane fluidity and increased bilayer
-      thickness.
-  - node_id: fatty_acid_desaturation
-    label: fatty-acid desaturation
-    node_type: BIOLOGICAL_PROCESS
-    description: Introduction of double bonds into membrane fatty acyl chains.
-  - node_id: membrane_fluidity
-    label: membrane fluidity
-    node_type: QUALITY
-    description: Physical fluidity/viscosity state of the cell membrane lipid bilayer.
-    grounding: METPO:1007505
-  - node_id: branched_chain_amino_acids
-    label: branched-chain amino acids
-    node_type: CHEMICAL
-    description: Valine, leucine and isoleucine serving as precursors for branched-chain
-      fatty acids.
-  - node_id: anteiso_branched_fatty_acids
-    label: anteiso-branched fatty acids
-    node_type: CHEMICAL
-    description: Anteiso-branched-chain fatty acids that disorder membrane lipids.
-  - node_id: rna_thermometer_melting
-    label: RNA thermometer melting
-    node_type: MOLECULAR_FUNCTION
-    description: Temperature-dependent unfolding of 5-prime-UTR cis-elements controlling
-      translation.
-  - node_id: shine_dalgarno_exposure
-    label: Shine-Dalgarno sequence exposure
-    node_type: MOLECULAR_FUNCTION
-    description: Exposure of the ribosome-binding Shine-Dalgarno sequence enabling
-      translation.
-  - node_id: temperature_shift
-    label: temperature shift
-    node_type: ENVIRONMENTAL_FACTOR
-    description: A change in ambient growth temperature.
-  - node_id: dna_supercoiling
-    label: DNA supercoiling
-    node_type: QUALITY
-    description: DNA topological state acting as a thermosensor that reprograms transcription.
+    description: The average specific growth rate of the algal population over the
+      first week.
+    grounding: PATO:0001492
   edges:
-  - subject: lower_mesophile_adaptation
-    predicate: confers
-    object: temperature_range_mid1_trait
-    description: Lower-mesophile adaptation enables growth across 22–27 °C.
+  - subject: temperature
+    predicate: associated with
+    object: measured_growth_rate
+    description: The study recorded growth at 25 °C across a comparison of light levels.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports homoviscous mesophile adaptation as the lower-mesophile range
-        mechanism.
-    predicate_id: METPO:2007700
-  - subject: temperature_range_mid1_trait
+    - reference: DOI:10.1016/j.jphotobiol.2016.07.025
+      snippet: C. vulgaris cultivation at 25°C
+      notes: The study varied irradiance while keeping the temperature fixed.
+    predicate_id: biolink:associated_with
+  - subject: measured_growth_rate
+    predicate: associated with
+    object: temperature_range_mid1
+    description: A mean rate of 0.79 per day in the first week confirms positive growth
+      at a temperature inside the 22–27 °C class.
+    evidence:
+    - reference: DOI:10.1016/j.jphotobiol.2016.07.025
+      snippet: average specific growth rate (0.79 d(-1))
+      notes: The authors report this rate for the first seven days. The temperature
+        alone would give no evidence of positive growth.
+    predicate_id: biolink:associated_with
+  - subject: temperature_range_mid1
     predicate: is a
     object: temperature_range
-    description: Temperature range mid1 is a quantitative bin of the temperature-range
-      phenotype.
+    description: Growth at 25 °C places this observation in the 22–27 °C class of
+      growth temperatures.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the 22–27 °C range as a value within the temperature-range distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: Range of temperature where a strain can grow
+      notes: Table 1 gives seven classes for growth temperatures. A separate row covers
+        their difference.
     predicate_id: rdfs:subClassOf
-  - subject: temperature_decrease
-    predicate: causes
-    object: membrane_rigidity
-    description: Cooling reduces membrane fluidity and increases bilayer thickness,
-      the initiating physical signal for adaptation.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Membrane rigidification and increased thickness act as the primary physical
-        signal upon cooling.
-    predicate_id: biolink:causes
-  - subject: fatty_acid_desaturation
-    predicate: increases
-    object: membrane_fluidity
-    description: Double bonds disrupt tight acyl-chain packing, reversing cold-induced
-      rigidification.
-    evidence:
-    - reference: DOI:10.1128/spectrum.03925-23
-      notes: Desaturation fluidizes the membrane and reduces thickness; strong and
-        broadly conserved principle.
-    predicate_id: RO:0002213
-  - subject: anteiso_branched_fatty_acids
-    predicate: increases
-    object: membrane_fluidity
-    description: Anteiso chains disorder lipids effectively, supporting growth at
-      lower temperatures.
-    evidence:
-    - reference: DOI:10.3390/cells12101353
-      notes: Anteiso-BCFAs are more effective at fluidizing membranes than iso-BCFAs;
-        generalizable across many Gram-positives.
-    predicate_id: RO:0002213
-  - subject: branched_chain_amino_acids
-    predicate: precursor for
-    object: anteiso_branched_fatty_acids
-    description: Branched-chain amino acids supply carbon skeletons for iso/anteiso-branched
-      fatty acid synthesis.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Iso- and anteiso-branched FAs are derived from valine, leucine, and isoleucine
-        precursors.
-  - subject: rna_thermometer_melting
-    predicate: exposes
-    object: shine_dalgarno_exposure
-    description: Temperature-dependent melting of RNA thermometers exposes the Shine-Dalgarno
-      sequence to control translation.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: 5'-UTR cis-elements occlude or expose Shine-Dalgarno sequences to control
-        translation; strong general mechanism.
-  - subject: temperature_shift
-    predicate: changes
-    object: dna_supercoiling
-    description: DNA topology functions as a thermosensor that globally reprograms
-      transcription after temperature change.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: DNA topology acts as a thermosensor; cold stress enhances negative DNA
-        supercoiling.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.823745+00:00'
   curator: seed_from_metpo
@@ -253,4 +179,11 @@ curation_history:
     canonical example(s): Nakamurella aerolata (NCBITaxon:1656892; DOI:10.1007/s00284-020-02274-y).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T05:23:09Z'
+  curator: codex
+  action: DISTINGUISH_OBSERVED_GROWTH_AT_25_DEGREES_FROM_A_25_DEGREE_DIFFERENCE
+  changes: Use the reported growth of Chlorella vulgaris at 25 °C for the 22–27 °C
+    class. Remove the assignment made from the difference between two temperatures
+    that lie outside the class.
   llm_assisted: true

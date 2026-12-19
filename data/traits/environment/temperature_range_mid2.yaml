@@ -1,8 +1,8 @@
 identifier: METPO:1000451
 label: temperature range mid2
-definition: A temperature range phenotype in which the growth-supporting ambient temperature
-  range spans approximately 27–30 °C, characteristic of mesophilic physiology.
-definition_source: DOI:10.1146/annurev-micro-091313-103612
+definition: A temperature range phenotype in which growth occurs at ambient temperatures
+  between approximately 27 and 30 °C.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -19,180 +19,92 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: https://w3id.org/metpo/releases/2026-06-12/metpo.owl
 evidence:
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports the 27–30 °C range as a typical mesophile
-    growth range.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 7 categories (<10, ≥10-22, ≥22-27, ≥27-30, ≥30-34, ≥34-40, ≥40)
+  notes: Table 1, row Temp_range. This classification concerns the temperatures at
+    which growth occurs. The adjoining Temp_delta row describes a difference between
+    temperatures.
+- reference: DOI:10.1186/s13568-017-0443-9
+  snippet: PCC 6714 was purchased from Pasteur Culture Collection
+  notes: The article identifies the strain used for the growth measurements.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of the temperature range
+  notes: The later BactoTraits release still treats the extent of the interval as
+    a separate measurement. Its thresholds differ from the earlier classification.
 canonical_examples:
-- taxon_id: NCBITaxon:2593654
-  taxon_label: Pseudomonas mangiferae
-  reference: DOI:10.1099/ijsem.0.003657
-  note: Pseudomonas mangiferae DMKU BBB3-04T grew from 12 to 40 degrees C, a directly
-    reported 28-degree breadth within the approximately 27-30-degree bin.
+- taxon_id: NCBITaxon:1147
+  taxon_label: Synechocystis sp. PCC 6714
+  reference: DOI:10.1186/s13568-017-0443-9
+  note: Synechocystis sp. PCC 6714 grew at 28 °C. The authors give a mean growth rate
+    of 0.672 per day for the photobioreactor comparison. This measurement concerns
+    growth of the population.
 causal_graphs:
-- graph_id: temperature_range_mid2_baseline_mesophile
-  title: Temperature-range-mid2 baseline-mesophile range
+- graph_id: growth_at_28_degrees_in_synechocystis_pcc_6714
+  title: A positive growth rate at 28 °C in Synechocystis sp. PCC 6714
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking baseline mesophile adaptation to a temperature
-    growth range of approximately 27–30 °C.
+  scope_notes: The growth rate establishes growth at a single temperature. It leaves
+    both endpoints and the temperature of fastest growth open. The discussion of polymer
+    accumulation in PCC 6803 concerns a different strain and a different outcome.
+  description: The authors recorded growth of PCC 6714 at 28 °C. They report a mean
+    of 0.672 per day and a maximum of 0.792 per day for this comparison. The temperature
+    of the measurements falls within the 27–30 °C class.
   nodes:
-  - node_id: temperature_range_mid2_trait
+  - node_id: temperature_range_mid2
     label: temperature range mid2
     node_type: TRAIT
+    description: A temperature range phenotype in which growth occurs at ambient temperatures
+      between approximately 27 and 30 °C.
     grounding: METPO:1000451
-    description: Temperature growth-supporting range approximately 27–30 °C.
   - node_id: temperature_range
     label: temperature range
     node_type: TRAIT
+    description: The range of ambient temperatures at which a microorganism grows.
     grounding: METPO:1000306
-    description: Span of ambient temperatures supporting growth.
-  - node_id: baseline_mesophile_adaptation
-    label: baseline mesophile adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Standard mesophile membrane and enzyme repertoire supporting growth
-      at moderate ambient temperatures.
-  - node_id: homeoviscous_adaptation
-    label: homeoviscous adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Regulation of membrane lipid composition to maintain constant viscosity/fluidity
-      across temperatures.
-    grounding: METPO:1016200
-  - node_id: membrane_fluidity
-    label: membrane fluidity
+  - node_id: temperature
+    label: temperature
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The temperature shared by the photobioreactor growth measurements
+      for PCC 6714.
+    grounding: PATO:0000146
+  - node_id: measured_growth_rate
+    label: growth rate
     node_type: QUALITY
-    description: Fluid state of the lipid bilayer required for membrane function.
-    grounding: METPO:1007505
-  - node_id: unsaturated_fatty_acid_fraction
-    label: unsaturated fatty acid fraction
-    node_type: CHEMICAL
-    description: Proportion of unsaturated fatty acids in membrane phospholipids.
-  - node_id: hopanoids_sterol_like
-    label: hopanoids / sterol-like molecules
-    node_type: CHEMICAL
-    description: Membrane-embedded sterol-like regulators of bilayer fluidity.
-  - node_id: elevated_temperature
-    label: elevated temperature
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Increase in ambient growth temperature.
-  - node_id: rna_thermometer
-    label: RNA thermometer 5′-UTR structure
-    node_type: RNA
-    description: Temperature-responsive mRNA 5′-UTR secondary structure controlling
-      translation initiation.
-  - node_id: temperature_shift
-    label: temperature shift / heat shock
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Abrupt change in ambient temperature, including heat shock.
-  - node_id: heat_shock_proteins
-    label: heat-shock proteins / chaperones
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Molecular chaperones induced by thermal stress that maintain proteostasis.
-  - node_id: protein_denaturation
-    label: protein denaturation / aggregation
-    node_type: BIOLOGICAL_PROCESS
-    description: Loss of protein structure and aggregation under thermal stress.
-  - node_id: mesophilic_organisms
-    label: mesophilic organisms
-    node_type: STATE
-    description: Organisms growing at moderate temperatures (~20-45 °C).
+    description: Average rate of growth of the cyanobacterial population in the reported
+      comparison.
+    grounding: PATO:0001492
   edges:
-  - subject: baseline_mesophile_adaptation
-    predicate: confers
-    object: temperature_range_mid2_trait
-    description: Baseline mesophile adaptation enables growth across 27–30 °C.
+  - subject: temperature
+    predicate: associated with
+    object: measured_growth_rate
+    description: The growth curves for PCC 6714 were recorded at a fixed temperature
+      of 28 °C.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports baseline mesophile homeoviscous adaptation as the range mechanism.
-    predicate_id: METPO:2007700
-  - subject: temperature_range_mid2_trait
+    - reference: DOI:10.1186/s13568-017-0443-9
+      snippet: temperature of 28 °C
+      notes: The authors specify this temperature for all photobioreactor measurements.
+    predicate_id: biolink:associated_with
+  - subject: measured_growth_rate
+    predicate: associated with
+    object: temperature_range_mid2
+    description: The mean growth rate was positive at 28 °C. This observation falls
+      within the 27–30 °C class.
+    evidence:
+    - reference: DOI:10.1186/s13568-017-0443-9
+      snippet: 0.672 ± 0.07 day−1
+      notes: The authors give this as the mean in the growth comparison. The maximum
+        in the same comparison was higher.
+    predicate_id: biolink:associated_with
+  - subject: temperature_range_mid2
     predicate: is a
     object: temperature_range
-    description: Temperature range mid2 is a quantitative bin of the temperature-range
-      phenotype.
+    description: The 27–30 °C class records where growth occurred. A difference of
+      28 °C between two distant limits cannot establish this observation.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the 27–30 °C range as a value within the temperature-range distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: Range of temperature where a strain can grow
+      notes: Table 1 gives seven classes for growth temperatures. A separate row covers
+        their difference.
     predicate_id: rdfs:subClassOf
-  - subject: homeoviscous_adaptation
-    predicate: maintains
-    object: membrane_fluidity
-    description: Homeoviscous adaptation maintains membrane lipid viscosity/fluidity.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Homeoviscous adaptation regulates membrane lipid viscosity; generic background
-        mechanism for mesophilic temperature tolerance.
-  - subject: unsaturated_fatty_acid_fraction
-    predicate: increases
-    object: membrane_fluidity
-    description: Increased unsaturated fatty acid fraction increases membrane fluidity.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: Higher unsaturated content increases fluidity; canonical general bacterial
-        thermoadaptation mechanism.
-    predicate_id: RO:0002213
-  - subject: hopanoids_sterol_like
-    predicate: regulates
-    object: membrane_fluidity
-    description: Hopanoids / sterol-like molecules regulate membrane fluidity.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Hopanoids and sterol-like molecules act as regulators of membrane fluidity;
-        broad membrane-modulator edge.
-    predicate_id: RO:0002211
-  - subject: membrane_fluidity
-    predicate: confers
-    object: temperature_range_mid2_trait
-    description: Maintained membrane fluidity enables growth across the mid2 temperature
-      range.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      notes: Functional membrane fluidity underlies homeoviscous adaptation supporting
-        the mesophile range.
-    predicate_id: METPO:2007700
-  - subject: elevated_temperature
-    predicate: opens
-    object: rna_thermometer
-    description: Elevated temperature melts/opens RNA thermometer 5′-UTR secondary
-      structure.
-    evidence:
-    - reference: DOI:10.1007/s12551-025-01290-1
-      notes: 5′-UTR secondary structures melt upon heat exposure, exposing ribosome
-        binding sites; broad review-level support.
-  - subject: temperature_shift
-    predicate: induces
-    object: heat_shock_proteins
-    description: Temperature shift / heat shock induces heat-shock proteins and chaperones.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: Temperature shifts induce heat- and cold-shock proteins; high-confidence
-        general stress-response edge.
-  - subject: heat_shock_proteins
-    predicate: counteracts
-    object: protein_denaturation
-    description: Heat-shock proteins / chaperones counteract protein denaturation
-      and aggregation.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: Chaperones counteract denaturation and aid tolerance; strong general
-        proteostasis edge.
-  - subject: baseline_mesophile_adaptation
-    predicate: characterizes
-    object: mesophilic_organisms
-    description: Mesophilic organisms grow between ~20 °C and ~45 °C, bracketing the
-      mid2 range.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Mesophiles grow between room temperature (~20 °C) and ~45 °C; scope-defining
-        edge placing 27-30 °C within mesophily.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.824255+00:00'
   curator: seed_from_metpo
@@ -267,4 +179,11 @@ curation_history:
   action: GROUND_CAUSAL_NODES
   changes: Grounded 1 causal-node grounding field(s) via mappings/node_grounding.tsv
     (METPO:1016200×1).
+  llm_assisted: true
+- timestamp: '2026-12-19T05:23:09Z'
+  curator: codex
+  action: GROUND_THE_27_TO_30_DEGREE_CLASS_IN_A_MEASURED_GROWTH_RATE
+  changes: Use growth of PCC 6714 at 28 °C to establish membership in the 27–30 °C
+    class. Separate this measurement from an interval that happens to have a width
+    of 28 °C.
   llm_assisted: true
