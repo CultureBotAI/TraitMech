@@ -294549,6 +294549,11 @@
         "reference": "DOI:10.1371/journal.pbio.3002245",
         "snippet": "This occurs without an increase in lifespan, proving that at least in yeast, lifespan is distinct from senescence and loss of fitness.",
         "notes": "Horkai et al. 2023, PMID:37643155, PMC10464975; Results, Suppression of age-linked phenotypic change, directly checked against publisher text and primary XML. Galactose-aged diploid MEP cells retained better performance without longer lifespan. This engineered mother-enrichment system and its platform-dependent results are not universal natural-taxon claims. The authors also use replicative ageing for passage through divisions without senescent decline; that broader usage is not the operational phenotype defined here. Figure 1D compares population viability over time. The Results attribute a specific estimate of shorter lifespan to an earlier report. The competition assay and the viability comparison have different endpoints."
+      },
+      {
+        "reference": "DOI:10.1098/rsob.250249",
+        "snippet": "Small microcolonies founded by young mothers (with one or two previous divisions) showed an intermediate size distribution.",
+        "notes": "Delgado-Rom\u00e1n et al. (2026), Figures 2E, 3B\u2013C and 4B\u2013D. Among small microcolonies, those founded by newborns tended to have more cells than those founded by mothers with at least three prior divisions. Higher Whi5 expression shifted the distribution toward small colonies in a separate comparison. The population enriched for young mothers entered S earlier than the newborn-rich control and finished G2/M at about the same time. These population and lineage measurements do not establish a prolonged G1 in young mothers or a change in lifespan."
       }
     ],
     "discussions": [
@@ -294610,6 +294615,13 @@
         "action": "ADD_WHI5_REPLICATIVE_AGING_MECHANISM",
         "changes": "Record the contribution of Whi5 to the G1 delay in aging mothers and distinguish the timing result from lifespan and final arrest. Separate W303 experiments from the S288c sequence reference. Add a laboratory example and verify eight excerpts.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T18:05:24Z",
+        "curator": "codex",
+        "action": "CURATE_CAUSAL_GRAPH",
+        "changes": "Add the measured partition of Whi5 and the rise in maternal signal upstream of the late G1 delay. Distinguish the measured partition from the simulated contribution of continued synthesis. Link the last completed division to both prolonged intervals. Compare with younger lineages and recalculate founder ages and colony sizes from the original supplementary table.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
@@ -294617,8 +294629,8 @@
         "graph_id": "whi5_and_replicative_g1_delay",
         "title": "Whi5 and late-life slowing of division in budding yeast",
         "scope_status": "MECHANISTIC",
-        "description": "In aging Saccharomyces cerevisiae mothers, higher Whi5 levels contribute to a longer G1 phase. The delay accounts for part of the decline in division rate.",
-        "scope_notes": "The evidence combines division-resolved imaging in W303 derivatives with depletion of a tagged protein expressed from a strong promoter. The intervention alters a phase marker. Different strains supply the timing, accumulation and depletion measurements. This branch does not explain every delayed phase, terminal arrest or lifespan. It makes no claim about the molecular basis of decline in bacteria or fission yeast.",
+        "description": "Aging Saccharomyces cerevisiae mothers retain a larger share of Whi5 at division. As Whi5 accumulates, it contributes to a longer G1 phase. Other phases also lengthen in the final completed cycle.",
+        "scope_notes": "The evidence combines division-resolved imaging in W303 derivatives with depletion of a tagged protein expressed from a strong promoter. The intervention alters a phase marker. Different strains supply the timing, accumulation and depletion measurements. This branch does not explain every delayed phase, terminal arrest or lifespan. It makes no claim about the molecular basis of decline in bacteria or fission yeast. The separate study of young lineages measured colony sizes and compared phase timing in enriched populations. It does not establish that G1 is prolonged early in life.",
         "nodes": [
           {
             "node_id": "whi5_cell_cycle_repressor",
@@ -294667,11 +294679,55 @@
             "node_type": "TRAIT",
             "grounding": "traitmech:000709",
             "description": "Here the decline is slower production of daughters across a mother cell\u2019s replicative life. Mortality risk and the number of divisions before death are separate outcomes."
+          },
+          {
+            "node_id": "replicative_age_whi5_partition",
+            "label": "preferential retention of Whi5 by the mother at division",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The aging mother receives a greater share of the Whi5 signal than her daughter when the two cells divide.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0008356 covers asymmetric cell division more broadly. GO:0045167 concerns localization involved in cell fate determination. The observation here measures the partition of one protein."
+          },
+          {
+            "node_id": "replicative_age_whi5_accumulation",
+            "label": "accumulation of Whi5 in aging mother cells",
+            "node_type": "STATE",
+            "description": "An increase in total Whi5 signal in the mother over successive divisions. The amount present reflects both the protein she inherits and changes during the cell cycle.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a measured change in the amount of a particular protein over the replicative life of the mother. The protein identifier refers to the molecule and cannot identify this state."
           }
         ],
         "edges": [
           {
             "subject": "whi5_cell_cycle_repressor",
+            "predicate": "participates in",
+            "predicate_id": "biolink:participates_in",
+            "object": "replicative_age_whi5_partition",
+            "description": "Whi5 partitions unequally between the aging mother and her daughter.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1101/gad.312140.118",
+                "snippet": "Whi5 was preferentially retained in mother cells during cell division",
+                "notes": "Neurohr et al., Figure 5A\u2013B. The authors measured the fluorescent signal after nuclear import in A36566. They analyzed 18 of 20 cells and excluded two that died before reaching the signal threshold. Whi5 is the protein being partitioned. The experiment leaves the retention mechanism open."
+              }
+            ]
+          },
+          {
+            "subject": "replicative_age_whi5_partition",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "replicative_age_whi5_accumulation",
+            "description": "Keeping a larger fraction of the protein at division contributes to the rise in maternal Whi5.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1101/gad.312140.118",
+                "snippet": "Preferential retention of Whi5 in the mother cell nucleus accelerates this process.",
+                "notes": "Neurohr et al., Figure 5B\u2013C and Supplemental Figure S6C. The partition and signal changes were measured. A simulation attributed most of the accumulation to increased synthesis during long cycles. The data do not independently quantify how much each process contributes."
+              }
+            ]
+          },
+          {
+            "subject": "replicative_age_whi5_accumulation",
             "predicate": "contributes to",
             "predicate_id": "RO:0002326",
             "object": "replicative_age_g1_delay",
@@ -294693,8 +294749,8 @@
             "evidence": [
               {
                 "reference": "DOI:10.1101/gad.312140.118",
-                "snippet": "age-induced proliferation decline",
-                "notes": "Neurohr et al. (2018), scientific abstract, opening Results, Figure 1 and Supplemental Figure S1A\u2013C. In A35242 the authors compared divisions 2\u20135 with the last completed division. Both G1 and the combined S/G2/M interval lengthened. Among 40 cells, 22 ended in G1 and 18 ended at other stages. The duration comparison concerns completed cycles. The phase at death is a separate observation. The graph uses the decline in division rate and leaves causes of death open."
+                "snippet": "during the last cell division, both G1 and the combined duration of S, G2, and M phase were extended.",
+                "notes": "Neurohr et al., opening Results and Supplemental Figure S1A\u2013C. In A35242, divisions 2\u20135 were compared with the last completed division. Both intervals lengthened, so the G1 delay explains only part of the slowdown. The 22 of 40 mothers that ended in G1 and 18 that ended at other stages describe a separate outcome, terminal arrest."
               }
             ]
           }
