@@ -1,9 +1,8 @@
 identifier: traitmech:000118
 label: staphylococcus arrangement
-definition: A cell arrangement in which dividing cocci form irregular three-dimensional
-  grape-like clusters because division planes occur in multiple, non-orthogonal orientations
-  and daughter cells remain attached.
-definition_source: DOI:10.1128/MMBR.00001-06
+definition: An arrangement in which cocci form irregular clusters that resemble bunches
+  of grapes.
+definition_source: DOI:10.1128/jb.129.3.1518-1523.1977
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -12,139 +11,151 @@ parent_traits:
 synonyms:
 - synonym_text: cluster-forming cocci
   synonym_type: RELATED_SYNONYM
-  source: DOI:10.1128/MMBR.00001-06
+  source: DOI:10.1128/jb.129.3.1518-1523.1977
 evidence:
-- reference: DOI:10.1128/MMBR.00001-06
-  notes: Young's review treats clustered coccal arrangement as a division-plane- determined
-    heritable morphology.
-- reference: DOI:10.1038/ncomms4842
-  notes: Division-plane orientation and daughter-cell separation govern formation
-    of three-dimensional coccal clusters.
+- reference: DOI:10.1128/jb.129.3.1518-1523.1977
+  snippet: regularly arranged cell packets
+  notes: The paper distinguishes the familiar arrangement from regular packets in
+    the same species.
+- reference: DOI:10.7759/cureus.731
+  snippet: cubical packets of eight and irregular clusters
+  notes: The review lists both arrangements in Kocuria. A group of this shape does
+    not identify the genus.
+- reference: DOI:10.1038/s41467-020-17940-9
+  snippet: three different strains
+  notes: The later observations distinguish the angle to the last plane from the angle
+    to an earlier one.
+- reference: DOI:10.1111/j.1574-6976.2007.00098.x
+  snippet: truly round-shaped
+  notes: Here the authors refer to the shape of single cells.
 canonical_examples:
 - taxon_id: NCBITaxon:1280
   taxon_label: Staphylococcus aureus
-  note: Namesake of the staphylococcal arrangement (grape-like irregular clusters
-    from division in multiple planes).
-  reference: PMID:845124
+  reference: DOI:10.1128/jb.129.3.1518-1523.1977
+  note: The study describes the usual grape-like clusters and distinguishes them from
+    regular packets observed in the same species.
 causal_graphs:
-- graph_id: staphylococcus_irregular_division_cluster
-  title: Staphylococcus arrangement via multi-plane non-orthogonal division
-  description: Evidence-backed causal sketch linking non-orthogonal multi-plane division
-    and incomplete daughter-cell separation to irregular grape-like coccal clusters.
+- graph_id: irregular_coccal_clusters_and_successive_planes
+  title: Irregular clusters of cocci and the angles between division planes
+  description: The positions of cells in a cluster can be irregular even when consecutive
+    division planes meet at right angles. In the Staphylococcus aureus cells examined,
+    a right angle between successive planes did not require three mutually perpendicular
+    planes.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: The arrangement describes the appearance of a group. The older study
+    interpreted changes in position after division as contributing to clustering.
+    Later imaging of three strains tested the angles between division planes. An irregular
+    cluster by itself establishes neither the angles nor the identity of the organism.
   nodes:
   - node_id: staphylococcus_trait
     label: staphylococcus arrangement
     node_type: TRAIT
+    description: An arrangement in which cocci form irregular clusters that resemble
+      bunches of grapes.
     grounding: traitmech:000118
-    description: Cocci forming irregular three-dimensional grape-like clusters.
-  - node_id: cell_division
+  - node_id: round_individual_cocci
+    label: coccus shaped
+    node_type: TRAIT
+    description: The shape of an individual cell, distinguished from the arrangement
+      of its neighbors.
+    grounding: METPO:1000668
+  - node_id: division_of_cocci_in_clusters
     label: cell division
     node_type: BIOLOGICAL_PROCESS
+    description: Cell division considered over successive generations of cocci.
     grounding: GO:0051301
-    description: Bacterial binary fission.
-  - node_id: multiplane_nonorthogonal_division
-    label: multi-plane non-orthogonal division
+  - node_id: consecutive_division_planes
+    label: perpendicular to
     node_type: QUALITY
-    description: Successive division planes oriented in multiple non-orthogonal directions.
-  - node_id: facz
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FacZ
-    node_type: GENE_OR_PROTEIN
-    description: S. aureus division-site placement factor that prevents aberrant Z-ring
-      placement.
-  - node_id: gpsb
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: GpsB
-    node_type: GENE_OR_PROTEIN
-    description: Conserved cell-division regulator that promotes lateral interactions
-      between FtsZ filaments.
-  - node_id: ftsz
-    label: FtsZ
-    node_type: GENE_OR_PROTEIN
-    description: Tubulin-like central divisome protein forming the cytokinetic Z-ring.
-    grounding: InterPro:IPR000158
-  - node_id: ftsz_ring
-    label: FtsZ Z-ring
-    node_type: CELLULAR_LOCALIZATION
-    description: Dynamic treadmilling FtsZ polymer ring that establishes the division
-      site.
-  - node_id: divisome_pg_synthesis
-    label: divisome peptidoglycan synthesis at division site
-    node_type: BIOLOGICAL_PROCESS
-    description: Septal peptidoglycan synthesis machinery organized at the division
-      site.
+    description: The right angle between consecutive division planes in the microscopy
+      study.
+    grounding: PATO:0002434
+  - node_id: orientation_over_three_divisions
+    label: orientation
+    node_type: QUALITY
+    description: The orientation of the new plane relative to the plane two divisions
+      earlier.
+    grounding: PATO:0000133
+  - node_id: irregular_pattern_of_the_group
+    label: irregular spatial pattern
+    node_type: QUALITY
+    description: The cells in the group lack the regular placement seen in a cubical
+      packet.
+    grounding: PATO:0000330
+  - node_id: position_of_cells_after_division
+    label: position
+    node_type: QUALITY
+    description: The positions that cells occupy relative to their neighbors after
+      division.
+    grounding: PATO:0000140
   edges:
-  - subject: multiplane_nonorthogonal_division
-    predicate: causes
+  - subject: round_individual_cocci
+    predicate: associated with
+    object: irregular_pattern_of_the_group
+    description: Rounded cells can form irregular groups. The two terms describe different
+      scales.
+    evidence:
+    - reference: DOI:10.1111/j.1574-6976.2007.00098.x
+      snippet: staphylococci or Neisseria cells
+      notes: The authors describe these cells as round.
+    - reference: DOI:10.7759/cureus.731
+      snippet: cocci arranged in pairs, short chains, tetrads
+      notes: The list continues through cubical packets and irregular clusters.
+    predicate_id: biolink:associated_with
+  - subject: division_of_cocci_in_clusters
+    predicate: associated with
+    object: consecutive_division_planes
+    description: Each new plane in the imaging study was perpendicular to the immediately
+      preceding plane.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-17940-9
+      snippet: plane of division is always perpendicular to the previous one
+      notes: The comparison is between consecutive cycles.
+    predicate_id: biolink:associated_with
+  - subject: consecutive_division_planes
+    predicate: associated with
+    object: orientation_over_three_divisions
+    description: More than one plane can be perpendicular to the last plane. Its orientation
+      relative to the earlier plane can vary.
+    evidence:
+    - reference: DOI:10.1038/s41467-020-17940-9
+      snippet: irrespective of its orientation in relation to the penultimate division
+        plane
+      notes: An angle between two consecutive planes does not determine the third.
+    predicate_id: biolink:associated_with
+  - subject: division_of_cocci_in_clusters
+    predicate: associated with
+    object: position_of_cells_after_division
+    description: The earlier study describes changes in the relative positions of
+      cells after division.
+    evidence:
+    - reference: DOI:10.1128/jb.129.3.1518-1523.1977
+      snippet: After cell division, the cells usually become translocated
+      notes: The abstract describes movement after division.
+    predicate_id: biolink:associated_with
+  - subject: position_of_cells_after_division
+    predicate: contributes to
+    object: irregular_pattern_of_the_group
+    description: The authors attributed the grape-like appearance in part to shifts
+      in cell position after division.
+    evidence:
+    - reference: DOI:10.1128/jb.129.3.1518-1523.1977
+      snippet: to form grape-like clusters
+      notes: The contribution of displacement is the interpretation in the earlier
+        study.
+    predicate_id: RO:0002326
+  - subject: irregular_pattern_of_the_group
+    predicate: defines
     object: staphylococcus_trait
-    description: Multi-plane non-orthogonal division with incomplete separation generates
-      3D coccal clusters.
+    description: An irregular grape-like group of cocci has this arrangement.
     evidence:
-    - reference: DOI:10.1038/ncomms4842
-      notes: Division-plane orientation and daughter-cell separation govern formation
-        of three-dimensional coccal clusters.
-    predicate_id: biolink:causes
-  - subject: cell_division
-    predicate: confers
-    object: staphylococcus_trait
-    description: Bacterial cell division underlies coccal cluster formation.
-    evidence:
-    - reference: DOI:10.1128/MMBR.00001-06
-      notes: Young treats clustered coccal arrangement as a division-plane- determined
-        heritable morphology.
-    predicate_id: METPO:2007700
-  - subject: facz
-    predicate: prevents aberrant placement of
-    object: ftsz_ring
-    description: FacZ prevents aberrant membrane invaginations and multiple/mispositioned
-      FtsZ cytokinetic rings.
-    evidence:
-    - reference: DOI:10.1038/s41564-024-01607-y
-      notes: '"Inactivation of FacZ produced aberrant membrane invaginations and multiple
-        FtsZ cytokinetic rings"; peer-reviewed S. aureus phenotype.'
-  - subject: facz
-    predicate: interacts with
-    object: gpsb
-    description: FacZ directly interacts with the division regulator GpsB.
-    evidence:
-    - reference: DOI:10.1038/s41564-024-01607-y
-      notes: '"FacZ interacts directly with GpsB both in vitro and in vivo"; direct
-        biochemical and cellular interaction.'
-    predicate_id: biolink:interacts_with
-  - subject: facz
-    predicate: antagonizes
-    object: gpsb
-    description: FacZ antagonizes GpsB to prevent spurious Z-ring formation and aberrant
-      envelope invaginations.
-    evidence:
-    - reference: DOI:10.1038/s41564-024-01607-y
-      notes: Authors propose FacZ antagonizes GpsB to prevent spurious Z-ring formation;
-        peer-reviewed proposed model.
-  - subject: gpsb
-    predicate: promotes lateral interactions between
-    object: ftsz
-    description: GpsB promotes lateral interactions between FtsZ filaments.
-    evidence:
-    - reference: DOI:10.1038/s41564-024-01607-y
-      notes: '"GpsB itself interacts with FtsZ and promotes lateral interactions between
-        FtsZ filaments."'
-  - subject: ftsz_ring
-    predicate: organizes
-    object: divisome_pg_synthesis
-    description: Treadmilling FtsZ Z-ring organizes the divisome peptidoglycan synthesis
-      machinery at the division site.
-    evidence:
-    - reference: DOI:10.1038/s41564-024-01607-y
-      notes: '"the septum is built by the divisome organized by treadmilling FtsZ
-        polymers that form a dynamic Z-ring to establish the division site."'
+    - reference: DOI:10.1128/jb.129.3.1518-1523.1977
+      snippet: usually forms grape-like clusters
+      notes: The term describes the visible group.
+    - reference: DOI:10.7759/cureus.731
+      snippet: both tetrads (Micrococci) and irregular clusters
+      notes: The review distinguishes this pattern from regular packets.
+    predicate_id: METPO:2007500
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -213,4 +224,11 @@ curation_history:
     the tranche: set graph scope staphylococcus_irregular_division_cluster=NONMECHANISTIC
     with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (facz, gpsb).'
+  llm_assisted: true
+- timestamp: '2026-12-19T14:12:28Z'
+  curator: codex
+  action: SEPARATE_CLUSTER_APPEARANCE_FROM_DIVISION_ANGLES
+  changes: Describe irregular grape-like groups independently of the orientation of
+    each division plane. Retain the species example with its original paper and compare
+    the earlier interpretation with direct observations of three strains.
   llm_assisted: true

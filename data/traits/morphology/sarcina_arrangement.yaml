@@ -1,8 +1,8 @@
 identifier: traitmech:000120
 label: sarcina arrangement
-definition: A cell arrangement in which cocci divide in three perpendicular planes
-  and remain attached as cubic packets of eight (sarcinae).
-definition_source: DOI:10.1128/MMBR.00001-06
+definition: An arrangement of cocci in cubical packets, typically with eight cells
+  in a packet.
+definition_source: DOI:10.7759/cureus.731
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -11,182 +11,150 @@ parent_traits:
 synonyms:
 - synonym_text: cubic packet cocci
   synonym_type: RELATED_SYNONYM
-  source: DOI:10.1128/MMBR.00001-06
+  source: DOI:10.7759/cureus.731
 evidence:
-- reference: DOI:10.1128/MMBR.00001-06
-  notes: Young's review treats the sarcina cubic packet as a division-plane-determined
-    coccal arrangement.
-- reference: DOI:10.1038/ncomms4842
-  notes: Three-plane division with incomplete daughter-cell separation yields cubic
-    eight-cell packets.
+- reference: DOI:10.7759/cureus.731
+  snippet: cubical packets of eight
+  notes: The review lists these packets separately from tetrads and irregular clusters
+    in Kocuria.
+- reference: DOI:10.1139/m80-036
+  snippet: packet of eight cells
+  notes: The authors often saw incomplete separation through this stage in S. ureae.
+- reference: DOI:10.5858/arpa.2016-0028-rs
+  snippet: cuboid shape, tetrad arrangement
+  notes: The Sarcina ventriculi review describes both features. Its abstract gives
+    no count of eight for an individual packet.
+- reference: DOI:10.4056/sigs.761
+  snippet: predominantly in tetrads
+  notes: In the description of K. sedentarius, groups of four can themselves form
+    part of a larger packet.
 canonical_examples:
-- taxon_id: NCBITaxon:1267
-  taxon_label: Sarcina ventriculi
-  note: Namesake of the sarcina (cuboidal packet-of-eight) cell arrangement from tetrad
-    division in three planes.
-  reference: PMID:27922772
+- taxon_id: NCBITaxon:1571
+  taxon_label: Sporosarcina ureae
+  reference: DOI:10.1139/m80-036
+  note: Microscopy showed that the cells often remained together until a packet of
+    eight had formed. The authors also observed division in only two planes.
 causal_graphs:
-- graph_id: sarcina_three_plane_division_packet
-  title: Sarcina arrangement via three-plane perpendicular division
-  description: Evidence-backed causal sketch linking division in three perpendicular
-    planes with incomplete separation to cubic eight-cell packets.
+- graph_id: cubical_coccal_packets_and_delayed_separation
+  title: Division and delayed separation in cubical packets of cocci
+  description: In Sporosarcina ureae, successive divisions in perpendicular planes
+    can leave daughter cells together through the eight-cell stage. A tetrad can also
+    be part of a larger packet, as described in Kytococcus sedentarius.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: This is a description of cell arrangement. The sequence of division
+    and separation comes from microscopy of S. ureae. A tetrad alone does not show
+    that a third plane was used. Cubical groups occur in more than one genus, and
+    their appearance does not identify the proteins involved in separation.
   nodes:
   - node_id: sarcina_trait
     label: sarcina arrangement
     node_type: TRAIT
+    description: An arrangement of cocci in cubical packets, typically with eight
+      cells in a packet.
     grounding: traitmech:000120
-    description: Cocci attached as cubic packets of eight (sarcinae).
-  - node_id: cell_division
+  - node_id: shape_of_individual_cocci
+    label: coccus shaped
+    node_type: TRAIT
+    description: The shape of an individual cell, distinguished from the arrangement
+      of its neighbors.
+    grounding: METPO:1000668
+  - node_id: successive_cell_divisions
     label: cell division
     node_type: BIOLOGICAL_PROCESS
+    description: Cell division considered over successive generations of cocci.
     grounding: GO:0051301
-    description: Bacterial binary fission.
-  - node_id: three_plane_perpendicular_division
-    label: three perpendicular division planes
+  - node_id: perpendicular_division_planes
+    label: perpendicular to
     node_type: QUALITY
-    description: Successive division planes oriented along three orthogonal axes.
-  - node_id: ftsz_protein
-    label: FtsZ
-    node_type: GENE_OR_PROTEIN
-    description: Tubulin-like division protein that polymerizes at the division site.
-    grounding: InterPro:IPR000158
-  - node_id: z_ring
-    label: Z ring
-    node_type: CELLULAR_LOCALIZATION
-    description: Dynamic FtsZ polymer ring that marks the division site.
-  - node_id: ftsa_protein
-    label: FtsA
-    node_type: GENE_OR_PROTEIN
-    description: Actin-like protein tethering the Z ring to the cytoplasmic membrane.
-    grounding: InterPro:IPR020823
-  - node_id: cytoplasmic_membrane
-    label: cytoplasmic membrane
-    node_type: CELLULAR_LOCALIZATION
-    description: Plasma membrane to which the divisome attaches.
-  - node_id: septal_pg_remodeling
-    label: septal peptidoglycan remodeling
-    node_type: BIOLOGICAL_PROCESS
-    description: Coordinated synthesis and hydrolysis of peptidoglycan to build the
-      septal cross-wall.
-  - node_id: pg_synthetases_hydrolases
+    description: The relation between division planes at right angles to one another
+      in the observed S. ureae cells.
+    grounding: PATO:0002434
+  - node_id: incompletely_separated_cells
+    label: attached to
+    node_type: QUALITY
+    description: The continued connection of daughter cells before separation was
+      complete in S. ureae.
+    grounding: PATO:0001667
+  - node_id: cubical_shape_of_the_group
+    label: cuboid
+    node_type: QUALITY
+    description: The outline of the packet as a whole resembles a cube. The individual
+      cells are rounded.
+    grounding: PATO:0001872
+  - node_id: tetrad_within_a_packet
+    label: tetrad in the formation or structure of a packet
+    node_type: QUALITY
+    description: A tetrad considered as a stage in division or a subgroup of a larger
+      packet.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: peptidoglycan synthetases and hydrolases
-    node_type: GENE_OR_PROTEIN
-    description: Enzymes that synthesize and degrade peptidoglycan during division.
-  - node_id: cell_wall_synthesis_division_site
-    label: cell wall synthesis at division site
-    node_type: BIOLOGICAL_PROCESS
-    description: FtsZ-dependent peptidoglycan synthesis localized to the division
-      site.
-  - node_id: septum_formation
-    label: division septum formation
-    node_type: BIOLOGICAL_PROCESS
-    description: Formation of the division septum (cross-wall).
-    grounding: GO:0000917
-  - node_id: pg_hydrolases
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: peptidoglycan hydrolases
-    node_type: GENE_OR_PROTEIN
-    description: Enzymes that cleave peptidoglycan bonds to enable daughter-cell separation.
-  - node_id: peripheral_pg_bridge
-    label: peripheral peptidoglycan bridge
-    node_type: CELLULAR_LOCALIZATION
-    description: Peripheral peptidoglycan connection holding daughter cells together
-      after septation.
-  - node_id: daughter_cell_separation
-    label: daughter-cell separation
-    node_type: BIOLOGICAL_PROCESS
-    description: Physical splitting of daughter cells after division.
+    grounding_notes: The placement of a tetrad within a larger group is more specific
+      than the tetrad arrangement or a cell count alone.
   edges:
-  - subject: three_plane_perpendicular_division
-    predicate: causes
+  - subject: successive_cell_divisions
+    predicate: associated with
+    object: perpendicular_division_planes
+    description: The microscopy study of S. ureae reported division in two or three
+      planes at right angles.
+    evidence:
+    - reference: DOI:10.1139/m80-036
+      snippet: two or three perpendicular planes
+      notes: The number of planes varied.
+    predicate_id: biolink:associated_with
+  - subject: perpendicular_division_planes
+    predicate: associated with
+    object: tetrad_within_a_packet
+    description: In the S. ureae sequence, secondary septa at right angles to the
+      first septum led to a group of four.
+    evidence:
+    - reference: DOI:10.1139/m80-036
+      snippet: perpendicular septa were initiated
+      notes: The next sentence describes the four-cell stage.
+    - reference: DOI:10.1139/m80-036
+      snippet: form a tetrad
+      notes: The count at that stage is four.
+    predicate_id: biolink:associated_with
+  - subject: tetrad_within_a_packet
+    predicate: associated with
+    object: cubical_shape_of_the_group
+    description: Tetrads can occupy part of a cubical packet in K. sedentarius.
+    evidence:
+    - reference: DOI:10.4056/sigs.761
+      snippet: tetrads which can be arranged in cubical packets
+      notes: The type strain account specifies the relation between the smaller and
+        larger groups.
+    predicate_id: biolink:associated_with
+  - subject: incompletely_separated_cells
+    predicate: contributes to
     object: sarcina_trait
-    description: Three perpendicular division planes with incomplete separation yield
-      cubic eight-cell packets.
+    description: In S. ureae, delayed separation often kept the cells together through
+      the eight-cell stage.
     evidence:
-    - reference: DOI:10.1038/ncomms4842
-      notes: Three-plane division with incomplete daughter-cell separation yields
-        cubic eight-cell packets.
-    predicate_id: biolink:causes
-  - subject: cell_division
-    predicate: confers
+    - reference: DOI:10.1139/m80-036
+      snippet: Separation of the cells was incomplete
+      notes: The same sentence gives the stage at which the cells often separated.
+    predicate_id: RO:0002326
+  - subject: shape_of_individual_cocci
+    predicate: associated with
+    object: cubical_shape_of_the_group
+    description: The Kytococcus account describes rounded individual cells in groups
+      that can be cubical.
+    evidence:
+    - reference: DOI:10.4056/sigs.761
+      snippet: spherical/coccoid and occur predominantly in tetrads which can be arranged
+        in cubical packets
+      notes: The authors describe the individual cells and the larger group in the
+        same sentence.
+    predicate_id: biolink:associated_with
+  - subject: cubical_shape_of_the_group
+    predicate: defines
     object: sarcina_trait
-    description: Bacterial cell division underlies sarcina packet formation.
+    description: The characteristic packet has a cubical outline and typically contains
+      eight cocci.
     evidence:
-    - reference: DOI:10.1128/MMBR.00001-06
-      notes: Young treats the sarcina cubic packet as a division-plane-determined
-        coccal arrangement.
-    predicate_id: METPO:2007700
-  - subject: ftsz_protein
-    predicate: polymerizes to form
-    object: z_ring
-    description: FtsZ polymerizes to form the dynamic Z ring at the division site.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1338
-      notes: FtsZ polymerizes to form a dynamic structure known as the Z ring; broadly
-        conserved bacterial/coccal mechanism.
-  - subject: ftsa_protein
-    predicate: attaches
-    object: z_ring
-    description: FtsA tethers the Z ring to the cytoplasmic membrane for proper divisome
-      assembly.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1338
-      notes: Proper Z ring assembly requires attachment to the cytoplasmic membrane
-        via interactions with FtsA; general divisome mechanism.
-  - subject: ftsa_protein
-    predicate: attaches Z ring to
-    object: cytoplasmic_membrane
-    description: FtsA attaches the Z ring to the cytoplasmic membrane.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1338
-      notes: Z ring attachment to the cytoplasmic membrane occurs via interactions
-        with FtsA.
-  - subject: pg_synthetases_hydrolases
-    predicate: cooperate in
-    object: septal_pg_remodeling
-    description: PG synthetases and hydrolases work together to build the septal cross-wall.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1338
-      notes: PG synthetases and hydrolases work together to incorporate new PG into
-        the existing mesh and to make the septal cross wall; general cell-wall remodeling
-        principle.
-  - subject: cell_wall_synthesis_division_site
-    predicate: drives
-    object: septum_formation
-    description: FtsZ-dependent cell wall synthesis at the division site drives septum
-      formation.
-    evidence:
-    - reference: DOI:10.1111/j.1574-6976.2007.00098.x
-      notes: FtsZ-dependent cell wall synthesis is predominant; coccal cell wall synthesis
-        occurs mainly at the division site, driving septation.
-  - subject: pg_hydrolases
-    predicate: degrade
-    object: peripheral_pg_bridge
-    description: Peptidoglycan hydrolases degrade the peripheral PG bridge connecting
-      daughter cells.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1338
-      notes: Hydrolases likely trigger cell splitting by degrading the peripheral
-        bridge, not the entire septum; general separation mechanism.
-  - subject: peripheral_pg_bridge
-    predicate: degradation triggers
-    object: daughter_cell_separation
-    description: Degradation of the peripheral PG bridge triggers daughter-cell splitting;
-      incomplete separation retains packets.
-    evidence:
-    - reference: DOI:10.1002/mbo3.1338
-      notes: Degradation of the peripheral PG bridge, together with mechanical factors,
-        results in a sudden crack that separates the cells; regulated/incomplete separation
-        determines packet retention.
+    - reference: DOI:10.7759/cureus.731
+      snippet: tetrads, cubical packets of eight and irregular clusters
+      notes: The authors list these appearances separately.
+    predicate_id: METPO:2007500
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -249,4 +217,11 @@ curation_history:
     the tranche: set graph scope sarcina_three_plane_division_packet=NONMECHANISTIC
     with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (pg_synthetases_hydrolases, pg_hydrolases).'
+  llm_assisted: true
+- timestamp: '2026-12-19T14:12:27Z'
+  curator: codex
+  action: DISTINGUISH_CUBICAL_PACKETS_FROM_TETRADS
+  changes: Define the arrangement by the group that is visible. Replace the example
+    with a species in which the authors observed eight cells together. Limit statements
+    about the sequence of divisions to the microscopy study.
   llm_assisted: true
