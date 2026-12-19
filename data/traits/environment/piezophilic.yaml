@@ -1,9 +1,8 @@
 identifier: traitmech:000001
 label: piezophilic
-definition: An environmental growth preference in which an organism grows optimally
-  at hydrostatic pressures substantially above atmospheric pressure (0.1 MPa), characteristic
-  of deep-sea and deep-subsurface microorganisms.
-definition_source: DOI:10.3389/fmolb.2022.1058381
+definition: A growth preference in which a strain grows fastest at a hydrostatic pressure
+  above atmospheric pressure under the conditions compared.
+definition_source: DOI:10.1038/s41396-021-00930-0
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -17,177 +16,169 @@ synonyms:
   synonym_type: EXACT_SYNONYM
   source: DOI:10.3389/fmolb.2022.1058381
 evidence:
+- reference: DOI:10.1038/s41396-021-00930-0
+  snippet: piezophiles show a μmax above the atmospheric pressure of 0.1 MPa
+  notes: This is the convention used here. The authors discuss other cutoffs and the
+    influence of temperature.
 - reference: DOI:10.3389/fmolb.2022.1058381
-  snippet: Microorganisms adapted to HHP are usually known as piezophiles, referring
-    to their preference for high pressure
-  notes: Membrane-lipid adaptation review supports the definition of piezophiles as
-    high-hydrostatic-pressure-adapted organisms, with adaptation involving unsaturated
-    and branched-chain fatty acids.
-- reference: DOI:10.1099/ijsem.0.001671
-  snippet: growth range of 80-140 MPa (optimum, 120 MPa) at 6 degrees C
-  notes: 'Organism example: Colwellia marinimaniae strain MTCD1, the most piezophilic
-    organism described, grows optimally at 120 MPa.'
+  snippet: their preference for high pressure
+  notes: The review distinguishes preference from an absolute requirement and describes
+    more than one membrane response.
 canonical_examples:
 - taxon_id: NCBITaxon:1513592
   taxon_label: Colwellia marinimaniae
-  note: most piezophilic organism described
-  reference: PMID:27902293
-- taxon_id: NCBITaxon:74109
-  taxon_label: Photobacterium profundum
-  note: deep-sea piezophile model
-  reference: PMID:15746425
+  reference: DOI:10.1099/ijsem.0.001671
+  note: At 6 °C the authors report an optimum of 120 MPa for strain MTCD1. This example
+    also requires elevated pressure.
 causal_graphs:
-- graph_id: piezophilic_hhp_membrane_adaptation
-  title: Piezophilic high-pressure preference via membrane lipid adaptation
-  description: Evidence-backed causal sketch linking high hydrostatic pressure to
-    unsaturated / branched-chain fatty-acid membrane adaptation enabling optimal high-pressure
-    growth.
+- graph_id: piezophily_and_the_location_of_the_growth_maximum
+  title: Where growth peaks in a piezophile
+  description: Growth rate varies with pressure and temperature. The peak for a piezophile
+    lies above atmospheric pressure. Some strains also require high pressure, and
+    the membrane changes seen in one strain need not occur in another.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: The graph uses the common comparison with 0.1 MPa. A single observation
+    of growth under pressure or the depth of isolation cannot establish preference.
+    The two reported optima come from separate strains at different temperatures.
   nodes:
   - node_id: piezophilic_trait
     label: piezophilic
     node_type: TRAIT
+    description: A growth preference in which a strain grows fastest at a hydrostatic
+      pressure above atmospheric pressure under the conditions compared.
     grounding: traitmech:000001
-    description: Optimal growth at hydrostatic pressures well above atmospheric.
-  - node_id: high_hydrostatic_pressure
-    label: high hydrostatic pressure
+  - node_id: hydrostatic_pressure
+    label: pressure
     node_type: ENVIRONMENTAL_FACTOR
-    description: Deep-sea / deep-subsurface hydrostatic pressure (tens to >100 MPa).
-  - node_id: unsaturated_branched_fa
-    label: unsaturated / branched-chain fatty acids
-    node_type: CHEMICAL
-    description: Membrane lipid species maintaining fluidity under high pressure.
-  - node_id: membrane_adaptation
-    label: membrane lipid adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Lipid composition adjustment maintaining membrane fluidity under
-      HHP.
-  - node_id: pfa_operon
+    description: The hydrostatic pressure surrounding the cells, expressed in megapascals.
+    grounding: PATO:0001025
+  - node_id: temperature_of_growth_comparison
+    label: temperature
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The temperature at which the pressures are compared for a strain.
+    grounding: PATO:0000146
+  - node_id: measured_growth_rate
+    label: growth rate
+    node_type: QUALITY
+    description: The rate of microbial growth at one pressure under the stated conditions.
+    grounding: PATO:0001492
+  - node_id: pressure_optimum_trait
+    label: pressure optimum
+    node_type: TRAIT
+    description: The pressure at the peak of the growth response at the stated temperature.
+    grounding: traitmech:000004
+  - node_id: atmospheric_reference_pressure
+    label: atmospheric pressure reference
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The reference pressure for the comparison is approximately 0.1 MPa.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: Pfa polyunsaturated-fatty-acid enzyme module
-    node_type: GENE_OR_PROTEIN
-    description: Protein module forming an omega-3 polyunsaturated fatty acid synthase.
-    gene_symbols:
-    - pfaA
-    - pfaB
-    - pfaC
-    - pfaD
-    - pfaE
-    operon: pfa
-  - node_id: omega3_pufa
-    label: omega-3 polyunsaturated fatty acids
-    node_type: CHEMICAL
-    description: Omega-3 PUFAs (e.g. EPA C20:5, DHA C22:6) supporting membrane fluidity
-      under HHP.
-  - node_id: piezolytes
-    label: piezolytes (compatible solutes)
-    node_type: CHEMICAL
-    description: Compatible solutes such as glutamate, betaine, beta-hydroxybutyrate
-      and TMAO that confer pressure tolerance.
-  - node_id: pressure_tolerance
-    label: pressure tolerance
-    node_type: BIOLOGICAL_PROCESS
-    description: Cellular stabilization against high hydrostatic pressure.
+    grounding_notes: PATO:0001025 denotes pressure generally. This value serves as
+      a reference point.
+  - node_id: higher_rate_at_elevated_pressure
+    label: growth maximum above atmospheric pressure
+    node_type: QUALITY
+    description: The strain grows faster at an elevated pressure than at atmospheric
+      pressure in the same comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0000912 denotes an increased rate. This comparison also
+      specifies the reference and the location of the maximum.
+  - node_id: variation_in_membrane_lipids
+    label: differences in membrane lipid composition
+    node_type: QUALITY
+    description: Some piezophiles have a greater proportion of unsaturated or branched
+      lipids at higher pressure.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is a comparison of lipid composition across pressures. It
+      does not refer to a particular fatty acid or imply a change in fluidity.
+  - node_id: obligate_pressure_requirement
+    label: obligately piezophilic
+    node_type: TRAIT
+    description: These strains require elevated pressure and cannot grow at atmospheric
+      pressure.
+    grounding: traitmech:000002
   edges:
-  - subject: high_hydrostatic_pressure
-    predicate: selects for
-    object: piezophilic_trait
-    description: HHP habitats favor optimal-at-pressure growth phenotype.
+  - subject: hydrostatic_pressure
+    predicate: associated with
+    object: measured_growth_rate
+    description: The observed growth rate varies with pressure.
     evidence:
-    - reference: DOI:10.3389/fmolb.2022.1058381
-      notes: HHP-adapted organisms are termed piezophiles for their preference for
-        high pressure.
-    predicate_id: METPO:2007401
-  - subject: unsaturated_branched_fa
-    predicate: enables
-    object: membrane_adaptation
-    description: Unsaturated and branched-chain fatty acids maintain membrane fluidity
-      under HHP.
+    - reference: DOI:10.1128/aem.05204-11
+      snippet: temperature-pressure dependence of the growth rate
+      notes: The measurements in PRT1 distinguish the pressure response from the growth
+        rate at any one pressure.
+    predicate_id: biolink:associated_with
+  - subject: temperature_of_growth_comparison
+    predicate: associated with
+    object: measured_growth_rate
+    description: The comparison also depends on temperature.
     evidence:
-    - reference: DOI:10.3389/fmolb.2022.1058381
-      notes: Piezophile adaptation involves unsaturated and branched-chain fatty acids.
-    predicate_id: RO:0002327
-  - subject: membrane_adaptation
-    predicate: confers
-    object: piezophilic_trait
-    description: Membrane lipid adaptation enables high-pressure-optimal growth.
+    - reference: DOI:10.1038/s41396-021-00930-0
+      snippet: both HP and T influence growth rate
+      notes: The meta-analysis treats pressure and temperature together.
+    predicate_id: biolink:associated_with
+  - subject: measured_growth_rate
+    predicate: associated with
+    object: pressure_optimum_trait
+    description: The optimum identifies the pressure at which the growth rate is highest.
+    evidence:
+    - reference: DOI:10.1128/aem.05204-11
+      snippet: Optimal growth was at 80 MPa
+      notes: The authors report this pressure for PRT1 at 10 °C.
+    predicate_id: biolink:associated_with
+  - subject: pressure_optimum_trait
+    predicate: associated with
+    object: higher_rate_at_elevated_pressure
+    description: The measured optimum for MTCD1 is well above atmospheric pressure.
     evidence:
     - reference: DOI:10.1099/ijsem.0.001671
-      notes: Colwellia marinimaniae MTCD1 grows optimally at 120 MPa, supported by
-        HHP-adapted membranes.
-    predicate_id: METPO:2007700
-  - subject: high_hydrostatic_pressure
-    predicate: increases
-    object: unsaturated_branched_fa
-    description: HHP increases abundance of membrane unsaturated and branched-chain
-      fatty acids.
+      snippet: optimum, 120 MPa
+      notes: The optimum is associated with measurements at 6 °C.
+    predicate_id: biolink:associated_with
+  - subject: atmospheric_reference_pressure
+    predicate: associated with
+    object: higher_rate_at_elevated_pressure
+    description: Atmospheric pressure provides the reference for a preference for
+      higher pressure.
     evidence:
-    - reference: DOI:10.3389/fmolb.2022.1058381
-      notes: The abundance of membrane lipids containing unsaturated and branched-chain
-        fatty acids rises with increasing HHP.
-    predicate_id: RO:0002213
-  - subject: pfa_operon
-    predicate: produces
-    object: omega3_pufa
-    description: The pfa operon encodes an omega-3 polyunsaturated fatty acid synthase
-      enabling PUFA production.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11071629
-      notes: The pfa operon encodes an omega-3 polyunsaturated fatty acid synthase.
-    predicate_id: METPO:2007800
-  - subject: high_hydrostatic_pressure
-    predicate: increases
-    object: omega3_pufa
-    description: HHP increases polyunsaturated fatty acids C20:5 (EPA) and C22:6 (DHA)
-      across multiple piezophilic/piezotolerant taxa.
-    evidence:
-    - reference: DOI:10.3389/fmolb.2022.1058381
-      notes: HHP-driven increases in C20:5/C22:6 in Photobacterium profundum SS9,
-        Psychromonas, and Shewanella piezotolerans WP3.
-    predicate_id: RO:0002213
-  - subject: omega3_pufa
-    predicate: enables
-    object: membrane_adaptation
-    description: Omega-3 PUFAs maintain membrane fluidity, contributing to lipid adaptation
-      under HHP.
-    evidence:
-    - reference: DOI:10.3389/fmolb.2022.1058381
-      notes: Unsaturated/polyunsaturated fatty acids maintain membrane fluidity under
-        high pressure.
-    predicate_id: RO:0002327
-  - subject: high_hydrostatic_pressure
-    predicate: induces accumulation of
-    object: piezolytes
-    description: HHP is associated with accumulation of compatible solutes (piezolytes)
-      such as glutamate, betaine and beta-hydroxybutyrate.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11071629
-      notes: Compatible solutes (piezolytes) detected include glutamate, betaine,
-        and beta-hydroxybutyrate; TMAO acts as a pressure-tolerance molecule.
-  - subject: piezolytes
-    predicate: enables
-    object: pressure_tolerance
-    description: Piezolytes stabilize cellular components, conferring tolerance to
-      high hydrostatic pressure.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11071629
-      notes: TMAO and other compatible solutes are highlighted as pressure-tolerance
-        molecules.
-    predicate_id: RO:0002327
-  - subject: pressure_tolerance
-    predicate: contributes to
+    - reference: DOI:10.1038/s41396-021-00930-0
+      snippet: atmospheric pressure of 0.1 MPa
+      notes: This definition compares pressures. It does not prescribe the magnitude
+        of the relative growth advantage.
+    predicate_id: biolink:associated_with
+  - subject: higher_rate_at_elevated_pressure
+    predicate: defines
     object: piezophilic_trait
-    description: Pressure tolerance via piezolytes contributes to optimal growth at
-      high pressure.
+    description: The higher optimum is the basis for the classification.
     evidence:
-    - reference: DOI:10.3390/microorganisms11071629
-      notes: Piezolytes support growth and survival under high hydrostatic pressure.
-    predicate_id: RO:0002326
+    - reference: DOI:10.3389/fmolb.2022.1058381
+      snippet: piezophiles, referring to their preference
+      notes: A positive growth observation at high pressure alone cannot establish
+        a preference.
+    predicate_id: METPO:2007500
+  - subject: obligate_pressure_requirement
+    predicate: is a
+    object: piezophilic_trait
+    description: An obligate piezophile meets the criterion and also requires high
+      pressure.
+    evidence:
+    - reference: DOI:10.3389/fmolb.2022.1058381
+      snippet: obligate piezophiles can only grow under HHP
+      notes: The review identifies the additional requirement.
+    - reference: DOI:10.1099/ijsem.0.001671
+      snippet: An obligately piezophilic strain
+      notes: The species account explicitly describes MTCD1 as obligate.
+    predicate_id: rdfs:subClassOf
+  - subject: hydrostatic_pressure
+    predicate: associated with
+    object: variation_in_membrane_lipids
+    description: Lipid composition can change with pressure, although this pattern
+      varies among piezophiles.
+    evidence:
+    - reference: DOI:10.3389/fmolb.2022.1058381
+      snippet: not universal among piezophiles
+      notes: The review describes multiple responses. No single one is necessary for
+        this classification.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-05-28T00:00:00Z'
   curator: claude
@@ -243,4 +234,12 @@ curation_history:
     the tranche: set graph scope piezophilic_hhp_membrane_adaptation=NONMECHANISTIC
     with scope_notes; marked 1 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (pfa_operon).'
+  llm_assisted: true
+- timestamp: '2026-12-19T00:48:52Z'
+  curator: codex
+  action: REVIEW_PIEZOPHILIC_GROWTH_PREFERENCE
+  changes: Tie the classification to a rate comparison for a strain at a stated temperature.
+    Give an obligate example without making pressure dependence part of every example.
+    Retain lipid composition as an associated observation and remove unsupported universal
+    pathways.
   llm_assisted: true

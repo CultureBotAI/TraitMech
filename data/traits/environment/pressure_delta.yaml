@@ -1,200 +1,147 @@
 identifier: traitmech:000006
 label: pressure delta
-definition: A pressure phenotype with numerical limits expressing the breadth (maximum
-  minus minimum) of hydrostatic pressure supporting growth of an organism.
-definition_source: DOI:10.3389/fmolb.2022.1058381
+definition: The difference between the highest and lowest hydrostatic pressures at
+  which a strain grew in the same comparison.
+definition_source: DOI:10.1099/ijsem.0.001671
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000059
 evidence:
-- reference: DOI:10.3389/fmolb.2022.1058381
-  snippet: Microorganisms adapted to HHP are usually known as piezophiles, referring
-    to their preference for high pressure
-  notes: Pressure-adaptation review supports the breadth of the pressure-tolerance
-    span as a derived descriptor of pressure-adaptation flexibility.
 - reference: DOI:10.1099/ijsem.0.001671
-  snippet: growth range of 80-140 MPa (optimum, 120 MPa) at 6 degrees C
-  notes: The 80-140 MPa span of Colwellia marinimaniae MTCD1 (delta = 60 MPa) illustrates
-    the breadth this phenotype records.
+  snippet: growth range of 80-140 MPa
+  notes: Subtracting the lower endpoint from the upper one gives 60 MPa for MTCD1
+    at 6 °C. This is a calculation from the reported interval.
+- reference: DOI:10.3389/fmicb.2022.867340
+  snippet: pressure ranges have been underestimated
+  notes: The authors discuss how an observation can miss growth near a limit and therefore
+    underestimate the interval.
 canonical_examples:
 - taxon_id: NCBITaxon:1513592
   taxon_label: Colwellia marinimaniae
   reference: DOI:10.1099/ijsem.0.001671
-  note: The measured 80-140 MPa growth interval of Colwellia marinimaniae MTCD1 at
-    6 degrees C gives a 60 MPa pressure breadth.
+  note: Strain MTCD1 has a calculated pressure breadth of 60 MPa at 6 °C, from the
+    reported upper limit of 140 MPa and lower limit of 80 MPa.
 causal_graphs:
-- graph_id: pressure_delta_breadth_descriptor
-  title: 'Pressure delta: breadth of the pressure-tolerance span'
+- graph_id: pressure_breadth_from_matched_growth_limits
+  title: Calculating the width of a growth pressure interval
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: Evidence-backed sketch linking the hydrostatic-pressure axis to the
-    breadth (max − min) of the growth-supporting pressure range.
+  scope_notes: This quantity is derived from two matched observations. It does not
+    measure the change from atmospheric pressure, the distance to the optimum or the
+    pressure fluctuation experienced by a cell. A missing endpoint leaves the width
+    undetermined.
+  description: The pressure breadth is the upper growth pressure minus the lower one.
+    For Colwellia marinimaniae MTCD1 the reported limits of 80 and 140 MPa at 6 °C
+    give a width of 60 MPa. The 120 MPa optimum does not enter the calculation.
   nodes:
   - node_id: pressure_delta_trait
     label: pressure delta
     node_type: TRAIT
+    description: The difference between the highest and lowest hydrostatic pressures
+      at which a strain grew in the same comparison.
     grounding: traitmech:000006
-    description: Breadth (max − min) of the growth-supporting hydrostatic-pressure
-      range.
-  - node_id: hydrostatic_pressure
-    label: hydrostatic pressure
+  - node_id: temperature_of_growth_comparison
+    label: temperature
     node_type: ENVIRONMENTAL_FACTOR
-    description: Ambient hydrostatic pressure imposed on the cell.
-    grounding: PATO:0001025
-  - node_id: pressure_tolerance_breadth
-    label: pressure-tolerance breadth
+    description: The temperature at which the pressures are compared for a strain.
+    grounding: PATO:0000146
+  - node_id: pressure_range_trait
+    label: pressure range
+    node_type: TRAIT
+    description: The strain and temperature identify the interval whose endpoints
+      enter the calculation.
+    grounding: traitmech:000005
+  - node_id: lower_growth_pressure
+    label: lowest reported pressure supporting growth
     node_type: QUALITY
-    description: Width of the hydrostatic-pressure interval over which growth is sustained.
-  - node_id: membrane_fluidity_maintenance
-    label: membrane fluidity maintenance under high pressure
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of adequate membrane fluidity against pressure-induced
-      lipid compression.
-  - node_id: membrane_fluidity_loss
-    label: loss of membrane fluidity at high pressure
-    node_type: BIOLOGICAL_PROCESS
-    description: Pressure-induced reduction of membrane fluidity that impairs membrane
-      function.
-  - node_id: unsaturated_fatty_acid_production
-    label: unsaturated fatty acid production
-    node_type: BIOLOGICAL_PROCESS
-    description: Biosynthesis/desaturation generating unsaturated acyl chains that
-      counter pressure-induced membrane ordering.
-  - node_id: ribosome_dissociation
-    label: pressure-induced ribosome dissociation
-    node_type: BIOLOGICAL_PROCESS
-    description: High-pressure dissociation of ribosomes suppressing translation and
-      growth.
-  - node_id: compatible_solutes
-    label: intracellular osmolytes / compatible solutes
-    node_type: CHEMICAL
-    description: Cosolutes/osmolytes that stabilize protein structure under high hydrostatic
-      pressure.
-  - node_id: protein_stabilization_under_pressure
-    label: protein stabilization under pressure
-    node_type: BIOLOGICAL_PROCESS
-    description: Reinforcement of protein structure against pressure-induced perturbation.
-  - node_id: nuo_complex_i
-    label: nuo NADH dehydrogenase I complex
-    node_type: GENE_OR_PROTEIN
+    description: The lower value, expressed in the same units as the upper value.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Proton-translocating NADH dehydrogenase I (Complex I) operon enriched
-      in piezophiles.
-  - node_id: high_pressure_energy_conservation
-    label: high-pressure respiratory energy conservation
-    node_type: BIOLOGICAL_PROCESS
-    description: Respiratory-chain energy conservation supporting growth under high
-      hydrostatic pressure.
-  - node_id: min_max_growth_pressure_bounds
-    label: minimum and maximum growth pressure bounds
+    grounding_notes: PATO:0001025 denotes pressure but specifies neither an endpoint
+      nor the observation of growth.
+  - node_id: upper_growth_pressure
+    label: highest reported pressure supporting growth
     node_type: QUALITY
-    description: Lower and upper hydrostatic-pressure limits of growth whose difference
-      defines the delta.
+    description: The upper value in the growth interval for the same comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001025 does not specify the criterion for the upper observation.
+  - node_id: pressure_history_of_the_observation
+    label: pressure history of the observation
+    node_type: EXPERIMENTAL_FACTOR
+    description: The record of whether pressure changed during the comparison.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0051599 denotes a response. The history here concerns the
+      circumstances of measurement.
+  - node_id: difference_between_growth_limits
+    label: upper growth pressure minus lower growth pressure
+    node_type: QUALITY
+    description: A difference between two pressures, expressed in the same pressure
+      unit.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001025 describes a pressure. The subtraction describes
+      the breadth of an interval of pressures.
   edges:
-  - subject: hydrostatic_pressure
-    predicate: defines
-    object: pressure_delta_trait
-    description: The hydrostatic-pressure axis defines the values whose max minus
-      min yields the delta.
-    evidence:
-    - reference: DOI:10.3389/fmolb.2022.1058381
-      notes: Pressure-adaptation review frames the breadth of the pressure-tolerance
-        span as a derived descriptor of pressure-adaptation flexibility.
-    predicate_id: METPO:2007500
-  - subject: pressure_delta_trait
+  - subject: temperature_of_growth_comparison
     predicate: associated with
-    object: pressure_tolerance_breadth
-    description: The delta encodes the breadth of pressure-tolerance flexibility.
+    object: pressure_range_trait
+    description: Both endpoints must refer to growth at the same temperature.
     evidence:
     - reference: DOI:10.1099/ijsem.0.001671
-      notes: The 80-140 MPa span of Colwellia marinimaniae MTCD1 (delta = 60 MPa)
-        illustrates the breadth this phenotype records.
+      snippet: 80-140 MPa (optimum, 120 MPa) at 6 °C
+      notes: The temperature applies to both reported endpoints for MTCD1.
+    - reference: DOI:10.1038/s41396-021-00930-0
+      snippet: both HP and T influence growth rate
+      notes: Temperature is relevant to the growth comparison.
     predicate_id: biolink:associated_with
-  - subject: unsaturated_fatty_acid_production
-    predicate: enables
-    object: membrane_fluidity_maintenance
-    description: Unsaturated acyl-chain production/desaturation sustains membrane
-      fluidity under high hydrostatic pressure.
+  - subject: lower_growth_pressure
+    predicate: part of
+    object: pressure_range_trait
+    description: The lower endpoint for MTCD1 is 80 MPa.
     evidence:
-    - reference: DOI:10.1186/s12864-020-07102-y
-      notes: All piezophiles encode a delta-9 acyl-phospholipid desaturase; unsaturated
-        chains allow better adaptation to higher pressures (general HHP mechanism).
-    - reference: DOI:10.1021/acs.chemrev.3c00432
-      notes: Membrane fluidity adjustment is a core pressure-adaptation node.
-    predicate_id: RO:0002327
-  - subject: hydrostatic_pressure
-    predicate: causes
-    object: membrane_fluidity_loss
-    description: High hydrostatic pressure compresses membranes and reduces fluidity.
+    - reference: DOI:10.1099/ijsem.0.001671
+      snippet: range of 80-140 MPa
+      notes: The first value is the lower bound.
+    predicate_id: biolink:part_of
+  - subject: upper_growth_pressure
+    predicate: part of
+    object: pressure_range_trait
+    description: The upper endpoint records the highest pressure supporting growth
+      in the comparison.
     evidence:
-    - reference: DOI:10.3389/fmicb.2024.1293928
-      notes: High pressure causes loss of membrane fluidity (cross-taxa physiological
-        mechanism).
-    predicate_id: biolink:causes
-  - subject: membrane_fluidity_loss
-    predicate: restricts
-    object: pressure_tolerance_breadth
-    description: Loss of membrane fluidity limits growth at the upper pressure bound,
-      narrowing the supported range.
+    - reference: DOI:10.3389/fmicb.2022.867340
+      snippet: upper pressure limit for growth
+      notes: The reported upper endpoint depends on what the investigators observed.
+    predicate_id: biolink:part_of
+  - subject: pressure_history_of_the_observation
+    predicate: associated with
+    object: upper_growth_pressure
+    description: Differences in pressure history can change the observed upper endpoint.
     evidence:
-    - reference: DOI:10.1038/s43247-023-01045-4
-      notes: Reduced membrane fluidity under HHP coincides with cessation of respiration/degradation,
-        restricting the upper growth bound.
-  - subject: hydrostatic_pressure
-    predicate: causes
-    object: ribosome_dissociation
-    description: High pressure induces ribosome dissociation, suppressing translation
-      and growth.
+    - reference: DOI:10.3389/fmicb.2022.867340
+      snippet: the upper pressure limit for growth was higher
+      notes: The comparison concerns a separate organism. It illustrates a source
+        of uncertainty in the observed width.
+    predicate_id: biolink:associated_with
+  - subject: pressure_range_trait
+    predicate: associated with
+    object: difference_between_growth_limits
+    description: Use the two endpoints of the interval, leaving out the pressure of
+      fastest growth.
     evidence:
-    - reference: DOI:10.1038/s43247-023-01045-4
-      notes: High pressure causes ribosome dissociation; translation/replication become
-        dysfunctional, preventing growth and division.
-    predicate_id: biolink:causes
-  - subject: ribosome_dissociation
-    predicate: restricts
-    object: pressure_tolerance_breadth
-    description: Translation failure from ribosome dissociation limits the growth-supporting
-      pressure range.
-    evidence:
-    - reference: DOI:10.1038/s43247-023-01045-4
-      notes: Ribosome dissociation preventing growth and division narrows the pressure
-        range over which growth is sustained.
-  - subject: compatible_solutes
-    predicate: enables
-    object: protein_stabilization_under_pressure
-    description: Intracellular osmolytes/cosolutes reinforce protein structure under
-      high hydrostatic pressure.
-    evidence:
-    - reference: DOI:10.1021/acs.chemrev.3c00432
-      notes: Osmolytes reinforce the structure of proteins; cosolutes modulate biomolecular
-        function under HHP (general mechanism).
-    predicate_id: RO:0002327
-  - subject: nuo_complex_i
-    predicate: supports
-    object: high_pressure_energy_conservation
-    description: The nuo NADH dehydrogenase I complex supports respiratory energy
-      conservation enabling growth under high pressure.
-    evidence:
-    - reference: DOI:10.1186/s12864-020-07102-y
-      notes: nuo dehydrogenase operons present in piezophiles; respiratory-chain composition
-        modulates pressure tolerance, a candidate contributor to wider high-pressure
-        growth support.
-  - subject: min_max_growth_pressure_bounds
+    - reference: DOI:10.1099/ijsem.0.001671
+      snippet: optimum, 120 MPa
+      notes: The paper lists the optimum separately. Subtracting 80 from 140 gives
+        a width of 60 MPa.
+    predicate_id: biolink:associated_with
+  - subject: difference_between_growth_limits
     predicate: defines
     object: pressure_delta_trait
-    description: The minimum and maximum growth-pressure limits define the breadth
-      (max minus min) recorded by the delta.
+    description: This record reports the calculated difference in pressure units.
     evidence:
-    - reference: DOI:10.1186/s12864-020-07102-y
-      notes: Range-bound examples (e.g., MTCD1 80-140 MPa => delta = 60 MPa) show
-        min/max bounds defining the pressure-delta breadth descriptor.
+    - reference: DOI:10.1099/ijsem.0.001671
+      snippet: growth range of 80-140 MPa
+      notes: The authors give the interval. TraitMech calculates its width without
+        inferring growth beyond either bound.
     predicate_id: METPO:2007500
 curation_history:
 - timestamp: '2026-05-28T00:00:00Z'
@@ -244,4 +191,11 @@ curation_history:
     canonical example(s): Colwellia marinimaniae (NCBITaxon:1513592; DOI:10.1099/ijsem.0.001671).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T00:48:54Z'
+  curator: codex
+  action: REVIEW_CALCULATED_GROWTH_PRESSURE_BREADTH
+  changes: Record the difference between endpoints as a calculation from the reported
+    range in one strain. Identify the common temperature, preserve the reported optimum
+    separately and distinguish possible observation bias from a change in the trait.
   llm_assisted: true

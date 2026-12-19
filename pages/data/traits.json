@@ -41289,8 +41289,8 @@
   {
     "identifier": "traitmech:000001",
     "label": "piezophilic",
-    "definition": "An environmental growth preference in which an organism grows optimally at hydrostatic pressures substantially above atmospheric pressure (0.1 MPa), characteristic of deep-sea and deep-subsurface microorganisms.",
-    "definition_source": "DOI:10.3389/fmolb.2022.1058381",
+    "definition": "A growth preference in which a strain grows fastest at a hydrostatic pressure above atmospheric pressure under the conditions compared.",
+    "definition_source": "DOI:10.1038/s41396-021-00930-0",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -41311,227 +41311,216 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.3389/fmolb.2022.1058381",
-        "snippet": "Microorganisms adapted to HHP are usually known as piezophiles, referring to their preference for high pressure",
-        "notes": "Membrane-lipid adaptation review supports the definition of piezophiles as high-hydrostatic-pressure-adapted organisms, with adaptation involving unsaturated and branched-chain fatty acids."
+        "reference": "DOI:10.1038/s41396-021-00930-0",
+        "snippet": "piezophiles show a \u03bcmax above the atmospheric pressure of 0.1 MPa",
+        "notes": "This is the convention used here. The authors discuss other cutoffs and the influence of temperature."
       },
       {
-        "reference": "DOI:10.1099/ijsem.0.001671",
-        "snippet": "growth range of 80-140 MPa (optimum, 120 MPa) at 6 degrees C",
-        "notes": "Organism example: Colwellia marinimaniae strain MTCD1, the most piezophilic organism described, grows optimally at 120 MPa."
+        "reference": "DOI:10.3389/fmolb.2022.1058381",
+        "snippet": "their preference for high pressure",
+        "notes": "The review distinguishes preference from an absolute requirement and describes more than one membrane response."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1513592",
         "taxon_label": "Colwellia marinimaniae",
-        "note": "most piezophilic organism described",
-        "reference": "PMID:27902293"
-      },
-      {
-        "taxon_id": "NCBITaxon:74109",
-        "taxon_label": "Photobacterium profundum",
-        "note": "deep-sea piezophile model",
-        "reference": "PMID:15746425"
+        "reference": "DOI:10.1099/ijsem.0.001671",
+        "note": "At 6 \u00b0C the authors report an optimum of 120 MPa for strain MTCD1. This example also requires elevated pressure."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "piezophilic_hhp_membrane_adaptation",
-        "title": "Piezophilic high-pressure preference via membrane lipid adaptation",
-        "description": "Evidence-backed causal sketch linking high hydrostatic pressure to unsaturated / branched-chain fatty-acid membrane adaptation enabling optimal high-pressure growth.",
+        "graph_id": "piezophily_and_the_location_of_the_growth_maximum",
+        "title": "Where growth peaks in a piezophile",
+        "description": "Growth rate varies with pressure and temperature. The peak for a piezophile lies above atmospheric pressure. Some strains also require high pressure, and the membrane changes seen in one strain need not occur in another.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "scope_notes": "The graph uses the common comparison with 0.1 MPa. A single observation of growth under pressure or the depth of isolation cannot establish preference. The two reported optima come from separate strains at different temperatures.",
         "nodes": [
           {
             "node_id": "piezophilic_trait",
             "label": "piezophilic",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000001",
-            "description": "Optimal growth at hydrostatic pressures well above atmospheric."
+            "description": "A growth preference in which a strain grows fastest at a hydrostatic pressure above atmospheric pressure under the conditions compared.",
+            "grounding": "traitmech:000001"
           },
           {
-            "node_id": "high_hydrostatic_pressure",
-            "label": "high hydrostatic pressure",
+            "node_id": "hydrostatic_pressure",
+            "label": "pressure",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Deep-sea / deep-subsurface hydrostatic pressure (tens to >100 MPa)."
+            "description": "The hydrostatic pressure surrounding the cells, expressed in megapascals.",
+            "grounding": "PATO:0001025"
           },
           {
-            "node_id": "unsaturated_branched_fa",
-            "label": "unsaturated / branched-chain fatty acids",
-            "node_type": "CHEMICAL",
-            "description": "Membrane lipid species maintaining fluidity under high pressure."
+            "node_id": "temperature_of_growth_comparison",
+            "label": "temperature",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The temperature at which the pressures are compared for a strain.",
+            "grounding": "PATO:0000146"
           },
           {
-            "node_id": "membrane_adaptation",
-            "label": "membrane lipid adaptation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Lipid composition adjustment maintaining membrane fluidity under HHP."
+            "node_id": "measured_growth_rate",
+            "label": "growth rate",
+            "node_type": "QUALITY",
+            "description": "The rate of microbial growth at one pressure under the stated conditions.",
+            "grounding": "PATO:0001492"
           },
           {
-            "node_id": "pfa_operon",
+            "node_id": "pressure_optimum_trait",
+            "label": "pressure optimum",
+            "node_type": "TRAIT",
+            "description": "The pressure at the peak of the growth response at the stated temperature.",
+            "grounding": "traitmech:000004"
+          },
+          {
+            "node_id": "atmospheric_reference_pressure",
+            "label": "atmospheric pressure reference",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The reference pressure for the comparison is approximately 0.1 MPa.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "Pfa polyunsaturated-fatty-acid enzyme module",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Protein module forming an omega-3 polyunsaturated fatty acid synthase.",
-            "gene_symbols": [
-              "pfaA",
-              "pfaB",
-              "pfaC",
-              "pfaD",
-              "pfaE"
-            ],
-            "operon": "pfa"
+            "grounding_notes": "PATO:0001025 denotes pressure generally. This value serves as a reference point."
           },
           {
-            "node_id": "omega3_pufa",
-            "label": "omega-3 polyunsaturated fatty acids",
-            "node_type": "CHEMICAL",
-            "description": "Omega-3 PUFAs (e.g. EPA C20:5, DHA C22:6) supporting membrane fluidity under HHP."
+            "node_id": "higher_rate_at_elevated_pressure",
+            "label": "growth maximum above atmospheric pressure",
+            "node_type": "QUALITY",
+            "description": "The strain grows faster at an elevated pressure than at atmospheric pressure in the same comparison.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0000912 denotes an increased rate. This comparison also specifies the reference and the location of the maximum."
           },
           {
-            "node_id": "piezolytes",
-            "label": "piezolytes (compatible solutes)",
-            "node_type": "CHEMICAL",
-            "description": "Compatible solutes such as glutamate, betaine, beta-hydroxybutyrate and TMAO that confer pressure tolerance."
+            "node_id": "variation_in_membrane_lipids",
+            "label": "differences in membrane lipid composition",
+            "node_type": "QUALITY",
+            "description": "Some piezophiles have a greater proportion of unsaturated or branched lipids at higher pressure.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This is a comparison of lipid composition across pressures. It does not refer to a particular fatty acid or imply a change in fluidity."
           },
           {
-            "node_id": "pressure_tolerance",
-            "label": "pressure tolerance",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cellular stabilization against high hydrostatic pressure."
+            "node_id": "obligate_pressure_requirement",
+            "label": "obligately piezophilic",
+            "node_type": "TRAIT",
+            "description": "These strains require elevated pressure and cannot grow at atmospheric pressure.",
+            "grounding": "traitmech:000002"
           }
         ],
         "edges": [
           {
-            "subject": "high_hydrostatic_pressure",
-            "predicate": "selects for",
-            "object": "piezophilic_trait",
-            "description": "HHP habitats favor optimal-at-pressure growth phenotype.",
+            "subject": "hydrostatic_pressure",
+            "predicate": "associated with",
+            "object": "measured_growth_rate",
+            "description": "The observed growth rate varies with pressure.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "HHP-adapted organisms are termed piezophiles for their preference for high pressure."
+                "reference": "DOI:10.1128/aem.05204-11",
+                "snippet": "temperature-pressure dependence of the growth rate",
+                "notes": "The measurements in PRT1 distinguish the pressure response from the growth rate at any one pressure."
               }
             ],
-            "predicate_id": "METPO:2007401"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "unsaturated_branched_fa",
-            "predicate": "enables",
-            "object": "membrane_adaptation",
-            "description": "Unsaturated and branched-chain fatty acids maintain membrane fluidity under HHP.",
+            "subject": "temperature_of_growth_comparison",
+            "predicate": "associated with",
+            "object": "measured_growth_rate",
+            "description": "The comparison also depends on temperature.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "Piezophile adaptation involves unsaturated and branched-chain fatty acids."
+                "reference": "DOI:10.1038/s41396-021-00930-0",
+                "snippet": "both HP and T influence growth rate",
+                "notes": "The meta-analysis treats pressure and temperature together."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "membrane_adaptation",
-            "predicate": "confers",
-            "object": "piezophilic_trait",
-            "description": "Membrane lipid adaptation enables high-pressure-optimal growth.",
+            "subject": "measured_growth_rate",
+            "predicate": "associated with",
+            "object": "pressure_optimum_trait",
+            "description": "The optimum identifies the pressure at which the growth rate is highest.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/aem.05204-11",
+                "snippet": "Optimal growth was at 80 MPa",
+                "notes": "The authors report this pressure for PRT1 at 10 \u00b0C."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "pressure_optimum_trait",
+            "predicate": "associated with",
+            "object": "higher_rate_at_elevated_pressure",
+            "description": "The measured optimum for MTCD1 is well above atmospheric pressure.",
             "evidence": [
               {
                 "reference": "DOI:10.1099/ijsem.0.001671",
-                "notes": "Colwellia marinimaniae MTCD1 grows optimally at 120 MPa, supported by HHP-adapted membranes."
+                "snippet": "optimum, 120 MPa",
+                "notes": "The optimum is associated with measurements at 6 \u00b0C."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "high_hydrostatic_pressure",
-            "predicate": "increases",
-            "object": "unsaturated_branched_fa",
-            "description": "HHP increases abundance of membrane unsaturated and branched-chain fatty acids.",
+            "subject": "atmospheric_reference_pressure",
+            "predicate": "associated with",
+            "object": "higher_rate_at_elevated_pressure",
+            "description": "Atmospheric pressure provides the reference for a preference for higher pressure.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "The abundance of membrane lipids containing unsaturated and branched-chain fatty acids rises with increasing HHP."
+                "reference": "DOI:10.1038/s41396-021-00930-0",
+                "snippet": "atmospheric pressure of 0.1 MPa",
+                "notes": "This definition compares pressures. It does not prescribe the magnitude of the relative growth advantage."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "pfa_operon",
-            "predicate": "produces",
-            "object": "omega3_pufa",
-            "description": "The pfa operon encodes an omega-3 polyunsaturated fatty acid synthase enabling PUFA production.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/microorganisms11071629",
-                "notes": "The pfa operon encodes an omega-3 polyunsaturated fatty acid synthase."
-              }
-            ],
-            "predicate_id": "METPO:2007800"
-          },
-          {
-            "subject": "high_hydrostatic_pressure",
-            "predicate": "increases",
-            "object": "omega3_pufa",
-            "description": "HHP increases polyunsaturated fatty acids C20:5 (EPA) and C22:6 (DHA) across multiple piezophilic/piezotolerant taxa.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "HHP-driven increases in C20:5/C22:6 in Photobacterium profundum SS9, Psychromonas, and Shewanella piezotolerans WP3."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "omega3_pufa",
-            "predicate": "enables",
-            "object": "membrane_adaptation",
-            "description": "Omega-3 PUFAs maintain membrane fluidity, contributing to lipid adaptation under HHP.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "Unsaturated/polyunsaturated fatty acids maintain membrane fluidity under high pressure."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "high_hydrostatic_pressure",
-            "predicate": "induces accumulation of",
-            "object": "piezolytes",
-            "description": "HHP is associated with accumulation of compatible solutes (piezolytes) such as glutamate, betaine and beta-hydroxybutyrate.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/microorganisms11071629",
-                "notes": "Compatible solutes (piezolytes) detected include glutamate, betaine, and beta-hydroxybutyrate; TMAO acts as a pressure-tolerance molecule."
-              }
-            ]
-          },
-          {
-            "subject": "piezolytes",
-            "predicate": "enables",
-            "object": "pressure_tolerance",
-            "description": "Piezolytes stabilize cellular components, conferring tolerance to high hydrostatic pressure.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/microorganisms11071629",
-                "notes": "TMAO and other compatible solutes are highlighted as pressure-tolerance molecules."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "pressure_tolerance",
-            "predicate": "contributes to",
+            "subject": "higher_rate_at_elevated_pressure",
+            "predicate": "defines",
             "object": "piezophilic_trait",
-            "description": "Pressure tolerance via piezolytes contributes to optimal growth at high pressure.",
+            "description": "The higher optimum is the basis for the classification.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms11071629",
-                "notes": "Piezolytes support growth and survival under high hydrostatic pressure."
+                "reference": "DOI:10.3389/fmolb.2022.1058381",
+                "snippet": "piezophiles, referring to their preference",
+                "notes": "A positive growth observation at high pressure alone cannot establish a preference."
               }
             ],
-            "predicate_id": "RO:0002326"
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "obligate_pressure_requirement",
+            "predicate": "is a",
+            "object": "piezophilic_trait",
+            "description": "An obligate piezophile meets the criterion and also requires high pressure.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmolb.2022.1058381",
+                "snippet": "obligate piezophiles can only grow under HHP",
+                "notes": "The review identifies the additional requirement."
+              },
+              {
+                "reference": "DOI:10.1099/ijsem.0.001671",
+                "snippet": "An obligately piezophilic strain",
+                "notes": "The species account explicitly describes MTCD1 as obligate."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "hydrostatic_pressure",
+            "predicate": "associated with",
+            "object": "variation_in_membrane_lipids",
+            "description": "Lipid composition can change with pressure, although this pattern varies among piezophiles.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmolb.2022.1058381",
+                "snippet": "not universal among piezophiles",
+                "notes": "The review describes multiple responses. No single one is necessary for this classification."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -41585,13 +41574,20 @@
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope piezophilic_hhp_membrane_adaptation=NONMECHANISTIC with scope_notes; marked 1 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (pfa_operon).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T00:48:52Z",
+        "curator": "codex",
+        "action": "REVIEW_PIEZOPHILIC_GROWTH_PREFERENCE",
+        "changes": "Tie the classification to a rate comparison for a strain at a stated temperature. Give an obligate example without making pressure dependence part of every example. Retain lipid composition as an associated observation and remove unsupported universal pathways.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "traitmech:000003",
     "label": "piezotolerant",
-    "definition": "A pressure growth preference in which an organism can grow under elevated hydrostatic pressure but grows at similar or faster rates at atmospheric pressure (0.1 MPa).",
+    "definition": "A growth phenotype in which a strain grows at elevated hydrostatic pressure and grows as fast or faster at atmospheric pressure under comparable conditions.",
     "definition_source": "DOI:10.3389/fmolb.2022.1058381",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
@@ -41609,202 +41605,209 @@
     "evidence": [
       {
         "reference": "DOI:10.3389/fmolb.2022.1058381",
-        "snippet": "Microorganisms adapted to HHP are usually known as piezophiles, referring to their preference for high pressure",
-        "notes": "Pressure-adaptation review distinguishes piezotolerant organisms, which withstand high hydrostatic pressure but grow at similar or faster rates at atmospheric pressure, from obligate piezophiles."
+        "snippet": "similar or faster growth rates",
+        "notes": "The review compares these rates at atmospheric pressure with growth at elevated pressure. Equal rates qualify."
       },
       {
-        "reference": "DOI:10.1099/ijsem.0.001671",
-        "snippet": "growth range of 80-140 MPa (optimum, 120 MPa) at 6 degrees C",
-        "notes": "Provides the contrasting obligate-piezophile reference point against which piezotolerant (atmospheric-capable) growth is defined."
+        "reference": "DOI:10.1099/ijsem.0.000883",
+        "snippet": "piezotolerant, its optimal growth pressure was 0.1 MPa",
+        "notes": "The authors describe strain G18 and give its optimum at atmospheric pressure."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:74109",
-        "taxon_label": "Photobacterium profundum",
-        "note": "piezotolerant/piezophilic deep-sea bacterium",
-        "reference": "PMID:15746425"
-      },
-      {
-        "taxon_id": "NCBITaxon:70863",
-        "taxon_label": "Shewanella oneidensis",
-        "note": "pressure-tolerant",
-        "reference": "DOI:10.3389/fmicb.2014.00612"
+        "taxon_id": "NCBITaxon:1655491",
+        "taxon_label": "Leeuwenhoekiella nanhaiensis",
+        "reference": "DOI:10.1099/ijsem.0.000883",
+        "note": "Strain G18 was isolated from deep water. Its reported optimum is 0.1 MPa, below the pressure at its depth of isolation."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "piezotolerance_pressure_range",
-        "title": "Piezotolerance: growth across atmospheric and elevated pressures",
-        "description": "Evidence-backed causal sketch linking adaptation to elevated hydrostatic pressure to growth that is sustained at atmospheric pressure.",
+        "graph_id": "growth_at_elevated_pressure_and_the_atmospheric_rate_comparison",
+        "title": "How growth at high pressure compares with growth at atmospheric pressure",
+        "description": "Piezotolerant cells grow under elevated pressure and grow as fast or faster at atmospheric pressure. Leeuwenhoekiella nanhaiensis G18 illustrates why the depth of collection alone cannot predict the pressure of fastest growth.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "scope_notes": "The comparison requires growth. Survival alone is insufficient. A single observation at elevated pressure establishes neither an optimum nor the rate at atmospheric pressure. The records for G18, MT1.1 and PRT1 describe different isolates.",
         "nodes": [
           {
             "node_id": "piezotolerant_trait",
             "label": "piezotolerant",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000003",
-            "description": "Growth across atmospheric and elevated hydrostatic pressures."
+            "description": "A growth phenotype in which a strain grows at elevated hydrostatic pressure and grows as fast or faster at atmospheric pressure under comparable conditions.",
+            "grounding": "traitmech:000003"
           },
           {
             "node_id": "hydrostatic_pressure",
-            "label": "hydrostatic pressure",
+            "label": "pressure",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Ambient hydrostatic pressure imposed on the cell.",
+            "description": "The hydrostatic pressure surrounding the cells, expressed in megapascals.",
             "grounding": "PATO:0001025"
           },
           {
-            "node_id": "membrane_adaptation",
-            "label": "membrane lipid adaptation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Adjustment of membrane lipid composition under varying pressure."
-          },
-          {
-            "node_id": "membrane_fluidity",
-            "label": "membrane fluidity",
+            "node_id": "measured_growth_rate",
+            "label": "growth rate",
             "node_type": "QUALITY",
-            "description": "Fluidity of the cell membrane lipid bilayer.",
-            "grounding": "METPO:1007505"
+            "description": "The rate of microbial growth at one pressure under the stated conditions.",
+            "grounding": "PATO:0001492"
           },
           {
-            "node_id": "unsaturated_fatty_acids",
-            "label": "unsaturated membrane fatty acids",
-            "node_type": "CHEMICAL",
-            "description": "Unsaturated fatty acids incorporated into membrane lipids."
-          },
-          {
-            "node_id": "branched_unsaturated_fatty_acids",
-            "label": "branched-chain and unsaturated membrane fatty acids",
-            "node_type": "CHEMICAL",
-            "description": "Branched-chain and unsaturated fatty acids enriched in membrane lipids under pressure."
-          },
-          {
-            "node_id": "heat_shock_genes",
+            "node_id": "growth_at_elevated_pressure",
+            "label": "growth at elevated pressure",
+            "node_type": "QUALITY",
+            "description": "A population grows at a pressure above the atmospheric reference.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "heat-shock response proteins (RpoH, RpoE, DnaK, GroEL)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Key heat-shock regulators and chaperones upregulated after pressure shock.",
-            "gene_symbols": [
-              "rpoH",
-              "rpoE",
-              "dnaK",
-              "groEL"
-            ]
+            "grounding_notes": "GO:0051599 covers any response to pressure. This observation requires an increase in the population."
           },
           {
-            "node_id": "piezolyte_accumulation",
-            "label": "piezolyte accumulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Accumulation of compatible solutes (piezolytes) in response to high pressure."
+            "node_id": "atmospheric_pressure_reference",
+            "label": "atmospheric pressure reference",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Approximately 0.1 MPa, the reference for the rate comparison.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0001025 is pressure in general. The role here is a specific point of comparison."
           },
           {
-            "node_id": "protein_protection",
-            "label": "protein protection under pressure",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Stabilization/protection of proteins under elevated hydrostatic pressure."
+            "node_id": "growth_rate_comparison_with_atmospheric_pressure",
+            "label": "equal or faster growth at atmospheric pressure",
+            "node_type": "QUALITY",
+            "description": "At the reference pressure the growth rate equals or exceeds the rate at elevated pressure in the comparison.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0000912 describes an increased rate and would exclude a tie."
+          },
+          {
+            "node_id": "pressure_optimum_trait",
+            "label": "pressure optimum",
+            "node_type": "TRAIT",
+            "description": "The pressure associated with the highest growth rate in a particular comparison.",
+            "grounding": "traitmech:000004"
+          },
+          {
+            "node_id": "pressure_at_isolation_depth",
+            "label": "pressure at the depth of isolation",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The hydrostatic pressure at the original sampling depth.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The sampling pressure and the pressure at optimal growth have distinct roles even when the two values coincide."
           }
         ],
         "edges": [
           {
             "subject": "hydrostatic_pressure",
-            "predicate": "regulates",
-            "object": "membrane_adaptation",
-            "description": "Hydrostatic pressure modulates membrane fluidity, prompting adaptive lipid composition.",
+            "predicate": "associated with",
+            "object": "measured_growth_rate",
+            "description": "Growth rate can decline as pressure rises while remaining positive.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "HHP adaptation involves unsaturated and branched-chain fatty acids."
+                "reference": "DOI:10.3389/fmicb.2022.867340",
+                "snippet": "growth rates decreased with pressure",
+                "notes": "The comparison in D. salexigens illustrates the difference between growth and the rate of growth."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "membrane_adaptation",
-            "predicate": "confers",
+            "subject": "hydrostatic_pressure",
+            "predicate": "associated with",
+            "object": "growth_at_elevated_pressure",
+            "description": "Growth at high pressure provides one part of the evidence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijs.0.64133-0",
+                "snippet": "grows well at 40 MPa",
+                "notes": "The D. abyssi description reports growth at one elevated pressure. This statement does not locate the optimum."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "growth_at_elevated_pressure",
+            "predicate": "associated with",
             "object": "piezotolerant_trait",
-            "description": "Membrane adaptation supports growth across the pressure range atmospheric \u2194 high.",
+            "description": "The tolerance designation requires evidence that elevated pressure still permits growth.",
             "evidence": [
               {
-                "reference": "DOI:10.1099/ijsem.0.001671",
-                "notes": "Contrast with obligate piezophiles (growth limited to 80-140 MPa) defines piezotolerant as the atmospheric-capable phenotype."
+                "reference": "DOI:10.1099/ijs.0.64133-0",
+                "snippet": "and hence is piezotolerant",
+                "notes": "The authors use the term for MT1.1. Their abstract lacks the atmospheric rate comparison, so this strain is not the canonical example."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "hydrostatic_pressure",
-            "predicate": "decreases",
-            "object": "membrane_fluidity",
-            "description": "High hydrostatic pressure compacts fatty acids, reducing membrane fluidity.",
+            "subject": "atmospheric_pressure_reference",
+            "predicate": "associated with",
+            "object": "growth_rate_comparison_with_atmospheric_pressure",
+            "description": "The reference point in the comparison is approximately 0.1 MPa.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms11071629",
-                "notes": "high hydrostatic pressure reduces membrane fluidity by compacting fatty acids"
+                "reference": "DOI:10.3389/fmicb.2022.867340",
+                "snippet": "ambient pressure (0.1 MPa)",
+                "notes": "The growth study supplies an explicit reference pressure."
               }
             ],
-            "predicate_id": "RO:0002212"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "membrane_fluidity",
-            "predicate": "causes increase in",
-            "object": "unsaturated_fatty_acids",
-            "description": "Reduced membrane fluidity is countered by increasing unsaturated fatty acid proportions.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/microorganisms11071629",
-                "notes": "organisms counter HHP by increasing the proportions of unsaturated fatty acids"
-              }
-            ]
-          },
-          {
-            "subject": "hydrostatic_pressure",
-            "predicate": "increases abundance of",
-            "object": "branched_unsaturated_fatty_acids",
-            "description": "Membrane lipids with unsaturated and branched-chain fatty acids increase with rising pressure.",
+            "subject": "measured_growth_rate",
+            "predicate": "associated with",
+            "object": "growth_rate_comparison_with_atmospheric_pressure",
+            "description": "The comparison concerns rates measured at different pressures.",
             "evidence": [
               {
                 "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "abundance of membrane lipids containing unsaturated and branched-chain fatty acids increases with increasing HHP"
+                "snippet": "growth rates at atmospheric pressure",
+                "notes": "An observation that cells remain viable would not establish their rate of growth."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "hydrostatic_pressure",
-            "predicate": "induces transcription of",
-            "object": "heat_shock_genes",
-            "description": "Pressure shock transcriptionally upregulates key heat-shock genes.",
+            "subject": "growth_rate_comparison_with_atmospheric_pressure",
+            "predicate": "associated with",
+            "object": "piezotolerant_trait",
+            "description": "Among strains that grow under elevated pressure, similar or faster growth at atmospheric pressure supports this designation.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2024.1470617",
-                "notes": "key heat shock genes rpoH, rpoE, dnaK, and groEL are transcriptionally upregulated following pressure shock"
+                "reference": "DOI:10.3389/fmolb.2022.1058381",
+                "snippet": "similar or faster",
+                "notes": "The review distinguishes this comparison from a preference for high pressure."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "hydrostatic_pressure",
-            "predicate": "induces accumulation of",
-            "object": "piezolyte_accumulation",
-            "description": "High pressure induces accumulation of piezolytes (compatible solutes).",
+            "subject": "pressure_optimum_trait",
+            "predicate": "associated with",
+            "object": "growth_rate_comparison_with_atmospheric_pressure",
+            "description": "For G18 the reference pressure coincides with the reported optimum.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms11071629",
-                "notes": "piezolytes are molecules that accumulate in cells in response to high pressure (e.g., glutamate, betaine, beta-hydroxybutyrate)"
+                "reference": "DOI:10.1099/ijsem.0.000883",
+                "snippet": "optimal growth pressure was 0.1 MPa",
+                "notes": "The description gives the optimum and calls the strain piezotolerant."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "piezolyte_accumulation",
-            "predicate": "protects",
-            "object": "protein_protection",
-            "description": "Accumulated piezolytes protect proteins via preferential hydration under pressure.",
+            "subject": "pressure_at_isolation_depth",
+            "predicate": "associated with",
+            "object": "pressure_optimum_trait",
+            "description": "In G18 the pressure at the depth of isolation exceeded the optimum.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms11071629",
-                "notes": "compatible solutes act via preferential hydration to protect proteins"
+                "reference": "DOI:10.1099/ijsem.0.000883",
+                "snippet": "lower than that at the depth",
+                "notes": "Sampling depth is not a substitute for the growth comparison."
+              },
+              {
+                "reference": "DOI:10.1128/aem.05204-11",
+                "snippet": "correlating with the depth of capture",
+                "notes": "In contrast the PRT1 authors describe a high optimum that corresponded to the capture depth."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -41865,14 +41868,21 @@
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope piezotolerance_pressure_range=NONMECHANISTIC with scope_notes; marked 1 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (heat_shock_genes).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T00:48:53Z",
+        "curator": "codex",
+        "action": "REVIEW_PIEZOTOLERANT_RATE_COMPARISON",
+        "changes": "Separate the observation of growth at elevated pressure from the rate comparison with atmospheric pressure. Use an explicit example for both a tolerance label and an atmospheric optimum. Distinguish the pressure of collection from the growth measurements.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "traitmech:000006",
     "label": "pressure delta",
-    "definition": "A pressure phenotype with numerical limits expressing the breadth (maximum minus minimum) of hydrostatic pressure supporting growth of an organism.",
-    "definition_source": "DOI:10.3389/fmolb.2022.1058381",
+    "definition": "The difference between the highest and lowest hydrostatic pressures at which a strain grew in the same comparison.",
+    "definition_source": "DOI:10.1099/ijsem.0.001671",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -41881,14 +41891,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.3389/fmolb.2022.1058381",
-        "snippet": "Microorganisms adapted to HHP are usually known as piezophiles, referring to their preference for high pressure",
-        "notes": "Pressure-adaptation review supports the breadth of the pressure-tolerance span as a derived descriptor of pressure-adaptation flexibility."
+        "reference": "DOI:10.1099/ijsem.0.001671",
+        "snippet": "growth range of 80-140 MPa",
+        "notes": "Subtracting the lower endpoint from the upper one gives 60 MPa for MTCD1 at 6 \u00b0C. This is a calculation from the reported interval."
       },
       {
-        "reference": "DOI:10.1099/ijsem.0.001671",
-        "snippet": "growth range of 80-140 MPa (optimum, 120 MPa) at 6 degrees C",
-        "notes": "The 80-140 MPa span of Colwellia marinimaniae MTCD1 (delta = 60 MPa) illustrates the breadth this phenotype records."
+        "reference": "DOI:10.3389/fmicb.2022.867340",
+        "snippet": "pressure ranges have been underestimated",
+        "notes": "The authors discuss how an observation can miss growth near a limit and therefore underestimate the interval."
       }
     ],
     "canonical_examples": [
@@ -41896,222 +41906,157 @@
         "taxon_id": "NCBITaxon:1513592",
         "taxon_label": "Colwellia marinimaniae",
         "reference": "DOI:10.1099/ijsem.0.001671",
-        "note": "The measured 80-140 MPa growth interval of Colwellia marinimaniae MTCD1 at 6 degrees C gives a 60 MPa pressure breadth."
+        "note": "Strain MTCD1 has a calculated pressure breadth of 60 MPa at 6 \u00b0C, from the reported upper limit of 140 MPa and lower limit of 80 MPa."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "pressure_delta_breadth_descriptor",
-        "title": "Pressure delta: breadth of the pressure-tolerance span",
+        "graph_id": "pressure_breadth_from_matched_growth_limits",
+        "title": "Calculating the width of a growth pressure interval",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "Evidence-backed sketch linking the hydrostatic-pressure axis to the breadth (max \u2212 min) of the growth-supporting pressure range.",
+        "scope_notes": "This quantity is derived from two matched observations. It does not measure the change from atmospheric pressure, the distance to the optimum or the pressure fluctuation experienced by a cell. A missing endpoint leaves the width undetermined.",
+        "description": "The pressure breadth is the upper growth pressure minus the lower one. For Colwellia marinimaniae MTCD1 the reported limits of 80 and 140 MPa at 6 \u00b0C give a width of 60 MPa. The 120 MPa optimum does not enter the calculation.",
         "nodes": [
           {
             "node_id": "pressure_delta_trait",
             "label": "pressure delta",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000006",
-            "description": "Breadth (max \u2212 min) of the growth-supporting hydrostatic-pressure range."
+            "description": "The difference between the highest and lowest hydrostatic pressures at which a strain grew in the same comparison.",
+            "grounding": "traitmech:000006"
           },
           {
-            "node_id": "hydrostatic_pressure",
-            "label": "hydrostatic pressure",
+            "node_id": "temperature_of_growth_comparison",
+            "label": "temperature",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Ambient hydrostatic pressure imposed on the cell.",
-            "grounding": "PATO:0001025"
+            "description": "The temperature at which the pressures are compared for a strain.",
+            "grounding": "PATO:0000146"
           },
           {
-            "node_id": "pressure_tolerance_breadth",
-            "label": "pressure-tolerance breadth",
+            "node_id": "pressure_range_trait",
+            "label": "pressure range",
+            "node_type": "TRAIT",
+            "description": "The strain and temperature identify the interval whose endpoints enter the calculation.",
+            "grounding": "traitmech:000005"
+          },
+          {
+            "node_id": "lower_growth_pressure",
+            "label": "lowest reported pressure supporting growth",
             "node_type": "QUALITY",
-            "description": "Width of the hydrostatic-pressure interval over which growth is sustained."
-          },
-          {
-            "node_id": "membrane_fluidity_maintenance",
-            "label": "membrane fluidity maintenance under high pressure",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Maintenance of adequate membrane fluidity against pressure-induced lipid compression."
-          },
-          {
-            "node_id": "membrane_fluidity_loss",
-            "label": "loss of membrane fluidity at high pressure",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Pressure-induced reduction of membrane fluidity that impairs membrane function."
-          },
-          {
-            "node_id": "unsaturated_fatty_acid_production",
-            "label": "unsaturated fatty acid production",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Biosynthesis/desaturation generating unsaturated acyl chains that counter pressure-induced membrane ordering."
-          },
-          {
-            "node_id": "ribosome_dissociation",
-            "label": "pressure-induced ribosome dissociation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "High-pressure dissociation of ribosomes suppressing translation and growth."
-          },
-          {
-            "node_id": "compatible_solutes",
-            "label": "intracellular osmolytes / compatible solutes",
-            "node_type": "CHEMICAL",
-            "description": "Cosolutes/osmolytes that stabilize protein structure under high hydrostatic pressure."
-          },
-          {
-            "node_id": "protein_stabilization_under_pressure",
-            "label": "protein stabilization under pressure",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Reinforcement of protein structure against pressure-induced perturbation."
-          },
-          {
-            "node_id": "nuo_complex_i",
-            "label": "nuo NADH dehydrogenase I complex",
-            "node_type": "GENE_OR_PROTEIN",
+            "description": "The lower value, expressed in the same units as the upper value.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "Proton-translocating NADH dehydrogenase I (Complex I) operon enriched in piezophiles."
+            "grounding_notes": "PATO:0001025 denotes pressure but specifies neither an endpoint nor the observation of growth."
           },
           {
-            "node_id": "high_pressure_energy_conservation",
-            "label": "high-pressure respiratory energy conservation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Respiratory-chain energy conservation supporting growth under high hydrostatic pressure."
-          },
-          {
-            "node_id": "min_max_growth_pressure_bounds",
-            "label": "minimum and maximum growth pressure bounds",
+            "node_id": "upper_growth_pressure",
+            "label": "highest reported pressure supporting growth",
             "node_type": "QUALITY",
-            "description": "Lower and upper hydrostatic-pressure limits of growth whose difference defines the delta."
+            "description": "The upper value in the growth interval for the same comparison.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0001025 does not specify the criterion for the upper observation."
+          },
+          {
+            "node_id": "pressure_history_of_the_observation",
+            "label": "pressure history of the observation",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The record of whether pressure changed during the comparison.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0051599 denotes a response. The history here concerns the circumstances of measurement."
+          },
+          {
+            "node_id": "difference_between_growth_limits",
+            "label": "upper growth pressure minus lower growth pressure",
+            "node_type": "QUALITY",
+            "description": "A difference between two pressures, expressed in the same pressure unit.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0001025 describes a pressure. The subtraction describes the breadth of an interval of pressures."
           }
         ],
         "edges": [
           {
-            "subject": "hydrostatic_pressure",
-            "predicate": "defines",
-            "object": "pressure_delta_trait",
-            "description": "The hydrostatic-pressure axis defines the values whose max minus min yields the delta.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "Pressure-adaptation review frames the breadth of the pressure-tolerance span as a derived descriptor of pressure-adaptation flexibility."
-              }
-            ],
-            "predicate_id": "METPO:2007500"
-          },
-          {
-            "subject": "pressure_delta_trait",
+            "subject": "temperature_of_growth_comparison",
             "predicate": "associated with",
-            "object": "pressure_tolerance_breadth",
-            "description": "The delta encodes the breadth of pressure-tolerance flexibility.",
+            "object": "pressure_range_trait",
+            "description": "Both endpoints must refer to growth at the same temperature.",
             "evidence": [
               {
                 "reference": "DOI:10.1099/ijsem.0.001671",
-                "notes": "The 80-140 MPa span of Colwellia marinimaniae MTCD1 (delta = 60 MPa) illustrates the breadth this phenotype records."
+                "snippet": "80-140 MPa (optimum, 120 MPa) at 6 \u00b0C",
+                "notes": "The temperature applies to both reported endpoints for MTCD1."
+              },
+              {
+                "reference": "DOI:10.1038/s41396-021-00930-0",
+                "snippet": "both HP and T influence growth rate",
+                "notes": "Temperature is relevant to the growth comparison."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "unsaturated_fatty_acid_production",
-            "predicate": "enables",
-            "object": "membrane_fluidity_maintenance",
-            "description": "Unsaturated acyl-chain production/desaturation sustains membrane fluidity under high hydrostatic pressure.",
+            "subject": "lower_growth_pressure",
+            "predicate": "part of",
+            "object": "pressure_range_trait",
+            "description": "The lower endpoint for MTCD1 is 80 MPa.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s12864-020-07102-y",
-                "notes": "All piezophiles encode a delta-9 acyl-phospholipid desaturase; unsaturated chains allow better adaptation to higher pressures (general HHP mechanism)."
-              },
-              {
-                "reference": "DOI:10.1021/acs.chemrev.3c00432",
-                "notes": "Membrane fluidity adjustment is a core pressure-adaptation node."
+                "reference": "DOI:10.1099/ijsem.0.001671",
+                "snippet": "range of 80-140 MPa",
+                "notes": "The first value is the lower bound."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "biolink:part_of"
           },
           {
-            "subject": "hydrostatic_pressure",
-            "predicate": "causes",
-            "object": "membrane_fluidity_loss",
-            "description": "High hydrostatic pressure compresses membranes and reduces fluidity.",
+            "subject": "upper_growth_pressure",
+            "predicate": "part of",
+            "object": "pressure_range_trait",
+            "description": "The upper endpoint records the highest pressure supporting growth in the comparison.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2024.1293928",
-                "notes": "High pressure causes loss of membrane fluidity (cross-taxa physiological mechanism)."
+                "reference": "DOI:10.3389/fmicb.2022.867340",
+                "snippet": "upper pressure limit for growth",
+                "notes": "The reported upper endpoint depends on what the investigators observed."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "biolink:part_of"
           },
           {
-            "subject": "membrane_fluidity_loss",
-            "predicate": "restricts",
-            "object": "pressure_tolerance_breadth",
-            "description": "Loss of membrane fluidity limits growth at the upper pressure bound, narrowing the supported range.",
+            "subject": "pressure_history_of_the_observation",
+            "predicate": "associated with",
+            "object": "upper_growth_pressure",
+            "description": "Differences in pressure history can change the observed upper endpoint.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s43247-023-01045-4",
-                "notes": "Reduced membrane fluidity under HHP coincides with cessation of respiration/degradation, restricting the upper growth bound."
-              }
-            ]
-          },
-          {
-            "subject": "hydrostatic_pressure",
-            "predicate": "causes",
-            "object": "ribosome_dissociation",
-            "description": "High pressure induces ribosome dissociation, suppressing translation and growth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s43247-023-01045-4",
-                "notes": "High pressure causes ribosome dissociation; translation/replication become dysfunctional, preventing growth and division."
+                "reference": "DOI:10.3389/fmicb.2022.867340",
+                "snippet": "the upper pressure limit for growth was higher",
+                "notes": "The comparison concerns a separate organism. It illustrates a source of uncertainty in the observed width."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "ribosome_dissociation",
-            "predicate": "restricts",
-            "object": "pressure_tolerance_breadth",
-            "description": "Translation failure from ribosome dissociation limits the growth-supporting pressure range.",
+            "subject": "pressure_range_trait",
+            "predicate": "associated with",
+            "object": "difference_between_growth_limits",
+            "description": "Use the two endpoints of the interval, leaving out the pressure of fastest growth.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s43247-023-01045-4",
-                "notes": "Ribosome dissociation preventing growth and division narrows the pressure range over which growth is sustained."
-              }
-            ]
-          },
-          {
-            "subject": "compatible_solutes",
-            "predicate": "enables",
-            "object": "protein_stabilization_under_pressure",
-            "description": "Intracellular osmolytes/cosolutes reinforce protein structure under high hydrostatic pressure.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1021/acs.chemrev.3c00432",
-                "notes": "Osmolytes reinforce the structure of proteins; cosolutes modulate biomolecular function under HHP (general mechanism)."
+                "reference": "DOI:10.1099/ijsem.0.001671",
+                "snippet": "optimum, 120 MPa",
+                "notes": "The paper lists the optimum separately. Subtracting 80 from 140 gives a width of 60 MPa."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nuo_complex_i",
-            "predicate": "supports",
-            "object": "high_pressure_energy_conservation",
-            "description": "The nuo NADH dehydrogenase I complex supports respiratory energy conservation enabling growth under high pressure.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s12864-020-07102-y",
-                "notes": "nuo dehydrogenase operons present in piezophiles; respiratory-chain composition modulates pressure tolerance, a candidate contributor to wider high-pressure growth support."
-              }
-            ]
-          },
-          {
-            "subject": "min_max_growth_pressure_bounds",
+            "subject": "difference_between_growth_limits",
             "predicate": "defines",
             "object": "pressure_delta_trait",
-            "description": "The minimum and maximum growth-pressure limits define the breadth (max minus min) recorded by the delta.",
+            "description": "This record reports the calculated difference in pressure units.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s12864-020-07102-y",
-                "notes": "Range-bound examples (e.g., MTCD1 80-140 MPa => delta = 60 MPa) show min/max bounds defining the pressure-delta breadth descriptor."
+                "reference": "DOI:10.1099/ijsem.0.001671",
+                "snippet": "growth range of 80-140 MPa",
+                "notes": "The authors give the interval. TraitMech calculates its width without inferring growth beyond either bound."
               }
             ],
             "predicate_id": "METPO:2007500"
@@ -42168,14 +42113,21 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Colwellia marinimaniae (NCBITaxon:1513592; DOI:10.1099/ijsem.0.001671). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T00:48:54Z",
+        "curator": "codex",
+        "action": "REVIEW_CALCULATED_GROWTH_PRESSURE_BREADTH",
+        "changes": "Record the difference between endpoints as a calculation from the reported range in one strain. Identify the common temperature, preserve the reported optimum separately and distinguish possible observation bias from a change in the trait.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "traitmech:000004",
     "label": "pressure optimum",
-    "definition": "A pressure phenotype with numerical limits giving the hydrostatic pressure at which an organism grows fastest.",
-    "definition_source": "DOI:10.1099/ijsem.0.001671",
+    "definition": "The hydrostatic pressure at which a strain has its highest observed growth rate under stated conditions.",
+    "definition_source": "DOI:10.1038/s41396-021-00930-0",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -42184,14 +42136,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1099/ijsem.0.001671",
-        "snippet": "growth range of 80-140 MPa (optimum, 120 MPa) at 6 degrees C",
-        "notes": "Colwellia marinimaniae MTCD1 illustrates a measurable pressure optimum (120 MPa), the quantitative value this phenotype records."
+        "reference": "DOI:10.1038/s41396-021-00930-0",
+        "snippet": "HP and optimal growth rate",
+        "notes": "The meta-analysis plots the maximum rate against the pressure at which the maximum occurs. The two quantities have different units."
       },
       {
-        "reference": "DOI:10.3389/fmolb.2022.1058381",
-        "snippet": "Microorganisms adapted to HHP are usually known as piezophiles, referring to their preference for high pressure",
-        "notes": "Pressure-adaptation review supports an organism-specific optimal growth pressure as the defining quantity for piezophile classification."
+        "reference": "DOI:10.1099/ijsem.0.001671",
+        "snippet": "80-140 MPa (optimum, 120 MPa) at 6 \u00b0C",
+        "notes": "The reported optimum is inside the growth interval for this strain."
       }
     ],
     "canonical_examples": [
@@ -42199,166 +42151,189 @@
         "taxon_id": "NCBITaxon:1513592",
         "taxon_label": "Colwellia marinimaniae",
         "reference": "DOI:10.1099/ijsem.0.001671",
-        "note": "Colwellia marinimaniae MTCD1 had a measured optimum of 120 MPa at 6 degrees C in its primary species description."
+        "note": "At 6 \u00b0C strain MTCD1 grew fastest at 120 MPa. Growth was also observed at higher pressures."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "pressure_optimum_balanced_adaptation",
-        "title": "Pressure-optimum balanced adaptation",
+        "graph_id": "pressure_at_the_observed_growth_rate_maximum",
+        "title": "Pressure at the peak of the growth curve",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "Evidence-backed sketch linking the hydrostatic-pressure axis to the organism-specific pressure at which growth rate is maximal.",
+        "scope_notes": "The optimum summarizes growth measurements. A reported peak need not locate the precise maximum between measurements. Separate comparisons in other strains illustrate the meaning of the quantity and do not supply extra points on the MTCD1 curve.",
+        "description": "Comparing growth rates for one strain at a given temperature identifies the pressure where growth is fastest. The highest pressure that still supports growth can be greater, as in Colwellia marinimaniae MTCD1.",
         "nodes": [
           {
             "node_id": "pressure_optimum_trait",
             "label": "pressure optimum",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000004",
-            "description": "Hydrostatic pressure at which growth rate is maximal."
+            "description": "The hydrostatic pressure at which a strain has its highest observed growth rate under stated conditions.",
+            "grounding": "traitmech:000004"
           },
           {
             "node_id": "hydrostatic_pressure",
-            "label": "hydrostatic pressure",
+            "label": "pressure",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Ambient hydrostatic pressure imposed on the cell.",
+            "description": "The hydrostatic pressure surrounding the cells, expressed in megapascals.",
             "grounding": "PATO:0001025"
           },
           {
-            "node_id": "maximal_growth_rate",
-            "label": "maximal growth rate",
+            "node_id": "temperature_of_growth_comparison",
+            "label": "temperature",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The temperature at which the pressures are compared for a strain.",
+            "grounding": "PATO:0000146"
+          },
+          {
+            "node_id": "measured_growth_rate",
+            "label": "growth rate",
             "node_type": "QUALITY",
-            "description": "Peak specific growth rate achieved at the optimum pressure."
+            "description": "The rate of microbial growth at one pressure under the stated conditions.",
+            "grounding": "PATO:0001492"
           },
           {
-            "node_id": "membrane_unsaturated_fatty_acids",
-            "label": "membrane unsaturated fatty acids",
-            "node_type": "CHEMICAL",
-            "description": "Unsaturated/polyunsaturated fatty acids whose abundance in membrane lipids rises with increasing hydrostatic pressure."
+            "node_id": "growth_rates_across_pressures",
+            "label": "growth rates across pressures",
+            "node_type": "QUALITY",
+            "description": "Rates measured at different pressures for one strain at the same temperature.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0001492 describes the rate itself. The comparison links each observation with its pressure."
           },
           {
-            "node_id": "intracellular_cation_concentration",
-            "label": "intracellular cation concentration",
-            "node_type": "STATE",
-            "description": "Intracellular concentration of cations (Mg2+, K+, Na+) raised by cation import under high hydrostatic pressure."
+            "node_id": "maximum_observed_growth_rate",
+            "label": "highest observed growth rate",
+            "node_type": "QUALITY",
+            "description": "The greatest of the rates compared for that strain under those conditions.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0000912 describes a relatively high rate. It does not designate a maximum among the observations."
           },
           {
-            "node_id": "intracellular_osmotic_pressure",
-            "label": "intracellular osmotic pressure",
-            "node_type": "STATE",
-            "description": "Osmotic pressure inside the cell, raised by cation/compatible-solute accumulation."
-          },
-          {
-            "node_id": "hhp_tolerance",
-            "label": "high hydrostatic pressure tolerance",
+            "node_id": "pressure_range_trait",
+            "label": "pressure range",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000003",
-            "description": "Capacity of an organism to grow and survive under high hydrostatic pressure."
+            "description": "The interval of reported pressures supporting growth for the same strain and temperature.",
+            "grounding": "traitmech:000005"
           },
           {
-            "node_id": "compatible_solute_accumulation",
-            "label": "compatible solute accumulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Accumulation of piezolytes/osmolytes (glutamate, betaine, beta-hydroxybutyrate, proline, TMAO)."
-          },
-          {
-            "node_id": "protein_stabilization_preferential_hydration",
-            "label": "protein stabilization by preferential hydration",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Stabilization of proteins by compatible solutes via preferential hydration."
+            "node_id": "upper_growth_pressure",
+            "label": "highest reported pressure supporting growth",
+            "node_type": "QUALITY",
+            "description": "The upper end of the observed pressure interval, regardless of whether growth is rapid.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0001025 denotes pressure generally. This value is an endpoint selected by the observation of growth."
           }
         ],
         "edges": [
           {
             "subject": "hydrostatic_pressure",
-            "predicate": "defines",
-            "object": "pressure_optimum_trait",
-            "description": "The hydrostatic-pressure axis defines the value at which growth is fastest.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "Pressure-adaptation review supports an organism-specific optimal growth pressure as the defining piezophile quantity."
-              }
-            ],
-            "predicate_id": "METPO:2007500"
-          },
-          {
-            "subject": "pressure_optimum_trait",
             "predicate": "associated with",
-            "object": "maximal_growth_rate",
-            "description": "The optimum pressure marks the peak of the pressure-versus-growth curve.",
+            "object": "measured_growth_rate",
+            "description": "The growth rate varies with pressure.",
             "evidence": [
               {
-                "reference": "DOI:10.1099/ijsem.0.001671",
-                "notes": "Colwellia marinimaniae MTCD1 illustrates a measurable pressure optimum (120 MPa)."
+                "reference": "DOI:10.1128/aem.05204-11",
+                "snippet": "pressure dependence of the growth rate",
+                "notes": "The study reports a specific optimum for PRT1."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "membrane_unsaturated_fatty_acids",
-            "predicate": "confers",
+            "subject": "temperature_of_growth_comparison",
+            "predicate": "associated with",
+            "object": "measured_growth_rate",
+            "description": "Temperature also influences the rate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41396-021-00930-0",
+                "snippet": "both HP and T influence growth rate",
+                "notes": "The association between pressure and growth varies among temperature groups."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "measured_growth_rate",
+            "predicate": "associated with",
+            "object": "growth_rates_across_pressures",
+            "description": "The comparison retains the pressure corresponding to each rate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2022.867340",
+                "snippet": "growth rates decreased with pressure",
+                "notes": "Figure 1C illustrates the comparison for a strain with the highest measured rate at ambient pressure."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "growth_rates_across_pressures",
+            "predicate": "associated with",
+            "object": "maximum_observed_growth_rate",
+            "description": "Comparing the rates identifies the largest observed value.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2022.867340",
+                "snippet": "highest growth rates were observed at ambient pressure",
+                "notes": "This statement locates the maximum of one particular comparison."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "maximum_observed_growth_rate",
+            "predicate": "associated with",
             "object": "pressure_optimum_trait",
-            "description": "Increased membrane unsaturated/PUFA content confers growth at elevated hydrostatic pressure, shaping the pressure optimum.",
+            "description": "The rate is the height of the peak. The optimum is its position on the pressure axis.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "Review: abundance of membrane lipids with unsaturated and branched-chain fatty acids rises with increasing HHP."
+                "reference": "DOI:10.1038/s41396-021-00930-0",
+                "snippet": "plotted versus either HPopt",
+                "notes": "The analysis distinguishes the measured rate from its pressure coordinate."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "intracellular_cation_concentration",
-            "predicate": "increases",
-            "object": "intracellular_osmotic_pressure",
-            "description": "Increased cation import raises intracellular osmotic pressure.",
+            "subject": "hydrostatic_pressure",
+            "predicate": "associated with",
+            "object": "pressure_optimum_trait",
+            "description": "An optimum has units of pressure.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mbio.00958-23",
-                "notes": "Authors propose increased cation import to raise intracellular osmotic pressure under HHP."
+                "reference": "DOI:10.1128/aem.05204-11",
+                "snippet": "Optimal growth was at 80 MPa",
+                "notes": "The authors report the pressure for PRT1 at 10 \u00b0C."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "intracellular_osmotic_pressure",
-            "predicate": "confers",
-            "object": "hhp_tolerance",
-            "description": "Elevated intracellular osmotic pressure confers high hydrostatic pressure tolerance.",
+            "subject": "pressure_optimum_trait",
+            "predicate": "associated with",
+            "object": "pressure_range_trait",
+            "description": "The pressure at the maximum is within the interval where growth was observed.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/mbio.00958-23",
-                "notes": "Proposed HHP-tolerance model: importing cations to raise intracellular osmotic pressure."
+                "reference": "DOI:10.1099/ijsem.0.001671",
+                "snippet": "optimum, 120 MPa",
+                "notes": "For MTCD1 the optimum lies inside the reported interval."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "compatible_solute_accumulation",
-            "predicate": "promotes",
-            "object": "protein_stabilization_preferential_hydration",
-            "description": "Compatible solutes (piezolytes) stabilize proteins by preferential hydration.",
+            "subject": "upper_growth_pressure",
+            "predicate": "associated with",
+            "object": "pressure_range_trait",
+            "description": "The upper endpoint can exceed the pressure of fastest growth.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms11071629",
-                "notes": "Compatible solutes displace water bound to proteins via preferential hydration; glutamate/betaine/beta-hydroxybutyrate detected at 20-30 MPa."
+                "reference": "DOI:10.1099/ijsem.0.001671",
+                "snippet": "range of 80-140 MPa",
+                "notes": "This strain grew up to 140 MPa at the stated temperature."
               }
             ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "compatible_solute_accumulation",
-            "predicate": "confers",
-            "object": "hhp_tolerance",
-            "description": "Compatible-solute (piezolyte) accumulation confers pressure tolerance.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s00253-023-12906-5",
-                "notes": "Osmolyte-based protection (proline, glutamate, betaine, beta-hydroxybutyrate, TMAO) supports pressure tolerance across taxa."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -42440,13 +42415,20 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Colwellia marinimaniae (NCBITaxon:1513592; DOI:10.1099/ijsem.0.001671). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T00:48:54Z",
+        "curator": "codex",
+        "action": "REVIEW_PRESSURE_OF_FASTEST_GROWTH",
+        "changes": "Define the optimum as a pressure, preserve the comparison temperature and separate the maximum rate from the upper limit for positive growth. Contrast observations in distinct isolates.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "traitmech:000005",
     "label": "pressure range",
-    "definition": "A pressure phenotype with numerical limits that bounds the minimum and maximum hydrostatic pressures supporting growth of an organism.",
+    "definition": "The interval from the lowest to the highest hydrostatic pressure at which growth of a strain was observed under the same conditions.",
     "definition_source": "DOI:10.1099/ijsem.0.001671",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
@@ -42457,13 +42439,13 @@
     "evidence": [
       {
         "reference": "DOI:10.1099/ijsem.0.001671",
-        "snippet": "growth range of 80-140 MPa (optimum, 120 MPa) at 6 degrees C",
-        "notes": "Colwellia marinimaniae MTCD1 illustrates a bounded growth-supporting pressure span (80-140 MPa), the quantity this phenotype records."
+        "snippet": "growth range of 80-140 MPa",
+        "notes": "The authors give both endpoints for strain MTCD1 at 6 \u00b0C."
       },
       {
-        "reference": "DOI:10.3389/fmolb.2022.1058381",
-        "snippet": "Microorganisms adapted to HHP are usually known as piezophiles, referring to their preference for high pressure",
-        "notes": "Pressure-adaptation review supports the bounded span of growth-permissive hydrostatic pressure as a defining quantitative descriptor."
+        "reference": "DOI:10.3389/fmicb.2022.867340",
+        "snippet": "the upper pressure limit for growth",
+        "notes": "A comparison in a different species shows that the upper limit can depend on how growth was measured."
       }
     ],
     "canonical_examples": [
@@ -42471,163 +42453,190 @@
         "taxon_id": "NCBITaxon:1513592",
         "taxon_label": "Colwellia marinimaniae",
         "reference": "DOI:10.1099/ijsem.0.001671",
-        "note": "Colwellia marinimaniae MTCD1 grew from 80 to 140 MPa at 6 degrees C; the note retains the strain, endpoints, units, and temperature."
+        "note": "For strain MTCD1 the authors report growth from 80 to 140 MPa at 6 \u00b0C. The optimum was 120 MPa."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "pressure_range_growth_bounded_span",
-        "title": "Pressure range: bounded hydrostatic-pressure span supporting growth",
+        "graph_id": "pressure_interval_with_observed_microbial_growth",
+        "title": "The pressure interval that supports growth",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "Evidence-backed sketch linking the hydrostatic-pressure axis to the minimum/maximum bounds within which growth is sustained.",
+        "scope_notes": "These are reported endpoints. The observations do not prove growth at every intermediate pressure or identify the exact boundary beyond either endpoint. Results for different strains, temperatures or pressure histories remain separate.",
+        "description": "The lowest and highest pressures with observed growth delimit an interval for one strain under stated conditions. The pressure of fastest growth can fall well inside it. A separate comparison shows that pressure changes during observation can affect the apparent upper limit.",
         "nodes": [
           {
             "node_id": "pressure_range_trait",
             "label": "pressure range",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000005",
-            "description": "Bounded min-to-max hydrostatic pressure supporting growth."
+            "description": "The interval from the lowest to the highest hydrostatic pressure at which growth of a strain was observed under the same conditions.",
+            "grounding": "traitmech:000005"
           },
           {
             "node_id": "hydrostatic_pressure",
-            "label": "hydrostatic pressure",
+            "label": "pressure",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Ambient hydrostatic pressure imposed on the cell.",
+            "description": "The hydrostatic pressure surrounding the cells, expressed in megapascals.",
             "grounding": "PATO:0001025"
           },
           {
-            "node_id": "bounded_growth_span",
-            "label": "growth-permissive pressure span",
+            "node_id": "temperature_of_growth_comparison",
+            "label": "temperature",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The temperature at which the pressures are compared for a strain.",
+            "grounding": "PATO:0000146"
+          },
+          {
+            "node_id": "pressure_optimum_trait",
+            "label": "pressure optimum",
+            "node_type": "TRAIT",
+            "description": "The pressure at which growth is fastest within a comparison.",
+            "grounding": "traitmech:000004"
+          },
+          {
+            "node_id": "growth_observed_at_a_given_pressure",
+            "label": "observed growth at a given pressure",
             "node_type": "QUALITY",
-            "description": "Continuous interval of hydrostatic pressures supporting growth."
+            "description": "Evidence that the population grew during the observation at the stated pressure.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0040045 denotes the rate. This observation records whether growth occurred, regardless of its speed."
           },
           {
-            "node_id": "pufa_biosynthesis",
-            "label": "polyunsaturated fatty acid biosynthesis",
-            "node_type": "PATHWAY",
-            "description": "Synthesis of polyunsaturated fatty acids incorporated into membrane lipids.",
-            "grounding": "GO:0006636"
-          },
-          {
-            "node_id": "membrane_fluidity_hhp",
-            "label": "membrane fluidity under high hydrostatic pressure",
+            "node_id": "lower_growth_pressure",
+            "label": "lowest reported pressure supporting growth",
             "node_type": "QUALITY",
-            "description": "Degree of membrane lipid disorder/fluidity maintained against pressure-induced ordering."
+            "description": "The lower endpoint of a growth interval for a particular strain and temperature.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0001025 refers to pressure without the requirement for growth at the lower endpoint."
           },
           {
-            "node_id": "unsaturated_membrane_lipids",
-            "label": "unsaturated membrane lipids",
-            "node_type": "CHEMICAL",
-            "description": "Unsaturated fatty acids in membrane phospholipids that counter pressure-induced ordering."
+            "node_id": "upper_growth_pressure",
+            "label": "highest reported pressure supporting growth",
+            "node_type": "QUALITY",
+            "description": "The upper endpoint in the same comparison.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "PATO:0001025 does not distinguish the last positive observation from the maximum pressure examined."
           },
           {
-            "node_id": "tmao",
-            "label": "trimethylamine N-oxide (TMAO)",
-            "node_type": "CHEMICAL",
-            "description": "Compatible solute / piezolyte excluded from the protein hydration layer."
-          },
-          {
-            "node_id": "protein_stabilization",
-            "label": "protein stabilization via preferential hydration",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Stabilization of native protein structure by preferential exclusion of cosolutes."
-          },
-          {
-            "node_id": "compatible_solute_accumulation",
-            "label": "compatible solute accumulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Accumulation of compatible solutes (betaine, glutamate, beta-hydroxybutyrate) acting as piezolytes."
+            "node_id": "change_in_pressure_during_observation",
+            "label": "change in pressure during observation",
+            "node_type": "EXPERIMENTAL_FACTOR",
+            "description": "The two sets of observations differ in whether the sample experienced decompression.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0051599 describes the biological response to pressure. Here pressure history describes the comparison."
           }
         ],
         "edges": [
           {
             "subject": "hydrostatic_pressure",
-            "predicate": "defines",
-            "object": "pressure_range_trait",
-            "description": "The hydrostatic-pressure axis defines the min/max bounds bracketed by the pressure range.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "Pressure-adaptation review frames the bounded span of growth-permissive pressure as a defining quantitative descriptor."
-              }
-            ],
-            "predicate_id": "METPO:2007500"
-          },
-          {
-            "subject": "pressure_range_trait",
             "predicate": "associated with",
-            "object": "bounded_growth_span",
-            "description": "The pressure range records the bounded interval of permissive hydrostatic pressures.",
+            "object": "growth_observed_at_a_given_pressure",
+            "description": "Evidence of growth must be tied to a pressure observation.",
             "evidence": [
               {
-                "reference": "DOI:10.1099/ijsem.0.001671",
-                "notes": "Colwellia marinimaniae MTCD1 illustrates a bounded growth-supporting pressure span (80-140 MPa)."
+                "reference": "DOI:10.3389/fmicb.2022.867340",
+                "snippet": "Exponential growth of D. salexigens",
+                "notes": "The results distinguish growth of the population from its persistence."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "pufa_biosynthesis",
-            "predicate": "increases",
-            "object": "membrane_fluidity_hhp",
-            "description": "PUFA biosynthesis increases membrane fluidity to counter pressure-induced membrane ordering.",
+            "subject": "temperature_of_growth_comparison",
+            "predicate": "associated with",
+            "object": "growth_observed_at_a_given_pressure",
+            "description": "The growth observations refer to one temperature at a time.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "PUFAs (C20:5, C22:6) associated with adaptation to high hydrostatic pressure; broad mechanism across taxa."
+                "reference": "DOI:10.1038/s41396-021-00930-0",
+                "snippet": "both HP and T influence growth rate",
+                "notes": "The analysis shows why pressure comparisons need temperature context."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "unsaturated_membrane_lipids",
-            "predicate": "positively regulates",
-            "object": "pressure_range_trait",
-            "description": "Unsaturated membrane lipids support growth across high hydrostatic pressures.",
+            "subject": "growth_observed_at_a_given_pressure",
+            "predicate": "associated with",
+            "object": "lower_growth_pressure",
+            "description": "For MTCD1 the reported interval starts at 80 MPa.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmolb.2022.1058381",
-                "notes": "Mutants with reduced C18:1 could not withstand high pressure; unsaturation counters pressure ordering."
+                "reference": "DOI:10.1099/ijsem.0.001671",
+                "snippet": "growth range of 80-140 MPa",
+                "notes": "The first number in the reported range supplies the lower endpoint."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "membrane_fluidity_hhp",
-            "predicate": "expands",
+            "subject": "growth_observed_at_a_given_pressure",
+            "predicate": "associated with",
+            "object": "upper_growth_pressure",
+            "description": "The upper endpoint is the highest pressure at which growth was reported in the same comparison.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2022.867340",
+                "snippet": "upper pressure limit",
+                "notes": "In Figure 1 the endpoint differs between the two sets of observations."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "lower_growth_pressure",
+            "predicate": "part of",
             "object": "pressure_range_trait",
-            "description": "Maintaining membrane fluidity under pressure expands the growth-supporting pressure range.",
+            "description": "The lower bound and the upper bound describe a single reported interval.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms11071629",
-                "notes": "Pressure compacts membranes; organisms restore membrane disorder/function via unsaturation to sustain growth."
+                "reference": "DOI:10.1099/ijsem.0.001671",
+                "snippet": "range of 80-140 MPa",
+                "notes": "Both bounds refer to MTCD1."
               }
-            ]
+            ],
+            "predicate_id": "biolink:part_of"
           },
           {
-            "subject": "tmao",
-            "predicate": "stabilizes",
-            "object": "protein_stabilization",
-            "description": "TMAO stabilizes proteins via preferential hydration (preferential exclusion from hydration layer).",
+            "subject": "upper_growth_pressure",
+            "predicate": "part of",
+            "object": "pressure_range_trait",
+            "description": "The upper bound for MTCD1 is 140 MPa at the stated temperature.",
             "evidence": [
               {
-                "reference": "DOI:10.1021/acs.chemrev.3c00432",
-                "notes": "TMAO preferentially excluded from protein hydration layer causing preferential hydration; biophysical mechanism, not microbe-specific."
+                "reference": "DOI:10.1099/ijsem.0.001671",
+                "snippet": "80-140 MPa (optimum, 120 MPa) at 6 \u00b0C",
+                "notes": "The temperature qualifies the whole interval."
               }
-            ]
+            ],
+            "predicate_id": "biolink:part_of"
           },
           {
-            "subject": "compatible_solute_accumulation",
-            "predicate": "stabilizes",
-            "object": "protein_stabilization",
-            "description": "Compatible solutes stabilize proteins via preferential hydration.",
+            "subject": "pressure_optimum_trait",
+            "predicate": "associated with",
+            "object": "pressure_range_trait",
+            "description": "The pressure of fastest growth is one point within the interval.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms11071629",
-                "notes": "Compatible solutes (glutamate, betaine, beta-hydroxybutyrate) act by preferential hydration, displacing protein-bound water."
+                "reference": "DOI:10.1099/ijsem.0.001671",
+                "snippet": "optimum, 120 MPa",
+                "notes": "The optimum for MTCD1 is below its upper endpoint."
               }
-            ]
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "change_in_pressure_during_observation",
+            "predicate": "associated with",
+            "object": "upper_growth_pressure",
+            "description": "In the separate study the upper growth limit differed with the pressure history.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2022.867340",
+                "snippet": "higher in isobaric experiments",
+                "notes": "The measurement comparison concerns D. salexigens. It supplies no correction factor for another species."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -42701,6 +42710,13 @@
         "curator": "codex",
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Colwellia marinimaniae (NCBITaxon:1513592; DOI:10.1099/ijsem.0.001671). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T00:48:54Z",
+        "curator": "codex",
+        "action": "REVIEW_OBSERVED_PRESSURE_RANGE",
+        "changes": "Keep both observed bounds, the strain and the measurement temperature together. Distinguish the optimum within an interval from either bound and flag the dependence of an upper observation on pressure history.",
         "llm_assisted": true
       }
     ]

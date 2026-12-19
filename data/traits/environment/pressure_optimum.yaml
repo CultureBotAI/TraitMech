@@ -1,153 +1,166 @@
 identifier: traitmech:000004
 label: pressure optimum
-definition: A pressure phenotype with numerical limits giving the hydrostatic pressure
-  at which an organism grows fastest.
-definition_source: DOI:10.1099/ijsem.0.001671
+definition: The hydrostatic pressure at which a strain has its highest observed growth
+  rate under stated conditions.
+definition_source: DOI:10.1038/s41396-021-00930-0
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
 - METPO:1000059
 evidence:
+- reference: DOI:10.1038/s41396-021-00930-0
+  snippet: HP and optimal growth rate
+  notes: The meta-analysis plots the maximum rate against the pressure at which the
+    maximum occurs. The two quantities have different units.
 - reference: DOI:10.1099/ijsem.0.001671
-  snippet: growth range of 80-140 MPa (optimum, 120 MPa) at 6 degrees C
-  notes: Colwellia marinimaniae MTCD1 illustrates a measurable pressure optimum (120
-    MPa), the quantitative value this phenotype records.
-- reference: DOI:10.3389/fmolb.2022.1058381
-  snippet: Microorganisms adapted to HHP are usually known as piezophiles, referring
-    to their preference for high pressure
-  notes: Pressure-adaptation review supports an organism-specific optimal growth pressure
-    as the defining quantity for piezophile classification.
+  snippet: 80-140 MPa (optimum, 120 MPa) at 6 °C
+  notes: The reported optimum is inside the growth interval for this strain.
 canonical_examples:
 - taxon_id: NCBITaxon:1513592
   taxon_label: Colwellia marinimaniae
   reference: DOI:10.1099/ijsem.0.001671
-  note: Colwellia marinimaniae MTCD1 had a measured optimum of 120 MPa at 6 degrees
-    C in its primary species description.
+  note: At 6 °C strain MTCD1 grew fastest at 120 MPa. Growth was also observed at
+    higher pressures.
 causal_graphs:
-- graph_id: pressure_optimum_balanced_adaptation
-  title: Pressure-optimum balanced adaptation
+- graph_id: pressure_at_the_observed_growth_rate_maximum
+  title: Pressure at the peak of the growth curve
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: Evidence-backed sketch linking the hydrostatic-pressure axis to the
-    organism-specific pressure at which growth rate is maximal.
+  scope_notes: The optimum summarizes growth measurements. A reported peak need not
+    locate the precise maximum between measurements. Separate comparisons in other
+    strains illustrate the meaning of the quantity and do not supply extra points
+    on the MTCD1 curve.
+  description: Comparing growth rates for one strain at a given temperature identifies
+    the pressure where growth is fastest. The highest pressure that still supports
+    growth can be greater, as in Colwellia marinimaniae MTCD1.
   nodes:
   - node_id: pressure_optimum_trait
     label: pressure optimum
     node_type: TRAIT
+    description: The hydrostatic pressure at which a strain has its highest observed
+      growth rate under stated conditions.
     grounding: traitmech:000004
-    description: Hydrostatic pressure at which growth rate is maximal.
   - node_id: hydrostatic_pressure
-    label: hydrostatic pressure
+    label: pressure
     node_type: ENVIRONMENTAL_FACTOR
-    description: Ambient hydrostatic pressure imposed on the cell.
+    description: The hydrostatic pressure surrounding the cells, expressed in megapascals.
     grounding: PATO:0001025
-  - node_id: maximal_growth_rate
-    label: maximal growth rate
+  - node_id: temperature_of_growth_comparison
+    label: temperature
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The temperature at which the pressures are compared for a strain.
+    grounding: PATO:0000146
+  - node_id: measured_growth_rate
+    label: growth rate
     node_type: QUALITY
-    description: Peak specific growth rate achieved at the optimum pressure.
-  - node_id: membrane_unsaturated_fatty_acids
-    label: membrane unsaturated fatty acids
-    node_type: CHEMICAL
-    description: Unsaturated/polyunsaturated fatty acids whose abundance in membrane
-      lipids rises with increasing hydrostatic pressure.
-  - node_id: intracellular_cation_concentration
-    label: intracellular cation concentration
-    node_type: STATE
-    description: Intracellular concentration of cations (Mg2+, K+, Na+) raised by
-      cation import under high hydrostatic pressure.
-  - node_id: intracellular_osmotic_pressure
-    label: intracellular osmotic pressure
-    node_type: STATE
-    description: Osmotic pressure inside the cell, raised by cation/compatible-solute
-      accumulation.
-  - node_id: hhp_tolerance
-    label: high hydrostatic pressure tolerance
+    description: The rate of microbial growth at one pressure under the stated conditions.
+    grounding: PATO:0001492
+  - node_id: growth_rates_across_pressures
+    label: growth rates across pressures
+    node_type: QUALITY
+    description: Rates measured at different pressures for one strain at the same
+      temperature.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001492 describes the rate itself. The comparison links
+      each observation with its pressure.
+  - node_id: maximum_observed_growth_rate
+    label: highest observed growth rate
+    node_type: QUALITY
+    description: The greatest of the rates compared for that strain under those conditions.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0000912 describes a relatively high rate. It does not designate
+      a maximum among the observations.
+  - node_id: pressure_range_trait
+    label: pressure range
     node_type: TRAIT
-    grounding: traitmech:000003
-    description: Capacity of an organism to grow and survive under high hydrostatic
-      pressure.
-  - node_id: compatible_solute_accumulation
-    label: compatible solute accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Accumulation of piezolytes/osmolytes (glutamate, betaine, beta-hydroxybutyrate,
-      proline, TMAO).
-  - node_id: protein_stabilization_preferential_hydration
-    label: protein stabilization by preferential hydration
-    node_type: BIOLOGICAL_PROCESS
-    description: Stabilization of proteins by compatible solutes via preferential
-      hydration.
+    description: The interval of reported pressures supporting growth for the same
+      strain and temperature.
+    grounding: traitmech:000005
+  - node_id: upper_growth_pressure
+    label: highest reported pressure supporting growth
+    node_type: QUALITY
+    description: The upper end of the observed pressure interval, regardless of whether
+      growth is rapid.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001025 denotes pressure generally. This value is an endpoint
+      selected by the observation of growth.
   edges:
   - subject: hydrostatic_pressure
-    predicate: defines
-    object: pressure_optimum_trait
-    description: The hydrostatic-pressure axis defines the value at which growth is
-      fastest.
+    predicate: associated with
+    object: measured_growth_rate
+    description: The growth rate varies with pressure.
     evidence:
-    - reference: DOI:10.3389/fmolb.2022.1058381
-      notes: Pressure-adaptation review supports an organism-specific optimal growth
-        pressure as the defining piezophile quantity.
-    predicate_id: METPO:2007500
+    - reference: DOI:10.1128/aem.05204-11
+      snippet: pressure dependence of the growth rate
+      notes: The study reports a specific optimum for PRT1.
+    predicate_id: biolink:associated_with
+  - subject: temperature_of_growth_comparison
+    predicate: associated with
+    object: measured_growth_rate
+    description: Temperature also influences the rate.
+    evidence:
+    - reference: DOI:10.1038/s41396-021-00930-0
+      snippet: both HP and T influence growth rate
+      notes: The association between pressure and growth varies among temperature
+        groups.
+    predicate_id: biolink:associated_with
+  - subject: measured_growth_rate
+    predicate: associated with
+    object: growth_rates_across_pressures
+    description: The comparison retains the pressure corresponding to each rate.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2022.867340
+      snippet: growth rates decreased with pressure
+      notes: Figure 1C illustrates the comparison for a strain with the highest measured
+        rate at ambient pressure.
+    predicate_id: biolink:associated_with
+  - subject: growth_rates_across_pressures
+    predicate: associated with
+    object: maximum_observed_growth_rate
+    description: Comparing the rates identifies the largest observed value.
+    evidence:
+    - reference: DOI:10.3389/fmicb.2022.867340
+      snippet: highest growth rates were observed at ambient pressure
+      notes: This statement locates the maximum of one particular comparison.
+    predicate_id: biolink:associated_with
+  - subject: maximum_observed_growth_rate
+    predicate: associated with
+    object: pressure_optimum_trait
+    description: The rate is the height of the peak. The optimum is its position on
+      the pressure axis.
+    evidence:
+    - reference: DOI:10.1038/s41396-021-00930-0
+      snippet: plotted versus either HPopt
+      notes: The analysis distinguishes the measured rate from its pressure coordinate.
+    predicate_id: biolink:associated_with
+  - subject: hydrostatic_pressure
+    predicate: associated with
+    object: pressure_optimum_trait
+    description: An optimum has units of pressure.
+    evidence:
+    - reference: DOI:10.1128/aem.05204-11
+      snippet: Optimal growth was at 80 MPa
+      notes: The authors report the pressure for PRT1 at 10 °C.
+    predicate_id: biolink:associated_with
   - subject: pressure_optimum_trait
     predicate: associated with
-    object: maximal_growth_rate
-    description: The optimum pressure marks the peak of the pressure-versus-growth
-      curve.
+    object: pressure_range_trait
+    description: The pressure at the maximum is within the interval where growth was
+      observed.
     evidence:
     - reference: DOI:10.1099/ijsem.0.001671
-      notes: Colwellia marinimaniae MTCD1 illustrates a measurable pressure optimum
-        (120 MPa).
+      snippet: optimum, 120 MPa
+      notes: For MTCD1 the optimum lies inside the reported interval.
     predicate_id: biolink:associated_with
-  - subject: membrane_unsaturated_fatty_acids
-    predicate: confers
-    object: pressure_optimum_trait
-    description: Increased membrane unsaturated/PUFA content confers growth at elevated
-      hydrostatic pressure, shaping the pressure optimum.
+  - subject: upper_growth_pressure
+    predicate: associated with
+    object: pressure_range_trait
+    description: The upper endpoint can exceed the pressure of fastest growth.
     evidence:
-    - reference: DOI:10.3389/fmolb.2022.1058381
-      notes: 'Review: abundance of membrane lipids with unsaturated and branched-chain
-        fatty acids rises with increasing HHP.'
-    predicate_id: METPO:2007700
-  - subject: intracellular_cation_concentration
-    predicate: increases
-    object: intracellular_osmotic_pressure
-    description: Increased cation import raises intracellular osmotic pressure.
-    evidence:
-    - reference: DOI:10.1128/mbio.00958-23
-      notes: Authors propose increased cation import to raise intracellular osmotic
-        pressure under HHP.
-    predicate_id: RO:0002213
-  - subject: intracellular_osmotic_pressure
-    predicate: confers
-    object: hhp_tolerance
-    description: Elevated intracellular osmotic pressure confers high hydrostatic
-      pressure tolerance.
-    evidence:
-    - reference: DOI:10.1128/mbio.00958-23
-      notes: 'Proposed HHP-tolerance model: importing cations to raise intracellular
-        osmotic pressure.'
-    predicate_id: METPO:2007700
-  - subject: compatible_solute_accumulation
-    predicate: promotes
-    object: protein_stabilization_preferential_hydration
-    description: Compatible solutes (piezolytes) stabilize proteins by preferential
-      hydration.
-    evidence:
-    - reference: DOI:10.3390/microorganisms11071629
-      notes: Compatible solutes displace water bound to proteins via preferential
-        hydration; glutamate/betaine/beta-hydroxybutyrate detected at 20-30 MPa.
-    predicate_id: RO:0002213
-  - subject: compatible_solute_accumulation
-    predicate: confers
-    object: hhp_tolerance
-    description: Compatible-solute (piezolyte) accumulation confers pressure tolerance.
-    evidence:
-    - reference: DOI:10.1007/s00253-023-12906-5
-      notes: Osmolyte-based protection (proline, glutamate, betaine, beta-hydroxybutyrate,
-        TMAO) supports pressure tolerance across taxa.
-    predicate_id: METPO:2007700
+    - reference: DOI:10.1099/ijsem.0.001671
+      snippet: range of 80-140 MPa
+      notes: This strain grew up to 140 MPa at the stated temperature.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-05-28T00:00:00Z'
   curator: claude
@@ -241,4 +254,11 @@ curation_history:
     canonical example(s): Colwellia marinimaniae (NCBITaxon:1513592; DOI:10.1099/ijsem.0.001671).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T00:48:54Z'
+  curator: codex
+  action: REVIEW_PRESSURE_OF_FASTEST_GROWTH
+  changes: Define the optimum as a pressure, preserve the comparison temperature and
+    separate the maximum rate from the upper limit for positive growth. Contrast observations
+    in distinct isolates.
   llm_assisted: true
