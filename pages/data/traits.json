@@ -25687,8 +25687,8 @@
   {
     "identifier": "METPO:1000482",
     "label": "NaCl delta high",
-    "definition": "A NaCl delta phenotype with a growth-supporting NaCl breadth above approximately 8% (w/v), characteristic of extreme-euryhaline organisms.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl delta phenotype in which the difference between the highest and lowest NaCl concentrations that support growth is more than approximately 8 percentage points on a percent mass per volume scale.",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -25704,298 +25704,161 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "salinity range",
-        "notes": "Osmoadaptation review supports very wide salinity-tolerance breadths as the extreme-euryhaline phenotype."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 uses these thresholds for NaCl delta. The row distinguishes the width from the individual concentrations that permit growth."
       },
       {
-        "reference": "DOI:10.1186/1746-1448-4-2",
-        "snippet": "cope with the high salt concentrations",
-        "notes": "Saline-Systems review supports combined osmolyte / salt-in flexibility as the basis of very wide salinity tolerance."
+        "reference": "DOI:10.1128/aem.02702-13",
+        "snippet": "obligate halophily",
+        "notes": "The authors describe an obligate halophile. A high lower limit for NaCl can coexist with a wide interval of growth."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Extent of salinity percentage in which a strain can grow",
+        "notes": "The later BactoTraits release also uses the two limits to describe the span. It uses different thresholds. The class here follows the release of METPO used by TraitMech."
+      },
+      {
+        "reference": "DOI:10.3390/jof6040316",
+        "snippet": "A. sydowii EXF-12860 grew on YMA with 1.0 M and 5.13 M NaCl",
+        "notes": "The two concentrations in the same strain differ by 4.13 mol per litre. With 58.44 grams per mole for NaCl, that is about 241 grams per litre, or 24.1 percentage points by mass per volume."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:75750",
-        "taxon_label": "Aspergillus sydowii",
-        "reference": "DOI:10.3389/fmicb.2022.840408",
-        "note": "The artifact's strongest illustrative phenotype for extreme euryhalinity: grows from no added NaCl up to saturated (5.13 M) NaCl, noting growth at saturation is weak. The cited multi-omics study establishes growth at 1 M and at saturated NaCl; even that conservatively evidenced interval spans roughly 24 percentage points w/v, far above the ~8% (w/v) bin threshold."
-      },
-      {
         "taxon_id": "NCBITaxon:245174",
         "taxon_label": "Wallemia ichthyophaga",
         "reference": "DOI:10.1128/aem.02702-13",
-        "note": "Measured NaCl growth range of 10% to saturated (~32% w/v) with a 15-20% optimum, a ~22% (w/v) breadth, from the osmoadaptation study that also quantified salinity-dependent glycerol accumulation. The artifact flags the high lower bound as obligate halophily, which its own boundary rules permit alongside this trait when the measured interval is wide enough."
+        "note": "Wallemia ichthyophaga grew at 10% (w/v) NaCl and grew best at 15 to 20%. These observations alone establish a width of at least 10 percentage points. The upper limit is described as saturation."
+      },
+      {
+        "taxon_id": "NCBITaxon:75750",
+        "taxon_label": "Aspergillus sydowii",
+        "reference": "DOI:10.3390/jof6040316",
+        "note": "Aspergillus sydowii EXF-12860 grew at 1.0 and 5.13 M NaCl. The observed span is about 24.1 percentage points on the mass per volume scale. It is a lower bound on the full width."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_delta_high_extreme_euryhaline",
-        "title": "NaCl-delta-high extreme-euryhaline breadth",
+        "graph_id": "wide_nacl_growth_interval_and_glycerol_in_wallemia",
+        "title": "Growth over a wide NaCl interval and glycerol accumulation in Wallemia ichthyophaga",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking maximal osmoadaptive flexibility to NaCl growth breadths exceeding 8% (w/v).",
+        "scope_notes": "The observed span gives a lower bound. Saturation depends on the solution, and the abstract does not give its numerical concentration. The glycerol response does not establish which processes determine either limit. The Aspergillus comparison provides an independent example of width.",
+        "description": "The fungus grew slowly at 10% (w/v) NaCl and grew best at 15 to 20%. The difference between 10 and 20 gives a minimum width of ten percentage points. The investigators also measured a rise in glycerol accumulation with salinity.",
         "nodes": [
           {
-            "node_id": "nacl_delta_high_trait",
+            "node_id": "nacl_delta_high",
             "label": "NaCl delta high",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000482",
-            "description": "NaCl growth-supporting breadth exceeding ~8% w/v."
+            "description": "A NaCl delta phenotype in which the difference between the highest and lowest NaCl concentrations that support growth is more than approximately 8 percentage points on a percent mass per volume scale.",
+            "grounding": "METPO:1000482"
           },
           {
             "node_id": "nacl_delta",
             "label": "NaCl delta",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000335",
-            "description": "Breadth of the growth-supporting NaCl range."
+            "description": "The difference in percentage points between two NaCl concentrations at the limits of observed growth.",
+            "grounding": "METPO:1000335"
           },
           {
-            "node_id": "maximal_osmoadaptive_flexibility",
-            "label": "maximal osmoadaptive flexibility",
+            "node_id": "nacl_range",
+            "label": "NaCl range",
+            "node_type": "TRAIT",
+            "description": "The lowest and highest NaCl concentrations with reported growth for the same isolate.",
+            "grounding": "METPO:1000334"
+          },
+          {
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
+            "node_type": "CHEMICAL",
+            "description": "Sodium chloride is the salt whose concentration the authors report.",
+            "grounding": "CHEBI:26710"
+          },
+          {
+            "node_id": "cellular_response_to_salt",
+            "label": "cellular response to salt stress",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Combined osmolyte-remodeling and salt-in capacity supporting growth across an extreme salinity span."
+            "description": "Changes in the intracellular solute pool of the fungus as the external salt concentration changes.",
+            "grounding": "GO:0071472"
           },
           {
-            "node_id": "high_external_salinity",
-            "label": "high external salinity",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Elevated extracellular NaCl/salt concentration imposing osmotic stress."
-          },
-          {
-            "node_id": "compatible_solute_accumulation",
-            "label": "compatible-solute accumulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Intracellular accumulation of compatible solutes (e.g. glycine betaine, glutamate, proline) with rising salinity."
-          },
-          {
-            "node_id": "intracellular_k_accumulation",
-            "label": "intracellular K+ accumulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cytoplasmic accumulation of potassium ions as part of osmoadaptation."
-          },
-          {
-            "node_id": "salt_in_osmoadaptation",
-            "label": "salt-in osmoadaptation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Salt-in strategy maintaining high intracellular ion concentrations to balance external salinity."
-          },
-          {
-            "node_id": "acidic_proteome",
-            "label": "acidic proteome",
-            "node_type": "QUALITY",
-            "description": "Proteome-wide bias toward low isoelectric points, a hallmark of salt-in extreme halophily."
-          },
-          {
-            "node_id": "salinity_transition",
-            "label": "salinity transition across biomes",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Evolutionary shift in environmental salinity across biomes."
-          },
-          {
-            "node_id": "proteome_reorganization",
-            "label": "proteome reorganization",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Systematic shifts in amino-acid composition and isoelectric-point distributions accompanying salinity change."
-          },
-          {
-            "node_id": "hybrid_salt_osmoregulation",
-            "label": "hybrid salt-in/salt-out osmoregulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Genomic capacity for both salt-in and salt-out strategies enabling response to variable salinity."
-          },
-          {
-            "node_id": "fluctuating_salinity_environment",
-            "label": "fluctuating salinity environment",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Habitat with strongly varying salinity over time."
-          },
-          {
-            "node_id": "hypersaline_environment",
-            "label": "hypersaline environment",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Environment containing >100-150 g/L salts."
-          },
-          {
-            "node_id": "halophilic_osmoadaptation",
-            "label": "halophilic osmoadaptation strategies",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Suite of osmoadaptation strategies selected for in hypersaline conditions."
+            "node_id": "glycerol",
+            "label": "glycerol",
+            "node_type": "CHEMICAL",
+            "description": "The principal solute that varied with salinity in this study.",
+            "grounding": "CHEBI:17754"
           }
         ],
         "edges": [
           {
-            "subject": "maximal_osmoadaptive_flexibility",
-            "predicate": "confers",
-            "object": "nacl_delta_high_trait",
-            "description": "Maximal osmoadaptive flexibility yields an extreme NaCl-delta breadth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/1746-1448-4-2",
-                "snippet": "cope with the high salt concentrations",
-                "notes": "Supports maximal osmoadaptive flexibility as the basis of extreme euryhalinity."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "nacl_delta_high_trait",
-            "predicate": "is a",
-            "object": "nacl_delta",
-            "description": "NaCl delta high is a quantitative bin of the NaCl-delta phenotype.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports >8% breadth as a value within the NaCl-delta distribution."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "high_external_salinity",
-            "predicate": "increases",
-            "object": "compatible_solute_accumulation",
-            "description": "Rising external salinity increases intracellular compatible-solute content.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.00145-24",
-                "notes": "Intracellular content of compatible solutes (glycine betaine, glutamate, proline) increases with rising salinity levels."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "intracellular_k_accumulation",
-            "predicate": "supports",
-            "object": "salt_in_osmoadaptation",
-            "description": "Cytoplasmic K+ accumulation supports the salt-in osmoadaptation strategy.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41559-024-02505-6",
-                "notes": "Halophiles accumulate up to 4 M K+ in their cytoplasm as part of a salt-in strategy; concept-level edge across taxa."
-              }
-            ]
-          },
-          {
-            "subject": "salt_in_osmoadaptation",
+            "subject": "sodium_chloride",
             "predicate": "associated with",
-            "object": "acidic_proteome",
-            "description": "The salt-in strategy is associated with an acidic, low-pI proteome.",
+            "object": "nacl_range",
+            "description": "The authors report growth from 10% (w/v) NaCl to saturation. Growth at the lower limit was slow.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41559-024-02505-6",
-                "notes": "Proteome acidification is a hallmark of extreme halophily; median protein isoelectric points <=4.4."
+                "reference": "DOI:10.1128/aem.02702-13",
+                "snippet": "10% (wt/vol) NaCl",
+                "notes": "The abstract identifies the lower endpoint and describes saturation as the upper limit. It gives no mass per volume value for saturation."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "salinity_transition",
-            "predicate": "drives",
-            "object": "proteome_reorganization",
-            "description": "Salinity transitions across biomes drive proteome reorganization and pI shifts.",
+            "subject": "nacl_range",
+            "predicate": "defines",
+            "object": "nacl_delta",
+            "description": "The upper end of the optimum is 20%. Growth at 10 and 20% proves a width of at least 10 percentage points without assigning a concentration to saturated brine.",
             "evidence": [
               {
-                "reference": "DOI:10.1126/sciadv.adg2059",
-                "notes": "Transitions accompanied by systematic changes in amino acid composition and isoelectric point distributions."
-              }
-            ]
-          },
-          {
-            "subject": "hybrid_salt_osmoregulation",
-            "predicate": "supports survival in",
-            "object": "fluctuating_salinity_environment",
-            "description": "Hybrid salt-in/salt-out osmoregulation supports survival across fluctuating salinity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/frmbi.2023.1329925",
-                "notes": "MAGs contain genes for both the cheaper salt-in and more expensive salt-out strategies."
-              }
-            ]
-          },
-          {
-            "subject": "hypersaline_environment",
-            "predicate": "selects for",
-            "object": "halophilic_osmoadaptation",
-            "description": "Hypersaline environments select for halophilic osmoadaptation strategies.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s44185-024-00050-w",
-                "notes": "Hypersaline environments containing >100-150 g/L salts; halophiles grow at >100-150 g/L."
+                "reference": "DOI:10.1128/aem.02702-13",
+                "snippet": "15 and 20% (wt/vol) NaCl",
+                "notes": "The optimum supplies a second positive observation. Twenty percent is not an estimate of the upper limit."
               }
             ],
-            "predicate_id": "METPO:2007401"
+            "predicate_id": "METPO:2007500"
           },
           {
-            "subject": "compatible_solute_accumulation",
-            "predicate": "part of",
-            "object": "halophilic_osmoadaptation",
-            "description": "Compatible-solute accumulation is one of the major halophilic osmoadaptation strategies.",
+            "subject": "nacl_delta_high",
+            "predicate": "is a",
+            "object": "nacl_delta",
+            "description": "A lower bound of ten percentage points already exceeds the cutoff of eight.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/1746-1448-4-2",
-                "snippet": "organic-solutes-in strategy",
-                "notes": "The review identifies synthesis or accumulation of organic compatible solutes as a general strategy used by halophilic microorganisms."
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "calculated from NaCl_Range trait",
+                "notes": "Table 1 assigns one class to the width of each strain\u2019s NaCl interval. The limits and the optimum have their own entries."
               }
             ],
-            "predicate_id": "biolink:part_of"
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "salt_in_osmoadaptation",
-            "predicate": "part of",
-            "object": "halophilic_osmoadaptation",
-            "description": "Salt-in osmoadaptation is one of the major halophilic osmoadaptation strategies.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "cellular_response_to_salt",
+            "description": "Glycerol accumulation in Wallemia increased as the NaCl concentration rose.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/1746-1448-4-2",
-                "snippet": "molar concentrations of KCl",
-                "notes": "The review identifies intracellular KCl accumulation as a general strategy for osmotic balance in halophilic microorganisms."
+                "reference": "DOI:10.1128/aem.02702-13",
+                "snippet": "accumulation increased with salinity",
+                "notes": "The authors report the direction of the response. The association concerns the fungal cells in this study."
               }
             ],
-            "predicate_id": "biolink:part_of"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "salt_in_osmoadaptation",
-            "predicate": "part of",
-            "object": "hybrid_salt_osmoregulation",
-            "description": "The salt-in strategy is one constituent of hybrid salt-in/salt-out osmoregulation.",
+            "subject": "glycerol",
+            "predicate": "participates in",
+            "object": "cellular_response_to_salt",
+            "description": "Glycerol was the principal solute in the measured osmotic response.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/frmbi.2023.1329925",
-                "snippet": "not mutually exclusive",
-                "notes": "The Dead Sea biofilm study concludes that salt-in and salt-out strategies can operate together in bacteria exposed to salinity fluctuations."
+                "reference": "DOI:10.1128/aem.02702-13",
+                "snippet": "results also showed that glycerol was the major osmotically regulated solute",
+                "notes": "The authors also detected smaller amounts of other polyols."
               }
             ],
-            "predicate_id": "biolink:part_of"
-          },
-          {
-            "subject": "proteome_reorganization",
-            "predicate": "part of",
-            "object": "halophilic_osmoadaptation",
-            "description": "Long-term proteome reorganization is part of evolutionary adaptation across aquatic salinity transitions.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1126/sciadv.adg2059",
-                "snippet": "isoelectric point distributions",
-                "notes": "Cross-biome transitions are accompanied by systematic shifts in proteome amino-acid composition and inferred-proteome pI distributions."
-              }
-            ],
-            "predicate_id": "biolink:part_of"
-          },
-          {
-            "subject": "hybrid_salt_osmoregulation",
-            "predicate": "contributes to",
-            "object": "maximal_osmoadaptive_flexibility",
-            "description": "Combining salt-in and salt-out responses contributes to flexibility under rapid, extreme salinity changes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/frmbi.2023.1329925",
-                "snippet": "cope with such atypical changes",
-                "notes": "The study links simultaneous ion transport and compatible-solute responses to bacteria inhabiting a rapidly fluctuating salinity environment."
-              }
-            ],
-            "predicate_id": "RO:0002326"
+            "predicate_id": "biolink:participates_in"
           }
         ]
       }
@@ -26063,14 +25926,21 @@
         "action": "CONNECT_CAUSAL_GRAPH",
         "changes": "Connected the five source-supported osmoadaptation components to the existing extreme-euryhaline graph core (issues 426 and 183). Preserved the record as a measured NaCl growth-breadth bin; generic salt mechanisms do not directly establish the high-breadth trait, and no gene or operon was promoted to a primary entry.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:30Z",
+        "curator": "codex",
+        "action": "VERIFY_WIDE_NACL_GROWTH_IN_TWO_FUNGI",
+        "changes": "Establish the high class from observed concentrations in Wallemia ichthyophaga and Aspergillus sydowii. Keep the glycerol response specific to Wallemia and distinguish the measured width from an unobserved upper limit.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000479",
     "label": "NaCl delta low",
-    "definition": "A NaCl delta phenotype with a narrow growth-supporting NaCl breadth of at most approximately 1% (w/v), characteristic of stenohaline organisms.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl delta phenotype in which the difference between the highest and lowest NaCl concentrations that support growth is at most approximately 1 percentage point on a percent mass per volume scale.",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -26086,9 +25956,19 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "salinity range",
-        "notes": "Osmoadaptation review supports narrow salinity-tolerance breadths as the stenohaline phenotype, contrasted with euryhaline organisms."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 uses these thresholds for NaCl delta. The row distinguishes the width from the individual concentrations that permit growth."
+      },
+      {
+        "reference": "DOI:10.1099/ijs.0.052894-0",
+        "snippet": "designated strain SY-6T",
+        "notes": "The authors identify SY-6 as a forest soil isolate and give the NaCl concentrations for growth."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Extent of salinity percentage in which a strain can grow",
+        "notes": "The later BactoTraits release also uses the two limits to describe the span. It uses different thresholds. The class here follows the release of METPO used by TraitMech."
       }
     ],
     "canonical_examples": [
@@ -26096,162 +25976,88 @@
         "taxon_id": "NCBITaxon:575322",
         "taxon_label": "Sphingomonas oligoaromativorans",
         "reference": "DOI:10.1099/ijs.0.052894-0",
-        "note": "Sphingomonas oligoaromativorans SY-6T grew from 0 to 0.5% (w/v) NaCl, a directly reported 0.5-point breadth wholly within the at-most-1% delta bin."
+        "note": "Sphingomonas oligoaromativorans SY-6 grew at 0 to 0.5% (w/v) NaCl. The difference is 0.5 percentage points. Its optimum was 0.01% (w/v)."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_delta_low_stenohaline",
-        "title": "NaCl-delta-low stenohaline breadth",
+        "graph_id": "half_a_percentage_point_of_nacl_growth_in_sy6",
+        "title": "A narrow NaCl growth interval in Sphingomonas oligoaromativorans SY-6",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking limited osmoadaptive flexibility to a narrow NaCl growth breadth (\u2264 ~1% w/v).",
+        "scope_notes": "The interval describes one isolate under the conditions of the species description. The measurements do not identify a missing transporter or any other molecular cause of the narrow interval.",
+        "description": "SY-6 grew from 0 to 0.5% (w/v) NaCl. Subtracting the lower concentration from the higher gives 0.5 percentage points. Best growth occurred at 0.01% (w/v).",
         "nodes": [
           {
-            "node_id": "nacl_delta_low_trait",
+            "node_id": "nacl_delta_low",
             "label": "NaCl delta low",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000479",
-            "description": "NaCl growth-supporting breadth \u2264 ~1% w/v."
+            "description": "A NaCl delta phenotype in which the difference between the highest and lowest NaCl concentrations that support growth is at most approximately 1 percentage point on a percent mass per volume scale.",
+            "grounding": "METPO:1000479"
           },
           {
             "node_id": "nacl_delta",
             "label": "NaCl delta",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000335",
-            "description": "Breadth of the growth-supporting NaCl range."
+            "description": "The difference in percentage points between two NaCl concentrations at the limits of observed growth.",
+            "grounding": "METPO:1000335"
           },
           {
-            "node_id": "limited_osmoadaptive_flexibility",
-            "label": "limited osmoadaptive flexibility",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Narrow capacity to remodel osmolyte pools and ion transport across ambient salinities."
+            "node_id": "nacl_range",
+            "label": "NaCl range",
+            "node_type": "TRAIT",
+            "description": "The lowest and highest NaCl concentrations with reported growth for the same isolate.",
+            "grounding": "METPO:1000334"
           },
           {
-            "node_id": "ectoine_biosynthesis",
-            "label": "ectoine biosynthesis capacity",
-            "node_type": "PATHWAY",
-            "description": "Capacity to synthesize ectoine as a major compatible solute under salt stress."
-          },
-          {
-            "node_id": "compatible_solute_transporters",
-            "label": "compatible-solute transporters (Opu/ProU)",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "Opu/ProU-family uptake systems importing compatible solutes during osmoadaptation."
-          },
-          {
-            "node_id": "trkh_k_uptake",
-            "label": "TrkH potassium uptake system",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "TrkH-type K+ uptake transporter supporting intracellular potassium homeostasis under salt stress."
-          },
-          {
-            "node_id": "nhac_antiporter",
-            "label": "NhaC-family Na+/H+ antiporter",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "NhaC-family Na+/H+ antiporters mediating ion homeostasis under salt stress."
-          },
-          {
-            "node_id": "intracellular_proline",
-            "label": "intracellular proline accumulation",
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
             "node_type": "CHEMICAL",
-            "description": "Accumulation of proline as a compatible solute supporting growth at higher NaCl."
+            "description": "Sodium chloride is the salt whose concentration the authors report.",
+            "grounding": "CHEBI:26710"
           }
         ],
         "edges": [
           {
-            "subject": "limited_osmoadaptive_flexibility",
-            "predicate": "confers",
-            "object": "nacl_delta_low_trait",
-            "description": "Limited osmoadaptive flexibility yields a narrow NaCl-delta breadth.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "nacl_range",
+            "description": "The growth interval for strain SY-6 starts at zero and ends at 0.5% (w/v) NaCl.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports limited osmoadaptive flexibility as the basis of stenohaline breadth."
+                "reference": "DOI:10.1099/ijs.0.052894-0",
+                "snippet": "at salinities of 0-0.5% (w/v) NaCl",
+                "notes": "The concentration refers specifically to sodium chloride."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nacl_delta_low_trait",
-            "predicate": "is a",
+            "subject": "nacl_range",
+            "predicate": "defines",
             "object": "nacl_delta",
-            "description": "NaCl delta low is a quantitative bin of the NaCl-delta phenotype.",
+            "description": "The endpoints differ by 0.5 percentage points. The optimum lies within the interval and does not enter the subtraction.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports a narrow breadth as a value within the NaCl-delta distribution."
+                "reference": "DOI:10.1099/ijs.0.052894-0",
+                "snippet": "0-0.5% (w/v) NaCl, growing optimally at 0.01%",
+                "notes": "The authors report the growth interval and the optimum separately. The width is calculated here."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "nacl_delta_low",
+            "predicate": "is a",
+            "object": "nacl_delta",
+            "description": "A difference of 0.5 percentage points puts the measured width below the one-point cutoff.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "calculated from NaCl_Range trait",
+                "notes": "Table 1 assigns one class to the width of each strain\u2019s NaCl interval. The limits and the optimum have their own entries."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "ectoine_biosynthesis",
-            "predicate": "supports",
-            "object": "nacl_delta",
-            "description": "Ectoine biosynthesis capacity broadens NaCl tolerance; its loss narrows the growth range.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.01905-23",
-                "notes": "Wild-type H. elongata synthesizes ectoine as a major osmolyte, whereas ectoine-deficient strains become salt sensitive; supports general role of ectoine pathway in broadening NaCl tolerance."
-              }
-            ]
-          },
-          {
-            "subject": "compatible_solute_transporters",
-            "predicate": "supports",
-            "object": "limited_osmoadaptive_flexibility",
-            "description": "Salinity-induced Opu/ProU compatible-solute transporters underlie osmoadaptive flexibility; limited capacity contributes to narrow breadth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.00145-24",
-                "notes": "Proteomics showed salinity-linked increases in compatible-solute transporters (opuAC, proX/proV/proW) supporting osmoadaptation."
-              }
-            ]
-          },
-          {
-            "subject": "trkh_k_uptake",
-            "predicate": "supports",
-            "object": "nacl_delta",
-            "description": "TrkH K+ uptake supports intracellular K+ homeostasis enabling salt tolerance; its absence may contribute to narrow breadth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.00145-24",
-                "notes": "TrkH listed among salinity-responsive proteins; simultaneous accumulation of compatible solutes and K+ supports salt adaptation."
-              }
-            ]
-          },
-          {
-            "subject": "nhac_antiporter",
-            "predicate": "supports",
-            "object": "nacl_delta",
-            "description": "NhaC Na+/H+ antiporters support ion homeostasis under salt stress; a candidate breadth-expanding mechanism whose absence may contribute to NaCl delta low.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.00145-24",
-                "notes": "Proteomics show strong salinity-linked increases for NhaC-family antiporters (~3.27 and 3.22-fold)."
-              }
-            ]
-          },
-          {
-            "subject": "intracellular_proline",
-            "predicate": "supports",
-            "object": "nacl_delta",
-            "description": "Increased intracellular proline as a compatible solute supports growth at higher NaCl, broadening tolerance.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.01195-24",
-                "notes": "Engineered proline biosynthesis with blocked catabolism increased intracellular proline and restored growth at 8% NaCl; supports osmolyte role of proline in salt-tolerance breadth."
-              }
-            ]
           }
         ]
       }
@@ -26326,14 +26132,21 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Sphingomonas oligoaromativorans (NCBITaxon:575322; DOI:10.1099/ijs.0.052894-0). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:27Z",
+        "curator": "codex",
+        "action": "VERIFY_HALF_POINT_NACL_BREADTH_IN_FOREST_SOIL_ISOLATE_SY6",
+        "changes": "Calculate the difference from two observed concentrations for SY-6 and separate the optimum. Remove the inference that the isolate lacks particular transport or synthesis functions.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000480",
     "label": "NaCl delta mid1",
-    "definition": "A NaCl delta phenotype with a growth-supporting NaCl breadth of approximately 1\u20133% (w/v), characteristic of organisms with modest salinity tolerance breadth.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl delta phenotype in which the difference between the highest and lowest NaCl concentrations that support growth is approximately 1 to 3 percentage points on a percent mass per volume scale.",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -26349,9 +26162,19 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "salinity range",
-        "notes": "Osmoadaptation review supports intermediate breadths as common among osmoadaptive bacteria."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 uses these thresholds for NaCl delta. The row distinguishes the width from the individual concentrations that permit growth."
+      },
+      {
+        "reference": "DOI:10.1099/ijs.0.043257-0",
+        "snippet": "narrower for strain VI.14",
+        "notes": "The authors assign the narrower growth interval to strain VI.14. The type strain is VIII.04."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Extent of salinity percentage in which a strain can grow",
+        "notes": "The later BactoTraits release also uses the two limits to describe the span. It uses different thresholds. The class here follows the release of METPO used by TraitMech."
       }
     ],
     "canonical_examples": [
@@ -26359,217 +26182,88 @@
         "taxon_id": "NCBITaxon:1182451",
         "taxon_label": "Aureivirga marina",
         "reference": "DOI:10.1099/ijs.0.043257-0",
-        "note": "Aureivirga marina strain VI.14 grew from 3 to 5% (w/v) NaCl, a 2-point breadth wholly inside the approximately 1-3% delta bin."
+        "note": "Aureivirga marina VI.14 grew at 30 to 50 g of NaCl per litre. This is 3 to 5% (w/v), a difference of 2 percentage points. The authors report total sea salts separately."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_delta_mid1_modest_breadth",
-        "title": "NaCl-delta-mid1 modest-breadth osmoadaptation",
+        "graph_id": "two_percentage_points_of_nacl_growth_in_aureivirga_marina_vi14",
+        "title": "The NaCl growth interval of Aureivirga marina VI.14",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking modest osmoadaptive flexibility to a 1\u20133% (w/v) NaCl growth breadth.",
+        "scope_notes": "VI.14 and the type strain VIII.04 have different lower limits for NaCl. The authors also tested total sea salts. Combining measurements from the two strains or substituting total sea salts would give a different width.",
+        "description": "VI.14 grew between 30 and 50 grams of NaCl per litre. The difference is 20 grams per litre, equivalent to 2 percentage points on the mass per volume scale.",
         "nodes": [
           {
-            "node_id": "nacl_delta_mid1_trait",
+            "node_id": "nacl_delta_mid1",
             "label": "NaCl delta mid1",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000480",
-            "description": "NaCl growth-supporting breadth approximately 1\u20133% w/v."
+            "description": "A NaCl delta phenotype in which the difference between the highest and lowest NaCl concentrations that support growth is approximately 1 to 3 percentage points on a percent mass per volume scale.",
+            "grounding": "METPO:1000480"
           },
           {
             "node_id": "nacl_delta",
             "label": "NaCl delta",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000335",
-            "description": "Breadth of the growth-supporting NaCl range."
+            "description": "The difference in percentage points between two NaCl concentrations at the limits of observed growth.",
+            "grounding": "METPO:1000335"
           },
           {
-            "node_id": "modest_osmoadaptive_flexibility",
-            "label": "modest osmoadaptive flexibility",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Moderate capacity to remodel osmolytes across ambient salinity shifts."
+            "node_id": "nacl_range",
+            "label": "NaCl range",
+            "node_type": "TRAIT",
+            "description": "The lowest and highest NaCl concentrations with reported growth for the same isolate.",
+            "grounding": "METPO:1000334"
           },
           {
-            "node_id": "osmotic_upshift",
-            "label": "osmotic upshift",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Sudden increase in external osmolarity (e.g. NaCl) imposing hyperosmotic stress."
-          },
-          {
-            "node_id": "k_import",
-            "label": "potassium import",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Rapid cytoplasmic accumulation of K+ as a first-line osmoadaptive response.",
-            "grounding": "GO:1990573"
-          },
-          {
-            "node_id": "compatible_solute_accumulation",
-            "label": "compatible solute accumulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Accumulation/synthesis of neutral organic osmolytes (glycine betaine, proline, trehalose, ectoine, carnitine)."
-          },
-          {
-            "node_id": "osmoadaptation_under_nacl",
-            "label": "osmoadaptation / growth under NaCl stress",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Maintenance of turgor, protein and membrane stability, and growth across NaCl stress."
-          },
-          {
-            "node_id": "ectoine_biosynthesis",
-            "label": "ectoine biosynthesis (EctB/EctA/EctC)",
-            "node_type": "PATHWAY",
-            "description": "Three-enzyme biosynthetic pathway producing the compatible solute ectoine."
-          },
-          {
-            "node_id": "ectoine",
-            "label": "ectoine",
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
             "node_type": "CHEMICAL",
-            "description": "Compatible solute (CHEBI:22586) contributing to salt tolerance.",
-            "grounding": "CHEBI:27592"
-          },
-          {
-            "node_id": "c_di_amp",
-            "label": "cyclic di-AMP",
-            "node_type": "CHEMICAL",
-            "description": "Second messenger (CHEBI:167606) central to osmoregulation of K+ and osmolyte economy.",
-            "grounding": "CHEBI:71578"
-          },
-          {
-            "node_id": "organic_osmolyte_influx_biosynthesis",
-            "label": "compatible organic osmolyte influx and biosynthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Influx and biosynthesis of physiologically compatible organic osmolytes."
+            "description": "Sodium chloride is the salt whose concentration the authors report.",
+            "grounding": "CHEBI:26710"
           }
         ],
         "edges": [
           {
-            "subject": "modest_osmoadaptive_flexibility",
-            "predicate": "confers",
-            "object": "nacl_delta_mid1_trait",
-            "description": "Modest osmoadaptive flexibility yields a 1\u20133% NaCl-delta breadth.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "nacl_range",
+            "description": "The NaCl concentrations for growth of VI.14 were 30 to 50 grams per litre.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports modest osmoadaptive flexibility as the basis of an intermediate breadth."
+                "reference": "DOI:10.1099/ijs.0.043257-0",
+                "snippet": "30-50 g NaCl l(-1) and 30-70 g sea salts",
+                "notes": "The authors report NaCl separately from the mixture of sea salts. Only the first interval measures the concentration of sodium chloride."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nacl_delta_mid1_trait",
-            "predicate": "is a",
+            "subject": "nacl_range",
+            "predicate": "defines",
             "object": "nacl_delta",
-            "description": "NaCl delta mid1 is a quantitative bin of the NaCl-delta phenotype.",
+            "description": "A litre contains ten portions of 100 millilitres. The endpoints are therefore 3 and 5 grams per 100 millilitres, giving a width of 2 percentage points.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports the 1\u20133% breadth as a value within the NaCl-delta distribution."
+                "reference": "DOI:10.1099/ijs.0.043257-0",
+                "snippet": "in the presence of 30-50 g NaCl l(-1)",
+                "notes": "Both endpoints come from VI.14. The conversion and difference are calculated here."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "nacl_delta_mid1",
+            "predicate": "is a",
+            "object": "nacl_delta",
+            "description": "A two-point difference in NaCl concentration falls between one and three percentage points.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "calculated from NaCl_Range trait",
+                "notes": "Table 1 assigns one class to the width of each strain\u2019s NaCl interval. The limits and the optimum have their own entries."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "osmotic_upshift",
-            "predicate": "induces",
-            "object": "k_import",
-            "description": "Hyperosmotic upshift triggers rapid K+ import to raise cytoplasmic osmolarity/turgor.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/MMBR.00181-23",
-                "notes": "Bacterial cells commonly import a lot of potassium during an osmotic upshift (broad bacterial relevance)."
-              }
-            ]
-          },
-          {
-            "subject": "k_import",
-            "predicate": "precedes/replaced by",
-            "object": "compatible_solute_accumulation",
-            "description": "Initial K+ accumulation is subsequently replaced by neutral compatible solutes to reduce ionic stress.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/MMBR.00181-23",
-                "notes": "Cells begin accumulating/synthesizing neutral compatible solutes such as glycine betaine, trehalose, and other osmolytes to replace K+ ions."
-              }
-            ]
-          },
-          {
-            "subject": "osmotic_upshift",
-            "predicate": "induces",
-            "object": "compatible_solute_accumulation",
-            "description": "Osmoadaptation transitions from inorganic K+ accumulation to organic osmoprotectants.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2019.02811",
-                "notes": "Cells initially accumulate potassium as an emergency stress reaction and subsequently replace most of this ion with compatible solutes."
-              }
-            ]
-          },
-          {
-            "subject": "compatible_solute_accumulation",
-            "predicate": "supports",
-            "object": "osmoadaptation_under_nacl",
-            "description": "Organic osmolytes stabilize proteins/membranes and raise intracellular osmotic strength without salt-in toxicity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuaf020",
-                "notes": "Bacteria commonly use compatible solutes - notably glycine betaine, proline, trehalose, ectoine and carnitine - to support osmoadaptation."
-              }
-            ]
-          },
-          {
-            "subject": "ectoine_biosynthesis",
-            "predicate": "has output",
-            "object": "ectoine",
-            "description": "The EctB/EctA/EctC pathway synthesizes the compatible solute ectoine.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2019.02811",
-                "notes": "Ectoine biosynthesis is mediated by three enzymes (EctB, EctA, EctC)."
-              }
-            ],
-            "predicate_id": "RO:0002234"
-          },
-          {
-            "subject": "ectoine",
-            "predicate": "contributes to",
-            "object": "compatible_solute_accumulation",
-            "description": "Ectoine is one of the compatible solutes accumulated during osmoadaptation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuaf020",
-                "notes": "Ectoine is among the compatible solutes bacteria commonly use for osmoprotection."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "c_di_amp",
-            "predicate": "decreases",
-            "object": "k_import",
-            "description": "Elevated c-di-AMP downregulates osmoregulatory K+ import.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/MMBR.00181-23",
-                "notes": "High cyclic di-AMP reduces K+ import (review-level regulatory edge)."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "c_di_amp",
-            "predicate": "controls",
-            "object": "organic_osmolyte_influx_biosynthesis",
-            "description": "c-di-AMP regulates both the influx of compatible organic osmolytes and their biosynthesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/JB.00190-24",
-                "notes": "c-di-AMP plays a key role by controlling (i) the influx of physiologically compatible organic osmolytes and (ii) the biosynthesis of such osmolytes."
-              }
-            ],
-            "predicate_id": "RO:0002211"
           }
         ]
       }
@@ -26644,14 +26338,21 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Aureivirga marina (NCBITaxon:1182451; DOI:10.1099/ijs.0.043257-0). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:29Z",
+        "curator": "codex",
+        "action": "VERIFY_NACL_WIDTH_IN_AUREIVIRGA_MARINA_VI14",
+        "changes": "Convert both endpoints of the NaCl interval for VI.14 from grams per litre to percent mass per volume. Keep the comparison with the type strain and the separate sea salt measurements outside the calculation.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000481",
     "label": "NaCl delta mid2",
-    "definition": "A NaCl delta phenotype with a growth-supporting NaCl breadth of approximately 3\u20138% (w/v), characteristic of organisms with broad salinity tolerance.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl delta phenotype in which the difference between the highest and lowest NaCl concentrations that support growth is approximately 3 to 8 percentage points on a percent mass per volume scale.",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -26667,224 +26368,108 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "salinity range",
-        "notes": "Osmoadaptation review supports broad osmoadaptive breadths as the halotolerant / moderately euryhaline phenotype."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 uses these thresholds for NaCl delta. The row distinguishes the width from the individual concentrations that permit growth."
+      },
+      {
+        "reference": "DOI:10.1007/s10482-014-0366-2",
+        "snippet": "The type strain is 435(T)",
+        "notes": "The description links the measurements to the type strain from Arctic marine sediment."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Extent of salinity percentage in which a strain can grow",
+        "notes": "The later BactoTraits release also uses the two limits to describe the span. It uses different thresholds. The class here follows the release of METPO used by TraitMech."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:718002",
-        "taxon_label": "Peribacillus endoradicis",
-        "reference": "DOI:10.1099/ijs.0.028936-0",
-        "note": "The type strain, published as Bacillus endoradicis CCBAU 05776T and now NCBI-labelled Peribacillus endoradicis, grew from 0 to 7% NaCl, a 7-point breadth inside the 3-8% delta bin."
+        "taxon_id": "NCBITaxon:1520782",
+        "taxon_label": "Colwellia arctica",
+        "reference": "DOI:10.1007/s10482-014-0366-2",
+        "note": "Colwellia arctica strain 435 grew at 0.5 to 6.0% (w/v) NaCl. The difference between these two concentrations is 5.5 percentage points."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_delta_mid2_broad_breadth",
-        "title": "NaCl-delta-mid2 broad-breadth osmoadaptation",
+        "graph_id": "nacl_growth_interval_of_colwellia_arctica_435",
+        "title": "NaCl growth limits of Colwellia arctica 435",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking robust osmoadaptive flexibility to a 3\u20138% (w/v) NaCl growth breadth.",
+        "scope_notes": "The reported limits apply to the Arctic sediment isolate. The measurements do not show which molecular responses determine these limits or establish the optimum within them.",
+        "description": "The type strain grew from 0.5 to 6.0% (w/v) NaCl. Its growth interval therefore spans 5.5 percentage points. The nonzero lower limit matters when calculating the width.",
         "nodes": [
           {
-            "node_id": "nacl_delta_mid2_trait",
+            "node_id": "nacl_delta_mid2",
             "label": "NaCl delta mid2",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000481",
-            "description": "NaCl growth-supporting breadth approximately 3\u20138% w/v."
+            "description": "A NaCl delta phenotype in which the difference between the highest and lowest NaCl concentrations that support growth is approximately 3 to 8 percentage points on a percent mass per volume scale.",
+            "grounding": "METPO:1000481"
           },
           {
             "node_id": "nacl_delta",
             "label": "NaCl delta",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000335",
-            "description": "Breadth of the growth-supporting NaCl range."
+            "description": "The difference in percentage points between two NaCl concentrations at the limits of observed growth.",
+            "grounding": "METPO:1000335"
           },
           {
-            "node_id": "robust_osmoadaptive_flexibility",
-            "label": "robust osmoadaptive flexibility",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Strong osmolyte-remodeling capacity supporting growth across a broad salinity span."
+            "node_id": "nacl_range",
+            "label": "NaCl range",
+            "node_type": "TRAIT",
+            "description": "The lowest and highest NaCl concentrations with reported growth for the same isolate.",
+            "grounding": "METPO:1000334"
           },
           {
-            "node_id": "cyclic_di_amp",
-            "label": "cyclic di-AMP",
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
             "node_type": "CHEMICAL",
-            "description": "Second-messenger nucleotide acting as a master regulator of osmotic balance.",
-            "grounding": "CHEBI:71578"
-          },
-          {
-            "node_id": "potassium_uptake_systems",
-            "label": "potassium uptake systems",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "K+ import transporters (KupA/KupB, KimA, Kdp)."
-          },
-          {
-            "node_id": "cell_volume_regulation",
-            "label": "cell volume regulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Regulation of cellular volume during osmotic stress."
-          },
-          {
-            "node_id": "osmolality",
-            "label": "osmolality",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "External solute concentration / osmotic pressure."
-          },
-          {
-            "node_id": "kdpfabc_expression",
-            "label": "kdpFABC expression",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Expression of the kdpFABC high-affinity K+ uptake operon via KdpD under osmotic upshift."
-          },
-          {
-            "node_id": "compatible_solute_accumulation_transport",
-            "label": "compatible-solute accumulation and transport",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Biosynthesis and uptake of compatible solutes/osmolytes."
-          },
-          {
-            "node_id": "osmoprotection",
-            "label": "osmoprotection",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Response to osmotic stress conferring protection."
-          },
-          {
-            "node_id": "eps_matrix",
-            "label": "exopolysaccharide matrix",
-            "node_type": "CHEMICAL",
-            "description": "Extracellular polymeric substance matrix surrounding cells."
-          },
-          {
-            "node_id": "sodium_ion",
-            "label": "sodium ion",
-            "node_type": "CHEMICAL",
-            "description": "Na+ cation.",
-            "grounding": "CHEBI:29101"
-          },
-          {
-            "node_id": "water_retention",
-            "label": "water retention / reduced pericellular Na+ toxicity",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Retention of water and lowering of effective pericellular Na+."
+            "description": "Sodium chloride is the salt whose concentration the authors report.",
+            "grounding": "CHEBI:26710"
           }
         ],
         "edges": [
           {
-            "subject": "robust_osmoadaptive_flexibility",
-            "predicate": "confers",
-            "object": "nacl_delta_mid2_trait",
-            "description": "Robust osmoadaptive flexibility yields a 3\u20138% NaCl-delta breadth.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "nacl_range",
+            "description": "The two endpoints for growth of strain 435 are 0.5 and 6.0% (w/v) NaCl.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports robust osmoadaptive flexibility as the basis of a broad breadth."
+                "reference": "DOI:10.1007/s10482-014-0366-2",
+                "snippet": "in the presence of 0.5-6.0 % (w/v) NaCl",
+                "notes": "The same report gives temperature and pH intervals separately."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nacl_delta_mid2_trait",
-            "predicate": "is a",
+            "subject": "nacl_range",
+            "predicate": "defines",
             "object": "nacl_delta",
-            "description": "NaCl delta mid2 is a quantitative bin of the NaCl-delta phenotype.",
+            "description": "Subtracting 0.5 from 6.0 gives 5.5 percentage points.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports the 3\u20138% breadth as a value within the NaCl-delta distribution."
+                "reference": "DOI:10.1007/s10482-014-0366-2",
+                "snippet": "0.5-6.0 % (w/v) NaCl",
+                "notes": "The concentrations are reported in percent mass per volume. The difference is calculated here."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "nacl_delta_mid2",
+            "predicate": "is a",
+            "object": "nacl_delta",
+            "description": "The width of 5.5 percentage points lies inside the class from 3 to 8 percentage points.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "calculated from NaCl_Range trait",
+                "notes": "Table 1 assigns one class to the width of each strain\u2019s NaCl interval. The limits and the optimum have their own entries."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "cyclic_di_amp",
-            "predicate": "inhibits",
-            "object": "potassium_uptake_systems",
-            "description": "c-di-AMP binding to transporters/riboswitches inhibits K+ import.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1371/journal.pgen.1007574",
-                "snippet": "A high level of c-di-AMP has been found to repress K+ and carnitine uptake",
-                "notes": "Verified against the open Pham et al. introduction; c-di-AMP is retained as a broad regulator of bacterial K+ import rather than a direct determinant of this NaCl-breadth bin."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "cyclic_di_amp",
-            "predicate": "modulates",
-            "object": "cell_volume_regulation",
-            "description": "c-di-AMP signaling acts as a master regulator of cell volume.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mmbr.00181-23",
-                "snippet": "cyclic di-AMP is a master regulator of cell volume",
-                "notes": "Verified against public Foster et al. text; the edge is kept at the level of broad second-messenger control over cell-volume regulation."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "osmolality",
-            "predicate": "increases",
-            "object": "kdpfabc_expression",
-            "description": "Ionic-strength changes can increase kdpFABC expression via KdpD during osmotic upshift.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1046/j.1365-2958.2002.02894.x",
-                "snippet": "increase the expression of kdpFABC under conditions of osmotic upshift",
-                "notes": "Verified against the open Poolman et al. review; the edge is moved from a protein-complex object to a kdpFABC-expression process."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "compatible_solute_accumulation_transport",
-            "predicate": "causes",
-            "object": "osmoprotection",
-            "description": "Accumulation/transport of compatible solutes confers osmoprotection.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2018.00108",
-                "snippet": "accumulated by microorganisms under high salinity growth conditions as stress protectants",
-                "notes": "Verified against the open Leon et al. text; compatible solute accumulation and uptake are retained as a broad osmoprotective process."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "eps_matrix",
-            "predicate": "interacts with",
-            "object": "sodium_ion",
-            "description": "The EPS matrix physically interacts with Na+ cations.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuaf020",
-                "snippet": "the EPS matrix binds cations such as Na+ ions",
-                "notes": "Verified against the open Goszcz et al. review; exopolysaccharide matrices are typed with the existing CHEMICAL convention from the biofilm graph."
-              }
-            ],
-            "predicate_id": "biolink:interacts_with"
-          },
-          {
-            "subject": "eps_matrix",
-            "predicate": "promotes",
-            "object": "water_retention",
-            "description": "EPS matrix promotes water retention and reduces pericellular Na+ toxicity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuaf020",
-                "snippet": "It also retains water, which helps in reducing the osmotic gradient",
-                "notes": "Verified against the open Goszcz et al. review; this EPS edge is kept as a contextual pericellular salt-stress mitigation mechanism."
-              }
-            ],
-            "predicate_id": "RO:0002213"
           }
         ]
       }
@@ -26958,6 +26543,13 @@
         "curator": "codex",
         "action": "REVIEW_CAUSAL_EVIDENCE",
         "changes": "Reviewed the nacl_delta_mid2_broad_breadth graph for issue #183: added exact snippets to 6 causal-edge evidence items, grounded 2 residual predicates, and repaired 2 local node-type conflicts. No paid research service was called.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:29Z",
+        "curator": "codex",
+        "action": "VERIFY_NACL_BREADTH_FROM_BOTH_LIMITS_IN_COLWELLIA_ARCTICA",
+        "changes": "Use a directly reported NaCl interval for the 3 to 8 percentage point class. Document the upper value in the previous source separately. Retire disconnected mechanisms that do not explain either endpoint for this isolate.",
         "llm_assisted": true
       }
     ]
@@ -27310,8 +26902,8 @@
   {
     "identifier": "METPO:1000468",
     "label": "NaCl optimum high",
-    "definition": "A NaCl optimum phenotype with the best-growth NaCl concentration above approximately 8% (w/v), corresponding to extreme-halophile physiology.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations above approximately 8% (w/v).",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -27332,14 +26924,19 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "extreme halophile",
-        "notes": "Osmoadaptation review supports >8% NaCl optimum as the extreme-halophile category."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 lists these cutoffs in the NaCl_opt row. METPO supplies the boundaries used for this record."
       },
       {
-        "reference": "DOI:10.1186/1746-1448-4-2",
-        "snippet": "KCl accumulating Halobacterium salinarum",
-        "notes": "Saline-Systems review supports the salt-in (intracellular KCl) strategy as the mechanism for extreme-halophile growth."
+        "reference": "DOI:10.1128/aem.02702-13",
+        "snippet": "Wallemia ichthyophaga is a fungus",
+        "notes": "The example concerns a halophilic fungus. The authors measured growth over a series of salinities."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Salinity for optimal strain growth",
+        "notes": "The later BactoTraits release distinguishes growth intervals from optima. It uses a boundary at 4% where the earlier classification uses 3%."
       }
     ],
     "canonical_examples": [
@@ -27347,209 +26944,88 @@
         "taxon_id": "NCBITaxon:245174",
         "taxon_label": "Wallemia ichthyophaga",
         "reference": "DOI:10.1128/aem.02702-13",
-        "note": "Extremely halophilic fungus whose NaCl optimum was determined kinetically from exponential-phase doubling times across a salinity series. The reported 15-20% (w/v) optimum lies wholly above this bin's >8% (w/v) threshold. The same organism grows from 10% to saturated (~32%) NaCl; that wider interval is its growth range, not its optimum."
+        "note": "Wallemia ichthyophaga grew best at 15 to 20% (w/v) NaCl. Its observed growth interval extended from 10% to saturation."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_optimum_high_extreme_halophile",
-        "title": "NaCl-optimum-high extreme-halophile setpoint",
+        "graph_id": "optimal_nacl_interval_in_wallemia_ichthyophaga",
+        "title": "Optimal growth of Wallemia ichthyophaga at 15 to 20% NaCl",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking salt-in ion-accumulation strategy under hypersaline NaCl to a >8% (w/v) NaCl-optimum (extreme halophile).",
+        "scope_notes": "The optimum pertains to the fungal growth study. The concentration alone does not identify the process responsible for this optimum.",
+        "description": "This fungus grew from 10% (w/v) NaCl to saturation. Its best growth occurred within a narrower interval from 15 to 20%.",
         "nodes": [
           {
-            "node_id": "nacl_optimum_high_trait",
+            "node_id": "nacl_optimum_high",
             "label": "NaCl optimum high",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000468",
-            "description": "NaCl optimum exceeding ~8% w/v."
+            "description": "A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations above approximately 8% (w/v).",
+            "grounding": "METPO:1000468"
           },
           {
             "node_id": "nacl_optimum",
             "label": "NaCl optimum",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000333",
-            "description": "NaCl concentration supporting maximal growth."
+            "description": "The concentration or interval that the study identifies as best for growth.",
+            "grounding": "METPO:1000333"
           },
           {
-            "node_id": "hypersaline_nacl",
-            "label": "hypersaline NaCl",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "External NaCl above ~8% w/v, typical of brines and salt lakes."
+            "node_id": "nacl_range",
+            "label": "NaCl range",
+            "node_type": "TRAIT",
+            "description": "The observed interval of NaCl concentrations that permit growth of the study organism.",
+            "grounding": "METPO:1000334"
           },
           {
-            "node_id": "salt_in_strategy",
-            "label": "salt-in strategy",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Intracellular K+ accumulation balancing high external NaCl osmotic activity.",
-            "grounding": "METPO:1007720"
-          },
-          {
-            "node_id": "intracellular_kcl",
-            "label": "intracellular KCl concentration",
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
             "node_type": "CHEMICAL",
-            "description": "High cytoplasmic potassium chloride (>3 M) balancing external osmolarity in salt-in halophiles."
-          },
-          {
-            "node_id": "potassium_uptake_system",
-            "label": "potassium uptake system",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "K+ transporters/channels (Trk-family) mediating potassium accumulation for the salt-in strategy."
-          },
-          {
-            "node_id": "na_h_antiporter",
-            "label": "Na+/H+ antiporter",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "Sodium/proton antiporter mediating Na+ exclusion and ion homeostasis under high salt."
-          },
-          {
-            "node_id": "acidic_proteome",
-            "label": "acidic proteome",
-            "node_type": "QUALITY",
-            "description": "Proteome enriched in acidic residues (Asp/Glu) with low median pI, hallmark of salt-in halophiles."
-          },
-          {
-            "node_id": "protein_function_high_salinity",
-            "label": "protein function at high salinity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Maintenance of protein structure and activity at molar intracellular salt concentrations."
-          },
-          {
-            "node_id": "acidic_aa_content",
-            "label": "increased acidic amino-acid content",
-            "node_type": "QUALITY",
-            "description": "Elevated Asp/Glu content in proteins promoting solubility in high intracellular KCl."
-          },
-          {
-            "node_id": "protein_solubility_high_salt",
-            "label": "protein solubility in high salt",
-            "node_type": "QUALITY",
-            "description": "Salt-induced stabilization and solubility of halophilic proteins at high salinity."
+            "description": "The salt identified in the reported growth comparison.",
+            "grounding": "CHEBI:26710"
           }
         ],
         "edges": [
           {
-            "subject": "hypersaline_nacl",
-            "predicate": "selects for",
-            "object": "salt_in_strategy",
-            "description": "Hypersaline conditions select for intracellular ion-accumulation osmoadaptation.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "nacl_range",
+            "description": "The reported growth interval starts at 10% NaCl and extends to saturation.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/1746-1448-4-2",
-                "snippet": "KCl accumulating Halobacterium salinarum",
-                "notes": "Supports the salt-in strategy in extreme-halophile lineages."
+                "reference": "DOI:10.1128/aem.02702-13",
+                "snippet": "10% (wt/vol) NaCl and saturated NaCl solution",
+                "notes": "The authors give the lower limit as a mass per volume concentration. They describe the upper limit by saturation."
               }
             ],
-            "predicate_id": "METPO:2007401"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "salt_in_strategy",
-            "predicate": "confers",
-            "object": "nacl_optimum_high_trait",
-            "description": "Salt-in ion accumulation yields a >8% NaCl-optimum setpoint.",
+            "subject": "nacl_range",
+            "predicate": "associated with",
+            "object": "nacl_optimum",
+            "description": "The authors identified 15 to 20% NaCl as optimal for growth.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "extreme halophile",
-                "notes": "Supports the >8% optimum as the extreme-halophile outcome."
+                "reference": "DOI:10.1128/aem.02702-13",
+                "snippet": "between 15 and 20% (wt/vol) NaCl",
+                "notes": "This optimum interval falls above the lower limit for detectable growth."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nacl_optimum_high_trait",
+            "subject": "nacl_optimum_high",
             "predicate": "is a",
             "object": "nacl_optimum",
-            "description": "NaCl optimum high is a quantitative bin of the NaCl-optimum phenotype.",
+            "description": "Even the lower endpoint of the optimum, 15%, exceeds 8%.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "optimal NaCl",
-                "notes": "Supports >8% optimum as a value within the NaCl-optimum distribution."
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "NaCl concentration for optimal strain growth",
+                "notes": "Table 1 gives the optimum its own row. The endpoints of the growth interval need not be optimal."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "salt_in_strategy",
-            "predicate": "increases",
-            "object": "intracellular_kcl",
-            "description": "Salt-in osmoadaptation accumulates high intracellular KCl.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/pro.5003",
-                "notes": "Halophiles accumulate intracellular concentrations of potassium chloride even above 3 M."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "salt_in_strategy",
-            "predicate": "requires",
-            "object": "potassium_uptake_system",
-            "description": "Salt-in strategy depends on K+ uptake systems to accumulate cytoplasmic potassium.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/pro.5003",
-                "notes": "Upregulating potassium-selective ion channels supports salt-in K+ accumulation."
-              }
-            ]
-          },
-          {
-            "subject": "na_h_antiporter",
-            "predicate": "supports",
-            "object": "salt_in_strategy",
-            "description": "Na+/H+ antiporter activity supports salt-in osmoadaptation via Na+ exclusion.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/microorganisms12081738",
-                "notes": "Na+ extrusion via Na+/H+ antiporters driven by a proton electrochemical gradient."
-              }
-            ]
-          },
-          {
-            "subject": "intracellular_kcl",
-            "predicate": "selects for",
-            "object": "acidic_proteome",
-            "description": "High intracellular KCl selects for an acidic proteome.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41559-024-02505-6",
-                "notes": "The salt-in strategy is concomitant with an excess of acidic amino acids."
-              }
-            ],
-            "predicate_id": "METPO:2007401"
-          },
-          {
-            "subject": "acidic_proteome",
-            "predicate": "enables",
-            "object": "protein_function_high_salinity",
-            "description": "Acidic proteome enables protein function at high salinity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41559-024-02505-6",
-                "notes": "Proteome acidification preserves protein structure/function under high intracellular salt."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "acidic_aa_content",
-            "predicate": "increases",
-            "object": "protein_solubility_high_salt",
-            "description": "Increased acidic amino-acid content increases protein solubility in high salt.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1002/pro.5003",
-                "notes": "Increase the number of short, polar and acidic amino acids to improve salt-induced stabilization and solubility."
-              }
-            ],
-            "predicate_id": "RO:0002213"
           }
         ]
       }
@@ -27645,14 +27121,21 @@
         "action": "MOVE_CANONICAL_EXAMPLE_TO_SPECIFIC_BIN",
         "changes": "Added Wallemia ichthyophaga (NCBITaxon:245174; DOI:10.1128/aem.02702-13) from the NaCl-optimum parent under the #478 most-specific-placement policy. Its complete measured optimum interval, 15-20% (w/v), is above this bin's >8% (w/v) threshold.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:30Z",
+        "curator": "codex",
+        "action": "VERIFY_OPTIMAL_NACL_INTERVAL_IN_WALLEMIA",
+        "changes": "Keep the Wallemia example on the most specific optimum class and distinguish optimal growth from detectable growth at lower and higher NaCl concentrations.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000465",
     "label": "NaCl optimum low",
-    "definition": "A NaCl optimum phenotype with the best-growth NaCl concentration at or below approximately 1% (w/v), corresponding to non-halophilic or halotolerant physiology.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations of at most approximately 1% (w/v).",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -27678,9 +27161,19 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "optimal NaCl",
-        "notes": "Osmoadaptation review supports low-salt optima as the non-halophilic / halotolerant end of the halophily axis."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 lists these cutoffs in the NaCl_opt row. METPO supplies the boundaries used for this record."
+      },
+      {
+        "reference": "DOI:10.1099/ijs.0.052894-0",
+        "snippet": "designated strain SY-6T",
+        "notes": "The species description identifies the forest soil isolate whose growth was measured."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Salinity for optimal strain growth",
+        "notes": "The later BactoTraits release distinguishes growth intervals from optima. It uses a boundary at 4% where the earlier classification uses 3%."
       }
     ],
     "canonical_examples": [
@@ -27688,207 +27181,88 @@
         "taxon_id": "NCBITaxon:575322",
         "taxon_label": "Sphingomonas oligoaromativorans",
         "reference": "DOI:10.1099/ijs.0.052894-0",
-        "note": "Type strain SY-6T grew optimally at 0.01% (w/v) NaCl, wholly within the at-most-1% bin; its full reported growth range was 0-0.5%."
+        "note": "Sphingomonas oligoaromativorans SY-6 grew best at 0.01% (w/v) NaCl. Growth also occurred without added NaCl and at 0.5%."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_optimum_low_non_halophile_setpoint",
-        "title": "NaCl-optimum-low non-halophile setpoint",
+        "graph_id": "nacl_optimum_of_the_forest_soil_isolate_sy6",
+        "title": "Best growth of strain SY-6 at a low NaCl concentration",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking minimal osmoadaptive load at low ambient NaCl to a low NaCl-optimum (\u22641% w/v) consistent with non-halophilic or halotolerant physiology.",
+        "scope_notes": "The measurement concerns the type strain in the species description. The optimum alone does not identify the cellular processes that limit growth as the salt concentration rises.",
+        "description": "Sphingomonas oligoaromativorans SY-6 grew over an interval from 0 to 0.5% (w/v) NaCl. The authors found the best growth at 0.01%, near the lower end of that interval.",
         "nodes": [
           {
-            "node_id": "nacl_optimum_low_trait",
+            "node_id": "nacl_optimum_low",
             "label": "NaCl optimum low",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000465",
-            "description": "NaCl optimum at or below ~1% w/v."
+            "description": "A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations of at most approximately 1% (w/v).",
+            "grounding": "METPO:1000465"
           },
           {
             "node_id": "nacl_optimum",
             "label": "NaCl optimum",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000333",
-            "description": "NaCl concentration supporting maximal growth."
+            "description": "The concentration or interval that the study identifies as best for growth.",
+            "grounding": "METPO:1000333"
           },
           {
-            "node_id": "low_ambient_nacl",
-            "label": "low ambient NaCl",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Freshwater-like or mildly saline external NaCl \u2264 ~1% w/v."
-          },
-          {
-            "node_id": "minimal_osmoadaptive_load",
-            "label": "minimal osmoadaptive load",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Low demand on osmolyte and ion-transport machinery at low salt."
-          },
-          {
-            "node_id": "non_halophile_optimum_definition",
-            "label": "non-halophilic optimum NaCl (<0.2 M / ~1% w/v)",
+            "node_id": "nacl_range",
+            "label": "NaCl range",
             "node_type": "TRAIT",
-            "description": "Optimal growth at less than 0.2 M (about 1% w/v) NaCl, defining non-halophilic physiology."
+            "description": "The observed interval of NaCl concentrations that permit growth of the study organism.",
+            "grounding": "METPO:1000334"
           },
           {
-            "node_id": "halotolerant_organism",
-            "label": "halotolerant organism",
-            "node_type": "TRAIT",
-            "description": "A non-halophilic organism able to grow at high salt concentrations."
-          },
-          {
-            "node_id": "compatible_solute_accumulation",
-            "label": "compatible solute accumulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Intracellular accumulation of low-molecular-weight compatible solutes (osmolytes) in response to osmotic stress."
-          },
-          {
-            "node_id": "osmotic_stress_adaptation",
-            "label": "osmotic stress adaptation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cellular adaptation maintaining turgor and function under osmotic stress."
-          },
-          {
-            "node_id": "cyclic_di_amp",
-            "label": "cyclic di-AMP",
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
             "node_type": "CHEMICAL",
-            "description": "Second messenger nucleotide that regulates osmolyte and ion transport.",
-            "grounding": "CHEBI:71578"
-          },
-          {
-            "node_id": "k_uptake_systems",
-            "label": "K+ uptake systems (Trk/Ktr/Kup/KimA)",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "Potassium uptake transporters whose activity responds to osmotic signaling."
-          },
-          {
-            "node_id": "opua_opuc_transport",
-            "label": "OpuA/OpuC compatible-solute transporters",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "ABC-type importers of compatible solutes such as glycine betaine."
+            "description": "The salt identified in the reported growth comparison.",
+            "grounding": "CHEBI:26710"
           }
         ],
         "edges": [
           {
-            "subject": "low_ambient_nacl",
-            "predicate": "imposes",
-            "object": "minimal_osmoadaptive_load",
-            "description": "Low ambient NaCl imposes minimal osmoadaptive demand on the cell.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "nacl_range",
+            "description": "Growth of SY-6 extended from 0 to 0.5% (w/v) NaCl.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "optimal NaCl",
-                "notes": "Supports low-salt environments as the context for non-halophilic optima."
-              }
-            ]
-          },
-          {
-            "subject": "minimal_osmoadaptive_load",
-            "predicate": "confers",
-            "object": "nacl_optimum_low_trait",
-            "description": "Minimal osmoadaptive demand yields a low NaCl-optimum setpoint.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "optimal NaCl",
-                "notes": "Supports low-salt optima as the non-halophile / halotolerant outcome."
+                "reference": "DOI:10.1099/ijs.0.052894-0",
+                "snippet": "at salinities of 0-0.5% (w/v) NaCl",
+                "notes": "The authors specify sodium chloride and express concentration by mass per volume."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nacl_optimum_low_trait",
+            "subject": "nacl_range",
+            "predicate": "associated with",
+            "object": "nacl_optimum",
+            "description": "Best growth occurred close to the lower end of the observed interval, at 0.01% (w/v) NaCl.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijs.0.052894-0",
+                "snippet": "growing optimally at 0.01% (w/v) NaCl",
+                "notes": "The authors report this concentration directly. The midpoint of the interval would be 0.25%."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "nacl_optimum_low",
             "predicate": "is a",
             "object": "nacl_optimum",
-            "description": "NaCl optimum low is a quantitative bin of the NaCl-optimum phenotype.",
+            "description": "The reported optimum of 0.01% lies below 1%.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "optimal NaCl",
-                "notes": "Supports low-salt optima as a value within the NaCl-optimum distribution."
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "NaCl concentration for optimal strain growth",
+                "notes": "Table 1 gives the optimum its own row. The endpoints of the growth interval need not be optimal."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "non_halophile_optimum_definition",
-            "predicate": "defined as",
-            "object": "nacl_optimum_low_trait",
-            "description": "Non-halophilic optimum at <0.2 M (~1% w/v) NaCl corresponds to the NaCl-optimum-low trait.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2019.01895",
-                "notes": "non-halophilic microorganisms grow optimally at less than 0.2 M (1%) NaCl."
-              }
-            ]
-          },
-          {
-            "subject": "halotolerant_organism",
-            "predicate": "is a",
-            "object": "non_halophile_optimum_definition",
-            "description": "Halotolerant organisms are non-halophiles (low-NaCl optimum) able to grow at high salt.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s40201-020-00519-3",
-                "notes": "halotolerant organisms are those non-halophilic able to grow at high salt concentrations."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "compatible_solute_accumulation",
-            "predicate": "supports",
-            "object": "osmotic_stress_adaptation",
-            "description": "Accumulation of compatible solutes supports adaptation to osmotic stress.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.00619-25",
-                "notes": "Bacteria respond to osmotic stress by intracellularly accumulating compatible solutes."
-              }
-            ]
-          },
-          {
-            "subject": "minimal_osmoadaptive_load",
-            "predicate": "reduces demand for",
-            "object": "compatible_solute_accumulation",
-            "description": "At low ambient NaCl, minimal osmoadaptive load reduces the need for compatible-solute accumulation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.00619-25",
-                "notes": "Compatible solutes are accumulated in response to osmotic stress; low salt imposes minimal such demand."
-              }
-            ]
-          },
-          {
-            "subject": "cyclic_di_amp",
-            "predicate": "inhibits",
-            "object": "k_uptake_systems",
-            "description": "Cyclic di-AMP binds gating subunits of Trk/Ktr/Kup/KimA and inhibits K+ uptake.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mmbr.00181-23",
-                "notes": "gating subunits of Trk/Ktr bind cyclic di-AMP; KUP-family activity is inhibited by cyclic di-AMP."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "cyclic_di_amp",
-            "predicate": "negatively regulates",
-            "object": "opua_opuc_transport",
-            "description": "Cyclic di-AMP binds OpuA/OpuC importers and negatively regulates compatible-solute transport.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mmbr.00181-23",
-                "notes": "c-di-AMP binds CBS and RCK_C domains of OpuA/OpuC and negatively regulates their transport activity."
-              }
-            ],
-            "predicate_id": "RO:0002212"
           }
         ]
       }
@@ -27963,14 +27337,21 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Sphingomonas oligoaromativorans (NCBITaxon:575322; DOI:10.1099/ijs.0.052894-0). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:30Z",
+        "curator": "codex",
+        "action": "VERIFY_LOW_NACL_OPTIMUM_IN_SY6",
+        "changes": "Use the reported optimum of SY-6, distinguish it from the growth interval and remove the inference of a particular salt transport mechanism.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000466",
     "label": "NaCl optimum mid1",
-    "definition": "A NaCl optimum phenotype with the best-growth NaCl concentration approximately between 1 and 3% (w/v), corresponding to slight-halophile or halotolerant physiology.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations between approximately 1 and 3% (w/v).",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -27996,9 +27377,19 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "slight halophile",
-        "notes": "Osmoadaptation review supports the 1\u20133% NaCl optimum range as the slight-halophile category."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 lists these cutoffs in the NaCl_opt row. METPO supplies the boundaries used for this record."
+      },
+      {
+        "reference": "DOI:10.1099/ijsem.0.003839",
+        "snippet": "designated ALS 84T, was isolated from marine sediment",
+        "notes": "The authors identify ALS 84 as the marine sediment isolate used in the growth study."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Salinity for optimal strain growth",
+        "notes": "The later BactoTraits release distinguishes growth intervals from optima. It uses a boundary at 4% where the earlier classification uses 3%."
       }
     ],
     "canonical_examples": [
@@ -28006,185 +27397,88 @@
         "taxon_id": "NCBITaxon:2585141",
         "taxon_label": "Flavicella sediminum",
         "reference": "DOI:10.1099/ijsem.0.003839",
-        "note": "Type strain ALS 84T had a measured NaCl optimum of 2% (w/v), wholly inside the approximately 1-3% bin; growth occurred at 1-3%."
+        "note": "Flavicella sediminum ALS 84 grew from 1 to 3% (w/v) NaCl. The authors report an optimum of 2%."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_optimum_mid1_slight_halophile",
-        "title": "NaCl-optimum-mid1 slight-halophile setpoint",
+        "graph_id": "nacl_optimum_of_flavicella_sediminum_als84",
+        "title": "An optimum of 2% NaCl in Flavicella sediminum ALS 84",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking modest osmoadaptive activity at seawater-like NaCl to a 1\u20133% (w/v) NaCl-optimum (slight halophile).",
+        "scope_notes": "The reported value applies to strain ALS 84. An interval alone would not establish an optimum at its midpoint or identify a specific mechanism of salt tolerance.",
+        "description": "The type strain grew between 1 and 3% (w/v) NaCl. The authors identified 2% as the concentration supporting the best growth.",
         "nodes": [
           {
-            "node_id": "nacl_optimum_mid1_trait",
+            "node_id": "nacl_optimum_mid1",
             "label": "NaCl optimum mid1",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000466",
-            "description": "NaCl optimum approximately 1\u20133% w/v."
+            "description": "A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations between approximately 1 and 3% (w/v).",
+            "grounding": "METPO:1000466"
           },
           {
             "node_id": "nacl_optimum",
             "label": "NaCl optimum",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000333",
-            "description": "NaCl concentration supporting maximal growth."
+            "description": "The concentration or interval that the study identifies as best for growth.",
+            "grounding": "METPO:1000333"
           },
           {
-            "node_id": "seawater_nacl",
-            "label": "seawater-like NaCl",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Marine or estuarine external NaCl ~1\u20133% w/v."
+            "node_id": "nacl_range",
+            "label": "NaCl range",
+            "node_type": "TRAIT",
+            "description": "The observed interval of NaCl concentrations that permit growth of the study organism.",
+            "grounding": "METPO:1000334"
           },
           {
-            "node_id": "modest_osmoadaptation",
-            "label": "modest osmoadaptation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Compatible-solute accumulation and ion homeostasis tuned for seawater-range NaCl."
-          },
-          {
-            "node_id": "slight_halophile_physiology",
-            "label": "slight halophile / halotolerant physiology",
-            "node_type": "STATE",
-            "description": "Physiology of microbes with best growth at ~1-3% NaCl."
-          },
-          {
-            "node_id": "salt_in_strategy",
-            "label": "salt-in osmoregulation strategy",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Accumulation of inorganic ions (notably K+) and exclusion of Na+ to balance external salinity."
-          },
-          {
-            "node_id": "compatible_solute_strategy",
-            "label": "compatible-solute osmoregulation strategy",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Biosynthesis or uptake of small organic osmolytes (salt-out strategy) to offset osmotic stress."
-          },
-          {
-            "node_id": "elevated_nacl",
-            "label": "elevated external NaCl",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Increased external NaCl concentration imposing osmotic stress."
-          },
-          {
-            "node_id": "glycine_betaine",
-            "label": "glycine betaine",
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
             "node_type": "CHEMICAL",
-            "description": "Compatible solute (CHEBI:17750) accumulated under osmotic stress.",
-            "grounding": "CHEBI:17750"
-          },
-          {
-            "node_id": "l_proline",
-            "label": "L-proline",
-            "node_type": "CHEMICAL",
-            "description": "Compatible solute (CHEBI:17203) accumulated under osmotic stress."
+            "description": "The salt identified in the reported growth comparison.",
+            "grounding": "CHEBI:26710"
           }
         ],
         "edges": [
           {
-            "subject": "seawater_nacl",
-            "predicate": "engages",
-            "object": "modest_osmoadaptation",
-            "description": "Seawater-like NaCl engages a moderate osmoadaptive program.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "nacl_range",
+            "description": "The growth interval reported for ALS 84 was 1 to 3% (w/v) NaCl.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "slight halophile",
-                "notes": "Supports seawater-range NaCl as the context for slight-halophile optima."
-              }
-            ]
-          },
-          {
-            "subject": "modest_osmoadaptation",
-            "predicate": "confers",
-            "object": "nacl_optimum_mid1_trait",
-            "description": "A modest osmoadaptive program yields a 1\u20133% NaCl-optimum setpoint.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "slight halophile",
-                "notes": "Supports the 1\u20133% optimum as the slight-halophile outcome."
+                "reference": "DOI:10.1099/ijsem.0.003839",
+                "snippet": "Growth occurred in the presence of 1-3 % (w/v) NaCl",
+                "notes": "The authors give a mass per volume concentration for NaCl."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nacl_optimum_mid1_trait",
-            "predicate": "is a",
+            "subject": "nacl_range",
+            "predicate": "associated with",
             "object": "nacl_optimum",
-            "description": "NaCl optimum mid1 is a quantitative bin of the NaCl-optimum phenotype.",
+            "description": "Growth was best at 2% NaCl, within the reported interval.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "optimal NaCl",
-                "notes": "Supports the 1\u20133% optimum as a value within the NaCl-optimum distribution."
+                "reference": "DOI:10.1099/ijsem.0.003839",
+                "snippet": "(optimum, 2 % NaCl)",
+                "notes": "The measured optimum happens to be the midpoint here. The evidence for it is the stated optimum."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "nacl_optimum_mid1",
+            "predicate": "is a",
+            "object": "nacl_optimum",
+            "description": "The best growth at 2% (w/v) NaCl falls between 1 and 3%.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "NaCl concentration for optimal strain growth",
+                "notes": "Table 1 gives the optimum its own row. The endpoints of the growth interval need not be optimal."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "nacl_optimum_mid1_trait",
-            "predicate": "defines",
-            "object": "slight_halophile_physiology",
-            "description": "A 1-3% (w/v) NaCl optimum defines slight-halophile/halotolerant physiology.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/biotech14020049",
-                "notes": "\"slight halophiles (0.2-0.5 M or 1-3% NaCl)\" - supports trait scope/boundary."
-              }
-            ],
-            "predicate_id": "METPO:2007500"
-          },
-          {
-            "subject": "slight_halophile_physiology",
-            "predicate": "associated with",
-            "object": "salt_in_strategy",
-            "description": "Slight-halophile physiology is broadly associated with the salt-in (K+ accumulation) strategy.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/frmbi.2023.1329925",
-                "notes": "\"The salt-in strategy involves maintaining a high intracellular concentration of inorganic salts, mainly potassium\" - general mechanism across halotolerant/halophilic microbes."
-              }
-            ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "slight_halophile_physiology",
-            "predicate": "associated with",
-            "object": "compatible_solute_strategy",
-            "description": "Slight-halophile physiology is broadly associated with the compatible-solute (salt-out) strategy.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/frmbi.2023.1329925",
-                "notes": "\"The salt-out strategy relies on biosynthesis or uptake of compatible solutes\" - general osmoadaptation mechanism."
-              }
-            ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "elevated_nacl",
-            "predicate": "induces accumulation of",
-            "object": "glycine_betaine",
-            "description": "Rising external NaCl increases intracellular glycine betaine.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.00145-24",
-                "notes": "\"The intracellular content of compatible solutes, including glycine betaine, glutamate, and proline, increases with rising salinity levels\" - directional relationship is broadly applicable."
-              }
-            ]
-          },
-          {
-            "subject": "elevated_nacl",
-            "predicate": "induces accumulation of",
-            "object": "l_proline",
-            "description": "Rising external NaCl increases intracellular L-proline.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.00145-24",
-                "notes": "\"The intracellular content of compatible solutes, including glycine betaine, glutamate, and proline, increases with rising salinity levels\" - proline is a general osmolyte."
-              }
-            ]
           }
         ]
       }
@@ -28259,14 +27553,21 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Flavicella sediminum (NCBITaxon:2585141; DOI:10.1099/ijsem.0.003839). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:30Z",
+        "curator": "codex",
+        "action": "VERIFY_FLAVICELLA_SEDIMINUM_OPTIMUM",
+        "changes": "Replace a general account of salt adaptation with the measured 2% optimum and the corresponding 1 to 3% growth interval.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000467",
     "label": "NaCl optimum mid2",
-    "definition": "A NaCl optimum phenotype with the best-growth NaCl concentration approximately between 3 and 8% (w/v), corresponding to moderate-halophile or halotolerant physiology.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations between approximately 3 and 8% (w/v).",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -28292,9 +27593,19 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "moderate halophile",
-        "notes": "Osmoadaptation review supports the 3\u20138% NaCl optimum range as the moderate-halophile category."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 lists these cutoffs in the NaCl_opt row. METPO supplies the boundaries used for this record."
+      },
+      {
+        "reference": "DOI:10.1099/ijs.0.023820-0",
+        "snippet": "name Bacillus graminis",
+        "notes": "The original species description uses the earlier name for the type strain. NCBI Taxonomy places it in Lederbergia."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Salinity for optimal strain growth",
+        "notes": "The later BactoTraits release distinguishes growth intervals from optima. It uses a boundary at 4% where the earlier classification uses 3%."
       }
     ],
     "canonical_examples": [
@@ -28302,204 +27613,88 @@
         "taxon_id": "NCBITaxon:735518",
         "taxon_label": "Lederbergia graminis",
         "reference": "DOI:10.1099/ijs.0.023820-0",
-        "note": "The type strain, published as Bacillus graminis YC6957T and now NCBI-labelled Lederbergia graminis, grew optimally at 4-5% (w/v) NaCl, wholly inside the 3-8% bin."
+        "note": "Strain YC6957, described as Bacillus graminis and now classified as Lederbergia graminis, grew over 0 to 8% (w/v) NaCl. Its optimum was 4 to 5%."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_optimum_mid2_moderate_halophile",
-        "title": "NaCl-optimum-mid2 moderate-halophile setpoint",
+        "graph_id": "optimal_nacl_interval_in_lederbergia_graminis_yc6957",
+        "title": "Best growth of Lederbergia graminis YC6957 between 4 and 5% NaCl",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking pronounced compatible-solute accumulation at elevated NaCl to a 3\u20138% (w/v) NaCl-optimum (moderate halophile).",
+        "scope_notes": "Both endpoints of the optimum are retained. The species description does not identify the molecular basis of the response or establish an identical optimum for other strains.",
+        "description": "Strain YC6957 grew from 0 to 8% (w/v) NaCl. The narrower interval of 4 to 5% describes its best growth. The species was originally named Bacillus graminis.",
         "nodes": [
           {
-            "node_id": "nacl_optimum_mid2_trait",
+            "node_id": "nacl_optimum_mid2",
             "label": "NaCl optimum mid2",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000467",
-            "description": "NaCl optimum approximately 3\u20138% w/v."
+            "description": "A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations between approximately 3 and 8% (w/v).",
+            "grounding": "METPO:1000467"
           },
           {
             "node_id": "nacl_optimum",
             "label": "NaCl optimum",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000333",
-            "description": "NaCl concentration supporting maximal growth."
+            "description": "The concentration or interval that the study identifies as best for growth.",
+            "grounding": "METPO:1000333"
           },
           {
-            "node_id": "elevated_nacl",
-            "label": "elevated NaCl",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "External NaCl ~3\u20138% w/v, typical of saline lakes and salt marshes."
+            "node_id": "nacl_range",
+            "label": "NaCl range",
+            "node_type": "TRAIT",
+            "description": "The observed interval of NaCl concentrations that permit growth of the study organism.",
+            "grounding": "METPO:1000334"
           },
           {
-            "node_id": "pronounced_compatible_solutes",
-            "label": "pronounced compatible-solute accumulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Substantial accumulation of organic osmolytes (ectoine, glycine betaine) under moderately hypersaline conditions."
-          },
-          {
-            "node_id": "ectoine_biosynthesis_module",
-            "label": "ectoine biosynthesis module (ectABC)",
-            "node_type": "PATHWAY",
-            "description": "Canonical ectABC (ectA/ectB/ectC) pathway producing the compatible solute ectoine."
-          },
-          {
-            "node_id": "ectoine",
-            "label": "ectoine",
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
             "node_type": "CHEMICAL",
-            "description": "Major organic compatible solute (CHEBI:22563) accumulated during osmoadaptation.",
-            "grounding": "CHEBI:27592"
-          },
-          {
-            "node_id": "compatible_solute_strategy",
-            "label": "compatible-solute strategy",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Osmoadaptation strategy buffering osmotic stress via accumulation of small organic osmolytes."
-          },
-          {
-            "node_id": "glycine_betaine",
-            "label": "glycine betaine",
-            "node_type": "CHEMICAL",
-            "description": "Organic compatible solute (CHEBI:17750) used in compatible-solute osmoadaptation.",
-            "grounding": "CHEBI:17750"
-          },
-          {
-            "node_id": "l_proline",
-            "label": "L-proline",
-            "node_type": "CHEMICAL",
-            "description": "Organic compatible solute (CHEBI:26271) used in compatible-solute osmoadaptation."
+            "description": "The salt identified in the reported growth comparison.",
+            "grounding": "CHEBI:26710"
           }
         ],
         "edges": [
           {
-            "subject": "elevated_nacl",
-            "predicate": "regulates",
-            "object": "pronounced_compatible_solutes",
-            "description": "Elevated NaCl drives substantial compatible-solute accumulation.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "nacl_range",
+            "description": "The growth interval for YC6957 extended from 0 to 8% (w/v) NaCl.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "synthesize organic osmotic solutes",
-                "notes": "Supports compatible-solute accumulation as the osmoadaptive response at elevated NaCl."
+                "reference": "DOI:10.1099/ijs.0.023820-0",
+                "snippet": "in the presence of 0-8 % (w/v) NaCl",
+                "notes": "The strain grew over a much wider interval than the one reported for optimal growth."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "pronounced_compatible_solutes",
-            "predicate": "confers",
-            "object": "nacl_optimum_mid2_trait",
-            "description": "Pronounced compatible-solute accumulation yields a 3\u20138% NaCl-optimum setpoint.",
+            "subject": "nacl_range",
+            "predicate": "associated with",
+            "object": "nacl_optimum",
+            "description": "The authors give an optimum interval of 4 to 5% NaCl for YC6957.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "moderate halophile",
-                "notes": "Supports the 3\u20138% optimum as the moderate-halophile outcome."
+                "reference": "DOI:10.1099/ijs.0.023820-0",
+                "snippet": "with optimum growth at 4-5 % (w/v) NaCl",
+                "notes": "Both values belong to the reported optimum. The authors do not select one preferred point between them."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nacl_optimum_mid2_trait",
+            "subject": "nacl_optimum_mid2",
             "predicate": "is a",
             "object": "nacl_optimum",
-            "description": "NaCl optimum mid2 is a quantitative bin of the NaCl-optimum phenotype.",
+            "description": "The whole optimum from 4 to 5% lies within the 3 to 8% class.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "optimal NaCl",
-                "notes": "Supports the 3\u20138% optimum as a value within the NaCl-optimum distribution."
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "NaCl concentration for optimal strain growth",
+                "notes": "Table 1 gives the optimum its own row. The endpoints of the growth interval need not be optimal."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "elevated_nacl",
-            "predicate": "induces",
-            "object": "ectoine_biosynthesis_module",
-            "description": "Elevated salinity (>3% NaCl) triggers the canonical ectoine biosynthesis pathway.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.01905-23",
-                "notes": "Exposure to salt concentrations higher than 3% NaCl triggers biosynthesis and intracellular accumulation of ectoine as a major compatible solute (Zou et al. 2024)."
-              }
-            ]
-          },
-          {
-            "subject": "elevated_nacl",
-            "predicate": "upregulates",
-            "object": "ectoine_biosynthesis_module",
-            "description": "Salt stress at ~6% w/v NaCl (within the 3-8% window) upregulates the ectoine biosynthesis module.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s12934-024-02515-w",
-                "notes": "Transcriptomics showed the ectoine biosynthesis module is upregulated under salt stress, with 60 g/L NaCl (~6% w/v, inside 3-8% window) optimal for growth (Chen et al. 2024)."
-              }
-            ]
-          },
-          {
-            "subject": "ectoine_biosynthesis_module",
-            "predicate": "has output",
-            "object": "ectoine",
-            "description": "The ectABC pathway synthesizes the compatible solute ectoine.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.01905-23",
-                "notes": "Biosynthesis and intracellular accumulation of ectoine as a major compatible solute via the ectoine pathway (Zou et al. 2024)."
-              }
-            ],
-            "predicate_id": "RO:0002234"
-          },
-          {
-            "subject": "pronounced_compatible_solutes",
-            "predicate": "is a",
-            "object": "compatible_solute_strategy",
-            "description": "Pronounced organic-osmolyte accumulation is an instance of the compatible-solute osmoadaptation strategy.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/biotech14020049",
-                "notes": "The compatible-solute strategy accumulates small organic osmolytes including glycine, betaine, and ectoine (Neagu & Stancu 2025)."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "compatible_solute_strategy",
-            "predicate": "uses",
-            "object": "ectoine",
-            "description": "Compatible-solute osmoadaptation employs ectoine as an organic osmolyte.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s12934-025-02757-2",
-                "notes": "Many species naturally produce the osmolyte ectoine (plus hydroxyectoine, betaine, glycine, proline) (Coimbra et al. 2025)."
-              }
-            ]
-          },
-          {
-            "subject": "compatible_solute_strategy",
-            "predicate": "uses",
-            "object": "glycine_betaine",
-            "description": "Compatible-solute osmoadaptation employs glycine betaine as an organic osmolyte.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/biotech14020049",
-                "notes": "Identified compatible solutes include glycine, betaine, and ectoine (Neagu & Stancu 2025)."
-              }
-            ]
-          },
-          {
-            "subject": "compatible_solute_strategy",
-            "predicate": "uses",
-            "object": "l_proline",
-            "description": "Compatible-solute osmoadaptation employs L-proline as an organic osmolyte.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s12934-025-02757-2",
-                "notes": "Many species naturally produce the osmolyte ectoine plus hydroxyectoine, betaine, glycine, proline (Coimbra et al. 2025)."
-              }
-            ]
           }
         ]
       }
@@ -28580,6 +27775,13 @@
         "curator": "codex",
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Lederbergia graminis (NCBITaxon:735518; DOI:10.1099/ijs.0.023820-0). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:30Z",
+        "curator": "codex",
+        "action": "VERIFY_OPTIMAL_NACL_INTERVAL_IN_YC6957",
+        "changes": "Retain the 4 to 5% optimum for YC6957 under its current name. Distinguish the broader growth interval of 0 to 8% from the optimum.",
         "llm_assisted": true
       }
     ]
@@ -28868,8 +28070,8 @@
   {
     "identifier": "METPO:1000472",
     "label": "NaCl range high",
-    "definition": "A NaCl range phenotype in which the growth-supporting NaCl range extends above approximately 8% (w/v), characteristic of extreme-halophile organisms.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl range phenotype in which growth occurs at NaCl concentrations above approximately 8% (w/v).",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -28890,185 +28092,113 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "extreme halophile",
-        "notes": "Osmoadaptation review supports growth ranges extending above 8% NaCl as the extreme-halophile category."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 lists these cutoffs in the NaCl_range row. METPO supplies the boundaries used for this record."
       },
       {
-        "reference": "DOI:10.1186/1746-1448-4-2",
-        "snippet": "KCl accumulating Halobacterium salinarum",
-        "notes": "Saline-Systems review supports salt-in physiology underlying extended high-salt growth."
+        "reference": "DOI:10.1128/aem.02702-13",
+        "snippet": "Wallemia ichthyophaga is a fungus",
+        "notes": "The authors describe an obligate halophile. They report both the growth interval and the narrower optimum."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Extent of the salinity range in which a strain can grow",
+        "notes": "The later BactoTraits release distinguishes growth intervals from optima. It uses a boundary at 4% where the earlier classification uses 3%."
+      },
+      {
+        "reference": "DOI:10.1007/s10482-015-0542-z",
+        "snippet": "and with 1-30 % NaCl.",
+        "notes": "Amycolatopsis flava AFM 10111 grew across several NaCl classes, including concentrations above 8%. Its lower limit was 1%. The abstract does not state the basis of the percentage."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:486505",
-        "taxon_label": "Amycolatopsis flava",
-        "reference": "DOI:10.1007/s10482-015-0542-z",
-        "note": "Amycolatopsis flava AFM 10111T grew from 1 to 30% NaCl; its measured growth range extends well above the approximately 8% threshold, as this record defines."
+        "taxon_id": "NCBITaxon:245174",
+        "taxon_label": "Wallemia ichthyophaga",
+        "reference": "DOI:10.1128/aem.02702-13",
+        "note": "Wallemia ichthyophaga grew from 10% (w/v) NaCl to saturation. The minimum alone places the reported interval above 8%. Growth was best at 15 to 20%."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_range_high_extreme_halophile",
-        "title": "NaCl-range-high extreme-halophile range",
+        "graph_id": "nacl_growth_from_ten_percent_to_saturation_in_wallemia",
+        "title": "Growth of Wallemia ichthyophaga from 10% NaCl to saturation",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking salt-in physiology to NaCl growth ranges extending above 8% (w/v).",
+        "scope_notes": "The numerical concentration at saturation depends on the solution. A second organism, Amycolatopsis flava, grew across several classes. Its high upper limit alone gives no evidence of a high minimum or optimum.",
+        "description": "The minimum concentration for growth was 10% (w/v) NaCl. Growth was best at 15 to 20% and continued up to saturation. These observations locate the interval and establish a minimum width of 10 percentage points.",
         "nodes": [
           {
-            "node_id": "nacl_range_high_trait",
+            "node_id": "nacl_range_high",
             "label": "NaCl range high",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000472",
-            "description": "NaCl growth-supporting range extending above ~8% w/v."
+            "description": "A NaCl range phenotype in which growth occurs at NaCl concentrations above approximately 8% (w/v).",
+            "grounding": "METPO:1000472"
+          },
+          {
+            "node_id": "nacl_delta",
+            "label": "NaCl delta",
+            "node_type": "TRAIT",
+            "description": "The difference between the highest and lowest NaCl concentrations permitting growth, expressed in percentage points.",
+            "grounding": "METPO:1000335"
           },
           {
             "node_id": "nacl_range",
             "label": "NaCl range",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000334",
-            "description": "Span of NaCl concentrations supporting growth."
+            "description": "The observed interval of NaCl concentrations that permit growth of the study organism.",
+            "grounding": "METPO:1000334"
           },
           {
-            "node_id": "salt_in_physiology",
-            "label": "salt-in physiology",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Intracellular ion-accumulation strategy enabling growth at hypersaline NaCl."
-          },
-          {
-            "node_id": "high_external_nacl",
-            "label": "high external NaCl / hypersaline brine",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "High extracellular NaCl concentration characteristic of hypersaline brines."
-          },
-          {
-            "node_id": "intracellular_potassium",
-            "label": "intracellular K+",
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
             "node_type": "CHEMICAL",
-            "description": "High intracellular potassium(1+) accumulated by the salt-in strategy."
-          },
-          {
-            "node_id": "acidic_proteome",
-            "label": "acidic proteome",
-            "node_type": "QUALITY",
-            "description": "Proteome enriched in acidic amino acids (Glu/Asp) giving negatively charged surfaces."
-          },
-          {
-            "node_id": "acidic_amino_acid_enrichment",
-            "label": "acidic amino acid enrichment (Asp/Glu)",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Enrichment of aspartate and glutamate residues in intracellular proteins."
-          },
-          {
-            "node_id": "protein_function_high_ionic",
-            "label": "protein function at very high ionic strength",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Maintenance of protein functionality under molar intracellular ionic strength."
-          },
-          {
-            "node_id": "compatible_solutes",
-            "label": "intracellular compatible solutes",
-            "node_type": "CHEMICAL",
-            "description": "Organic osmolytes accumulated intracellularly to balance osmotic stress."
-          },
-          {
-            "node_id": "protein_stabilization",
-            "label": "protein stabilization under salt stress",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Stabilization of proteins/enzymes under salt/osmotic stress."
+            "description": "The salt identified in the reported growth comparison.",
+            "grounding": "CHEBI:26710"
           }
         ],
         "edges": [
           {
-            "subject": "salt_in_physiology",
-            "predicate": "confers",
-            "object": "nacl_range_high_trait",
-            "description": "Salt-in physiology yields a growth range extending above 8% NaCl.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "nacl_range",
+            "description": "For this fungus the measured growth interval began at 10% (w/v) NaCl and extended to saturation.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/1746-1448-4-2",
-                "snippet": "KCl accumulating Halobacterium salinarum",
-                "notes": "Supports salt-in physiology as the basis of extreme-halophile growth ranges."
+                "reference": "DOI:10.1128/aem.02702-13",
+                "snippet": "10% (wt/vol) NaCl and saturated NaCl solution",
+                "notes": "The lower limit gives an unambiguous location for the interval. The authors describe its upper end by saturation."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nacl_range_high_trait",
-            "predicate": "is a",
-            "object": "nacl_range",
-            "description": "NaCl range high is a quantitative bin of the NaCl-range phenotype.",
+            "subject": "nacl_range",
+            "predicate": "defines",
+            "object": "nacl_delta",
+            "description": "Growth at 10% and at the upper end of the optimum, 20%, establishes a width of at least 10 percentage points.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports the >8% range as a value within the NaCl-range distribution."
+                "reference": "DOI:10.1128/aem.02702-13",
+                "snippet": "between 15 and 20% (wt/vol) NaCl",
+                "notes": "The authors report these values for optimal growth. The upper endpoint of the optimum supplies an observed concentration below saturation."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "nacl_range_high",
+            "predicate": "is a",
+            "object": "nacl_range",
+            "description": "All concentrations in the reported growth interval exceed 8% NaCl, including the lower limit of 10%.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "Range of NaCl concentrations where a strain can grow",
+                "notes": "Table 1 gives the growth interval its own row. The difference between endpoints is a separate variable."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "high_external_nacl",
-            "predicate": "induces",
-            "object": "intracellular_potassium",
-            "description": "High external NaCl induces molar intracellular K+ accumulation (salt-in strategy).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41559-024-02505-6",
-                "notes": "Canonical salt-in strategy accumulates molar cytoplasmic K+ (up to 4M) in hypersaline systems."
-              }
-            ]
-          },
-          {
-            "subject": "salt_in_physiology",
-            "predicate": "results in",
-            "object": "acidic_proteome",
-            "description": "Salt-in physiology drives proteome acidification via enrichment in acidic amino acids.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41559-024-02505-6",
-                "notes": "K+ accumulation accompanied by proteome acidification through Glu/Asp enrichment."
-              }
-            ]
-          },
-          {
-            "subject": "acidic_amino_acid_enrichment",
-            "predicate": "contributes to",
-            "object": "protein_function_high_ionic",
-            "description": "Asp/Glu enrichment produces negatively charged surfaces enabling protein function at high ionic strength.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuy026",
-                "notes": "Salt-in proteins more hydrophilic and enriched in acidic residues, enabling functionality at very high ionic strength."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "salt_in_physiology",
-            "predicate": "depends on",
-            "object": "intracellular_potassium",
-            "description": "Salt-in extreme-halophile physiology depends on high intracellular K+ (proteins misfold below ~2.2 M).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuy026",
-                "notes": "Cellular vitality of salt-in organisms dependent on high intracellular K+; proteins misfold when K+ falls below ~2.2 M."
-              }
-            ],
-            "predicate_id": "RO:0002502"
-          },
-          {
-            "subject": "compatible_solutes",
-            "predicate": "stabilizes",
-            "object": "protein_stabilization",
-            "description": "Intracellular compatible solutes stabilize proteins/enzymes under salt stress.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/978-3-030-18975-4_4",
-                "notes": "Osmolytes act as protein stabilizers/chaperones under salt stress."
-              }
-            ]
           }
         ]
       }
@@ -29129,14 +28259,21 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Amycolatopsis flava (NCBITaxon:486505; DOI:10.1007/s10482-015-0542-z). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:31Z",
+        "curator": "codex",
+        "action": "VERIFY_NACL_GROWTH_ABOVE_EIGHT_PERCENT_IN_WALLEMIA",
+        "changes": "Select a fungal interval wholly above 8% NaCl. Preserve the previous bacterial observation as evidence of growth across several classes and record the limits of the reported units.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000469",
     "label": "NaCl range low",
-    "definition": "A NaCl range phenotype in which the upper bound of growth-supporting NaCl concentration is at or below approximately 1% (w/v), characteristic of non-halophilic or halotolerant organisms.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl range phenotype in which growth occurs at NaCl concentrations of at most approximately 1% (w/v).",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -29162,9 +28299,19 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "salinity range",
-        "notes": "Osmoadaptation review supports growth limited to \u2264 ~1% NaCl as the non-halophilic / halotolerant range."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 lists these cutoffs in the NaCl_range row. METPO supplies the boundaries used for this record."
+      },
+      {
+        "reference": "DOI:10.1099/ijs.0.052894-0",
+        "snippet": "designated strain SY-6T",
+        "notes": "The authors measured the growth interval of a single isolate of Sphingomonas oligoaromativorans."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Extent of the salinity range in which a strain can grow",
+        "notes": "The later BactoTraits release distinguishes growth intervals from optima. It uses a boundary at 4% where the earlier classification uses 3%."
       }
     ],
     "canonical_examples": [
@@ -29172,196 +28319,88 @@
         "taxon_id": "NCBITaxon:575322",
         "taxon_label": "Sphingomonas oligoaromativorans",
         "reference": "DOI:10.1099/ijs.0.052894-0",
-        "note": "Type strain SY-6T grew from 0 to 0.5% (w/v) NaCl, with a 0.01% optimum; the complete reported range lies below the approximately 1% upper bound."
+        "note": "The reported interval for SY-6 runs from 0 to 0.5% (w/v) NaCl. Both ends are below 1%. Growth was best at 0.01%."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_range_low_non_halophile",
-        "title": "NaCl-range-low non-halophile range",
+        "graph_id": "nacl_growth_interval_of_the_forest_soil_isolate_sy6",
+        "title": "Growth of Sphingomonas oligoaromativorans SY-6 from zero to 0.5% NaCl",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking limited high-salt tolerance to a growth-supporting NaCl range capped at ~1% (w/v).",
+        "scope_notes": "The endpoints apply to the growth conditions in the species description. Growth at zero added NaCl does not establish the absence of sodium ions or a particular transport system.",
+        "description": "The forest soil isolate SY-6 grew at concentrations from 0 to 0.5% (w/v) NaCl. These endpoints locate the interval on the concentration scale and give a width of half a percentage point.",
         "nodes": [
           {
-            "node_id": "nacl_range_low_trait",
+            "node_id": "nacl_range_low",
             "label": "NaCl range low",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000469",
-            "description": "NaCl growth-supporting range with upper bound \u2264 ~1% w/v."
+            "description": "A NaCl range phenotype in which growth occurs at NaCl concentrations of at most approximately 1% (w/v).",
+            "grounding": "METPO:1000469"
+          },
+          {
+            "node_id": "nacl_delta",
+            "label": "NaCl delta",
+            "node_type": "TRAIT",
+            "description": "The difference between the highest and lowest NaCl concentrations permitting growth, expressed in percentage points.",
+            "grounding": "METPO:1000335"
           },
           {
             "node_id": "nacl_range",
             "label": "NaCl range",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000334",
-            "description": "Span of NaCl concentrations supporting growth."
+            "description": "The observed interval of NaCl concentrations that permit growth of the study organism.",
+            "grounding": "METPO:1000334"
           },
           {
-            "node_id": "limited_high_salt_tolerance",
-            "label": "limited high-salt tolerance",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Reduced capacity to maintain osmotic balance above ~1% NaCl."
-          },
-          {
-            "node_id": "nacl_concentration",
-            "label": "NaCl concentration",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "External sodium chloride concentration in the environment."
-          },
-          {
-            "node_id": "hyperosmotic_stress",
-            "label": "hyperosmotic stress",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "External hypertonicity causing cell shrinkage and plasmolysis."
-          },
-          {
-            "node_id": "compatible_solute_accumulation",
-            "label": "compatible solute accumulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Synthesis or import of neutral osmolytes to balance cytoplasmic osmolarity."
-          },
-          {
-            "node_id": "hypoosmotic_shock",
-            "label": "hypoosmotic shock",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Rapid drop in external osmolarity causing turgor increase."
-          },
-          {
-            "node_id": "mechanosensitive_channels",
-            "label": "mechanosensitive channels MscL/MscS",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "Tension-gated channels (MscL/MscS) that vent solutes to prevent lysis."
-          },
-          {
-            "node_id": "c_di_amp",
-            "label": "cyclic di-AMP",
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
             "node_type": "CHEMICAL",
-            "description": "Second messenger that regulates potassium and osmolyte transport.",
-            "grounding": "CHEBI:71578"
-          },
-          {
-            "node_id": "opu_solute_importers",
-            "label": "OpuA/OpuC compatible-solute importers",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "ABC-type transporters that import compatible solutes like glycine betaine."
-          },
-          {
-            "node_id": "choline_uptake",
-            "label": "choline uptake",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Import of external choline used as a glycine betaine precursor."
-          },
-          {
-            "node_id": "glycine_betaine_synthesis",
-            "label": "glycine betaine biosynthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Synthesis of the compatible solute glycine betaine.",
-            "grounding": "GO:0031456"
+            "description": "The salt identified in the reported growth comparison.",
+            "grounding": "CHEBI:26710"
           }
         ],
         "edges": [
           {
-            "subject": "limited_high_salt_tolerance",
-            "predicate": "confers",
-            "object": "nacl_range_low_trait",
-            "description": "Limited tolerance to elevated NaCl caps growth at low salt.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "nacl_range",
+            "description": "The measurements for SY-6 include growth without added NaCl and at 0.5% (w/v) NaCl.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports limited high-salt tolerance as the basis of a low NaCl range."
+                "reference": "DOI:10.1099/ijs.0.052894-0",
+                "snippet": "at salinities of 0-0.5% (w/v) NaCl",
+                "notes": "Both values refer to sodium chloride in the species description."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nacl_range_low_trait",
-            "predicate": "is a",
-            "object": "nacl_range",
-            "description": "NaCl range low is a quantitative bin of the NaCl-range phenotype.",
+            "subject": "nacl_range",
+            "predicate": "defines",
+            "object": "nacl_delta",
+            "description": "The difference between 0.5 and 0% is 0.5 percentage points. The concentration for best growth is a separate measurement.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports low NaCl range as a value within the NaCl-range distribution."
+                "reference": "DOI:10.1099/ijs.0.052894-0",
+                "snippet": "0-0.5% (w/v) NaCl, growing optimally at 0.01%",
+                "notes": "The interval supplies both endpoints for subtraction. The width and upper concentration have the same numerical value because the lower concentration is zero."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "nacl_range_low",
+            "predicate": "is a",
+            "object": "nacl_range",
+            "description": "The entire reported growth interval lies below 1% (w/v) NaCl.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "Range of NaCl concentrations where a strain can grow",
+                "notes": "Table 1 gives the growth interval its own row. The difference between endpoints is a separate variable."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "nacl_concentration",
-            "predicate": "causes",
-            "object": "hyperosmotic_stress",
-            "description": "Increased external NaCl concentration causes hyperosmotic stress.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsml/uqad020",
-                "snippet": "hyperosmotic stress by addition of either non-ionic osmolyte sucrose or ionic solute NaCl",
-                "notes": "Verified against the open Bhowmick et al. review; the edge is retained as a broad NaCl-to-hyperosmotic-stress step, not as a direct determinant of the <=1% range bin."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "hyperosmotic_stress",
-            "predicate": "increases",
-            "object": "compatible_solute_accumulation",
-            "description": "Hyperosmotic stress increases compatible-solute accumulation as a later osmoadaptive response.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsml/uqad020",
-                "snippet": "external osmotic upshifts by increasing the cellular concentration of cations (e.g. K+) and compatible solutes",
-                "notes": "Verified against the open Bhowmick et al. review; this keeps compatible-solute accumulation as a broad osmotic-upshift response."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "mechanosensitive_channels",
-            "predicate": "mitigates",
-            "object": "hypoosmotic_shock",
-            "description": "Mechanosensitive channels mitigate turgor stress during sudden hypoosmotic shocks at the low-salinity end of the range.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsml/uqad020",
-                "snippet": "emergency reaction essential for preventing turgor increase",
-                "notes": "Verified against the open Bhowmick et al. review; the edge is reversed from ungrounded shock-opens-channel wording to a grounded mitigation predicate."
-              }
-            ],
-            "predicate_id": "METPO:2007407"
-          },
-          {
-            "subject": "c_di_amp",
-            "predicate": "inhibits",
-            "object": "opu_solute_importers",
-            "description": "c-di-AMP binds and inhibits OpuA/OpuC compatible-solute importers.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mmbr.00181-23",
-                "snippet": "Cyclic di-AMP binds to the CBS domains of compatible solute importers",
-                "notes": "Verified against public Foster et al. text; OpuA/OpuC are retained as representative CBS-domain osmolyte importers."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "choline_uptake",
-            "predicate": "enables",
-            "object": "glycine_betaine_synthesis",
-            "description": "Choline uptake enables synthesis of glycine betaine, a key compatible solute.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1126/sciadv.ado6229",
-                "snippet": "uptake of external choline for synthesizing the osmoprotective glycine betaine",
-                "notes": "Verified against public Yang et al. abstract text; choline uptake is retained as the substrate-supply step for glycine-betaine biosynthesis."
-              }
-            ],
-            "predicate_id": "RO:0002327"
           }
         ]
       }
@@ -29443,14 +28482,21 @@
         "action": "ADVERSARIAL_REVIEW_REPAIR",
         "changes": "Addressed PR #664 adversarial review: replaced the unsupported compatible-solute bridge snippet with exact Bhowmick et al. wording that normalizes the K+ superscript and names both cation and compatible-solute accumulation after an external osmotic upshift.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:31Z",
+        "curator": "codex",
+        "action": "VERIFY_NACL_GROWTH_INTERVAL_FOR_SY6",
+        "changes": "Anchor the range to measured growth at 0 to 0.5% NaCl and distinguish those concentrations from a width expressed in percentage points.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000470",
     "label": "NaCl range mid1",
-    "definition": "A NaCl range phenotype in which the growth-supporting NaCl range spans approximately 1\u20133% (w/v), characteristic of slight-halophilic or halotolerant organisms.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl range phenotype in which growth occurs at NaCl concentrations between approximately 1 and 3% (w/v).",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -29476,9 +28522,19 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "slight halophile",
-        "notes": "Osmoadaptation review supports the 1\u20133% NaCl growth range as the slight-halophile/halotolerant category."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 lists these cutoffs in the NaCl_range row. METPO supplies the boundaries used for this record."
+      },
+      {
+        "reference": "DOI:10.1099/ijsem.0.007037",
+        "snippet": "Strains XeTr1T and StTr2",
+        "notes": "The authors describe two isolates together and identify XeTr1 as the type strain."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Extent of the salinity range in which a strain can grow",
+        "notes": "The later BactoTraits release distinguishes growth intervals from optima. It uses a boundary at 4% where the earlier classification uses 3%."
       }
     ],
     "canonical_examples": [
@@ -29486,169 +28542,88 @@
         "taxon_id": "NCBITaxon:2995321",
         "taxon_label": "Spongorhabdus nitratireducens",
         "reference": "DOI:10.1099/ijsem.0.007037",
-        "note": "Spongorhabdus nitratireducens strains XeTr1T and StTr2 grew across the complete reported 1-3% (w/v) NaCl interval, matching this bin without extrapolation."
+        "note": "Spongorhabdus nitratireducens XeTr1 and StTr2 grew from 1.0 to 3.0% (w/v) NaCl. XeTr1 is the type strain."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_range_mid1_slight_halophile",
-        "title": "NaCl-range-mid1 slight-halophile range",
+        "graph_id": "nacl_growth_interval_in_two_spongorhabdus_isolates",
+        "title": "Growth of two Spongorhabdus isolates from 1 to 3% NaCl",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking modest osmoadaptive tolerance to a 1\u20133% (w/v) NaCl growth range.",
+        "scope_notes": "The adjacent METPO classes share boundary values. The full interval from 1 to 3% fits this class. The observation does not identify an optimum at 2% or a specific salt requirement for other isolates.",
+        "description": "XeTr1 and StTr2 grew over the interval from 1 to 3% (w/v) NaCl. The endpoints identify the concentration class. Their difference gives a width of 2 percentage points.",
         "nodes": [
           {
-            "node_id": "nacl_range_mid1_trait",
+            "node_id": "nacl_range_mid1",
             "label": "NaCl range mid1",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000470",
-            "description": "NaCl growth-supporting range approximately 1\u20133% w/v."
+            "description": "A NaCl range phenotype in which growth occurs at NaCl concentrations between approximately 1 and 3% (w/v).",
+            "grounding": "METPO:1000470"
+          },
+          {
+            "node_id": "nacl_delta",
+            "label": "NaCl delta",
+            "node_type": "TRAIT",
+            "description": "The difference between the highest and lowest NaCl concentrations permitting growth, expressed in percentage points.",
+            "grounding": "METPO:1000335"
           },
           {
             "node_id": "nacl_range",
             "label": "NaCl range",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000334",
-            "description": "Span of NaCl concentrations supporting growth."
+            "description": "The observed interval of NaCl concentrations that permit growth of the study organism.",
+            "grounding": "METPO:1000334"
           },
           {
-            "node_id": "modest_osmoadaptive_tolerance",
-            "label": "modest osmoadaptive tolerance",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Osmoadaptive capacity supporting growth across seawater-range NaCl."
-          },
-          {
-            "node_id": "slight_halophile",
-            "label": "slight halophile",
-            "node_type": "TRAIT",
-            "description": "Organisms that grow best in media with 1-3% NaCl."
-          },
-          {
-            "node_id": "moderate_halophile",
-            "label": "moderate halophile",
-            "node_type": "TRAIT",
-            "description": "Organisms growing optimally in 3-15% NaCl (0.5-2.5 M salt)."
-          },
-          {
-            "node_id": "optimal_growth_0_5_to_2_5_M_salt",
-            "label": "optimal growth between 0.5 and 2.5 M salt",
-            "node_type": "QUALITY",
-            "description": "Salt optimum defining moderate halophiles."
-          },
-          {
-            "node_id": "potassium_accumulation",
-            "label": "K+ accumulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Intracellular accumulation of potassium ions for osmotic balancing."
-          },
-          {
-            "node_id": "osmotic_balance",
-            "label": "osmotic balance / salt adaptation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Maintenance of cellular osmotic homeostasis under salt stress."
-          },
-          {
-            "node_id": "compatible_solute_strategy",
-            "label": "compatible solute strategy",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Osmoadaptation via ion exclusion and production of compatible solutes such as glycine betaine."
-          },
-          {
-            "node_id": "halotolerant_and_moderate_halophiles",
-            "label": "halotolerant and moderate halophiles",
-            "node_type": "TRAIT",
-            "description": "Organisms tolerating or requiring moderate salinity."
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
+            "node_type": "CHEMICAL",
+            "description": "The salt identified in the reported growth comparison.",
+            "grounding": "CHEBI:26710"
           }
         ],
         "edges": [
           {
-            "subject": "modest_osmoadaptive_tolerance",
-            "predicate": "confers",
-            "object": "nacl_range_mid1_trait",
-            "description": "Modest osmoadaptive tolerance yields a 1\u20133% NaCl growth range.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "nacl_range",
+            "description": "Growth of the two isolates was observed from 1.0 to 3.0% (w/v) NaCl.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "slight halophile",
-                "notes": "Supports the 1\u20133% range as the slight-halophile outcome."
+                "reference": "DOI:10.1099/ijsem.0.007037",
+                "snippet": "1.0-3.0% (w/v) NaCl",
+                "notes": "The concentrations refer to sodium chloride by mass per volume."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nacl_range_mid1_trait",
-            "predicate": "is a",
-            "object": "nacl_range",
-            "description": "NaCl range mid1 is a quantitative bin of the NaCl-range phenotype.",
+            "subject": "nacl_range",
+            "predicate": "defines",
+            "object": "nacl_delta",
+            "description": "The difference between 3 and 1% is 2 percentage points. The authors give no preferred NaCl concentration in this statement.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports the 1\u20133% range as a value within the NaCl-range distribution."
+                "reference": "DOI:10.1099/ijsem.0.007037",
+                "snippet": "pH 6.0-9.0 and 1.0-3.0% (w/v) NaCl",
+                "notes": "The growth description gives separate intervals for pH and NaCl. Only the last pair of numbers enters the calculation."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "nacl_range_mid1",
+            "predicate": "is a",
+            "object": "nacl_range",
+            "description": "The measured endpoints coincide with the inclusive bounds of the 1 to 3% class in METPO.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "Range of NaCl concentrations where a strain can grow",
+                "notes": "Table 1 gives the growth interval its own row. The difference between endpoints is a separate variable."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "nacl_range_mid1_trait",
-            "predicate": "corresponds to",
-            "object": "slight_halophile",
-            "description": "The 1-3% w/v NaCl range corresponds to the slight-halophile phenotype.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/978-3-540-74231-9",
-                "notes": "slight halophiles grow best in media with 1 to 3% NaCl"
-              }
-            ]
-          },
-          {
-            "subject": "slight_halophile",
-            "predicate": "distinct from",
-            "object": "moderate_halophile",
-            "description": "Slight halophiles are distinct from moderate halophiles, which grow optimally at higher NaCl.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/978-3-540-74231-9",
-                "notes": "moderate halophiles grow optimally in media with 3 to 15% NaCl"
-              }
-            ]
-          },
-          {
-            "subject": "moderate_halophile",
-            "predicate": "defined as",
-            "object": "optimal_growth_0_5_to_2_5_M_salt",
-            "description": "Moderate halophiles are defined as organisms growing optimally between 0.5 and 2.5 M salt.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/MMBR.62.2.504-544.1998",
-                "notes": "moderate halophiles as organisms growing optimally between 0.5 and 2.5 M salt"
-              }
-            ]
-          },
-          {
-            "subject": "potassium_accumulation",
-            "predicate": "contributes to",
-            "object": "osmotic_balance",
-            "description": "K+ accumulation contributes to osmotic balance and salt adaptation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/AEM.00145-24",
-                "notes": "simultaneously accumulating compatible solutes and K+; general osmoadaptation edge"
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "compatible_solute_strategy",
-            "predicate": "characterizes",
-            "object": "halotolerant_and_moderate_halophiles",
-            "description": "The compatible-solute strategy characterizes halotolerant and moderate halophiles.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/FEMSRE/FUY026",
-                "notes": "halotolerant and moderate halophiles rely on excluding ions and producing compatible solutes such as glycine betaine"
-              }
-            ]
           }
         ]
       }
@@ -29709,14 +28684,21 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Spongorhabdus nitratireducens (NCBITaxon:2995321; DOI:10.1099/ijsem.0.007037). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:31Z",
+        "curator": "codex",
+        "action": "VERIFY_NACL_RANGE_FOR_TWO_SPONGORHABDUS_ISOLATES",
+        "changes": "Use the interval reported for both sponge isolates. Check both endpoints against the inclusive METPO bounds and separate the width from an optimum.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000471",
     "label": "NaCl range mid2",
-    "definition": "A NaCl range phenotype in which the growth-supporting NaCl range spans approximately 3\u20138% (w/v), characteristic of moderate-halophile organisms.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition": "A NaCl range phenotype in which growth occurs at NaCl concentrations between approximately 3 and 8% (w/v).",
+    "definition_source": "DOI:10.1016/j.ecolind.2021.108047",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -29742,9 +28724,19 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "moderate halophile",
-        "notes": "Osmoadaptation review supports the 3\u20138% NaCl growth range as the moderate-halophile category."
+        "reference": "DOI:10.1016/j.ecolind.2021.108047",
+        "snippet": "4 categories (<1, \u22651-3, \u22653-8, \u22658)",
+        "notes": "Table 1 lists these cutoffs in the NaCl_range row. METPO supplies the boundaries used for this record."
+      },
+      {
+        "reference": "DOI:10.1099/ijs.0.043257-0",
+        "snippet": "narrower for strain VI.14",
+        "notes": "The authors report distinct growth intervals for the two strains. This example uses the values for VI.14."
+      },
+      {
+        "reference": "DOI:10.1038/s41597-026-06652-2",
+        "snippet": "Extent of the salinity range in which a strain can grow",
+        "notes": "The later BactoTraits release distinguishes growth intervals from optima. It uses a boundary at 4% where the earlier classification uses 3%."
       }
     ],
     "canonical_examples": [
@@ -29752,205 +28744,88 @@
         "taxon_id": "NCBITaxon:1182451",
         "taxon_label": "Aureivirga marina",
         "reference": "DOI:10.1099/ijs.0.043257-0",
-        "note": "Aureivirga marina strain VI.14 grew at 3-5% (w/v) NaCl; the complete reported interval lies within the approximately 3-8% bin."
+        "note": "Aureivirga marina VI.14 grew with 30 to 50 grams of NaCl per litre, equivalent to 3 to 5% (w/v). The lower limit differs from that of the type strain VIII.04."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "nacl_range_mid2_moderate_halophile",
-        "title": "NaCl-range-mid2 moderate-halophile range",
+        "graph_id": "nacl_growth_interval_of_aureivirga_marina_vi14",
+        "title": "Growth of Aureivirga marina VI.14 at 3 to 5% NaCl",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking robust osmoadaptive tolerance to a 3\u20138% (w/v) NaCl growth range.",
+        "scope_notes": "The interval describes VI.14. The type strain VIII.04 grew at a lower NaCl concentration. Combining these observations across strains would change the reported lower endpoint.",
+        "description": "VI.14 grew over a NaCl interval from 30 to 50 grams per litre, equivalent to 3 to 5% (w/v). The interval spans 2 percentage points. The same study distinguishes sodium chloride from the mixture of sea salts.",
         "nodes": [
           {
-            "node_id": "nacl_range_mid2_trait",
+            "node_id": "nacl_range_mid2",
             "label": "NaCl range mid2",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000471",
-            "description": "NaCl growth-supporting range approximately 3\u20138% w/v."
+            "description": "A NaCl range phenotype in which growth occurs at NaCl concentrations between approximately 3 and 8% (w/v).",
+            "grounding": "METPO:1000471"
+          },
+          {
+            "node_id": "nacl_delta",
+            "label": "NaCl delta",
+            "node_type": "TRAIT",
+            "description": "The difference between the highest and lowest NaCl concentrations permitting growth, expressed in percentage points.",
+            "grounding": "METPO:1000335"
           },
           {
             "node_id": "nacl_range",
             "label": "NaCl range",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000334",
-            "description": "Span of NaCl concentrations supporting growth."
+            "description": "The observed interval of NaCl concentrations that permit growth of the study organism.",
+            "grounding": "METPO:1000334"
           },
           {
-            "node_id": "robust_osmoadaptive_tolerance",
-            "label": "robust osmoadaptive tolerance",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Strong compatible-solute and ion-balance capacity sustaining growth at saline-lake / salt-marsh NaCl levels."
-          },
-          {
-            "node_id": "ectABC_enzyme_module",
-            "label": "EctABC ectoine-biosynthesis enzyme module",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "EctA, EctB, and EctC enzymes catalyzing the ectoine biosynthesis pathway.",
-            "gene_symbols": [
-              "ectA",
-              "ectB",
-              "ectC"
-            ],
-            "operon": "ectABC"
-          },
-          {
-            "node_id": "ectoine",
-            "label": "ectoine",
+            "node_id": "sodium_chloride",
+            "label": "sodium chloride",
             "node_type": "CHEMICAL",
-            "description": "Compatible solute / osmoprotectant accumulated under salt stress.",
-            "grounding": "CHEBI:27592"
-          },
-          {
-            "node_id": "na_k_ion_uptake",
-            "label": "Na+ and K+ ion uptake",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Rapid uptake of sodium and potassium ions following NaCl upshift."
-          },
-          {
-            "node_id": "osmotic_pressure_balance",
-            "label": "osmotic pressure balance",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Balancing of intracellular osmotic pressure after a NaCl upshift."
-          },
-          {
-            "node_id": "glutamate_glutamine_pools",
-            "label": "intracellular glutamate/glutamine pools",
-            "node_type": "CHEMICAL",
-            "description": "Elevated glutamate and glutamine amino-acid pools providing early osmotic buffering."
-          },
-          {
-            "node_id": "betAB_pathway",
-            "label": "BetA/BetB pathway",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "Choline dehydrogenase (BetA) and betaine aldehyde dehydrogenase (BetB) converting choline to glycine betaine."
-          },
-          {
-            "node_id": "glycine_betaine",
-            "label": "glycine betaine",
-            "node_type": "CHEMICAL",
-            "description": "Compatible solute synthesized from choline; osmoprotectant.",
-            "grounding": "CHEBI:17750"
+            "description": "The salt identified in the reported growth comparison.",
+            "grounding": "CHEBI:26710"
           }
         ],
         "edges": [
           {
-            "subject": "robust_osmoadaptive_tolerance",
-            "predicate": "confers",
-            "object": "nacl_range_mid2_trait",
-            "description": "Robust osmoadaptive tolerance yields a 3\u20138% NaCl growth range.",
+            "subject": "sodium_chloride",
+            "predicate": "associated with",
+            "object": "nacl_range",
+            "description": "VI.14 grew at 30 to 50 grams of NaCl per litre. Dividing by ten gives 3 to 5 grams per 100 millilitres.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "moderate halophile",
-                "notes": "Supports the 3\u20138% range as the moderate-halophile outcome."
+                "reference": "DOI:10.1099/ijs.0.043257-0",
+                "snippet": "30-50 g NaCl l(-1) and 30-70 g sea salts",
+                "notes": "The authors report a separate result for a mixture of sea salts. The first interval is specific to NaCl."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "nacl_range_mid2_trait",
-            "predicate": "is a",
-            "object": "nacl_range",
-            "description": "NaCl range mid2 is a quantitative bin of the NaCl-range phenotype.",
+            "subject": "nacl_range",
+            "predicate": "defines",
+            "object": "nacl_delta",
+            "description": "The difference of 20 grams per litre gives a width of 2 percentage points on the mass per volume scale.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "salinity range",
-                "notes": "Supports the 3\u20138% range as a value within the NaCl-range distribution."
+                "reference": "DOI:10.1099/ijs.0.043257-0",
+                "snippet": "in the presence of 30-50 g NaCl l(-1)",
+                "notes": "Both endpoints refer to strain VI.14. The width is calculated from those values."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "nacl_range_mid2",
+            "predicate": "is a",
+            "object": "nacl_range",
+            "description": "The lower endpoint is the inclusive 3% boundary. The upper endpoint of 5% lies inside the 3 to 8% class.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.ecolind.2021.108047",
+                "snippet": "Range of NaCl concentrations where a strain can grow",
+                "notes": "Table 1 gives the growth interval its own row. The difference between endpoints is a separate variable."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "ectABC_enzyme_module",
-            "predicate": "catalyzes biosynthesis of",
-            "object": "ectoine",
-            "description": "The EctABC enzyme module catalyzes the conserved ectoine biosynthesis pathway.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2023.1192059",
-                "notes": "Ectoine biosynthesis relies on the EctA, EctB, and EctC proteins; their operon organization is recorded as node metadata."
-              }
-            ]
-          },
-          {
-            "subject": "ectoine",
-            "predicate": "positively contributes to",
-            "object": "nacl_range_mid2_trait",
-            "description": "Ectoine accumulation supports sustained growth/tolerance at 6-8% NaCl.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s12934-024-02358-5",
-                "notes": "Within tolerable range (1-8% NaCl shock) ectoine rapidly becomes the dominant osmoprotectant."
-              }
-            ]
-          },
-          {
-            "subject": "na_k_ion_uptake",
-            "predicate": "rapidly balances",
-            "object": "osmotic_pressure_balance",
-            "description": "Uptake of Na+ and K+ ions rapidly balances osmotic pressure after NaCl upshift.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s12934-024-02358-5",
-                "notes": "Cells urgently balanced surging osmotic pressure by uptaking sodium and potassium ions."
-              }
-            ]
-          },
-          {
-            "subject": "osmotic_pressure_balance",
-            "predicate": "contributes to",
-            "object": "robust_osmoadaptive_tolerance",
-            "description": "Balancing osmotic pressure underpins robust osmoadaptive tolerance.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s12934-024-02358-5",
-                "notes": "Rapid ion-flux osmotic balancing is part of the osmoadaptive response sustaining growth."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "glutamate_glutamine_pools",
-            "predicate": "provides early osmotic buffering for",
-            "object": "robust_osmoadaptive_tolerance",
-            "description": "Increased glutamate/glutamine pools provide early osmotic buffering during NaCl shock.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s12934-024-02358-5",
-                "notes": "Augmenting intracellular amino acid pools, particularly glutamate and glutamine, buffers early osmotic stress."
-              }
-            ]
-          },
-          {
-            "subject": "betAB_pathway",
-            "predicate": "enables biosynthesis of",
-            "object": "glycine_betaine",
-            "description": "BetA and BetB convert choline to glycine betaine, a compatible solute.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2023.1192059",
-                "notes": "Choline to glycine betaine via BetA and BetB; conserved across moderate halophiles."
-              }
-            ]
-          },
-          {
-            "subject": "glycine_betaine",
-            "predicate": "positively contributes to",
-            "object": "robust_osmoadaptive_tolerance",
-            "description": "Glycine betaine acts as a compatible solute supporting osmoadaptive tolerance.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fmicb.2023.1192059",
-                "notes": "Glycine betaine biosynthesis/uptake supports compatible-solute-based osmoadaptation."
-              }
-            ]
           }
         ]
       }
@@ -30017,6 +28892,13 @@
         "curator": "codex",
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Aureivirga marina (NCBITaxon:1182451; DOI:10.1099/ijs.0.043257-0). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T06:54:31Z",
+        "curator": "codex",
+        "action": "VERIFY_NACL_RANGE_FOR_AUREIVIRGA_MARINA_VI14",
+        "changes": "Convert both NaCl endpoints to percent mass per volume. Keep the strain-specific interval distinct from the separate sea salt measurement and the results for VIII.04.",
         "llm_assisted": true
       }
     ]

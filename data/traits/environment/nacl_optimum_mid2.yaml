@@ -1,8 +1,8 @@
 identifier: METPO:1000467
 label: NaCl optimum mid2
-definition: A NaCl optimum phenotype with the best-growth NaCl concentration approximately
-  between 3 and 8% (w/v), corresponding to moderate-halophile or halotolerant physiology.
-definition_source: DOI:10.1093/femsre/fuy009
+definition: A NaCl optimum phenotype in which the best growth occurs at NaCl concentrations
+  between approximately 3 and 8% (w/v).
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -19,168 +19,88 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: moderate halophile
-  notes: Osmoadaptation review supports the 3–8% NaCl optimum range as the moderate-halophile
-    category.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 4 categories (<1, ≥1-3, ≥3-8, ≥8)
+  notes: Table 1 lists these cutoffs in the NaCl_opt row. METPO supplies the boundaries
+    used for this record.
+- reference: DOI:10.1099/ijs.0.023820-0
+  snippet: name Bacillus graminis
+  notes: The original species description uses the earlier name for the type strain.
+    NCBI Taxonomy places it in Lederbergia.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Salinity for optimal strain growth
+  notes: The later BactoTraits release distinguishes growth intervals from optima.
+    It uses a boundary at 4% where the earlier classification uses 3%.
 canonical_examples:
 - taxon_id: NCBITaxon:735518
   taxon_label: Lederbergia graminis
   reference: DOI:10.1099/ijs.0.023820-0
-  note: The type strain, published as Bacillus graminis YC6957T and now NCBI-labelled
-    Lederbergia graminis, grew optimally at 4-5% (w/v) NaCl, wholly inside the 3-8%
-    bin.
+  note: Strain YC6957, described as Bacillus graminis and now classified as Lederbergia
+    graminis, grew over 0 to 8% (w/v) NaCl. Its optimum was 4 to 5%.
 causal_graphs:
-- graph_id: nacl_optimum_mid2_moderate_halophile
-  title: NaCl-optimum-mid2 moderate-halophile setpoint
+- graph_id: optimal_nacl_interval_in_lederbergia_graminis_yc6957
+  title: Best growth of Lederbergia graminis YC6957 between 4 and 5% NaCl
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking pronounced compatible-solute accumulation
-    at elevated NaCl to a 3–8% (w/v) NaCl-optimum (moderate halophile).
+  scope_notes: Both endpoints of the optimum are retained. The species description
+    does not identify the molecular basis of the response or establish an identical
+    optimum for other strains.
+  description: Strain YC6957 grew from 0 to 8% (w/v) NaCl. The narrower interval of
+    4 to 5% describes its best growth. The species was originally named Bacillus graminis.
   nodes:
-  - node_id: nacl_optimum_mid2_trait
+  - node_id: nacl_optimum_mid2
     label: NaCl optimum mid2
     node_type: TRAIT
+    description: A NaCl optimum phenotype in which the best growth occurs at NaCl
+      concentrations between approximately 3 and 8% (w/v).
     grounding: METPO:1000467
-    description: NaCl optimum approximately 3–8% w/v.
   - node_id: nacl_optimum
     label: NaCl optimum
     node_type: TRAIT
+    description: The concentration or interval that the study identifies as best for
+      growth.
     grounding: METPO:1000333
-    description: NaCl concentration supporting maximal growth.
-  - node_id: elevated_nacl
-    label: elevated NaCl
-    node_type: ENVIRONMENTAL_FACTOR
-    description: External NaCl ~3–8% w/v, typical of saline lakes and salt marshes.
-  - node_id: pronounced_compatible_solutes
-    label: pronounced compatible-solute accumulation
-    node_type: BIOLOGICAL_PROCESS
-    description: Substantial accumulation of organic osmolytes (ectoine, glycine betaine)
-      under moderately hypersaline conditions.
-  - node_id: ectoine_biosynthesis_module
-    label: ectoine biosynthesis module (ectABC)
-    node_type: PATHWAY
-    description: Canonical ectABC (ectA/ectB/ectC) pathway producing the compatible
-      solute ectoine.
-  - node_id: ectoine
-    label: ectoine
+  - node_id: nacl_range
+    label: NaCl range
+    node_type: TRAIT
+    description: The observed interval of NaCl concentrations that permit growth of
+      the study organism.
+    grounding: METPO:1000334
+  - node_id: sodium_chloride
+    label: sodium chloride
     node_type: CHEMICAL
-    description: Major organic compatible solute (CHEBI:22563) accumulated during
-      osmoadaptation.
-    grounding: CHEBI:27592
-  - node_id: compatible_solute_strategy
-    label: compatible-solute strategy
-    node_type: BIOLOGICAL_PROCESS
-    description: Osmoadaptation strategy buffering osmotic stress via accumulation
-      of small organic osmolytes.
-  - node_id: glycine_betaine
-    label: glycine betaine
-    node_type: CHEMICAL
-    description: Organic compatible solute (CHEBI:17750) used in compatible-solute
-      osmoadaptation.
-    grounding: CHEBI:17750
-  - node_id: l_proline
-    label: L-proline
-    node_type: CHEMICAL
-    description: Organic compatible solute (CHEBI:26271) used in compatible-solute
-      osmoadaptation.
+    description: The salt identified in the reported growth comparison.
+    grounding: CHEBI:26710
   edges:
-  - subject: elevated_nacl
-    predicate: regulates
-    object: pronounced_compatible_solutes
-    description: Elevated NaCl drives substantial compatible-solute accumulation.
+  - subject: sodium_chloride
+    predicate: associated with
+    object: nacl_range
+    description: The growth interval for YC6957 extended from 0 to 8% (w/v) NaCl.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: synthesize organic osmotic solutes
-      notes: Supports compatible-solute accumulation as the osmoadaptive response
-        at elevated NaCl.
-    predicate_id: RO:0002211
-  - subject: pronounced_compatible_solutes
-    predicate: confers
-    object: nacl_optimum_mid2_trait
-    description: Pronounced compatible-solute accumulation yields a 3–8% NaCl-optimum
-      setpoint.
+    - reference: DOI:10.1099/ijs.0.023820-0
+      snippet: in the presence of 0-8 % (w/v) NaCl
+      notes: The strain grew over a much wider interval than the one reported for
+        optimal growth.
+    predicate_id: biolink:associated_with
+  - subject: nacl_range
+    predicate: associated with
+    object: nacl_optimum
+    description: The authors give an optimum interval of 4 to 5% NaCl for YC6957.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: moderate halophile
-      notes: Supports the 3–8% optimum as the moderate-halophile outcome.
-    predicate_id: METPO:2007700
-  - subject: nacl_optimum_mid2_trait
+    - reference: DOI:10.1099/ijs.0.023820-0
+      snippet: with optimum growth at 4-5 % (w/v) NaCl
+      notes: Both values belong to the reported optimum. The authors do not select
+        one preferred point between them.
+    predicate_id: biolink:associated_with
+  - subject: nacl_optimum_mid2
     predicate: is a
     object: nacl_optimum
-    description: NaCl optimum mid2 is a quantitative bin of the NaCl-optimum phenotype.
+    description: The whole optimum from 4 to 5% lies within the 3 to 8% class.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: optimal NaCl
-      notes: Supports the 3–8% optimum as a value within the NaCl-optimum distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: NaCl concentration for optimal strain growth
+      notes: Table 1 gives the optimum its own row. The endpoints of the growth interval
+        need not be optimal.
     predicate_id: rdfs:subClassOf
-  - subject: elevated_nacl
-    predicate: induces
-    object: ectoine_biosynthesis_module
-    description: Elevated salinity (>3% NaCl) triggers the canonical ectoine biosynthesis
-      pathway.
-    evidence:
-    - reference: DOI:10.1128/aem.01905-23
-      notes: Exposure to salt concentrations higher than 3% NaCl triggers biosynthesis
-        and intracellular accumulation of ectoine as a major compatible solute (Zou
-        et al. 2024).
-  - subject: elevated_nacl
-    predicate: upregulates
-    object: ectoine_biosynthesis_module
-    description: Salt stress at ~6% w/v NaCl (within the 3-8% window) upregulates
-      the ectoine biosynthesis module.
-    evidence:
-    - reference: DOI:10.1186/s12934-024-02515-w
-      notes: Transcriptomics showed the ectoine biosynthesis module is upregulated
-        under salt stress, with 60 g/L NaCl (~6% w/v, inside 3-8% window) optimal
-        for growth (Chen et al. 2024).
-  - subject: ectoine_biosynthesis_module
-    predicate: has output
-    object: ectoine
-    description: The ectABC pathway synthesizes the compatible solute ectoine.
-    evidence:
-    - reference: DOI:10.1128/aem.01905-23
-      notes: Biosynthesis and intracellular accumulation of ectoine as a major compatible
-        solute via the ectoine pathway (Zou et al. 2024).
-    predicate_id: RO:0002234
-  - subject: pronounced_compatible_solutes
-    predicate: is a
-    object: compatible_solute_strategy
-    description: Pronounced organic-osmolyte accumulation is an instance of the compatible-solute
-      osmoadaptation strategy.
-    evidence:
-    - reference: DOI:10.3390/biotech14020049
-      notes: The compatible-solute strategy accumulates small organic osmolytes including
-        glycine, betaine, and ectoine (Neagu & Stancu 2025).
-    predicate_id: rdfs:subClassOf
-  - subject: compatible_solute_strategy
-    predicate: uses
-    object: ectoine
-    description: Compatible-solute osmoadaptation employs ectoine as an organic osmolyte.
-    evidence:
-    - reference: DOI:10.1186/s12934-025-02757-2
-      notes: Many species naturally produce the osmolyte ectoine (plus hydroxyectoine,
-        betaine, glycine, proline) (Coimbra et al. 2025).
-  - subject: compatible_solute_strategy
-    predicate: uses
-    object: glycine_betaine
-    description: Compatible-solute osmoadaptation employs glycine betaine as an organic
-      osmolyte.
-    evidence:
-    - reference: DOI:10.3390/biotech14020049
-      notes: Identified compatible solutes include glycine, betaine, and ectoine (Neagu
-        & Stancu 2025).
-  - subject: compatible_solute_strategy
-    predicate: uses
-    object: l_proline
-    description: Compatible-solute osmoadaptation employs L-proline as an organic
-      osmolyte.
-    evidence:
-    - reference: DOI:10.1186/s12934-025-02757-2
-      notes: Many species naturally produce the osmolyte ectoine plus hydroxyectoine,
-        betaine, glycine, proline (Coimbra et al. 2025).
 curation_history:
 - timestamp: '2026-05-05T01:35:46.834715+00:00'
   curator: seed_from_metpo
@@ -257,4 +177,10 @@ curation_history:
     canonical example(s): Lederbergia graminis (NCBITaxon:735518; DOI:10.1099/ijs.0.023820-0).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T06:54:30Z'
+  curator: codex
+  action: VERIFY_OPTIMAL_NACL_INTERVAL_IN_YC6957
+  changes: Retain the 4 to 5% optimum for YC6957 under its current name. Distinguish
+    the broader growth interval of 0 to 8% from the optimum.
   llm_assisted: true

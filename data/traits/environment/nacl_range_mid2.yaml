@@ -1,8 +1,8 @@
 identifier: METPO:1000471
 label: NaCl range mid2
-definition: A NaCl range phenotype in which the growth-supporting NaCl range spans
-  approximately 3–8% (w/v), characteristic of moderate-halophile organisms.
-definition_source: DOI:10.1093/femsre/fuy009
+definition: A NaCl range phenotype in which growth occurs at NaCl concentrations between
+  approximately 3 and 8% (w/v).
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -19,168 +19,92 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1093/femsre/fuy009
-  snippet: moderate halophile
-  notes: Osmoadaptation review supports the 3–8% NaCl growth range as the moderate-halophile
-    category.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 4 categories (<1, ≥1-3, ≥3-8, ≥8)
+  notes: Table 1 lists these cutoffs in the NaCl_range row. METPO supplies the boundaries
+    used for this record.
+- reference: DOI:10.1099/ijs.0.043257-0
+  snippet: narrower for strain VI.14
+  notes: The authors report distinct growth intervals for the two strains. This example
+    uses the values for VI.14.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of the salinity range in which a strain can grow
+  notes: The later BactoTraits release distinguishes growth intervals from optima.
+    It uses a boundary at 4% where the earlier classification uses 3%.
 canonical_examples:
 - taxon_id: NCBITaxon:1182451
   taxon_label: Aureivirga marina
   reference: DOI:10.1099/ijs.0.043257-0
-  note: Aureivirga marina strain VI.14 grew at 3-5% (w/v) NaCl; the complete reported
-    interval lies within the approximately 3-8% bin.
+  note: Aureivirga marina VI.14 grew with 30 to 50 grams of NaCl per litre, equivalent
+    to 3 to 5% (w/v). The lower limit differs from that of the type strain VIII.04.
 causal_graphs:
-- graph_id: nacl_range_mid2_moderate_halophile
-  title: NaCl-range-mid2 moderate-halophile range
+- graph_id: nacl_growth_interval_of_aureivirga_marina_vi14
+  title: Growth of Aureivirga marina VI.14 at 3 to 5% NaCl
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking robust osmoadaptive tolerance to a 3–8% (w/v)
-    NaCl growth range.
+  scope_notes: The interval describes VI.14. The type strain VIII.04 grew at a lower
+    NaCl concentration. Combining these observations across strains would change the
+    reported lower endpoint.
+  description: VI.14 grew over a NaCl interval from 30 to 50 grams per litre, equivalent
+    to 3 to 5% (w/v). The interval spans 2 percentage points. The same study distinguishes
+    sodium chloride from the mixture of sea salts.
   nodes:
-  - node_id: nacl_range_mid2_trait
+  - node_id: nacl_range_mid2
     label: NaCl range mid2
     node_type: TRAIT
+    description: A NaCl range phenotype in which growth occurs at NaCl concentrations
+      between approximately 3 and 8% (w/v).
     grounding: METPO:1000471
-    description: NaCl growth-supporting range approximately 3–8% w/v.
+  - node_id: nacl_delta
+    label: NaCl delta
+    node_type: TRAIT
+    description: The difference between the highest and lowest NaCl concentrations
+      permitting growth, expressed in percentage points.
+    grounding: METPO:1000335
   - node_id: nacl_range
     label: NaCl range
     node_type: TRAIT
+    description: The observed interval of NaCl concentrations that permit growth of
+      the study organism.
     grounding: METPO:1000334
-    description: Span of NaCl concentrations supporting growth.
-  - node_id: robust_osmoadaptive_tolerance
-    label: robust osmoadaptive tolerance
-    node_type: BIOLOGICAL_PROCESS
-    description: Strong compatible-solute and ion-balance capacity sustaining growth
-      at saline-lake / salt-marsh NaCl levels.
-  - node_id: ectABC_enzyme_module
-    label: EctABC ectoine-biosynthesis enzyme module
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: EctA, EctB, and EctC enzymes catalyzing the ectoine biosynthesis
-      pathway.
-    gene_symbols:
-    - ectA
-    - ectB
-    - ectC
-    operon: ectABC
-  - node_id: ectoine
-    label: ectoine
+  - node_id: sodium_chloride
+    label: sodium chloride
     node_type: CHEMICAL
-    description: Compatible solute / osmoprotectant accumulated under salt stress.
-    grounding: CHEBI:27592
-  - node_id: na_k_ion_uptake
-    label: Na+ and K+ ion uptake
-    node_type: BIOLOGICAL_PROCESS
-    description: Rapid uptake of sodium and potassium ions following NaCl upshift.
-  - node_id: osmotic_pressure_balance
-    label: osmotic pressure balance
-    node_type: BIOLOGICAL_PROCESS
-    description: Balancing of intracellular osmotic pressure after a NaCl upshift.
-  - node_id: glutamate_glutamine_pools
-    label: intracellular glutamate/glutamine pools
-    node_type: CHEMICAL
-    description: Elevated glutamate and glutamine amino-acid pools providing early
-      osmotic buffering.
-  - node_id: betAB_pathway
-    label: BetA/BetB pathway
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Choline dehydrogenase (BetA) and betaine aldehyde dehydrogenase (BetB)
-      converting choline to glycine betaine.
-  - node_id: glycine_betaine
-    label: glycine betaine
-    node_type: CHEMICAL
-    description: Compatible solute synthesized from choline; osmoprotectant.
-    grounding: CHEBI:17750
+    description: The salt identified in the reported growth comparison.
+    grounding: CHEBI:26710
   edges:
-  - subject: robust_osmoadaptive_tolerance
-    predicate: confers
-    object: nacl_range_mid2_trait
-    description: Robust osmoadaptive tolerance yields a 3–8% NaCl growth range.
+  - subject: sodium_chloride
+    predicate: associated with
+    object: nacl_range
+    description: VI.14 grew at 30 to 50 grams of NaCl per litre. Dividing by ten gives
+      3 to 5 grams per 100 millilitres.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: moderate halophile
-      notes: Supports the 3–8% range as the moderate-halophile outcome.
-    predicate_id: METPO:2007700
-  - subject: nacl_range_mid2_trait
+    - reference: DOI:10.1099/ijs.0.043257-0
+      snippet: 30-50 g NaCl l(-1) and 30-70 g sea salts
+      notes: The authors report a separate result for a mixture of sea salts. The
+        first interval is specific to NaCl.
+    predicate_id: biolink:associated_with
+  - subject: nacl_range
+    predicate: defines
+    object: nacl_delta
+    description: The difference of 20 grams per litre gives a width of 2 percentage
+      points on the mass per volume scale.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.043257-0
+      snippet: in the presence of 30-50 g NaCl l(-1)
+      notes: Both endpoints refer to strain VI.14. The width is calculated from those
+        values.
+    predicate_id: METPO:2007500
+  - subject: nacl_range_mid2
     predicate: is a
     object: nacl_range
-    description: NaCl range mid2 is a quantitative bin of the NaCl-range phenotype.
+    description: The lower endpoint is the inclusive 3% boundary. The upper endpoint
+      of 5% lies inside the 3 to 8% class.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salinity range
-      notes: Supports the 3–8% range as a value within the NaCl-range distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: Range of NaCl concentrations where a strain can grow
+      notes: Table 1 gives the growth interval its own row. The difference between
+        endpoints is a separate variable.
     predicate_id: rdfs:subClassOf
-  - subject: ectABC_enzyme_module
-    predicate: catalyzes biosynthesis of
-    object: ectoine
-    description: The EctABC enzyme module catalyzes the conserved ectoine biosynthesis
-      pathway.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2023.1192059
-      notes: Ectoine biosynthesis relies on the EctA, EctB, and EctC proteins; their
-        operon organization is recorded as node metadata.
-  - subject: ectoine
-    predicate: positively contributes to
-    object: nacl_range_mid2_trait
-    description: Ectoine accumulation supports sustained growth/tolerance at 6-8%
-      NaCl.
-    evidence:
-    - reference: DOI:10.1186/s12934-024-02358-5
-      notes: Within tolerable range (1-8% NaCl shock) ectoine rapidly becomes the
-        dominant osmoprotectant.
-  - subject: na_k_ion_uptake
-    predicate: rapidly balances
-    object: osmotic_pressure_balance
-    description: Uptake of Na+ and K+ ions rapidly balances osmotic pressure after
-      NaCl upshift.
-    evidence:
-    - reference: DOI:10.1186/s12934-024-02358-5
-      notes: Cells urgently balanced surging osmotic pressure by uptaking sodium and
-        potassium ions.
-  - subject: osmotic_pressure_balance
-    predicate: contributes to
-    object: robust_osmoadaptive_tolerance
-    description: Balancing osmotic pressure underpins robust osmoadaptive tolerance.
-    evidence:
-    - reference: DOI:10.1186/s12934-024-02358-5
-      notes: Rapid ion-flux osmotic balancing is part of the osmoadaptive response
-        sustaining growth.
-    predicate_id: RO:0002326
-  - subject: glutamate_glutamine_pools
-    predicate: provides early osmotic buffering for
-    object: robust_osmoadaptive_tolerance
-    description: Increased glutamate/glutamine pools provide early osmotic buffering
-      during NaCl shock.
-    evidence:
-    - reference: DOI:10.1186/s12934-024-02358-5
-      notes: Augmenting intracellular amino acid pools, particularly glutamate and
-        glutamine, buffers early osmotic stress.
-  - subject: betAB_pathway
-    predicate: enables biosynthesis of
-    object: glycine_betaine
-    description: BetA and BetB convert choline to glycine betaine, a compatible solute.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2023.1192059
-      notes: Choline to glycine betaine via BetA and BetB; conserved across moderate
-        halophiles.
-  - subject: glycine_betaine
-    predicate: positively contributes to
-    object: robust_osmoadaptive_tolerance
-    description: Glycine betaine acts as a compatible solute supporting osmoadaptive
-      tolerance.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2023.1192059
-      notes: Glycine betaine biosynthesis/uptake supports compatible-solute-based
-        osmoadaptation.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.836940+00:00'
   curator: seed_from_metpo
@@ -247,4 +171,10 @@ curation_history:
     canonical example(s): Aureivirga marina (NCBITaxon:1182451; DOI:10.1099/ijs.0.043257-0).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T06:54:31Z'
+  curator: codex
+  action: VERIFY_NACL_RANGE_FOR_AUREIVIRGA_MARINA_VI14
+  changes: Convert both NaCl endpoints to percent mass per volume. Keep the strain-specific
+    interval distinct from the separate sea salt measurement and the results for VIII.04.
   llm_assisted: true
