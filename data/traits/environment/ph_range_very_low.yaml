@@ -1,8 +1,8 @@
 identifier: METPO:1000459
 label: pH range very low
-definition: A pH range phenotype in which growth extends to external pH at or below
-  approximately 4, characteristic of extreme-acidophile physiology.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH range phenotype in which the observed interval of external pH values
+  supporting growth lies within approximately pH 0 to 4.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -28,147 +28,94 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: growing at pH 1.0-3.0
-  notes: pH-homeostasis review supports growth in the pH 1–4 range as the extreme-acidophile
-    growth range.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 6 categories (0–4,≥4-6, ≥6-7,≥7-<8, ≥8-10, ≥10-14)
+  notes: The 2021 table assigns up to five range classes per strain. This record uses
+    the inclusive limits of the pinned ontology.
+- reference: DOI:10.1099/ijs.0.64846-0
+  snippet: The type strain is JP7(T)
+  notes: The original description identifies JP7 as the type strain from a solfatara
+    on Lihir Island.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Range of pH where a strain can grow (from values labeled as minimum and
+    maximum)
+  notes: The revised database uses the two growth limits. Its five range classes differ
+    from the six in the original table.
+- reference: DOI:10.1007/s007920050044
+  snippet: does not grow at pH values above 4.0
+  notes: The Picrophilus oshimae study gives an upper constraint and an optimum. The
+    abstract supplies no lower growth limit. Its separate intracellular pH measurements
+    cannot fill that gap.
 canonical_examples:
-- taxon_id: NCBITaxon:46632
-  taxon_label: Picrophilus oshimae
-  reference: DOI:10.1007/s007920050044
-  note: Picrophilus oshimae is an extreme acidophile whose measured growth extends
-    from approximately pH 0 to pH 4, with optimum near 0.7; the complete interval
-    is confined to this very-low range bin.
+- taxon_id: NCBITaxon:312539
+  taxon_label: Acidianus sulfidivorans
+  reference: DOI:10.1099/ijs.0.64846-0
+  note: Acidianus sulfidivorans JP7 grew from pH 0.35 to 3.0. The authors give a narrower
+    interval from pH 0.8 to 1.4 for optimal growth.
 causal_graphs:
-- graph_id: ph_range_very_low_extreme_acidophile
-  title: pH-range-very-low extreme-acidophile range
+- graph_id: extremely_acidic_growth_interval_of_acidianus_jp7
+  title: Growth of Acidianus sulfidivorans from pH 0.35 to 3.0
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking extreme-acidophile proton-exclusion physiology
-    to a pH growth range reaching ≤ ~4.
+  scope_notes: The measurement describes the growth limits of JP7. An observation
+    at low pH or an upper cutoff by itself does not establish both limits.
+  description: Strain JP7 grew over an interval 2.65 pH units wide. The study places
+    the optimum between pH 0.8 and 1.4.
   nodes:
-  - node_id: ph_range_very_low_trait
+  - node_id: ph_range_very_low
     label: pH range very low
     node_type: TRAIT
+    description: A pH range phenotype in which the observed interval of external pH
+      values supporting growth lies within approximately pH 0 to 4.
     grounding: METPO:1000459
-    description: pH growth-supporting range reaching ≤ ~4.
+  - node_id: ph_delta
+    label: pH delta
+    node_type: TRAIT
+    description: The difference between the upper and lower pH limits supporting growth.
+    grounding: METPO:1000232
   - node_id: ph_range
     label: pH range
     node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
     grounding: METPO:1000332
-    description: Span of external pH values supporting growth.
-  - node_id: extreme_acidophile_envelope
-    label: extreme-acidophile envelope barrier
-    node_type: BIOLOGICAL_PROCESS
-    description: Combined low-permeability membrane and reversed membrane potential
-      preventing cytoplasmic acidification at strongly acidic external pH.
-  - node_id: potassium_influx
-    label: potassium influx / K+ transport
-    node_type: BIOLOGICAL_PROCESS
-    description: Active influx of cations such as K+ across the cytoplasmic membrane.
-  - node_id: reversed_membrane_potential
-    label: inside-positive (reversed) membrane potential
-    node_type: STATE
-    description: Inside-positive transmembrane electrical potential characteristic
-      of extreme acidophiles.
-  - node_id: proton_influx
-    label: passive proton influx
-    node_type: BIOLOGICAL_PROCESS
-    description: Passive entry of protons/hydronium ions into the cytoplasm down the
-      steep pH gradient.
-  - node_id: low_proton_permeability
-    label: low passive proton permeability
-    node_type: QUALITY
-    description: Low permeability of the cell envelope to passive proton flux.
-  - node_id: near_neutral_cytoplasmic_ph
-    label: near-neutral cytoplasmic pH
-    node_type: STATE
-    description: Maintenance of a near-neutral intracellular pH despite strongly acidic
-      external pH.
-  - node_id: weak_organic_acids
-    label: protonated weak organic acids
-    node_type: CHEMICAL
-    description: Lipophilic protonated weak organic acids (e.g., acetic acid) that
-      can permeate the membrane.
-  - node_id: cytoplasm
-    label: cytoplasm
-    node_type: CELLULAR_LOCALIZATION
-    description: Intracellular cytoplasmic compartment.
-    grounding: GO:0005737
-  - node_id: cytoplasmic_acidification
-    label: cytoplasmic acidification
-    node_type: BIOLOGICAL_PROCESS
-    description: Acidification of the cytoplasm by influx and dissociation of permeant
-      protons/acids.
+  - node_id: external_ph
+    label: external pH
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The pH of the medium in the reported growth study.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: extreme_acidophile_envelope
-    predicate: confers
-    object: ph_range_very_low_trait
-    description: Extreme-acidophile envelope barriers enable growth at pH ≤ 4.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: The reported external pH limits for growth of JP7 were 0.35 and 3.0.
     evidence:
-    - reference: DOI:10.1016/j.tim.2007.02.005
-      snippet: reversed membrane potential
-      notes: Supports envelope and membrane-potential mechanisms as enablers of growth
-        at strongly acidic pH.
-    predicate_id: METPO:2007700
-  - subject: ph_range_very_low_trait
+    - reference: DOI:10.1099/ijs.0.64846-0
+      snippet: pH 0.8-1.4 (pH range 0.35-3.0)
+      notes: The authors label the wider interval as the growth range. The first pair
+        of values describes optimal growth.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: defines
+    object: ph_delta
+    description: The difference between the two growth limits is 2.65 pH units.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.64846-0
+      snippet: (pH range 0.35-3.0)
+      notes: Subtracting 0.35 from 3.0 gives the reported interval a width of 2.65
+        units.
+    predicate_id: METPO:2007500
+  - subject: ph_range_very_low
     predicate: is a
     object: ph_range
-    description: pH range very low is a quantitative bin of the pH-range phenotype.
+    description: Both pH limits fall inside the class from zero to four.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: growing at pH 1.0-3.0
-      notes: Supports a very-low pH range as a value within the pH-range distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: pH_range Range of pH where a strain can grow
+      notes: The pH range row identifies the minimum and maximum values. The optimum
+        and width occupy different rows.
     predicate_id: rdfs:subClassOf
-  - subject: potassium_influx
-    predicate: causes
-    object: reversed_membrane_potential
-    description: Active influx of cations such as K+ generates an inside-positive
-      membrane potential.
-    evidence:
-    - reference: DOI:10.1128/9781555818821.ch4.3.1
-      notes: generate positive (inside) membrane potentials via the active influx
-        of cations, such as K+; mechanism general to acidophiles.
-    predicate_id: biolink:causes
-  - subject: reversed_membrane_potential
-    predicate: decreases
-    object: proton_influx
-    description: The inside-positive (reversed) membrane potential reduces passive
-      proton influx, supporting a large ΔpH.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: maintain a large transmembrane ΔpH supported by a reversed membrane potential
-        (inside-positive); links reversed Δψ to reduced proton entry.
-    predicate_id: RO:0002212
-  - subject: low_proton_permeability
-    predicate: enables maintenance of
-    object: near_neutral_cytoplasmic_ph
-    description: Low passive proton permeability enables maintenance of a near-neutral
-      cytoplasmic pH at acidic external pH.
-    evidence:
-    - reference: DOI:10.3389/frbis.2023.1338019
-      notes: a low passive proton permeability and a near neutral intracellular pH
-        can be maintained.
-  - subject: weak_organic_acids
-    predicate: diffuse into
-    object: cytoplasm
-    description: Lipophilic protonated weak organic acids can diffuse across the membrane
-      into the cytoplasm.
-    evidence:
-    - reference: DOI:10.1128/9781555818821.ch4.3.1
-      notes: lipophilic weak organic acids can diffuse in and acidify the cytoplasm;
-        general principle, key boundary condition for acidophily.
-  - subject: weak_organic_acids
-    predicate: cause
-    object: cytoplasmic_acidification
-    description: Permeant weak organic acids dissociate inside the cell and acidify
-      the cytoplasm.
-    evidence:
-    - reference: DOI:10.1128/AEM.04031-15
-      notes: small organic acids can act as uncouplers and acidify the cytoplasm;
-        strong inhibitor edge distinguishing mineral from permeant organic acids.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.829000+00:00'
   curator: seed_from_metpo
@@ -263,4 +210,11 @@ curation_history:
     canonical example(s): Picrophilus oshimae (NCBITaxon:46632; DOI:10.1007/s007920050044).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T08:32:25Z'
+  curator: codex
+  action: USE_BOTH_EXTERNAL_PH_LIMITS_FOR_ACIDIANUS
+  changes: Anchor the pH 0 to 4 class to both growth limits of Acidianus sulfidivorans
+    JP7. Replace the earlier Picrophilus example and preserve its upper growth constraint
+    separately from intracellular measurements.
   llm_assisted: true

@@ -1,8 +1,8 @@
 identifier: METPO:1000457
 label: pH optimum mid2
-definition: A pH optimum phenotype with the best-growth external pH between approximately
-  7 and 8, corresponding to neutrophilic or moderately alkaliphilic physiology.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH optimum phenotype in which growth is best at an external pH between
+  approximately 7 and 8.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -22,173 +22,88 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: pH homeostasis
-  notes: pH-homeostasis review supports the 7–8 external-pH range as the common neutrophile
-    / moderately alkaline-tolerant optimum.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 4 categories (0–6, ≥6-7, ≥7-8, ≥8-14)
+  notes: Table 1 assigns a single pH optimum class. This record follows the corresponding
+    limits in the pinned METPO release.
+- reference: DOI:10.1099/ijsem.0.006325
+  snippet: The type strain is CR14T
+  notes: The species description identifies CR14 as the type strain. NCBI includes
+    Puniceicoccus sp. CR14 among its earlier names.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: ≤5.0; >5.0 - 6.5; >6.5 - 7.5; >7.5 - 8.5; >8.5
+  notes: The revised classification uses five intervals. Table 1 distinguishes the
+    pH for best growth from a strain’s broader preferences.
 canonical_examples:
 - taxon_id: NCBITaxon:3080537
   taxon_label: Rubellicoccus peritrichatus
   reference: DOI:10.1099/ijsem.0.006325
-  note: Rubellicoccus peritrichatus CR14T had an optimum of pH 7.6, a point value
-    wholly within the approximately pH 7-8 bin; its measured range was pH 6-9.
+  note: Rubellicoccus peritrichatus CR14 grew best at pH 7.6 within an observed growth
+    interval of pH 6 to 9.
 causal_graphs:
-- graph_id: ph_optimum_mid2_alkaline_tolerant_setpoint
-  title: pH-optimum-mid2 alkaline-tolerant setpoint
+- graph_id: external_ph_at_optimal_growth_of_rubellicoccus_cr14
+  title: Best growth of Rubellicoccus peritrichatus CR14 at pH 7.6
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking modest alkaline pH-homeostasis at slightly
-    basic external pH to a pH-optimum between 7 and 8.
+  scope_notes: The optimum describes growth of CR14 at the reported external pH. The
+    study does not connect the value to a particular ion transporter or establish
+    the pH of the cytoplasm.
+  description: The type strain grew between pH 6 and 9. The reported optimum at pH
+    7.6 lies just above the midpoint of that interval.
   nodes:
-  - node_id: ph_optimum_mid2_trait
+  - node_id: ph_optimum_mid2
     label: pH optimum mid2
     node_type: TRAIT
+    description: A pH optimum phenotype in which growth is best at an external pH
+      between approximately 7 and 8.
     grounding: METPO:1000457
-    description: pH optimum approximately 7–8.
   - node_id: ph_optimum
     label: pH optimum
     node_type: TRAIT
+    description: The external pH at which the study organism grew best.
     grounding: METPO:1000331
-    description: External pH supporting maximal growth.
-  - node_id: slightly_alkaline_external_ph
-    label: slightly alkaline external pH
+  - node_id: ph_range
+    label: pH range
+    node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
+    grounding: METPO:1000332
+  - node_id: external_ph
+    label: external pH
     node_type: ENVIRONMENTAL_FACTOR
-    description: External pH 7–8, typical of seawater and many host body fluids.
-  - node_id: modest_alkaline_homeostasis
-    label: modest alkaline pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Mild K+/H+ antiport and cytoplasmic acidification activity maintaining
-      cytoplasmic pH at slightly basic external pH.
-  - node_id: cytoplasmic_buffering_capacity
-    label: cytoplasmic buffering capacity
-    node_type: CAPACITY
-    description: Buffering of the cytoplasm (e.g. phosphate pools) absorbing pH fluctuations.
-  - node_id: intracellular_ph_homeostasis
-    label: intracellular pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Regulation maintaining cytoplasmic pH near neutral.
-  - node_id: na_h_antiporters
-    label: Na+/H+ antiporters
-    node_type: GENE_OR_PROTEIN
+    description: The pH of the medium in the reported growth study.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Sodium:proton antiporters that acidify the cytoplasm when internal
-      pH is too high.
-  - node_id: k_h_antiporters
-    label: K+/H+ antiporters
-    node_type: GENE_OR_PROTEIN
-    description: Potassium:proton antiporters regulating bacterial internal pH.
-    grounding: GO:0015386
-  - node_id: respiratory_proton_pumping
-    label: proton-pumping respiratory chain components
-    node_type: PATHWAY
-    description: Respiratory electron transport chain components that pump protons.
-  - node_id: metabolite_decarboxylation
-    label: metabolite decarboxylation pathways
-    node_type: PATHWAY
-    description: Decarboxylation reactions whose free-energy change can be stored
-      as PMF.
-  - node_id: proton_motive_force
-    label: proton motive force
-    node_type: STATE
-    description: Electrochemical proton gradient (ΔpH + Δψ) across the membrane.
-    grounding: METPO:1007500
-  - node_id: f0f1_atp_synthase
-    label: F0F1-ATP synthase
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual multisubunit ATP-synthase complex in
-      a quantitative pH bin; no one component family represents the whole complex.
-    description: Proton-transporting ATP synthase complex that makes ATP from PMF.
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: slightly_alkaline_external_ph
-    predicate: engages
-    object: modest_alkaline_homeostasis
-    description: Slightly alkaline external pH engages modest alkaline pH-homeostasis.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: Strain CR14 grew over an external pH interval from 6 to 9.
     evidence:
-    - reference: DOI:10.1016/j.tim.2007.02.005
-      snippet: proton motive force
-      notes: Supports balanced proton motive force at slightly alkaline pH as the
-        energetic setting of this regime.
-  - subject: modest_alkaline_homeostasis
-    predicate: confers
-    object: ph_optimum_mid2_trait
-    description: Modest alkaline pH-homeostasis yields a neutrophile / alkaline-tolerant
-      pH-optimum setpoint.
+    - reference: DOI:10.1099/ijsem.0.006325
+      snippet: (optimum, 25 °C), at pH 6-9
+      notes: The pH limits follow the temperature measurements for the same isolate.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: associated with
+    object: ph_optimum
+    description: The authors identified pH 7.6 as the optimum within this interval.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: pH homeostasis
-      notes: Supports the 7–8 optimum as the neutrophile / mild-alkaliphile outcome.
-    predicate_id: METPO:2007700
-  - subject: ph_optimum_mid2_trait
+    - reference: DOI:10.1099/ijsem.0.006325
+      snippet: at pH 6-9 (optimum, pH 7.6)
+      notes: The growth optimum comes from the explicit comparison. The arithmetic
+        midpoint of the two limits is pH 7.5.
+    predicate_id: biolink:associated_with
+  - subject: ph_optimum_mid2
     predicate: is a
     object: ph_optimum
-    description: pH optimum mid2 is a quantitative bin of the pH-optimum phenotype.
+    description: An optimum at pH 7.6 falls between pH 7 and 8.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: cytoplasmic pH
-      notes: Supports the 7–8 optimum as a value within the pH-optimum distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: pH_opt pH for optimal strain growth
+      notes: Table 1 identifies the value used for this class. A growth limit alone
+        does not establish the optimum.
     predicate_id: rdfs:subClassOf
-  - subject: cytoplasmic_buffering_capacity
-    predicate: stabilizes
-    object: intracellular_ph_homeostasis
-    description: Cytoplasmic buffering capacity stabilizes intracellular pH against
-      fluctuations.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Buffering capacity of the cytoplasm absorbs pH fluctuations; broad bacterial
-        mechanism supporting near-neutral pHi at external pH 7-8.
-  - subject: na_h_antiporters
-    predicate: maintains
-    object: intracellular_ph_homeostasis
-    description: Na+/H+ antiporters acidify the cytoplasm when pHi is too high, maintaining
-      pH homeostasis.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Proton-sensing antiporters acidify the cytoplasm by exporting Na+ for
-        protons when internal pH gets too high; general mechanism relevant at external
-        pH 7-8.
-  - subject: k_h_antiporters
-    predicate: regulates
-    object: intracellular_ph_homeostasis
-    description: K+/H+ antiporters are key regulators of bacterial internal pH.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Na+/H+ and K+/H+ antiporters are key regulators of bacterial pH homeostasis;
-        general regulator.
-    predicate_id: RO:0002211
-  - subject: respiratory_proton_pumping
-    predicate: maintains
-    object: intracellular_ph_homeostasis
-    description: Proton-pumping respiratory chain components prevent the internal
-      pH from becoming too low.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: Activation of proton-pumping respiratory chains prevents internal pH
-        becoming too low; broad statement across respiratory bacteria.
-  - subject: metabolite_decarboxylation
-    predicate: generates
-    object: proton_motive_force
-    description: Metabolite decarboxylation pathways store free energy as proton motive
-      force.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: The free energy change from decarboxylation reactions can be stored as
-        a proton motive force; general, not taxon-specific.
-    predicate_id: biolink:produces
-  - subject: proton_motive_force
-    predicate: powers
-    object: f0f1_atp_synthase
-    description: Proton motive force powers F0F1-ATP synthase ATP synthesis.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      notes: The proton motive force can be used by F0F1-ATP synthase to make ATP;
-        strong general bioenergetic edge.
-    predicate_id: METPO:2007900
 curation_history:
 - timestamp: '2026-05-05T01:35:46.827757+00:00'
   curator: seed_from_metpo
@@ -294,4 +209,11 @@ curation_history:
   action: GROUND_CAUSAL_PREDICATES
   changes: Grounded 1 causal-edge predicate_id field(s) via mappings/predicate_grounding.tsv
     (METPO:2007900×1).
+  llm_assisted: true
+- timestamp: '2026-12-19T08:32:25Z'
+  curator: codex
+  action: VERIFY_OPTIMAL_GROWTH_AT_PH_SEVEN_POINT_SIX
+  changes: Use the measured pH optimum for the type strain. Distinguish that value
+    from the midpoint of the measured interval and verify the strain alias in NCBI
+    Taxonomy.
   llm_assisted: true

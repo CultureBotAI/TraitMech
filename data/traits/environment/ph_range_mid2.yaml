@@ -1,8 +1,8 @@
 identifier: METPO:1000462
 label: pH range mid2
-definition: A pH range phenotype in which the growth-supporting external pH range
-  spans approximately 7–8, characteristic of neutrophile or mild-alkaliphile physiology.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH range phenotype in which the observed interval of external pH values
+  supporting growth lies within approximately pH 7 to 8.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -25,200 +25,89 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: pH homeostasis
-  notes: pH-homeostasis review supports modest alkaline-tolerance physiology as the
-    basis of growth across pH 7–8.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 6 categories (0–4,≥4-6, ≥6-7,≥7-<8, ≥8-10, ≥10-14)
+  notes: Table 1 uses a strict upper bound at pH 8 for the class beginning at 7. The
+    pinned METPO restriction includes both endpoints.
+- reference: DOI:10.1099/ijsem.0.002865
+  snippet: The type strain is HR-BBT
+  notes: The authors identify HR-BB as the type strain from the Han River.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Range of pH where a strain can grow (from values labeled as minimum and
+    maximum)
+  notes: The revised database uses the two growth limits. Its five range classes differ
+    from the six in the original table.
 canonical_examples:
 - taxon_id: NCBITaxon:2086571
   taxon_label: Solimonas fluminis
   reference: DOI:10.1099/ijsem.0.002865
-  note: Solimonas fluminis HR-BBT grew at pH 7-8 in the primary species description;
-    the complete reported interval matches this bin.
+  note: Solimonas fluminis HR-BB grew from pH 7 to 8. Both endpoints satisfy the inclusive
+    METPO restriction. The 2021 table excludes 8 from this particular class.
 causal_graphs:
-- graph_id: ph_range_mid2_mild_alkaline_tolerance
-  title: pH-range-mid2 mild-alkaline-tolerance range
+- graph_id: external_ph_limits_of_solimonas_fluminis_hrbb
+  title: External pH limits of Solimonas fluminis HR-BB
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking modest alkaline pH-homeostasis to a pH growth
-    range of approximately 7–8.
+  scope_notes: The description gives an interval for growth without specifying a unique
+    optimum. The placement applies to the inclusive METPO limits.
+  description: The reported interval extends from pH 7 to 8. Its width is one pH unit.
+    The upper endpoint is included in the pinned ontology and excluded from this class
+    in the original database table.
   nodes:
-  - node_id: ph_range_mid2_trait
+  - node_id: ph_range_mid2
     label: pH range mid2
     node_type: TRAIT
+    description: A pH range phenotype in which the observed interval of external pH
+      values supporting growth lies within approximately pH 7 to 8.
     grounding: METPO:1000462
-    description: pH growth-supporting range approximately 7–8.
+  - node_id: ph_delta
+    label: pH delta
+    node_type: TRAIT
+    description: The difference between the upper and lower pH limits supporting growth.
+    grounding: METPO:1000232
   - node_id: ph_range
     label: pH range
     node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
     grounding: METPO:1000332
-    description: Span of external pH values supporting growth.
-  - node_id: modest_alkaline_tolerance
-    label: modest alkaline-tolerance physiology
-    node_type: BIOLOGICAL_PROCESS
-    description: Mild K+/H+ antiport and cytoplasmic acidification activity enabling
-      growth at slightly basic external pH.
-  - node_id: external_ph_7_8
-    label: external pH 7-8
+  - node_id: external_ph
+    label: external pH
     node_type: ENVIRONMENTAL_FACTOR
-    description: Mildly alkaline to neutral external pH condition spanning approximately
-      7-8.
-  - node_id: cytoplasmic_ph_homeostasis
-    label: cytoplasmic pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of internal pH near 7.0-7.5 despite external pH variation.
-    grounding: GO:0051453
-  - node_id: cytoplasmic_buffering
-    label: cytoplasmic buffering
-    node_type: BIOLOGICAL_PROCESS
-    description: Inorganic/organic buffers limit pH fluctuation given very low free
-      proton count.
-  - node_id: na_h_antiport_activity
-    label: Na+/H+ antiporter activity
-    node_type: MOLECULAR_FUNCTION
-    description: Coupled Na+/H+ exchange that acidifies the cytoplasm when internal
-      pH rises.
-  - node_id: proton_motive_force
-    label: proton motive force
-    node_type: STATE
-    description: Composite electrochemical proton gradient used for energy transduction
-      and transport.
-    grounding: METPO:1007500
-  - node_id: external_ph_5_8
-    label: external pH 5-8
-    node_type: ENVIRONMENTAL_FACTOR
-    description: External pH span across which neutralophiles keep PMF relatively
-      constant.
-  - node_id: dpsi_dph_rebalancing
-    label: membrane potential / ΔpH rebalancing
-    node_type: BIOLOGICAL_PROCESS
-    description: Shifting relative contributions of Δψ and ΔpH with external pH to
-      preserve PMF.
-  - node_id: f0f1_atpase
-    label: F0F1-ATPase
-    node_type: GENE_OR_PROTEIN
+    description: The pH of the medium in the reported growth study.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: ATP synthase coupling proton re-entry (PMF) to ATP generation.
-  - node_id: atp_synthesis
-    label: ATP synthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Generation of ATP driven by the proton motive force.
-    grounding: GO:0006754
-  - node_id: proton_ion_antiporters
-    label: proton:ion antiporters
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Antiporters with a direct role in sustaining membrane potential.
-  - node_id: membrane_potential
-    label: membrane potential (Δψ)
-    node_type: STATE
-    description: Transmembrane electrical potential contributing to PMF.
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: modest_alkaline_tolerance
-    predicate: confers
-    object: ph_range_mid2_trait
-    description: Modest alkaline-tolerance physiology enables growth across pH 7–8.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: The report gives pH 7 and 8 as limits for growth of HR-BB.
     evidence:
-    - reference: DOI:10.1016/j.tim.2007.02.005
-      snippet: proton motive force
-      notes: Supports balanced proton motive force at slightly alkaline pH as the
-        range mechanism.
-    predicate_id: METPO:2007700
-  - subject: ph_range_mid2_trait
+    - reference: DOI:10.1099/ijsem.0.002865
+      snippet: The strain grew at 20-35 °C and pH 7-8
+      notes: The two pH values follow the temperature interval for growth.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: defines
+    object: ph_delta
+    description: The two external pH limits differ by one unit.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.002865
+      snippet: pH 7-8 and in the absence of NaCl
+      notes: The endpoints determine the width independently of the separate salinity
+        observation.
+    predicate_id: METPO:2007500
+  - subject: ph_range_mid2
     predicate: is a
     object: ph_range
-    description: pH range mid2 is a quantitative bin of the pH-range phenotype.
+    description: The interval from pH 7 to 8 fits the inclusive METPO restriction.
+      The original table uses a strict upper bound of 8.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: cytoplasmic pH
-      notes: Supports the pH 7–8 range as a value within the pH-range distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: pH_range Range of pH where a strain can grow
+      notes: The pH range row identifies the minimum and maximum values. The optimum
+        and width occupy different rows.
     predicate_id: rdfs:subClassOf
-  - subject: external_ph_7_8
-    predicate: associated with
-    object: cytoplasmic_ph_homeostasis
-    description: External pH 7-8 is associated with cells maintaining internal pH
-      near 7.0-7.5.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      snippet: internal pH of many cell types is kept within the range of 7.0 to 7.5
-      notes: Verified against the open Poolman review; bacterial internal pH is kept
-        near 7.0-7.5 while neutralophilic bacteria maintain PMF across mildly acidic
-        to mildly alkaline external pH.
-    predicate_id: biolink:associated_with
-  - subject: cytoplasmic_buffering
-    predicate: contributes to
-    object: cytoplasmic_ph_homeostasis
-    description: Cytoplasmic buffering contributes to internal pH homeostasis despite
-      very low free-proton counts.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      snippet: buffering capacity of the cytoplasm
-      notes: Verified against the open Poolman review; cytoplasmic buffering is described
-        as important for absorbing pH fluctuations.
-    predicate_id: RO:0002326
-  - subject: na_h_antiport_activity
-    predicate: regulates
-    object: cytoplasmic_ph_homeostasis
-    description: Na+/H+ antiporter activity regulates cytoplasmic pH homeostasis.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      snippet: Proton-sensing ion/H+ antiporters acidify the cytoplasm by exporting
-        K+ or Na+ in exchange for protons when the internal pH gets too high
-      notes: Verified against the open Poolman review; Na+/H+ antiporters are listed
-        as key bacterial pH-homeostasis regulators and acidifying exchangers when
-        internal pH gets too high.
-    predicate_id: RO:0002211
-  - subject: external_ph_5_8
-    predicate: associated with
-    object: proton_motive_force
-    description: Neutralophiles keep PMF relatively constant across external pH 5-8.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      snippet: kept relatively constant in the pH range from 5 to 8
-      notes: Verified against the open Poolman review; neutralophilic bacteria are
-        described as maintaining a relatively constant PMF across external pH 5-8.
-    predicate_id: biolink:associated_with
-  - subject: dpsi_dph_rebalancing
-    predicate: regulates
-    object: proton_motive_force
-    description: Rebalancing of ΔpH and Δψ with external pH regulates PMF.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      snippet: interconvert the ΔΨ and ΔpH
-      notes: Verified against the open Poolman review; transport mechanisms are described
-        as interconverting membrane potential and ΔpH to maintain PMF and internal
-        pH.
-    predicate_id: RO:0002211
-  - subject: f0f1_atpase
-    predicate: enables
-    object: atp_synthesis
-    description: F0F1-ATPase couples the proton motive force to ATP synthesis.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuad033
-      snippet: stored in the form of a proton motive force, which subsequently can
-        be used by F0F1-ATP synthase to make ATP
-      notes: Verified against the open Poolman review; the PMF links proton translocation
-        by the F0F1-ATPase to ATP synthesis.
-    predicate_id: RO:0002327
-  - subject: proton_ion_antiporters
-    predicate: generates
-    object: membrane_potential
-    description: Proton:ion antiporters generate membrane potential in the E. coli
-      pH-homeostasis model.
-    evidence:
-    - reference: DOI:10.1103/PRXLife.2.043015
-      snippet: use antiporters to generate the plasma membrane potential
-      notes: Verified against the open PRX Life abstract; Terradot et al. model proton-ion
-        antiporters as generators of membrane potential and thus PMF in E. coli.
-    predicate_id: biolink:produces
 curation_history:
 - timestamp: '2026-05-05T01:35:46.831107+00:00'
   curator: seed_from_metpo
@@ -323,4 +212,11 @@ curation_history:
   action: ADVERSARIAL_REVIEW_REPAIR
   changes: 'Addressed PR #664 adversarial review issue #692: normalized the Poolman
     PMF snippet to quote the source''s uppercase membrane potential symbol.'
+  llm_assisted: true
+- timestamp: '2026-12-19T08:32:26Z'
+  curator: codex
+  action: DISTINGUISH_INCLUSIVE_PH_EIGHT_FROM_THE_ORIGINAL_TABLE
+  changes: Use both growth limits of HR-BB and the inclusive METPO interval from pH
+    7 to 8. Record the strict upper boundary in the original table and distinguish
+    the later five classes.
   llm_assisted: true

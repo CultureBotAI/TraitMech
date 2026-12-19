@@ -1,8 +1,8 @@
 identifier: METPO:1000461
 label: pH range mid1
-definition: A pH range phenotype in which the growth-supporting external pH range
-  spans approximately 6–7, characteristic of neutrophilic physiology.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH range phenotype in which the observed interval of external pH values
+  supporting growth lies within approximately pH 6 to 7.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -22,154 +22,88 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: cytoplasmic pH
-  notes: pH-homeostasis review supports near-neutral cytoplasmic pH at near-neutral
-    external pH as the neutrophilic regime.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 6 categories (0–4,≥4-6, ≥6-7,≥7-<8, ≥8-10, ≥10-14)
+  notes: The 2021 table assigns up to five range classes per strain. This record uses
+    the inclusive limits of the pinned ontology.
+- reference: DOI:10.1099/ijs.0.052894-0
+  snippet: Strain SY-6T grew at pH 6.0-7.0
+  notes: The species description gives both pH limits for the forest soil isolate.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Range of pH where a strain can grow (from values labeled as minimum and
+    maximum)
+  notes: The revised database uses the two growth limits. Its five range classes differ
+    from the six in the original table.
 canonical_examples:
 - taxon_id: NCBITaxon:575322
   taxon_label: Sphingomonas oligoaromativorans
   reference: DOI:10.1099/ijs.0.052894-0
-  note: Sphingomonas oligoaromativorans SY-6T grew only at pH 6.0-7.0 in the type-strain
-    study, with optimum pH 7.0; the complete interval matches this bin.
+  note: Sphingomonas oligoaromativorans SY-6 grew from pH 6.0 to 7.0. The authors
+    report best growth at pH 7.0.
 causal_graphs:
-- graph_id: ph_range_mid1_neutrophile_range
-  title: pH-range-mid1 neutrophile range
+- graph_id: growth_interval_of_sphingomonas_sy6_at_ph_six_to_seven
+  title: Growth of Sphingomonas oligoaromativorans from pH 6 to 7
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking baseline pH-homeostasis at near-neutral external
-    pH to a pH growth range of approximately 6–7.
+  scope_notes: The optimum alone could be shared with an adjacent class. The placement
+    here uses both observed growth limits.
+  description: Strain SY-6 grew from pH 6.0 to 7.0. Growth was best at the upper limit.
+    The two endpoints differ by one pH unit.
   nodes:
-  - node_id: ph_range_mid1_trait
+  - node_id: ph_range_mid1
     label: pH range mid1
     node_type: TRAIT
+    description: A pH range phenotype in which the observed interval of external pH
+      values supporting growth lies within approximately pH 6 to 7.
     grounding: METPO:1000461
-    description: pH growth-supporting range approximately 6–7.
+  - node_id: ph_delta
+    label: pH delta
+    node_type: TRAIT
+    description: The difference between the upper and lower pH limits supporting growth.
+    grounding: METPO:1000232
   - node_id: ph_range
     label: pH range
     node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
     grounding: METPO:1000332
-    description: Span of external pH values supporting growth.
-  - node_id: baseline_ph_homeostasis
-    label: baseline pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Minimal proton-extrusion and buffering activity needed to maintain
-      near-neutral cytoplasmic pH at near-neutral external pH.
-  - node_id: proton_motive_force
-    label: proton motive force
-    node_type: STATE
-    description: Electrochemical proton gradient (PMF) across the cytoplasmic membrane.
-    grounding: METPO:1007500
-  - node_id: cytoplasmic_ph_homeostasis
-    label: cytoplasmic pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of near-neutral cytoplasmic pH (~7) across the external
-      pH range.
-    grounding: GO:0051453
-  - node_id: cation_proton_antiporters
-    label: cation/proton antiporters
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Membrane antiporters (e.g. Na+/H+) whose repertoire sets external-pH
-      boundaries for maintaining cytoplasmic pH ~7.
-  - node_id: acid_challenge
-    label: acid challenge
+  - node_id: external_ph
+    label: external pH
     node_type: ENVIRONMENTAL_FACTOR
-    description: Exposure to acidic external pH below the neutrophilic optimum.
-  - node_id: respiratory_proton_pumping
-    label: respiratory proton-pumping complexes
-    node_type: GENE_OR_PROTEIN
+    description: The pH of the medium in the reported growth study.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Respiratory chain complexes that extrude protons, upregulated under
-      acid challenge.
-  - node_id: alkaline_challenge
-    label: alkaline challenge
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Exposure to alkaline external pH above the neutrophilic optimum.
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: baseline_ph_homeostasis
-    predicate: confers
-    object: ph_range_mid1_trait
-    description: Baseline pH-homeostasis enables growth across pH 6–7.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: Growth of SY-6 extended from pH 6.0 to 7.0.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: pH homeostasis
-      notes: Supports baseline pH-homeostasis as the neutrophilic range mechanism.
-    predicate_id: METPO:2007700
-  - subject: ph_range_mid1_trait
+    - reference: DOI:10.1099/ijs.0.052894-0
+      snippet: at pH 6.0-7.0 (optimal growth at pH 7.0)
+      notes: The optimum coincides with the upper growth limit.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: defines
+    object: ph_delta
+    description: Subtracting 6.0 from 7.0 gives a width of one pH unit.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.052894-0
+      snippet: SY-6T grew at pH 6.0-7.0
+      notes: The interval and its width give different information. Only the interval
+        identifies both external pH values.
+    predicate_id: METPO:2007500
+  - subject: ph_range_mid1
     predicate: is a
     object: ph_range
-    description: pH range mid1 is a quantitative bin of the pH-range phenotype.
+    description: The growth limits coincide with the two inclusive endpoints for this
+      class.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: external pH
-      notes: Supports the pH 6–7 range as a value within the pH-range distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: pH_range Range of pH where a strain can grow
+      notes: The pH range row identifies the minimum and maximum values. The optimum
+        and width occupy different rows.
     predicate_id: rdfs:subClassOf
-  - subject: proton_motive_force
-    predicate: enables
-    object: cytoplasmic_ph_homeostasis
-    description: PMF (membrane potential) is required to maintain cytoplasmic pH homeostasis.
-    evidence:
-    - reference: DOI:10.1103/PRXLife.2.043015
-      notes: 'Terradot et al. 2024: decreasing the PMF''s strength impairs the cells''
-        ability to maintain pH.'
-    predicate_id: RO:0002327
-  - subject: cytoplasmic_ph_homeostasis
-    predicate: confers
-    object: ph_range_mid1_trait
-    description: Maintaining near-neutral cytoplasmic pH supports the neutrophilic
-      pH 6-7 growth range.
-    evidence:
-    - reference: DOI:10.1103/PRXLife.2.043015
-      notes: Cytoplasmic pH held near neutral underlies the neutralophile growth range.
-    predicate_id: METPO:2007700
-  - subject: cation_proton_antiporters
-    predicate: determines
-    object: cytoplasmic_ph_homeostasis
-    description: Transporter repertoire (ClcA/NhaB/NhaA-like antiporters) sets the
-      external-pH boundaries over which cytoplasmic pH ~7 is maintained.
-    evidence:
-    - reference: DOI:10.1103/PRXLife.2.043015
-      notes: 'Terradot et al. 2024: ClcA-like ~pHe 2-5, NhaB-like ~5-9, NhaA-like
-        ~9-12 maintain pHi ~7.'
-  - subject: acid_challenge
-    predicate: positively regulates
-    object: respiratory_proton_pumping
-    description: Under acid challenge cells upregulate proton-pumping respiratory
-      complexes (and downregulate ATP synthase) to support pH homeostasis.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: 'Krulwich et al. 2011: under acid challenge E. coli up-regulates proton-pumping
-        respiratory complexes and down-regulates ATP synthase.'
-    predicate_id: RO:0002213
-  - subject: respiratory_proton_pumping
-    predicate: enables
-    object: baseline_ph_homeostasis
-    description: Proton-pumping respiratory activity contributes to baseline pH homeostasis
-      on the acidic side of the range.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: 'Krulwich et al. 2011: proton extrusion supports cytoplasmic pH maintenance
-        under acid challenge.'
-    predicate_id: RO:0002327
-  - subject: alkaline_challenge
-    predicate: positively regulates
-    object: cation_proton_antiporters
-    description: Under alkaline challenge cells activate cation/proton antiporters
-      and F1Fo-ATP synthase proton-capture to support pH homeostasis.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      notes: 'Krulwich et al. 2011: under alkaline stress cells activate inward proton
-        transport via cation/proton antiporters and increase ATP synthase expression.'
-    predicate_id: RO:0002213
 curation_history:
 - timestamp: '2026-05-05T01:35:46.830444+00:00'
   curator: seed_from_metpo
@@ -259,4 +193,11 @@ curation_history:
     canonical example(s): Sphingomonas oligoaromativorans (NCBITaxon:575322; DOI:10.1099/ijs.0.052894-0).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T08:32:26Z'
+  curator: codex
+  action: DISTINGUISH_THE_PH_LIMITS_OF_SY6_FROM_ITS_OPTIMUM
+  changes: Keep the strain example and use the two observed pH limits to calculate
+    a width of one. Show that the optimum coincides with the upper limit and leave
+    molecular explanations outside the class definition.
   llm_assisted: true

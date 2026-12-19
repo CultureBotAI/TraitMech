@@ -1,8 +1,8 @@
 identifier: METPO:1000475
 label: pH delta mid1
-definition: A pH delta phenotype with a growth-supporting pH breadth of approximately
-  2–3 pH units, characteristic of organisms with moderate pH-tolerance breadth.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH delta phenotype in which the highest and lowest external pH values
+  that support growth differ by approximately 2 to 3 pH units.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -13,187 +13,90 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: pH homeostasis
-  notes: pH-homeostasis review supports moderate pH-homeostasis flexibility as common
-    among non-extreme microorganisms.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 6 categories (<1, ≥1-2, ≥2-3, ≥3-4, ≥4-5, ≥5-9)
+  notes: Table 1 lists six classes for the difference between growth limits. This
+    record uses the boundary conventions of the pinned METPO release.
+- reference: DOI:10.1099/ijs.0.023820-0
+  snippet: designated strain YC6957(T)
+  notes: NCBI Taxonomy places the type strain of Bacillus graminis under Lederbergia
+    graminis.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: Extent of the pH range in which a strain can grow
+  notes: The later release uses different class limits. Both releases calculate the
+    width from the growth interval.
 canonical_examples:
 - taxon_id: NCBITaxon:735518
   taxon_label: Lederbergia graminis
   reference: DOI:10.1099/ijs.0.023820-0
-  note: The type strain, published as Bacillus graminis YC6957T, grew from pH 6.0
-    to 8.5, a 2.5-unit breadth wholly inside the approximately 2-3 bin.
+  note: Strain YC6957, originally described as Bacillus graminis, grew at pH 6.0 to
+    8.5. This interval has a width of 2.5 pH units. Its optimum was pH 7.0 to 8.0.
 causal_graphs:
-- graph_id: ph_delta_mid1_moderate_breadth
-  title: pH-delta-mid1 moderate-breadth pH homeostasis
+- graph_id: external_ph_breadth_in_lederbergia_graminis_yc6957
+  title: A width of 2.5 pH units in Lederbergia graminis YC6957
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking moderate pH-homeostasis flexibility to a pH
-    growth breadth of approximately 2–3 pH units.
+  scope_notes: The width refers to the growth medium. These endpoints do not measure
+    cytosolic pH, the activity of ion transporters or the energetic cost of pH regulation.
+  description: Strain YC6957 grew at external pH values from 6.0 to 8.5. The difference
+    between those limits is 2.5 pH units. The authors found optimal growth over a
+    narrower interval from pH 7.0 to 8.0.
   nodes:
-  - node_id: ph_delta_mid1_trait
+  - node_id: ph_delta_mid1
     label: pH delta mid1
     node_type: TRAIT
+    description: A pH delta phenotype in which the highest and lowest external pH
+      values that support growth differ by approximately 2 to 3 pH units.
     grounding: METPO:1000475
-    description: pH growth-supporting breadth approximately 2–3 pH units.
   - node_id: ph_delta
     label: pH delta
     node_type: TRAIT
+    description: The highest external pH supporting growth minus the lowest, in pH
+      units.
     grounding: METPO:1000232
-    description: Breadth of the growth-supporting external pH range.
-  - node_id: moderate_ph_homeostasis
-    label: moderate pH-homeostasis flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Mid-range capacity to remodel proton extrusion and envelope buffering
-      across a few pH units.
-  - node_id: f0f1_atpase
-    label: F0F1-ATPase
-    node_type: GENE_OR_PROTEIN
+  - node_id: ph_range
+    label: pH range
+    node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
+    grounding: METPO:1000332
+  - node_id: external_ph
+    label: external pH
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The pH of the medium in the reported growth study.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: F0F1-ATP synthase/ATPase complex that can hydrolyze ATP to consume
-      and export intracellular protons.
-  - node_id: cytoplasmic_ph_homeostasis
-    label: cytoplasmic pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of near-neutral cytoplasmic pH under external pH stress.
-    grounding: GO:0051453
-  - node_id: gln_glu_decarboxylation_pathway
-    label: glutamine/glutamate decarboxylation pathway
-    node_type: PATHWAY
-    description: Coupled glutamine conversion and glutamate decarboxylation that consumes
-      intracellular protons.
-  - node_id: intracellular_proton
-    label: intracellular proton (H+)
-    node_type: CHEMICAL
-    description: Cytoplasmic hydron whose concentration sets internal pH.
-  - node_id: ybas_glutaminase
-    label: YbaS glutaminase
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Glutaminase converting glutamine to glutamate plus ammonia.
-  - node_id: ammonia
-    label: ammonia
-    node_type: CHEMICAL
-    description: Ammonia that neutralizes intracellular protons.
-    grounding: CHEBI:16134
-  - node_id: membrane_saturated_fatty_acids
-    label: membrane saturated fatty acid content
-    node_type: QUALITY
-    description: Increased proportion of saturated fatty acids in the membrane lipid
-      bilayer.
-  - node_id: proton_diffusion_across_membrane
-    label: proton diffusion across membrane
-    node_type: BIOLOGICAL_PROCESS
-    description: Passive leakage of protons across the cytoplasmic membrane.
-  - node_id: oxidative_phosphorylation
-    label: oxidative phosphorylation / electron transport chain
-    node_type: PATHWAY
-    description: ETC activity (nuo, cyo, ndh, sdh) generating and maintaining the
-      proton motive force.
-  - node_id: proton_motive_force
-    label: proton motive force
-    node_type: STATE
-    description: Transmembrane electrochemical proton gradient supporting acid-side
-      pH homeostasis.
-    grounding: METPO:1007500
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: moderate_ph_homeostasis
-    predicate: confers
-    object: ph_delta_mid1_trait
-    description: Moderate pH-homeostasis flexibility yields a 2–3 pH-unit pH-delta
-      breadth.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: The reported pH interval for growth of strain YC6957 was 6.0 to 8.5.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: pH homeostasis
-      notes: Supports moderate flexibility as the basis of an intermediate breadth.
-    predicate_id: METPO:2007700
-  - subject: ph_delta_mid1_trait
+    - reference: DOI:10.1099/ijs.0.023820-0
+      snippet: and pH 6.0-8.5 (optimal growth at pH 7.0-8.0)
+      notes: The authors give the full growth interval and an optimum within it.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: defines
+    object: ph_delta
+    description: Subtracting 6.0 from 8.5 gives 2.5 pH units. The optimum only spans
+      one pH unit.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.023820-0
+      snippet: pH 6.0-8.5 (optimal growth at pH 7.0-8.0)
+      notes: Both growth limits come from the same strain. The widths are calculated
+        here.
+    predicate_id: METPO:2007500
+  - subject: ph_delta_mid1
     predicate: is a
     object: ph_delta
-    description: pH delta mid1 is a quantitative bin of the pH-delta phenotype.
+    description: The measured difference of 2.5 pH units lies between two and three.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: external pH
-      notes: Supports the 2–3 unit breadth as a value within the pH-delta distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: 'calculated from pH_Range trait: max–min value'
+      notes: The pH delta row of Table 1 defines the calculation. The optimum and
+        growth interval have separate rows.
     predicate_id: rdfs:subClassOf
-  - subject: f0f1_atpase
-    predicate: contributes to
-    object: cytoplasmic_ph_homeostasis
-    description: Under acid stress F0F1-ATPase hydrolyzes ATP to consume/export intracellular
-      H+, maintaining cytoplasmic pH.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12091774
-      notes: F0F1-ATPase under acid stress hydrolyzes ATP to consume intracellular
-        H+ to maintain homeostasis; broad pH-homeostasis mechanism.
-    predicate_id: RO:0002326
-  - subject: gln_glu_decarboxylation_pathway
-    predicate: consumes
-    object: intracellular_proton
-    description: Coupled glutamine conversion and glutamate decarboxylation consume
-      two intracellular H+, enhancing acid resistance.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12091774
-      notes: Glutamine conversion and glutamate decarboxylation can act together to
-        consume two H+; pathway-level proton-consumption module.
-    predicate_id: biolink:consumes
-  - subject: ybas_glutaminase
-    predicate: produces
-    object: ammonia
-    description: YbaS glutaminase converts glutamine to glutamate and releases ammonia,
-      which neutralizes intracellular protons.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12091774
-      notes: The glutaminase YbaS converts glutamine to glutamate and releases ammonia,
-        which neutralizes intracellular protons.
-    predicate_id: METPO:2007800
-  - subject: membrane_saturated_fatty_acids
-    predicate: decreases
-    object: proton_diffusion_across_membrane
-    description: A higher proportion of saturated membrane fatty acids limits passive
-      proton diffusion across the membrane.
-    evidence:
-    - reference: DOI:10.1128/aem.00569-24
-      notes: Conversion of unsaturated to saturated fatty acids limits proton diffusion;
-        broadly plausible membrane-permeability mechanism.
-    predicate_id: RO:0002212
-  - subject: oxidative_phosphorylation
-    predicate: maintains
-    object: proton_motive_force
-    description: Upregulated oxidative phosphorylation/ETC increases proton export
-      and maintains the proton motive force, helping resist cytoplasmic pH decreases.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081565
-      notes: Upregulation of oxidative phosphorylation genes increases proton export
-        rate and maintains a proton motive force that helps cells resist cytoplasmic
-        pH decreases under mild acid (pH 6.0) growth.
-  - subject: proton_motive_force
-    predicate: contributes to
-    object: cytoplasmic_ph_homeostasis
-    description: A maintained proton motive force supports cytoplasmic pH homeostasis
-      under acid stress.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081565
-      notes: PMF generated/maintained by oxidative phosphorylation helps cells resist
-        cytoplasmic pH decreases.
-    predicate_id: RO:0002326
-  - subject: cytoplasmic_ph_homeostasis
-    predicate: contributes to
-    object: moderate_ph_homeostasis
-    description: Cytoplasmic pH homeostasis modules collectively underlie moderate
-      pH-homeostasis flexibility.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12091774
-      notes: Proton-consumption and proton-export modules maintaining cytoplasmic
-        pH underpin homeostatic flexibility across a few pH units.
-    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.838958+00:00'
   curator: seed_from_metpo
@@ -304,4 +207,10 @@ curation_history:
     canonical example(s): Lederbergia graminis (NCBITaxon:735518; DOI:10.1099/ijs.0.023820-0).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T08:32:23Z'
+  curator: codex
+  action: TRACE_THE_PH_INTERVAL_OF_LEDERBERGIA_GRAMINIS
+  changes: Connect the original name Bacillus graminis to Lederbergia graminis and
+    distinguish the two growth limits from the interval for optimal growth.
   llm_assisted: true

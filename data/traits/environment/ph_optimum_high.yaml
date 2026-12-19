@@ -1,8 +1,8 @@
 identifier: METPO:1000458
 label: pH optimum high
-definition: A pH optimum phenotype with the best-growth external pH above approximately
-  8, corresponding to alkaliphilic or extreme-alkaliphilic physiology.
-definition_source: DOI:10.1038/nrmicro2549
+definition: A pH optimum phenotype in which growth is best at an external pH between
+  approximately 8 and 14.
+definition_source: DOI:10.1016/j.ecolind.2021.108047
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -22,215 +22,81 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: DOI:10.1038/nrmicro2549
-  snippet: alkaliphiles
-  notes: pH-homeostasis review supports alkaliphile and extreme-alkaliphile physiology
-    growing at high external pH.
-- reference: DOI:10.1016/j.tim.2007.02.005
-  snippet: proton motive force
-  notes: pH-homeostasis review supports Na+/H+ antiporters re-importing protons as
-    the alkaliphile mechanism sustaining the proton motive force at high external
-    pH.
+- reference: DOI:10.1016/j.ecolind.2021.108047
+  snippet: 4 categories (0–6, ≥6-7, ≥7-8, ≥8-14)
+  notes: Table 1 assigns a single pH optimum class. This record follows the corresponding
+    limits in the pinned METPO release.
+- reference: DOI:10.1099/ijsem.0.001983
+  snippet: strain BSker1T (=JCM 31341T=UNIQEM U1008T)
+  notes: The species description identifies the type strain from soda lake brine and
+    gives two culture collection designations.
+- reference: DOI:10.1038/s41597-026-06652-2
+  snippet: ≤5.0; >5.0 - 6.5; >6.5 - 7.5; >7.5 - 8.5; >8.5
+  notes: The revised classification uses five intervals. Table 1 distinguishes the
+    pH for best growth from a strain’s broader preferences.
 causal_graphs:
-- graph_id: ph_optimum_high_alkaliphile_setpoint
-  title: pH-optimum-high alkaliphile setpoint
+- graph_id: optimal_ph_for_growth_of_natronospira_proteinivora
+  title: Best growth of Natronospira proteinivora BSker1 at pH 9.5
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking alkaliphile cytoplasmic pH homeostasis via
-    Na+/H+ antiporters to a pH-optimum above 8 (alkaliphile / extreme alkaliphile).
+  scope_notes: The growth comparison identifies an optimum in one isolate. It does
+    not identify the molecular basis of the optimum or show growth across the entire
+    class.
+  description: The soda lake isolate grew from pH 8.5 to 10.25. The external pH supporting
+    best growth was 9.5.
   nodes:
-  - node_id: ph_optimum_high_trait
+  - node_id: ph_optimum_high
     label: pH optimum high
     node_type: TRAIT
+    description: A pH optimum phenotype in which growth is best at an external pH
+      between approximately 8 and 14.
     grounding: METPO:1000458
-    description: pH optimum above ~8.
   - node_id: ph_optimum
     label: pH optimum
     node_type: TRAIT
+    description: The external pH at which the study organism grew best.
     grounding: METPO:1000331
-    description: External pH supporting maximal growth.
-  - node_id: alkaline_external_ph
-    label: alkaline external pH
+  - node_id: ph_range
+    label: pH range
+    node_type: TRAIT
+    description: The observed interval of external pH supporting growth of the study
+      isolate.
+    grounding: METPO:1000332
+  - node_id: external_ph
+    label: external pH
     node_type: ENVIRONMENTAL_FACTOR
-    description: External pH > ~8, typical of soda lakes and other alkaline habitats.
-    grounding: PATO:0001430
-  - node_id: na_h_antiporters
-    label: Na+/H+ antiporters
-    node_type: GENE_OR_PROTEIN
+    description: The pH of the medium in the reported growth study.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Membrane antiporters importing H+ in exchange for Na+ to acidify
-      the cytoplasm at high external pH.
-  - node_id: alkaliphile_homeostasis
-    label: alkaliphile cytoplasmic pH homeostasis
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of a less alkaline cytoplasm than the external environment
-      by proton re-import.
-  - node_id: cpa_nha_antiporters
-    label: CPA/Nha family Na+/H+ antiporters
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Monovalent cation/proton antiporter family exporting Na+ and importing
-      H+.
-  - node_id: intracellular_na
-    label: intracellular Na+ concentration
-    node_type: CHEMICAL
-    description: Cytoplasmic sodium ion concentration.
-  - node_id: trkah_k_uptake
-    label: TrkAH K+ uptake system
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Potassium uptake transport system aiding membrane potential and pH
-      homeostasis.
-  - node_id: rnf_complex
-    label: Rnf complex
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Ferredoxin:NAD oxidoreductase that pumps Na+ to build a transmembrane
-      Na+ gradient.
-  - node_id: transmembrane_na_gradient
-    label: transmembrane Na+ gradient
-    node_type: BIOLOGICAL_PROCESS
-    description: Electrochemical sodium ion gradient across the membrane.
-  - node_id: terminal_oxidases
-    label: branched respiratory chain terminal oxidases
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label within
-      a quantitative measurement graph; no exact semantic family term was established
-      for this aggregate use.
-    description: Terminal oxidases (aa3/ba3/bb3) that pump protons with differing
-      efficiencies.
-  - node_id: proton_motive_force
-    label: proton motive force
-    node_type: STATE
-    description: Electrochemical proton gradient powering bioenergetics.
-    grounding: METPO:1007500
-  - node_id: acidic_membrane_polymers
-    label: acidic plasma membrane polymers
-    node_type: CHEMICAL
-    description: Acidic cell-envelope polymers (teichuronopeptide, peptidoglycan,
-      teichuronic acid).
-  - node_id: organic_acid_secretion
-    label: organic acid secretion
-    node_type: BIOLOGICAL_PROCESS
-    description: Secretion of metabolic organic acids that helps counter alkaline
-      stress.
-  - node_id: ph_balance
-    label: pH balance
-    node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of cytoplasmic pH balance under alkaline stress.
+    grounding_notes: PATO:0001842 describes acidity. This measurement specifies external
+      pH on a logarithmic scale.
   edges:
-  - subject: alkaline_external_ph
-    predicate: selects for
-    object: alkaliphile_homeostasis
-    description: Alkaline environments select for alkaliphile cytoplasmic pH homeostasis.
+  - subject: external_ph
+    predicate: associated with
+    object: ph_range
+    description: The strain grew over an external pH interval from 8.5 to 10.25.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: alkaliphiles
-      notes: Supports the alkaliphile regime as the environmental context for high-pH
-        optima.
-    predicate_id: METPO:2007401
-  - subject: na_h_antiporters
-    predicate: regulates
-    object: alkaliphile_homeostasis
-    description: Na+/H+ antiporters drive proton re-import that acidifies the cytoplasm
-      relative to the alkaline external pH.
+    - reference: DOI:10.1099/ijsem.0.001983
+      snippet: pH range for growth from pH 8.5 to 10.25
+      notes: Both limits describe growth of the same isolate.
+    predicate_id: biolink:associated_with
+  - subject: ph_range
+    predicate: associated with
+    object: ph_optimum
+    description: The study identifies pH 9.5 as optimal for growth.
     evidence:
-    - reference: DOI:10.1016/j.tim.2007.02.005
-      snippet: proton motive force
-      notes: Supports antiporter-driven proton re-import as the alkaliphile mechanism
-        for maintaining the proton motive force.
-    predicate_id: RO:0002211
-  - subject: alkaliphile_homeostasis
-    predicate: confers
-    object: ph_optimum_high_trait
-    description: Alkaliphile pH homeostasis yields an alkaline pH-optimum setpoint.
-    evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: alkaliphiles
-      notes: Supports a high-pH optimum as the alkaliphile / extreme-alkaliphile outcome.
-    predicate_id: METPO:2007700
-  - subject: ph_optimum_high_trait
+    - reference: DOI:10.1099/ijsem.0.001983
+      snippet: 10.25 (optimum at pH 9.5)
+      notes: The upper growth limit and the pH for best growth have different values.
+    predicate_id: biolink:associated_with
+  - subject: ph_optimum_high
     predicate: is a
     object: ph_optimum
-    description: pH optimum high is a quantitative bin of the pH-optimum phenotype.
+    description: The optimum at pH 9.5 lies inside the interval from pH 8 to 14.
     evidence:
-    - reference: DOI:10.1038/nrmicro2549
-      snippet: cytoplasmic pH
-      notes: Supports an alkaline optimum as a value within the pH-optimum distribution.
+    - reference: DOI:10.1016/j.ecolind.2021.108047
+      snippet: pH_opt pH for optimal strain growth
+      notes: Table 1 identifies the value used for this class. A growth limit alone
+        does not establish the optimum.
     predicate_id: rdfs:subClassOf
-  - subject: cpa_nha_antiporters
-    predicate: decreases
-    object: intracellular_na
-    description: CPA/Nha family Na+/H+ antiporters export Na+, lowering intracellular
-      Na+ as part of pH homeostasis.
-    evidence:
-    - reference: DOI:10.1128/AEM.00145-24
-      notes: Monovalent cation/proton antiporters import H+ and efflux Na+; Na+/H+
-        antiporters effectively decrease the intracellular Na+ concentration.
-    predicate_id: RO:0002212
-  - subject: trkah_k_uptake
-    predicate: maintains
-    object: alkaliphile_homeostasis
-    description: TrkAH K+ uptake supports membrane potential adjustment and cytoplasmic
-      pH homeostasis.
-    evidence:
-    - reference: DOI:10.1128/AEM.00145-24
-      notes: TrkAH transport system takes up K+ and maintains pH homeostasis, adjusting
-        membrane potential.
-  - subject: rnf_complex
-    predicate: generates
-    object: transmembrane_na_gradient
-    description: Rnf complex expels sodium ions to establish a transmembrane Na+ gradient
-      usable for bioenergetics at high pH.
-    evidence:
-    - reference: DOI:10.1515/hsz-2015-0137
-      notes: Rnf transfers electrons from reduced ferredoxin to NAD and uses the redox
-        difference to expel sodium, establishing a transmembrane sodium gradient.
-    predicate_id: biolink:produces
-  - subject: terminal_oxidases
-    predicate: produces
-    object: proton_motive_force
-    description: Branched respiratory chain terminal oxidases pump protons (with varying
-      efficiencies) to sustain proton motive force at high pH.
-    evidence:
-    - reference: DOI:10.3389/fmicb.2024.1468929
-      notes: Cyt. aa3 pumps protons at 0.7 H+/electron; ba3 and bb3 pump at 0.5 H+/electron,
-        supporting usable PMF at high pH.
-    predicate_id: METPO:2007800
-  - subject: acidic_membrane_polymers
-    predicate: enhances
-    object: proton_motive_force
-    description: Acidic plasma-membrane polymers aid proton retention and enhance
-      proton motive force generation at high external pH.
-    evidence:
-    - reference: DOI:10.3390/min14090861
-      notes: Alkaliphilic Bacillus enhances proton motive force generation by synthesis
-        of acidic plasma membrane (teichuronopeptide, peptidoglycan, teichuronic acid).
-  - subject: organic_acid_secretion
-    predicate: regulates
-    object: ph_balance
-    description: Secretion of organic acids by alkaliphiles permits cytoplasmic pH
-      balance against alkaline stress.
-    evidence:
-    - reference: DOI:10.3390/min14090861
-      notes: Secretion of organic acids by alkaliphilic microbes is a crucial metabolic
-        activity that permits pH balance.
-    predicate_id: RO:0002211
 curation_history:
 - timestamp: '2026-05-05T01:35:46.828378+00:00'
   curator: seed_from_metpo
@@ -357,9 +223,16 @@ curation_history:
     with scope_notes; marked 5 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (na_h_antiporters, cpa_nha_antiporters, trkah_k_uptake, rnf_complex, terminal_oxidases).'
   llm_assisted: true
+- timestamp: '2026-12-19T08:32:25Z'
+  curator: codex
+  action: VERIFY_OPTIMAL_GROWTH_IN_NATRONOSPIRA
+  changes: Use the reported optimum for strain BSker1. Review the previously cited
+    5-DB study in full and distinguish its observation of growth at high pH from a
+    strain-specific optimum.
+  llm_assisted: true
 canonical_examples:
-- taxon_id: NCBITaxon:1463663
-  taxon_label: Bacillus aequororis
-  reference: DOI:10.1155/2024/3087296
-  note: Alkaliphilic isolate whose best growth is at high external pH, cited in this
-    trait's artifact for alkaliphile physiology.
+- taxon_id: NCBITaxon:1807133
+  taxon_label: Natronospira proteinivora
+  reference: DOI:10.1099/ijsem.0.001983
+  note: Natronospira proteinivora BSker1 grew best at pH 9.5. Its growth interval
+    extended from pH 8.5 to 10.25.
