@@ -17007,6 +17007,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/er_phagy.html#er-phagy-atg40-remodeling-boundaries"
  },
  {
+  "discussion_id": "er-phagy-hva22-membrane",
+  "prompt": "Which membrane does Hva22 remodel during cortical ER turnover?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "ER-phagy",
+  "source_id": "traitmech:000642",
+  "source_file": "er_phagy.yaml",
+  "attaches_to": [
+   "causal_graphs#er_phagy_epr1_hva22"
+  ],
+  "rationale": "The Rtn1 comparison supports a defect in cargo enclosure. It does not distinguish remodeling of ER cargo from remodeling of the surrounding membrane. The extent of the bulk defect also differs among studies. The names Hva22, Yep1 and Rop1 refer to the same locus. These differences cannot be resolved by treating them as separate proteins.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/er_phagy.html#er-phagy-hva22-membrane"
+ },
+ {
   "discussion_id": "eukaryotic-flagellar-autotomy-scope",
   "prompt": "Review the basal axonemal shedding endpoint and its phenotype parent.",
   "kind": "CURATION_TODO",
@@ -21272,8 +21291,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1061,
- "total_knowledge_gaps": 710,
+ "total_discussions": 1062,
+ "total_knowledge_gaps": 711,
  "total_source_entries": 704,
  "kinds": [
   "CONTROVERSY",

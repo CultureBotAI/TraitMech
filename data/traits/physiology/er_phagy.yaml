@@ -73,6 +73,18 @@ evidence:
     contains strain Table S1, table_s1.xlsx contains ER-lipid Table S2, and table_s2.xlsx
     contains whole-cell Table S3. All 87 strain rows were read; full lipid matrices
     were not reanalyzed.'
+- reference: DOI:10.1038/s41467-023-40530-4
+  snippet: important for bulk autophagy
+  notes: Wang et al., Figure 2 and Discussion. Several cytosolic reporters and proteomic
+    comparisons support broader effects of Rop1 loss in this study. The difference
+    from the mostly retained bulk readouts reported by Zou et al. remains unresolved.
+    The purified yeast Rop1 used for membrane curvature work came from S. japonicus.
+- reference: DOI:10.1080/15548627.2023.2214029
+  snippet: promotes reticulophagy without Atg8-binding capacity
+  notes: Fukuda et al., indexed abstract. The authors distinguish an ER membrane organization
+    role for Hva22 from the receptor activity that recruits the autophagic machinery.
+    The comparison with budding yeast Atg40 supports separate nodes for the two functions
+    in fission yeast.
 discussions:
 - discussion_id: er-phagy-route-scope-and-flux
   prompt: Review route-inclusive scope and cargo-selective degradative flux.
@@ -124,6 +136,19 @@ discussions:
     differences. Original source-data archives, raw images, full lipid-matrix reanalysis,
     stock sequences and 2020 analysis scripts remain outside the inspection. No independent
     scientific sign-off or exhaustive literature/notice clearance is claimed.
+- discussion_id: er-phagy-hva22-membrane
+  prompt: Which membrane does Hva22 remodel during cortical ER turnover?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-19'
+  attaches_to:
+  - causal_graphs#er_phagy_epr1_hva22
+  rationale: The Rtn1 comparison supports a defect in cargo enclosure. It does not
+    distinguish remodeling of ER cargo from remodeling of the surrounding membrane.
+    The extent of the bulk defect also differs among studies. The names Hva22, Yep1
+    and Rop1 refer to the same locus. These differences cannot be resolved by treating
+    them as separate proteins.
 curation_history:
 - timestamp: '2026-10-06T12:48:38Z'
   curator: codex
@@ -156,6 +181,15 @@ curation_history:
     prevalence, complete cargo mass balance, paid research or independent sign-off
     is claimed.
   llm_assisted: true
+- timestamp: '2026-12-19T21:27:06Z'
+  curator: codex
+  action: CURATE_CAUSAL_GRAPH
+  changes: Add a graph for receptor binding, cortical cargo enclosure and vacuolar
+    ER turnover in Schizosaccharomyces pombe. Document the two reference proteins
+    and the laboratory example. Preserve the existing Atg40 graph and the broader
+    trait definition. Keep the differences among bulk autophagy readouts open for
+    review.
+  llm_assisted: true
 canonical_examples:
 - taxon_id: NCBITaxon:4932
   taxon_label: Saccharomyces cerevisiae
@@ -169,6 +203,14 @@ canonical_examples:
     file named table_s3.docx. This is a reporter-based degradative phenotype, not
     complete ER mass balance, natural-isolate prevalence or physical identity with
     the S288c reference protein stock.'
+- taxon_id: NCBITaxon:4896
+  taxon_label: Schizosaccharomyces pombe
+  reference: DOI:10.1371/journal.pbio.3002372
+  note: Zou et al., Figures 1C–F and S3C. Laboratory S. pombe cells showed vacuolar
+    delivery and processing of ER markers. The Rtn1 reporter distinguishes cortical
+    ER from nuclear envelope. S2 Table lists compatible reporter strains in rows 10–11
+    and 59–60 without an explicit panel key. This species example makes no assignment
+    to an individual stock, the reference strain 972 or natural isolates.
 causal_graphs:
 - graph_id: er_phagy_atg40_membrane_remodeling
   title: Atg40-dependent ER remodeling in yeast macro-ER-phagy
@@ -296,3 +338,174 @@ causal_graphs:
         The phenotype bridge is scoped to this macro route. Reporter processing is
         not complete ER destruction, a fixed rate, proof of every lipid/protein cargo
         being degraded or evidence that all ER-phagy uses Atg40.
+- graph_id: er_phagy_epr1_hva22
+  title: Recruitment and enclosure of ER cargo in fission yeast
+  description: In Schizosaccharomyces pombe, Epr1 couples ER membranes to Atg8 during
+    ER stress. Hva22 promotes enclosure of cortical ER cargo. Loss of either function
+    can impair ER turnover.
+  scope_status: MECHANISTIC
+  scope_notes: The graph covers a macroautophagic route in laboratory fission yeast.
+    The Epr1 contribution is supported under ER stress. The cortical cargo protection
+    comparison comes from nitrogen starvation. These branches do not imply that both
+    proteins are obligatory in every condition or that they bind one another. The
+    results do not identify a direct scission reaction, resolve the extent of bulk
+    autophagy defects or exclude microautophagy.
+  nodes:
+  - node_id: er_epr1
+    label: Epr1 ER-phagy receptor
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - epr1
+    description: Soluble receptor that links Atg8 to proteins of the VAP family in
+      the ER membrane during ER stress.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The J domain and zinc finger families describe parts of Epr1.
+      The receptor node represents the whole protein. Its binding activity has a separate
+      GO term.
+    protein_examples:
+    - uniprot_id: UniProtKB:O14213
+      protein_label: ER-phagy receptor 1
+      taxon_id: NCBITaxon:284812
+      taxon_label: Schizosaccharomyces pombe (strain 972 / ATCC 24843)
+      entry_status: REVIEWED
+      proteome_id: UP000002485
+      retrieved_on: '2026-12-19'
+      entry_version: 151
+      sequence_version: 1
+      role: Fission yeast Epr1 at SPAC6B12.08, also called Mug185. The reviewed entry
+        represents the strain 972 reference protein.
+      evidence:
+      - reference: DOI:10.1016/j.molcel.2020.07.019
+        snippet: a soluble Atg8-interacting ER-phagy receptor
+        notes: Zhao et al., indexed abstract. The paper assigns the receptor role
+          to Epr1 in Schizosaccharomyces pombe. O14213 supplies the name, locus and
+          reference proteome. The abstract does not identify an experimental sequence.
+      gene_symbol: epr1
+  - node_id: er_hva22
+    label: Hva22 ER membrane protein
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - hva22
+    - rop1
+    - yep1
+    description: The membrane protein called Yep1 or Rop1 in studies of autophagy
+      in fission yeast. It promotes enclosure of cortical ER cargo.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR004345 and Pfam PF03134 cover the wider membrane
+      protein family. Family membership alone does not establish this protein’s role
+      in ER cargo enclosure.
+    protein_examples:
+    - uniprot_id: UniProtKB:O14355
+      protein_label: ER membrane organization protein Hva22
+      taxon_id: NCBITaxon:284812
+      taxon_label: Schizosaccharomyces pombe (strain 972 / ATCC 24843)
+      entry_status: REVIEWED
+      proteome_id: UP000002485
+      retrieved_on: '2026-12-19'
+      entry_version: 115
+      sequence_version: 2
+      role: S. pombe reference product of SPBC30D10.09c. The names Hva22, Yep1 and
+        Rop1 identify the same protein. Yop1 is a different protein used as an ER
+        marker.
+      evidence:
+      - reference: DOI:10.1371/journal.pbio.3002372
+        snippet: gene SPBC30D10.09c
+        notes: Zou et al., Results and Figure 1. The authors name the locus yep1.
+          O14355 lists hva22, yep1 and rop1 at that locus. The 166-residue reference
+          is sequence version 2. Neither the reporter strains nor the sequence accession
+          printed in the phylogeny establishes an exact match to that version.
+      gene_symbol: hva22
+  - node_id: er_autophagosome_adaptor
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0140506
+    label: endoplasmic reticulum-autophagosome adaptor activity
+    description: Binding that brings an ER membrane together with the developing autophagosomal
+      membrane.
+  - node_id: cortical_er_engulfment
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0061736
+    label: engulfment of target by autophagosome
+    description: An autophagosomal membrane surrounds cortical ER material. The evidence
+      for enclosure comes from the accessibility of a cortical ER reporter.
+  - node_id: fission_yeast_reticulophagy
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0061709
+    label: reticulophagy
+    description: Selective macroautophagic delivery and degradation of ER material
+      in the vacuole.
+  - node_id: er_turnover_phenotype
+    node_type: TRAIT
+    grounding: traitmech:000642
+    label: ER-phagy
+    description: The capacity to degrade portions of the ER selectively. This trait
+      also covers routes outside macroautophagy.
+  edges:
+  - subject: er_epr1
+    predicate: enables
+    predicate_id: RO:0002327
+    object: er_autophagosome_adaptor
+    description: Epr1 couples ER membrane proteins to Atg8.
+    evidence:
+    - reference: DOI:10.1016/j.molcel.2020.07.019
+      snippet: Bridging an Atg8-VAP association
+      notes: Zhao et al., abstract. Epr1 associates with VAP proteins at the ER and
+        binds Atg8. The reported bypass of Epr1 by an alternative physical link supports
+        the adaptor function. VAP proteins have additional roles.
+  - subject: er_autophagosome_adaptor
+    predicate: causally upstream of or within
+    predicate_id: RO:0002418
+    object: fission_yeast_reticulophagy
+    description: Receptor binding helps recruit autophagic membranes to the ER during
+      ER stress.
+    evidence:
+    - reference: DOI:10.1016/j.molcel.2020.07.019
+      snippet: ER stress-induced ER-phagy in the fission yeast Schizosaccharomyces
+        pombe requires Epr1
+      notes: Zhao et al., abstract. The requirement for Epr1 and the functional bypass
+        support recruitment in this response. The evidence does not make Epr1 obligatory
+        in all nutrient conditions.
+  - subject: er_hva22
+    predicate: acts upstream of or within, positive effect
+    predicate_id: RO:0004032
+    object: cortical_er_engulfment
+    description: Hva22 promotes enclosure of cortical ER cargo after initial recruitment.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.3002372
+      snippet: cortical-ER-phagy cargos not enclosed within autophagosomes
+      notes: Zou et al., Results and Figure S3C. The cortical Rtn1 reporter retained
+        a protected vacuolar signal in starved controls. Puncta in cells lacking Yep1
+        remained accessible. Epr1 and Atg8 still formed early puncta together, as
+        reported for Figure S2A. The data leave the membrane on which Yep1 acts unresolved.
+  - subject: cortical_er_engulfment
+    predicate: causally upstream of or within
+    predicate_id: RO:0002418
+    object: fission_yeast_reticulophagy
+    description: Enclosure contributes to vacuolar turnover of cortical ER material.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.3002372
+      snippet: processing of Rtn1-GFP and Ish1-GFP
+      notes: Zou et al., Figures 1F and S3C, S1 Data, Fig 1F, E2:H4. Rtn1 marks cortical
+        ER. Mean processing fell from 52.67% to 0.31% without Yep1 under nitrogen
+        starvation and from 14.71% to 0.83% under ER stress. Each mean uses three
+        measurements. Figure 1G follows a distinct nuclear envelope marker. Reporter
+        processing alone would not locate the block.
+  - subject: fission_yeast_reticulophagy
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: er_turnover_phenotype
+    description: Selective delivery and degradation of ER reporters demonstrate the
+      ER-phagy phenotype in fission yeast.
+    evidence:
+    - reference: DOI:10.1038/s41467-023-40530-4
+      snippet: the Yop1 portion of the fusion protein was digested
+      notes: Wang et al., Figure 1b–d. The cortical ER marker Yop1 accumulated in
+        vacuoles and underwent cleavage during nitrogen starvation. Loss of Rop1 impaired
+        both readouts. Additional effects on cytosolic cargo preclude an inference
+        of exclusive ER specificity for Rop1.
+    - reference: DOI:10.1371/journal.pbio.3002372
+      snippet: Reintroducing Yep1 into yep1Δ cells completely rescued the defect.
+      notes: Zou et al., Figure 1C–E and S1 Data. Ost4 redistribution and Erg11 processing
+        support the ER phenotype. Reintroduction restored processing in both Erg11
+        panels. Their printed treatment headings disagree with the caption, and the
+        workbook gives time alone. No individual condition is assigned here to D or
+        E.
