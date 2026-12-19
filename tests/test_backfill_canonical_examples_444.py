@@ -58,7 +58,9 @@ def test_the_four_reviewed_evidence_gaps_leave_the_live_queue() -> None:
     assert migration.expected_queue() == set()
     for slug in migration.DEFERRED:
         doc = _trait(slug)
-        assert not doc.get("canonical_examples"), slug
+        if doc.get("canonical_examples"):
+            path = ROOT / "data" / "traits" / f"{slug}.yaml"
+            assert migration.is_causal_successor(slug, path, doc), slug
         assert any(
             event["action"] == migration.DEFER_ACTION
             and "No paid research was used" in event["changes"]
@@ -109,8 +111,15 @@ def test_reviewed_citation_successor_replay_is_exact(tmp_path, monkeypatch, drif
 @pytest.mark.parametrize(
     "drift", [None, "note", "identifier", "history", "manifest", "source", "sections", "target"]
 )
-def test_causal_successor_is_an_exact_no_op(tmp_path, monkeypatch, drift):
-    slug = "morphology/cell_width_small"
+@pytest.mark.parametrize(
+    "slug",
+    [
+        "morphology/cell_width_small",
+        "environment/temperature_delta_very_low",
+        "environment/temperature_delta_low",
+    ],
+)
+def test_causal_successor_is_an_exact_no_op(tmp_path, monkeypatch, drift, slug):
     doc = _trait(slug)
     record = Path("data/traits") / f"{slug}.yaml"
     path = tmp_path / record
@@ -142,14 +151,18 @@ def test_causal_successor_is_an_exact_no_op(tmp_path, monkeypatch, drift):
     (tmp_path / history).parent.mkdir(parents=True)
     (tmp_path / history).write_text(yaml.safe_dump(change))
     monkeypatch.setattr(migration, "REPO_ROOT", tmp_path)
-    monkeypatch.setattr(migration, "TRANCHE", {slug: migration.TRANCHE[slug]})
-    monkeypatch.setattr(migration, "DEFERRED", {})
+    deferred = slug in migration.DEFERRED
+    original = {} if deferred else {slug: migration.TRANCHE[slug]}
+    gaps = {slug: migration.DEFERRED[slug]} if deferred else {}
+    monkeypatch.setattr(migration, "TRANCHE", original)
+    monkeypatch.setattr(migration, "DEFERRED", gaps)
     monkeypatch.setattr(migration, "validate_ledger", lambda: None)
     monkeypatch.setattr(migration, "expected_queue", set)
     monkeypatch.setattr(migration, "_write", lambda *_: pytest.fail("unexpected replay write"))
     before = path.read_bytes()
     if drift:
-        with pytest.raises(ValueError, match="gained examples"):
+        error = "deferred record unexpectedly has examples" if deferred else "gained examples"
+        with pytest.raises(ValueError, match=error):
             migration.apply(write=True)
     else:
         assert migration.apply(write=True) == 0

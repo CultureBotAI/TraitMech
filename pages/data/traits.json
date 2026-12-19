@@ -45404,8 +45404,8 @@
   {
     "identifier": "METPO:1000484",
     "label": "temperature delta low",
-    "definition": "A temperature delta phenotype with a growth-supporting temperature breadth of approximately 5\u201310 \u00b0C, characteristic of organisms with limited thermal-tolerance breadth.",
-    "definition_source": "DOI:10.1146/annurev-micro-091313-103612",
+    "definition": "A temperature delta phenotype in which the highest and lowest temperatures reported to support growth differ by approximately 5\u201310 \u00b0C.",
+    "definition_source": "DOI:10.3354/ab00256",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -45421,175 +45421,95 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-micro-091313-103612",
-        "snippet": "more unsaturated fatty acids",
-        "notes": "Membrane-adaptation review supports limited thermal-adaptation flexibility as the basis of narrow thermal-tolerance breadths."
+        "reference": "DOI:10.3354/ab00256",
+        "snippet": "narrower growth temperature range (6\u00b0C)",
+        "notes": "The authors report the width for CCMP 1871 directly in their discussion."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2021.642811",
+        "snippet": "Nitzschia filiformis did not grow at 5\u00b0C",
+        "notes": "In a separate diatom comparison the authors distinguish no growth from the positive growth rates of other strains at the same temperature."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "temperature_delta_low_limited_breadth",
-        "title": "Temperature-delta-low limited-breadth thermal adaptation",
+        "graph_id": "phaeocystis_antarctica_observed_thermal_breadth",
+        "title": "A 6 \u00b0C growth span for Phaeocystis antarctica CCMP 1871",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking limited thermal-adaptation flexibility to a 5\u201310 \u00b0C temperature growth breadth.",
+        "scope_notes": "This estimate depends on which temperatures were tested. The authors cite observations of growth below 0 \u00b0C elsewhere. A limit for the whole species or a common molecular explanation for a 6 \u00b0C span would go beyond these observations.",
+        "description": "CCMP 1871 grew at 0, 2, 4 and 6 \u00b0C and showed no growth at \u22122 or 8 \u00b0C. The fastest growth occurred at 4 \u00b0C, inside the observed interval.",
         "nodes": [
           {
-            "node_id": "temperature_delta_low_trait",
+            "node_id": "temperature_delta_low",
             "label": "temperature delta low",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000484",
-            "description": "Temperature growth-supporting breadth approximately 5\u201310 \u00b0C."
+            "description": "A temperature delta phenotype in which the highest and lowest temperatures reported to support growth differ by approximately 5\u201310 \u00b0C.",
+            "grounding": "METPO:1000484"
           },
           {
             "node_id": "temperature_delta",
             "label": "temperature delta",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000303",
-            "description": "Breadth of the growth-supporting ambient-temperature range."
+            "description": "The difference between the two reported growth temperatures at the ends of an interval.",
+            "grounding": "METPO:1000303"
           },
           {
-            "node_id": "limited_thermal_adaptation",
-            "label": "limited thermal-adaptation flexibility",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Modest capacity to remodel membrane lipids and enzymes across small temperature shifts."
+            "node_id": "growth_temperature_interval",
+            "label": "temperature range",
+            "node_type": "TRAIT",
+            "description": "The temperatures from 0 to 6 \u00b0C at which the study reports growth of Phaeocystis antarctica.",
+            "grounding": "METPO:1000306"
           },
           {
-            "node_id": "temperature_decrease",
-            "label": "temperature decrease",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "A drop in ambient growth temperature (cooling)."
-          },
-          {
-            "node_id": "membrane_rigidity",
-            "label": "membrane rigidification/thickening",
+            "node_id": "maximum_growth_rate",
+            "label": "growth rate",
             "node_type": "QUALITY",
-            "description": "Reduced bilayer fluidity and increased thickness on cooling, with liquid-crystalline-to-gel transition."
-          },
-          {
-            "node_id": "unsaturated_fatty_acids",
-            "label": "membrane unsaturated fatty acids",
-            "node_type": "CHEMICAL",
-            "description": "Unsaturated fatty acids incorporated into membrane lipids that lower the bilayer melting point."
-          },
-          {
-            "node_id": "homeoviscous_adaptation",
-            "label": "homeoviscous adaptation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Lipid remodeling that maintains membrane fluidity across temperature, restoring bilayer fluidity.",
-            "grounding": "METPO:1016200"
-          },
-          {
-            "node_id": "anteiso_bcfa_shift",
-            "label": "iso-to-anteiso branched-chain fatty acid shift",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Long-term membrane fluidization via iso-to-anteiso branched-chain fatty acid switching."
+            "description": "The maximum growth rate estimated from chlorophyll measurements at each temperature in the comparison.",
+            "grounding": "PATO:0001492"
           }
         ],
         "edges": [
           {
-            "subject": "limited_thermal_adaptation",
-            "predicate": "confers",
-            "object": "temperature_delta_low_trait",
-            "description": "Limited thermal-adaptation flexibility yields a 5\u201310 \u00b0C temperature-delta breadth.",
+            "subject": "maximum_growth_rate",
+            "predicate": "associated with",
+            "object": "growth_temperature_interval",
+            "description": "The growth rate of CCMP 1871 rose from 0 to 4 \u00b0C and fell at 6 \u00b0C. The observation at 6 \u00b0C still counts as growth.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-micro-091313-103612",
-                "snippet": "more unsaturated fatty acids",
-                "notes": "Supports limited thermal-adaptation flexibility as the basis of narrow breadth."
+                "reference": "DOI:10.3354/ab00256",
+                "snippet": "increased significantly from 0 to 4\u00b0C",
+                "notes": "The authors report a decrease at 6 \u00b0C and a positive rate in Table 1."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "temperature_delta_low_trait",
-            "predicate": "is a",
-            "object": "temperature_delta",
-            "description": "Temperature delta low is a quantitative bin of the temperature-delta phenotype.",
+            "subject": "growth_temperature_interval",
+            "predicate": "defines",
+            "object": "temperature_delta_low",
+            "description": "The two positive endpoints give a breadth of 6 \u2212 0 = 6 \u00b0C.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/s0300-9629(97)00003-0",
-                "snippet": "adapted to environments of high temperature",
-                "notes": "Supports the 5\u201310 \u00b0C breadth as a value within the temperature-delta distribution."
+                "reference": "DOI:10.3354/ab00256",
+                "snippet": "0 to 6, and 4 to 8\u00b0C",
+                "notes": "The first interval quoted here is for P. antarctica. The second belongs to P. pouchetii."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "temperature_delta_low",
+            "predicate": "is a",
+            "object": "temperature_delta",
+            "description": "A width of 6 \u00b0C places this observation in the 5\u201310 \u00b0C temperature delta class.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3354/ab00256",
+                "snippet": "16\u201332, 0\u20136, and 4\u20138\u00b0C",
+                "notes": "In the abstract the middle interval is for P. antarctica. The width is a temperature difference."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "temperature_decrease",
-            "predicate": "causes",
-            "object": "membrane_rigidity",
-            "description": "Cooling reduces bilayer fluidity, inducing membrane rigidification and thickening.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.03925-23",
-                "notes": "Decreasing temperature induces membrane rigidification and thickening, producing a liquid-crystalline-to-gel phase transition."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "unsaturated_fatty_acids",
-            "predicate": "contributes to",
-            "object": "homeoviscous_adaptation",
-            "description": "Increased membrane unsaturated fatty acids counter low-temperature rigidification and restore bilayer fluidity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-micro-091313-103612",
-                "notes": "Bacteria perform homoviscous adaptation by increasing membrane unsaturated fatty acids as growth temperature decreases, thereby restoring bilayer fluidity."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "homeoviscous_adaptation",
-            "predicate": "counteracts",
-            "object": "membrane_rigidity",
-            "description": "Homeoviscous adaptation restores fluidity, opposing cold-induced membrane rigidification.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-micro-091313-103612",
-                "notes": "Homeoviscous adaptation restores bilayer fluidity against rigidification as growth temperature decreases."
-              }
-            ]
-          },
-          {
-            "subject": "temperature_decrease",
-            "predicate": "shifts",
-            "object": "anteiso_bcfa_shift",
-            "description": "Low-temperature acclimation drives iso-to-anteiso branched-chain fatty acid switching for membrane fluidization.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s42770-023-01057-4",
-                "notes": "Predominant long-term adaptation to low temperatures occurs via fluidization of the membrane by chain branching, specifically iso-to-anteiso SFA switching."
-              }
-            ]
-          },
-          {
-            "subject": "anteiso_bcfa_shift",
-            "predicate": "contributes to",
-            "object": "homeoviscous_adaptation",
-            "description": "Branched-chain fatty acid remodeling fluidizes the membrane, supporting homeoviscous adaptation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s42770-023-01057-4",
-                "notes": "Long-term low-temperature adaptation fluidizes the membrane via introduction of chain branching, a homeoviscous mechanism."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "limited_thermal_adaptation",
-            "predicate": "limits",
-            "object": "homeoviscous_adaptation",
-            "description": "Impaired acyl-chain remodeling capacity constrains homeoviscous adaptation flexibility, narrowing thermal breadth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1101/2023.11.10.566608",
-                "notes": "Impaired homeoviscous adaptation: unable to regulate the acyl chain profile to the same extent in response to temperature fluctuations."
-              }
-            ],
-            "predicate_id": "RO:0002212"
           }
         ]
       }
@@ -45671,14 +45591,29 @@
         "action": "GROUND_CAUSAL_NODES",
         "changes": "Grounded 1 causal-node grounding field(s) via mappings/node_grounding.tsv (METPO:1016200\u00d71).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T03:58:54Z",
+        "curator": "codex",
+        "action": "GROUND_LOW_TEMPERATURE_DELTA_IN_A_REPORTED_ANTARCTIC_GROWTH_SERIES",
+        "changes": "Link CCMP 1871 to the 5\u201310 \u00b0C temperature delta class using growth at 0 and 6 \u00b0C. Keep the optimum at 4 \u00b0C separate and remove unsupported claims about limits on membrane adaptation.",
+        "llm_assisted": true
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:33657",
+        "taxon_label": "Phaeocystis antarctica",
+        "reference": "DOI:10.3354/ab00256",
+        "note": "CCMP 1871 from the Bellingshausen Sea grew from 0 to 6 \u00b0C in this study, a span of 6 \u00b0C. The authors recorded no growth at \u22122 or 8 \u00b0C."
       }
     ]
   },
   {
     "identifier": "METPO:1000485",
     "label": "temperature delta mid1",
-    "definition": "A temperature delta phenotype with a growth-supporting temperature breadth of approximately 10\u201320 \u00b0C, characteristic of organisms with moderate thermal-tolerance breadth.",
-    "definition_source": "DOI:10.1146/annurev-micro-091313-103612",
+    "definition": "A temperature delta phenotype in which the highest and lowest temperatures reported to support growth differ by approximately 10\u201320 \u00b0C.",
+    "definition_source": "DOI:10.1099/ijsem.0.006018",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -45694,9 +45629,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-micro-091313-103612",
-        "snippet": "more unsaturated fatty acids",
-        "notes": "Membrane-adaptation review supports moderate homoviscous remodeling capacity as common among generalist mesophiles."
+        "reference": "DOI:10.1099/ijsem.0.006018",
+        "snippet": "grew at 20-35 \u00b0C (optimum, 28 \u00b0C)",
+        "notes": "The endpoints differ by 15 \u00b0C for this sediment isolate. The temperature of best growth is a separate measurement."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2021.642811",
+        "snippet": "the lowest tested temperature",
+        "notes": "A separate comparison of benthic diatoms illustrates how the tested temperatures can limit an estimate of breadth."
       }
     ],
     "canonical_examples": [
@@ -45704,203 +45644,85 @@
         "taxon_id": "NCBITaxon:2781979",
         "taxon_label": "Pontibacterium sinense",
         "reference": "DOI:10.1099/ijsem.0.006018",
-        "note": "Pontibacterium sinense N1Y112T grew from 20 to 35 degrees C, a 15-degree breadth wholly inside the approximately 10-20-degree delta bin."
+        "note": "Strain N1Y112 grew at 20\u201335 \u00b0C, a breadth of 15 \u00b0C. Its reported optimum was 28 \u00b0C."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "temperature_delta_mid1_moderate_breadth",
-        "title": "Temperature-delta-mid1 moderate-breadth thermal adaptation",
+        "graph_id": "pontibacterium_sinense_observed_thermal_breadth",
+        "title": "A 15 \u00b0C difference between the growth limits of Pontibacterium sinense N1Y112",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking moderate thermal-adaptation flexibility to a 10\u201320 \u00b0C temperature growth breadth.",
+        "scope_notes": "The difference describes the reported interval for N1Y112. Neither endpoint identifies a molecular cause of the observed span. The report does not establish how closely the two observations approach absolute growth limits.",
+        "description": "The coastal sediment isolate grew from 20 to 35 \u00b0C. The authors report best growth at 28 \u00b0C. Only the lower and upper growth temperatures enter the calculation of breadth.",
         "nodes": [
           {
-            "node_id": "temperature_delta_mid1_trait",
+            "node_id": "temperature_delta_mid1",
             "label": "temperature delta mid1",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000485",
-            "description": "Temperature growth-supporting breadth approximately 10\u201320 \u00b0C."
+            "description": "A temperature delta phenotype in which the highest and lowest temperatures reported to support growth differ by approximately 10\u201320 \u00b0C.",
+            "grounding": "METPO:1000485"
           },
           {
             "node_id": "temperature_delta",
             "label": "temperature delta",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000303",
-            "description": "Breadth of the growth-supporting ambient-temperature range."
+            "description": "The difference between the two reported growth temperatures at the ends of an interval.",
+            "grounding": "METPO:1000303"
           },
           {
-            "node_id": "moderate_thermal_adaptation",
-            "label": "moderate thermal-adaptation flexibility",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Mid-range capacity to remodel membrane lipids and enzymes across temperature shifts of ~10\u201320 \u00b0C."
+            "node_id": "growth_temperature_interval",
+            "label": "temperature range",
+            "node_type": "TRAIT",
+            "description": "The temperatures from 20 to 35 \u00b0C at which the study reports growth of Pontibacterium sinense.",
+            "grounding": "METPO:1000306"
           },
           {
-            "node_id": "temperature_decrease",
-            "label": "decrease in ambient temperature",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "A drop in ambient growth temperature, the proximal cue for cold membrane adaptation."
-          },
-          {
-            "node_id": "membrane_unsaturated_fatty_acids",
-            "label": "membrane unsaturated fatty acids",
-            "node_type": "CHEMICAL",
-            "description": "Cis-unsaturated acyl chains in membrane phospholipids whose abundance sets membrane fluidity."
-          },
-          {
-            "node_id": "membrane_fluidity",
-            "label": "membrane fluidity",
-            "node_type": "QUALITY",
-            "description": "Physical fluid state of the lipid bilayer that must be maintained across temperature shifts.",
-            "grounding": "METPO:1007505"
-          },
-          {
-            "node_id": "ufa_biosynthesis",
-            "label": "cis-unsaturated fatty acid biosynthesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Synthesis of cis-unsaturated fatty acids that remodel membrane lipids during cooling."
-          },
-          {
-            "node_id": "membrane_physical_state_change",
-            "label": "membrane physical-state change",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cold-induced change in the liquid-crystalline state of the membrane acting as a sensor event."
-          },
-          {
-            "node_id": "two_component_cold_signaling",
-            "label": "two-component cold signaling",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Two-component signal transduction triggering the cold-adaptation transcriptional response."
-          },
-          {
-            "node_id": "thermal_niche_breadth",
-            "label": "thermal niche / temperature breadth",
-            "node_type": "QUALITY",
-            "description": "Thermal tolerance niche operationally bounded by growth-supporting Tmin and Tmax."
-          },
-          {
-            "node_id": "tmin_tmax",
-            "label": "Tmin and Tmax growth boundaries",
-            "node_type": "QUALITY",
-            "description": "Minimum and maximum growth-supporting temperatures that flank the thermal niche."
+            "node_id": "growth_temperature_optimum",
+            "label": "temperature optimum",
+            "node_type": "TRAIT",
+            "description": "The temperature or temperatures at which the authors report best growth for this isolate.",
+            "grounding": "METPO:1000304"
           }
         ],
         "edges": [
           {
-            "subject": "moderate_thermal_adaptation",
-            "predicate": "confers",
-            "object": "temperature_delta_mid1_trait",
-            "description": "Moderate thermal-adaptation flexibility yields a 10\u201320 \u00b0C temperature-delta breadth.",
+            "subject": "growth_temperature_optimum",
+            "predicate": "associated with",
+            "object": "growth_temperature_interval",
+            "description": "The reported optimum of 28 \u00b0C lies inside the 20\u201335 \u00b0C interval.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-micro-091313-103612",
-                "snippet": "more unsaturated fatty acids",
-                "notes": "Supports moderate remodeling flexibility as the basis of an intermediate breadth."
+                "reference": "DOI:10.1099/ijsem.0.006018",
+                "snippet": "optimum, 28 \u00b0C",
+                "notes": "The same sentence distinguishes the optimum from the growth limits."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "temperature_delta_mid1_trait",
-            "predicate": "is a",
-            "object": "temperature_delta",
-            "description": "Temperature delta mid1 is a quantitative bin of the temperature-delta phenotype.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/s0300-9629(97)00003-0",
-                "snippet": "adapted to environments of high temperature",
-                "notes": "Supports the 10\u201320 \u00b0C breadth as a value within the temperature-delta distribution."
-              }
-            ],
-            "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "temperature_decrease",
-            "predicate": "increases",
-            "object": "ufa_biosynthesis",
-            "description": "Colder temperature shifts fatty-acid synthesis toward cis-unsaturated products to preserve membrane function.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s42770-023-01057-4",
-                "notes": "Ramon 2023 review: increased unsaturation (especially cis-MUFA) on temperature decrease; broad review support."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "ufa_biosynthesis",
-            "predicate": "increases",
-            "object": "membrane_unsaturated_fatty_acids",
-            "description": "Cis-unsaturated fatty acid biosynthesis raises the unsaturated acyl-chain content of membrane lipids.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s42770-023-01057-4",
-                "notes": "Ramon 2023: microbes increase cis-unsaturation to remodel membranes, a general cold-adaptation output."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "membrane_unsaturated_fatty_acids",
-            "predicate": "increases",
-            "object": "membrane_fluidity",
-            "description": "More unsaturated acyl chains counteract cold-induced rigidification and restore membrane fluidity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.03925-23",
-                "notes": "Sidarta 2024: desaturation fluidizes membranes; central homeoviscous-adaptation edge, generalizable."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "membrane_physical_state_change",
-            "predicate": "activates",
-            "object": "two_component_cold_signaling",
-            "description": "Cold-induced changes in the membrane liquid-crystalline state act as the upstream sensor activating two-component cold signaling.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s42770-023-01057-4",
-                "notes": "Ramon 2023: cold sensing via changes in liquid-crystalline state of membranes that activate two-component signalling."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "membrane_fluidity",
-            "predicate": "enables",
-            "object": "moderate_thermal_adaptation",
-            "description": "Maintained membrane fluidity across temperature shifts underlies the moderate thermal-adaptation flexibility that supports the breadth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.03925-23",
-                "notes": "Sidarta 2024: homeoviscous adaptation restores fluidity, the membrane-target of thermal adaptation."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "tmin_tmax",
+            "subject": "growth_temperature_interval",
             "predicate": "defines",
-            "object": "thermal_niche_breadth",
-            "description": "Growth-supporting minimum and maximum temperatures flank the thermal function and mark the thermal niche/breadth.",
+            "object": "temperature_delta_mid1",
+            "description": "The two limits for N1Y112 give a breadth of 35 \u2212 20 = 15 \u00b0C.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/pr8010121",
-                "notes": "Noll 2020: Tmin and Tmax for growth flank the function and mark the thermal tolerance/niche of an organism."
+                "reference": "DOI:10.1099/ijsem.0.006018",
+                "snippet": "The strain grew at 20-35 \u00b0C",
+                "notes": "Both reported temperatures belong to the same isolate."
               }
             ],
             "predicate_id": "METPO:2007500"
           },
           {
-            "subject": "thermal_niche_breadth",
+            "subject": "temperature_delta_mid1",
             "predicate": "is a",
             "object": "temperature_delta",
-            "description": "The Tmin/Tmax-bounded thermal niche is the breadth quantity captured by the temperature-delta phenotype.",
+            "description": "The 15 \u00b0C difference falls within the 10\u201320 \u00b0C class of temperature delta.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/pr8010121",
-                "notes": "Noll 2020: thermal breadth treated as a cardinal-temperature bounded niche property."
+                "reference": "DOI:10.1099/ijsem.0.006018",
+                "snippet": "The type strain is N1Y112T",
+                "notes": "The numerical difference is specific to the type strain in the species description. The class boundaries come from METPO."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
@@ -45971,14 +45793,21 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Pontibacterium sinense (NCBITaxon:2781979; DOI:10.1099/ijsem.0.006018). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T03:58:55Z",
+        "curator": "codex",
+        "action": "CHECK_TEMPERATURE_DELTA_AGAINST_BOTH_GROWTH_LIMITS_OF_N1Y112",
+        "changes": "Verify the interval for N1Y112 and link the 10\u201320 \u00b0C temperature delta class to both ends of the reported interval. Distinguish the derived width from the optimum.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000486",
     "label": "temperature delta mid2",
-    "definition": "A temperature delta phenotype with a growth-supporting temperature breadth of approximately 20\u201330 \u00b0C, characteristic of organisms with broad thermal-tolerance breadth.",
-    "definition_source": "DOI:10.1146/annurev-micro-091313-103612",
+    "definition": "A temperature delta phenotype in which the highest and lowest temperatures reported to support growth differ by approximately 20\u201330 \u00b0C.",
+    "definition_source": "DOI:10.1099/ijsem.0.003657",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -45994,9 +45823,14 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-micro-091313-103612",
-        "snippet": "more unsaturated fatty acids",
-        "notes": "Membrane-adaptation review supports broad homoviscous remodeling capacity as the basis of eurythermal physiology."
+        "reference": "DOI:10.1099/ijsem.0.003657",
+        "snippet": "grew at 12-40 \u00b0C (optimum, 28-30 \u00b0C)",
+        "notes": "The interval supporting growth covers 28 \u00b0C. The interval of best growth covers only 2 \u00b0C."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2021.642811",
+        "snippet": "All strains were able to grow at the highest tested temperature",
+        "notes": "The diatom comparison illustrates why the last positive measurement can leave an upper physiological limit open."
       }
     ],
     "canonical_examples": [
@@ -46004,190 +45838,88 @@
         "taxon_id": "NCBITaxon:2593654",
         "taxon_label": "Pseudomonas mangiferae",
         "reference": "DOI:10.1099/ijsem.0.003657",
-        "note": "Pseudomonas mangiferae DMKU BBB3-04T grew from 12 to 40 degrees C, a 28-degree breadth wholly inside the approximately 20-30-degree delta bin."
+        "note": "The mango bark isolate DMKU BBB3-04 grew from 12 to 40 \u00b0C, a breadth of 28 \u00b0C. Best growth occurred at 28\u201330 \u00b0C."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "temperature_delta_mid2_broad_breadth",
-        "title": "Temperature-delta-mid2 broad-breadth thermal adaptation",
+        "graph_id": "pseudomonas_mangiferae_observed_thermal_breadth",
+        "title": "A 28 \u00b0C growth span in a mango bark isolate",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed graph linking broad thermal-adaptation flexibility to a 20\u201330 \u00b0C temperature growth breadth.",
+        "scope_notes": "The class describes the difference between reported growth temperatures for this isolate. The source does not identify a shared pathway responsible for a breadth of 20\u201330 \u00b0C.",
+        "description": "The authors report growth of Pseudomonas mangiferae DMKU BBB3-04 from 12 to 40 \u00b0C. The reported optimum covers only 28\u201330 \u00b0C. Its width of 2 \u00b0C describes the peak alone.",
         "nodes": [
           {
-            "node_id": "temperature_delta_mid2_trait",
+            "node_id": "temperature_delta_mid2",
             "label": "temperature delta mid2",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000486",
-            "description": "Temperature growth-supporting breadth approximately 20\u201330 \u00b0C."
+            "description": "A temperature delta phenotype in which the highest and lowest temperatures reported to support growth differ by approximately 20\u201330 \u00b0C.",
+            "grounding": "METPO:1000486"
           },
           {
             "node_id": "temperature_delta",
             "label": "temperature delta",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000303",
-            "description": "Breadth of the growth-supporting ambient-temperature range."
+            "description": "The difference between the two reported growth temperatures at the ends of an interval.",
+            "grounding": "METPO:1000303"
           },
           {
-            "node_id": "broad_thermal_adaptation",
-            "label": "broad thermal-adaptation flexibility",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Strong capacity to remodel membrane lipids and enzymes across temperature shifts of ~20\u201330 \u00b0C."
+            "node_id": "growth_temperature_interval",
+            "label": "temperature range",
+            "node_type": "TRAIT",
+            "description": "The temperatures from 12 to 40 \u00b0C at which the study reports growth of Pseudomonas mangiferae.",
+            "grounding": "METPO:1000306"
           },
           {
-            "node_id": "des_desaturase",
-            "label": "acyl-lipid desaturase (Des)",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "Membrane desaturase that introduces double bonds into existing acyl chains."
-          },
-          {
-            "node_id": "unsaturated_fatty_acids",
-            "label": "unsaturated fatty acids",
-            "node_type": "CHEMICAL",
-            "description": "Acyl chains bearing double bonds (CHEBI:27208) that fluidize the membrane.",
-            "grounding": "CHEBI:27208"
-          },
-          {
-            "node_id": "membrane_fluidity",
-            "label": "membrane fluidity",
-            "node_type": "QUALITY",
-            "description": "Physical state of the lipid bilayer that must be maintained across temperatures for transport and growth.",
-            "grounding": "METPO:1007505"
-          },
-          {
-            "node_id": "rpos_sigma_factor",
-            "label": "RpoS sigma factor (sigma-S)",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "General stress-response sigma factor controlling stress regulons."
-          },
-          {
-            "node_id": "otsab_operon",
-            "label": "otsAB trehalose biosynthesis operon",
-            "node_type": "PATHWAY",
-            "description": "otsA/otsB pathway synthesizing trehalose-6-phosphate and trehalose."
-          },
-          {
-            "node_id": "trehalose",
-            "label": "trehalose",
-            "node_type": "CHEMICAL",
-            "description": "Compatible solute (CHEBI:18150) supporting cold/stress tolerance."
-          },
-          {
-            "node_id": "cold_tolerance",
-            "label": "cold / cold-shock tolerance",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Response to cold supporting growth/survival at low temperatures."
+            "node_id": "growth_temperature_optimum",
+            "label": "temperature optimum",
+            "node_type": "TRAIT",
+            "description": "The temperature or temperatures at which the authors report best growth for this isolate.",
+            "grounding": "METPO:1000304"
           }
         ],
         "edges": [
           {
-            "subject": "broad_thermal_adaptation",
-            "predicate": "confers",
-            "object": "temperature_delta_mid2_trait",
-            "description": "Broad thermal-adaptation flexibility yields a 20\u201330 \u00b0C temperature-delta breadth.",
+            "subject": "growth_temperature_optimum",
+            "predicate": "associated with",
+            "object": "growth_temperature_interval",
+            "description": "The best growth of DMKU BBB3-04 occurred between 28 and 30 \u00b0C, inside the full growth interval.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-micro-091313-103612",
-                "snippet": "more unsaturated fatty acids",
-                "notes": "Supports broad remodeling flexibility as the basis of broad breadth."
+                "reference": "DOI:10.1099/ijsem.0.003657",
+                "snippet": "optimum, 28-30 \u00b0C",
+                "notes": "The optimum itself covers a span of only 2 \u00b0C."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "temperature_delta_mid2_trait",
-            "predicate": "is a",
-            "object": "temperature_delta",
-            "description": "Temperature delta mid2 is a quantitative bin of the temperature-delta phenotype.",
+            "subject": "growth_temperature_interval",
+            "predicate": "defines",
+            "object": "temperature_delta_mid2",
+            "description": "Subtracting the lower growth temperature from the upper one gives 40 \u2212 12 = 28 \u00b0C.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/s0300-9629(97)00003-0",
-                "snippet": "adapted to environments of high temperature",
-                "notes": "Supports the 20\u201330 \u00b0C breadth as a value within the temperature-delta distribution."
+                "reference": "DOI:10.1099/ijsem.0.003657",
+                "snippet": "The strain grew at 12-40 \u00b0C",
+                "notes": "The two limits refer to growth of the same isolate."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "temperature_delta_mid2",
+            "predicate": "is a",
+            "object": "temperature_delta",
+            "description": "A difference of 28 \u00b0C falls within the 20\u201330 \u00b0C class of temperature delta.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijsem.0.003657",
+                "snippet": "designated DMKU BBB3-04T",
+                "notes": "The calculated breadth belongs to this isolate. Its lower optimum happens to have the same numerical value as the breadth."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "des_desaturase",
-            "predicate": "increases abundance of",
-            "object": "unsaturated_fatty_acids",
-            "description": "Desaturase remodels existing lipids, raising unsaturated:saturated fatty acid ratio.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.03925-23",
-                "notes": "A rapid change in the saturated:unsaturated fatty acid ratio by desaturation of existing lipids."
-              }
-            ]
-          },
-          {
-            "subject": "unsaturated_fatty_acids",
-            "predicate": "increases",
-            "object": "membrane_fluidity",
-            "description": "Unsaturation fluidizes the membrane, supporting homeoviscous adaptation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.03925-23",
-                "notes": "Desaturation fluidizes the membrane; strong general mechanism."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "membrane_fluidity",
-            "predicate": "enables",
-            "object": "broad_thermal_adaptation",
-            "description": "Maintaining membrane fluidity across temperatures underpins broad thermal-adaptation flexibility.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.03925-23",
-                "notes": "Homeoviscous adaptation via fluidity maintenance underlies adaptation across a temperature range."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "rpos_sigma_factor",
-            "predicate": "positively regulates expression of",
-            "object": "otsab_operon",
-            "description": "RpoS controls cold-shock-triggered induction of the otsAB operon.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s12275-023-00031-x",
-                "notes": "otsAB induction is RpoS-dependent and triggered by osmotic stress, cold shock, or stationary phase."
-              }
-            ]
-          },
-          {
-            "subject": "otsab_operon",
-            "predicate": "has output",
-            "object": "trehalose",
-            "description": "The otsAB pathway synthesizes trehalose.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s12275-023-00031-x",
-                "notes": "Trehalose is synthesized by the otsAB operon."
-              }
-            ],
-            "predicate_id": "RO:0002234"
-          },
-          {
-            "subject": "trehalose",
-            "predicate": "contributes to",
-            "object": "cold_tolerance",
-            "description": "Trehalose acts as a compatible solute supporting cold-shock tolerance.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s12275-023-00031-x",
-                "notes": "Trehalose helps cold shock tolerance."
-              }
-            ],
-            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -46269,14 +46001,21 @@
         "action": "NORMALIZED_CAUSAL_NODE_LABELS",
         "changes": "Normalized the homeoviscous-adaptation causal-node label before grounding it through proposals/metpo_traitmech_v85.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T03:58:55Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_GROWTH_BREADTH_FROM_THE_WIDTH_OF_THE_OPTIMUM_IN_DMKU_BBB3_04",
+        "changes": "Verify the 12\u201340 \u00b0C interval of DMKU BBB3-04. Use the full interval to calculate the difference and keep the 28\u201330 \u00b0C optimum separate.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000483",
     "label": "temperature delta very low",
-    "definition": "A temperature delta phenotype with a growth-supporting temperature breadth of approximately 1\u20135 \u00b0C, characteristic of stenothermal physiology.",
-    "definition_source": "DOI:10.1146/annurev-micro-091313-103612",
+    "definition": "A temperature delta phenotype in which the highest and lowest temperatures reported to support growth differ by approximately 1\u20135 \u00b0C.",
+    "definition_source": "DOI:10.3354/ab00256",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -46292,266 +46031,95 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1146/annurev-micro-091313-103612",
-        "snippet": "more unsaturated fatty acids",
-        "notes": "Membrane-adaptation review supports very narrow thermal-tolerance breadths as the stenothermal phenotype with limited membrane-remodeling flexibility."
+        "reference": "DOI:10.3354/ab00256",
+        "snippet": "0\u20136, and 4\u20138\u00b0C, respectively",
+        "notes": "The last interval in the abstract belongs to P. pouchetii AJ 01. Its endpoints are 4 \u00b0C apart."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2021.642811",
+        "snippet": "highest tested temperature of 30\u00b0C",
+        "notes": "In an independent study all four diatom strains grew at the warmest temperature examined. An endpoint at the edge of a study can leave a limit open."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "temperature_delta_very_low_stenothermal",
-        "title": "Very-low temperature-delta contextual cold-stress branches",
+        "graph_id": "phaeocystis_pouchetii_observed_thermal_breadth",
+        "title": "A 4 \u00b0C growth span for Phaeocystis pouchetii AJ 01",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a quantitative measurement, interval, or bin in the environmental phenotype hierarchy; a token protein example would misrepresent the measured value as one inherited molecular mechanism.",
-        "description": "DOI-backed contextual graph connecting cold-induced membrane rigidification, unsaturated-fatty-acid membrane remodeling, CspA/CsdA RNA support, and very limited thermal-adaptation flexibility to the 1\u20135 \u00b0C temperature-delta bin.",
+        "scope_notes": "The interval describes one culture at the temperatures examined. Wang and colleagues cite growth at 2 \u00b0C in another study. The observed breadth cannot establish a lower limit for every strain or explain what restricts growth.",
+        "description": "AJ 01 grew at 4, 6 and 8 \u00b0C. The rate was highest at 8 \u00b0C. The nearest temperatures tested outside that span were 2 and 12 \u00b0C, where the authors recorded no growth.",
         "nodes": [
           {
-            "node_id": "temperature_delta_very_low_trait",
+            "node_id": "temperature_delta_very_low",
             "label": "temperature delta very low",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000483",
-            "description": "Temperature growth-supporting breadth approximately 1\u20135 \u00b0C."
+            "description": "A temperature delta phenotype in which the highest and lowest temperatures reported to support growth differ by approximately 1\u20135 \u00b0C.",
+            "grounding": "METPO:1000483"
           },
           {
             "node_id": "temperature_delta",
             "label": "temperature delta",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000303",
-            "description": "Breadth of the growth-supporting ambient-temperature range."
+            "description": "The difference between the two reported growth temperatures at the ends of an interval.",
+            "grounding": "METPO:1000303"
           },
           {
-            "node_id": "very_limited_thermal_adaptation",
-            "label": "very limited thermal-adaptation flexibility",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Narrow capacity to remodel membrane lipid composition and enzyme repertoire across temperature shifts."
+            "node_id": "growth_temperature_interval",
+            "label": "temperature range",
+            "node_type": "TRAIT",
+            "description": "The temperatures from 4 to 8 \u00b0C at which the study reports growth of Phaeocystis pouchetii.",
+            "grounding": "METPO:1000306"
           },
           {
-            "node_id": "unsaturated_fatty_acid_content",
-            "label": "unsaturated fatty acid content",
+            "node_id": "maximum_growth_rate",
+            "label": "growth rate",
             "node_type": "QUALITY",
-            "description": "Relative proportion of unsaturated fatty acids in membrane phospholipids."
-          },
-          {
-            "node_id": "membrane_fluidity",
-            "label": "membrane fluidity",
-            "node_type": "QUALITY",
-            "description": "Physical fluidity of the cell membrane, central to homeoviscous adaptation.",
-            "grounding": "METPO:1007505"
-          },
-          {
-            "node_id": "cold_shock",
-            "label": "cold shock",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Abrupt decrease in ambient temperature."
-          },
-          {
-            "node_id": "cspa_protein",
-            "label": "CspA cold-shock protein",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "RNA chaperone induced upon cold shock that promotes single-stranded RNA states."
-          },
-          {
-            "node_id": "csda_helicase",
-            "label": "CsdA DEAD-box RNA helicase",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label within a quantitative measurement graph; no exact semantic family term was established for this aggregate use.",
-            "description": "DEAD-box RNA helicase that assists ribosomes and RNA remodeling at low temperature."
-          },
-          {
-            "node_id": "large_ribosomal_subunit_biogenesis",
-            "label": "50S ribosomal subunit biogenesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Biogenesis of the bacterial large ribosomal subunit at low temperature."
-          },
-          {
-            "node_id": "low_temperature_membrane_transport",
-            "label": "membrane transport at low temperature",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Maintenance of membrane permeability, diffusion, and membrane-protein function under low-temperature stress."
-          },
-          {
-            "node_id": "cold_rna_metabolism",
-            "label": "RNA metabolism at low temperature",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "RNA chaperone and helicase activity that preserves translation and ribosomal-subunit biogenesis during cold stress."
+            "description": "The maximum growth rate estimated from chlorophyll measurements at each temperature in the comparison.",
+            "grounding": "PATO:0001492"
           }
         ],
         "edges": [
           {
-            "subject": "very_limited_thermal_adaptation",
-            "predicate": "confers",
-            "object": "temperature_delta_very_low_trait",
-            "description": "Very limited thermal-adaptation flexibility yields a 1\u20135 \u00b0C temperature-delta breadth.",
+            "subject": "maximum_growth_rate",
+            "predicate": "associated with",
+            "object": "growth_temperature_interval",
+            "description": "The highest measured rate for AJ 01 occurred at 8 \u00b0C. Table 1 also records positive rates at 4 and 6 \u00b0C.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-micro-091313-103612",
-                "snippet": "more unsaturated fatty acids",
-                "notes": "Supports very limited remodeling flexibility as the basis of stenothermal breadth."
+                "reference": "DOI:10.3354/ab00256",
+                "snippet": "reached a maximum at 8\u00b0C",
+                "notes": "The result concerns growth rate. The study reports no growth at 2 or 12 \u00b0C."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "temperature_delta_very_low_trait",
-            "predicate": "is a",
-            "object": "temperature_delta",
-            "description": "Temperature delta very low is a quantitative bin of the temperature-delta phenotype.",
+            "subject": "growth_temperature_interval",
+            "predicate": "defines",
+            "object": "temperature_delta_very_low",
+            "description": "Subtracting 4 \u00b0C from 8 \u00b0C gives a growth breadth of 4 \u00b0C.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/s0300-9629(97)00003-0",
-                "snippet": "adapted to environments of high temperature",
-                "notes": "Supports the 1\u20135 \u00b0C breadth as a value within the temperature-delta distribution."
+                "reference": "DOI:10.3354/ab00256",
+                "snippet": "4 to 8\u00b0C, respectively",
+                "notes": "The last of the three intervals in the results is for P. pouchetii."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "temperature_delta_very_low",
+            "predicate": "is a",
+            "object": "temperature_delta",
+            "description": "This observed breadth falls within the 1\u20135 \u00b0C class of temperature delta.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3354/ab00256",
+                "snippet": "range in our study (only 4\u00b0C)",
+                "notes": "The authors explicitly give the difference for this culture. METPO supplies the class limits."
               }
             ],
             "predicate_id": "rdfs:subClassOf"
-          },
-          {
-            "subject": "unsaturated_fatty_acid_content",
-            "predicate": "positively regulates",
-            "object": "membrane_fluidity",
-            "description": "A higher unsaturated-fatty-acid proportion fluidizes bacterial cytoplasmic membranes and counteracts cold rigidification.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-micro-091313-103612",
-                "snippet": "incorporation of proportionally more unsaturated fatty acids",
-                "notes": "Verified against the public Annual Review of Microbiology abstract; de Mendoza reviews increased unsaturated fatty acid incorporation as part of homeoviscous adaptation to decreasing growth temperature."
-              },
-              {
-                "reference": "DOI:10.1111/mmi.15323",
-                "snippet": "increases with temperature or an increase in the proportion of unsaturated fatty acids and vice versa",
-                "notes": "Verified against the open Molecular Microbiology full text; Singh and Harinarayanan use E. coli unsaturated-fatty-acid perturbations as a route to membrane-fluidity loss."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "cold_shock",
-            "predicate": "positively regulates",
-            "object": "cspa_protein",
-            "description": "Cold shock strongly increases CspA cold-shock protein synthesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1046/j.1365-2958.1999.01284.x",
-                "snippet": "more than 10% of the total cellular protein synthesis",
-                "notes": "Verified against the open Molecular Microbiology full text; CspA is the major E. coli cold-shock protein and its synthesis rises sharply after temperature downshift."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "csda_helicase",
-            "predicate": "contributes to",
-            "object": "large_ribosomal_subunit_biogenesis",
-            "description": "CsdA DEAD-box RNA helicase contributes to 50S ribosomal-subunit biogenesis at low temperature.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/nar/gkh603",
-                "snippet": "CsdA is involved in the biogenesis of the large rather than the small ribosomal subunit",
-                "notes": "Verified against the open Nucleic Acids Research abstract; Charollais et al. place the E. coli CsdA helicase in 50S ribosomal-subunit biogenesis at low temperatures."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "cold_shock",
-            "predicate": "negatively regulates",
-            "object": "membrane_fluidity",
-            "description": "Cold exposure drives membrane lipids toward ordered gel states and thereby decreases functional membrane fluidity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s00792-017-0939-x",
-                "snippet": "liquid crystalline phase into the rigid gel phase",
-                "notes": "Verified against the Siliakus et al. Springer full text; the review describes low-temperature shifts from liquid-crystalline to rigid gel membrane phases."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "membrane_fluidity",
-            "predicate": "contributes to",
-            "object": "low_temperature_membrane_transport",
-            "description": "Liquid-crystalline membrane fluidity supports permeability, diffusion, and membrane-protein function at low temperature.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s00792-017-0939-x",
-                "snippet": "many membrane proteins only function in the liquid crystalline phase",
-                "notes": "Verified against the Siliakus et al. Springer full text; the review links low-temperature membrane phase to membrane-protein function."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "low_temperature_membrane_transport",
-            "predicate": "contributes to",
-            "object": "very_limited_thermal_adaptation",
-            "description": "Cold preservation of membrane transport is one contextual branch of the thermal-acclimation flexibility represented in this nonmechanistic temperature-breadth graph.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s00792-017-0939-x",
-                "snippet": "maintain the fluidity of the membrane",
-                "notes": "Verified against the Siliakus et al. Springer full text; this supports the membrane-function branch without asserting a direct universal cause of the 1-5 degree C temperature-delta bin."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "cspa_protein",
-            "predicate": "contributes to",
-            "object": "cold_rna_metabolism",
-            "description": "CspA RNA chaperone activity supports translation by reducing low-temperature RNA secondary structure.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1046/j.1365-2958.1999.01284.x",
-                "snippet": "CspA can bind to RNA without apparent sequence specificity",
-                "notes": "Verified against the open Molecular Microbiology full text; the source assigns CspA RNA-chaperone activity a role in low-temperature translation."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "csda_helicase",
-            "predicate": "contributes to",
-            "object": "cold_rna_metabolism",
-            "description": "CsdA DEAD-box helicase activity supports RNA handling and large ribosomal-subunit maturation in the cold.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/nar/gkh603",
-                "snippet": "CsdA is involved in ribosome biogenesis",
-                "notes": "Verified against the open Nucleic Acids Research abstract; CsdA supports an RNA helicase-dependent low-temperature ribosome-biogenesis branch."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "large_ribosomal_subunit_biogenesis",
-            "predicate": "contributes to",
-            "object": "cold_rna_metabolism",
-            "description": "50S ribosomal-subunit biogenesis is part of the RNA-processing and translation-support module required during cold stress.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/nar/gkh603",
-                "snippet": "deficit in free 50S subunits at low temperatures",
-                "notes": "Verified against the open Nucleic Acids Research abstract; CsdA defects in the cold appear as impaired 50S subunit accumulation."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "cold_rna_metabolism",
-            "predicate": "contributes to",
-            "object": "very_limited_thermal_adaptation",
-            "description": "Cold-supportive RNA chaperone and ribosome-biogenesis functions are a second contextual branch of the thermal-acclimation flexibility represented in this nonmechanistic temperature-breadth graph.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1046/j.1365-2958.1999.01541.x",
-                "snippet": "RNA chaperone to prevent the formation of secondary structures in RNA molecules",
-                "notes": "Verified against the Europe PMC Phadtare and Inouye abstract; this supports the RNA-function branch without asserting CspA as a universal determinant of the 1-5 degree C temperature-delta bin."
-              }
-            ],
-            "predicate_id": "RO:0002326"
           }
         ]
       }
@@ -46647,6 +46215,21 @@
         "action": "ADVERSARIAL_REVIEW_REPAIR",
         "changes": "Addressed PR #664 adversarial review issues #678 and #681: removed the unsupported membrane phase-transition temperature branch, requoted the cold RNA connector with exact Phadtare and Inouye wording, and replaced generic Springer endpoint notes with the specific Siliakus et al. full-text endpoint.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T03:58:54Z",
+        "curator": "codex",
+        "action": "GROUND_VERY_LOW_TEMPERATURE_DELTA_IN_A_REPORTED_ALGAL_GROWTH_SERIES",
+        "changes": "Use the growth rates of Phaeocystis pouchetii AJ 01 to establish the 4 \u00b0C span. Add the isolate as an example and remove the attribution of that width to a general cold response.",
+        "llm_assisted": true
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:33659",
+        "taxon_label": "Phaeocystis pouchetii",
+        "reference": "DOI:10.3354/ab00256",
+        "note": "AJ 01 from the Norwegian coast grew at 4, 6 and 8 \u00b0C. The authors report a breadth of 4 \u00b0C."
       }
     ]
   },

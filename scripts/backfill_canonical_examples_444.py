@@ -6,12 +6,11 @@ is a natural organism phenotype reported by the cited primary paper (or, for the
 BSL records, by the named public-health authority).  Quantitative notes retain the
 reported strain, interval/value, units, and assay context available in the source.
 
-Four records remain empty on purpose:
-
-* ``biosafety_level_5`` is hypothetical and therefore has no real taxon instance;
-* ``temperature_delta_very_low`` and ``temperature_delta_low`` have no retrieved
-  natural-organism paper establishing both growth endpoints inside the exact bin;
-* ``ph_range_high`` has no retrieved complete growth interval contained in its bin.
+The #444 review deferred four records. The biosafety level 5 class is
+hypothetical. The sources then available for the two narrowest temperature
+breadths and for the high pH range did not establish both growth limits.
+The ledger preserves those decisions. Replay leaves a later example intact
+only when its source manifest and edit history verify the successor.
 
 Their review is written into ``curation_history`` so the absence is an explicit
 evidence disposition, not an overlooked queue item.  No paid-research provider is
@@ -985,11 +984,12 @@ def expected_queue() -> set[str]:
 
 
 def is_causal_successor(slug: str, path: Path, doc: dict[str, Any]) -> bool:
-    """Recognize an exact, source-backed replacement of the #444 examples."""
+    """Verify a later change to examples or resolution of a #444 deferral."""
     examples = doc.get("canonical_examples") or []
     events = doc.get("curation_history") or []
+    prior_action = DEFER_ACTION if slug in DEFERRED else ADD_ACTION
     if not examples or not any(
-        e["action"] == ADD_ACTION and "issue #444" in e["changes"] for e in events[:-1]
+        e["action"] == prior_action and "issue #444" in e["changes"] for e in events[:-1]
     ):
         return False
     day = events[-1]["timestamp"][:10]
@@ -1114,6 +1114,9 @@ def apply(write: bool = False) -> int:
             added += 1
         else:
             if existing:
+                if is_causal_successor(slug, path, doc):
+                    unchanged += 1
+                    continue
                 raise ValueError(f"{slug}: deferred record unexpectedly has examples")
             record_curation_event(
                 doc,
