@@ -52,9 +52,12 @@ evidence:
     silica and altered valve structure. The mutants still made substantial biosilica.
     The review covered the main text and figures, supplement, reporting summary and
     peer-review file. The authors report no independent replication of cross-connection
-    counts or costa-height estimates. The source-data workbooks were retained without
-    reanalysis. Indentation of isolated walls measures mechanical properties and leaves
-    effects on fitness unresolved.
+    counts or costa-height estimates. Recalculation from Supplementary Data 5 reproduced
+    the per-cell summaries in Table 1. Cells W99, AG99 and AQ99 repeat the wild-type
+    mean. Dividing each line’s own mean by its area reproduces Supplementary Table
+    2. The affected densities in row 101 were excluded. The bridge medians agree with
+    Supplementary Data 1. Indentation of isolated walls measures mechanical properties
+    and leaves effects on fitness unresolved.
 - reference: DOI:10.1186/s12915-017-0400-8
   snippet: promotes silica formation by synergistic interaction with long-chain polyamines
   notes: Kotzsch et al. 2017, PMID:28738898, PMC5525289. In the cell-free assay, the
@@ -132,11 +135,21 @@ curation_history:
     hierarchy, PROPOSED status and the open umbrella-scope discussion; leave further
     mineral-specific mechanisms open.
   llm_assisted: true
+- timestamp: '2026-12-19T16:54:40Z'
+  curator: codex
+  action: CURATE_CAUSAL_GRAPH
+  changes: Identify the frustule as the mineralized structure produced in the diatom
+    example. Cite the cellular silica comparison for the contribution of Sin1 and
+    support the classification with the description of valves and girdle bands. Reconcile
+    the repeated numerator in Supplementary Data 5 with the primary measurements and
+    Supplementary Table 2. Keep the evidence for other mineral types separate.
+  llm_assisted: true
 causal_graphs:
 - graph_id: biomineral_sin1_silica_deposition
   title: Representative Sin1 contribution to microbial silica formation
-  description: In Thalassiosira pseudonana, Silicanin-1 contributes to the formation
-    of new silica in the cell wall. This is one example of microbial mineral formation.
+  description: In Thalassiosira pseudonana, Sin1 contributes to silica deposition
+    in the cell wall. The graph follows that process to diatom frustule production,
+    one form of microbial biomineralization.
   scope_status: MECHANISTIC
   scope_notes: This route covers the diatom strain CCMP1335. Three independent Sin1
     knockout lines retained substantial silica and recognizable walls. Localization
@@ -207,6 +220,12 @@ causal_graphs:
     grounding: traitmech:000690
     description: The microbe mediates the formation of a mineral phase. Here the new
       mineral is the silica deposited in a developing diatom wall.
+  - node_id: biomineral_frustule_trait
+    label: diatom frustule production
+    node_type: TRAIT
+    grounding: traitmech:000691
+    description: Production of the silica wall elements of a diatom. New valves and
+      girdle bands can form at different times.
   edges:
   - subject: biomineral_sin1
     predicate: contributes to
@@ -216,22 +235,21 @@ causal_graphs:
       strain without being indispensable for all frustule formation.
     evidence:
     - reference: DOI:10.1038/s42003-019-0436-0
-      snippet: Sin1 protein plays a role in the biogenesis of diatom biosilica
-      notes: Görlich et al. 2019, Figure 1, Table 1, Figures 2–3 and Supplementary
-        Table S2. Three independent knockout lines retained about two-thirds of wild-type
-        cellular silica and 67–77% after area normalization. The mutants had fewer
-        cross-connections and lower costae, with recognizable valves and girdle bands.
-        The study checked four predicted off-target sites only in knockout-1. The
-        article, supplement and peer-review file report no complementation experiment.
-        Morphological profiles were nested within valves. The authors describe the
-        morphology measurements as unreplicated. The growth comparison cannot exclude
-        other metabolic effects.
+      snippet: only about two-thirds of the silica content in wild-type cells
+      notes: Görlich et al., Table 1. The mean in the wild type was 110.7 fmol Si
+        per cell, compared with 72.0, 75.8 and 74.0 for the three knockout lines.
+        The cell totals show how much silica remained. They do not establish a deposition
+        rate or a universal requirement for Sin1. The study checked four predicted
+        off-target sites only in knockout-1. The article, supplement and peer-review
+        file report no complementation experiment. Morphological profiles were nested
+        within valves. The authors describe the morphology measurements as unreplicated.
+        The growth comparison cannot exclude other metabolic effects.
   - subject: biomineral_silica_deposition
     predicate: confers
     predicate_id: METPO:2007700
-    object: biomineral_trait
-    description: New deposition of biosilica into developing diatom wall elements
-      realizes the represented microbial mineral-formation phenotype.
+    object: biomineral_frustule_trait
+    description: Deposition of new silica into developing valves and girdle bands
+      gives rise to the diatom frustule.
     evidence:
     - reference: DOI:10.1186/s12915-017-0400-8
       snippet: development of a valve biosilica in each sibling cell
@@ -243,6 +261,19 @@ causal_graphs:
         of signal loss. New valve and girdle-band silica establishes mineral formation
         in this system. The time course leaves the molecular mechanism of membrane
         fusion open.
+  - subject: biomineral_frustule_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: biomineral_trait
+    description: Diatom frustule production is a form of biomineralization because
+      the cell forms new silica as part of its wall.
+    evidence:
+    - reference: DOI:10.1186/s12915-017-0400-8
+      snippet: the biomineral building blocks of diatoms are produced inside the cell
+      notes: Kotzsch et al., Background. The authors identify valves and girdle bands
+        as the silica building blocks. This supports the existing parent relation.
+        The classification does not extend the Sin1 result to other minerals or other
+        organisms.
 canonical_examples:
 - taxon_id: NCBITaxon:35128
   taxon_label: Thalassiosira pseudonana
