@@ -54,6 +54,14 @@ evidence:
     aggregates or imply universal harm, benefit, aging or rejuvenation. Supplementary
     controls were read only where described in Results; their images, raw data and
     independent strain provenance were not assessed.
+- reference: DOI:10.1371/journal.pbio.2001109
+  snippet: was subsequently segregated to the new-pole cell
+  notes: Nakaoka and Wakamoto (2017), Results and Figure 4C–D. In Schizosaccharomyces
+    pombe HN0045, a prominent Hsp104-GFP focus could persist at the old end or move
+    toward the new end before division. The authors measured the interval between
+    births of old-pole cells without a visible aggregate. The interval distribution
+    peaked at four generations. It does not measure a difference in amount between
+    sisters or test the contribution of Hsp16 to fusion.
 discussions:
 - discussion_id: unequal-aggregate-inheritance-operational-scope
   prompt: Assess the quantity-qualified definition and the level of inheritance evidence.
@@ -138,13 +146,22 @@ curation_history:
     effects, pole bias and cell fate distinct. Add a laboratory example and verify
     seven excerpts, one from a derived text of an earlier bacterial comparison.
   llm_assisted: true
+- timestamp: '2026-12-19T19:14:54Z'
+  curator: codex
+  action: CURATE_CAUSAL_GRAPH
+  changes: Add the observed intermediate of one large focus at division. Link fusion
+    to this state and the inheritance of the focus to a difference between sisters.
+    Keep the reported lineage intervals separate from pairwise differences in signal.
+    Preserve the protein example and the qualifications on reporter identity and aggregate
+    load.
+  llm_assisted: true
 causal_graphs:
 - graph_id: hsp16_aggregate_fusion_and_inheritance
   title: Hsp16 and aggregate fusion in fission yeast
   scope_status: MECHANISTIC
-  description: Fusion can concentrate pre-existing aggregates into a large focus.
-    At division one daughter can inherit most of the visible aggregate signal even
-    when the two cells are similar in size.
+  description: In fission yeast, Hsp16 helps aggregates fuse when they meet. Successive
+    mergers can leave one large visible focus. A daughter that inherits this focus
+    can receive most of the aggregate-associated signal.
   scope_notes: This representative Schizosaccharomyces pombe route combines a genetic
     comparison of aggregate fusion with observations of heat-stress recovery. The
     experiments differ in timing and conditions. Fusion is one contributor, and the
@@ -152,7 +169,10 @@ causal_graphs:
     the old pole. The no-fusion simulation is a limiting case. Hsp104-GFP imaging
     cannot measure every aggregate or separate all effects of the reporter. The graph
     makes no general claim about bacterial segregation, directed transport, aging
-    or cell fate.
+    or cell fate. In a separate study, a large focus sometimes persisted near one
+    pole over multiple generations. The interval between births of old-pole cells
+    without visible aggregates differs from the amount inherited by each sister at
+    a particular division.
   nodes:
   - node_id: hsp16_fusion_factor
     label: small heat shock protein Hsp16
@@ -202,6 +222,16 @@ causal_graphs:
     grounding: traitmech:000711
     description: Repeated observation of unequal aggregate number or amount between
       sisters. The represented route concerns differences in inherited amount.
+  - node_id: single_visible_aggregate_at_division
+    label: one large visible protein aggregate at division
+    node_type: STATE
+    description: The dividing cell has one large focus of aggregate-associated Hsp104-GFP
+      signal. Smaller aggregates may lie below the detection limit.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This state specifies the number of visible foci and the time
+      of observation. GO:0016234 denotes an inclusion body. GO:0140453 identifies
+      a reversible protein aggregate center with a protective role, and GO:0140454
+      describes its assembly. The observation alone establishes neither role nor reversibility.
   edges:
   - subject: hsp16_fusion_factor
     predicate: involved in
@@ -217,12 +247,32 @@ causal_graphs:
         axes and Results identify B as fusion and C as nucleation. The caption interchanges
         them. The assays do not establish a direct physical mechanism for Hsp16.
   - subject: protein_aggregate_fusion
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: single_visible_aggregate_at_division
+    description: Successive mergers can bring the visible aggregates together in a
+      single large focus before division.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001886
+      snippet: fusion converted the aggregates into a single large one
+      notes: Coelho et al., Results, page 4 and Figure 3A–B. The images track the
+        distribution across divisions. Panel B counts fusion and nucleation events
+        during the first cycle. A single focus need not have formed by the first division.
+  - subject: single_visible_aggregate_at_division
     predicate: confers
     predicate_id: METPO:2007700
     object: unequal_aggregate_inheritance_trait
-    description: Coalescence into a dominant focus favors unequal inheritance of aggregate-associated
-      material when one sister receives that focus.
+    description: When one daughter receives the large focus intact, the sisters inherit
+      unequal amounts of visible aggregate material.
     evidence:
+    - reference: DOI:10.1371/journal.pbio.1001886
+      snippet: asymmetrically segregated to one of the sister cells
+      notes: Coelho et al., Results, page 4 and Figures 3A and 4F–H. In both illustrated
+        recovery sequences the sisters have visible foci at division 1. At division
+        2 one sister in the illustrated pair has the large focus, and the other has
+        no detectable focus. Panel 4G compares absolute differences in amount. Panel
+        4H tracks the fraction of births without detected aggregates. A sister can
+        receive less material and still have a visible focus.
     - reference: DOI:10.1371/journal.pbio.1001886
       snippet: fusion increases segregation asymmetry
       notes: Coelho et al., abstract, Results and Figures 3A–C and 4F–H. Images follow
