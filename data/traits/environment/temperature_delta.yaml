@@ -2,7 +2,7 @@ identifier: METPO:1000303
 label: temperature delta
 definition: A temperature phenotype with numerical limits expressing the breadth (maximum
   minus minimum, in °C) of ambient temperatures supporting growth of an organism.
-definition_source: DOI:10.1016/s0300-9629(97)00003-0
+definition_source: DOI:10.1099/ijs.0.001461-0
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -10,135 +10,134 @@ parent_traits:
 - METPO:1000533
 - METPO:1000534
 evidence:
-- reference: DOI:10.1016/s0300-9629(97)00003-0
-  snippet: adapted to environments of high temperature
-  notes: Thermophile-adaptation review supports the breadth of the temperature-tolerance
-    span as a derived descriptor reflecting overall thermal-adaptation flexibility.
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports homoviscous remodeling capacity as the
-    basis of broad versus narrow temperature tolerance.
+- reference: DOI:10.1099/ijs.0.001461-0
+  snippet: temperatures of 20-40 degrees C
+  notes: The original description of A10 supplies both limits. Subtracting 20 from
+    40 gives a breadth of 20 °C.
+- reference: DOI:10.3389/fmicb.2021.642811
+  snippet: highest tested temperature of 30°C
+  notes: The diatom comparison illustrates why a measured span can stop at the last
+    observation.
 canonical_examples:
 - taxon_id: NCBITaxon:504092
   taxon_label: Kushneria aurantia
   reference: DOI:10.1099/ijs.0.001461-0
-  note: 'Kushneria aurantia A10T grew from 20 to 40 degrees C, a 20-degree breadth.
-    Because 20 meets the mid1/mid2 boundary, #591 keeps the claim on the delta parent.'
+  note: Strain A10 grew from 20 to 40 °C. Its calculated breadth of 20 °C is the shared
+    boundary of the 10–20 and 20–30 °C classes. Neither label specifies which class
+    includes the boundary.
 causal_graphs:
-- graph_id: temperature_delta_thermal_flexibility
-  title: Temperature-delta thermal-adaptation flexibility
+- graph_id: temperature_breadth_and_the_limits_of_a_growth_comparison
+  title: The distance between growth temperatures
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking the flexibility of membrane and enzyme adaptation
-    to the breadth of the temperature growth range (delta = max − min).
+  scope_notes: This graph describes an interval width. It keeps the bacterial calculation
+    separate from the algal comparison. An endpoint observed at the edge of a study
+    can underestimate the full breadth. Evidence for growth near either limit depends
+    on the organism and measurement.
+  description: Strain A10 of Kushneria aurantia grew from 20 to 40 °C. That gives
+    a breadth of 20 °C even though growth was best at 37 °C. In an independent comparison
+    of four diatom strains, only three grew at the coldest temperature examined.
   nodes:
-  - node_id: temperature_delta_trait
+  - node_id: temperature_delta
     label: temperature delta
     node_type: TRAIT
+    description: A temperature phenotype with numerical limits expressing the breadth
+      (maximum minus minimum, in °C) of ambient temperatures supporting growth of
+      an organism.
     grounding: METPO:1000303
-    description: Breadth of the growth-supporting ambient-temperature range.
-  - node_id: thermal_adaptation_flexibility
-    label: thermal-adaptation flexibility
-    node_type: BIOLOGICAL_PROCESS
-    description: Capacity to remodel membrane lipid composition and enzyme repertoire
-      across a wide span of ambient temperatures.
-  - node_id: tolerance_breadth
-    label: temperature tolerance breadth
-    node_type: BIOLOGICAL_PROCESS
-    description: Span between the minimum and maximum growth-supporting ambient temperatures.
-  - node_id: unsaturated_fatty_acids
-    label: unsaturated fatty acids
-    node_type: CHEMICAL
-    description: Fatty acids bearing cis double bonds incorporated into membrane lipids.
-    grounding: CHEBI:27208
-  - node_id: membrane_fluidity
-    label: membrane fluidity
+  - node_id: temperature
+    label: temperature
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The ambient temperature experienced by the organism during growth.
+    grounding: PATO:0000146
+  - node_id: numeric_temperature_parent
+    label: temperature phenotype with numerical limits
+    node_type: TRAIT
+    description: A numerical growth record in which temperature is the environmental
+      variable.
+    grounding: METPO:1000533
+  - node_id: difference_of_growth_limits
+    label: delta phenotype with numerical limits
+    node_type: TRAIT
+    description: The difference of the observed limits for one environmental variable.
+    grounding: METPO:1000534
+  - node_id: temperature_range
+    label: temperature range
+    node_type: TRAIT
+    description: The interval that supplies both endpoints of the subtraction.
+    grounding: METPO:1000306
+  - node_id: measured_growth_rate
+    label: growth rate
     node_type: QUALITY
-    description: Physical state of the lipid bilayer; higher fluidity corresponds
-      to lower lipid order and lower transition temperature.
-    grounding: METPO:1007505
-  - node_id: anteiso_branched_chain_fatty_acids
-    label: anteiso-branched-chain fatty acids
-    node_type: CHEMICAL
-    description: Branched-chain fatty acids that disrupt lipid packing and lower the
-      membrane transition temperature.
-  - node_id: low_temperature_growth
-    label: membrane function and growth at low temperature
+    description: Growth per unit time at the temperature under consideration.
+    grounding: PATO:0001492
+  - node_id: cold_end_growth_observation
+    label: growth at the lowest temperature examined
     node_type: BIOLOGICAL_PROCESS
-    description: Maintenance of membrane function supporting growth at the low-temperature
-      end of the range.
+    description: Population growth at the cold end of the comparison, when observed.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0008283 describes proliferation without identifying its position
+      within a temperature comparison.
   edges:
-  - subject: thermal_adaptation_flexibility
-    predicate: enables
-    object: tolerance_breadth
-    description: Thermal-adaptation flexibility enables broad temperature tolerance.
+  - subject: temperature
+    predicate: regulates
+    object: measured_growth_rate
+    description: The shape of the growth response to temperature differs among diatom
+      strains.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports membrane-remodeling flexibility as the basis of broad thermal
-        tolerance.
-    predicate_id: RO:0002327
-  - subject: tolerance_breadth
-    predicate: manifests as
-    object: temperature_delta_trait
-    description: The breadth between minimum and maximum growth-supporting ambient
-      temperatures manifests the temperature-delta phenotype.
+    - reference: DOI:10.3389/fmicb.2021.642811
+      snippet: growth rates varied between the four benthic diatom strains
+      notes: The study compares temperature responses for four strains.
+    predicate_id: RO:0002211
+  - subject: measured_growth_rate
+    predicate: associated with
+    object: cold_end_growth_observation
+    description: At the cold end of the comparison the observed rate fell to zero
+      for one of four strains.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the trait endpoint via thermal adaptation across a span.
-    predicate_id: METPO:2007400
-  - subject: unsaturated_fatty_acids
-    predicate: increases
-    object: membrane_fluidity
-    description: cis-Unsaturated fatty acids disrupt lipid packing, lower the membrane
-      transition temperature, and increase fluidity.
+    - reference: DOI:10.3389/fmicb.2021.642811
+      snippet: Nitzschia filiformis did not grow at 5°C
+      notes: The lack of growth in one strain contrasts with growth in the others.
+    predicate_id: biolink:associated_with
+  - subject: cold_end_growth_observation
+    predicate: associated with
+    object: temperature_range
+    description: Growth at the coolest temperature examined can establish an observed
+      endpoint while leaving the true minimum open.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      notes: cis-unsaturated fatty acids disrupt packing, lower Tm, and increase fluidity;
-        foundational and broadly applicable.
-    predicate_id: RO:0002213
-  - subject: unsaturated_fatty_acids
-    predicate: supports
-    object: low_temperature_growth
-    description: Incorporation of more unsaturated fatty acids optimizes membrane
-      function for growth at lower temperatures, extending the low-temperature end
-      of the range.
+    - reference: DOI:10.3389/fmicb.2021.642811
+      snippet: the lowest tested temperature
+      notes: The authors specify the lowest temperature they examined. They do not
+        demonstrate a lower physiological limit for the strains still growing there.
+    predicate_id: biolink:associated_with
+  - subject: temperature_range
+    predicate: defines
+    object: temperature_delta
+    description: For A10 the upper endpoint minus the lower endpoint gives 40 − 20
+      = 20 °C.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      notes: bacteria respond to decreasing growth temperature by incorporating proportionally
-        more unsaturated fatty acids, optimizing cellular processes at the new temperature.
-  - subject: anteiso_branched_chain_fatty_acids
-    predicate: increases
-    object: membrane_fluidity
-    description: Anteiso-branched-chain fatty acids disrupt lipid packing and lower
-      the membrane transition temperature, increasing fluidity.
+    - reference: DOI:10.1099/ijs.0.001461-0
+      snippet: Growth occurred at temperatures of 20-40 degrees C
+      notes: The paper reports an interval. The difference is calculated here.
+    predicate_id: METPO:2007500
+  - subject: temperature_delta
+    predicate: is a
+    object: numeric_temperature_parent
+    description: Temperature breadth is reported in temperature units.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      notes: anteiso-branched-chain fatty acids (a-BCFAs) disrupt packing, lower Tm;
-        generalized across bacteria using branched lipids.
-    predicate_id: RO:0002213
-  - subject: anteiso_branched_chain_fatty_acids
-    predicate: required for
-    object: low_temperature_growth
-    description: Membrane function and growth at low temperature require both anteiso-branched-chain
-      fatty acids and unsaturated fatty acids.
+    - reference: DOI:10.1099/ijs.0.001461-0
+      snippet: 20-40 degrees C
+      notes: The numerical limits for A10 share the same temperature scale.
+    predicate_id: rdfs:subClassOf
+  - subject: temperature_delta
+    predicate: is a
+    object: difference_of_growth_limits
+    description: Temperature breadth is a difference. The best temperature does not
+      enter the subtraction.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      notes: Membrane function/growth at low temperature requires both anteiso-branched-chain
-        fatty acids (a-BCFAs) and unsaturated fatty acids (UFAs).
-  - subject: low_temperature_growth
-    predicate: contributes to
-    object: tolerance_breadth
-    description: Supporting growth at the low-temperature end widens the span between
-      minimum and maximum growth-supporting temperatures.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      notes: Membrane homeoviscous adaptation extends low-temperature growth, broadening
-        the temperature tolerance span (delta).
-    predicate_id: RO:0002326
+    - reference: DOI:10.1099/ijs.0.001461-0
+      snippet: optimal growth at 37 degrees C
+      notes: The optimum is separate from the two limits.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-05-05T01:35:46.812991+00:00'
   curator: seed_from_metpo
@@ -202,4 +201,11 @@ curation_history:
     canonical example(s): Kushneria aurantia (NCBITaxon:504092; DOI:10.1099/ijs.0.001461-0).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T02:01:41Z'
+  curator: codex
+  action: REVIEW_TEMPERATURE_BREADTH_AT_A_SHARED_BOUNDARY
+  changes: Verify the limits and the distinct optimum of strain A10. Recompute its
+    temperature span, check both parent classes and show how growth at the cold end
+    of a comparison affects interpretation of the observed breadth.
   llm_assisted: true

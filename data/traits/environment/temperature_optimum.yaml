@@ -2,7 +2,7 @@ identifier: METPO:1000304
 label: temperature optimum
 definition: A temperature phenotype with numerical limits that represents the ambient-temperature
   conditions at which an organism exhibits the most efficient growth and reproduction.
-definition_source: DOI:10.1016/s0300-9629(97)00003-0
+definition_source: DOI:10.3389/fmicb.2021.642811
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -11,159 +11,138 @@ parent_traits:
 - METPO:1000536
 created_by: Anthea Guo
 evidence:
-- reference: DOI:10.1016/s0300-9629(97)00003-0
-  snippet: adapted to environments of high temperature
-  notes: Thermophile-adaptation review supports the ambient temperature at which membrane
-    and enzyme function are best maintained as the operational definition of temperature
-    optimum.
-- reference: DOI:10.1146/annurev-micro-091313-103612
-  snippet: more unsaturated fatty acids
-  notes: Membrane-adaptation review supports homoviscous membrane composition as a
-    key mechanism setting the temperature optimum.
+- reference: DOI:10.3389/fmicb.2021.642811
+  snippet: grew best at 15 and 20°C
+  notes: The authors report two best growth temperatures for Melosira nummuloides.
+- reference: DOI:10.1007/s10482-024-01948-y
+  snippet: optimally at 30 °C
+  notes: The bacterial species description identifies one optimum within a wider growth
+    interval.
 canonical_examples:
 - taxon_id: NCBITaxon:3028314
   taxon_label: Oceanimonas pelagia
   reference: DOI:10.1007/s10482-024-01948-y
-  note: 'Oceanimonas pelagia NTOU-MSR1T had an optimum at exactly 30 degrees C. Because
-    that point is the mid2/mid3 boundary, #591 keeps it on the optimum parent.'
+  note: The reported optimum for NTOU-MSR1 is 30 °C, at the boundary of the 27–30
+    and 30–34 °C classes. The two class labels leave the shared endpoint unresolved.
 causal_graphs:
-- graph_id: temperature_optimum_balanced_adaptation
-  title: Temperature-optimum balanced adaptation
+- graph_id: temperature_at_the_highest_observed_growth_rate
+  title: The temperature of fastest growth
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking the ambient temperature at which membrane
-    fluidity, protein folding, and enzyme kinetics jointly maintain maximal growth
-    to the temperature-optimum phenotype.
+  scope_notes: The measurement concerns growth of the organism. A band at 80 percent
+    of maximal growth, an optimum of photosynthesis and the highest temperature supporting
+    any growth describe other observations. The nutrient effect is specific to the
+    reported comparison.
+  description: The temperature optimum is read from the peak of a growth response.
+    Some microorganisms have several reported best temperatures. In one marine diatom
+    the peak shifted to a lower temperature when nutrients were scarce.
   nodes:
-  - node_id: temperature_optimum_trait
+  - node_id: temperature_optimum
     label: temperature optimum
     node_type: TRAIT
+    description: A temperature phenotype with numerical limits that represents the
+      ambient-temperature conditions at which an organism exhibits the most efficient
+      growth and reproduction.
     grounding: METPO:1000304
-    description: Ambient temperature at which growth rate is maximal.
-  - node_id: ambient_temperature
-    label: ambient temperature
+  - node_id: numeric_temperature_parent
+    label: temperature phenotype with numerical limits
+    node_type: TRAIT
+    description: A numerical growth record in which temperature is the environmental
+      variable.
+    grounding: METPO:1000533
+  - node_id: optimum_phenotype
+    label: optimum phenotype with numerical limits
+    node_type: TRAIT
+    description: The value of the environmental variable that gives the greatest response
+      in the comparison.
+    grounding: METPO:1000536
+  - node_id: temperature
+    label: temperature
     node_type: ENVIRONMENTAL_FACTOR
-    description: Ambient growth temperature imposed on the cell.
-  - node_id: membrane_fluidity
-    label: membrane fluidity
+    description: The ambient temperature experienced by the organism during growth.
+    grounding: PATO:0000146
+  - node_id: measured_growth_rate
+    label: growth rate
     node_type: QUALITY
-    description: Physical state of the cytoplasmic membrane supporting transport and
-      bioenergetics.
-    grounding: METPO:1007505
-  - node_id: homoviscous_lipid_composition
-    label: homoviscous lipid composition
-    node_type: CELLULAR_LOCALIZATION
-    description: Lipid composition tuned to maintain a target fluidity at the growth
-      temperature.
-  - node_id: enzyme_kinetics
-    label: enzyme kinetics
-    node_type: BIOLOGICAL_PROCESS
-    description: Temperature dependence of enzyme turnover for biosynthesis and energy
-      conservation.
-  - node_id: maximal_growth_rate
-    label: maximal growth rate
-    node_type: QUALITY
-    description: Peak specific growth rate achieved at the optimal temperature.
-  - node_id: homeoviscous_adaptation
-    label: homeoviscous adaptation
-    node_type: BIOLOGICAL_PROCESS
-    description: Generic lipid-remodeling strategy that maintains a target membrane
-      physical state (fluidity) across growth temperatures.
-    grounding: METPO:1016200
-  - node_id: arrhenius_plot_deviation
-    label: Arrhenius plot deviation from linearity
-    node_type: EXPERIMENTAL_FACTOR
-    description: Departure from a linear growth-rate-vs-temperature Arrhenius relationship
-      used to interpret temperature-response measurements.
-  - node_id: stress_growth_regime
-    label: stress / non-physiological growth regime
-    node_type: STATE
-    description: Growth condition outside the physiological temperature range, indicated
-      by non-linear Arrhenius behavior.
+    description: Growth per unit time at the temperature under consideration.
+    grounding: PATO:0001492
+  - node_id: nutrient_supply_to_the_diatom
+    label: availability of nitrogen and phosphorus
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The concentrations of two nutrients studied in the marine diatom
+      Thalassiosira pseudonana.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Neither a single chemical entity nor a cellular starvation response
+      identifies the two external nutrient concentrations.
+  - node_id: growth_near_the_peak
+    label: temperatures supporting near-maximal growth
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The interval over which the growth rate reaches at least a stated
+      fraction of the maximum.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: METPO:1000304 denotes the optimum. This derived interval includes
+      temperatures at which growth may be slower.
   edges:
-  - subject: ambient_temperature
+  - subject: temperature
     predicate: regulates
-    object: membrane_fluidity
-    description: Ambient temperature sets a target membrane fluidity that the cell
-      must match.
+    object: measured_growth_rate
+    description: The rate response to temperature differed between benthic diatom
+      strains.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports temperature as the input to membrane-fluidity adaptation.
+    - reference: DOI:10.3389/fmicb.2021.642811
+      snippet: temperature effect on the growth rates
+      notes: The study compares measured growth rates at several temperatures.
     predicate_id: RO:0002211
-  - subject: homoviscous_lipid_composition
+  - subject: measured_growth_rate
+    predicate: associated with
+    object: temperature_optimum
+    description: The highest rate identifies the optimum temperature. Several temperatures
+      can share the maximum.
+    evidence:
+    - reference: DOI:10.1128/jb.187.3.923-929.2005
+      snippet: grew optimally at more than one temperature
+      notes: Multiple best temperatures also occurred in a survey of halophilic archaea.
+    predicate_id: biolink:associated_with
+  - subject: nutrient_supply_to_the_diatom
     predicate: regulates
-    object: membrane_fluidity
-    description: Homoviscous lipid composition maintains target membrane fluidity
-      at the optimum temperature.
+    object: temperature_optimum
+    description: In Thalassiosira pseudonana the temperature of fastest growth decreased
+      by 3–6 °C with lower nutrient availability.
     evidence:
-    - reference: DOI:10.1146/annurev-micro-091313-103612
-      snippet: more unsaturated fatty acids
-      notes: Supports homoviscous adaptation as the mechanism setting membrane fluidity.
+    - reference: DOI:10.1111/gcb.13641
+      snippet: decreases by 3-6 °C at low nitrogen and phosphorus concentrations
+      notes: The change in temperature concerns the location of the peak. It does
+        not give the rate of growth.
     predicate_id: RO:0002211
-  - subject: ambient_temperature
-    predicate: regulates
-    object: enzyme_kinetics
-    description: Ambient temperature scales enzyme turnover rates across the cellular
-      network.
+  - subject: measured_growth_rate
+    predicate: associated with
+    object: growth_near_the_peak
+    description: A chosen fraction of the maximum defines a wider band of near-maximal
+      performance.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: energy transducing enzymes
-      notes: Supports temperature as the determinant of enzyme function in adapted
-        organisms.
-    predicate_id: RO:0002211
-  - subject: enzyme_kinetics
-    predicate: promotes
-    object: maximal_growth_rate
-    description: Adequately fast enzyme kinetics promote peak growth at the optimal
-      temperature.
+    - reference: DOI:10.3389/fmicb.2021.642811
+      snippet: 80% of the maximum growth rate
+      notes: This study used an explicit threshold for the band.
+    predicate_id: biolink:associated_with
+  - subject: temperature_optimum
+    predicate: is a
+    object: numeric_temperature_parent
+    description: The optimum identifies an ambient temperature.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports balanced enzyme kinetics at adapted temperature as the basis
-        of peak growth.
-    predicate_id: RO:0002213
-  - subject: maximal_growth_rate
-    predicate: manifests as
-    object: temperature_optimum_trait
-    description: The ambient temperature supporting peak growth manifests the temperature-optimum
-      phenotype.
+    - reference: DOI:10.1007/s10482-024-01948-y
+      snippet: 10 to 45 °C, optimally at 30 °C
+      notes: The species description gives both the growth interval and the optimum
+        for NTOU-MSR1.
+    predicate_id: rdfs:subClassOf
+  - subject: temperature_optimum
+    predicate: is a
+    object: optimum_phenotype
+    description: Temperature is the variable at the response maximum.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: homeoviscous_adaptation
-    predicate: regulates
-    object: membrane_fluidity
-    description: Homeoviscous adaptation remodels membrane lipids to maintain target
-      fluidity across temperatures.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: 'Broad bacterial review: ''to maintain membrane fluidity at low temperature
-        organisms alter membrane lipid composition (homeoviscous adaptation)''.'
-    predicate_id: RO:0002211
-  - subject: membrane_fluidity
-    predicate: promotes
-    object: maximal_growth_rate
-    description: Membrane physical state (fluidity) is a proximal determinant of growth,
-      constraining transport, signaling, and division required for peak growth.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Membrane fluidity maintenance via homeoviscous adaptation supports the
-        cellular processes underlying growth across the temperature range.
-    predicate_id: RO:0002213
-  - subject: arrhenius_plot_deviation
-    predicate: indicates
-    object: stress_growth_regime
-    description: Deviation from Arrhenius linearity in growth-rate-vs-temperature
-      data marks a stress / non-physiological growth regime, bounding the optimum.
-    evidence:
-    - reference: DOI:10.37256/amtt.5220244537
-      notes: '''Arrhenius plots, with linear regions indicating physiological growth
-        and deviations indicating stress''.'
+    - reference: DOI:10.1111/gcb.13641
+      snippet: optimum temperature for growth
+      notes: The authors distinguish the optimum from the nutrient supply that can
+        change it.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-05-05T01:35:46.813650+00:00'
   curator: seed_from_metpo
@@ -268,4 +247,11 @@ curation_history:
   action: GROUND_CAUSAL_NODES
   changes: Grounded 1 causal-node grounding field(s) via mappings/node_grounding.tsv
     (METPO:1016200×1).
+  llm_assisted: true
+- timestamp: '2026-12-19T02:01:41Z'
+  curator: codex
+  action: REVIEW_GROWTH_TEMPERATURE_OPTIMUM
+  changes: Distinguish a temperature of fastest growth from a near-maximum band. Compare
+    single and multiple reported optima and document the effect of nutrient availability
+    in a marine diatom.
   llm_assisted: true

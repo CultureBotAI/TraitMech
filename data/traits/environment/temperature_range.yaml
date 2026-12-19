@@ -2,7 +2,7 @@ identifier: METPO:1000306
 label: temperature range
 definition: A temperature phenotype with numerical limits that bounds the minimum
   and maximum ambient temperatures supporting growth of an organism.
-definition_source: DOI:10.1016/s0300-9629(97)00003-0
+definition_source: DOI:10.1099/ijs.0.023820-0
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -10,204 +10,144 @@ parent_traits:
 - METPO:1000533
 - METPO:1000535
 evidence:
-- reference: DOI:10.1016/s0300-9629(97)00003-0
-  snippet: adapted to environments of high temperature
-  notes: Thermophile-adaptation review supports the bounded ambient-temperature span
-    over which membrane, enzyme, and bioenergetic adaptations sustain growth as the
-    basis of the temperature-range phenotype.
-- reference: DOI:10.1038/sj.embor.7400662
-  snippet: decreased membrane fluidity
-  notes: Psychrophile review supports cold-end membrane stress as a lower-bound growth
-    constraint that low-temperature tolerance must overcome.
+- reference: DOI:10.1099/ijs.0.023820-0
+  snippet: Growth occurred at 15-45 °C
+  notes: The species description supplies both temperature limits for strain YC6957.
+- reference: DOI:10.3389/fmicb.2021.642811
+  snippet: highest tested temperature of 30°C
+  notes: Growth at the highest temperature examined does not locate a temperature
+    beyond which growth stops.
 canonical_examples:
 - taxon_id: NCBITaxon:735518
   taxon_label: Lederbergia graminis
   reference: DOI:10.1099/ijs.0.023820-0
-  note: 'The type strain, published as Bacillus graminis YC6957T, grew from 15 to
-    45 degrees C. Its 30-degree breadth meets a bin boundary, so #591 keeps this claim
-    on the range parent.'
+  note: Strain YC6957, described as Bacillus graminis, grew from 15 to 45 °C. The
+    difference is 30 °C. The adjoining range classes share that boundary, so the complete
+    interval remains on this record.
 causal_graphs:
-- graph_id: temperature_range_bounded_adaptation
-  title: Temperature-range bounded thermal adaptation
+- graph_id: observed_temperature_interval_for_microbial_growth
+  title: Reading the limits of a temperature range
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a quantitative measurement, interval, or bin in the
-    environmental phenotype hierarchy; a token protein example would misrepresent
-    the measured value as one inherited molecular mechanism.
-  description: DOI-backed graph linking cold- and heat-tolerance to the bounded span
-    of growth-supporting ambient temperatures.
+  scope_notes: This graph describes a measured interval. The photosynthetic observations
+    apply to the algal example. They cannot explain the growth limits of the bacterial
+    example. The highest temperature examined need not be the upper physiological
+    limit.
+  description: A temperature range records the lower and upper growth observations
+    for one organism. The optimum can be much narrower. In a microalga the upper thresholds
+    of photosynthesis and growth overlapped, while a separate diatom study still observed
+    growth at the highest temperature examined.
   nodes:
-  - node_id: temperature_range_trait
+  - node_id: temperature_range
     label: temperature range
     node_type: TRAIT
+    description: A temperature phenotype with numerical limits that bounds the minimum
+      and maximum ambient temperatures supporting growth of an organism.
     grounding: METPO:1000306
-    description: Span of ambient temperatures supporting growth.
-  - node_id: ambient_temperature
-    label: ambient temperature
+  - node_id: temperature
+    label: temperature
     node_type: ENVIRONMENTAL_FACTOR
-    description: Ambient growth temperature imposed on the cell.
-  - node_id: cold_tolerance
-    label: cold tolerance
-    node_type: BIOLOGICAL_PROCESS
-    description: Capacity to maintain membrane fluidity and enzyme function at low
-      ambient temperature.
-  - node_id: heat_tolerance
-    label: heat tolerance
-    node_type: BIOLOGICAL_PROCESS
-    description: Capacity to maintain protein folding and membrane integrity at high
-      ambient temperature.
-  - node_id: bounded_growth_window
-    label: bounded temperature growth window
-    node_type: BIOLOGICAL_PROCESS
-    description: Span of ambient temperatures between the minimum and maximum that
-      support growth.
-  - node_id: membrane_lipid_unsaturation
-    label: membrane lipid unsaturation
-    node_type: BIOLOGICAL_PROCESS
-    description: Increase in unsaturated fatty acids in membrane lipids in response
-      to low temperature (homeoviscous adaptation).
-  - node_id: lipid_desaturase_activity
-    label: lipid desaturase activity
-    node_type: MOLECULAR_FUNCTION
-    description: Enzymatic introduction of double bonds into membrane fatty acids.
-  - node_id: membrane_fluidity
-    label: membrane fluidity
+    description: The ambient temperature experienced by the organism during growth.
+    grounding: PATO:0000146
+  - node_id: numeric_temperature_parent
+    label: temperature phenotype with numerical limits
+    node_type: TRAIT
+    description: A numerical growth record in which temperature is the environmental
+      variable.
+    grounding: METPO:1000533
+  - node_id: range_phenotype
+    label: growth range phenotype with numerical limits
+    node_type: TRAIT
+    description: An interval of environmental conditions in which an organism grows.
+    grounding: METPO:1000535
+  - node_id: measured_growth_rate
+    label: growth rate
     node_type: QUALITY
-    description: Physical fluidity of the cytoplasmic membrane that must be maintained
-      for function at low temperature.
-    grounding: METPO:1007505
-  - node_id: chaperone_systems
-    label: molecular chaperone systems
+    description: Growth per unit time at the temperature under consideration.
+    grounding: PATO:0001492
+  - node_id: light_reactions_in_the_alga
+    label: photosynthesis, light reaction
     node_type: BIOLOGICAL_PROCESS
-    description: Heat-shock chaperone systems (e.g. DnaK/GroEL) that maintain protein
-      folding at high temperature.
-  - node_id: compatible_solutes
-    label: compatible solutes
-    node_type: CHEMICAL
-    description: Cryoprotective osmolytes (e.g. glycine betaine, trehalose, glycerol)
-      accumulated to protect against low-temperature stress.
-    grounding: CHEBI:25728
-  - node_id: two_component_cold_sensing
-    label: two-component cold sensing
+    description: Light reactions of photosynthesis in the algal cells, including photochemistry
+      at photosystem II.
+    grounding: GO:0019684
+  - node_id: photosynthesis_in_the_alga
+    label: photosynthesis
     node_type: BIOLOGICAL_PROCESS
-    description: Two-component signal transduction triggered by changes in the liquid-crystalline
-      membrane state at low temperature.
+    description: Photosynthesis in the algal cells whose responses to temperature
+      were compared.
+    grounding: GO:0015979
   edges:
-  - subject: ambient_temperature
-    predicate: defines
-    object: bounded_growth_window
-    description: Ambient temperature defines the axis over which the growth window
-      is bounded.
+  - subject: temperature
+    predicate: regulates
+    object: measured_growth_rate
+    description: Growth responses vary with temperature. Some strains can still grow
+      at either end of a study.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports ambient temperature as the axis bounding the growth window.
-    predicate_id: METPO:2007500
-  - subject: cold_tolerance
-    predicate: defines
-    object: bounded_growth_window
-    description: Cold tolerance sets the lower bound of the temperature growth window.
+    - reference: DOI:10.3389/fmicb.2021.642811
+      snippet: Nitzschia filiformis did not grow at 5°C
+      notes: The other three diatom strains showed growth at the same temperature.
+    predicate_id: RO:0002211
+  - subject: measured_growth_rate
+    predicate: associated with
+    object: temperature_range
+    description: Observed growth contributes the endpoints. The interval can extend
+      beyond the temperatures of best growth.
     evidence:
-    - reference: DOI:10.1038/sj.embor.7400662
-      snippet: decreased membrane fluidity
-      notes: Supports cold-end membrane and enzyme adaptation as the lower-bound mechanism.
-    predicate_id: METPO:2007500
-  - subject: heat_tolerance
-    predicate: defines
-    object: bounded_growth_window
-    description: Heat tolerance sets the upper bound of the temperature growth window.
+    - reference: DOI:10.1099/ijs.0.023820-0
+      snippet: 15-45 °C (optimal growth at 30-35 °C)
+      notes: The authors distinguish the endpoints from the interval of best growth.
+    predicate_id: biolink:associated_with
+  - subject: temperature
+    predicate: associated with
+    object: light_reactions_in_the_alga
+    description: The light reactions in Micractinium differed in their response to
+      heat with the light conditions experienced by the cells.
     evidence:
-    - reference: DOI:10.1128/MMBR.65.1.1-43.2001
-      snippet: resistant to irreversible inactivation at high temperatures
-      notes: Supports protein-thermostability physiology as the upper-bound mechanism.
-    predicate_id: METPO:2007500
-  - subject: bounded_growth_window
-    predicate: manifests as
-    object: temperature_range_trait
-    description: The bounded temperature growth window manifests the temperature-range
-      phenotype.
+    - reference: DOI:10.1111/jpy.12964
+      snippet: thermal tolerance of PSII
+      notes: The authors report a light-dependent difference in how photochemistry
+        responded to temperature.
+    predicate_id: biolink:associated_with
+  - subject: light_reactions_in_the_alga
+    predicate: part of
+    object: photosynthesis_in_the_alga
+    description: Photochemistry at photosystem II contributes to photosynthetic oxygen
+      production.
     evidence:
-    - reference: DOI:10.1016/s0300-9629(97)00003-0
-      snippet: adapted to environments of high temperature
-      notes: Supports the trait endpoint.
-    predicate_id: METPO:2007400
-  - subject: ambient_temperature
-    predicate: increases
-    object: membrane_lipid_unsaturation
-    description: Decreased ambient temperature increases membrane lipid unsaturation
-      via homeoviscous adaptation.
+    - reference: DOI:10.1111/jpy.12964
+      snippet: PSII photochemistry and oxygen evolution
+      notes: This relation concerns photosynthesis in an alga.
+    predicate_id: biolink:part_of
+  - subject: photosynthesis_in_the_alga
+    predicate: associated with
+    object: temperature_range
+    description: In Micractinium the upper thresholds for growth and photosynthesis
+      fell in the same temperature interval.
     evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: E. coli increases unsaturated cis-vaccenic acid and decreases palmitic
-        acid with cold; broad bacterial mechanism affecting the lower growth bound.
-    predicate_id: RO:0002213
-  - subject: lipid_desaturase_activity
-    predicate: increases
-    object: membrane_fluidity
-    description: Lipid desaturase activity increases membrane fluidity at low temperature.
+    - reference: DOI:10.1111/jpy.12964
+      snippet: photosynthesis and growth ranges between 35°C and 40°C
+      notes: The overlap does not establish that loss of photosynthesis alone sets
+        the upper limit.
+    predicate_id: biolink:associated_with
+  - subject: temperature_range
+    predicate: is a
+    object: numeric_temperature_parent
+    description: The interval belongs to a temperature phenotype.
     evidence:
-    - reference: DOI:10.37256/amtt.5220244537
-      notes: Upregulation of genes for fatty acid synthesis/desaturation maintains
-        membrane fluidity at low temperature.
-    predicate_id: RO:0002213
-  - subject: membrane_lipid_unsaturation
-    predicate: increases
-    object: membrane_fluidity
-    description: Increased membrane lipid unsaturation maintains membrane fluidity
-      at low temperature.
+    - reference: DOI:10.1099/ijs.0.023820-0
+      snippet: occurred at 15-45 °C
+      notes: Both endpoints are environmental temperatures.
+    predicate_id: rdfs:subClassOf
+  - subject: temperature_range
+    predicate: is a
+    object: range_phenotype
+    description: The limits describe where growth was observed. An observation at
+      the highest temperature examined can leave the true upper limit unresolved.
     evidence:
-    - reference: DOI:10.37256/amtt.5220244537
-      notes: Fatty acid desaturation maintains membrane fluidity, a broadly supported
-        homeoviscous adaptation underpinning cold tolerance.
-    predicate_id: RO:0002213
-  - subject: membrane_fluidity
-    predicate: enables
-    object: cold_tolerance
-    description: Maintenance of membrane fluidity enables cold tolerance at the lower
-      temperature bound.
-    evidence:
-    - reference: DOI:10.37256/amtt.5220244537
-      notes: Maintaining membrane fluidity at low temperature is a core mechanism
-        supporting growth at the cold end of the range.
-    predicate_id: RO:0002327
-  - subject: ambient_temperature
-    predicate: induces
-    object: chaperone_systems
-    description: Elevated ambient temperature induces molecular chaperone systems
-      that support heat tolerance.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: Molecular chaperones DnaK/Hsp70 and GroEL are implicated in survival
-        at high temperatures; broad across bacteria.
-  - subject: chaperone_systems
-    predicate: enables
-    object: heat_tolerance
-    description: Molecular chaperone systems enable heat tolerance at the upper temperature
-      bound.
-    evidence:
-    - reference: DOI:10.1007/s12275-023-00031-x
-      notes: Chaperone-mediated protein folding supports the upper-bound (Tmax) heat-tolerance
-        mechanism.
-    predicate_id: RO:0002327
-  - subject: compatible_solutes
-    predicate: protects against
-    object: cold_tolerance
-    description: Compatible solutes protect against low-temperature and freezing stress,
-      supporting cold tolerance.
-    evidence:
-    - reference: DOI:10.37256/amtt.5220244537
-      notes: Glycine, betaine, glycerol, and trehalose act as cryoprotectants and
-        osmolytes; broad low-end mechanism.
-  - subject: membrane_fluidity
-    predicate: activates
-    object: two_component_cold_sensing
-    description: Changes in the liquid-crystalline membrane state activate two-component
-      cold sensing.
-    evidence:
-    - reference: DOI:10.1007/s42770-023-01057-4
-      notes: Cold sensing via changes in the liquid-crystalline membrane state that
-        activate two-component signal transduction; generic edge linking membrane
-        state to regulatory response.
-    predicate_id: RO:0002213
+    - reference: DOI:10.3389/fmicb.2021.642811
+      snippet: All strains were able to grow
+      notes: All four diatom strains still grew at the warm end of the comparison.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-05-05T01:35:46.814231+00:00'
   curator: seed_from_metpo
@@ -277,4 +217,11 @@ curation_history:
     canonical example(s): Lederbergia graminis (NCBITaxon:735518; DOI:10.1099/ijs.0.023820-0).
     The note retains the measured value or scopes broad-class examples to the cited
     branch; no paid research was used.'
+  llm_assisted: true
+- timestamp: '2026-12-19T02:01:42Z'
+  curator: codex
+  action: REVIEW_THERMAL_GROWTH_INTERVALS
+  changes: Keep both endpoints with strain YC6957 and verify its current species assignment.
+    Compare the warm endpoint with an algal study of photosynthesis and with growth
+    at the upper end of another comparison.
   llm_assisted: true
