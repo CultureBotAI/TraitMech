@@ -18614,6 +18614,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/mitophagy.html#mitophagy-atg43-regulation-and-assay-limits"
  },
  {
+  "discussion_id": "mitophagy-atg32-reporter-selectivity",
+  "prompt": "How much of the late mitochondrial signal reflects selective turnover?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "mitophagy",
+  "source_id": "traitmech:000639",
+  "source_file": "mitophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#mitophagy_atg32_atg11"
+  ],
+  "rationale": "The earlier abstract-based assessment covers the 2009 discovery papers and the 2007 route comparison. Later experiments distinguish binding, initiation and degradation. In S1 Data, mean mitochondrial Pho8 activity without Atg11 rose from 74.76% of vegetative control at baseline to 191.02% at 24 hours. A separate comparison implicates nonselective turnover. These observations leave the origin of the residual signal unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/mitophagy.html#mitophagy-atg32-reporter-selectivity"
+ },
+ {
   "discussion_id": "mucocyst-discharge-scope-and-homology",
   "prompt": "Keep cargo release distinct from organelle presence and homologous types.",
   "kind": "CURATION_TODO",
@@ -21291,8 +21310,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1062,
- "total_knowledge_gaps": 711,
+ "total_discussions": 1063,
+ "total_knowledge_gaps": 712,
  "total_source_entries": 704,
  "kinds": [
   "CONTROVERSY",
