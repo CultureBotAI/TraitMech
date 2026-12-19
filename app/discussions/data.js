@@ -18990,6 +18990,25 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/nucleophagy.html#nucleophagy-atg39-release-and-source-limits"
  },
  {
+  "discussion_id": "nucleophagy-fission-yeast-cargo",
+  "prompt": "Which nuclear cargoes use other receptors or routes in fission yeast?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "nucleophagy",
+  "source_id": "traitmech:000643",
+  "source_file": "nucleophagy.yaml",
+  "attaches_to": [
+   "causal_graphs#nucleophagy_epr1_npr1_adaptors"
+  ],
+  "rationale": "Epr1 or Npr1 restored processing of Pus1 and Bqt4 in the tested cells. The nucleoporin Nup82 retained substantial processing without either receptor. The mechanism for that residual turnover is open. The lower Ker1 mean in cells lacking Epr1 alone also cautions against assuming that the receptors have equivalent roles for every reporter. Other conditions, whole nuclei, exact reporter stock sequences and natural prevalence need separate evidence.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/nucleophagy.html#nucleophagy-fission-yeast-cargo"
+ },
+ {
   "discussion_id": "oogamy-scope-and-motility",
   "prompt": "Keep gamete-size asymmetry distinct from universal male motility.",
   "kind": "CURATION_TODO",
@@ -21253,8 +21272,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1060,
- "total_knowledge_gaps": 709,
+ "total_discussions": 1061,
+ "total_knowledge_gaps": 710,
  "total_source_entries": 704,
  "kinds": [
   "CONTROVERSY",

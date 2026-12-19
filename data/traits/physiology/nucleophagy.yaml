@@ -97,6 +97,14 @@ evidence:
     defect, but ONM-only versus combined INM/ONM action, luminal collars, lipid mixing
     and its relation to Dnm1 remain unresolved. Nuclear-pore and local-lipid effects
     are not exhaustively excluded.
+- reference: DOI:10.1038/s41467-026-71237-x
+  snippet: mECitrine-Nup82 remained unaffected
+  notes: Ma et al., Results, Figure 3a and Supplementary Figure 3a. This is the authors’
+    description. Mean processing of the pore reporter was 69.95% in the reference
+    group and 59.56% without both receptors, compared with 6.46% in the Atg5 control.
+    This supports persistence of substantial processing. Three replicates per group
+    do not demonstrate equivalence. The nucleolar reporter Ker1 also differed from
+    the pore reporter. Its mean fell from 28.01% to 3.08% without both receptors.
 discussions:
 - discussion_id: nucleophagy-cargo-route-and-selectivity
   prompt: Review nuclear-cargo scope and source-specific selectivity.
@@ -152,6 +160,20 @@ discussions:
     and UniProt motif/mutagenesis text. Preserve these without authenticating a reconstructed
     stock. Other fungal receptors, whole-nucleus turnover, natural prevalence and
     independent scientific review remain open.
+- discussion_id: nucleophagy-fission-yeast-cargo
+  prompt: Which nuclear cargoes use other receptors or routes in fission yeast?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-19'
+  attaches_to:
+  - causal_graphs#nucleophagy_epr1_npr1_adaptors
+  rationale: Epr1 or Npr1 restored processing of Pus1 and Bqt4 in the tested cells.
+    The nucleoporin Nup82 retained substantial processing without either receptor.
+    The mechanism for that residual turnover is open. The lower Ker1 mean in cells
+    lacking Epr1 alone also cautions against assuming that the receptors have equivalent
+    roles for every reporter. Other conditions, whole nuclei, exact reporter stock
+    sequences and natural prevalence need separate evidence.
 curation_history:
 - timestamp: '2026-10-06T13:33:28Z'
   curator: codex
@@ -184,6 +206,14 @@ curation_history:
     paid research or independent sign-off is claimed. Definition, definition source,
     identifier, hierarchy, PROPOSED status and prior history remain unchanged.
   llm_assisted: true
+- timestamp: '2026-12-19T20:21:01Z'
+  curator: codex
+  action: CURATE_CAUSAL_GRAPH
+  changes: Add the two overlapping receptor contributions to nuclear cargo turnover,
+    the fission yeast reporter example and two reference proteins. Preserve the separate
+    Atg39 graph. Distinguish substantial residual processing of the pore reporter
+    from turnover of nucleoplasmic and nuclear membrane cargo.
+  llm_assisted: true
 canonical_examples:
 - taxon_id: NCBITaxon:4932
   taxon_label: Saccharomyces cerevisiae
@@ -195,6 +225,15 @@ canonical_examples:
     or atg1/ypt7 blocks used in other figures. It supports condition-dependent nuclear-protein
     turnover, without authenticating a natural isolate, exact stock sequence or complete
     nuclear cargo balance.'
+- taxon_id: NCBITaxon:4896
+  taxon_label: Schizosaccharomyces pombe
+  reference: DOI:10.1038/s41467-026-71237-x
+  note: Ma et al., Figures 1a and 3a, Supplementary Figure 3a and Supplementary Data
+    2, Sheet1, row 2. Laboratory strain DY51166 carries the nucleoplasmic Pus1 reporter.
+    It showed autophagy-dependent processing during nitrogen starvation. The inner
+    nuclear membrane reporter Bqt4 was assessed in a separate strain, DY51168 (row
+    4). The taxon identifies the species. Neither strain is assigned the sequence
+    of reference strain 972.
 causal_graphs:
 - graph_id: nucleophagy_atg39_adaptor
   title: Atg39 adaptor mechanism in budding-yeast nucleophagy
@@ -316,3 +355,153 @@ causal_graphs:
         exclude DNA turnover. The GO process has a macroautophagy parent in the locked
         ontology; this represented macro route contributes to the broader cargo-defined
         TraitMech phenotype without an exact synonym/xref or a universal Atg39 requirement.
+- graph_id: nucleophagy_epr1_npr1_adaptors
+  title: Overlapping roles of Epr1 and Npr1 in fission yeast nucleophagy
+  description: In Schizosaccharomyces pombe, Epr1 and Npr1 link the nuclear envelope
+    to the autophagy machinery. Either receptor supports turnover of the nuclear reporters
+    Pus1 and Bqt4 under nitrogen starvation.
+  scope_status: MECHANISTIC
+  scope_notes: The two receptor edges represent alternative contributions under nitrogen
+    starvation. Their effects vary with cargo. The Pus1 and Bqt4 results do not establish
+    identical activity for every substrate or condition. Processing of the pore protein
+    Nup82 persisted without both receptors. Receptor puncta and envelope protrusions
+    mark earlier events, and some fail to progress to release. This route covers parts
+    of the nucleus. It does not require destruction of the whole nucleus or the budding
+    yeast receptor Atg39.
+  nodes:
+  - node_id: epr1
+    label: Epr1 nucleophagy receptor
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - epr1
+    description: The Epr1 receptor can link the nuclear envelope to the autophagy
+      machinery. It also acts in ER turnover.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The J domain and zinc finger annotations in O14213 describe parts
+      of the protein. The whole receptor has a reviewed label here and a species-specific
+      example. The ER-phagy activity alone would not identify its role in nucleophagy.
+    protein_examples:
+    - uniprot_id: UniProtKB:O14213
+      protein_label: ER-phagy receptor 1
+      taxon_id: NCBITaxon:284812
+      taxon_label: Schizosaccharomyces pombe (strain 972 / ATCC 24843)
+      entry_status: REVIEWED
+      proteome_id: UP000002485
+      retrieved_on: '2026-12-19'
+      entry_version: 151
+      sequence_version: 1
+      role: Reference Epr1 from strain 972, also known as Mug185. The nucleophagy
+        assignment here rests on the fission yeast reporter comparisons.
+      evidence:
+      - reference: DOI:10.1038/s41467-026-71237-x
+        snippet: autophagy receptor, Epr1
+        notes: Ma et al., abstract and Figure 3b. Epr1 restored processing of two
+          nuclear reporters in the absence of Npr1. UniProtKB O14213 identifies epr1
+          at SPAC6B12.08. Its recommended name reflects the ER role. The 380-residue
+          reference does not authenticate a tagged reporter strain.
+      gene_symbol: epr1
+  - node_id: npr1
+    label: Npr1 nucleophagy receptor
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - npr1
+    description: The Npr1 membrane receptor associates with Atg8 at the outer nuclear
+      membrane.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The primary paper identifies the receptor at SPCC70.04c. The
+      reviewed O74525 entry supplies a strain-specific sequence and lists no InterPro
+      or Pfam family. The shared activity term cannot distinguish this protein from
+      Epr1.
+    protein_examples:
+    - uniprot_id: UniProtKB:O74525
+      protein_label: Uncharacterized membrane protein C70.04c
+      taxon_id: NCBITaxon:284812
+      taxon_label: Schizosaccharomyces pombe (strain 972 / ATCC 24843)
+      entry_status: REVIEWED
+      proteome_id: UP000002485
+      retrieved_on: '2026-12-19'
+      entry_version: 88
+      sequence_version: 1
+      role: Reference product of SPCC70.04c in strain 972. Ma et al. assign the name
+        Npr1 and the receptor role.
+      evidence:
+      - reference: DOI:10.1038/s41467-026-71237-x
+        snippet: Npr1 (SPCC70.04c)
+        notes: Ma et al., Figure 2a and accompanying text. The locus matches the sole
+          ORF name in UniProtKB O74525. Entry 88 lists the 244-residue protein without
+          a primary gene name. The functional assignment comes from the study. The
+          reference sequence does not establish the sequence of a tagged construct.
+  - node_id: nuclear_envelope_cargo_adaptor
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0160247
+    label: autophagy cargo adaptor activity
+    description: Coupling regions of the nuclear envelope to Atg8 on the forming autophagosome.
+      The receptor can engage a membrane carrying cargo without directly binding each
+      reporter protein.
+  - node_id: envelope_and_nucleoplasm_turnover
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0044804
+    label: nucleophagy
+    description: Autophagic processing of material from the nucleoplasm and the inner
+      nuclear membrane during nitrogen starvation.
+  - node_id: nuclear_cargo_degradation_trait
+    node_type: TRAIT
+    grounding: traitmech:000643
+    label: nucleophagy
+    description: The capacity to degrade nuclear material by autophagy. Turnover of
+      part of a nucleus is one manifestation of this trait.
+  edges:
+  - subject: epr1
+    predicate: enables
+    predicate_id: RO:0002327
+    object: nuclear_envelope_cargo_adaptor
+    description: Epr1 can couple the nuclear envelope to Atg8 in the absence of Npr1.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-71237-x
+      snippet: either Npr1 or Epr1
+      notes: Ma et al., Figure 3b and Supplementary Figure 3c. Epr1 alone restored
+        processing of the Pus1 and Bqt4 reporters in cells lacking both receptors.
+        An Epr1 variant with a disrupted Atg8 interaction motif failed to restore
+        processing. The expression controls and the authors’ interpretation support
+        this adaptor role in cells.
+  - subject: npr1
+    predicate: enables
+    predicate_id: RO:0002327
+    object: nuclear_envelope_cargo_adaptor
+    description: Npr1 engages Atg8 and can supply adaptor activity in the absence
+      of Epr1.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-71237-x
+      snippet: Npr1 interacts with Atg8
+      notes: Ma et al., Figures 2b–c and 3b and Supplementary Figure 3c. Coimmunoprecipitation
+        and two-hybrid results support the interaction. Npr1 restored processing of
+        Pus1 and Bqt4 in cells lacking both receptors. The interaction-defective form
+        did not. Proximity labeling alone would only show proximity.
+  - subject: nuclear_envelope_cargo_adaptor
+    predicate: causally upstream of or within
+    predicate_id: RO:0002418
+    object: envelope_and_nucleoplasm_turnover
+    description: The two receptors have overlapping roles in the turnover of nucleoplasmic
+      and inner nuclear membrane material.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-71237-x
+      snippet: promote nitrogen starvation-induced nucleophagy
+      notes: Ma et al., Figure 3a–b, Supplementary Figure 3a and its source data.
+        Mean processing fell from 49.11% to 3.08% for Pus1 and from 81.70% to 4.02%
+        for Bqt4 when both receptors were absent. Substantial processing persisted
+        with either receptor alone. The separate restoration tests support the contribution
+        of each receptor. The two incoming edges do not imply an obligatory complex.
+  - subject: envelope_and_nucleoplasm_turnover
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: nuclear_cargo_degradation_trait
+    description: Autophagic breakdown of nuclear reporters demonstrates the nuclear
+      degradation phenotype in fission yeast.
+    evidence:
+    - reference: DOI:10.1038/s41467-026-71237-x
+      snippet: processed into free mECitrine
+      notes: Ma et al., Figure 1a–b and Results. Tagged Pus1 and Bqt4 yielded free
+        fluorescent protein during nitrogen starvation. Cells lacking the autophagy
+        factor Atg5 provided a low-processing control. These measurements support
+        degradation of selected nuclear cargo. They do not quantify the fraction of
+        a nucleus degraded.
