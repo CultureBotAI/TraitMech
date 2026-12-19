@@ -10,13 +10,12 @@ parent_traits:
 - traitmech:000056
 evidence:
 - reference: DOI:10.1093/femsre/fuv034
-  snippet: Bacteria differ in number and location of their flagella that appear in
-    regular patterns at the cell surface (flagellation pattern).
-  notes: Schuhmacher et al. describe single-flagellum (monotrichous, polar) flagellation
-    as one regular flagellation pattern.
-- reference: DOI:10.3390/biom9070279
-  notes: Flagellum review supports a single helical flagellar filament as a locomotory
-    organelle.
+  snippet: Bacteria differ in number and location of their flagella
+  notes: The review distinguishes the two observations needed to describe a single
+    polar flagellum.
+- reference: DOI:10.1099/ijsem.0.004264
+  snippet: The type strain is Ji-3-8T
+  notes: The species description ties the flagellar observation to the type strain.
 canonical_examples:
 - taxon_id: NCBITaxon:666
   taxon_label: Vibrio cholerae
@@ -26,149 +25,91 @@ canonical_examples:
   taxon_label: Caulobacter vibrioides
   note: single polar flagellum (swarmer)
   reference: PMID:31010900
+- taxon_id: NCBITaxon:2708539
+  taxon_label: Caulobacter soli
+  reference: DOI:10.1099/ijsem.0.004264
+  note: The authors describe Ji-3-8, the type strain of Caulobacter soli, as a rod
+    bearing one polar flagellum.
 causal_graphs:
-- graph_id: monotrichous_single_polar_flagellum
-  title: Monotrichous flagellation — single polar flagellum
-  description: Evidence-backed causal sketch linking a single polar bacterial flagellum
-    to monotrichous flagellation.
+- graph_id: single_polar_flagellum_of_caulobacter_soli_ji_3_8
+  title: A single polar flagellum in Caulobacter soli
+  description: The type strain Ji-3-8 has one flagellum at a cell pole. The count
+    distinguishes a single flagellum from a tuft. The position of the flagellum identifies
+    the polar form.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: The species description establishes the observed arrangement in Ji-3-8.
+    It leaves the developmental timing and the molecular controls of placement open.
+    Earlier examples remain separate from the evidence for this isolate.
   nodes:
   - node_id: monotrichous_trait
     label: monotrichous
     node_type: TRAIT
+    description: A flagellar arrangement with a single flagellum, typically located
+      at one pole of the cell.
     grounding: traitmech:000057
-    description: Single flagellum, typically polar.
+  - node_id: flagellar_arrangement_trait
+    label: flagellar arrangement
+    node_type: TRAIT
+    description: A morphology trait describing the number and spatial distribution
+      of flagella on a cell (the flagellation pattern), e.g. monotrichous, lophotrichous,
+      amphitrichous, or peritrichous.
+    grounding: traitmech:000056
   - node_id: bacterial_flagellum
     label: bacterial-type flagellum
     node_type: CELLULAR_LOCALIZATION
+    description: The bacterial flagellum whose position on the cell is being classified.
     grounding: GO:0009288
-    description: Helical proteinaceous locomotory organelle.
-  - node_id: polar_placement
-    label: polar single-flagellum placement
+  - node_id: cell_pole
+    label: cell pole
+    node_type: CELLULAR_LOCALIZATION
+    description: One of the two ends of the cell along its long axis.
+    grounding: GO:0060187
+  - node_id: flagellar_number
+    label: amount
     node_type: QUALITY
-    description: Single flagellum positioned at one cell pole.
-  - node_id: flhf_gtpase
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FlhF
-    node_type: GENE_OR_PROTEIN
-    description: SRP-type GTPase that targets and anchors flagellar assembly to the
-      cell pole.
-  - node_id: flhg_atpase
-    label: FlhG
-    node_type: GENE_OR_PROTEIN
-    description: MinD/ParA-family ATPase that regulates flagellum number and modulates
-      FlhF.
-    grounding: InterPro:IPR033875
-  - node_id: polar_flagellum_localization
-    label: polar localization of flagellum
-    node_type: BIOLOGICAL_PROCESS
-    description: Targeting and confinement of flagellar assembly to one cell pole.
-  - node_id: flagellum_number
-    label: flagellum number per cell
-    node_type: QUALITY
-    description: The count of flagella per cell.
-  - node_id: flig_protein
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FliG
-    node_type: GENE_OR_PROTEIN
-    description: C-ring switch protein that bridges the MS-ring to motor and chemotaxis
-      components.
-  - node_id: flif_msring
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FliF MS-ring protein
-    node_type: GENE_OR_PROTEIN
-    description: MS-ring protein forming the membrane-embedded base of the flagellar
-      basal body.
-  - node_id: flim_flin
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FliM/FliN C-ring partners
-    node_type: GENE_OR_PROTEIN
-    description: C-ring switch-complex proteins that interact with FliG in the cytoplasmic
-      ring.
+    description: The number of flagella on the described cell. The authors report
+      one.
+    grounding: PATO:0000070
   edges:
   - subject: bacterial_flagellum
+    predicate: located in
+    object: cell_pole
+    description: The single flagellum emerges at one cell pole.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.004264
+      snippet: a single polar flagellum
+      notes: The location is explicitly polar. The study does not identify an old
+        or new pole.
+    predicate_id: biolink:located_in
+  - subject: bacterial_flagellum
+    predicate: associated with
+    object: flagellar_number
+    description: The motile form of Ji-3-8 bears one flagellum.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.004264
+      snippet: motile with a single polar flagellum
+      notes: The authors report the count and position together.
+    predicate_id: biolink:associated_with
+  - subject: flagellar_number
     predicate: defines
     object: monotrichous_trait
-    description: A single polar flagellum defines the monotrichous arrangement.
+    description: One flagellum distinguishes the monotrichous form from a tuft.
     evidence:
-    - reference: DOI:10.1093/femsre/fuv034
-      notes: Schuhmacher et al. describe single-flagellum (monotrichous) polar flagellation.
+    - reference: DOI:10.1099/ijsem.0.004264
+      snippet: single polar flagellum and rod-shaped bacterium
+      notes: The count concerns a flagellum on a cell. A single bundle could contain
+        several filaments.
     predicate_id: METPO:2007500
   - subject: monotrichous_trait
-    predicate: associated with
-    object: polar_placement
-    description: The monotrichous pattern places one flagellum at one pole.
+    predicate: is a
+    object: flagellar_arrangement_trait
+    description: The monotrichous form specifies a flagellar arrangement by count.
     evidence:
-    - reference: DOI:10.3390/biom9070279
-      notes: Flagellum review supports a single helical flagellar filament as a locomotory
-        organelle.
-    predicate_id: biolink:associated_with
-  - subject: flhf_gtpase
-    predicate: promotes localization of
-    object: polar_flagellum_localization
-    description: FlhF promotes targeting of flagella to the cell pole; deleting flhF
-      causes mislocalization to nonpolar sites.
-    evidence:
-    - reference: DOI:10.1128/jb.00110-23
-      notes: FlhF and FlhG control the location and number of flagella in many polar-flagellated
-        bacteria; deleting flhF caused hypoflagellation and mislocalization of flagella
-        to nonpolar sites.
-  - subject: flhg_atpase
-    predicate: regulates number of
-    object: flagellum_number
-    description: FlhG regulates the number of flagella per cell; its loss in single-flagellum
-      bacteria often causes hyperflagellation.
-    evidence:
-    - reference: DOI:10.1128/jb.00110-23
-      notes: FlhF and FlhG control the location and number of flagella respectively;
-        deleting flhG in bacteria with a single polar flagellum often results in hyperflagellation.
-  - subject: flhf_gtpase
-    predicate: binds
-    object: flig_protein
-    description: The FlhF B-domain FliG-Interaction Domain (FID) binds FliG.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-50274-4
-      notes: The FlhF B-domain contains an N-terminal FliG Interaction Domain (FID);
-        the N-terminal ~60 aa of the B-domain are necessary and sufficient for FliG
-        binding.
-  - subject: flig_protein
-    predicate: recruits
-    object: flif_msring
-    description: FlhF-bound FliG engages the MS-ring protein FliF, recruiting a FliF-FliG
-      complex to the pole.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-50274-4
-      notes: FlhF-bound FliG then engages the MS-ring protein FliF, effectively recruiting
-        a FliF-FliG complex to the pole.
-  - subject: flhf_gtpase
-    predicate: hinders interaction of
-    object: flim_flin
-    description: FlhF-bound FliG can still engage FliF but is prevented from interacting
-      with C-ring partners FliM/FliN.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-50274-4
-      notes: FlhF-bound FliG can still engage the cytoplasmic domain of FliF but is
-        prevented from interacting with C-ring partners FliM/FliN.
-  - subject: flhg_atpase
-    predicate: stimulates GTPase activity of
-    object: flhf_gtpase
-    description: FlhG stimulates FlhF GTPase activity, modulating FlhF control over
-      FliG interactions.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-50274-4
-      notes: FlhG's modulation of FlhF controls FliG's interaction with FliM/FliN;
-        FlhG stimulates FlhF GTPase activity.
+    - reference: DOI:10.1093/femsre/fuv034
+      snippet: regular patterns at the cell surface (flagellation pattern)
+      notes: The local hierarchy groups the different arrangements under a common
+        description of flagellar placement.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-06-03T00:00:00Z'
   curator: claude
@@ -223,4 +164,11 @@ curation_history:
     present on sibling record polar_flagellation.yaml evidence[0]) to record-level
     evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-017
     in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-19T09:59:11Z'
+  curator: codex
+  action: DISTINGUISH_ONE_POLAR_FLAGELLUM_IN_CAULOBACTER_SOLI
+  changes: Relate flagellum count to the position reported for Ji-3-8. Add the soil
+    isolate as an example. Remove the implication that every bacterium with this arrangement
+    uses the same assembly pathway.
   llm_assisted: true

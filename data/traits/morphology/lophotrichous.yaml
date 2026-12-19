@@ -10,13 +10,12 @@ parent_traits:
 - traitmech:000056
 evidence:
 - reference: DOI:10.1093/femsre/fuv034
-  snippet: Bacteria differ in number and location of their flagella that appear in
-    regular patterns at the cell surface (flagellation pattern).
-  notes: Schuhmacher et al. describe polar tufts of flagella (lophotrichous) among
-    the regular flagellation patterns bacteria maintain.
-- reference: DOI:10.3390/biom9070279
-  notes: Flagellum review supports multiple flagellar filaments acting as locomotory
-    organelles.
+  snippet: Bacteria differ in number and location of their flagella
+  notes: The classification depends on both how many flagella are present and where
+    they occur.
+- reference: DOI:10.1099/ijs.0.63412-0
+  snippet: with strain 4SM3(T) (=CECT 5088(T)=DSM 16279(T))
+  notes: The authors identify the organism as the type strain of Jannaschia rubra.
 - reference: DOI:10.1128/jb.150.1.377-380.1982
   snippet: unipolar cells, recently divided, have only one bundle of flagella.
   notes: 'Swan 1982, p. 377, methods: S. volutans ATCC 19554 was grown at 30 C in
@@ -31,142 +30,84 @@ canonical_examples:
   note: polar tuft of flagella
   reference: PMID:30258065
 causal_graphs:
-- graph_id: lophotrichous_polar_tuft
-  title: Lophotrichous flagellation — polar tuft of flagella
-  description: Evidence-backed causal sketch linking a polar tuft of bacterial flagella
-    to the lophotrichous arrangement.
+- graph_id: polar_tuft_of_jannaschia_rubra_4sm3
+  title: A polar tuft in Jannaschia rubra
+  description: The marine isolate 4SM3 bears a tuft of flagella at a pole. The description
+    identifies several flagella grouped together, without giving a filament count.
+    TraitMech uses lophotrichous for a tuft at one pole.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: The authors describe a single tuft. They do not report a survey of
+    both ends in every cell. METPO:1005034 also includes tufts at both poles. This
+    graph uses the narrower local definition. The separate observation of recently
+    divided Spirillum volutans cells remains a report about a particular stage.
   nodes:
   - node_id: lophotrichous_trait
     label: lophotrichous
     node_type: TRAIT
+    description: A flagellar arrangement with a tuft of multiple flagella at one pole
+      of the cell.
     grounding: traitmech:000058
-    description: Tuft of multiple flagella at one pole.
+  - node_id: flagellar_arrangement_trait
+    label: flagellar arrangement
+    node_type: TRAIT
+    description: A morphology trait describing the number and spatial distribution
+      of flagella on a cell (the flagellation pattern), e.g. monotrichous, lophotrichous,
+      amphitrichous, or peritrichous.
+    grounding: traitmech:000056
   - node_id: bacterial_flagellum
     label: bacterial-type flagellum
     node_type: CELLULAR_LOCALIZATION
+    description: The bacterial flagellum whose position on the cell is being classified.
     grounding: GO:0009288
-    description: Helical proteinaceous locomotory organelle.
-  - node_id: polar_tuft_placement
-    label: polar tuft placement
-    node_type: QUALITY
-    description: Multiple flagella clustered at one cell pole.
-  - node_id: flhf_protein
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FlhF
-    node_type: GENE_OR_PROTEIN
-    description: SRP-type GTPase that positions and initiates polar flagellar assembly.
   - node_id: cell_pole
     label: cell pole
     node_type: CELLULAR_LOCALIZATION
-    description: The cell pole where polar flagellar assembly is nucleated.
+    description: One of the two ends of the cell along its long axis.
     grounding: GO:0060187
-  - node_id: flig_protein
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FliG
-    node_type: GENE_OR_PROTEIN
-    description: Flagellar C-ring switch protein recruited during basal-body assembly.
-  - node_id: flif_protein
-    label: FliF
-    node_type: GENE_OR_PROTEIN
-    description: MS-ring protein forming the membrane base of the flagellar basal
-      body.
-    grounding: InterPro:IPR000067
-  - node_id: fipa_protein
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FipA
-    node_type: GENE_OR_PROTEIN
-    description: Membrane-localized polar landmark/licensing factor required for normal
-      polar flagellar synthesis.
-  - node_id: flhg_protein
-    label: FlhG
-    node_type: GENE_OR_PROTEIN
-    description: MinD-type ATPase that regulates flagellar number by stimulating FlhF
-      GTPase activity.
-    grounding: InterPro:IPR033875
   - node_id: flagellar_number
-    label: flagellar number
+    label: amount
     node_type: QUALITY
-    description: Number of flagella assembled per cell.
+    description: The number of individual flagella in the reported tuft exceeds one.
+      The authors give no exact count.
+    grounding: PATO:0000070
   edges:
   - subject: bacterial_flagellum
+    predicate: located in
+    object: cell_pole
+    description: The flagella of the tuft emerge at a pole of the rod.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.63412-0
+      snippet: a tuft of polar flagella
+      notes: The authors describe one tuft and specify its polar position.
+    predicate_id: biolink:located_in
+  - subject: bacterial_flagellum
+    predicate: associated with
+    object: flagellar_number
+    description: The reported tuft comprises several flagella.
+    evidence:
+    - reference: DOI:10.1099/ijs.0.63412-0
+      snippet: motile by a tuft of polar flagella
+      notes: The authors describe several flagella together without specifying a count.
+    predicate_id: biolink:associated_with
+  - subject: flagellar_number
     predicate: defines
     object: lophotrichous_trait
-    description: A tuft of flagella at one pole defines the lophotrichous arrangement.
+    description: More than one flagellum grouped at the same pole distinguishes this
+      tuft from a single polar flagellum.
     evidence:
-    - reference: DOI:10.1093/femsre/fuv034
-      notes: Schuhmacher et al. describe polar tufts of flagella (lophotrichous).
+    - reference: DOI:10.1099/ijs.0.63412-0
+      snippet: by a tuft of polar flagella
+      notes: The count applies to one tuft. The report leaves the exact count open.
     predicate_id: METPO:2007500
   - subject: lophotrichous_trait
-    predicate: associated with
-    object: polar_tuft_placement
-    description: The lophotrichous pattern places multiple flagella at one pole.
-    evidence:
-    - reference: DOI:10.3390/biom9070279
-      notes: Flagellum review supports multiple flagellar filaments acting as locomotory
-        organelles.
-    predicate_id: biolink:associated_with
-  - subject: flhf_protein
-    predicate: localizes to and promotes assembly at
-    object: cell_pole
-    description: GTP-bound FlhF localizes to the cell pole and recruits initial flagellar
-      building blocks.
-    evidence:
-    - reference: DOI:10.7554/eLife.93004.3
-      notes: GTP-bound dimeric FlhF localizes to the cell pole and recruits initial
-        flagellar building blocks; deletion of flhF causes absence/mislocalization
-        of flagella.
-  - subject: flhf_protein
-    predicate: recruits
-    object: flig_protein
-    description: FlhF binds the C-ring protein FliG to initiate polar assembly.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-50274-4
-      notes: FlhF binds the C-ring protein FliG via its N-terminus.
-  - subject: flig_protein
-    predicate: captures
-    object: flif_protein
-    description: The FlhF:FliG complex recruits/captures FliF to promote MS-ring formation
-      at the pole.
-    evidence:
-    - reference: DOI:10.7554/eLife.93004.3
-      notes: FliG captures FliF to promote MS-ring formation; recruits a functional
-        FliF/FliG complex to the pole.
-  - subject: fipa_protein
-    predicate: required for
-    object: lophotrichous_trait
-    description: FipA is required for normal FlhF activity and polar flagellar synthesis.
-    evidence:
-    - reference: DOI:10.7554/eLife.93004.3
-      notes: FipA is required for normal FlhF activity and polar flagellar synthesis;
-        deletion abolishes swimming motility and yields cells lacking surface flagella.
-  - subject: flhg_protein
-    predicate: negatively regulates
-    object: flagellar_number
-    description: FlhG limits flagellar number; its loss causes hyper-flagellation.
+    predicate: is a
+    object: flagellar_arrangement_trait
+    description: A polar tuft is one pattern of flagellar arrangement.
     evidence:
     - reference: DOI:10.1093/femsre/fuv034
-      notes: Loss of FlhG causes hyper-flagellation; deletion of flhG produces hyper-flagellated
-        strains.
-    predicate_id: RO:0002212
-  - subject: flhg_protein
-    predicate: stimulates GTPase activity of
-    object: flhf_protein
-    description: FlhG stimulates the GTPase activity of FlhF, converting GTP-bound
-      to GDP-bound FlhF.
-    evidence:
-    - reference: DOI:10.1038/s41467-024-50274-4
-      notes: FlhG stimulates the GTPase activity of the SRP-type GTPase FlhF, converting
-        GTP-bound FlhF to GDP-bound FlhF.
+      snippet: regular patterns at the cell surface (flagellation pattern)
+      notes: The local hierarchy places the one-pole tuft under flagellar arrangement.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-06-03T00:00:00Z'
   curator: claude
@@ -259,4 +200,11 @@ curation_history:
     present on sibling record polar_flagellation.yaml evidence[0]) to record-level
     evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-016
     in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-19T09:59:11Z'
+  curator: codex
+  action: DISTINGUISH_A_POLAR_TUFT_IN_JANNASCHIA_RUBRA
+  changes: Link the polar tuft of strain 4SM3 to the local one-pole class. Preserve
+    the earlier Spirillum evidence and canonical example. The new graph does not use
+    those observations as evidence of a placement mechanism.
   llm_assisted: true

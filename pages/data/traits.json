@@ -190210,12 +190210,13 @@
     "evidence": [
       {
         "reference": "DOI:10.1093/femsre/fuv034",
-        "snippet": "Bacteria differ in number and location of their flagella that appear in regular patterns at the cell surface (flagellation pattern).",
-        "notes": "Schuhmacher et al. describe bipolar (amphitrichous) flagellation among the flagellation patterns governed by FlhF/FlhG."
+        "snippet": "Bacteria differ in number and location of their flagella",
+        "notes": "The number of occupied poles and the number of filaments at a pole describe different features."
       },
       {
-        "reference": "DOI:10.3390/biom9070279",
-        "notes": "Flagellum review supports polar flagellar filaments as locomotory organelles."
+        "reference": "DOI:10.1099/ijs.0.009605-0",
+        "snippet": "type strain D-427(T) =DSM 12756(T)",
+        "notes": "The culture designation links the report to the species entry in NCBI Taxonomy."
       }
     ],
     "canonical_examples": [
@@ -190224,207 +190225,114 @@
         "taxon_label": "Spirillum volutans",
         "note": "Large spiral bacterium with amphitrichous flagellar tufts (bipolar flagellar bundles).",
         "reference": "PMID:16561638"
+      },
+      {
+        "taxon_id": "NCBITaxon:307497",
+        "taxon_label": "Spirillum winogradskyi",
+        "reference": "DOI:10.1099/ijs.0.009605-0",
+        "note": "The species description identifies D-427 (DSM 12756) as the type strain and reports flagellar tufts at both poles. This example uses the local definition that includes tufts."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "amphitrichous_bipolar_flagella",
-        "title": "Amphitrichous flagellation \u2014 bipolar flagella",
-        "description": "Evidence-backed causal sketch linking bacterial flagella at both poles to the amphitrichous arrangement.",
+        "graph_id": "bipolar_tufts_in_spirillum_winogradskyi_d_427",
+        "title": "Flagellar tufts at both ends of Spirillum winogradskyi",
+        "description": "The type strain D-427 bears a tuft of flagella at each pole. The number of occupied poles distinguishes this arrangement from a tuft at only one end. The authors do not give a filament count for either tuft.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "scope_notes": "TraitMech includes both single flagella and tufts at opposite poles. METPO:1005033 requires one flagellum at each pole. D-427 illustrates the broader local meaning. The study identifies D-427 as Spirillum winogradskyi. It cannot establish the flagellation of a different Spirillum species.",
         "nodes": [
           {
             "node_id": "amphitrichous_trait",
             "label": "amphitrichous",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000059",
-            "description": "Flagella (single filaments or tufts) at both cell poles."
+            "description": "A flagellar arrangement with flagella (single filaments or tufts) at both poles of the cell.",
+            "grounding": "traitmech:000059"
+          },
+          {
+            "node_id": "flagellar_arrangement_trait",
+            "label": "flagellar arrangement",
+            "node_type": "TRAIT",
+            "description": "A morphology trait describing the number and spatial distribution of flagella on a cell (the flagellation pattern), e.g. monotrichous, lophotrichous, amphitrichous, or peritrichous.",
+            "grounding": "traitmech:000056"
           },
           {
             "node_id": "bacterial_flagellum",
             "label": "bacterial-type flagellum",
             "node_type": "CELLULAR_LOCALIZATION",
-            "grounding": "GO:0009288",
-            "description": "Helical proteinaceous locomotory organelle."
-          },
-          {
-            "node_id": "bipolar_placement",
-            "label": "bipolar placement",
-            "node_type": "QUALITY",
-            "description": "Flagella positioned at both poles of the cell."
-          },
-          {
-            "node_id": "flhf_gtpase",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FlhF",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "SRP-type GTPase that positions and recruits flagellar building blocks to the cell pole."
-          },
-          {
-            "node_id": "flhg_atpase",
-            "label": "FlhG",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "MinD/ParA-family ATPase that regulates FlhF activity and polar flagellar number.",
-            "grounding": "InterPro:IPR033875"
-          },
-          {
-            "node_id": "flig_protein",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FliG",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Flagellar C-ring switch protein engaged early by FlhF during assembly."
-          },
-          {
-            "node_id": "flif_msring",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FliF (MS-ring)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Transmembrane MS-ring forming protein, an early flagellar assembly intermediate."
-          },
-          {
-            "node_id": "fipa_protein",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FipA",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane protein that facilitates polar recruitment of FlhF."
+            "description": "The bacterial flagellum whose position on the cell is being classified.",
+            "grounding": "GO:0009288"
           },
           {
             "node_id": "cell_pole",
             "label": "cell pole",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Polar membrane region where flagellar assembly is nucleated.",
+            "description": "One of the two ends of the cell along its long axis.",
             "grounding": "GO:0060187"
           },
           {
-            "node_id": "flhf_polar_localization",
-            "label": "FlhF polar localization",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Recruitment and confinement of FlhF to the cell pole."
-          },
-          {
-            "node_id": "polar_flagellar_number",
-            "label": "polar flagellar number",
+            "node_id": "flagellar_position",
+            "label": "position",
             "node_type": "QUALITY",
-            "description": "Number of flagella formed at the cell pole."
+            "description": "The two ends of the same cell each bear a flagellar tuft. The arrangement leaves the number of filaments within each tuft open.",
+            "grounding": "PATO:0000140"
           }
         ],
         "edges": [
           {
             "subject": "bacterial_flagellum",
-            "predicate": "defines",
-            "object": "amphitrichous_trait",
-            "description": "Flagella at both cell poles define the amphitrichous arrangement.",
+            "predicate": "located in",
+            "object": "cell_pole",
+            "description": "The flagella form tufts at the cell poles.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuv034",
-                "notes": "Schuhmacher et al. describe bipolar (amphitrichous) flagellation governed by FlhF/FlhG."
+                "reference": "DOI:10.1099/ijs.0.009605-0",
+                "snippet": "bipolar tufts of flagella",
+                "notes": "The morphological description explicitly locates the tufts at opposite poles."
+              }
+            ],
+            "predicate_id": "biolink:located_in"
+          },
+          {
+            "subject": "bacterial_flagellum",
+            "predicate": "associated with",
+            "object": "flagellar_position",
+            "description": "In D-427, the flagella occur in groups at both ends of the cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijs.0.009605-0",
+                "snippet": "tufts of flagella covered with mucous sheaths",
+                "notes": "The reported tufts distinguish the observed form from one filament at each end."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "flagellar_position",
+            "predicate": "defines",
+            "object": "amphitrichous_trait",
+            "description": "Flagella at both poles meet the local criterion for the amphitrichous arrangement.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijs.0.009605-0",
+                "snippet": "highly motile due to bipolar tufts of flagella",
+                "notes": "The classification uses the reported position. Motility alone would not establish the arrangement."
               }
             ],
             "predicate_id": "METPO:2007500"
           },
           {
             "subject": "amphitrichous_trait",
-            "predicate": "associated with",
-            "object": "bipolar_placement",
-            "description": "The amphitrichous pattern places flagella at both poles.",
+            "predicate": "is a",
+            "object": "flagellar_arrangement_trait",
+            "description": "The amphitrichous pattern specifies a flagellar arrangement by the poles occupied.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/biom9070279",
-                "notes": "Flagellum review supports polar flagellar filaments as locomotory organelles."
+                "reference": "DOI:10.1093/femsre/fuv034",
+                "snippet": "regular patterns at the cell surface (flagellation pattern)",
+                "notes": "The local hierarchy groups patterns according to how flagella are distributed on the cell."
               }
             ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "flhf_gtpase",
-            "predicate": "binds",
-            "object": "flig_protein",
-            "description": "FlhF specifically interacts with the polar-system FliG to initiate assembly.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "FlhF exhibited a strong interaction with FliG and specifically interacts with FliG from the polar flagellar system."
-              }
-            ]
-          },
-          {
-            "subject": "flig_protein",
-            "predicate": "binds",
-            "object": "flif_msring",
-            "description": "FlhF-bound FliG captures FliF, promoting MS-ring formation at the pole.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "When bound to FlhF, FliG was able to interact with the cytoplasmic domain of the MS-ring forming protein FliF."
-              }
-            ]
-          },
-          {
-            "subject": "flhf_gtpase",
-            "predicate": "localizes to",
-            "object": "cell_pole",
-            "description": "GTP-bound dimeric FlhF localizes to the cell pole to nucleate flagellar assembly.",
-            "evidence": [
-              {
-                "reference": "DOI:10.7554/eLife.93004.3",
-                "notes": "GTP-bound dimeric FlhF localizes to the cell pole where it recruits the initial flagellar building blocks."
-              }
-            ],
-            "predicate_id": "biolink:located_in"
-          },
-          {
-            "subject": "fipa_protein",
-            "predicate": "directly interacts with",
-            "object": "flhf_gtpase",
-            "description": "FipA directly interacts with FlhF and facilitates its polar recruitment.",
-            "evidence": [
-              {
-                "reference": "DOI:10.7554/eLife.93004.3",
-                "notes": "In all three species, FipA directly interacts with FlhF and facilitates its recruitment to the membrane at the cell pole."
-              }
-            ]
-          },
-          {
-            "subject": "fipa_protein",
-            "predicate": "promotes",
-            "object": "flhf_polar_localization",
-            "description": "Loss of FipA significantly decreases polar localization of FlhF.",
-            "evidence": [
-              {
-                "reference": "DOI:10.7554/eLife.93004.3",
-                "notes": "In the absence of FipA, polar localization of FlhF was significantly decreased in all three species."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "flhg_atpase",
-            "predicate": "stimulates GTPase activity of",
-            "object": "flhf_gtpase",
-            "description": "ATP-bound FlhG dimer stimulates FlhF GTPase activity, controlling its polar dynamics.",
-            "evidence": [
-              {
-                "reference": "DOI:10.7554/eLife.93004.3",
-                "notes": "The ATP-bound FlhG dimer can interact with the GTP-bound FlhF dimer, thereby stimulating its GTPase activity."
-              }
-            ]
-          },
-          {
-            "subject": "flhg_atpase",
-            "predicate": "restricts",
-            "object": "polar_flagellar_number",
-            "description": "FlhG links flagella synthesis with transcription and restricts polar flagellar number.",
-            "evidence": [
-              {
-                "reference": "DOI:10.7554/eLife.93004.3",
-                "notes": "FlhG links flagella synthesis with transcription regulation and effectively restricts the number of polar flagella that are formed."
-              }
-            ]
+            "predicate_id": "rdfs:subClassOf"
           }
         ]
       }
@@ -190498,6 +190406,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1093/femsre/fuv034 (already present on sibling record polar_flagellation.yaml evidence[0]) to record-level evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-015 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T09:59:11Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_BIPOLAR_TUFTS_IN_SPIRILLUM_WINOGRADSKYI",
+        "changes": "Add the type strain D-427 as an example. Link the position of the two tufts to the local class and record the difference from the narrower METPO term. Remove protein requirements inferred from other organisms.",
         "llm_assisted": true
       }
     ]
@@ -201315,12 +201230,8 @@
     "evidence": [
       {
         "reference": "DOI:10.1093/femsre/fuv034",
-        "snippet": "Bacteria differ in number and location of their flagella that appear in regular patterns at the cell surface (flagellation pattern).",
-        "notes": "Schuhmacher, Thormann & Bange describe how bacteria maintain a regular number and cellular location of flagella (the flagellation pattern); parent of the specific arrangement sub-variants."
-      },
-      {
-        "reference": "DOI:10.3390/biom9070279",
-        "notes": "Bacterial flagellum review supports the flagellum as the locomotory organelle whose number and placement define flagellar arrangement."
+        "snippet": "patterns at the cell surface (flagellation pattern)",
+        "notes": "The review groups familiar arrangements by the number and location of flagella on bacterial cells."
       }
     ],
     "canonical_examples": [
@@ -201339,175 +201250,191 @@
     ],
     "causal_graphs": [
       {
-        "graph_id": "flagellar_arrangement_flhf_flhg",
+        "graph_id": "flagellar_count_and_position_in_four_bacterial_species",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "Flagellar arrangement is a classification axis whose child patterns have different placement programs. The graph is contextual and does not define one protein mechanism shared by every arrangement class.",
-        "title": "Flagellar arrangement set by FlhF/FlhG flagellation pattern",
-        "description": "Evidence-backed causal sketch linking FlhF/FlhG-regulated flagellar placement to the cellular flagellation pattern.",
+        "scope_notes": "This comparison describes bacterial cells. A polar tuft can contain several filaments, and the number of occupied poles alone does not give the number of flagella. The local terms for one and two occupied poles differ in scope from METPO:1005034 and METPO:1005033. The observations do not establish one mechanism of placement across species.",
+        "title": "How flagellum number and position distinguish four bacterial arrangements",
+        "description": "Caulobacter soli has one polar flagellum. Jannaschia rubra has a polar tuft. Spirillum winogradskyi bears tufts at both poles. In Bacillus subtilis, flagella occur along the length of the rod. These observations distinguish the number of flagella from the sites they occupy.",
         "nodes": [
           {
             "node_id": "flagellar_arrangement_trait",
             "label": "flagellar arrangement",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000056",
-            "description": "Number and spatial distribution of flagella on the cell."
+            "description": "A morphology trait describing the number and spatial distribution of flagella on a cell (the flagellation pattern), e.g. monotrichous, lophotrichous, amphitrichous, or peritrichous.",
+            "grounding": "traitmech:000056"
           },
           {
             "node_id": "bacterial_flagellum",
             "label": "bacterial-type flagellum",
             "node_type": "CELLULAR_LOCALIZATION",
-            "grounding": "GO:0009288",
-            "description": "Helical proteinaceous locomotory organelle of bacteria."
+            "description": "The bacterial flagellum whose position on the cell is being classified.",
+            "grounding": "GO:0009288"
           },
           {
-            "node_id": "flhf_flhg_regulation",
-            "label": "FlhF/FlhG flagellar placement regulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Regulatory system setting flagellar number and cellular position."
+            "node_id": "flagellar_number",
+            "label": "amount",
+            "node_type": "QUALITY",
+            "description": "The number of individual flagella on the cell. A single tuft can contain several flagella.",
+            "grounding": "PATO:0000070"
           },
           {
-            "node_id": "flhf",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "FlhF is used across divergent flagellar-placement systems; an exact family term was not verified for this upper classification context.",
-            "label": "FlhF",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "SRP-type GTPase that marks the future flagellar assembly site and directs MS-ring protein FliF to the cell pole."
+            "node_id": "flagellar_position",
+            "label": "position",
+            "node_type": "QUALITY",
+            "description": "The insertion sites can occupy one pole, both poles, or positions along the cell body.",
+            "grounding": "PATO:0000140"
           },
           {
-            "node_id": "flhg",
-            "label": "FlhG",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "MinD-type ATPase that stimulates FlhF GTPase activity and limits/positions flagellar number.",
-            "grounding": "InterPro:IPR033875"
+            "node_id": "monotrichous_trait",
+            "label": "monotrichous",
+            "node_type": "TRAIT",
+            "description": "A flagellar arrangement with a single flagellum, typically located at one pole of the cell.",
+            "grounding": "traitmech:000057"
           },
           {
-            "node_id": "flif_msring",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This denotes an assembled MS-ring structure centered on FliF, not one standalone protein-family entity.",
-            "label": "FliF (MS-ring protein)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "MS-ring forming protein recruited to the cell pole as the earliest basal-body assembly step."
+            "node_id": "lophotrichous_trait",
+            "label": "lophotrichous",
+            "node_type": "TRAIT",
+            "description": "A flagellar arrangement with a tuft of multiple flagella at one pole of the cell.",
+            "grounding": "traitmech:000058"
           },
           {
-            "node_id": "flig",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "FliG is retained as contextual rotor machinery; an exact family term was not verified for the broad arrangement-class graph.",
-            "label": "FliG",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "C-ring switch protein bound by FlhF and engaging FliF during basal-body assembly."
+            "node_id": "amphitrichous_trait",
+            "label": "amphitrichous",
+            "node_type": "TRAIT",
+            "description": "A flagellar arrangement with flagella (single filaments or tufts) at both poles of the cell.",
+            "grounding": "traitmech:000059"
           },
           {
-            "node_id": "cell_pole",
-            "label": "cell pole",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Polar region of the bacterial cell where flagellar assembly is nucleated.",
-            "grounding": "GO:0060187"
-          },
-          {
-            "node_id": "flagellar_assembly_site_marking",
-            "label": "marking of future flagellar assembly site",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Spatial designation of the future flagellar assembly site that precedes basal-body assembly."
+            "node_id": "peritrichous_trait",
+            "label": "peritrichous",
+            "node_type": "TRAIT",
+            "description": "A flagellar arrangement with flagella distributed over the entire cell surface rather than localized to the poles.",
+            "grounding": "traitmech:000060"
           }
         ],
         "edges": [
           {
             "subject": "bacterial_flagellum",
-            "predicate": "defines",
-            "object": "flagellar_arrangement_trait",
-            "description": "The cellular distribution of flagella defines the arrangement.",
+            "predicate": "associated with",
+            "object": "flagellar_number",
+            "description": "The flagella at a pole can occur singly or in a group.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/biom9070279",
-                "notes": "Bacterial flagellum review supports the flagellum as the locomotory organelle whose number and placement define the arrangement."
+                "reference": "DOI:10.1099/ijsem.0.004264",
+                "snippet": "motile with a single polar flagellum",
+                "notes": "The authors report one flagellum on cells of Caulobacter soli."
+              },
+              {
+                "reference": "DOI:10.1099/ijs.0.63412-0",
+                "snippet": "motile by a tuft of polar flagella",
+                "notes": "Jannaschia rubra provides a contrasting observation of multiple flagella in a tuft."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "bacterial_flagellum",
+            "predicate": "associated with",
+            "object": "flagellar_position",
+            "description": "The sites of attachment can be confined to the poles or spread along the cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijs.0.009605-0",
+                "snippet": "due to bipolar tufts of flagella",
+                "notes": "The species description places flagella at both ends of Spirillum winogradskyi."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12103",
+                "snippet": "inserted non-randomly along the body",
+                "notes": "The authors describe positions along the Bacillus subtilis cell."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "flagellar_number",
+            "predicate": "defines",
+            "object": "flagellar_arrangement_trait",
+            "description": "Flagellum count is one part of the description of an arrangement.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1093/femsre/fuv034",
+                "snippet": "Bacteria differ in number and location",
+                "notes": "The review identifies number and placement as separate attributes."
               }
             ],
             "predicate_id": "METPO:2007500"
           },
           {
-            "subject": "flhf_flhg_regulation",
-            "predicate": "regulates",
+            "subject": "flagellar_position",
+            "predicate": "defines",
             "object": "flagellar_arrangement_trait",
-            "description": "FlhF/FlhG set the species-specific flagellation pattern.",
+            "description": "The distribution of flagella supplies the second part of the description.",
             "evidence": [
               {
                 "reference": "DOI:10.1093/femsre/fuv034",
-                "notes": "Schuhmacher et al. describe FlhF/FlhG governance of the flagellation pattern."
+                "snippet": "location of their flagella that appear in regular patterns",
+                "notes": "The position refers to flagella on the cell surface."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "METPO:2007500"
           },
           {
-            "subject": "flhg",
-            "predicate": "stimulates GTPase activity of",
-            "object": "flhf",
-            "description": "FlhG stimulates the GTPase activity of FlhF, a conserved core regulatory interaction governing flagellar placement.",
+            "subject": "monotrichous_trait",
+            "predicate": "is a",
+            "object": "flagellar_arrangement_trait",
+            "description": "A single polar flagellum illustrates the monotrichous form.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "Dornes 2024: \"FlhG acts on FlhF by stimulating its GTPase activity\" - conserved core regulatory edge."
+                "reference": "DOI:10.1099/ijsem.0.004264",
+                "snippet": "single polar flagellum and rod-shaped bacterium",
+                "notes": "The authors observed one flagellum on the soil isolate Ji-3-8."
               }
-            ]
+            ],
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "flhf",
-            "predicate": "directs to cell pole",
-            "object": "flif_msring",
-            "description": "FlhF is required to direct the initial MS-ring protein FliF to the cell pole, nucleating basal-body assembly.",
+            "subject": "lophotrichous_trait",
+            "predicate": "is a",
+            "object": "flagellar_arrangement_trait",
+            "description": "A polar tuft illustrates the lophotrichous form.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "Dornes 2024: \"FlhF... is required to direct the initial MS-ring protein FliF to the cell pole.\""
+                "reference": "DOI:10.1099/ijs.0.63412-0",
+                "snippet": "a tuft of polar flagella",
+                "notes": "The description refers to a single tuft in the marine isolate 4SM3."
               }
-            ]
+            ],
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "flhf",
-            "predicate": "binds",
-            "object": "flig",
-            "description": "FlhF binds FliG, coupling the placement regulator to C-ring/MS-ring assembly.",
+            "subject": "amphitrichous_trait",
+            "predicate": "is a",
+            "object": "flagellar_arrangement_trait",
+            "description": "The local amphitrichous category includes tufts at opposite poles.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "Dornes 2024: FlhF B-domain (FliG Interaction Domain) is necessary and sufficient for FliG binding."
+                "reference": "DOI:10.1099/ijs.0.009605-0",
+                "snippet": "bipolar tufts of flagella covered with mucous sheaths",
+                "notes": "The D-427 observation illustrates the local meaning. METPO:1005033 specifies one flagellum at each pole."
               }
-            ]
+            ],
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "flig",
-            "predicate": "engages / recruits",
-            "object": "flif_msring",
-            "description": "FlhF-bound FliG engages the MS-ring protein FliF, recruiting a FliF-FliG complex to the pole.",
+            "subject": "peritrichous_trait",
+            "predicate": "is a",
+            "object": "flagellar_arrangement_trait",
+            "description": "Multiple flagella along the cell body illustrate the peritrichous form.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "Dornes 2024: \"FlhF-bound FliG then engages the MS-ring protein FliF, recruiting a FliF-FliG complex to the pole.\""
+                "reference": "DOI:10.1111/mmi.12103",
+                "snippet": "multiple flagella arranged along the length of a rod-shaped cell",
+                "notes": "The term describes a distribution along the cell. Equal spacing is not a requirement."
               }
-            ]
-          },
-          {
-            "subject": "flhf",
-            "predicate": "establishes",
-            "object": "flagellar_assembly_site_marking",
-            "description": "FlhF marks the future flagellar assembly site, after which basal-body assembly proceeds.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuv034",
-                "notes": "Schuhmacher 2015: \"After FlhF marked the future flagellar site, assembly of the basal body will proceed.\""
-              }
-            ]
-          },
-          {
-            "subject": "flagellar_assembly_site_marking",
-            "predicate": "occurs at",
-            "object": "cell_pole",
-            "description": "The marking of the future flagellar assembly site localizes basal-body building blocks to the cell pole.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuv034",
-                "notes": "Schuhmacher 2015: FlhF B-domain recruits MS-ring component FliF to the cell pole."
-              }
-            ]
+            ],
+            "predicate_id": "rdfs:subClassOf"
           }
         ]
       }
@@ -201581,6 +201508,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1093/femsre/fuv034 (already present on child records polar_flagellation.yaml, amphitrichous.yaml, lophotrichous.yaml, and monotrichous.yaml evidence[0]) to record-level evidence[0] to match definition_source (Cycle 4 Stage 5 remediation of F-C4S4-DEF-SRC-005 in group G-C4S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T09:59:10Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_FLAGELLUM_NUMBER_FROM_POSITION",
+        "changes": "Connect four local forms to the parent trait. Contrast counts and positions in primary observations of Caulobacter, Jannaschia, Spirillum and Bacillus. Separate local and ontology definitions. Remove the implication that every arrangement follows the same polar assembly pathway.",
         "llm_assisted": true
       }
     ]
@@ -211704,12 +211638,13 @@
     "evidence": [
       {
         "reference": "DOI:10.1093/femsre/fuv034",
-        "snippet": "Bacteria differ in number and location of their flagella that appear in regular patterns at the cell surface (flagellation pattern).",
-        "notes": "Schuhmacher et al. describe polar tufts of flagella (lophotrichous) among the regular flagellation patterns bacteria maintain."
+        "snippet": "Bacteria differ in number and location of their flagella",
+        "notes": "The classification depends on both how many flagella are present and where they occur."
       },
       {
-        "reference": "DOI:10.3390/biom9070279",
-        "notes": "Flagellum review supports multiple flagellar filaments acting as locomotory organelles."
+        "reference": "DOI:10.1099/ijs.0.63412-0",
+        "snippet": "with strain 4SM3(T) (=CECT 5088(T)=DSM 16279(T))",
+        "notes": "The authors identify the organism as the type strain of Jannaschia rubra."
       },
       {
         "reference": "DOI:10.1128/jb.150.1.377-380.1982",
@@ -211727,183 +211662,104 @@
     ],
     "causal_graphs": [
       {
-        "graph_id": "lophotrichous_polar_tuft",
-        "title": "Lophotrichous flagellation \u2014 polar tuft of flagella",
-        "description": "Evidence-backed causal sketch linking a polar tuft of bacterial flagella to the lophotrichous arrangement.",
+        "graph_id": "polar_tuft_of_jannaschia_rubra_4sm3",
+        "title": "A polar tuft in Jannaschia rubra",
+        "description": "The marine isolate 4SM3 bears a tuft of flagella at a pole. The description identifies several flagella grouped together, without giving a filament count. TraitMech uses lophotrichous for a tuft at one pole.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "scope_notes": "The authors describe a single tuft. They do not report a survey of both ends in every cell. METPO:1005034 also includes tufts at both poles. This graph uses the narrower local definition. The separate observation of recently divided Spirillum volutans cells remains a report about a particular stage.",
         "nodes": [
           {
             "node_id": "lophotrichous_trait",
             "label": "lophotrichous",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000058",
-            "description": "Tuft of multiple flagella at one pole."
+            "description": "A flagellar arrangement with a tuft of multiple flagella at one pole of the cell.",
+            "grounding": "traitmech:000058"
+          },
+          {
+            "node_id": "flagellar_arrangement_trait",
+            "label": "flagellar arrangement",
+            "node_type": "TRAIT",
+            "description": "A morphology trait describing the number and spatial distribution of flagella on a cell (the flagellation pattern), e.g. monotrichous, lophotrichous, amphitrichous, or peritrichous.",
+            "grounding": "traitmech:000056"
           },
           {
             "node_id": "bacterial_flagellum",
             "label": "bacterial-type flagellum",
             "node_type": "CELLULAR_LOCALIZATION",
-            "grounding": "GO:0009288",
-            "description": "Helical proteinaceous locomotory organelle."
-          },
-          {
-            "node_id": "polar_tuft_placement",
-            "label": "polar tuft placement",
-            "node_type": "QUALITY",
-            "description": "Multiple flagella clustered at one cell pole."
-          },
-          {
-            "node_id": "flhf_protein",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FlhF",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "SRP-type GTPase that positions and initiates polar flagellar assembly."
+            "description": "The bacterial flagellum whose position on the cell is being classified.",
+            "grounding": "GO:0009288"
           },
           {
             "node_id": "cell_pole",
             "label": "cell pole",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "The cell pole where polar flagellar assembly is nucleated.",
+            "description": "One of the two ends of the cell along its long axis.",
             "grounding": "GO:0060187"
           },
           {
-            "node_id": "flig_protein",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FliG",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Flagellar C-ring switch protein recruited during basal-body assembly."
-          },
-          {
-            "node_id": "flif_protein",
-            "label": "FliF",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "MS-ring protein forming the membrane base of the flagellar basal body.",
-            "grounding": "InterPro:IPR000067"
-          },
-          {
-            "node_id": "fipa_protein",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FipA",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Membrane-localized polar landmark/licensing factor required for normal polar flagellar synthesis."
-          },
-          {
-            "node_id": "flhg_protein",
-            "label": "FlhG",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "MinD-type ATPase that regulates flagellar number by stimulating FlhF GTPase activity.",
-            "grounding": "InterPro:IPR033875"
-          },
-          {
             "node_id": "flagellar_number",
-            "label": "flagellar number",
+            "label": "amount",
             "node_type": "QUALITY",
-            "description": "Number of flagella assembled per cell."
+            "description": "The number of individual flagella in the reported tuft exceeds one. The authors give no exact count.",
+            "grounding": "PATO:0000070"
           }
         ],
         "edges": [
           {
             "subject": "bacterial_flagellum",
-            "predicate": "defines",
-            "object": "lophotrichous_trait",
-            "description": "A tuft of flagella at one pole defines the lophotrichous arrangement.",
+            "predicate": "located in",
+            "object": "cell_pole",
+            "description": "The flagella of the tuft emerge at a pole of the rod.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuv034",
-                "notes": "Schuhmacher et al. describe polar tufts of flagella (lophotrichous)."
+                "reference": "DOI:10.1099/ijs.0.63412-0",
+                "snippet": "a tuft of polar flagella",
+                "notes": "The authors describe one tuft and specify its polar position."
+              }
+            ],
+            "predicate_id": "biolink:located_in"
+          },
+          {
+            "subject": "bacterial_flagellum",
+            "predicate": "associated with",
+            "object": "flagellar_number",
+            "description": "The reported tuft comprises several flagella.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijs.0.63412-0",
+                "snippet": "motile by a tuft of polar flagella",
+                "notes": "The authors describe several flagella together without specifying a count."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "flagellar_number",
+            "predicate": "defines",
+            "object": "lophotrichous_trait",
+            "description": "More than one flagellum grouped at the same pole distinguishes this tuft from a single polar flagellum.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijs.0.63412-0",
+                "snippet": "by a tuft of polar flagella",
+                "notes": "The count applies to one tuft. The report leaves the exact count open."
               }
             ],
             "predicate_id": "METPO:2007500"
           },
           {
             "subject": "lophotrichous_trait",
-            "predicate": "associated with",
-            "object": "polar_tuft_placement",
-            "description": "The lophotrichous pattern places multiple flagella at one pole.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/biom9070279",
-                "notes": "Flagellum review supports multiple flagellar filaments acting as locomotory organelles."
-              }
-            ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "flhf_protein",
-            "predicate": "localizes to and promotes assembly at",
-            "object": "cell_pole",
-            "description": "GTP-bound FlhF localizes to the cell pole and recruits initial flagellar building blocks.",
-            "evidence": [
-              {
-                "reference": "DOI:10.7554/eLife.93004.3",
-                "notes": "GTP-bound dimeric FlhF localizes to the cell pole and recruits initial flagellar building blocks; deletion of flhF causes absence/mislocalization of flagella."
-              }
-            ]
-          },
-          {
-            "subject": "flhf_protein",
-            "predicate": "recruits",
-            "object": "flig_protein",
-            "description": "FlhF binds the C-ring protein FliG to initiate polar assembly.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "FlhF binds the C-ring protein FliG via its N-terminus."
-              }
-            ]
-          },
-          {
-            "subject": "flig_protein",
-            "predicate": "captures",
-            "object": "flif_protein",
-            "description": "The FlhF:FliG complex recruits/captures FliF to promote MS-ring formation at the pole.",
-            "evidence": [
-              {
-                "reference": "DOI:10.7554/eLife.93004.3",
-                "notes": "FliG captures FliF to promote MS-ring formation; recruits a functional FliF/FliG complex to the pole."
-              }
-            ]
-          },
-          {
-            "subject": "fipa_protein",
-            "predicate": "required for",
-            "object": "lophotrichous_trait",
-            "description": "FipA is required for normal FlhF activity and polar flagellar synthesis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.7554/eLife.93004.3",
-                "notes": "FipA is required for normal FlhF activity and polar flagellar synthesis; deletion abolishes swimming motility and yields cells lacking surface flagella."
-              }
-            ]
-          },
-          {
-            "subject": "flhg_protein",
-            "predicate": "negatively regulates",
-            "object": "flagellar_number",
-            "description": "FlhG limits flagellar number; its loss causes hyper-flagellation.",
+            "predicate": "is a",
+            "object": "flagellar_arrangement_trait",
+            "description": "A polar tuft is one pattern of flagellar arrangement.",
             "evidence": [
               {
                 "reference": "DOI:10.1093/femsre/fuv034",
-                "notes": "Loss of FlhG causes hyper-flagellation; deletion of flhG produces hyper-flagellated strains."
+                "snippet": "regular patterns at the cell surface (flagellation pattern)",
+                "notes": "The local hierarchy places the one-pole tuft under flagellar arrangement."
               }
             ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "flhg_protein",
-            "predicate": "stimulates GTPase activity of",
-            "object": "flhf_protein",
-            "description": "FlhG stimulates the GTPase activity of FlhF, converting GTP-bound to GDP-bound FlhF.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "FlhG stimulates the GTPase activity of the SRP-type GTPase FlhF, converting GTP-bound FlhF to GDP-bound FlhF."
-              }
-            ]
+            "predicate_id": "rdfs:subClassOf"
           }
         ]
       }
@@ -211991,6 +211847,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1093/femsre/fuv034 (already present on sibling record polar_flagellation.yaml evidence[0]) to record-level evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-016 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T09:59:11Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_A_POLAR_TUFT_IN_JANNASCHIA_RUBRA",
+        "changes": "Link the polar tuft of strain 4SM3 to the local one-pole class. Preserve the earlier Spirillum evidence and canonical example. The new graph does not use those observations as evidence of a placement mechanism.",
         "llm_assisted": true
       }
     ]
@@ -212407,12 +212270,13 @@
     "evidence": [
       {
         "reference": "DOI:10.1093/femsre/fuv034",
-        "snippet": "Bacteria differ in number and location of their flagella that appear in regular patterns at the cell surface (flagellation pattern).",
-        "notes": "Schuhmacher et al. describe single-flagellum (monotrichous, polar) flagellation as one regular flagellation pattern."
+        "snippet": "Bacteria differ in number and location of their flagella",
+        "notes": "The review distinguishes the two observations needed to describe a single polar flagellum."
       },
       {
-        "reference": "DOI:10.3390/biom9070279",
-        "notes": "Flagellum review supports a single helical flagellar filament as a locomotory organelle."
+        "reference": "DOI:10.1099/ijsem.0.004264",
+        "snippet": "The type strain is Ji-3-8T",
+        "notes": "The species description ties the flagellar observation to the type strain."
       }
     ],
     "canonical_examples": [
@@ -212427,186 +212291,114 @@
         "taxon_label": "Caulobacter vibrioides",
         "note": "single polar flagellum (swarmer)",
         "reference": "PMID:31010900"
+      },
+      {
+        "taxon_id": "NCBITaxon:2708539",
+        "taxon_label": "Caulobacter soli",
+        "reference": "DOI:10.1099/ijsem.0.004264",
+        "note": "The authors describe Ji-3-8, the type strain of Caulobacter soli, as a rod bearing one polar flagellum."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "monotrichous_single_polar_flagellum",
-        "title": "Monotrichous flagellation \u2014 single polar flagellum",
-        "description": "Evidence-backed causal sketch linking a single polar bacterial flagellum to monotrichous flagellation.",
+        "graph_id": "single_polar_flagellum_of_caulobacter_soli_ji_3_8",
+        "title": "A single polar flagellum in Caulobacter soli",
+        "description": "The type strain Ji-3-8 has one flagellum at a cell pole. The count distinguishes a single flagellum from a tuft. The position of the flagellum identifies the polar form.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "scope_notes": "The species description establishes the observed arrangement in Ji-3-8. It leaves the developmental timing and the molecular controls of placement open. Earlier examples remain separate from the evidence for this isolate.",
         "nodes": [
           {
             "node_id": "monotrichous_trait",
             "label": "monotrichous",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000057",
-            "description": "Single flagellum, typically polar."
+            "description": "A flagellar arrangement with a single flagellum, typically located at one pole of the cell.",
+            "grounding": "traitmech:000057"
+          },
+          {
+            "node_id": "flagellar_arrangement_trait",
+            "label": "flagellar arrangement",
+            "node_type": "TRAIT",
+            "description": "A morphology trait describing the number and spatial distribution of flagella on a cell (the flagellation pattern), e.g. monotrichous, lophotrichous, amphitrichous, or peritrichous.",
+            "grounding": "traitmech:000056"
           },
           {
             "node_id": "bacterial_flagellum",
             "label": "bacterial-type flagellum",
             "node_type": "CELLULAR_LOCALIZATION",
-            "grounding": "GO:0009288",
-            "description": "Helical proteinaceous locomotory organelle."
+            "description": "The bacterial flagellum whose position on the cell is being classified.",
+            "grounding": "GO:0009288"
           },
           {
-            "node_id": "polar_placement",
-            "label": "polar single-flagellum placement",
+            "node_id": "cell_pole",
+            "label": "cell pole",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "One of the two ends of the cell along its long axis.",
+            "grounding": "GO:0060187"
+          },
+          {
+            "node_id": "flagellar_number",
+            "label": "amount",
             "node_type": "QUALITY",
-            "description": "Single flagellum positioned at one cell pole."
-          },
-          {
-            "node_id": "flhf_gtpase",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FlhF",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "SRP-type GTPase that targets and anchors flagellar assembly to the cell pole."
-          },
-          {
-            "node_id": "flhg_atpase",
-            "label": "FlhG",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "MinD/ParA-family ATPase that regulates flagellum number and modulates FlhF.",
-            "grounding": "InterPro:IPR033875"
-          },
-          {
-            "node_id": "polar_flagellum_localization",
-            "label": "polar localization of flagellum",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Targeting and confinement of flagellar assembly to one cell pole."
-          },
-          {
-            "node_id": "flagellum_number",
-            "label": "flagellum number per cell",
-            "node_type": "QUALITY",
-            "description": "The count of flagella per cell."
-          },
-          {
-            "node_id": "flig_protein",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FliG",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "C-ring switch protein that bridges the MS-ring to motor and chemotaxis components."
-          },
-          {
-            "node_id": "flif_msring",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FliF MS-ring protein",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "MS-ring protein forming the membrane-embedded base of the flagellar basal body."
-          },
-          {
-            "node_id": "flim_flin",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FliM/FliN C-ring partners",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "C-ring switch-complex proteins that interact with FliG in the cytoplasmic ring."
+            "description": "The number of flagella on the described cell. The authors report one.",
+            "grounding": "PATO:0000070"
           }
         ],
         "edges": [
           {
             "subject": "bacterial_flagellum",
-            "predicate": "defines",
-            "object": "monotrichous_trait",
-            "description": "A single polar flagellum defines the monotrichous arrangement.",
+            "predicate": "located in",
+            "object": "cell_pole",
+            "description": "The single flagellum emerges at one cell pole.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuv034",
-                "notes": "Schuhmacher et al. describe single-flagellum (monotrichous) polar flagellation."
+                "reference": "DOI:10.1099/ijsem.0.004264",
+                "snippet": "a single polar flagellum",
+                "notes": "The location is explicitly polar. The study does not identify an old or new pole."
+              }
+            ],
+            "predicate_id": "biolink:located_in"
+          },
+          {
+            "subject": "bacterial_flagellum",
+            "predicate": "associated with",
+            "object": "flagellar_number",
+            "description": "The motile form of Ji-3-8 bears one flagellum.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijsem.0.004264",
+                "snippet": "motile with a single polar flagellum",
+                "notes": "The authors report the count and position together."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "flagellar_number",
+            "predicate": "defines",
+            "object": "monotrichous_trait",
+            "description": "One flagellum distinguishes the monotrichous form from a tuft.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijsem.0.004264",
+                "snippet": "single polar flagellum and rod-shaped bacterium",
+                "notes": "The count concerns a flagellum on a cell. A single bundle could contain several filaments."
               }
             ],
             "predicate_id": "METPO:2007500"
           },
           {
             "subject": "monotrichous_trait",
-            "predicate": "associated with",
-            "object": "polar_placement",
-            "description": "The monotrichous pattern places one flagellum at one pole.",
+            "predicate": "is a",
+            "object": "flagellar_arrangement_trait",
+            "description": "The monotrichous form specifies a flagellar arrangement by count.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/biom9070279",
-                "notes": "Flagellum review supports a single helical flagellar filament as a locomotory organelle."
+                "reference": "DOI:10.1093/femsre/fuv034",
+                "snippet": "regular patterns at the cell surface (flagellation pattern)",
+                "notes": "The local hierarchy groups the different arrangements under a common description of flagellar placement."
               }
             ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "flhf_gtpase",
-            "predicate": "promotes localization of",
-            "object": "polar_flagellum_localization",
-            "description": "FlhF promotes targeting of flagella to the cell pole; deleting flhF causes mislocalization to nonpolar sites.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/jb.00110-23",
-                "notes": "FlhF and FlhG control the location and number of flagella in many polar-flagellated bacteria; deleting flhF caused hypoflagellation and mislocalization of flagella to nonpolar sites."
-              }
-            ]
-          },
-          {
-            "subject": "flhg_atpase",
-            "predicate": "regulates number of",
-            "object": "flagellum_number",
-            "description": "FlhG regulates the number of flagella per cell; its loss in single-flagellum bacteria often causes hyperflagellation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/jb.00110-23",
-                "notes": "FlhF and FlhG control the location and number of flagella respectively; deleting flhG in bacteria with a single polar flagellum often results in hyperflagellation."
-              }
-            ]
-          },
-          {
-            "subject": "flhf_gtpase",
-            "predicate": "binds",
-            "object": "flig_protein",
-            "description": "The FlhF B-domain FliG-Interaction Domain (FID) binds FliG.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "The FlhF B-domain contains an N-terminal FliG Interaction Domain (FID); the N-terminal ~60 aa of the B-domain are necessary and sufficient for FliG binding."
-              }
-            ]
-          },
-          {
-            "subject": "flig_protein",
-            "predicate": "recruits",
-            "object": "flif_msring",
-            "description": "FlhF-bound FliG engages the MS-ring protein FliF, recruiting a FliF-FliG complex to the pole.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "FlhF-bound FliG then engages the MS-ring protein FliF, effectively recruiting a FliF-FliG complex to the pole."
-              }
-            ]
-          },
-          {
-            "subject": "flhf_gtpase",
-            "predicate": "hinders interaction of",
-            "object": "flim_flin",
-            "description": "FlhF-bound FliG can still engage FliF but is prevented from interacting with C-ring partners FliM/FliN.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "FlhF-bound FliG can still engage the cytoplasmic domain of FliF but is prevented from interacting with C-ring partners FliM/FliN."
-              }
-            ]
-          },
-          {
-            "subject": "flhg_atpase",
-            "predicate": "stimulates GTPase activity of",
-            "object": "flhf_gtpase",
-            "description": "FlhG stimulates FlhF GTPase activity, modulating FlhF control over FliG interactions.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-024-50274-4",
-                "notes": "FlhG's modulation of FlhF controls FliG's interaction with FliM/FliN; FlhG stimulates FlhF GTPase activity."
-              }
-            ]
+            "predicate_id": "rdfs:subClassOf"
           }
         ]
       }
@@ -212666,6 +212458,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1093/femsre/fuv034 (already present on sibling record polar_flagellation.yaml evidence[0]) to record-level evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-017 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T09:59:11Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_ONE_POLAR_FLAGELLUM_IN_CAULOBACTER_SOLI",
+        "changes": "Relate flagellum count to the position reported for Ji-3-8. Add the soil isolate as an example. Remove the implication that every bacterium with this arrangement uses the same assembly pathway.",
         "llm_assisted": true
       }
     ]
@@ -216687,12 +216486,13 @@
     "evidence": [
       {
         "reference": "DOI:10.1093/femsre/fuv034",
-        "snippet": "five to six flagellar filaments distributed over the cell body",
-        "notes": "Schuhmacher et al. describe peritrichous (surface-distributed) flagellation as one of the conserved flagellation patterns."
+        "snippet": "Bacteria differ in number and location of their flagella",
+        "notes": "The review distinguishes the number of flagella from their distribution."
       },
       {
-        "reference": "DOI:10.3390/biom9070279",
-        "notes": "Flagellum review supports multiple surface flagellar filaments as locomotory organelles, as in peritrichously flagellated enterobacteria."
+        "reference": "DOI:10.1111/mmi.12103",
+        "snippet": "peritrichous patterning is non-random",
+        "notes": "The study compared positions of basal bodies against randomized positions. Its result applies to Bacillus subtilis."
       }
     ],
     "canonical_examples": [
@@ -216701,179 +216501,137 @@
         "taxon_label": "Salmonella enterica",
         "note": "Peritrichous flagellation (flagella over the whole cell surface); classic enteric motility/chemotaxis model.",
         "reference": "PMID:33859630"
+      },
+      {
+        "taxon_id": "NCBITaxon:1423",
+        "taxon_label": "Bacillus subtilis",
+        "reference": "DOI:10.1111/mmi.12103",
+        "note": "The authors observed flagellar basal bodies along the rod, with fewer at the poles than predicted by a random distribution."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "peritrichous_surface_distributed_flagella",
-        "title": "Peritrichous flagellation \u2014 surface-distributed flagella",
-        "description": "Evidence-backed causal sketch linking surface-distributed bacterial flagella to the peritrichous arrangement.",
+        "graph_id": "peritrichous_flagellar_positions_in_bacillus_subtilis",
+        "title": "Where flagella attach along a Bacillus subtilis cell",
+        "description": "Multiple flagella attach along the length of the cell. As the flagellar rod crosses the wall, the basal body becomes fixed in place. The resulting positions show regular spacing, with fewer basal bodies at the poles than expected by chance.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "scope_notes": "Peritrichous describes the distribution over the cell body. The observations on rod assembly and spacing come from Bacillus subtilis. They leave open how each site is selected. The proposed role of a preexisting pattern of pores remains unconfirmed. Counts of basal bodies do not measure completed filaments or swimming speed.",
         "nodes": [
           {
             "node_id": "peritrichous_trait",
             "label": "peritrichous",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000060",
-            "description": "Flagella distributed over the cell surface."
+            "description": "A flagellar arrangement with flagella distributed over the entire cell surface rather than localized to the poles.",
+            "grounding": "traitmech:000060"
+          },
+          {
+            "node_id": "flagellar_arrangement_trait",
+            "label": "flagellar arrangement",
+            "node_type": "TRAIT",
+            "description": "A morphology trait describing the number and spatial distribution of flagella on a cell (the flagellation pattern), e.g. monotrichous, lophotrichous, amphitrichous, or peritrichous.",
+            "grounding": "traitmech:000056"
           },
           {
             "node_id": "bacterial_flagellum",
             "label": "bacterial-type flagellum",
             "node_type": "CELLULAR_LOCALIZATION",
-            "grounding": "GO:0009288",
-            "description": "Helical proteinaceous locomotory organelle."
+            "description": "The bacterial flagellum whose position on the cell is being classified.",
+            "grounding": "GO:0009288"
           },
           {
-            "node_id": "surface_placement",
-            "label": "surface-distributed placement",
+            "node_id": "flagellar_position",
+            "label": "position",
             "node_type": "QUALITY",
-            "description": "Flagella spaced over the cell surface rather than at the poles."
-          },
-          {
-            "node_id": "polar_placement",
-            "label": "polar flagellar arrangement",
-            "node_type": "QUALITY",
-            "description": "Flagella localized at one or both cell poles."
+            "description": "The places where flagella insert along the cell body, as indicated by the distribution of their basal bodies.",
+            "grounding": "PATO:0000140"
           },
           {
             "node_id": "b_subtilis_flagellar_rod_assembly",
-            "label": "B. subtilis flagellar rod assembly",
+            "label": "flagellar rod assembly across the cell wall",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Polymerization of the B. subtilis flagellar rod through the peptidoglycan wall."
+            "description": "The growing rod extends through the peptidoglycan in the wall of Bacillus subtilis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0044780 covers assembly of the entire bacterial flagellum. This step concerns passage of the rod through the wall."
           },
           {
             "node_id": "b_subtilis_basal_body_immobilization",
-            "label": "B. subtilis basal-body immobilization",
+            "label": "immobilization of a flagellar basal body",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Capture and immobilization of initially mobile nascent basal bodies during flagellar rod assembly in B. subtilis."
-          },
-          {
-            "node_id": "b_subtilis_peptidoglycan_pore_pattern",
-            "label": "B. subtilis peptidoglycan pore pattern",
-            "node_type": "QUALITY",
-            "description": "Grid-like distribution of permissive peptidoglycan pores interpreted during B. subtilis flagellar rod assembly."
-          },
-          {
-            "node_id": "flagellar_filament_number",
-            "label": "flagellar filament number",
-            "node_type": "QUALITY",
-            "description": "Number of flagellar filaments per cell, multiple in peritrichous cells."
-          },
-          {
-            "node_id": "swimming_velocity",
-            "label": "swimming velocity",
-            "node_type": "CAPACITY",
-            "description": "Cell swimming speed driven by flagellar rotation."
+            "description": "The transition of a newly formed basal body from motion to a stable position.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0009425 identifies the basal body itself. GO:0044781 covers broader organization of the bacterial flagellum. Neither denotes this transition to immobility."
           }
         ],
         "edges": [
           {
-            "subject": "bacterial_flagellum",
-            "predicate": "defines",
-            "object": "peritrichous_trait",
-            "description": "Flagella distributed over the cell surface define the peritrichous arrangement.",
+            "subject": "b_subtilis_flagellar_rod_assembly",
+            "predicate": "causes",
+            "object": "b_subtilis_basal_body_immobilization",
+            "description": "Passage of the rod through the cell wall fixes the basal body in place.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuv034",
-                "notes": "Schuhmacher et al. describe peritrichous flagellation as a conserved pattern."
+                "reference": "DOI:10.1128/mbio.00530-25",
+                "snippet": "become immobilized when the flagellar rod transits the peptidoglycan",
+                "notes": "The authors attribute the loss of mobility in nascent basal bodies to rod assembly."
+              }
+            ],
+            "predicate_id": "biolink:causes"
+          },
+          {
+            "subject": "b_subtilis_basal_body_immobilization",
+            "predicate": "contributes to",
+            "object": "flagellar_position",
+            "description": "Fixing basal bodies in place stabilizes the positions of flagella along the cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mbio.00530-25",
+                "snippet": "basal body mobility is a precursor to patterning",
+                "notes": "The timing supports a contribution to the observed pattern. An explanation for the selection of individual sites remains open."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "bacterial_flagellum",
+            "predicate": "associated with",
+            "object": "flagellar_position",
+            "description": "Flagella occupy discrete positions along the cell body.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12103",
+                "snippet": "Flagella were found to be inserted non-randomly along the body",
+                "notes": "In the observations summarized in the discussion, basal bodies were spaced apart and underrepresented at cell poles."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "flagellar_position",
+            "predicate": "defines",
+            "object": "peritrichous_trait",
+            "description": "Multiple insertion sites distributed along the cell body characterize the peritrichous arrangement.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12103",
+                "snippet": "multiple flagella arranged along the length of a rod-shaped cell",
+                "notes": "The discussion distinguishes the extent of the distribution from the regularity of spacing."
               }
             ],
             "predicate_id": "METPO:2007500"
           },
           {
             "subject": "peritrichous_trait",
-            "predicate": "associated with",
-            "object": "surface_placement",
-            "description": "The peritrichous pattern spaces multiple flagella across the cell surface.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/biom9070279",
-                "notes": "Flagellum review supports multiple surface flagellar filaments as locomotory organelles."
-              }
-            ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "surface_placement",
-            "predicate": "associated with",
-            "object": "flagellar_filament_number",
-            "description": "Surface-distributed peritrichous flagellation is associated with multiple flagella per cell, although number varies by species and condition.",
+            "predicate": "is a",
+            "object": "flagellar_arrangement_trait",
+            "description": "Peritrichous describes one arrangement of flagella on the surface of a cell.",
             "evidence": [
               {
                 "reference": "DOI:10.1093/femsre/fuv034",
-                "snippet": "five to six flagellar filaments distributed over the cell body",
-                "notes": "Schuhmacher et al. describe E. coli and B. subtilis as representative peritrichous bacteria with multiple filaments, while warning that number varies."
+                "snippet": "regular patterns at the cell surface (flagellation pattern)",
+                "notes": "The local hierarchy treats this distribution as one flagellar arrangement."
               }
             ],
-            "predicate_id": "biolink:associated_with"
-          },
-          {
-            "subject": "peritrichous_trait",
-            "predicate": "distinguished from",
-            "object": "polar_placement",
-            "description": "Peritrichous surface-distributed flagella are distinguished from polar flagellar arrangements.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/fermentation10120606",
-                "notes": "Frolov et al. 2024 contrast Pseudomonas polar flagella located at one pole with peritrichous flagella located throughout the cell wall."
-              }
-            ]
-          },
-          {
-            "subject": "b_subtilis_flagellar_rod_assembly",
-            "predicate": "causes",
-            "object": "b_subtilis_basal_body_immobilization",
-            "description": "In B. subtilis, flagellar rod assembly through peptidoglycan immobilizes initially mobile nascent basal bodies.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.00530-25",
-                "snippet": "become immobilized when the flagellar rod transits the peptidoglycan",
-                "notes": "Dunn et al. directly observed elevated mobility early in basal-body assembly and in rod mutants, supporting rod-dependent immobilization in B. subtilis."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "b_subtilis_peptidoglycan_pore_pattern",
-            "predicate": "regulates",
-            "object": "b_subtilis_basal_body_immobilization",
-            "description": "The grid-like pattern of permissive peptidoglycan pores constrains where B. subtilis rod assembly can immobilize basal bodies.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.00530-25",
-                "snippet": "interpreting a grid-like pattern of pores, pre-existent in the PG",
-                "notes": "Dunn et al. infer that rod polymerization interprets a pre-existing grid-like peptidoglycan pore pattern; this edge is therefore taxon-scoped and inferential."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "b_subtilis_basal_body_immobilization",
-            "predicate": "contributes to",
-            "object": "surface_placement",
-            "description": "Rod-dependent capture of basal bodies at distributed sites contributes to the peritrichous surface pattern in B. subtilis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mbio.00530-25",
-                "snippet": "rod both immobilizes basal bodies and participates in pattern formation",
-                "notes": "Rod mutations increased random and polar basal-body placement, supporting a role for immobilization in the distributed B. subtilis pattern."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "flagellar_filament_number",
-            "predicate": "positively influences (saturating)",
-            "object": "swimming_velocity",
-            "description": "Swimming velocity rises with flagellar filament number up to a critical number then saturates.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41467-025-56980-x",
-                "notes": "Lisevich et al. 2025: swimming velocity increases with flagellar-gene expression only up to ~5 flagella, above which it saturates; functional phenotype of multiple peritrichous flagella."
-              }
-            ]
+            "predicate_id": "rdfs:subClassOf"
           }
         ]
       }
@@ -216933,6 +216691,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1093/femsre/fuv034 (already present on causal_graphs[0].edges[2].evidence[0]) to record-level evidence[0] to match definition_source (Cycle 3 Stage 5 remediation of F-C3S4-DEF-SRC-003 in group G-C3S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T09:59:11Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_FLAGELLAR_DISTRIBUTION_AND_ATTACHMENT_IN_BACILLUS_SUBTILIS",
+        "changes": "Retain rod-dependent immobilization of nascent basal bodies and connect it to stable positions along the cell. Add the imaging evidence and distinguish the observed pattern from the proposed pore model. Keep swimming speed and filament count outside the placement graph.",
         "llm_assisted": true
       }
     ]
