@@ -1,9 +1,8 @@
 identifier: METPO:1000699
 label: gram negative
-definition: A gram stain in which bacteria do not retain crystal violet dye and appear
-  pink or red after staining, indicating a thin peptidoglycan layer and presence of
-  an outer membrane.
-definition_source: DOI:10.1038/s41579-019-0201-x
+definition: A Gram stain reaction in which cells lose the primary violet color and
+  appear pink or red from the counterstain.
+definition_source: DOI:10.3109/10520299609117151
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -18,228 +17,141 @@ synonyms:
   source: metpo.owl
 created_by: Luke Wang
 evidence:
+- reference: DOI:10.3109/10520299609117151
+  snippet: cell surface resulting in loss of dye complexes
+  notes: The defining observation is loss of the primary dye.
 - reference: DOI:10.1038/s41579-019-0201-x
-  snippet: defining feature of the Gram-negative cell envelope
-  notes: Supports the outer membrane as a defining Gram-negative envelope feature.
-- reference: PMID:27564552
-  snippet: Gram-Negative Bacterium Escherichia coli
-  notes: 'Organism example: Escherichia coli is described as Gram-negative.'
+  snippet: presence of two cellular membranes
+  notes: The review describes the typical envelope architecture associated with this
+    name.
+- reference: DOI:10.1128/jb.156.2.846-858.1983
+  snippet: This was not the case for E. coli
+  notes: The comparison contrasts E. coli with B. subtilis, whose cells retained an
+    internal marker.
+- reference: DOI:10.1128/jb.114.1.378-389.1973
+  snippet: Arthrobacter globiformis, were also examined and found to produce a gram-positive
+    type of wall
+  notes: The rods had a wall of the type usually described as Gram-positive despite
+    their negative reaction.
+- reference: DOI:10.1128/jb.114.1.378-389.1973
+  snippet: projection of the transition cells appeared to be gram negative
+  notes: In Crystallibacter crystallopoietes (Arthrobacter crystallopoietes in the
+    paper), the projection and the coccus of the same cell gave different reactions.
 canonical_examples:
 - taxon_id: NCBITaxon:562
   taxon_label: Escherichia coli
-  note: Model Gram-negative (outer membrane plus thin peptidoglycan).
-  reference: PMID:9278503
+  reference: DOI:10.1128/jb.156.2.846-858.1983
+  note: The comparative microscopy study used an electron-dense marker. The authors
+    reported loss of both the surface and internal marker from Escherichia coli cells.
 causal_graphs:
-- graph_id: gram_negative_outer_membrane_dye_loss
-  title: Gram-negative outer-membrane dye-loss mechanism
-  description: Evidence-backed causal sketch linking Gram-negative staining to outer
-    membrane architecture, lipopolysaccharide, thin peptidoglycan, decolorization,
-    and counterstain uptake.
+- graph_id: gram_negative_dye_loss_and_counterstain_color
+  title: Loss of primary stain and the Gram-negative reaction
+  description: Escherichia coli lost both internal and surface deposits of a labeled
+    dye in a microscopy study. When little primary color remains, the second stain
+    gives cells a pink or reddish appearance. The reaction alone does not establish
+    envelope structure.
   scope_status: NONMECHANISTIC
-  scope_notes: Gram-negative is an envelope/staining classification rather than one
-    inherited protein mechanism. Contextual envelope complexes are retained without
-    assigning a token UniProt example.
+  scope_notes: The class describes a staining outcome. The microscopy study followed
+    an electron-dense marker in Escherichia coli. The location of this marker cannot
+    establish where free crystal violet resides. Other negatively staining cells can
+    have a different envelope.
   nodes:
   - node_id: gram_negative_trait
     label: gram negative
     node_type: TRAIT
+    description: A Gram stain reaction in which cells lose the primary violet color
+      and appear pink or red from the counterstain.
     grounding: METPO:1000699
-    description: Gram stain phenotype in which cells lose crystal violet and appear
-      pink or red after counterstaining.
-  - node_id: outer_membrane
+  - node_id: gram_stain_outer_membrane
     label: outer membrane
     node_type: CELLULAR_LOCALIZATION
-    description: Gram-negative outer membrane outside the peptidoglycan layer.
+    description: The outer membrane of Escherichia coli in the comparative imaging
+      study.
     grounding: GO:0019867
-  - node_id: lipopolysaccharide
-    label: lipopolysaccharide
+  - node_id: gram_negative_cell_precipitate
+    label: cell-associated dye precipitate
     node_type: CHEMICAL
-    description: Glycolipid found in the outer leaflet of Gram-negative outer membranes.
-    grounding: CHEBI:16412
-  - node_id: thin_peptidoglycan_layer
-    label: thin peptidoglycan layer
-    node_type: CELLULAR_LOCALIZATION
-    description: Thin peptidoglycan layer in the Gram-negative periplasm.
-  - node_id: periplasmic_space
-    label: periplasmic space
-    node_type: CELLULAR_LOCALIZATION
-    description: Cell-envelope compartment between inner and outer membranes.
-    grounding: GO:0042597
-  - node_id: crystal_violet_iodine_complex
-    label: crystal violet-iodine complex
-    node_type: CHEMICAL
-    description: Dye complex removed during decolorization in Gram-negative cells.
-  - node_id: counterstain
+    description: The primary dye forms a precipitate in both reaction types. The E.
+      coli study examined the loss of a labeled analogue.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The precipitate is distinct from both the crystal violet salt
+      and its cation.
+  - node_id: loss_of_primary_cell_stain
+    label: loss of primary stain
+    node_type: STATE
+    description: Little or no primary color remains on or within the observed cell.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The absence of the initial color is an observation. A chemical
+      name or a type of envelope does not capture that observation.
+  - node_id: gram_second_dye
     label: counterstain
     node_type: CHEMICAL
-    description: Safranin or similar stain producing pink/red appearance.
-  - node_id: outer_membrane_outer_leaflet
-    label: outer membrane outer leaflet
-    node_type: CELLULAR_LOCALIZATION
-    description: Outer leaflet of the Gram-negative outer membrane, occupied by LPS.
-  - node_id: divalent_cations
-    label: divalent cations (Mg2+/Ca2+)
-    node_type: CHEMICAL
-    description: Magnesium and calcium ions that bridge and stabilize LPS packing
-      in the OM.
-  - node_id: outer_membrane_barrier_function
-    label: outer membrane barrier function
-    node_type: MOLECULAR_FUNCTION
-    description: Low-permeability barrier property of the Gram-negative outer membrane.
-  - node_id: lpt_pathway
-    label: Lpt pathway
-    node_type: PATHWAY
-    description: Trans-envelope ATP-driven machinery transporting LPS from the inner
-      to outer membrane.
-  - node_id: bam_complex
-    label: BAM complex
-    node_type: GENE_OR_PROTEIN
-    description: Beta-barrel assembly machinery (BamA-E) that folds and inserts OMPs
-      into the outer membrane.
+    description: The second dye that supplies the visible color when the primary color
+      has largely disappeared.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: BAM is a multiprotein complex whose composition varies by lineage;
-      no single protein-family term represents the whole node.
-  - node_id: beta_barrel_omps
-    label: beta-barrel outer membrane proteins
-    node_type: GENE_OR_PROTEIN
-    description: Beta-barrel outer membrane proteins folded and inserted by the BAM
-      complex.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This label denotes a structurally broad collection of unrelated
-      outer-membrane protein families.
-  - node_id: mla_pathway
-    label: Mla pathway
-    node_type: PATHWAY
-    description: Retrograde phospholipid transport system maintaining outer membrane
-      lipid asymmetry.
-  - node_id: outer_membrane_lipid_asymmetry
-    label: outer membrane lipid asymmetry
+    grounding_notes: The review describes more than one dye in this role. A single
+      compound identifier would restrict the claim to one of those dyes.
+  - node_id: gram_negative_color
+    label: color
     node_type: QUALITY
-    description: Asymmetric lipid distribution (LPS outer / phospholipid inner) of
-      the OM.
-  - node_id: tol_pal_system
-    label: Tol-Pal system
-    node_type: GENE_OR_PROTEIN
-    description: Envelope-spanning complex safeguarding connectivity of the Gram-negative
-      cell envelope.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Tol-Pal is a multiprotein system and cannot be represented by
-      one component family or accession.
-  - node_id: cell_envelope_connectivity
-    label: cell envelope connectivity
-    node_type: QUALITY
-    description: Maintained connectivity between outer membrane, peptidoglycan, and
-      inner membrane.
+    description: Pink or red is the visible color of a typical cell with the negative
+      reaction.
+    grounding: PATO:0000014
   edges:
-  - subject: outer_membrane
+  - subject: gram_negative_cell_precipitate
+    predicate: associated with
+    object: loss_of_primary_cell_stain
+    description: Formation of the initial precipitate alone cannot distinguish the
+      reaction types. The microscopy study reports loss of the labeled complex in
+      E. coli.
+    evidence:
+    - reference: DOI:10.1128/jb.156.2.837-845.1983
+      snippet: both gram-positive and gram-negative types
+      notes: The chemistry paper describes a deposit in both groups of cells.
+    - reference: DOI:10.1128/jb.156.2.846-858.1983
+      snippet: removed both surface-bound and cellular CV-TPt
+      notes: The microscopy located the loss of the analogue in E. coli.
+    predicate_id: biolink:associated_with
+  - subject: gram_stain_outer_membrane
+    predicate: associated with
+    object: loss_of_primary_cell_stain
+    description: In the E. coli study the outer membrane detached as the cell lost
+      its dye. The observation does not require all negative cells to have this membrane.
+    evidence:
+    - reference: DOI:10.1128/jb.156.2.846-858.1983
+      snippet: the outer membrane was sloughed off
+      notes: The membrane change accompanied the loss of marker.
+    predicate_id: biolink:associated_with
+  - subject: loss_of_primary_cell_stain
+    predicate: associated with
+    object: gram_second_dye
+    description: Cells retaining little primary dye are scored by the color of the
+      second stain.
+    evidence:
+    - reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+      snippet: counterstained with a second dye
+      notes: The review distinguishes loss of the primary color from the visible color
+        of the second dye.
+    predicate_id: biolink:associated_with
+  - subject: gram_second_dye
+    predicate: causes
+    object: gram_negative_color
+    description: The second dye gives these cells their pink or reddish appearance.
+    evidence:
+    - reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+      snippet: appearing pink or reddish
+      notes: The review attributes these colors to the counterstain.
+    predicate_id: biolink:causes
+  - subject: gram_negative_color
     predicate: defines
     object: gram_negative_trait
-    description: The outer membrane is a defining feature of the Gram-negative cell
-      envelope.
+    description: Pink or red counterstaining after loss of primary color defines the
+      negative reaction.
     evidence:
-    - reference: DOI:10.1038/s41579-019-0201-x
-      snippet: defining feature of the Gram-negative cell envelope
-      notes: Supports outer membrane as the key Gram-negative envelope feature.
+    - reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+      snippet: Gram-negative bacteria retain the dye to a lesser extent
+      notes: Reduced retention allows the second color to predominate.
     predicate_id: METPO:2007500
-  - subject: lipopolysaccharide
-    predicate: localized in
-    object: outer_membrane
-    description: LPS is found on the outer surface of the Gram-negative outer membrane.
-    evidence:
-    - reference: DOI:10.1038/s41579-019-0201-x
-      snippet: lipopolysaccharide exclusively found on the surface
-      notes: Supports LPS as a surface-exposed outer-membrane component.
-    predicate_id: biolink:located_in
-  - subject: thin_peptidoglycan_layer
-    predicate: localized in
-    object: periplasmic_space
-    description: Gram-negative peptidoglycan is a thin layer in the periplasm.
-    evidence:
-    - reference: DOI:10.1016/j.bbalip.2016.10.010
-      snippet: periplasm ... containing a thin layer of peptidoglycan
-      notes: Supports thin periplasmic peptidoglycan in Gram-negative envelopes.
-    predicate_id: biolink:located_in
-  - subject: thin_peptidoglycan_layer
-    predicate: fails to retain
-    object: crystal_violet_iodine_complex
-    description: Thin peptidoglycan and outer-membrane disruption allow dye complex
-      loss during decolorization.
-    evidence:
-    - reference: DOI:10.3109/10520299609117151
-      snippet: cell wall ... responsible for retention
-      notes: Inference from Gram-positive retention mechanism; thinner Gram-negative
-        peptidoglycan contributes to non-retention.
-  - subject: counterstain
-    predicate: confers
-    object: gram_negative_trait
-    description: Counterstain gives decolorized Gram-negative cells their pink/red
-      appearance.
-    evidence:
-    - reference: DOI:10.3109/10520299609117151
-      snippet: mechanism of the Gram stain
-      notes: Supports Gram stain procedure context; counterstain appearance follows
-        dye-complex loss.
-    predicate_id: METPO:2007700
-  - subject: lipopolysaccharide
-    predicate: occupies
-    object: outer_membrane_outer_leaflet
-    description: LPS occupies the outer leaflet of the Gram-negative outer membrane
-      (OM asymmetry).
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-032521-014507
-      notes: LPS occupies the outer leaflet while phospholipids occupy the inner leaflet.
-  - subject: divalent_cations
-    predicate: stabilizes
-    object: lipopolysaccharide
-    description: Divalent cations (Mg2+/Ca2+) stabilize LPS packing in the OM outer
-      leaflet.
-    evidence:
-    - reference: DOI:10.3390/pathogens13100889
-      notes: Divalent cations (Mg2+/Ca2+) stabilize LPS packing.
-  - subject: lipopolysaccharide
-    predicate: contributes to
-    object: outer_membrane_barrier_function
-    description: Tight LPS packing with OM proteins creates the impermeable OM barrier.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-032521-014507
-      notes: The tight packing of LPS and OM proteins creates an impermeable barrier.
-    predicate_id: RO:0002326
-  - subject: lpt_pathway
-    predicate: transports
-    object: lipopolysaccharide
-    description: The Lpt machinery transports LPS across the periplasm for insertion
-      into the OM.
-    evidence:
-    - reference: DOI:10.1007/s12275-024-00137-w
-      notes: LPS transported to the OM by the ATP-driven Lpt machinery; moves LPS
-        across periplasm for OM insertion.
-    predicate_id: METPO:2007812
-  - subject: bam_complex
-    predicate: inserts
-    object: beta_barrel_omps
-    description: The BAM complex folds and inserts beta-barrel OMPs into the outer
-      membrane.
-    evidence:
-    - reference: DOI:10.3390/pathogens13100889
-      notes: The Bam complex (BamA-E) folds uOMPs into beta-barrels.
-  - subject: mla_pathway
-    predicate: maintains
-    object: outer_membrane_lipid_asymmetry
-    description: The Mla pathway counteracts phospholipid flipping to maintain OM
-      lipid asymmetry.
-    evidence:
-    - reference: DOI:10.3390/pathogens13100889
-      notes: Mla system performs retrograde transport to counteract PL flipping to
-        the outer leaflet.
-  - subject: tol_pal_system
-    predicate: safeguards
-    object: cell_envelope_connectivity
-    description: Tol-Pal safeguards connectivity between the three layers of the Gram-negative
-      envelope.
-    evidence:
-    - reference: DOI:10.1038/s44259-024-00065-0
-      notes: Tol-Pal safeguards connectivity between the three layers of the Gram-negative
-        cell envelope.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.903067+00:00'
   curator: seed_from_metpo
@@ -340,4 +252,13 @@ curation_history:
     the tranche: set graph scope gram_negative_outer_membrane_dye_loss=NONMECHANISTIC
     with scope_notes; marked 3 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (bam_complex, beta_barrel_omps, tol_pal_system).'
+  llm_assisted: true
+- timestamp: '2026-12-19T12:38:40Z'
+  curator: codex
+  action: SEPARATE_COUNTERSTAIN_COLOR_FROM_MEMBRANE_ARCHITECTURE
+  changes: Define a negative reaction by the loss of violet color and the appearance
+    of the counterstain. Keep the structural comparison as an example. Use the primary
+    microscopy comparison to identify the marker lost by Escherichia coli, link the
+    visible color to the counterstain and preserve evidence that some negatively staining
+    rods have a different wall type.
   llm_assisted: true

@@ -1,9 +1,8 @@
 identifier: METPO:1000700
 label: gram variable
-definition: A gram stain in which bacteria from the same culture show both gram-positive
-  and gram-negative staining characteristics, often due to age of culture or cell
-  wall degradation.
-definition_source: DOI:10.1128/CMR.00043-07
+definition: A Gram stain reaction in which some cells in the same culture stain Gram
+  positive and others stain Gram negative.
+definition_source: DOI:10.1128/jb.172.3.1609-1620.1990
 trait_category: MORPHOLOGY
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -15,149 +14,123 @@ synonyms:
   source: metpo.owl
 created_by: Luke Wang
 evidence:
-- reference: DOI:10.1128/CMR.00043-07
-  snippet: cell wall structure
-  notes: Bacterial cell-wall review supports peptidoglycan thinning and autolysis-mediated
-    loss of crystal-violet retention as the basis for gram-variable staining.
+- reference: DOI:10.1128/jb.172.3.1609-1620.1990
+  snippet: Arthrobacter globiformis
+  notes: The investigators included this species in the comparison of variable reactions.
+- reference: DOI:10.1128/jb.114.1.378-389.1973
+  snippet: coccus portion of these transition cells was gram positive
+  notes: The projection of the same cell appeared negative. This contrast within one
+    cell illustrates a separate observation.
+- reference: DOI:10.1128/jb.172.3.1609-1620.1990
+  snippet: a select population
+  notes: The authors distinguished a subset of cells within the same culture.
 canonical_examples:
 - taxon_id: NCBITaxon:1665
   taxon_label: Arthrobacter globiformis
-  note: Gram-variable rod-coccus cycle
-  reference: PMID:1689718
-- taxon_id: NCBITaxon:1488
-  taxon_label: Clostridium acetobutylicum
-  note: stains Gram-variable in age
-  reference: https://www.epa.gov/sites/default/files/2015-09/documents/fra003.pdf
+  reference: DOI:10.1128/jb.172.3.1609-1620.1990
+  note: The microscopy study included A. globiformis in a group showing both Gram
+    reactions within cultures. Reported proportions apply to the group.
 causal_graphs:
-- graph_id: gram_variable_wall_thinning
-  title: Gram-variable peptidoglycan thinning
-  description: DOI-backed graph linking culture-age-dependent peptidoglycan thinning
-    and autolysis to inconsistent gram-staining within a single bacterial population.
+- graph_id: mixed_gram_reactions_in_a_single_culture
+  title: Differences in Gram reaction among cells in one culture
+  description: Some cells in a culture stain negative while others stain positive.
+    In the group that included Arthrobacter globiformis, the investigators observed
+    fragility at the division site in one subset of cells and damage to the side wall
+    in another.
   scope_status: NONMECHANISTIC
-  scope_notes: Gram variability is a culture-state staining outcome rather than a
-    stable protein-mediated trait; no token protein example is appropriate.
+  scope_notes: The trait describes variation among cells in one culture. The microscopy
+    observations concern a group of organisms and a modified stain. Wall thinning
+    alone cannot explain every observation. Different colors within one cell do not
+    establish this population trait.
   nodes:
   - node_id: gram_variable_trait
     label: gram variable
     node_type: TRAIT
+    description: A Gram stain reaction in which some cells in the same culture stain
+      Gram positive and others stain Gram negative.
     grounding: METPO:1000700
-    description: Mixed gram-positive and gram-negative staining within a single culture.
-  - node_id: culture_aging
-    label: culture aging
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Stationary-phase or post-exponential growth conditions promoting
-      cell-wall remodeling.
-  - node_id: peptidoglycan_thinning
-    label: peptidoglycan thinning
-    node_type: BIOLOGICAL_PROCESS
-    description: Cell-wall degradation or thinning due to autolysis or stress.
-  - node_id: crystal_violet_retention_loss
-    label: crystal-violet retention loss
-    node_type: BIOLOGICAL_PROCESS
-    description: Loss of the thick PG layer required to retain the gram-stain dye.
-  - node_id: mixed_staining
-    label: mixed-population gram staining
-    node_type: BIOLOGICAL_PROCESS
-    description: Co-existence of gram-positive and gram-negative-staining cells in
-      the same culture.
-  - node_id: thin_peptidoglycan_layer
-    label: thin peptidoglycan layer
+  - node_id: gram_variable_division_site
+    label: cell division site
     node_type: CELLULAR_LOCALIZATION
-    description: A reduced-thickness peptidoglycan sacculus, as in some monoderm bacteria.
-  - node_id: cv_iodide_complex_retention
-    label: CV-iodide complex retention
-    node_type: BIOLOGICAL_PROCESS
-    description: Trapping of the crystal-violet-iodide complex within the peptidoglycan
-      layer during gram staining.
-  - node_id: gram_negative_staining
-    label: gram-negative staining
-    node_type: BIOLOGICAL_PROCESS
-    description: Loss of crystal violet and counterstain uptake giving a gram-negative
-      appearance.
-  - node_id: cell_wall_deficient_forms
-    label: cell wall-deficient forms
-    node_type: STATE
-    description: Stress-induced bacterial cells with reduced or absent cell wall (e.g.,
-      L-forms, CWD coccoid forms).
+    description: The division site in cells that had begun to form a septum.
+    grounding: GO:0032153
+  - node_id: gram_variable_side_wall
+    label: cell wall
+    node_type: CELLULAR_LOCALIZATION
+    description: The side wall where the authors saw lesions in nondividing cells.
+    grounding: GO:0005618
+  - node_id: gram_variable_negative_subset
+    label: gram negative
+    node_type: TRAIT
+    description: A Gram-negative reaction in a subset of the cells. No membrane architecture
+      is inferred from this observation.
+    grounding: METPO:1000699
+  - node_id: gram_variable_positive_subset
+    label: gram positive
+    node_type: TRAIT
+    description: A Gram-positive reaction in other cells of the same culture.
+    grounding: METPO:1000698
+  - node_id: different_gram_reactions_within_culture
+    label: variability
+    node_type: QUALITY
+    description: Variation among cells within a culture, scored by the contrast between
+      the two staining reactions.
+    grounding: PATO:0001303
   edges:
-  - subject: culture_aging
-    predicate: regulates
-    object: peptidoglycan_thinning
-    description: Aging cultures undergo cell-wall thinning via autolysis.
+  - subject: gram_variable_division_site
+    predicate: associated with
+    object: gram_variable_negative_subset
+    description: Cells with an incipient septum that stained negative were particularly
+      fragile at the division site.
     evidence:
-    - reference: DOI:10.1128/CMR.00043-07
-      snippet: autolysis
-      notes: Supports autolysis-driven peptidoglycan thinning in aging cultures.
-    predicate_id: RO:0002211
-  - subject: peptidoglycan_thinning
-    predicate: causes
-    object: crystal_violet_retention_loss
-    description: Thinned peptidoglycan no longer retains the gram-stain dye.
+    - reference: DOI:10.1128/jb.172.3.1609-1620.1990
+      snippet: at the division site
+      notes: The comparison localizes fragility in these cells.
+    predicate_id: biolink:associated_with
+  - subject: gram_variable_side_wall
+    predicate: associated with
+    object: gram_variable_negative_subset
+    description: Some nondividing cells with side wall lesions also stained negative.
     evidence:
-    - reference: DOI:10.1128/CMR.00043-07
-      snippet: crystal violet
-      notes: Supports peptidoglycan thickness as the determinant of crystal-violet
-        retention in the gram-stain protocol.
-    predicate_id: biolink:causes
-  - subject: crystal_violet_retention_loss
-    predicate: has output
-    object: mixed_staining
-    description: Subpopulations with reduced dye retention appear gram-negative alongside
-      intact gram-positive cells.
+    - reference: DOI:10.1128/jb.172.3.1609-1620.1990
+      snippet: lesions in the side walls
+      notes: Side wall damage provided a second explanation within the group.
+    predicate_id: biolink:associated_with
+  - subject: gram_variable_negative_subset
+    predicate: associated with
+    object: different_gram_reactions_within_culture
+    description: The negative subset loses primary color and takes the counterstain.
     evidence:
-    - reference: DOI:10.1128/CMR.00043-07
-      snippet: decolorization
-      notes: Supports differential decolorization producing mixed staining within
-        a single culture.
-    predicate_id: RO:0002234
-  - subject: mixed_staining
-    predicate: manifests as
+    - reference: DOI:10.3109/10520299609117151
+      snippet: loss of dye complexes
+      notes: The review describes loss in cells with a negative response.
+    - reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+      snippet: appearing pink or reddish
+      notes: The counterstain reveals these cells.
+    predicate_id: biolink:associated_with
+  - subject: gram_variable_positive_subset
+    predicate: associated with
+    object: different_gram_reactions_within_culture
+    description: The positive subset retains primary color, making the contrast visible.
+    evidence:
+    - reference: DOI:10.3109/10520299609117151
+      snippet: retention of a crystal violet:iodine complex
+      notes: The review describes retention in positive cells.
+    - reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+      snippet: Gram-positive bacteria appear almost purple
+      notes: Retained primary dye gives these cells their characteristic color.
+    predicate_id: biolink:associated_with
+  - subject: different_gram_reactions_within_culture
+    predicate: defines
     object: gram_variable_trait
-    description: Mixed staining manifests the gram-variable trait.
+    description: Both reactions occur among cells of one culture. The proportion showing
+      each reaction can vary.
     evidence:
-    - reference: DOI:10.1128/CMR.00043-07
-      snippet: Gram-variable
-      notes: Supports the Gram-variable phenotype as the trait endpoint of heterogeneous
-        staining.
-    predicate_id: METPO:2007400
-  - subject: thin_peptidoglycan_layer
-    predicate: results in
-    object: gram_negative_staining
-    description: A thin peptidoglycan layer can yield a gram-negative staining result
-      even in monoderm bacteria.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00732-24
-      notes: certain bacteria can stain Gram-negative despite having a monoderm cell
-        wall structure
-  - subject: thin_peptidoglycan_layer
-    predicate: decreases
-    object: cv_iodide_complex_retention
-    description: A thin peptidoglycan layer reduces retention of the crystal-violet-iodide
-      complex, the core staining-chemistry determinant.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00732-24
-      notes: to retain the CV-iodide complex, resulting in the loss of the CV
-    predicate_id: RO:0002212
-  - subject: cv_iodide_complex_retention
-    predicate: regulates
-    object: crystal_violet_retention_loss
-    description: Reduced CV-iodide complex retention drives loss of crystal-violet
-      retention.
-    evidence:
-    - reference: DOI:10.1128/spectrum.00732-24
-      notes: Reduced CV-iodide complex retention underlies the loss of crystal violet
-        during decolorization.
-    predicate_id: RO:0002211
-  - subject: cell_wall_deficient_forms
-    predicate: produces
-    object: mixed_staining
-    description: Stress-induced cell wall-deficient forms can produce mixed gram reactions
-      within a single culture.
-    evidence:
-    - reference: DOI:10.1101/2023.11.16.566987
-      notes: mechanisms that can produce cell-wall alterations or loss that would
-        lead to mixed Gram reactions in a single culture
-    predicate_id: METPO:2007800
+    - reference: DOI:10.1128/jb.172.3.1609-1620.1990
+      snippet: 10 to 30% of the cells were gram negative
+      notes: The authors quantified a negative subset at one stage in the group that
+        included Arthrobacter.
+    predicate_id: METPO:2007500
 curation_history:
 - timestamp: '2026-05-05T01:35:46.903723+00:00'
   curator: seed_from_metpo
@@ -257,4 +230,13 @@ curation_history:
   changes: 'Backfilled provenance (review issue 517) for the codex protein-taxon review
     tranche of 2026-08-24/25, which shipped without a per-record event. In this record
     the tranche: set graph scope gram_variable_wall_thinning=NONMECHANISTIC with scope_notes.'
+  llm_assisted: true
+- timestamp: '2026-12-19T12:38:40Z'
+  curator: codex
+  action: DISTINGUISH_MIXED_GRAM_REACTIONS_FROM_WALL_THINNING
+  changes: Define a variable reaction by both outcomes among cells in the same culture.
+    Leave possible explanations with the observations that support them. Connect the
+    variable reaction to a subset of cells in the microscopy study. Separate the evidence
+    about the division site and side wall from an inference about every cell, and
+    distinguish variation across cells from different colors within one cell.
   llm_assisted: true

@@ -207425,8 +207425,8 @@
   {
     "identifier": "METPO:1000699",
     "label": "gram negative",
-    "definition": "A gram stain in which bacteria do not retain crystal violet dye and appear pink or red after staining, indicating a thin peptidoglycan layer and presence of an outer membrane.",
-    "definition_source": "DOI:10.1038/s41579-019-0201-x",
+    "definition": "A Gram stain reaction in which cells lose the primary violet color and appear pink or red from the counterstain.",
+    "definition_source": "DOI:10.3109/10520299609117151",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -207448,300 +207448,168 @@
     "created_by": "Luke Wang",
     "evidence": [
       {
-        "reference": "DOI:10.1038/s41579-019-0201-x",
-        "snippet": "defining feature of the Gram-negative cell envelope",
-        "notes": "Supports the outer membrane as a defining Gram-negative envelope feature."
+        "reference": "DOI:10.3109/10520299609117151",
+        "snippet": "cell surface resulting in loss of dye complexes",
+        "notes": "The defining observation is loss of the primary dye."
       },
       {
-        "reference": "PMID:27564552",
-        "snippet": "Gram-Negative Bacterium Escherichia coli",
-        "notes": "Organism example: Escherichia coli is described as Gram-negative."
+        "reference": "DOI:10.1038/s41579-019-0201-x",
+        "snippet": "presence of two cellular membranes",
+        "notes": "The review describes the typical envelope architecture associated with this name."
+      },
+      {
+        "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+        "snippet": "This was not the case for E. coli",
+        "notes": "The comparison contrasts E. coli with B. subtilis, whose cells retained an internal marker."
+      },
+      {
+        "reference": "DOI:10.1128/jb.114.1.378-389.1973",
+        "snippet": "Arthrobacter globiformis, were also examined and found to produce a gram-positive type of wall",
+        "notes": "The rods had a wall of the type usually described as Gram-positive despite their negative reaction."
+      },
+      {
+        "reference": "DOI:10.1128/jb.114.1.378-389.1973",
+        "snippet": "projection of the transition cells appeared to be gram negative",
+        "notes": "In Crystallibacter crystallopoietes (Arthrobacter crystallopoietes in the paper), the projection and the coccus of the same cell gave different reactions."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:562",
         "taxon_label": "Escherichia coli",
-        "note": "Model Gram-negative (outer membrane plus thin peptidoglycan).",
-        "reference": "PMID:9278503"
+        "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+        "note": "The comparative microscopy study used an electron-dense marker. The authors reported loss of both the surface and internal marker from Escherichia coli cells."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "gram_negative_outer_membrane_dye_loss",
-        "title": "Gram-negative outer-membrane dye-loss mechanism",
-        "description": "Evidence-backed causal sketch linking Gram-negative staining to outer membrane architecture, lipopolysaccharide, thin peptidoglycan, decolorization, and counterstain uptake.",
+        "graph_id": "gram_negative_dye_loss_and_counterstain_color",
+        "title": "Loss of primary stain and the Gram-negative reaction",
+        "description": "Escherichia coli lost both internal and surface deposits of a labeled dye in a microscopy study. When little primary color remains, the second stain gives cells a pink or reddish appearance. The reaction alone does not establish envelope structure.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "Gram-negative is an envelope/staining classification rather than one inherited protein mechanism. Contextual envelope complexes are retained without assigning a token UniProt example.",
+        "scope_notes": "The class describes a staining outcome. The microscopy study followed an electron-dense marker in Escherichia coli. The location of this marker cannot establish where free crystal violet resides. Other negatively staining cells can have a different envelope.",
         "nodes": [
           {
             "node_id": "gram_negative_trait",
             "label": "gram negative",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000699",
-            "description": "Gram stain phenotype in which cells lose crystal violet and appear pink or red after counterstaining."
+            "description": "A Gram stain reaction in which cells lose the primary violet color and appear pink or red from the counterstain.",
+            "grounding": "METPO:1000699"
           },
           {
-            "node_id": "outer_membrane",
+            "node_id": "gram_stain_outer_membrane",
             "label": "outer membrane",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Gram-negative outer membrane outside the peptidoglycan layer.",
+            "description": "The outer membrane of Escherichia coli in the comparative imaging study.",
             "grounding": "GO:0019867"
           },
           {
-            "node_id": "lipopolysaccharide",
-            "label": "lipopolysaccharide",
+            "node_id": "gram_negative_cell_precipitate",
+            "label": "cell-associated dye precipitate",
             "node_type": "CHEMICAL",
-            "description": "Glycolipid found in the outer leaflet of Gram-negative outer membranes.",
-            "grounding": "CHEBI:16412"
+            "description": "The primary dye forms a precipitate in both reaction types. The E. coli study examined the loss of a labeled analogue.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The precipitate is distinct from both the crystal violet salt and its cation."
           },
           {
-            "node_id": "thin_peptidoglycan_layer",
-            "label": "thin peptidoglycan layer",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Thin peptidoglycan layer in the Gram-negative periplasm."
+            "node_id": "loss_of_primary_cell_stain",
+            "label": "loss of primary stain",
+            "node_type": "STATE",
+            "description": "Little or no primary color remains on or within the observed cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The absence of the initial color is an observation. A chemical name or a type of envelope does not capture that observation."
           },
           {
-            "node_id": "periplasmic_space",
-            "label": "periplasmic space",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Cell-envelope compartment between inner and outer membranes.",
-            "grounding": "GO:0042597"
-          },
-          {
-            "node_id": "crystal_violet_iodine_complex",
-            "label": "crystal violet-iodine complex",
-            "node_type": "CHEMICAL",
-            "description": "Dye complex removed during decolorization in Gram-negative cells."
-          },
-          {
-            "node_id": "counterstain",
+            "node_id": "gram_second_dye",
             "label": "counterstain",
             "node_type": "CHEMICAL",
-            "description": "Safranin or similar stain producing pink/red appearance."
-          },
-          {
-            "node_id": "outer_membrane_outer_leaflet",
-            "label": "outer membrane outer leaflet",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Outer leaflet of the Gram-negative outer membrane, occupied by LPS."
-          },
-          {
-            "node_id": "divalent_cations",
-            "label": "divalent cations (Mg2+/Ca2+)",
-            "node_type": "CHEMICAL",
-            "description": "Magnesium and calcium ions that bridge and stabilize LPS packing in the OM."
-          },
-          {
-            "node_id": "outer_membrane_barrier_function",
-            "label": "outer membrane barrier function",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Low-permeability barrier property of the Gram-negative outer membrane."
-          },
-          {
-            "node_id": "lpt_pathway",
-            "label": "Lpt pathway",
-            "node_type": "PATHWAY",
-            "description": "Trans-envelope ATP-driven machinery transporting LPS from the inner to outer membrane."
-          },
-          {
-            "node_id": "bam_complex",
-            "label": "BAM complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Beta-barrel assembly machinery (BamA-E) that folds and inserts OMPs into the outer membrane.",
+            "description": "The second dye that supplies the visible color when the primary color has largely disappeared.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "BAM is a multiprotein complex whose composition varies by lineage; no single protein-family term represents the whole node."
+            "grounding_notes": "The review describes more than one dye in this role. A single compound identifier would restrict the claim to one of those dyes."
           },
           {
-            "node_id": "beta_barrel_omps",
-            "label": "beta-barrel outer membrane proteins",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Beta-barrel outer membrane proteins folded and inserted by the BAM complex.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "This label denotes a structurally broad collection of unrelated outer-membrane protein families."
-          },
-          {
-            "node_id": "mla_pathway",
-            "label": "Mla pathway",
-            "node_type": "PATHWAY",
-            "description": "Retrograde phospholipid transport system maintaining outer membrane lipid asymmetry."
-          },
-          {
-            "node_id": "outer_membrane_lipid_asymmetry",
-            "label": "outer membrane lipid asymmetry",
+            "node_id": "gram_negative_color",
+            "label": "color",
             "node_type": "QUALITY",
-            "description": "Asymmetric lipid distribution (LPS outer / phospholipid inner) of the OM."
-          },
-          {
-            "node_id": "tol_pal_system",
-            "label": "Tol-Pal system",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Envelope-spanning complex safeguarding connectivity of the Gram-negative cell envelope.",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Tol-Pal is a multiprotein system and cannot be represented by one component family or accession."
-          },
-          {
-            "node_id": "cell_envelope_connectivity",
-            "label": "cell envelope connectivity",
-            "node_type": "QUALITY",
-            "description": "Maintained connectivity between outer membrane, peptidoglycan, and inner membrane."
+            "description": "Pink or red is the visible color of a typical cell with the negative reaction.",
+            "grounding": "PATO:0000014"
           }
         ],
         "edges": [
           {
-            "subject": "outer_membrane",
-            "predicate": "defines",
-            "object": "gram_negative_trait",
-            "description": "The outer membrane is a defining feature of the Gram-negative cell envelope.",
+            "subject": "gram_negative_cell_precipitate",
+            "predicate": "associated with",
+            "object": "loss_of_primary_cell_stain",
+            "description": "Formation of the initial precipitate alone cannot distinguish the reaction types. The microscopy study reports loss of the labeled complex in E. coli.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41579-019-0201-x",
-                "snippet": "defining feature of the Gram-negative cell envelope",
-                "notes": "Supports outer membrane as the key Gram-negative envelope feature."
+                "reference": "DOI:10.1128/jb.156.2.837-845.1983",
+                "snippet": "both gram-positive and gram-negative types",
+                "notes": "The chemistry paper describes a deposit in both groups of cells."
+              },
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "removed both surface-bound and cellular CV-TPt",
+                "notes": "The microscopy located the loss of the analogue in E. coli."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "gram_stain_outer_membrane",
+            "predicate": "associated with",
+            "object": "loss_of_primary_cell_stain",
+            "description": "In the E. coli study the outer membrane detached as the cell lost its dye. The observation does not require all negative cells to have this membrane.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "the outer membrane was sloughed off",
+                "notes": "The membrane change accompanied the loss of marker."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "loss_of_primary_cell_stain",
+            "predicate": "associated with",
+            "object": "gram_second_dye",
+            "description": "Cells retaining little primary dye are scored by the color of the second stain.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/microbiolspec.gpp3-0044-2018",
+                "snippet": "counterstained with a second dye",
+                "notes": "The review distinguishes loss of the primary color from the visible color of the second dye."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "gram_second_dye",
+            "predicate": "causes",
+            "object": "gram_negative_color",
+            "description": "The second dye gives these cells their pink or reddish appearance.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/microbiolspec.gpp3-0044-2018",
+                "snippet": "appearing pink or reddish",
+                "notes": "The review attributes these colors to the counterstain."
+              }
+            ],
+            "predicate_id": "biolink:causes"
+          },
+          {
+            "subject": "gram_negative_color",
+            "predicate": "defines",
+            "object": "gram_negative_trait",
+            "description": "Pink or red counterstaining after loss of primary color defines the negative reaction.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/microbiolspec.gpp3-0044-2018",
+                "snippet": "Gram-negative bacteria retain the dye to a lesser extent",
+                "notes": "Reduced retention allows the second color to predominate."
               }
             ],
             "predicate_id": "METPO:2007500"
-          },
-          {
-            "subject": "lipopolysaccharide",
-            "predicate": "localized in",
-            "object": "outer_membrane",
-            "description": "LPS is found on the outer surface of the Gram-negative outer membrane.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41579-019-0201-x",
-                "snippet": "lipopolysaccharide exclusively found on the surface",
-                "notes": "Supports LPS as a surface-exposed outer-membrane component."
-              }
-            ],
-            "predicate_id": "biolink:located_in"
-          },
-          {
-            "subject": "thin_peptidoglycan_layer",
-            "predicate": "localized in",
-            "object": "periplasmic_space",
-            "description": "Gram-negative peptidoglycan is a thin layer in the periplasm.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/j.bbalip.2016.10.010",
-                "snippet": "periplasm ... containing a thin layer of peptidoglycan",
-                "notes": "Supports thin periplasmic peptidoglycan in Gram-negative envelopes."
-              }
-            ],
-            "predicate_id": "biolink:located_in"
-          },
-          {
-            "subject": "thin_peptidoglycan_layer",
-            "predicate": "fails to retain",
-            "object": "crystal_violet_iodine_complex",
-            "description": "Thin peptidoglycan and outer-membrane disruption allow dye complex loss during decolorization.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3109/10520299609117151",
-                "snippet": "cell wall ... responsible for retention",
-                "notes": "Inference from Gram-positive retention mechanism; thinner Gram-negative peptidoglycan contributes to non-retention."
-              }
-            ]
-          },
-          {
-            "subject": "counterstain",
-            "predicate": "confers",
-            "object": "gram_negative_trait",
-            "description": "Counterstain gives decolorized Gram-negative cells their pink/red appearance.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3109/10520299609117151",
-                "snippet": "mechanism of the Gram stain",
-                "notes": "Supports Gram stain procedure context; counterstain appearance follows dye-complex loss."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "lipopolysaccharide",
-            "predicate": "occupies",
-            "object": "outer_membrane_outer_leaflet",
-            "description": "LPS occupies the outer leaflet of the Gram-negative outer membrane (OM asymmetry).",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-micro-032521-014507",
-                "notes": "LPS occupies the outer leaflet while phospholipids occupy the inner leaflet."
-              }
-            ]
-          },
-          {
-            "subject": "divalent_cations",
-            "predicate": "stabilizes",
-            "object": "lipopolysaccharide",
-            "description": "Divalent cations (Mg2+/Ca2+) stabilize LPS packing in the OM outer leaflet.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/pathogens13100889",
-                "notes": "Divalent cations (Mg2+/Ca2+) stabilize LPS packing."
-              }
-            ]
-          },
-          {
-            "subject": "lipopolysaccharide",
-            "predicate": "contributes to",
-            "object": "outer_membrane_barrier_function",
-            "description": "Tight LPS packing with OM proteins creates the impermeable OM barrier.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-micro-032521-014507",
-                "notes": "The tight packing of LPS and OM proteins creates an impermeable barrier."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "lpt_pathway",
-            "predicate": "transports",
-            "object": "lipopolysaccharide",
-            "description": "The Lpt machinery transports LPS across the periplasm for insertion into the OM.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s12275-024-00137-w",
-                "notes": "LPS transported to the OM by the ATP-driven Lpt machinery; moves LPS across periplasm for OM insertion."
-              }
-            ],
-            "predicate_id": "METPO:2007812"
-          },
-          {
-            "subject": "bam_complex",
-            "predicate": "inserts",
-            "object": "beta_barrel_omps",
-            "description": "The BAM complex folds and inserts beta-barrel OMPs into the outer membrane.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/pathogens13100889",
-                "notes": "The Bam complex (BamA-E) folds uOMPs into beta-barrels."
-              }
-            ]
-          },
-          {
-            "subject": "mla_pathway",
-            "predicate": "maintains",
-            "object": "outer_membrane_lipid_asymmetry",
-            "description": "The Mla pathway counteracts phospholipid flipping to maintain OM lipid asymmetry.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/pathogens13100889",
-                "notes": "Mla system performs retrograde transport to counteract PL flipping to the outer leaflet."
-              }
-            ]
-          },
-          {
-            "subject": "tol_pal_system",
-            "predicate": "safeguards",
-            "object": "cell_envelope_connectivity",
-            "description": "Tol-Pal safeguards connectivity between the three layers of the Gram-negative envelope.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s44259-024-00065-0",
-                "notes": "Tol-Pal safeguards connectivity between the three layers of the Gram-negative cell envelope."
-              }
-            ]
           }
         ]
       }
@@ -207844,13 +207712,20 @@
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope gram_negative_outer_membrane_dye_loss=NONMECHANISTIC with scope_notes; marked 3 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (bam_complex, beta_barrel_omps, tol_pal_system).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T12:38:40Z",
+        "curator": "codex",
+        "action": "SEPARATE_COUNTERSTAIN_COLOR_FROM_MEMBRANE_ARCHITECTURE",
+        "changes": "Define a negative reaction by the loss of violet color and the appearance of the counterstain. Keep the structural comparison as an example. Use the primary microscopy comparison to identify the marker lost by Escherichia coli, link the visible color to the counterstain and preserve evidence that some negatively staining rods have a different wall type.",
+        "llm_assisted": true
       }
     ]
   },
   {
     "identifier": "METPO:1000698",
     "label": "gram positive",
-    "definition": "A gram stain in which an organism retains crystal violet dye and appears purple under microscopy due to a thick peptidoglycan cell wall.",
+    "definition": "A Gram stain reaction in which cells retain the crystal violet\u2013iodine complex and appear purple.",
     "definition_source": "DOI:10.3109/10520299609117151",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
@@ -207874,255 +207749,160 @@
       {
         "reference": "DOI:10.3109/10520299609117151",
         "snippet": "retention of a crystal violet:iodine complex",
-        "notes": "Supports Gram-positive phenotype as retention of crystal violet-iodine complex."
+        "notes": "The review relates retention of the dye complex to the Gram-positive reaction."
       },
       {
-        "reference": "PMID:16950365",
-        "snippet": "Staphylococcus aureus is a gram-positive bacterium",
-        "notes": "Organism example: Staphylococcus aureus is described as Gram-positive."
+        "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+        "snippet": "Bacillus subtilis and Escherichia coli",
+        "notes": "The authors compared the two bacteria with a modified stain."
+      },
+      {
+        "reference": "DOI:10.1128/microbiolspec.gpp3-0044-2018",
+        "snippet": "an insoluble complex is formed",
+        "notes": "The review relates the conventional complex to the color of the stained cell."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1423",
         "taxon_label": "Bacillus subtilis",
-        "note": "Model Gram-positive (thick peptidoglycan, no outer membrane); strain 168 is the workhorse.",
-        "reference": "PMID:9384377"
+        "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+        "note": "In the comparative microscopy study, the cells retained an internal complex of crystal violet and an electron-dense marker. The surface deposit was lost."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "gram_positive_cell_wall_retention",
-        "title": "Gram-positive cell-wall dye retention mechanism",
-        "description": "Evidence-backed causal sketch linking Gram-positive staining to thick peptidoglycan, wall teichoic acids, low decolorizer permeability, and crystal violet-iodine retention.",
+        "graph_id": "gram_positive_dye_retention_in_bacillus_subtilis",
+        "title": "Retention of the primary dye in Gram-positive cells",
+        "description": "Both reaction types can form an insoluble dye complex. Bacillus subtilis retained the internal marker in a comparative microscopy study. Retention of the primary color accounts for the purple appearance of a typical Gram-positive cell.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "Gram-positive is an envelope/staining classification spanning many taxa, not a single protein-mediated mechanism; no token protein is appropriate.",
+        "scope_notes": "The reaction class describes the color of a stained cell. The microscopy comparison distinguishes a retained marker from a surface deposit. It does not locate free crystal violet relative to the cytoplasmic membrane. Color alone cannot establish wall composition or thickness.",
         "nodes": [
           {
             "node_id": "gram_positive_trait",
             "label": "gram positive",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000698",
-            "description": "Gram stain phenotype in which cells retain crystal violet and appear purple."
+            "description": "A Gram stain reaction in which cells retain the crystal violet\u2013iodine complex and appear purple.",
+            "grounding": "METPO:1000698"
           },
           {
-            "node_id": "thick_peptidoglycan_cell_wall",
-            "label": "thick peptidoglycan cell wall",
+            "node_id": "primary_crystal_violet",
+            "label": "crystal violet cation",
+            "node_type": "CHEMICAL",
+            "description": "The charged color-bearing component of crystal violet. The dye supplied as a chloride salt has a different anion from the insoluble stain.",
+            "grounding": "CHEBI:77181"
+          },
+          {
+            "node_id": "gram_positive_wall",
+            "label": "Gram-positive-bacterium-type cell wall",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Multilayered peptidoglycan wall characteristic of Gram-positive bacteria."
+            "description": "A thick peptidoglycan wall of the kind represented by the Bacillus subtilis example.",
+            "grounding": "GO:0009275"
           },
           {
-            "node_id": "wall_teichoic_acids",
-            "label": "wall teichoic acids",
+            "node_id": "positive_cell_stain_precipitate",
+            "label": "cell-associated dye precipitate",
             "node_type": "CHEMICAL",
-            "description": "Anionic cell-wall glycopolymers attached to Gram-positive peptidoglycan."
+            "description": "An insoluble complex containing the primary dye. The microscopy study used a chemically analogous marker.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The dye salt and the dye cation each identify a single chemical species. Neither denotes the precipitate observed in the staining comparison."
           },
           {
-            "node_id": "lipoteichoic_acids",
-            "label": "lipoteichoic acids",
-            "node_type": "CHEMICAL",
-            "description": "Membrane-anchored Gram-positive cell-wall glycopolymers.",
-            "grounding": "CHEBI:28640"
+            "node_id": "retention_of_primary_cell_stain",
+            "label": "retention of the primary stain",
+            "node_type": "STATE",
+            "description": "The stained cell retains the primary color. In the microscopy comparison, the authors distinguish the marker that persisted in Bacillus subtilis from the deposit lost at the surface.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A retained dye is an observed state of the cell. The chemical identity of the dye and the name of the wall do not express its retention."
           },
           {
-            "node_id": "crystal_violet_iodine_complex",
-            "label": "crystal violet-iodine complex",
-            "node_type": "CHEMICAL",
-            "description": "Dye complex retained after decolorization."
-          },
-          {
-            "node_id": "alcohol_decolorization",
-            "label": "alcohol decolorization",
-            "node_type": "EXPERIMENTAL_FACTOR",
-            "description": "Gram stain step that removes dye complex from Gram-negative cells."
-          },
-          {
-            "node_id": "iodine_mordant",
-            "label": "iodine mordant",
-            "node_type": "CHEMICAL",
-            "description": "Iodine added during Gram staining that acts as a mordant binding crystal violet."
-          },
-          {
-            "node_id": "cv_iodine_complex_formation",
-            "label": "crystal violet-iodine complex formation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Formation of large crystal violet-iodine complexes within the cell during Gram staining."
-          },
-          {
-            "node_id": "peptidoglycan_mesh_low_porosity",
-            "label": "peptidoglycan mesh low porosity",
+            "node_id": "retained_violet_color",
+            "label": "purple",
             "node_type": "QUALITY",
-            "description": "Low physical porosity of the thick peptidoglycan mesh that traps the dye complex."
-          },
-          {
-            "node_id": "d_alanine_esters",
-            "label": "D-alanine esters on teichoic acids",
-            "node_type": "CHEMICAL",
-            "description": "D-alanine ester modifications on teichoic acids that neutralize phosphate negative charge."
-          },
-          {
-            "node_id": "teichoic_acid_negative_charge",
-            "label": "teichoic-acid negative charge",
-            "node_type": "QUALITY",
-            "description": "Anionic phosphate-rich negative charge contributed by teichoic acids."
-          },
-          {
-            "node_id": "d_alanylation_teichoic_acids",
-            "label": "D-alanylation of teichoic acids",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Modification of wall and lipoteichoic acids with D-alanine esters."
-          },
-          {
-            "node_id": "positively_charged_cell_surface",
-            "label": "positively charged cell surface",
-            "node_type": "QUALITY",
-            "description": "More positively charged Gram-positive cell surface resulting from D-alanylation."
+            "description": "The purple color visible in a typical Gram-positive cell.",
+            "grounding": "PATO:0000951"
           }
         ],
         "edges": [
           {
-            "subject": "thick_peptidoglycan_cell_wall",
-            "predicate": "retains",
-            "object": "crystal_violet_iodine_complex",
-            "description": "Thick Gram-positive cell walls retain the dye-iodine complex during decolorization.",
+            "subject": "primary_crystal_violet",
+            "predicate": "part of",
+            "object": "positive_cell_stain_precipitate",
+            "description": "The dye cation is a constituent of the insoluble complex.",
             "evidence": [
               {
-                "reference": "DOI:10.3109/10520299609117151",
-                "snippet": "cell wall ... responsible for retention",
-                "notes": "Supports retention of crystal violet-iodine complex by the Gram-positive cell wall."
-              }
-            ]
-          },
-          {
-            "subject": "wall_teichoic_acids",
-            "predicate": "embedded in",
-            "object": "thick_peptidoglycan_cell_wall",
-            "description": "Wall teichoic acids are major glycopolymers in the Gram-positive wall matrix.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro1861",
-                "snippet": "peptidoglycan-attached",
-                "notes": "Supports teichoic acids as peptidoglycan-attached Gram-positive wall polymers."
+                "reference": "DOI:10.1128/jb.156.2.837-845.1983",
+                "snippet": "the small chloride anion is replaced by the bulkier iodide",
+                "notes": "The color-bearing cation remains in the precipitate."
               }
             ],
-            "predicate_id": "biolink:located_in"
+            "predicate_id": "biolink:part_of"
           },
           {
-            "subject": "lipoteichoic_acids",
-            "predicate": "contributes to",
-            "object": "thick_peptidoglycan_cell_wall",
-            "description": "Lipoteichoic acids are membrane-attached glycopolymers in Gram-positive cell envelopes.",
+            "subject": "retention_of_primary_cell_stain",
+            "predicate": "depends on",
+            "object": "positive_cell_stain_precipitate",
+            "description": "Both reaction types can form a precipitate. In the positive example the cell retains a stain, as illustrated by the persistence of the microscopy marker.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro1861",
-                "snippet": "membrane-attached",
-                "notes": "Supports lipoteichoic acids as membrane-attached Gram-positive glycopolymers."
+                "reference": "DOI:10.1128/jb.156.2.837-845.1983",
+                "snippet": "both gram-positive and gram-negative types",
+                "notes": "The contrast arises after the initial formation of the precipitate."
+              },
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "remained within the cell",
+                "notes": "The authors refer to the marker they observed in B. subtilis."
+              }
+            ],
+            "predicate_id": "RO:0002502"
+          },
+          {
+            "subject": "gram_positive_wall",
+            "predicate": "contributes to",
+            "object": "retention_of_primary_cell_stain",
+            "description": "The wall retained the internal marker in the B. subtilis comparison.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "the internal complex was retained by the cell wall",
+                "notes": "This observation concerns the analogue used for microscopy."
+              },
+              {
+                "reference": "DOI:10.3109/10520299609117151",
+                "snippet": "a relatively thick cell wall",
+                "notes": "The review identifies wall thickness as a factor in retention."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "alcohol_decolorization",
-            "predicate": "fails to remove",
-            "object": "crystal_violet_iodine_complex",
-            "description": "Gram-positive cells retain dye complex after decolorization and remain purple.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3109/10520299609117151",
-                "snippet": "retention of a crystal violet:iodine complex",
-                "notes": "Supports retention during the Gram reaction."
-              }
-            ]
-          },
-          {
-            "subject": "crystal_violet_iodine_complex",
-            "predicate": "confers",
-            "object": "gram_positive_trait",
-            "description": "Retained dye complex produces the observed Gram-positive staining phenotype.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/jb.156.2.837-845.1983",
-                "snippet": "crystal violet-iodine complex",
-                "notes": "Supports the dye complex as the chemical basis of staining."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "iodine_mordant",
+            "subject": "retention_of_primary_cell_stain",
             "predicate": "causes",
-            "object": "cv_iodine_complex_formation",
-            "description": "Iodine acts as a mordant, interacting with crystal violet to form large complexes.",
+            "object": "retained_violet_color",
+            "description": "Persistence of the primary dye accounts for the purple appearance.",
             "evidence": [
               {
-                "reference": "DOI:10.52403/ijrr.20230934",
-                "notes": "When iodine is added, it interacts with CV+ to form large complexes."
+                "reference": "DOI:10.1128/microbiolspec.gpp3-0044-2018",
+                "snippet": "retained by the Gram-positive bacterial cell wall",
+                "notes": "The review explicitly relates retention to the visible color."
               }
             ],
             "predicate_id": "biolink:causes"
           },
           {
-            "subject": "cv_iodine_complex_formation",
-            "predicate": "has output",
-            "object": "crystal_violet_iodine_complex",
-            "description": "Formation of the crystal violet-iodine complex retained within the peptidoglycan mesh.",
+            "subject": "retained_violet_color",
+            "predicate": "defines",
+            "object": "gram_positive_trait",
+            "description": "A purple cell retaining the primary color is scored as Gram-positive.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s42003-026-10072-8",
-                "notes": "The Gram stain relies on retention of crystal violet-iodine complexes within the peptidoglycan mesh."
+                "reference": "DOI:10.1128/microbiolspec.gpp3-0044-2018",
+                "snippet": "Gram-positive bacteria appear almost purple",
+                "notes": "This is the visible result for the conventional stain."
               }
             ],
-            "predicate_id": "RO:0002234"
-          },
-          {
-            "subject": "peptidoglycan_mesh_low_porosity",
-            "predicate": "increases",
-            "object": "crystal_violet_iodine_complex",
-            "description": "Low-porosity thick peptidoglycan walls trap and retain the dye complex.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s42003-026-10072-8",
-                "notes": "Crystal violet-iodine retention depends on the physical porosity of the peptidoglycan mesh; thick, low-porosity walls can trap the complex."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "d_alanine_esters",
-            "predicate": "neutralizes",
-            "object": "teichoic_acid_negative_charge",
-            "description": "D-alanine esters neutralize the phosphate-rich negative charge of teichoic acids.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41564-023-01411-0",
-                "notes": "These polymers are commonly modified with D-alanine esters that neutralize phosphate-rich negative charge."
-              }
-            ]
-          },
-          {
-            "subject": "d_alanylation_teichoic_acids",
-            "predicate": "increases",
-            "object": "positively_charged_cell_surface",
-            "description": "D-alanylation of both teichoic acid types leads to a more positively charged cell surface.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuaa064",
-                "notes": "D-alanylation of both teichoic acid types leads to a more positively charged cell surface."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "wall_teichoic_acids",
-            "predicate": "influences",
-            "object": "positively_charged_cell_surface",
-            "description": "Wall teichoic acids and their anionic/cationic balance affect cell-surface charge.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1146/annurev-micro-092412-155620",
-                "notes": "WTAs anionic/cationic balance affects cell-surface charge and antimicrobial interactions."
-              }
-            ]
+            "predicate_id": "METPO:2007500"
           }
         ]
       }
@@ -208196,6 +207976,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope gram_positive_cell_wall_retention=NONMECHANISTIC with scope_notes.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T12:38:38Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_RETAINED_DYE_FROM_INITIAL_PRECIPITATION",
+        "changes": "Define a positive reaction by retention of the violet color. Preserve the comparison between the visible reaction and the microscopy marker. Separate the formation of a dye precipitate from retention of the primary color. Attribute the internal and surface deposits to the labeled microscopy comparison. Keep the location of free dye outside the scope of that observation.",
         "llm_assisted": true
       }
     ]
@@ -208498,8 +208285,8 @@
   {
     "identifier": "METPO:1000700",
     "label": "gram variable",
-    "definition": "A gram stain in which bacteria from the same culture show both gram-positive and gram-negative staining characteristics, often due to age of culture or cell wall degradation.",
-    "definition_source": "DOI:10.1128/CMR.00043-07",
+    "definition": "A Gram stain reaction in which some cells in the same culture stain Gram positive and others stain Gram negative.",
+    "definition_source": "DOI:10.1128/jb.172.3.1609-1620.1990",
     "trait_category": "MORPHOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -208516,196 +208303,160 @@
     "created_by": "Luke Wang",
     "evidence": [
       {
-        "reference": "DOI:10.1128/CMR.00043-07",
-        "snippet": "cell wall structure",
-        "notes": "Bacterial cell-wall review supports peptidoglycan thinning and autolysis-mediated loss of crystal-violet retention as the basis for gram-variable staining."
+        "reference": "DOI:10.1128/jb.172.3.1609-1620.1990",
+        "snippet": "Arthrobacter globiformis",
+        "notes": "The investigators included this species in the comparison of variable reactions."
+      },
+      {
+        "reference": "DOI:10.1128/jb.114.1.378-389.1973",
+        "snippet": "coccus portion of these transition cells was gram positive",
+        "notes": "The projection of the same cell appeared negative. This contrast within one cell illustrates a separate observation."
+      },
+      {
+        "reference": "DOI:10.1128/jb.172.3.1609-1620.1990",
+        "snippet": "a select population",
+        "notes": "The authors distinguished a subset of cells within the same culture."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:1665",
         "taxon_label": "Arthrobacter globiformis",
-        "note": "Gram-variable rod-coccus cycle",
-        "reference": "PMID:1689718"
-      },
-      {
-        "taxon_id": "NCBITaxon:1488",
-        "taxon_label": "Clostridium acetobutylicum",
-        "note": "stains Gram-variable in age",
-        "reference": "https://www.epa.gov/sites/default/files/2015-09/documents/fra003.pdf"
+        "reference": "DOI:10.1128/jb.172.3.1609-1620.1990",
+        "note": "The microscopy study included A. globiformis in a group showing both Gram reactions within cultures. Reported proportions apply to the group."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "gram_variable_wall_thinning",
-        "title": "Gram-variable peptidoglycan thinning",
-        "description": "DOI-backed graph linking culture-age-dependent peptidoglycan thinning and autolysis to inconsistent gram-staining within a single bacterial population.",
+        "graph_id": "mixed_gram_reactions_in_a_single_culture",
+        "title": "Differences in Gram reaction among cells in one culture",
+        "description": "Some cells in a culture stain negative while others stain positive. In the group that included Arthrobacter globiformis, the investigators observed fragility at the division site in one subset of cells and damage to the side wall in another.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "Gram variability is a culture-state staining outcome rather than a stable protein-mediated trait; no token protein example is appropriate.",
+        "scope_notes": "The trait describes variation among cells in one culture. The microscopy observations concern a group of organisms and a modified stain. Wall thinning alone cannot explain every observation. Different colors within one cell do not establish this population trait.",
         "nodes": [
           {
             "node_id": "gram_variable_trait",
             "label": "gram variable",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000700",
-            "description": "Mixed gram-positive and gram-negative staining within a single culture."
+            "description": "A Gram stain reaction in which some cells in the same culture stain Gram positive and others stain Gram negative.",
+            "grounding": "METPO:1000700"
           },
           {
-            "node_id": "culture_aging",
-            "label": "culture aging",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Stationary-phase or post-exponential growth conditions promoting cell-wall remodeling."
-          },
-          {
-            "node_id": "peptidoglycan_thinning",
-            "label": "peptidoglycan thinning",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cell-wall degradation or thinning due to autolysis or stress."
-          },
-          {
-            "node_id": "crystal_violet_retention_loss",
-            "label": "crystal-violet retention loss",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Loss of the thick PG layer required to retain the gram-stain dye."
-          },
-          {
-            "node_id": "mixed_staining",
-            "label": "mixed-population gram staining",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Co-existence of gram-positive and gram-negative-staining cells in the same culture."
-          },
-          {
-            "node_id": "thin_peptidoglycan_layer",
-            "label": "thin peptidoglycan layer",
+            "node_id": "gram_variable_division_site",
+            "label": "cell division site",
             "node_type": "CELLULAR_LOCALIZATION",
-            "description": "A reduced-thickness peptidoglycan sacculus, as in some monoderm bacteria."
+            "description": "The division site in cells that had begun to form a septum.",
+            "grounding": "GO:0032153"
           },
           {
-            "node_id": "cv_iodide_complex_retention",
-            "label": "CV-iodide complex retention",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Trapping of the crystal-violet-iodide complex within the peptidoglycan layer during gram staining."
+            "node_id": "gram_variable_side_wall",
+            "label": "cell wall",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "The side wall where the authors saw lesions in nondividing cells.",
+            "grounding": "GO:0005618"
           },
           {
-            "node_id": "gram_negative_staining",
-            "label": "gram-negative staining",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Loss of crystal violet and counterstain uptake giving a gram-negative appearance."
+            "node_id": "gram_variable_negative_subset",
+            "label": "gram negative",
+            "node_type": "TRAIT",
+            "description": "A Gram-negative reaction in a subset of the cells. No membrane architecture is inferred from this observation.",
+            "grounding": "METPO:1000699"
           },
           {
-            "node_id": "cell_wall_deficient_forms",
-            "label": "cell wall-deficient forms",
-            "node_type": "STATE",
-            "description": "Stress-induced bacterial cells with reduced or absent cell wall (e.g., L-forms, CWD coccoid forms)."
+            "node_id": "gram_variable_positive_subset",
+            "label": "gram positive",
+            "node_type": "TRAIT",
+            "description": "A Gram-positive reaction in other cells of the same culture.",
+            "grounding": "METPO:1000698"
+          },
+          {
+            "node_id": "different_gram_reactions_within_culture",
+            "label": "variability",
+            "node_type": "QUALITY",
+            "description": "Variation among cells within a culture, scored by the contrast between the two staining reactions.",
+            "grounding": "PATO:0001303"
           }
         ],
         "edges": [
           {
-            "subject": "culture_aging",
-            "predicate": "regulates",
-            "object": "peptidoglycan_thinning",
-            "description": "Aging cultures undergo cell-wall thinning via autolysis.",
+            "subject": "gram_variable_division_site",
+            "predicate": "associated with",
+            "object": "gram_variable_negative_subset",
+            "description": "Cells with an incipient septum that stained negative were particularly fragile at the division site.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/CMR.00043-07",
-                "snippet": "autolysis",
-                "notes": "Supports autolysis-driven peptidoglycan thinning in aging cultures."
+                "reference": "DOI:10.1128/jb.172.3.1609-1620.1990",
+                "snippet": "at the division site",
+                "notes": "The comparison localizes fragility in these cells."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "peptidoglycan_thinning",
-            "predicate": "causes",
-            "object": "crystal_violet_retention_loss",
-            "description": "Thinned peptidoglycan no longer retains the gram-stain dye.",
+            "subject": "gram_variable_side_wall",
+            "predicate": "associated with",
+            "object": "gram_variable_negative_subset",
+            "description": "Some nondividing cells with side wall lesions also stained negative.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/CMR.00043-07",
-                "snippet": "crystal violet",
-                "notes": "Supports peptidoglycan thickness as the determinant of crystal-violet retention in the gram-stain protocol."
+                "reference": "DOI:10.1128/jb.172.3.1609-1620.1990",
+                "snippet": "lesions in the side walls",
+                "notes": "Side wall damage provided a second explanation within the group."
               }
             ],
-            "predicate_id": "biolink:causes"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "crystal_violet_retention_loss",
-            "predicate": "has output",
-            "object": "mixed_staining",
-            "description": "Subpopulations with reduced dye retention appear gram-negative alongside intact gram-positive cells.",
+            "subject": "gram_variable_negative_subset",
+            "predicate": "associated with",
+            "object": "different_gram_reactions_within_culture",
+            "description": "The negative subset loses primary color and takes the counterstain.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/CMR.00043-07",
-                "snippet": "decolorization",
-                "notes": "Supports differential decolorization producing mixed staining within a single culture."
+                "reference": "DOI:10.3109/10520299609117151",
+                "snippet": "loss of dye complexes",
+                "notes": "The review describes loss in cells with a negative response."
+              },
+              {
+                "reference": "DOI:10.1128/microbiolspec.gpp3-0044-2018",
+                "snippet": "appearing pink or reddish",
+                "notes": "The counterstain reveals these cells."
               }
             ],
-            "predicate_id": "RO:0002234"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "mixed_staining",
-            "predicate": "manifests as",
+            "subject": "gram_variable_positive_subset",
+            "predicate": "associated with",
+            "object": "different_gram_reactions_within_culture",
+            "description": "The positive subset retains primary color, making the contrast visible.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3109/10520299609117151",
+                "snippet": "retention of a crystal violet:iodine complex",
+                "notes": "The review describes retention in positive cells."
+              },
+              {
+                "reference": "DOI:10.1128/microbiolspec.gpp3-0044-2018",
+                "snippet": "Gram-positive bacteria appear almost purple",
+                "notes": "Retained primary dye gives these cells their characteristic color."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "different_gram_reactions_within_culture",
+            "predicate": "defines",
             "object": "gram_variable_trait",
-            "description": "Mixed staining manifests the gram-variable trait.",
+            "description": "Both reactions occur among cells of one culture. The proportion showing each reaction can vary.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/CMR.00043-07",
-                "snippet": "Gram-variable",
-                "notes": "Supports the Gram-variable phenotype as the trait endpoint of heterogeneous staining."
+                "reference": "DOI:10.1128/jb.172.3.1609-1620.1990",
+                "snippet": "10 to 30% of the cells were gram negative",
+                "notes": "The authors quantified a negative subset at one stage in the group that included Arthrobacter."
               }
             ],
-            "predicate_id": "METPO:2007400"
-          },
-          {
-            "subject": "thin_peptidoglycan_layer",
-            "predicate": "results in",
-            "object": "gram_negative_staining",
-            "description": "A thin peptidoglycan layer can yield a gram-negative staining result even in monoderm bacteria.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.00732-24",
-                "notes": "certain bacteria can stain Gram-negative despite having a monoderm cell wall structure"
-              }
-            ]
-          },
-          {
-            "subject": "thin_peptidoglycan_layer",
-            "predicate": "decreases",
-            "object": "cv_iodide_complex_retention",
-            "description": "A thin peptidoglycan layer reduces retention of the crystal-violet-iodide complex, the core staining-chemistry determinant.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.00732-24",
-                "notes": "to retain the CV-iodide complex, resulting in the loss of the CV"
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "cv_iodide_complex_retention",
-            "predicate": "regulates",
-            "object": "crystal_violet_retention_loss",
-            "description": "Reduced CV-iodide complex retention drives loss of crystal-violet retention.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/spectrum.00732-24",
-                "notes": "Reduced CV-iodide complex retention underlies the loss of crystal violet during decolorization."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "cell_wall_deficient_forms",
-            "predicate": "produces",
-            "object": "mixed_staining",
-            "description": "Stress-induced cell wall-deficient forms can produce mixed gram reactions within a single culture.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1101/2023.11.16.566987",
-                "notes": "mechanisms that can produce cell-wall alterations or loss that would lead to mixed Gram reactions in a single culture"
-              }
-            ],
-            "predicate_id": "METPO:2007800"
+            "predicate_id": "METPO:2007500"
           }
         ]
       }
@@ -208800,6 +208551,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope gram_variable_wall_thinning=NONMECHANISTIC with scope_notes.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-19T12:38:40Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_MIXED_GRAM_REACTIONS_FROM_WALL_THINNING",
+        "changes": "Define a variable reaction by both outcomes among cells in the same culture. Leave possible explanations with the observations that support them. Connect the variable reaction to a subset of cells in the microscopy study. Separate the evidence about the division site and side wall from an inference about every cell, and distinguish variation across cells from different colors within one cell.",
         "llm_assisted": true
       }
     ]

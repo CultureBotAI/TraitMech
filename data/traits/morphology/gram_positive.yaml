@@ -1,7 +1,7 @@
 identifier: METPO:1000698
 label: gram positive
-definition: A gram stain in which an organism retains crystal violet dye and appears
-  purple under microscopy due to a thick peptidoglycan cell wall.
+definition: A Gram stain reaction in which cells retain the crystal violet–iodine
+  complex and appear purple.
 definition_source: DOI:10.3109/10520299609117151
 trait_category: MORPHOLOGY
 term_kind: CLASS
@@ -18,193 +18,125 @@ synonyms:
 evidence:
 - reference: DOI:10.3109/10520299609117151
   snippet: retention of a crystal violet:iodine complex
-  notes: Supports Gram-positive phenotype as retention of crystal violet-iodine complex.
-- reference: PMID:16950365
-  snippet: Staphylococcus aureus is a gram-positive bacterium
-  notes: 'Organism example: Staphylococcus aureus is described as Gram-positive.'
+  notes: The review relates retention of the dye complex to the Gram-positive reaction.
+- reference: DOI:10.1128/jb.156.2.846-858.1983
+  snippet: Bacillus subtilis and Escherichia coli
+  notes: The authors compared the two bacteria with a modified stain.
+- reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+  snippet: an insoluble complex is formed
+  notes: The review relates the conventional complex to the color of the stained cell.
 canonical_examples:
 - taxon_id: NCBITaxon:1423
   taxon_label: Bacillus subtilis
-  note: Model Gram-positive (thick peptidoglycan, no outer membrane); strain 168 is
-    the workhorse.
-  reference: PMID:9384377
+  reference: DOI:10.1128/jb.156.2.846-858.1983
+  note: In the comparative microscopy study, the cells retained an internal complex
+    of crystal violet and an electron-dense marker. The surface deposit was lost.
 causal_graphs:
-- graph_id: gram_positive_cell_wall_retention
-  title: Gram-positive cell-wall dye retention mechanism
-  description: Evidence-backed causal sketch linking Gram-positive staining to thick
-    peptidoglycan, wall teichoic acids, low decolorizer permeability, and crystal
-    violet-iodine retention.
+- graph_id: gram_positive_dye_retention_in_bacillus_subtilis
+  title: Retention of the primary dye in Gram-positive cells
+  description: Both reaction types can form an insoluble dye complex. Bacillus subtilis
+    retained the internal marker in a comparative microscopy study. Retention of the
+    primary color accounts for the purple appearance of a typical Gram-positive cell.
   scope_status: NONMECHANISTIC
-  scope_notes: Gram-positive is an envelope/staining classification spanning many
-    taxa, not a single protein-mediated mechanism; no token protein is appropriate.
+  scope_notes: The reaction class describes the color of a stained cell. The microscopy
+    comparison distinguishes a retained marker from a surface deposit. It does not
+    locate free crystal violet relative to the cytoplasmic membrane. Color alone cannot
+    establish wall composition or thickness.
   nodes:
   - node_id: gram_positive_trait
     label: gram positive
     node_type: TRAIT
+    description: A Gram stain reaction in which cells retain the crystal violet–iodine
+      complex and appear purple.
     grounding: METPO:1000698
-    description: Gram stain phenotype in which cells retain crystal violet and appear
-      purple.
-  - node_id: thick_peptidoglycan_cell_wall
-    label: thick peptidoglycan cell wall
+  - node_id: primary_crystal_violet
+    label: crystal violet cation
+    node_type: CHEMICAL
+    description: The charged color-bearing component of crystal violet. The dye supplied
+      as a chloride salt has a different anion from the insoluble stain.
+    grounding: CHEBI:77181
+  - node_id: gram_positive_wall
+    label: Gram-positive-bacterium-type cell wall
     node_type: CELLULAR_LOCALIZATION
-    description: Multilayered peptidoglycan wall characteristic of Gram-positive bacteria.
-  - node_id: wall_teichoic_acids
-    label: wall teichoic acids
+    description: A thick peptidoglycan wall of the kind represented by the Bacillus
+      subtilis example.
+    grounding: GO:0009275
+  - node_id: positive_cell_stain_precipitate
+    label: cell-associated dye precipitate
     node_type: CHEMICAL
-    description: Anionic cell-wall glycopolymers attached to Gram-positive peptidoglycan.
-  - node_id: lipoteichoic_acids
-    label: lipoteichoic acids
-    node_type: CHEMICAL
-    description: Membrane-anchored Gram-positive cell-wall glycopolymers.
-    grounding: CHEBI:28640
-  - node_id: crystal_violet_iodine_complex
-    label: crystal violet-iodine complex
-    node_type: CHEMICAL
-    description: Dye complex retained after decolorization.
-  - node_id: alcohol_decolorization
-    label: alcohol decolorization
-    node_type: EXPERIMENTAL_FACTOR
-    description: Gram stain step that removes dye complex from Gram-negative cells.
-  - node_id: iodine_mordant
-    label: iodine mordant
-    node_type: CHEMICAL
-    description: Iodine added during Gram staining that acts as a mordant binding
-      crystal violet.
-  - node_id: cv_iodine_complex_formation
-    label: crystal violet-iodine complex formation
-    node_type: BIOLOGICAL_PROCESS
-    description: Formation of large crystal violet-iodine complexes within the cell
-      during Gram staining.
-  - node_id: peptidoglycan_mesh_low_porosity
-    label: peptidoglycan mesh low porosity
+    description: An insoluble complex containing the primary dye. The microscopy study
+      used a chemically analogous marker.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The dye salt and the dye cation each identify a single chemical
+      species. Neither denotes the precipitate observed in the staining comparison.
+  - node_id: retention_of_primary_cell_stain
+    label: retention of the primary stain
+    node_type: STATE
+    description: The stained cell retains the primary color. In the microscopy comparison,
+      the authors distinguish the marker that persisted in Bacillus subtilis from
+      the deposit lost at the surface.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A retained dye is an observed state of the cell. The chemical
+      identity of the dye and the name of the wall do not express its retention.
+  - node_id: retained_violet_color
+    label: purple
     node_type: QUALITY
-    description: Low physical porosity of the thick peptidoglycan mesh that traps
-      the dye complex.
-  - node_id: d_alanine_esters
-    label: D-alanine esters on teichoic acids
-    node_type: CHEMICAL
-    description: D-alanine ester modifications on teichoic acids that neutralize phosphate
-      negative charge.
-  - node_id: teichoic_acid_negative_charge
-    label: teichoic-acid negative charge
-    node_type: QUALITY
-    description: Anionic phosphate-rich negative charge contributed by teichoic acids.
-  - node_id: d_alanylation_teichoic_acids
-    label: D-alanylation of teichoic acids
-    node_type: BIOLOGICAL_PROCESS
-    description: Modification of wall and lipoteichoic acids with D-alanine esters.
-  - node_id: positively_charged_cell_surface
-    label: positively charged cell surface
-    node_type: QUALITY
-    description: More positively charged Gram-positive cell surface resulting from
-      D-alanylation.
+    description: The purple color visible in a typical Gram-positive cell.
+    grounding: PATO:0000951
   edges:
-  - subject: thick_peptidoglycan_cell_wall
-    predicate: retains
-    object: crystal_violet_iodine_complex
-    description: Thick Gram-positive cell walls retain the dye-iodine complex during
-      decolorization.
-    evidence:
-    - reference: DOI:10.3109/10520299609117151
-      snippet: cell wall ... responsible for retention
-      notes: Supports retention of crystal violet-iodine complex by the Gram-positive
-        cell wall.
-  - subject: wall_teichoic_acids
-    predicate: embedded in
-    object: thick_peptidoglycan_cell_wall
-    description: Wall teichoic acids are major glycopolymers in the Gram-positive
-      wall matrix.
-    evidence:
-    - reference: DOI:10.1038/nrmicro1861
-      snippet: peptidoglycan-attached
-      notes: Supports teichoic acids as peptidoglycan-attached Gram-positive wall
-        polymers.
-    predicate_id: biolink:located_in
-  - subject: lipoteichoic_acids
-    predicate: contributes to
-    object: thick_peptidoglycan_cell_wall
-    description: Lipoteichoic acids are membrane-attached glycopolymers in Gram-positive
-      cell envelopes.
-    evidence:
-    - reference: DOI:10.1038/nrmicro1861
-      snippet: membrane-attached
-      notes: Supports lipoteichoic acids as membrane-attached Gram-positive glycopolymers.
-    predicate_id: RO:0002326
-  - subject: alcohol_decolorization
-    predicate: fails to remove
-    object: crystal_violet_iodine_complex
-    description: Gram-positive cells retain dye complex after decolorization and remain
-      purple.
-    evidence:
-    - reference: DOI:10.3109/10520299609117151
-      snippet: retention of a crystal violet:iodine complex
-      notes: Supports retention during the Gram reaction.
-  - subject: crystal_violet_iodine_complex
-    predicate: confers
-    object: gram_positive_trait
-    description: Retained dye complex produces the observed Gram-positive staining
-      phenotype.
+  - subject: primary_crystal_violet
+    predicate: part of
+    object: positive_cell_stain_precipitate
+    description: The dye cation is a constituent of the insoluble complex.
     evidence:
     - reference: DOI:10.1128/jb.156.2.837-845.1983
-      snippet: crystal violet-iodine complex
-      notes: Supports the dye complex as the chemical basis of staining.
-    predicate_id: METPO:2007700
-  - subject: iodine_mordant
+      snippet: the small chloride anion is replaced by the bulkier iodide
+      notes: The color-bearing cation remains in the precipitate.
+    predicate_id: biolink:part_of
+  - subject: retention_of_primary_cell_stain
+    predicate: depends on
+    object: positive_cell_stain_precipitate
+    description: Both reaction types can form a precipitate. In the positive example
+      the cell retains a stain, as illustrated by the persistence of the microscopy
+      marker.
+    evidence:
+    - reference: DOI:10.1128/jb.156.2.837-845.1983
+      snippet: both gram-positive and gram-negative types
+      notes: The contrast arises after the initial formation of the precipitate.
+    - reference: DOI:10.1128/jb.156.2.846-858.1983
+      snippet: remained within the cell
+      notes: The authors refer to the marker they observed in B. subtilis.
+    predicate_id: RO:0002502
+  - subject: gram_positive_wall
+    predicate: contributes to
+    object: retention_of_primary_cell_stain
+    description: The wall retained the internal marker in the B. subtilis comparison.
+    evidence:
+    - reference: DOI:10.1128/jb.156.2.846-858.1983
+      snippet: the internal complex was retained by the cell wall
+      notes: This observation concerns the analogue used for microscopy.
+    - reference: DOI:10.3109/10520299609117151
+      snippet: a relatively thick cell wall
+      notes: The review identifies wall thickness as a factor in retention.
+    predicate_id: RO:0002326
+  - subject: retention_of_primary_cell_stain
     predicate: causes
-    object: cv_iodine_complex_formation
-    description: Iodine acts as a mordant, interacting with crystal violet to form
-      large complexes.
+    object: retained_violet_color
+    description: Persistence of the primary dye accounts for the purple appearance.
     evidence:
-    - reference: DOI:10.52403/ijrr.20230934
-      notes: When iodine is added, it interacts with CV+ to form large complexes.
+    - reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+      snippet: retained by the Gram-positive bacterial cell wall
+      notes: The review explicitly relates retention to the visible color.
     predicate_id: biolink:causes
-  - subject: cv_iodine_complex_formation
-    predicate: has output
-    object: crystal_violet_iodine_complex
-    description: Formation of the crystal violet-iodine complex retained within the
-      peptidoglycan mesh.
+  - subject: retained_violet_color
+    predicate: defines
+    object: gram_positive_trait
+    description: A purple cell retaining the primary color is scored as Gram-positive.
     evidence:
-    - reference: DOI:10.1038/s42003-026-10072-8
-      notes: The Gram stain relies on retention of crystal violet-iodine complexes
-        within the peptidoglycan mesh.
-    predicate_id: RO:0002234
-  - subject: peptidoglycan_mesh_low_porosity
-    predicate: increases
-    object: crystal_violet_iodine_complex
-    description: Low-porosity thick peptidoglycan walls trap and retain the dye complex.
-    evidence:
-    - reference: DOI:10.1038/s42003-026-10072-8
-      notes: Crystal violet-iodine retention depends on the physical porosity of the
-        peptidoglycan mesh; thick, low-porosity walls can trap the complex.
-    predicate_id: RO:0002213
-  - subject: d_alanine_esters
-    predicate: neutralizes
-    object: teichoic_acid_negative_charge
-    description: D-alanine esters neutralize the phosphate-rich negative charge of
-      teichoic acids.
-    evidence:
-    - reference: DOI:10.1038/s41564-023-01411-0
-      notes: These polymers are commonly modified with D-alanine esters that neutralize
-        phosphate-rich negative charge.
-  - subject: d_alanylation_teichoic_acids
-    predicate: increases
-    object: positively_charged_cell_surface
-    description: D-alanylation of both teichoic acid types leads to a more positively
-      charged cell surface.
-    evidence:
-    - reference: DOI:10.1093/femsre/fuaa064
-      notes: D-alanylation of both teichoic acid types leads to a more positively
-        charged cell surface.
-    predicate_id: RO:0002213
-  - subject: wall_teichoic_acids
-    predicate: influences
-    object: positively_charged_cell_surface
-    description: Wall teichoic acids and their anionic/cationic balance affect cell-surface
-      charge.
-    evidence:
-    - reference: DOI:10.1146/annurev-micro-092412-155620
-      notes: WTAs anionic/cationic balance affects cell-surface charge and antimicrobial
-        interactions.
+    - reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+      snippet: Gram-positive bacteria appear almost purple
+      notes: This is the visible result for the conventional stain.
+    predicate_id: METPO:2007500
 curation_history:
 - timestamp: '2026-05-05T01:35:46.902486+00:00'
   curator: seed_from_metpo
@@ -273,4 +205,13 @@ curation_history:
     tranche of 2026-08-24/25, which shipped without a per-record event. In this record
     the tranche: set graph scope gram_positive_cell_wall_retention=NONMECHANISTIC
     with scope_notes.'
+  llm_assisted: true
+- timestamp: '2026-12-19T12:38:38Z'
+  curator: codex
+  action: DISTINGUISH_RETAINED_DYE_FROM_INITIAL_PRECIPITATION
+  changes: Define a positive reaction by retention of the violet color. Preserve the
+    comparison between the visible reaction and the microscopy marker. Separate the
+    formation of a dye precipitate from retention of the primary color. Attribute
+    the internal and surface deposits to the labeled microscopy comparison. Keep the
+    location of free dye outside the scope of that observation.
   llm_assisted: true
