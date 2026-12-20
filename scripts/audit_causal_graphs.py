@@ -12,7 +12,7 @@ structural defects the schema cannot catch:
                           disconnected node).                       [ERROR]
   NO_TRAIT_NODE           a graph with no ``node_type: TRAIT`` node, so there
                           is nothing to anchor reachability to.     [ERROR]
-  FRAGMENTED_GRAPH        a MECHANISTIC graph that splits into several disconnected
+  FRAGMENTED_GRAPH        a graph subject to connectivity checks with disconnected
                           components. Catches what UNREACHABLE_FROM_TRAIT cannot:
                           a split where each side happens to contain a node typed
                           TRAIT, so every node reaches *a* trait but not the one
@@ -66,11 +66,8 @@ structural defects the schema cannot catch:
                           check asks whether one id means one thing, and a
                           curator answering "no, two" resolves it by splitting.
                                                                          [WARN]
-  UNREACHABLE_FROM_TRAIT  a node in a MECHANISTIC graph that IS referenced by
-                          some edge, but sits in
-                          an island with no undirected path back to any TRAIT
-                          node. The graph is several disjoint fragments rather
-                          than one mechanism.                        [WARN]
+  UNREACHABLE_FROM_TRAIT  an edge-referenced node in a graph subject to connectivity
+                          checks, with no undirected path to any TRAIT node. [WARN]
 
 Why UNREACHABLE_FROM_TRAIT is needed: ORPHAN_NODE catches a node with *zero*
 edges, but says nothing about a well-connected cluster that never reaches the
@@ -84,17 +81,19 @@ Reachability is deliberately **undirected**. Curated predicates mix directions
 directed walk would flag correctly-modelled graphs. The question here is
 "is this one graph or several?", not "does causality flow one way?".
 
-Connectivity is enforced only for ``scope_status: MECHANISTIC`` graphs. A
-``NONMECHANISTIC`` graph explicitly collects several context or classification
-branches that need not form one causal mechanism; treating its declared scope
-as a connectivity defect contradicts the distinction. Dangling edges, orphan
-nodes, missing trait anchors, duplicate groundings, and typing checks still run
-for both scopes.
+The audit checks connectivity for graphs marked ``MECHANISTIC`` and for
+legacy graphs that omit ``scope_status``. The connectivity report includes
+these graphs when at least one declared node participates in an edge.
+Count explicit mechanistic graphs from ``scope_status`` when reporting
+mechanism coverage.
 
-Because a large fraction of the corpus currently has at least one unreachable
-node, a blocking check would be un-landable as-is. Use ``--write-baseline`` to
-freeze the known set and ratchet: pre-existing fragmentation stays a warning,
-while any *new* unreachable node fails the build.
+Graphs marked ``NONMECHANISTIC`` can contain independent measurement or
+classification branches. They skip the two connectivity checks and the
+connectivity report. The audit still checks dangling edges, orphan nodes,
+trait anchors, duplicate groundings and node types across all scopes.
+
+Use ``--write-baseline`` to record known findings. In the default mode,
+new findings fail the build while existing baseline entries remain visible.
 
 Writes ``reports/causal_graph_audit.tsv``. Exit code is governed by
 ``--fail-on``:
