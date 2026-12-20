@@ -9,6 +9,10 @@ evidence. Protein-source taxa are independent of ``canonical_examples``: the
 former says where a mechanism was established, while the latter names an
 organism that exemplifies the trait.
 
+Reviewed PHYSICAL_MECHANISM graphs have a distinct success status. They
+require a cited physical driver and complete edge evidence. Contradictions
+are errors, including on protected records.
+
 Output: ``reports/graph_protein_taxon_coverage.tsv``, one row per graph. The
 default is report-only so the existing backlog can be curated incrementally.
 Use ``--fail-on errors`` to enforce malformed or contradictory examples during
@@ -34,6 +38,7 @@ from typing import Any, Iterable
 
 import yaml
 
+from traitmech.validation.physical_mechanism import PHYSICAL_SCOPE, physical_graph_errors
 from traitmech.validation.protein_example import structure_declaration_errors
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +51,7 @@ PROTECTED_PATH_RE = re.compile(r"`(data/traits/[^`]+\.yaml)`")
 SEMANTIC_PROTEIN_PREFIXES = {"ComplexPortal", "GO", "InterPro", "NCBIfam"}
 ERROR_CODES = {
     "TRAIT_RECORD_LOAD_ERROR",
+    "INVALID_PHYSICAL_MECHANISM",
     "GENERIC_UNIPROT_GROUNDING",
     "PROTEIN_EXAMPLE_ON_NONPROTEIN_NODE",
     "PROTEIN_EXAMPLE_MISSING_UNIPROT_ID",
@@ -294,7 +300,10 @@ def graph_row(
     elif scope == "NONMECHANISTIC" and not graph.get("scope_notes"):
         _issue(issues, "NONMECHANISTIC_SCOPE_MISSING_NOTES")
 
-    if scope != "NONMECHANISTIC":
+    for reason in physical_graph_errors(record, graph):
+        _issue(issues, "INVALID_PHYSICAL_MECHANISM", reason)
+
+    if scope not in {"NONMECHANISTIC", PHYSICAL_SCOPE}:
         if not protein_nodes:
             _issue(issues, "NO_PROTEIN_NODE")
         if not cited_canonical:
@@ -310,6 +319,8 @@ def graph_row(
         row_status = "PROTECTED" if protected else "GAP"
     elif scope == "NONMECHANISTIC":
         row_status = "NONMECHANISTIC"
+    elif scope == PHYSICAL_SCOPE:
+        row_status = PHYSICAL_SCOPE
     else:
         row_status = "PASS"
 
@@ -390,7 +401,7 @@ def main() -> int:
     write_report(rows, args.out)
     statuses = Counter(row["status"] for row in rows)
     print(f"causal graphs: {len(rows)}")
-    for status in ("PASS", "NONMECHANISTIC", "GAP", "PROTECTED", "ERROR"):
+    for status in ("PASS", PHYSICAL_SCOPE, "NONMECHANISTIC", "GAP", "PROTECTED", "ERROR"):
         print(f"  {status.lower():16s} {statuses[status]}")
     print(f"wrote {args.out}")
 

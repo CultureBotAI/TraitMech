@@ -322,8 +322,9 @@ classes:
         range: string
       scope_status:
         description: >-
-          Curator disposition for whether this graph represents a biological
-          mechanism. NONMECHANISTIC is reserved for an explicitly reviewed
+          Curator disposition for the mechanism or context represented.
+          PHYSICAL_MECHANISM requires scope_notes and a physical_driver
+          supported by direct observations. NONMECHANISTIC is reserved for a reviewed
           measurement, classification, or upper-ontology context and must be
           explained in scope_notes. Omission is treated as REVIEW_NEEDED and is
           a blocking coverage-audit gap; the slot remains schema-optional only
@@ -331,6 +332,14 @@ classes:
         range: CausalGraphScopeEnum
       scope_notes:
         description: Evidence-based rationale for the graph scope disposition.
+        range: string
+      physical_driver:
+        description: >-
+          Local node_id of the physical process, state or quality driving
+          the trait. Required only for PHYSICAL_MECHANISM and forbidden for
+          other scopes. The driver description explains the physical effect.
+          A path of biolink:causes edges must connect the driver to the
+          record's trait. Its first edge must cite a study of a canonical taxon.
         range: string
       nodes:
         description: Nodes participating in the causal graph.
@@ -644,7 +653,13 @@ enums:
     description: Curator disposition for a graph's mechanistic scope.
     permissible_values:
       MECHANISTIC:
-        description: The graph represents a source-backed biological mechanism.
+        description: A biological mechanism with protein and taxon evidence.
+      PHYSICAL_MECHANISM:
+        description: >-
+          A reviewed physical interaction directly accounts for the trait
+          within the stated scope. Every edge requires primary literature,
+          a verbatim excerpt and an explanation. A missing protein example
+          in a molecular mechanism does not qualify.
       NONMECHANISTIC:
         description: >-
           The record is a measurement, classification, hazard, or upper-level

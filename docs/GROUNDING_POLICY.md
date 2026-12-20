@@ -191,13 +191,42 @@ release-pinned and treated as commentary, not as the anchor.
 3. **Label-only decisions are explicit.** A protein node retained without an
    exact semantic term uses `grounding_status: REVIEWED_LABEL_ONLY` plus a
    reason in `grounding_notes`.
-4. **Graph scope is explicit.** `scope_status` distinguishes mechanistic
-   graphs from reviewed nonmechanistic measurement/classification contexts.
+4. **Graph scope is explicit.** `scope_status` distinguishes biological
+   mechanisms, reviewed physical mechanisms and nonmechanistic contexts.
    The protected legacy gap keeps the schema slot optional, but the completed-
    corpus coverage recipe fails on every unprotected omission or review gap.
 5. **UniProt metadata is resolvable.** `just audit-uniprot` verifies primary
    accession, entry type, protein/taxon identity, entry version, sequence
    version, declared reference-proteome membership, and inactive/merged state.
+
+### Reviewed physical mechanisms
+
+Use `PHYSICAL_MECHANISM` only when direct physical observations explain
+the trait in the cited organism. For example, a study might track passive
+motion and measure the force responsible for it. A shared location, a
+correlation, a proposed force or a missing protein accession is insufficient.
+Use `MECHANISTIC` for molecular machinery, including mixed mechanisms that
+depend on a protein. Keep measurements and classifications in their
+reviewed `NONMECHANISTIC` scope.
+
+- In `scope_notes`, explain the physical cause, what the study observed,
+  what it inferred and where the explanation stops. Set `physical_driver`
+  to the local ID of a described `STATE`, `QUALITY` or `BIOLOGICAL_PROCESS`
+  node. Omit the field for all other scopes.
+- Show how every node leads to the record's grounded `TRAIT` node. Describe
+  physical states and interactions without introducing protein or genetic
+  machinery. Preserve the normal graph connectivity and grounding checks.
+- Cite primary literature on each edge. Each evidence item needs a DOI or
+  PMID, a verified verbatim snippet and notes connecting it to the claim.
+  Connect the driver to the trait with a path of `causes` edges grounded
+  to `biolink:causes`. An association or measurement cannot complete this
+  path. Its first edge must cite the same publication as a canonical taxon.
+  Use the same identifier form for both. The validator
+  normalizes DOI and PubMed URLs but does not infer DOI–PMID equivalence.
+- Review the originals for causal support. The writer, strict validator and
+  coverage audit check structure and citation links. They cannot establish
+  whether an excerpt demonstrates the physical effect. Count accepted
+  physical mechanisms separately from graphs with protein coverage.
 
 ### Experimental structures for unreviewed examples
 

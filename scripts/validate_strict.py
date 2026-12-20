@@ -35,6 +35,8 @@ from linkml.validator import Validator
 from linkml.validator.plugins import JsonschemaValidationPlugin
 from linkml.validator.report import Severity
 
+from traitmech.validation.write_validated import physical_validation_errors
+
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = _REPO_ROOT / "src" / "traitmech" / "schema" / "traitmech.yaml"
 DEFAULT_ROOTS = [_REPO_ROOT / "data" / "traits"]
@@ -132,6 +134,15 @@ def validate_one(path: Path) -> list[dict]:
             "path": result.instance_index or "",
             "message": result.message[:300],
         })
+    if not rows:
+        for error in physical_validation_errors(instance):
+            rows.append({
+                "file": str(path),
+                "category": error.type,
+                "detail": "",
+                "path": "",
+                "message": error.message[:300],
+            })
     return rows
 
 

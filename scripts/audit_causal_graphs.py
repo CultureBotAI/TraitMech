@@ -81,8 +81,8 @@ Reachability is deliberately **undirected**. Curated predicates mix directions
 directed walk would flag correctly-modelled graphs. The question here is
 "is this one graph or several?", not "does causality flow one way?".
 
-The audit checks connectivity for graphs marked ``MECHANISTIC`` and for
-legacy graphs that omit ``scope_status``. The connectivity report includes
+The audit checks connectivity for biological and physical mechanisms,
+review gaps and graphs without a scope. The connectivity report includes
 these graphs when at least one declared node participates in an edge.
 Count explicit mechanistic graphs from ``scope_status`` when reporting
 mechanism coverage.
