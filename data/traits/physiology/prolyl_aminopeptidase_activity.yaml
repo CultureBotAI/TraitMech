@@ -152,12 +152,21 @@ curation_history:
     (NCBITaxon:485) protein_examples UniProtKB:P42786 (Pip) backed by DOI:10.1111/j.1365-2958.1993.tb01249.x;
     resolved prolyl-aminopeptidase-activity-protein-example-gap.
   llm_assisted: true
+- timestamp: '2026-12-20T13:33:40Z'
+  curator: codex
+  action: CURATE_PROLYL_AMINOPEPTIDASE_SUBSTRATE
+  changes: Add the reviewed Lactobacillus helveticus PepI example with primary evidence.
+    Distinguish peptide position from the length preferences of individual enzymes.
+    Add evidence for proline release and retain the existing graph identifier, enzyme
+    example and trait scope.
+  llm_assisted: true
 causal_graphs:
 - graph_id: prolyl_aminopeptidase_pip_sketch
-  title: Prolyl aminopeptidase (Pip) hydrolytic release of N-terminal L-proline
-  description: Evidence-backed physiological mechanism sketch linking prolyl aminopeptidase
-    catalytic activity and N-terminal L-proline release from peptides to the prolyl
-    aminopeptidase activity phenotype.
+  title: Release of N-terminal proline from peptides
+  description: A prolyl aminopeptidase cleaves the bond after the first residue of
+    a peptide that begins with proline. Two protein families illustrate this activity.
+    Among the peptides tested, Lactobacillus helveticus PepI cleaved only dipeptides
+    and tripeptides. Other prolyl aminopeptidases also cleaved longer peptides.
   scope_status: MECHANISTIC
   scope_notes: Mechanistic graph backed by EC 3.4.11.5 and DOI:10.1111/j.1365-2958.1993.tb01249.x;
     exemplified on prolyl_aminopeptidase_pip with Neisseria gonorrhoeae (NCBITaxon:485)
@@ -209,6 +218,41 @@ causal_graphs:
           active proline from peptides.
         notes: Albertson and Koomey cloned and characterized Neisseria gonorrhoeae
           pip encoding proline iminopeptidase (UniProtKB:P42786).
+  - node_id: prolyl_aminopeptidase_pepi
+    node_type: GENE_OR_PROTEIN
+    label: proline-specific peptidase
+    grounding: InterPro:IPR005945
+    gene_symbols:
+    - pip
+    - pepI
+    description: Members of the proline-specific peptidase family with demonstrated
+      prolyl aminopeptidase activity, illustrated by PepI. The family also includes
+      an amidase with a different activity.
+    protein_examples:
+    - uniprot_id: UniProtKB:P52278
+      protein_label: Proline iminopeptidase
+      gene_symbol: pip
+      taxon_id: NCBITaxon:1587
+      taxon_label: Lactobacillus helveticus
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-19'
+      entry_version: 112
+      sequence_version: 1
+      role: The purified PepI enzyme from Lactobacillus helveticus cleaved proline
+        from the beginning of dipeptides and tripeptides in the tested panel.
+      evidence:
+      - reference: DOI:10.1099/13500872-142-12-3459
+        snippet: Purified PepI hydrolysed only di and tripeptides with proline in
+          the first position.
+        notes: The authors assayed the purified enzyme. UniProt P52278 links the paper,
+          accession Z56283 and the synonym pepI for pip. The result applies to that
+          preparation.
+  - node_id: prolyl_aminopeptidase_substrate
+    node_type: CHEMICAL
+    label: peptide
+    grounding: CHEBI:16670
+    description: For the reaction shown here the first residue of the peptide is L-proline.
+      The chemical identifier denotes the broader peptide class.
   edges:
   - subject: prolyl_aminopeptidase_catalytic_activity
     predicate: confers
@@ -236,6 +280,12 @@ causal_graphs:
       snippet: <b>Reaction:</b> Release of N-terminal proline from a peptide
       notes: IUBMB EC 3.4.11.5 defines the prolyl aminopeptidase reaction as the release
         of N-terminal proline from a peptide.
+    - reference: DOI:10.1128/AEM.69.1.227-232.2003
+      snippet: The PAP of D. hansenii releases proline from the N-terminal position
+        of peptides
+      notes: The authors identify the released amino acid in their discussion. They
+        also compared dipeptides with the same residues in opposite orders. The archived
+        passage is an indexed extract of the article.
   - subject: prolyl_aminopeptidase_pip
     predicate: enables
     predicate_id: RO:0002327
@@ -249,3 +299,31 @@ causal_graphs:
         active proline from peptides.
       notes: Albertson and Koomey showed that Neisseria gonorrhoeae Pip hydrolyzes
         peptides to release biologically active proline.
+  - subject: prolyl_aminopeptidase_pepi
+    predicate: enables
+    predicate_id: RO:0002327
+    object: prolyl_aminopeptidase_catalytic_activity
+    description: PepI catalyzes cleavage of the peptide bond following an N-terminal
+      proline.
+    evidence:
+    - reference: DOI:10.1099/13500872-142-12-3459
+      snippet: Purified PepI hydrolysed only di and tripeptides
+      notes: Hydrolysis by the purified protein directly supports catalysis. This
+        activity cannot be inferred for every member of the family.
+  - subject: prolyl_aminopeptidase_catalytic_activity
+    predicate: has input
+    predicate_id: RO:0002233
+    object: prolyl_aminopeptidase_substrate
+    description: The enzyme acts on a peptide with proline at its free amino terminus.
+      Individual enzymes differ in the peptide lengths they accept.
+    evidence:
+    - reference: DOI:10.1099/00221287-140-3-537
+      snippet: di- or tripeptides with proline at the NH2-terminal position
+      notes: The Lactobacillus delbrueckii subsp. bulgaricus enzyme was selective
+        for short peptides beginning with proline.
+    - reference: PMID:10795576
+      snippet: It hydrolyzed 2 fragments of hormone oligopeptides with an N-terminal
+        proline
+      notes: The Propionibacterium freudenreichii enzyme also acted on longer fragments.
+        The comparison supports the position of proline without imposing a universal
+        length limit.
