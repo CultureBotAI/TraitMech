@@ -21639,8 +21639,23 @@
     "evidence": [
       {
         "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "life at high salt concentrations",
-        "notes": "Supports salinity and salt concentration as a growth-relevant microbial trait axis."
+        "snippet": "different strategies exist to provide osmotic balance",
+        "notes": "Different groups of microorganisms can maintain osmotic balance in saline habitats in different ways."
+      },
+      {
+        "reference": "DOI:10.1186/1746-1448-4-2",
+        "snippet": "Halophiles and non-halophilic relatives",
+        "notes": "Even related populations can differ in how much salt they need and how much they can tolerate."
+      },
+      {
+        "reference": "DOI:10.1111/j.1462-2920.2010.02336.x",
+        "snippet": "Halomonas elongata DSM 2581(T) thrives at high salinity",
+        "notes": "The study describes growth at high salinity in the named type strain."
+      },
+      {
+        "reference": "DOI:10.3390/bioengineering10060643",
+        "snippet": "Halomonas elongata 1H9T is a moderately halophilic bacterium",
+        "notes": "The paper identifies 1H9T as DSM 2581. It also calls the strain halotolerant in the introduction. The descriptor alone cannot establish its minimum salt requirement."
       }
     ],
     "canonical_examples": [
@@ -21659,280 +21674,174 @@
     ],
     "causal_graphs": [
       {
-        "graph_id": "halophily_preference_osmoadaptation",
-        "title": "Salinity preference and osmoadaptation mechanism",
+        "graph_id": "salt_requirement_tolerance_and_osmotic_balance",
+        "title": "How salt requirement differs from salt tolerance",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is an upper preference, broad tolerance, or central-range classification spanning multiple unrelated adaptations; contextual protein nodes are retained without assigning a misleading token UniProt example.",
-        "description": "Evidence-backed causal sketch linking environmental salinity, osmotic stress, water flux, ion homeostasis, and compatible-solute accumulation to halophily preference.",
+        "scope_notes": "The population and the medium matter. A high salinity that permits growth gives neither the lowest nor the most favorable salinity. The cited work on Halomonas elongata 1H9T (DSM 2581) uses both halophilic and halotolerant. The strain illustrates growth at high salinity. No lower limit is inferred from either label.",
+        "description": "Some microorganisms require high salinity for growth. Others can grow at high salinity and also grow well without added salt. The salt concentration at which growth peaks answers a separate question.",
         "nodes": [
           {
             "node_id": "halophily_preference_trait",
             "label": "halophily preference",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000629",
-            "description": "Growth requirement or tolerance with respect to environmental salt concentration."
+            "description": "A phenotype that is relating to an organism's salt concentration requirements or tolerance for growth.",
+            "grounding": "METPO:1000629"
           },
           {
-            "node_id": "environmental_salinity",
-            "label": "environmental salinity",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Salt concentration of the growth environment."
+            "node_id": "external_salinity",
+            "label": "salinity",
+            "node_type": "QUALITY",
+            "description": "Salt concentration in the environment of a microbial population.",
+            "grounding": "PATO:0085001"
           },
           {
-            "node_id": "osmotic_stress",
-            "label": "osmotic stress",
+            "node_id": "response_to_osmotic_stress",
+            "label": "response to osmotic stress",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Cellular stress caused by a mismatch between external and cytoplasmic osmotic potential.",
+            "description": "The change in a cell or population in response to an osmotic challenge.",
             "grounding": "GO:0006970"
           },
           {
-            "node_id": "water_flux",
-            "label": "water flux across cytoplasmic membrane",
+            "node_id": "growth_across_salinities",
+            "label": "cell population proliferation",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Osmotically driven water movement across the membrane."
+            "description": "An increase in population size as cells multiply.",
+            "grounding": "GO:0008283"
           },
           {
-            "node_id": "potassium_ion",
-            "label": "potassium ion",
-            "node_type": "CHEMICAL",
-            "grounding": "CHEBI:29103",
-            "description": "Inorganic ion rapidly accumulated during some osmotic upshifts."
+            "node_id": "high_salt_requirement",
+            "label": "halophilic",
+            "node_type": "TRAIT",
+            "description": "The requirement for high salinity illustrated by Halobacterium and many of its relatives.",
+            "grounding": "METPO:1000620"
           },
           {
-            "node_id": "compatible_solutes",
-            "label": "compatible solutes",
-            "node_type": "CHEMICAL",
-            "description": "Organic osmolytes accumulated by synthesis or uptake under salt stress.",
-            "grounding": "CHEBI:25728"
+            "node_id": "growth_with_or_without_high_salinity",
+            "label": "halotolerant",
+            "node_type": "TRAIT",
+            "description": "Ability to tolerate high salinity without requiring it for growth, illustrated by fungi of saline habitats.",
+            "grounding": "METPO:1000622"
           },
           {
-            "node_id": "compatible_solute_transport",
-            "label": "compatible-solute transport",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Uptake systems importing osmoprotectants from the environment."
-          },
-          {
-            "node_id": "na_h_antiporter",
-            "label": "Na+/H+ antiporter",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label in a broad environmental classification; no single exact family term denotes this aggregate use.",
-            "description": "Secondary transporter that expels cytoplasmic sodium ions using the proton electrochemical gradient."
-          },
-          {
-            "node_id": "proton_electrochemical_gradient",
-            "label": "proton electrochemical gradient",
-            "node_type": "CHEMICAL",
-            "description": "Transmembrane proton motive force used as a driving force for ion transport."
-          },
-          {
-            "node_id": "sodium_ion",
-            "label": "sodium ion",
-            "node_type": "CHEMICAL",
-            "description": "Cytoplasmic sodium ion that must be excluded to relieve toxicity under high salinity.",
-            "grounding": "CHEBI:29101"
-          },
-          {
-            "node_id": "acidified_proteome",
-            "label": "acidified proteome",
-            "node_type": "QUALITY",
-            "description": "Proteome enriched in surface acidic residues, characteristic of salt-in halophiles."
-          },
-          {
-            "node_id": "protein_solubility",
-            "label": "protein solubility in hypersaline conditions",
-            "node_type": "QUALITY",
-            "description": "Maintenance of protein solubility via hydrated cation networks coordinated by acidic surface residues."
-          },
-          {
-            "node_id": "mechanosensitive_channels",
-            "label": "mechanosensitive channels",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label in a broad environmental classification; no single exact family term denotes this aggregate use.",
-            "description": "Membrane channels acting as safety valves that open during osmotic downshock."
-          },
-          {
-            "node_id": "solute_efflux",
-            "label": "rapid solute efflux",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Rapid release of ions and organic solutes during sudden downward osmotic shock."
+            "node_id": "quantitative_salt_phenotype",
+            "label": "salinity phenotype with numerical limits",
+            "node_type": "TRAIT",
+            "description": "A quantity describing the growth response to salinity, such as a salt concentration at peak growth.",
+            "grounding": "METPO:1000532"
           }
         ],
         "edges": [
           {
-            "subject": "environmental_salinity",
-            "predicate": "regulates",
-            "object": "halophily_preference_trait",
-            "description": "Salt concentration determines whether growth requires, tolerates, or avoids salinity.",
+            "subject": "external_salinity",
+            "predicate": "associated with",
+            "object": "response_to_osmotic_stress",
+            "description": "The low water activity of hypersaline environments presents an osmotic challenge.",
             "evidence": [
               {
                 "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "life at high salt concentrations",
-                "notes": "Review frames halophily as microbial life under high salt concentration."
+                "snippet": "low water activity of their environment",
+                "notes": "The authors identify the challenge shared by microorganisms in these environments."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "environmental_salinity",
-            "predicate": "causes",
-            "object": "osmotic_stress",
-            "description": "Salinity changes impose osmotic stress on cells.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1111/j.1574-6976.2002.tb00598.x",
-                "snippet": "overcome salt stress",
-                "notes": "Review describes bacterial mechanisms for salt-stress responses."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "osmotic_stress",
-            "predicate": "regulates",
-            "object": "water_flux",
-            "description": "Osmotic imbalance drives water movement across the cytoplasmic membrane.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/AEM.01934-12",
-                "snippet": "balance the osmotic gradient across their cytoplasmic membrane",
-                "notes": "Supports osmotic-gradient balancing as central to microbial osmotic stress."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "potassium_ion",
+            "subject": "response_to_osmotic_stress",
             "predicate": "contributes to",
-            "object": "osmotic_stress",
-            "description": "Potassium accumulation is an early response to osmotic upshift in many bacteria.",
+            "object": "growth_across_salinities",
+            "description": "In H. elongata DSM 2581, accumulation of an organic solute helps cells grow at high salinity.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/AEM.01934-12",
-                "snippet": "initially importing substantial amounts of potassium ions",
-                "notes": "Supports K+ uptake as an emergency osmotic-stress response."
+                "reference": "DOI:10.1111/j.1462-2920.2010.02336.x",
+                "snippet": "thrives at high salinity by synthesizing and accumulating the compatible solute ectoine",
+                "notes": "This contribution is specific to the example."
               }
             ],
             "predicate_id": "RO:0002326"
           },
           {
-            "subject": "compatible_solute_transport",
-            "predicate": "imports",
-            "object": "compatible_solutes",
-            "description": "Transport systems import compatible solutes that relieve osmotic stress.",
+            "subject": "external_salinity",
+            "predicate": "associated with",
+            "object": "growth_across_salinities",
+            "description": "Salt concentration can limit population growth as well as affect structural stability.",
             "evidence": [
               {
-                "reference": "DOI:10.1016/j.csbj.2021.01.030",
-                "snippet": "biosynthesis and/or uptake of compatible solutes",
-                "notes": "Review supports uptake and biosynthesis of compatible solutes in bacterial high-salinity responses."
+                "reference": "DOI:10.1186/1746-1448-4-2",
+                "snippet": "salt for growth and structural stability",
+                "notes": "The comparison concerns the salt requirement of this group."
               }
             ],
-            "predicate_id": "METPO:2007805"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "compatible_solutes",
-            "predicate": "mitigates",
-            "object": "osmotic_stress",
-            "description": "Compatible solutes maintain turgor and protect macromolecular function under salt stress.",
+            "subject": "growth_across_salinities",
+            "predicate": "associated with",
+            "object": "high_salt_requirement",
+            "description": "Halobacterium and most of its relatives illustrate the group of microorganisms that need high salt concentrations to grow.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/1746-1448-1-5",
-                "snippet": "balance external osmotic pressure",
-                "notes": "Review supports compatible solutes as osmolytes for osmotic balance."
+                "reference": "DOI:10.1186/1746-1448-4-2",
+                "snippet": "Halobacterium and most of its relatives require over 100-150 g/l salt",
+                "notes": "The authors restrict this statement to Halobacterium and most of its relatives."
               }
             ],
-            "predicate_id": "METPO:2007407"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "osmotic_stress",
-            "predicate": "induces",
-            "object": "na_h_antiporter",
-            "description": "Osmotic stress drives sodium exclusion via Na+/H+ antiporters.",
+            "subject": "high_salt_requirement",
+            "predicate": "is a",
+            "object": "halophily_preference_trait",
+            "description": "A high salt requirement is one form of salt preference.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms12081738",
-                "notes": "Sodium ions are expelled from the cytoplasm, usually with the help of Na+/H+ antiporters (review, broad across haloarchaea)."
-              }
-            ]
-          },
-          {
-            "subject": "proton_electrochemical_gradient",
-            "predicate": "regulates",
-            "object": "na_h_antiporter",
-            "description": "The proton electrochemical gradient drives Na+/H+ antiporter activity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/microorganisms12081738",
-                "notes": "Na+/H+ antiporter uses the electrochemical proton gradient as a driving force."
+                "reference": "DOI:10.3390/bioengineering10060643",
+                "snippet": "halophiles require NaCl to grow",
+                "notes": "The introduction distinguishes salt requirement from tolerance. The class relationship follows METPO."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "na_h_antiporter",
-            "predicate": "exports",
-            "object": "sodium_ion",
-            "description": "Na+/H+ antiporter expels cytoplasmic sodium to relieve salt stress.",
+            "subject": "growth_with_or_without_high_salinity",
+            "predicate": "is a",
+            "object": "halophily_preference_trait",
+            "description": "Some fungi from saline habitats tolerate high salinity yet grow best without salt.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms12081738",
-                "notes": "Sodium is excluded from the cytoplasm with the help of an Na+/H+ antiporter."
+                "reference": "DOI:10.3390/genes10050381",
+                "snippet": "have optimum growth in the absence of salt. Nevertheless, they are halotolerant",
+                "notes": "The opening paragraph contrasts the habitat and growth preference of these fungi."
               }
             ],
-            "predicate_id": "METPO:2007804"
+            "predicate_id": "rdfs:subClassOf"
           },
           {
-            "subject": "environmental_salinity",
-            "predicate": "regulates",
-            "object": "acidified_proteome",
-            "description": "High salinity favors a proteome with increased surface acidic residues.",
+            "subject": "growth_across_salinities",
+            "predicate": "associated with",
+            "object": "growth_with_or_without_high_salinity",
+            "description": "The fungi in the comparison can grow without salt.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms12081738",
-                "notes": "Microorganisms employing the salt-in strategy exhibit an acidified proteome essential for protein solubility under hypersaline conditions."
+                "reference": "DOI:10.3390/genes10050381",
+                "snippet": "Most of these fungi do not require salt for growth",
+                "notes": "This observation distinguishes tolerance from a salt requirement."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "acidified_proteome",
-            "predicate": "promotes",
-            "object": "protein_solubility",
-            "description": "Surface acidic residues coordinate hydrated cations and keep proteins soluble in hypersaline cytoplasm.",
+            "subject": "quantitative_salt_phenotype",
+            "predicate": "associated with",
+            "object": "halophily_preference_trait",
+            "description": "One review groups extremely halophilic archaea by the sodium ion concentration at which they grow best.",
             "evidence": [
               {
-                "reference": "DOI:10.3390/microorganisms12081738",
-                "notes": "The high number of negative surface charges coordinates a network of hydrated cations and keeps the protein in solution."
+                "reference": "DOI:10.1007/s00792-010-0347-y",
+                "snippet": "grow optimally at Na(+) concentrations of 1.7 M",
+                "notes": "The stated cutoff concerns an optimum for this group. It does not identify a minimum."
               }
             ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "osmotic_stress",
-            "predicate": "regulates",
-            "object": "mechanosensitive_channels",
-            "description": "Osmotic downshock activates mechanosensitive channels that act as safety valves.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/microorganisms12081738",
-                "notes": "Msc channels serve as safety valves, allowing rapid release of ions and organic solutes during sudden downward osmotic shocks (broad across halophiles)."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "mechanosensitive_channels",
-            "predicate": "enables",
-            "object": "solute_efflux",
-            "description": "Mechanosensitive channels mediate rapid efflux of ions and organic solutes during osmotic downshock.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/microorganisms12081738",
-                "notes": "Mechanosensitive channels allow the rapid release of ions and organic solutes in case of sudden downward osmotic shocks."
-              }
-            ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -22090,6 +21999,13 @@
         "curator": "codex",
         "action": "REFINE_CANONICAL_ARCHETYPES_1629",
         "changes": "Addressed independent PR 1628 review and issue 1629 by retaining the verified Li 2021 DOI and BW25113/LB strain-medium context as a non-halophilic branch comparator, without repeating the child's 24-hour numerical growth comparison. The quantitative comparison and exact snippet remain on non_halophilic. No sodium-free or universal species-wide growth claim is introduced. Other examples, identity, definition, hierarchy, graph, evidence and prior history are unchanged.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-20T15:50:12Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_SALT_REQUIREMENT_FROM_TOLERANCE",
+        "changes": "Retain the two published comparisons. Separate the requirement for high salinity, the capacity to tolerate it and the concentration at which growth peaks. Restrict the explanation involving organic solutes to the example for which it is documented.",
         "llm_assisted": true
       }
     ]
@@ -34023,7 +33939,22 @@
       {
         "reference": "DOI:10.1038/nrmicro2549",
         "snippet": "external pH values that are outside the cytoplasmic pH range",
-        "notes": "Supports environmental pH as a growth-relevant condition requiring pH homeostasis."
+        "notes": "The review distinguishes the pH of the environment from the internal conditions bacteria maintain."
+      },
+      {
+        "reference": "DOI:10.1007/s007920050044",
+        "snippet": "intracellular pH at around 4.6",
+        "notes": "The authors report a relatively stable value over an external pH interval. They do not report the internal value at the exact external optimum."
+      },
+      {
+        "reference": "DOI:10.1099/ijsem.0.002543",
+        "snippet": "Strain EGI 80668T grew at pH 8.0-10.0",
+        "notes": "The original description of Bacillus tamaricis gives an external pH interval for this strain, now assigned to Evansella."
+      },
+      {
+        "reference": "DOI:10.1099/ijsem.0.002543",
+        "snippet": "alkaliphilic bacterium",
+        "notes": "This is the authors' description of the isolate. The narrower ontology class requires an optimum above pH 9."
       }
     ],
     "canonical_examples": [
@@ -34037,257 +33968,176 @@
         "taxon_id": "NCBITaxon:2069301",
         "taxon_label": "Evansella tamaricis",
         "reference": "DOI:10.1099/ijsem.0.002543",
-        "note": "Evansella tamaricis EGI 80668T, published as Bacillus tamaricis, grew at pH 8-10 with optimum pH 9 and exemplifies an alkaliphilic branch."
+        "note": "The original description of Evansella tamaricis EGI 80668T, published as Bacillus tamaricis, gives a growth interval of pH 8 to 10 and an optimum of pH 9. The authors called the isolate alkaliphilic. Its reported optimum equals 9, whereas METPO:1003002 requires a value above 9."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "ph_growth_preference_homeostasis",
-        "title": "Environmental pH control of growth preference",
+        "graph_id": "external_growth_ph_and_intracellular_regulation",
+        "title": "Environmental pH and the growth of microbial populations",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is an upper preference, broad tolerance, or central-range classification spanning multiple unrelated adaptations; contextual protein nodes are retained without assigning a misleading token UniProt example.",
-        "description": "Evidence-backed causal sketch linking environmental pH, pH sensing, and cytoplasmic pH homeostasis to growth preference phenotypes.",
+        "scope_notes": "This preference concerns growth at external pH values. The bacterial review explains how regulation can support growth. The two examples have different optima, and only the Picrophilus study measured intracellular pH. The authors called EGI 80668T alkaliphilic. Its optimum of pH 9 does not meet the stricter cutoff above 9 in METPO:1003002.",
+        "description": "The external pH interval for growth and the pH of peak growth describe different aspects of a population's response. In Picrophilus oshimae the researchers also measured how the cell maintained its internal pH across a range of external values.",
         "nodes": [
           {
             "node_id": "ph_growth_preference_trait",
             "label": "pH growth preference",
             "node_type": "TRAIT",
-            "grounding": "METPO:1003000",
-            "description": "Growth-rate and growth-extent phenotype shaped by environmental pH."
+            "description": "A phenotype that describes how the rate and extent of population growth are affected by environmental pH.",
+            "grounding": "METPO:1003000"
           },
           {
-            "node_id": "environmental_ph",
-            "label": "environmental pH",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Acidity or alkalinity of the growth environment."
+            "node_id": "acidity_of_the_external_environment",
+            "label": "acidity",
+            "node_type": "QUALITY",
+            "description": "Acidity of the extracellular environment, described by its pH. Greater acidity corresponds to a lower pH.",
+            "grounding": "PATO:0001842"
           },
           {
-            "node_id": "acidic_external_ph",
-            "label": "acidic external pH",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "External pH below the cytoplasmic pH range compatible with growth.",
-            "grounding": "PATO:0001429"
-          },
-          {
-            "node_id": "alkaline_external_ph",
-            "label": "alkaline external pH",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "External pH above the cytoplasmic pH range compatible with growth.",
-            "grounding": "PATO:0001430"
-          },
-          {
-            "node_id": "ph_sensing",
-            "label": "pH sensing",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Detection of external or envelope pH change by regulatory proteins and transporters."
-          },
-          {
-            "node_id": "cytoplasmic_ph_homeostasis",
-            "label": "cytoplasmic pH homeostasis",
+            "node_id": "intracellular_ph_regulation",
+            "label": "regulation of intracellular pH",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Maintenance of intracellular pH within a range compatible with growth.",
+            "description": "Control of the pH inside a cell as the pH of the environment varies.",
             "grounding": "GO:0051453"
           },
           {
-            "node_id": "f1f0_atpase",
-            "label": "proton-translocating F1F0-ATPase",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label in a broad environmental classification; no single exact family term denotes this aggregate use.",
-            "description": "F-type ATP synthase/ATPase that translocates protons across the membrane, contributing to pH homeostasis."
-          },
-          {
-            "node_id": "amino_acid_decarboxylase_systems",
-            "label": "amino-acid decarboxylase systems",
-            "node_type": "PATHWAY",
-            "description": "Inducible decarboxylase systems (e.g. GAD, arginine/agmatine) that consume cytoplasmic protons."
-          },
-          {
-            "node_id": "amino_acid_decarboxylation",
-            "label": "amino-acid decarboxylation",
+            "node_id": "population_growth_at_external_ph",
+            "label": "cell population proliferation",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Decarboxylation of amino acids that consumes protons and raises cytoplasmic alkalinity."
+            "description": "An increase in population size as cells multiply.",
+            "grounding": "GO:0008283"
           },
           {
-            "node_id": "na_h_antiport",
-            "label": "Na+/H+ antiport",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Sodium/proton antiporter activity (e.g. Mrp system) coupling Na+ efflux to H+ import."
+            "node_id": "external_ph_at_peak_growth",
+            "label": "pH optimum",
+            "node_type": "TRAIT",
+            "description": "The external pH at which growth is optimal under the conditions reported for a population.",
+            "grounding": "METPO:1000331"
           },
           {
-            "node_id": "proton_consuming_enzyme_modules",
-            "label": "proton-consuming enzyme modules",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label in a broad environmental classification; no single exact family term denotes this aggregate use.",
-            "description": "Decarboxylase and deaminase protein families carrying out proton-consuming reactions."
+            "node_id": "ph_interval_of_growth",
+            "label": "pH range",
+            "node_type": "TRAIT",
+            "description": "The external pH interval over which a study observed population growth.",
+            "grounding": "METPO:1000332"
           },
           {
-            "node_id": "na_h_antiporter_proteins",
-            "label": "Na+/H+ antiporter proteins",
-            "node_type": "GENE_OR_PROTEIN",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed as a contextual protein or protein-complex label in a broad environmental classification; no single exact family term denotes this aggregate use.",
-            "description": "Na+/H+ antiporter protein families (e.g. Mrp/Mnh/Nha) associated with pH preference."
+            "node_id": "acidophilic_growth_example",
+            "label": "acidophilic",
+            "node_type": "TRAIT",
+            "description": "The acidophilic category illustrated by the growth optimum of Picrophilus oshimae.",
+            "grounding": "METPO:1003003"
           }
         ],
         "edges": [
           {
-            "subject": "environmental_ph",
-            "predicate": "regulates",
-            "object": "ph_growth_preference_trait",
-            "description": "Environmental pH determines which pH conditions support growth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2549",
-                "snippet": "tolerate or grow at external pH values",
-                "notes": "Review frames pH growth as a response to external pH outside the cytoplasmic range."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "acidic_external_ph",
-            "predicate": "challenges",
-            "object": "cytoplasmic_ph_homeostasis",
-            "description": "Acidic environments impose inward proton stress that must be managed for growth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2549",
-                "snippet": "acid challenge conditions include increased expression and activity",
-                "notes": "Supports active mechanisms under acid challenge."
-              }
-            ],
-            "predicate_id": "METPO:2007406"
-          },
-          {
-            "subject": "alkaline_external_ph",
-            "predicate": "challenges",
-            "object": "cytoplasmic_ph_homeostasis",
-            "description": "Alkaline environments require active proton accumulation or generation to maintain cytoplasmic pH.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2549",
-                "snippet": "active proton accumulation or generation in the cytoplasm",
-                "notes": "Supports alkaline-pH homeostasis as a growth-enabling process."
-              }
-            ],
-            "predicate_id": "METPO:2007406"
-          },
-          {
-            "subject": "ph_sensing",
-            "predicate": "regulates",
-            "object": "cytoplasmic_ph_homeostasis",
-            "description": "pH-sensing and signalling systems regulate homeostasis responses to acid or alkali.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2549",
-                "snippet": "pH-sensing and signalling capabilities",
-                "notes": "Supports regulatory sensing as part of homeostasis."
-              }
-            ],
-            "predicate_id": "RO:0002211"
-          },
-          {
-            "subject": "cytoplasmic_ph_homeostasis",
-            "predicate": "confers",
-            "object": "ph_growth_preference_trait",
-            "description": "Growth at preferred pH depends on maintaining intracellular pH compatible with cellular processes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2549",
-                "snippet": "robust mechanisms for cytoplasmic pH homeostasis",
-                "notes": "Supports cytoplasmic pH homeostasis as central to growth under pH stress."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "f1f0_atpase",
-            "predicate": "contributes to",
-            "object": "cytoplasmic_ph_homeostasis",
-            "description": "The proton-translocating F1F0-ATPase mediates pH homeostasis supporting growth under low pH.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuad062",
-                "notes": "pH homeostasis mediated by the proton-translocating F1F0-ATPase; general across taxa."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "acidic_external_ph",
-            "predicate": "induces",
-            "object": "amino_acid_decarboxylase_systems",
-            "description": "Low external pH induces amino-acid decarboxylase systems that consume protons.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuad062",
-                "notes": "amino-acid decarboxylase systems (GAD, agmatine/arginine decarboxylation) that consume protons and raise cytoplasmic alkalinity."
-              }
-            ]
-          },
-          {
-            "subject": "amino_acid_decarboxylase_systems",
-            "predicate": "enables",
-            "object": "amino_acid_decarboxylation",
-            "description": "Decarboxylase systems carry out amino-acid decarboxylation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuad062",
-                "notes": "amino-acid decarboxylase systems that consume protons and raise cytoplasmic alkalinity."
-              }
-            ],
-            "predicate_id": "RO:0002327"
-          },
-          {
-            "subject": "amino_acid_decarboxylation",
-            "predicate": "contributes to",
-            "object": "cytoplasmic_ph_homeostasis",
-            "description": "Amino-acid decarboxylation consumes protons and raises cytoplasmic alkalinity, aiding pH homeostasis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuad062",
-                "notes": "consume protons and raise cytoplasmic alkalinity."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "na_h_antiport",
-            "predicate": "contributes to",
-            "object": "cytoplasmic_ph_homeostasis",
-            "description": "Na+/H+ antiport (notably the Mrp system) is the major mechanism for alkaline pH homeostasis.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/nrmicro2549",
-                "notes": "Na+/H+ antiporters (notably the multicomponent Mrp system) are the major mechanism for alkaliphile pH homeostasis."
-              }
-            ],
-            "predicate_id": "RO:0002326"
-          },
-          {
-            "subject": "proton_consuming_enzyme_modules",
+            "subject": "acidity_of_the_external_environment",
             "predicate": "associated with",
-            "object": "acidic_external_ph",
-            "description": "Enzymes for proton-consuming reactions (decarboxylases/deaminases) are consistently associated with lower pH preference.",
+            "object": "population_growth_at_external_ph",
+            "description": "Multiplication of the bacterium EGI 80668T was reported over a particular interval of external pH.",
             "evidence": [
               {
-                "reference": "DOI:10.1126/sciadv.adf8998",
-                "notes": "proton-consuming reactions (decarboxylases, deaminases) consistently associated with pH preference across environments."
+                "reference": "DOI:10.1099/ijsem.0.002543",
+                "snippet": "grew at pH 8.0-10.0",
+                "notes": "The reported interval is for a single strain."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "na_h_antiporter_proteins",
-            "predicate": "associated with",
-            "object": "alkaline_external_ph",
-            "description": "Na+/H+ antiporter proteins (PhaGF/MnhG/MrpF/YufB) are associated with higher pH preference.",
+            "subject": "intracellular_ph_regulation",
+            "predicate": "contributes to",
+            "object": "population_growth_at_external_ph",
+            "description": "Maintaining a suitable internal pH can allow bacterial growth even when the external pH lies outside the internal range.",
             "evidence": [
               {
-                "reference": "DOI:10.1126/sciadv.adf8998",
-                "notes": "Na+/H+ antiporters PhaGF, MnhG, MrpF, YufB associated with higher pH preference."
+                "reference": "DOI:10.1038/nrmicro2549",
+                "snippet": "cytoplasmic pH homeostasis enable most bacteria",
+                "notes": "The review describes this function together with pH sensing."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "population_growth_at_external_ph",
+            "predicate": "defines",
+            "object": "ph_growth_preference_trait",
+            "description": "The pattern of population growth at different external pH values defines the preference.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/nrmicro2549",
+                "snippet": "grow at external pH values",
+                "notes": "The authors distinguish growth from tolerance."
+              }
+            ],
+            "predicate_id": "METPO:2007500"
+          },
+          {
+            "subject": "ph_interval_of_growth",
+            "predicate": "associated with",
+            "object": "ph_growth_preference_trait",
+            "description": "The growth interval of EGI 80668T gives the external pH values compatible with growth in the study.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijsem.0.002543",
+                "snippet": "80668T grew at pH 8.0-10.0",
+                "notes": "The authors report both an interval and an optimum."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "external_ph_at_peak_growth",
+            "predicate": "associated with",
+            "object": "ph_growth_preference_trait",
+            "description": "The location of the optimum helps distinguish pH preferences.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s007920050044",
+                "snippet": "archaeon that grows optimally",
+                "notes": "The external optimum is explicitly reported for the archaeon."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "external_ph_at_peak_growth",
+            "predicate": "associated with",
+            "object": "acidophilic_growth_example",
+            "description": "P. oshimae has an acidic growth optimum. Its intracellular pH is a separate measurement.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s007920050044",
+                "snippet": "at pH 0.7. It is an obligatory acidophile",
+                "notes": "This external value is the growth optimum of the archaeon, below the pH 5 threshold in the category definition."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "external_ph_at_peak_growth",
+            "predicate": "associated with",
+            "object": "ph_interval_of_growth",
+            "description": "For EGI 80668T, the optimum of pH 9 lay inside the observed interval of pH 8 to 10.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijsem.0.002543",
+                "snippet": "optimally at pH 9.0",
+                "notes": "The authors give the interval and optimum in the same sentence. The optimum is not above 9."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "intracellular_ph_regulation",
+            "predicate": "associated with",
+            "object": "acidity_of_the_external_environment",
+            "description": "P. oshimae maintained a relatively stable intracellular pH across a range of external values.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s007920050044",
+                "snippet": "extracellular pH values ranging from 0.8 to 4.0",
+                "notes": "The intracellular measurement and external interval refer to the same cells."
               }
             ],
             "predicate_id": "biolink:associated_with"
@@ -34406,6 +34256,13 @@
         "curator": "codex",
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 2 direct source-backed canonical example(s): Picrophilus oshimae (NCBITaxon:46632; DOI:10.1007/s007920050044), Evansella tamaricis (NCBITaxon:2069301; DOI:10.1099/ijsem.0.002543). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-20T15:50:11Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_EXTERNAL_GROWTH_PH_FROM_INTRACELLULAR_PH",
+        "changes": "Retain the broad growth phenotype and both species examples. Distinguish the external pH range from the growth optimum and internal pH. Clarify the boundary at pH 9 in the second species note.",
         "llm_assisted": true
       }
     ]
@@ -46041,7 +45898,7 @@
     "identifier": "METPO:1000613",
     "label": "temperature preference",
     "definition": "A phenotype that describes characteristic growth with respect to environmental temperature.",
-    "definition_source": "DOI:10.1038/sj.jim.2900572",
+    "definition_source": "DOI:10.1006/jtbi.1993.1099",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -46062,9 +45919,24 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1038/sj.jim.2900572",
-        "snippet": "growth rate vs temperature",
-        "notes": "Supports temperature-dependent microbial growth-rate phenotypes."
+        "reference": "DOI:10.1006/jtbi.1993.1099",
+        "snippet": "growth rate as a function of temperature",
+        "notes": "The authors compare how the rate varies with temperature across microbial datasets."
+      },
+      {
+        "reference": "DOI:10.1093/ismeco/ycag300",
+        "snippet": "14 023 microbial growth-temperature records",
+        "notes": "This comparison tests whether the optimum predicts growth at the cold end of the range."
+      },
+      {
+        "reference": "DOI:10.1016/j.bbalip.2013.02.004",
+        "snippet": "psychrophilic Clostridium isolated from an Antarctic microbial mat",
+        "notes": "The paper describes the origin and growth phenotype of C. psychrophilum."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2023.1265216",
+        "snippet": "acetogenic bacterium T. kivui (TOPT 66\u00b0C)",
+        "notes": "The example uses the optimum of the original population."
       }
     ],
     "canonical_examples": [
@@ -46083,254 +45955,146 @@
     ],
     "causal_graphs": [
       {
-        "graph_id": "temperature_preference_growth_physiology",
-        "title": "Environmental temperature control of growth preference",
+        "graph_id": "temperature_preference_and_the_limits_of_growth",
+        "title": "Temperature of peak growth and the lower limit of growth",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is an upper preference, broad tolerance, or central-range classification spanning multiple unrelated adaptations; contextual protein nodes are retained without assigning a misleading token UniProt example.",
-        "description": "Evidence-backed causal sketch linking environmental temperature to membrane fluidity, protein stability, and growth-rate phenotypes.",
+        "scope_notes": "This graph concerns observed population growth. It separates the location of the growth peak from the rate reached there. It does not infer the lower growth limit from an optimum or attribute the temperature preference to a single cellular response. The two examples refer to the populations in the cited studies.",
+        "description": "The temperature at which a population grows fastest can help describe its temperature preference. Among microorganisms with similar optima, the lowest temperature permitting growth can still vary considerably.",
         "nodes": [
           {
             "node_id": "temperature_preference_trait",
             "label": "temperature preference",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000613",
-            "description": "Growth phenotype characterized by preferred environmental temperature."
+            "description": "A phenotype that describes characteristic growth with respect to environmental temperature.",
+            "grounding": "METPO:1000613"
           },
           {
-            "node_id": "environmental_temperature",
-            "label": "environmental temperature",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Growth temperature experienced by the organism."
-          },
-          {
-            "node_id": "low_temperature",
-            "label": "low temperature",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Cold growth condition that reduces molecular motion and membrane fluidity.",
-            "grounding": "PATO:0001306"
-          },
-          {
-            "node_id": "high_temperature",
-            "label": "high temperature",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Hot growth condition that challenges protein and membrane stability.",
-            "grounding": "PATO:0001305"
-          },
-          {
-            "node_id": "membrane_fluidity",
-            "label": "membrane fluidity",
+            "node_id": "environmental_temperature_for_growth",
+            "label": "temperature",
             "node_type": "QUALITY",
-            "description": "Physical state of the membrane affecting transport and cell function.",
-            "grounding": "METPO:1007505"
+            "description": "Temperature of the surroundings for which population growth was assessed.",
+            "grounding": "PATO:0000146"
           },
           {
-            "node_id": "protein_stability",
-            "label": "protein stability",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Capacity of proteins to retain folded, functional conformations."
+            "node_id": "population_rate_across_temperatures",
+            "label": "population growth rate",
+            "node_type": "QUALITY",
+            "description": "The rate of change in population size under a specified condition.",
+            "grounding": "PATO:0040045"
           },
           {
-            "node_id": "growth_rate",
-            "label": "microbial growth rate",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Rate of population growth under a given temperature regime."
+            "node_id": "peak_growth_temperature",
+            "label": "temperature optimum",
+            "node_type": "TRAIT",
+            "description": "The temperature at which the population reaches its highest growth rate.",
+            "grounding": "METPO:1000304"
           },
           {
-            "node_id": "temperature_downshift",
-            "label": "temperature downshift",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "A decrease in environmental growth temperature (cold shift)."
+            "node_id": "temperature_interval_of_growth",
+            "label": "temperature range",
+            "node_type": "TRAIT",
+            "description": "The interval from the lower to the upper temperature limit for growth in a given comparison.",
+            "grounding": "METPO:1000306"
           },
           {
-            "node_id": "fatty_acid_desaturase",
-            "label": "fatty acid desaturase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Desaturase enzyme (e.g., Des) that introduces double bonds into membrane fatty acids.",
-            "grounding": "InterPro:IPR012171"
+            "node_id": "psychrophilic_growth_example",
+            "label": "psychrophilic",
+            "node_type": "TRAIT",
+            "description": "A low growth optimum, exemplified by the Antarctic bacterium Clostridium psychrophilum.",
+            "grounding": "METPO:1000614"
           },
           {
-            "node_id": "unsaturated_membrane_fatty_acids",
-            "label": "unsaturated membrane fatty acids",
-            "node_type": "CHEMICAL",
-            "description": "Membrane fatty acids bearing double bonds; raise membrane fluidity (homeoviscous adaptation)."
-          },
-          {
-            "node_id": "rna_thermometer",
-            "label": "RNA thermometer",
-            "node_type": "RNA",
-            "description": "Temperature-responsive RNA structure (ROSE/FourU) in 5-UTRs that gates translation by melting with temperature."
-          },
-          {
-            "node_id": "heat_shock_gene_translation",
-            "label": "heat-shock gene translation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Translation of heat-shock response genes permitted upon RNA thermometer melting at elevated temperature."
-          },
-          {
-            "node_id": "cold_shock_rna_chaperone_activity",
-            "label": "cold-shock RNA chaperone activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "CspA-type RNA chaperone activity that maintains single-stranded RNA to support translation at low temperature."
+            "node_id": "thermophilic_growth_example",
+            "label": "thermophilic",
+            "node_type": "TRAIT",
+            "description": "A high growth optimum, exemplified by the original population of Thermoanaerobacter kivui.",
+            "grounding": "METPO:1000616"
           }
         ],
         "edges": [
           {
-            "subject": "environmental_temperature",
-            "predicate": "regulates",
-            "object": "growth_rate",
-            "description": "Microbial growth rate varies with growth temperature.",
+            "subject": "environmental_temperature_for_growth",
+            "predicate": "associated with",
+            "object": "population_rate_across_temperatures",
+            "description": "The authors describe the rate at each temperature using a growth curve.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/sj.jim.2900572",
-                "snippet": "growth rate vs temperature",
-                "notes": "Study analyzes temperature dependence of microbial growth rates across psychrotrophs, mesophiles, and thermophiles."
+                "reference": "DOI:10.1006/jtbi.1993.1099",
+                "snippet": "prediction of microbial-specific growth rate as a function of temperature",
+                "notes": "The quantity represented as a function of temperature is a rate."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "low_temperature",
-            "predicate": "decreases",
-            "object": "membrane_fluidity",
-            "description": "Cold temperature reduces membrane fluidity and transport efficiency.",
+            "subject": "population_rate_across_temperatures",
+            "predicate": "associated with",
+            "object": "peak_growth_temperature",
+            "description": "The highest rate occurs at the optimum temperature. One value is a rate and the other is a temperature.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/sj.embor.7400662",
-                "snippet": "decreased membrane fluidity",
-                "notes": "Review identifies membrane fluidity loss as a core cold challenge."
+                "reference": "DOI:10.1006/jtbi.1993.1099",
+                "snippet": "specific growth rate at the optimum temperature",
+                "notes": "The authors assign separate parameters to the peak rate and its location."
               }
             ],
-            "predicate_id": "RO:0002212"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "high_temperature",
-            "predicate": "challenges",
-            "object": "protein_stability",
-            "description": "Elevated temperature challenges protein folding and functional stability.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/MMBR.65.1.1-43.2001",
-                "snippet": "resistant to irreversible inactivation at high temperatures",
-                "notes": "Review supports thermostable enzymes as a high-temperature adaptation."
-              }
-            ],
-            "predicate_id": "METPO:2007406"
-          },
-          {
-            "subject": "high_temperature",
-            "predicate": "increases",
-            "object": "membrane_fluidity",
-            "description": "High temperature increases membrane permeability and fluidity, creating a limit on growth.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1016/s0300-9629(97)00003-0",
-                "snippet": "proton permeability ... increase with the temperature",
-                "notes": "Review links increased membrane permeability to upper temperature growth limits."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "membrane_fluidity",
-            "predicate": "regulates",
+            "subject": "peak_growth_temperature",
+            "predicate": "associated with",
             "object": "temperature_preference_trait",
-            "description": "Temperature preference reflects the range in which membrane function remains compatible with growth.",
+            "description": "The temperature at the peak is a common basis for comparing preferences.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev-micro-091313-103612",
-                "snippet": "optimizes the performance of cellular physiological processes",
-                "notes": "Review supports membrane fluidity adaptation as a temperature-sensing and response mechanism."
+                "reference": "DOI:10.1093/ismeco/ycag300",
+                "snippet": "Topt been frequently used to compare microbial thermal characteristics",
+                "notes": "The paper discusses the use of the optimum in such comparisons."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "protein_stability",
-            "predicate": "regulates",
+            "subject": "temperature_interval_of_growth",
+            "predicate": "associated with",
             "object": "temperature_preference_trait",
-            "description": "Growth at preferred temperatures requires proteins to remain active and stable.",
+            "description": "The temperature interval adds information about growth limits. Even populations with similar optima can have different lower limits.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/MMBR.65.1.1-43.2001",
-                "snippet": "molecular mechanisms involved in protein thermostabilization",
-                "notes": "Supports protein stability as a determinant of high-temperature growth."
+                "reference": "DOI:10.1093/ismeco/ycag300",
+                "snippet": "microorganisms sharing similar Topt values frequently exhibited substantially different Tmin values",
+                "notes": "The study found this variation even among organisms with comparable optima."
               }
             ],
-            "predicate_id": "RO:0002211"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "fatty_acid_desaturase",
-            "predicate": "increases",
-            "object": "unsaturated_membrane_fatty_acids",
-            "description": "Desaturase expression increases double bonds in membrane fatty acids (homeoviscous adaptation).",
+            "subject": "peak_growth_temperature",
+            "predicate": "associated with",
+            "object": "psychrophilic_growth_example",
+            "description": "C. psychrophilum grew near its reported optimum at about 5 degrees Celsius.",
             "evidence": [
               {
-                "reference": "DOI:10.1007/s42770-023-01057-4",
-                "notes": "Activation of des (desaturase) transcription increases double bonds in membrane fatty acids; generic UFA-biosynthesis module."
+                "reference": "DOI:10.1016/j.bbalip.2013.02.004",
+                "snippet": "near the optimal growth temperature (+5\u00b0C)",
+                "notes": "The comparison temperature was close to the optimum."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "unsaturated_membrane_fatty_acids",
-            "predicate": "increases",
-            "object": "membrane_fluidity",
-            "description": "Increased unsaturated membrane fatty acids restore/raise membrane fluidity.",
+            "subject": "peak_growth_temperature",
+            "predicate": "associated with",
+            "object": "thermophilic_growth_example",
+            "description": "The authors give an original optimum of 66 degrees Celsius for T. kivui.",
             "evidence": [
               {
-                "reference": "DOI:10.1007/s42770-023-01057-4",
-                "notes": "Increasing double bonds in membrane fatty acids restores membrane fluidity; core homeoviscous-adaptation edge broadly curatable across microbes."
+                "reference": "DOI:10.3389/fmicb.2023.1265216",
+                "snippet": "T. kivui (TOPT 66\u00b0C)",
+                "notes": "Only the initial value is used to illustrate a thermophilic preference."
               }
             ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "high_temperature",
-            "predicate": "melts",
-            "object": "rna_thermometer",
-            "description": "Elevated temperature melts RNA thermometer hairpins, relieving translational repression.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s12275-023-00031-x",
-                "notes": "RNA thermometers (ROSE/FourU) control translation by occluding Shine-Dalgarno/start codons and melt with temperature; bacterial heat-sensing mechanism."
-              }
-            ]
-          },
-          {
-            "subject": "rna_thermometer",
-            "predicate": "permits translation of",
-            "object": "heat_shock_gene_translation",
-            "description": "RNA thermometer melting permits translation of heat-shock genes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s12275-023-00031-x",
-                "notes": "Post-transcriptional RNA thermometers in 5-UTRs mediate rapid temperature-dependent control of translation; strong generic edge."
-              }
-            ]
-          },
-          {
-            "subject": "low_temperature",
-            "predicate": "induces",
-            "object": "cold_shock_rna_chaperone_activity",
-            "description": "Cold shock induces CspA-mediated RNA chaperone activity that maintains translatable RNA.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s12275-023-00031-x",
-                "notes": "Cold shock induces cold-shock proteins (CspA) that help maintain single-stranded RNA for translation at low temperature."
-              }
-            ]
-          },
-          {
-            "subject": "temperature_downshift",
-            "predicate": "induces",
-            "object": "fatty_acid_desaturase",
-            "description": "Cold downshift induces fatty-acid desaturase activity to maintain membrane fluidity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/sj.jim.2900572",
-                "notes": "Connecting edge wiring the enrichment node into the graph."
-              }
-            ]
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -46467,6 +46231,13 @@
         "curator": "codex",
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 2 direct source-backed canonical example(s): Clostridium psychrophilum (NCBITaxon:132926; DOI:10.1016/j.bbalip.2013.02.004), Thermoanaerobacter kivui (NCBITaxon:2325; DOI:10.3389/fmicb.2023.1265216). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-20T15:50:11Z",
+        "curator": "codex",
+        "action": "SEPARATE_THE_THERMAL_OPTIMUM_FROM_GROWTH_LIMITS",
+        "changes": "Retain the temperature preference class and the two contrasting populations. Separate peak rate, the temperature at the peak and the interval in which growth occurs. Use comparisons from the same populations to qualify each observation.",
         "llm_assisted": true
       }
     ]

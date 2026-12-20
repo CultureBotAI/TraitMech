@@ -17,9 +17,20 @@ synonyms:
   source: metpo.owl
 evidence:
 - reference: DOI:10.1093/femsre/fuy009
-  snippet: life at high salt concentrations
-  notes: Supports salinity and salt concentration as a growth-relevant microbial trait
-    axis.
+  snippet: different strategies exist to provide osmotic balance
+  notes: Different groups of microorganisms can maintain osmotic balance in saline
+    habitats in different ways.
+- reference: DOI:10.1186/1746-1448-4-2
+  snippet: Halophiles and non-halophilic relatives
+  notes: Even related populations can differ in how much salt they need and how much
+    they can tolerate.
+- reference: DOI:10.1111/j.1462-2920.2010.02336.x
+  snippet: Halomonas elongata DSM 2581(T) thrives at high salinity
+  notes: The study describes growth at high salinity in the named type strain.
+- reference: DOI:10.3390/bioengineering10060643
+  snippet: Halomonas elongata 1H9T is a moderately halophilic bacterium
+  notes: The paper identifies 1H9T as DSM 2581. It also calls the strain halotolerant
+    in the introduction. The descriptor alone cannot establish its minimum salt requirement.
 canonical_examples:
 - taxon_id: NCBITaxon:2746
   taxon_label: Halomonas elongata
@@ -34,218 +45,143 @@ canonical_examples:
     and medium-qualified illustration, not sodium-free growth or a universal species-wide
     requirement; the measured comparison is retained on the non_halophilic child.
 causal_graphs:
-- graph_id: halophily_preference_osmoadaptation
-  title: Salinity preference and osmoadaptation mechanism
+- graph_id: salt_requirement_tolerance_and_osmotic_balance
+  title: How salt requirement differs from salt tolerance
   scope_status: NONMECHANISTIC
-  scope_notes: This record is an upper preference, broad tolerance, or central-range
-    classification spanning multiple unrelated adaptations; contextual protein nodes
-    are retained without assigning a misleading token UniProt example.
-  description: Evidence-backed causal sketch linking environmental salinity, osmotic
-    stress, water flux, ion homeostasis, and compatible-solute accumulation to halophily
-    preference.
+  scope_notes: The population and the medium matter. A high salinity that permits
+    growth gives neither the lowest nor the most favorable salinity. The cited work
+    on Halomonas elongata 1H9T (DSM 2581) uses both halophilic and halotolerant. The
+    strain illustrates growth at high salinity. No lower limit is inferred from either
+    label.
+  description: Some microorganisms require high salinity for growth. Others can grow
+    at high salinity and also grow well without added salt. The salt concentration
+    at which growth peaks answers a separate question.
   nodes:
   - node_id: halophily_preference_trait
     label: halophily preference
     node_type: TRAIT
+    description: A phenotype that is relating to an organism's salt concentration
+      requirements or tolerance for growth.
     grounding: METPO:1000629
-    description: Growth requirement or tolerance with respect to environmental salt
-      concentration.
-  - node_id: environmental_salinity
-    label: environmental salinity
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Salt concentration of the growth environment.
-  - node_id: osmotic_stress
-    label: osmotic stress
+  - node_id: external_salinity
+    label: salinity
+    node_type: QUALITY
+    description: Salt concentration in the environment of a microbial population.
+    grounding: PATO:0085001
+  - node_id: response_to_osmotic_stress
+    label: response to osmotic stress
     node_type: BIOLOGICAL_PROCESS
-    description: Cellular stress caused by a mismatch between external and cytoplasmic
-      osmotic potential.
+    description: The change in a cell or population in response to an osmotic challenge.
     grounding: GO:0006970
-  - node_id: water_flux
-    label: water flux across cytoplasmic membrane
+  - node_id: growth_across_salinities
+    label: cell population proliferation
     node_type: BIOLOGICAL_PROCESS
-    description: Osmotically driven water movement across the membrane.
-  - node_id: potassium_ion
-    label: potassium ion
-    node_type: CHEMICAL
-    grounding: CHEBI:29103
-    description: Inorganic ion rapidly accumulated during some osmotic upshifts.
-  - node_id: compatible_solutes
-    label: compatible solutes
-    node_type: CHEMICAL
-    description: Organic osmolytes accumulated by synthesis or uptake under salt stress.
-    grounding: CHEBI:25728
-  - node_id: compatible_solute_transport
-    label: compatible-solute transport
-    node_type: MOLECULAR_FUNCTION
-    description: Uptake systems importing osmoprotectants from the environment.
-  - node_id: na_h_antiporter
-    label: Na+/H+ antiporter
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label in
-      a broad environmental classification; no single exact family term denotes this
-      aggregate use.
-    description: Secondary transporter that expels cytoplasmic sodium ions using the
-      proton electrochemical gradient.
-  - node_id: proton_electrochemical_gradient
-    label: proton electrochemical gradient
-    node_type: CHEMICAL
-    description: Transmembrane proton motive force used as a driving force for ion
-      transport.
-  - node_id: sodium_ion
-    label: sodium ion
-    node_type: CHEMICAL
-    description: Cytoplasmic sodium ion that must be excluded to relieve toxicity
-      under high salinity.
-    grounding: CHEBI:29101
-  - node_id: acidified_proteome
-    label: acidified proteome
-    node_type: QUALITY
-    description: Proteome enriched in surface acidic residues, characteristic of salt-in
-      halophiles.
-  - node_id: protein_solubility
-    label: protein solubility in hypersaline conditions
-    node_type: QUALITY
-    description: Maintenance of protein solubility via hydrated cation networks coordinated
-      by acidic surface residues.
-  - node_id: mechanosensitive_channels
-    label: mechanosensitive channels
-    node_type: GENE_OR_PROTEIN
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed as a contextual protein or protein-complex label in
-      a broad environmental classification; no single exact family term denotes this
-      aggregate use.
-    description: Membrane channels acting as safety valves that open during osmotic
-      downshock.
-  - node_id: solute_efflux
-    label: rapid solute efflux
-    node_type: BIOLOGICAL_PROCESS
-    description: Rapid release of ions and organic solutes during sudden downward
-      osmotic shock.
+    description: An increase in population size as cells multiply.
+    grounding: GO:0008283
+  - node_id: high_salt_requirement
+    label: halophilic
+    node_type: TRAIT
+    description: The requirement for high salinity illustrated by Halobacterium and
+      many of its relatives.
+    grounding: METPO:1000620
+  - node_id: growth_with_or_without_high_salinity
+    label: halotolerant
+    node_type: TRAIT
+    description: Ability to tolerate high salinity without requiring it for growth,
+      illustrated by fungi of saline habitats.
+    grounding: METPO:1000622
+  - node_id: quantitative_salt_phenotype
+    label: salinity phenotype with numerical limits
+    node_type: TRAIT
+    description: A quantity describing the growth response to salinity, such as a
+      salt concentration at peak growth.
+    grounding: METPO:1000532
   edges:
-  - subject: environmental_salinity
-    predicate: regulates
-    object: halophily_preference_trait
-    description: Salt concentration determines whether growth requires, tolerates,
-      or avoids salinity.
+  - subject: external_salinity
+    predicate: associated with
+    object: response_to_osmotic_stress
+    description: The low water activity of hypersaline environments presents an osmotic
+      challenge.
     evidence:
     - reference: DOI:10.1093/femsre/fuy009
-      snippet: life at high salt concentrations
-      notes: Review frames halophily as microbial life under high salt concentration.
-    predicate_id: RO:0002211
-  - subject: environmental_salinity
-    predicate: causes
-    object: osmotic_stress
-    description: Salinity changes impose osmotic stress on cells.
-    evidence:
-    - reference: DOI:10.1111/j.1574-6976.2002.tb00598.x
-      snippet: overcome salt stress
-      notes: Review describes bacterial mechanisms for salt-stress responses.
-    predicate_id: biolink:causes
-  - subject: osmotic_stress
-    predicate: regulates
-    object: water_flux
-    description: Osmotic imbalance drives water movement across the cytoplasmic membrane.
-    evidence:
-    - reference: DOI:10.1128/AEM.01934-12
-      snippet: balance the osmotic gradient across their cytoplasmic membrane
-      notes: Supports osmotic-gradient balancing as central to microbial osmotic stress.
-    predicate_id: RO:0002211
-  - subject: potassium_ion
+      snippet: low water activity of their environment
+      notes: The authors identify the challenge shared by microorganisms in these
+        environments.
+    predicate_id: biolink:associated_with
+  - subject: response_to_osmotic_stress
     predicate: contributes to
-    object: osmotic_stress
-    description: Potassium accumulation is an early response to osmotic upshift in
-      many bacteria.
+    object: growth_across_salinities
+    description: In H. elongata DSM 2581, accumulation of an organic solute helps
+      cells grow at high salinity.
     evidence:
-    - reference: DOI:10.1128/AEM.01934-12
-      snippet: initially importing substantial amounts of potassium ions
-      notes: Supports K+ uptake as an emergency osmotic-stress response.
+    - reference: DOI:10.1111/j.1462-2920.2010.02336.x
+      snippet: thrives at high salinity by synthesizing and accumulating the compatible
+        solute ectoine
+      notes: This contribution is specific to the example.
     predicate_id: RO:0002326
-  - subject: compatible_solute_transport
-    predicate: imports
-    object: compatible_solutes
-    description: Transport systems import compatible solutes that relieve osmotic
-      stress.
+  - subject: external_salinity
+    predicate: associated with
+    object: growth_across_salinities
+    description: Salt concentration can limit population growth as well as affect
+      structural stability.
     evidence:
-    - reference: DOI:10.1016/j.csbj.2021.01.030
-      snippet: biosynthesis and/or uptake of compatible solutes
-      notes: Review supports uptake and biosynthesis of compatible solutes in bacterial
-        high-salinity responses.
-    predicate_id: METPO:2007805
-  - subject: compatible_solutes
-    predicate: mitigates
-    object: osmotic_stress
-    description: Compatible solutes maintain turgor and protect macromolecular function
-      under salt stress.
+    - reference: DOI:10.1186/1746-1448-4-2
+      snippet: salt for growth and structural stability
+      notes: The comparison concerns the salt requirement of this group.
+    predicate_id: biolink:associated_with
+  - subject: growth_across_salinities
+    predicate: associated with
+    object: high_salt_requirement
+    description: Halobacterium and most of its relatives illustrate the group of microorganisms
+      that need high salt concentrations to grow.
     evidence:
-    - reference: DOI:10.1186/1746-1448-1-5
-      snippet: balance external osmotic pressure
-      notes: Review supports compatible solutes as osmolytes for osmotic balance.
-    predicate_id: METPO:2007407
-  - subject: osmotic_stress
-    predicate: induces
-    object: na_h_antiporter
-    description: Osmotic stress drives sodium exclusion via Na+/H+ antiporters.
+    - reference: DOI:10.1186/1746-1448-4-2
+      snippet: Halobacterium and most of its relatives require over 100-150 g/l salt
+      notes: The authors restrict this statement to Halobacterium and most of its
+        relatives.
+    predicate_id: biolink:associated_with
+  - subject: high_salt_requirement
+    predicate: is a
+    object: halophily_preference_trait
+    description: A high salt requirement is one form of salt preference.
     evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: Sodium ions are expelled from the cytoplasm, usually with the help of
-        Na+/H+ antiporters (review, broad across haloarchaea).
-  - subject: proton_electrochemical_gradient
-    predicate: regulates
-    object: na_h_antiporter
-    description: The proton electrochemical gradient drives Na+/H+ antiporter activity.
+    - reference: DOI:10.3390/bioengineering10060643
+      snippet: halophiles require NaCl to grow
+      notes: The introduction distinguishes salt requirement from tolerance. The class
+        relationship follows METPO.
+    predicate_id: rdfs:subClassOf
+  - subject: growth_with_or_without_high_salinity
+    predicate: is a
+    object: halophily_preference_trait
+    description: Some fungi from saline habitats tolerate high salinity yet grow best
+      without salt.
     evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: Na+/H+ antiporter uses the electrochemical proton gradient as a driving
-        force.
-    predicate_id: RO:0002211
-  - subject: na_h_antiporter
-    predicate: exports
-    object: sodium_ion
-    description: Na+/H+ antiporter expels cytoplasmic sodium to relieve salt stress.
+    - reference: DOI:10.3390/genes10050381
+      snippet: have optimum growth in the absence of salt. Nevertheless, they are
+        halotolerant
+      notes: The opening paragraph contrasts the habitat and growth preference of
+        these fungi.
+    predicate_id: rdfs:subClassOf
+  - subject: growth_across_salinities
+    predicate: associated with
+    object: growth_with_or_without_high_salinity
+    description: The fungi in the comparison can grow without salt.
     evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: Sodium is excluded from the cytoplasm with the help of an Na+/H+ antiporter.
-    predicate_id: METPO:2007804
-  - subject: environmental_salinity
-    predicate: regulates
-    object: acidified_proteome
-    description: High salinity favors a proteome with increased surface acidic residues.
+    - reference: DOI:10.3390/genes10050381
+      snippet: Most of these fungi do not require salt for growth
+      notes: This observation distinguishes tolerance from a salt requirement.
+    predicate_id: biolink:associated_with
+  - subject: quantitative_salt_phenotype
+    predicate: associated with
+    object: halophily_preference_trait
+    description: One review groups extremely halophilic archaea by the sodium ion
+      concentration at which they grow best.
     evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: Microorganisms employing the salt-in strategy exhibit an acidified proteome
-        essential for protein solubility under hypersaline conditions.
-    predicate_id: RO:0002211
-  - subject: acidified_proteome
-    predicate: promotes
-    object: protein_solubility
-    description: Surface acidic residues coordinate hydrated cations and keep proteins
-      soluble in hypersaline cytoplasm.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: The high number of negative surface charges coordinates a network of
-        hydrated cations and keeps the protein in solution.
-    predicate_id: RO:0002213
-  - subject: osmotic_stress
-    predicate: regulates
-    object: mechanosensitive_channels
-    description: Osmotic downshock activates mechanosensitive channels that act as
-      safety valves.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: Msc channels serve as safety valves, allowing rapid release of ions and
-        organic solutes during sudden downward osmotic shocks (broad across halophiles).
-    predicate_id: RO:0002211
-  - subject: mechanosensitive_channels
-    predicate: enables
-    object: solute_efflux
-    description: Mechanosensitive channels mediate rapid efflux of ions and organic
-      solutes during osmotic downshock.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: Mechanosensitive channels allow the rapid release of ions and organic
-        solutes in case of sudden downward osmotic shocks.
-    predicate_id: RO:0002327
+    - reference: DOI:10.1007/s00792-010-0347-y
+      snippet: grow optimally at Na(+) concentrations of 1.7 M
+      notes: The stated cutoff concerns an optimum for this group. It does not identify
+        a minimum.
+    predicate_id: biolink:associated_with
 curation_history:
 - timestamp: '2026-05-05T01:35:46.865794+00:00'
   curator: seed_from_metpo
@@ -398,4 +334,12 @@ curation_history:
     comparison and exact snippet remain on non_halophilic. No sodium-free or universal
     species-wide growth claim is introduced. Other examples, identity, definition,
     hierarchy, graph, evidence and prior history are unchanged.
+  llm_assisted: true
+- timestamp: '2026-12-20T15:50:12Z'
+  curator: codex
+  action: DISTINGUISH_SALT_REQUIREMENT_FROM_TOLERANCE
+  changes: Retain the two published comparisons. Separate the requirement for high
+    salinity, the capacity to tolerate it and the concentration at which growth peaks.
+    Restrict the explanation involving organic solutes to the example for which it
+    is documented.
   llm_assisted: true
