@@ -12858,9 +12858,10 @@ window.searchData = [
   "source_file": "intracellular_inclusion.yaml",
   "attaches_to": [
    "causal_graphs#inclusion_phb_polymerization",
-   "causal_graphs#inclusion_gas_shell_reinforcement"
+   "causal_graphs#inclusion_gas_shell_reinforcement",
+   "causal_graphs#inclusion_carboxysome_assembly"
   ],
-  "rationale": "The two graphs represent PHB storage bodies and cyanobacterial gas-vesicle shells. Polyphosphate, cyanophycin, mineral-bearing organelles, sulfur bodies and bacterial microcompartments have distinct chemical, spatial and boundary mechanisms; child-record evidence must be checked for each extension. The previous generic Ppk protein was misgrounded to an activity, and polymer synthesis cannot alone assert assembly of a physical granule. Broad nutrient triggers and universal compartmentalization are not established by the represented experiments. Legacy haloarchaeal and magnetosome canonical sources remain outside this graph-focused review.",
+  "rationale": "The graphs represent PHB storage granules, gas vesicles and beta-carboxysomes. The carboxysome example distinguishes an organized compartment from a polar mass whose appearance alone does not establish its identity. The evidence leaves mechanisms for other inclusions open, including polyphosphate and cyanophycin granules, mineral-bearing organelles and sulfur bodies. For each extension, distinguish the formation of the material from the organization of a discrete body.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

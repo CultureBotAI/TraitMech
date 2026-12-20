@@ -210479,11 +210479,12 @@
       {
         "reference": "DOI:10.1038/s41579-020-0413-0",
         "snippet": "Advances in imaging technologies have revealed that many bacteria possess organelles with a proteomically defined lumen and a macromolecular boundary. Some are bound by a lipid bilayer (such as thylakoids, magnetosomes and anammoxosomes), whereas others are defined by a lipid monolayer (such as lipid bodies), a proteinaceous coat (such as carboxysomes) or have a phase-defined boundary (such as nucleolus-like compartments).",
-        "notes": "Greening & Lithgow, \"Formation and function of bacterial organelles\", establish that bacteria contain diverse inclusions/organelles (storage granules, gas vesicles, microcompartments, magnetosomes); parent of the inclusion sub-variants."
+        "notes": "Greening and Lithgow, indexed abstract. The review describes how different materials can enclose a bacterial organelle. It gives the carboxysome as an example of a protein-coated compartment. Specific evidence for PHB granules and gas vesicles appears in the separate graphs."
       },
       {
         "reference": "DOI:10.1038/nrmicro.2018.10",
-        "notes": "Kerfeld et al. review bacterial microcompartments as a major class of protein-bounded intracellular organelles."
+        "snippet": "an enzymatic core that is encapsulated by a selectively permeable protein shell",
+        "notes": "Kerfeld et al., indexed abstract. Bacterial microcompartments enclose an enzyme core. The same architecture cannot be assumed for the other forms of inclusion."
       }
     ],
     "canonical_examples": [
@@ -210510,6 +210511,12 @@
         "taxon_label": "Dolichospermum flosaquae",
         "note": "The paper uses the name Anabaena flos-aquae and native CCAP 1403/13F vesicles. GvpA/GvpC reference sequences, native images and recombinant reinforcement assays have distinct provenance.",
         "reference": "DOI:10.1016/j.cell.2023.01.041"
+      },
+      {
+        "taxon_id": "NCBITaxon:1140",
+        "taxon_label": "Synechococcus elongatus PCC 7942",
+        "reference": "DOI:10.1074/jbc.M112.355305",
+        "note": "The reference cell in the Figure 1A inset contains discrete beta-carboxysomes. This strain exemplifies the protein-bounded microcompartment form of the trait."
       }
     ],
     "causal_graphs": [
@@ -210870,6 +210877,119 @@
             ]
           }
         ]
+      },
+      {
+        "graph_id": "inclusion_carboxysome_assembly",
+        "title": "CcmN and the formation of a protein-bounded inclusion",
+        "description": "In Synechococcus elongatus PCC 7942, CcmN contributes to the formation of discrete carboxysomes. A carboxysome is one example of a protein-bounded intracellular inclusion.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The microscopy comparison concerns beta-carboxysomes. The authors distinguished a large polar protein mass from the smaller, organized bodies seen in the reference cells. Electron density or fluorescence at one site is insufficient to identify a carboxysome. This distinction leaves open how to classify the polar mass itself. A cell profile gives a section through a cell, so visible profiles cannot supply a whole-cell count. This example does not establish how other inclusions form.",
+        "nodes": [
+          {
+            "node_id": "carboxysome_ccmn",
+            "label": "CcmN carboxysome assembly protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "CcmN contributes to the formation of the distinct polyhedral bodies seen in cyanobacterial cells.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The reviewed sequence P46204 identifies CcmN. InterPro entry IPR011004 represents a fold shared with other proteins. It cannot identify the entire CcmN protein specifically.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P46204",
+                "protein_label": "Carboxysome assembly protein CcmN",
+                "gene_symbol": "ccmN",
+                "taxon_id": "NCBITaxon:1140",
+                "taxon_label": "Synechococcus elongatus PCC 7942",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000889800",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 100,
+                "sequence_version": 1,
+                "role": "Reference protein for the PCC 7942 microscopy comparison. The published images distinguish the usual carboxysome morphology from a single polar mass. A tagged form supplies the complementation evidence.",
+                "evidence": [
+                  {
+                    "reference": "https://rest.uniprot.org/uniprotkb/P46204.json",
+                    "snippet": "Carboxysome assembly protein CcmN",
+                    "notes": "The reviewed entry identifies CcmN and supplies the taxon, proteome and version information for the native sequence. The images do not determine the sequence of the experimental stock."
+                  },
+                  {
+                    "reference": "DOI:10.1074/jbc.M112.355305",
+                    "snippet": "CcmN (UniProt P46204)",
+                    "notes": "Kinney et al., Introduction. The paper names the accession when distinguishing beta-carboxysomes from alpha-carboxysomes."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "carboxysome_biogenesis",
+            "label": "beta-carboxysome biogenesis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Formation of organized beta-carboxysomes in the cyanobacterial cell."
+          },
+          {
+            "node_id": "carboxysome_organelle",
+            "label": "carboxysome",
+            "node_type": "ORGANELLE",
+            "description": "An intracellular body with enzyme cargo enclosed by a protein shell.",
+            "grounding": "GO:0031470"
+          },
+          {
+            "node_id": "inclusion_carboxysome_trait",
+            "label": "intracellular inclusion",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000066",
+            "description": "The general morphological trait as exemplified by a protein-bounded bacterial microcompartment."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "carboxysome_ccmn",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "carboxysome_biogenesis",
+            "description": "CcmN contributes to assembly of carboxysomes with the usual morphology.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M112.355305",
+                "snippet": "restoration of proper carboxysome formation and localization",
+                "notes": "Kinney et al., Results and Figure 1. The prominent polar mass in cells lacking CcmN differs from the smaller carboxysomes seen in the reference cell and after complementation. The comparison supports a contribution to assembly. It does not establish sufficiency."
+              }
+            ]
+          },
+          {
+            "subject": "carboxysome_biogenesis",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "carboxysome_organelle",
+            "description": "Assembly yields discrete carboxysomes inside the cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M112.355305",
+                "snippet": "carboxysomes of typical size and shape",
+                "notes": "Kinney et al., Figures 1B and 5C. The authors identify organized bodies in the electron micrographs. The fluorescence images in Figure 5B and D show the distribution of the signal. Neither the sections nor the fluorescence resolve the timing of shell closure."
+              }
+            ]
+          },
+          {
+            "subject": "carboxysome_organelle",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "inclusion_carboxysome_trait",
+            "description": "The protein-bounded carboxysome is one form of intracellular inclusion.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M112.355305",
+                "snippet": "profile containing three carboxysomes",
+                "notes": "Kinney et al., Figure 1A inset. The authors identify three distinct bodies in this section of a reference cell. This is an example of the broader trait in one organism."
+              },
+              {
+                "reference": "DOI:10.1038/s41579-020-0413-0",
+                "snippet": "a proteinaceous coat (such as carboxysomes)",
+                "notes": "Greening and Lithgow, indexed abstract. The review distinguishes organelles by the material that surrounds them. This supports the classification of the example. The evidence for CcmN comes from the microscopy study."
+              }
+            ]
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -210977,6 +211097,13 @@
         "action": "REBUILD_REPRESENTATIVE_INCLUSION_GRAPHS",
         "changes": "Replaced the generic cross-subtype sketch with separate primary-supported H16 PHB polymerization/body and cyanobacterial gas-shell/reinforcement graphs (13 nodes, 12 edges). Distinguished protein identity, activity, chemical polymer, physical inclusion and upper trait; declined the unsupported GO phospholipid-monolayer grounding for the PHB body. Verified native PhaC/GvpA/GvpC references, family-versus-repeat identity and broad event-effect predicates with explicit polarity. Updated the H16 canonical source, added the native cyanobacterial example and retained an explicit gap for other inclusion mechanisms. Preserved definition, hierarchy, mapping status, record-level evidence and legacy canonical examples outside this review.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-20T10:35:40Z",
+        "curator": "codex",
+        "action": "CURATE_CAUSAL_GRAPH",
+        "changes": "Connect the contribution of CcmN to carboxysome formation with the organized bodies observed in Synechococcus elongatus PCC 7942. Distinguish these bodies from the single polar mass in the microscopy comparison. Add the matched strain and protein reference. Check the definition and the earlier evidence for storage granules and gas vesicles.",
+        "llm_assisted": true
       }
     ],
     "discussions": [
@@ -210985,12 +211112,13 @@
         "prompt": "Extend the upper inclusion record with separately evidenced mechanisms for additional inclusion types.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The two graphs represent PHB storage bodies and cyanobacterial gas-vesicle shells. Polyphosphate, cyanophycin, mineral-bearing organelles, sulfur bodies and bacterial microcompartments have distinct chemical, spatial and boundary mechanisms; child-record evidence must be checked for each extension. The previous generic Ppk protein was misgrounded to an activity, and polymer synthesis cannot alone assert assembly of a physical granule. Broad nutrient triggers and universal compartmentalization are not established by the represented experiments. Legacy haloarchaeal and magnetosome canonical sources remain outside this graph-focused review.",
+        "rationale": "The graphs represent PHB storage granules, gas vesicles and beta-carboxysomes. The carboxysome example distinguishes an organized compartment from a polar mass whose appearance alone does not establish its identity. The evidence leaves mechanisms for other inclusions open, including polyphosphate and cyanophycin granules, mineral-bearing organelles and sulfur bodies. For each extension, distinguish the formation of the material from the organization of a discrete body.",
         "posed_by": "codex",
         "posed_date": "2026-12-10",
         "attaches_to": [
           "causal_graphs#inclusion_phb_polymerization",
-          "causal_graphs#inclusion_gas_shell_reinforcement"
+          "causal_graphs#inclusion_gas_shell_reinforcement",
+          "causal_graphs#inclusion_carboxysome_assembly"
         ]
       }
     ]
