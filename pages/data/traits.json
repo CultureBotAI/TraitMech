@@ -266711,6 +266711,11 @@
         "reference": "DOI:10.1242/jeb.050666",
         "snippet": "the ability to swim preferentially upwards (negative gravitaxis) is primarily the result of upwardly curving trajectories",
         "notes": "Summary (PMID:21112996); publisher main-text Methods, Results and Discussion inspected. Curved trajectories agree with a physical shape-orientation model, but shape and orientation rate were not measured simultaneously in the same individual. This is not proof that all protists lack gravity receptors. Gravikinesis concerns orientation-dependent swimming speed, not the directional phenotype. Equation images and supplementary material were not inspected; no equation-derived or supplement-only claim is asserted."
+      },
+      {
+        "reference": "DOI:10.2108/zs150015",
+        "snippet": "both mutants had swimming speed of less than 50%",
+        "notes": "Both groups swam at less than half the wild-type speed. The ida1 cells showed a stronger upward bias and the oda2 cells a weak response. Swimming speed alone does not account for the difference. The spacing of collective patterns is a separate observation."
       }
     ],
     "canonical_examples": [
@@ -266767,15 +266772,22 @@
         "action": "ADD_CHLAMYDOMONAS_GRAVITAXIS_MECHANISM",
         "changes": "Connect the I1 alpha heavy chain to inner arm assembly, waveform and directional swimming. Distinguish the stronger upward bias of slow ida1 cells from pattern formation and from proof of a gravity sensor. Verify eleven excerpts.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-20T06:06:07Z",
+        "curator": "codex",
+        "action": "CURATE_CAUSAL_GRAPH",
+        "changes": "Connect the gamma heavy chain with assembly of the outer dynein arm and the flagellar beat. Add the ODA2 reference Q39575 and distinguish oda2 from oda2-t. Record the one-residue difference between the published schematic and the UniProt reference. Separate swimming speed from upward bias. Keep the inner-arm evidence, all prior relationships and all three taxon examples.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "chlamydomonas_flagellar_waveform_and_gravitaxis",
-        "title": "Flagellar stroke and upward swimming in Chlamydomonas",
-        "description": "The I1 dynein complex shapes the flagellar stroke. In Chlamydomonas reinhardtii, changes in that stroke can alter the strength of upward swimming.",
+        "title": "Inner and outer dynein arms in upward swimming by Chlamydomonas",
+        "description": "In Chlamydomonas reinhardtii, the inner dynein arm I1 shapes the flagellar stroke. Assembly of the outer arms supports the normal beat frequency. Cells with defects in these two motor systems differ in their tendency to swim upward even though both swim slowly.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The graph links studies of I1 assembly and motility to separate comparisons of gravity-relative swimming. Intact I1 is dispensable for upward bias, which was stronger in ida1. Neither DHC1 nor I1 is established as a gravity sensor. Physical reorientation and physiological responses can both contribute. This example does not assign the same mechanism to Euglena or Paramecium, or explain downward swimming.",
+        "scope_notes": "Kage and Mogami reported a stronger upward bias in ida1 and a weak response in oda2. The comparison leaves the separate effects of stroke shape and beat frequency unresolved. The motility study by Liu and colleagues distinguishes oda2 from oda2-t, which retains partially functional outer arms. These experiments do not identify a gravity sensor or establish identical stocks across studies. Both physical reorientation and physiological responses may contribute. The graph covers upward swimming in Chlamydomonas. Other organisms and downward swimming can have different mechanisms.",
         "nodes": [
           {
             "node_id": "gravitaxis_inner_arm_alpha",
@@ -266838,6 +266850,42 @@
             "node_type": "TRAIT",
             "grounding": "traitmech:000584",
             "description": "A cell can swim preferentially in a direction relative to gravity. This example covers the upward response."
+          },
+          {
+            "node_id": "gravitaxis_outer_arm_gamma",
+            "label": "outer dynein arm gamma heavy chain",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "One of the three motor heavy chains in the outer arm of the Chlamydomonas flagellum. Its tail contributes to arm assembly.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Both the outer gamma and the inner I1 alpha heavy chains carry the InterPro family annotation IPR026983. GO:0036157 denotes the entire outer arm. Neither identifies this particular subunit.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q39575",
+                "protein_label": "Dynein gamma chain, flagellar outer arm",
+                "gene_symbol": "ODA2",
+                "taxon_id": "NCBITaxon:3055",
+                "taxon_label": "Chlamydomonas reinhardtii",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 110,
+                "sequence_version": 1,
+                "role": "The ODA2 product is the gamma heavy chain of the outer dynein arm. The reference represents the intact chain. UniProt reports 4485 residues, while the schematic in Liu et al. (2008), Figure 2A, ends at 4486. The assignment identifies the chain without mapping figure coordinates or specifying an allele for the swimming study.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1242/jcs.107.3.497",
+                    "snippet": "complete sequence of the gamma dynein heavy chain of the outer arm",
+                    "notes": "The six other heavy chains were represented by partial sequences. The PMID and DOI match the sequence citation for the reviewed ODA2 entry. This citation supports identity. The outer-arm comparison comes from Liu et al. (2008)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "gravitaxis_outer_arm_assembly",
+            "label": "outer dynein arm assembly",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0036158",
+            "description": "Dynein subunits assemble into motor complexes along the outer doublets of the flagellar axoneme."
           }
         ],
         "edges": [
@@ -266909,6 +266957,34 @@
                 "reference": "DOI:10.2108/zs150015",
                 "snippet": "oda2 showed relatively weak gravitaxis",
                 "notes": "Kage and Mogami (2015), scientific abstract. The directional comparison is distinct from the reported spacing of collective bioconvection patterns."
+              }
+            ]
+          },
+          {
+            "subject": "gravitaxis_outer_arm_gamma",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "gravitaxis_outer_arm_assembly",
+            "description": "The gamma heavy chain helps assemble the outer arm. A shortened chain retaining the tail permits partial assembly.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/EC.00102-08",
+                "snippet": "gamma chain mutant oda2 lacks the entire outer arm",
+                "notes": "The three outer-arm heavy chains are absent in oda2. The distinct oda2-t mutant retains the other two heavy chains and a shortened gamma chain. The partial assembly in oda2-t implicates the retained part of the gamma chain in assembly."
+              }
+            ]
+          },
+          {
+            "subject": "gravitaxis_outer_arm_assembly",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "gravitaxis_flagellar_beat",
+            "description": "Assembled outer arms help the flagella beat at their normal frequency. Cells lacking these arms retain a slower beat.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/EC.00102-08",
+                "snippet": "Flagellar beat frequencies for the wild type and mutants",
+                "notes": "In panel C the frequency peak for oda2 lies below those for oda2-t and wild type. In panel A the mean swimming speeds in this order were 50.6, 87.8 and 161.6 micrometres per second. Panel D concerns isolated axonemes. Kage and Mogami (2015) supply the separate observation about gravity."
               }
             ]
           }
