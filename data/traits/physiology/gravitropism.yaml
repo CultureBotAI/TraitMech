@@ -38,6 +38,11 @@ evidence:
     in Phycomyces. The remainder of the quoted sentence excludes displacement of the
     rhizoid growth centre, calcium gradient or channels. No Chara mechanism or canonical
     taxon is transferred to the fungus; full text and figures were not inspected.
+- reference: DOI:10.1007/s00425-003-1145-x
+  snippet: reduced number of lipid globules
+  notes: Young sporangiophores with fewer lipid globules bent less. The comparison
+    involved different temperature histories. The abstract leaves the separate effect
+    of globule abundance on curvature unresolved.
 canonical_examples:
 - taxon_id: NCBITaxon:763407
   taxon_label: Phycomyces blakesleeanus NRRL 1555(-)
@@ -93,19 +98,31 @@ curation_history:
     settling to the gravitropic response. Preserve residual bending, stage differences
     and alternative explanations. Verify eleven excerpts.
   llm_assisted: true
+- timestamp: '2026-12-20T02:41:29Z'
+  curator: codex
+  action: CURATE_CAUSAL_GRAPH
+  changes: Separate the upward movement of lipid globules at stage 1 from crystal
+    settling and the stage 4 bending comparison. Relate tilt and the subapical globule
+    aggregate to flotation. Add two descriptive nodes and four excerpts. Keep the
+    effect of globule abundance on growth unresolved because the compared groups also
+    differed in temperature history. Preserve the OCTIN example, existing graph relationships,
+    definition and taxon scope.
+  llm_assisted: true
 causal_graphs:
 - graph_id: phycomyces_crystal_sedimentation_and_bending
-  title: Vacuolar protein crystals and upward growth in Phycomyces
-  description: After the sporangiophore tilts, crystals containing OCTIN products
-    settle within the vacuole. Their presence contributes to the speed and extent
-    of the upward bend.
+  title: Crystal settling and lipid globule movement in Phycomyces
+  description: Vacuolar crystals containing OCTIN products settle after a tilt and
+    contribute to upward growth. In young sporangiophores the globules in an apical
+    aggregate float toward the upper side. The two movements have different levels
+    of evidence for a role in bending.
   scope_status: MECHANISTIC
-  scope_notes: This is one contribution to negative gravitropism in Phycomyces blakesleeanus.
-    The link from settling to curvature is inferred from timing and crystal-deficient
-    mutants that retain some bending. The two reports by Schimek and colleagues may
-    overlap. The experiment does not establish how crystal position changes growth
-    or exclude a contribution from buoyant lipid globules. The directional response
-    of Chara rhizoids is a separate example of the trait.
+  scope_notes: In Phycomyces blakesleeanus, stage 4 strains lacking crystals still
+    bend upward, but more slowly and through smaller angles. The two reports by Schimek
+    and colleagues may overlap. In stage 1, horizontal reorientation changes the distribution
+    of apical lipid globules. The comparison of young stalks with different globule
+    counts also involved a temperature change. The graph therefore ends that branch
+    at redistribution. The signal from a displaced inclusion to asymmetric growth
+    remains unresolved. Chara rhizoids provide a separate example of directional growth.
   nodes:
   - node_id: octin_matrix_subunits
     label: OCTIN-derived crystal matrix proteins
@@ -166,6 +183,25 @@ causal_graphs:
     grounding: traitmech:000599
     description: Growth reorients relative to gravity. Phycomyces exemplifies the
       negative direction.
+  - node_id: subapical_lipid_globule_complex
+    label: subapical aggregate of lipid globules
+    node_type: ORGANELLE
+    description: A group of buoyant lipid globules just below the tip of a young sporangiophore
+      before a sporangium forms.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0005811 denotes an individual lipid droplet with a defined
+      monolayer. The observed structure is an aggregate of many globules. The cited
+      comparison does not establish their surface composition.
+  - node_id: lipid_globule_flotation
+    label: upward redistribution of subapical lipid globules
+    node_type: BIOLOGICAL_PROCESS
+    description: After the growing stalk tilts, buoyant globules redistribute toward
+      its upper side. The direction refers to the intracellular movement of globules.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0031413 concerns buoyancy of a whole organism. GO:0031887
+      requires motor-driven transport on a microtubule. GO:0009590 requires conversion
+      to a molecular signal. The observed redistribution alone establishes none of
+      those processes.
   edges:
   - subject: octin_matrix_subunits
     predicate: part of
@@ -235,3 +271,33 @@ causal_graphs:
       notes: Figure 1 caption. The apex of an intact stage I sporangiophore bent after
         a 45-degree tilt. The wild-type strain was unnamed. The observation links
         reorientation to growth in a distinct developmental stage.
+  - subject: subapical_lipid_globule_complex
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: lipid_globule_flotation
+    description: The globules that redistribute belong to the subapical aggregate
+      in the young stalk.
+    evidence:
+    - reference: DOI:10.1007/s00425-003-1145-x
+      snippet: large apical complex of lipid globules
+      notes: Grolig et al. identify the aggregate in stage 1. The reported constraints
+        on its position allow redistribution of globules within it. The evidence leaves
+        open how far the aggregate moves as a unit.
+    - reference: DOI:10.1007/s00425-003-1145-x
+      snippet: buoyancy of a CLG
+      notes: CLG denotes the complex of lipid globules. The estimate of potential
+        energy concerns buoyancy and leaves the route to growth control open.
+  - subject: sporangiophore_tilt
+    predicate: causes
+    predicate_id: biolink:causes
+    object: lipid_globule_flotation
+    description: Turning a stage 1 sporangiophore from vertical to horizontal causes
+      the lipid globules to float toward the upper side.
+    evidence:
+    - reference: DOI:10.1007/s004250050662
+      snippet: globules floated upwards when the sporangiophore was placed horizontally
+      notes: The globules formed a cap on the upper side in stage 1. The same article
+        reports a separate comparison of bending in stage 4 strains differing in their
+        crystals. Živanović (2013), Figure 2, also reports changes in globule position.
+        Its arrows mark a vesicle cluster, so direction here comes from Schimek et
+        al. (1999).
