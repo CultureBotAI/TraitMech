@@ -11691,7 +11691,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#carboxysome_co2_concentrating"
   ],
-  "rationale": "The supported PCC7942 coupling branch does not resolve the order or complete requirements of assembly. CcmN-associated CcaA was not detected in the represented pulldown, and CcmM carbonic-anhydrase activation is not established. The S39A phenotype does not isolate flux from shell organization. Engineered alpha-shell pH measurements and synthetic whole-shell gas simulations cannot set universal native permeability, internal pH or CO2-retention values. Complete alpha assembly and carbonic-anhydrase chemistry need separate directly supported branches.",
+  "rationale": "Imaging in PCC 7942 places a detectable RuBisCO focus before a clear CcmK4 signal. The timing of the other shell proteins, the cause of shell recruitment and the point of complete closure remain open. CcmN-associated CcaA was not detected in the represented pulldown, and CcmM carbonic-anhydrase activation is not established. The S39A phenotype does not isolate flux from shell organization. Engineered alpha-shell pH measurements and synthetic whole-shell gas simulations cannot set universal native permeability, internal pH or CO2-retention values. Complete alpha assembly and carbonic-anhydrase chemistry need separate directly supported branches.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

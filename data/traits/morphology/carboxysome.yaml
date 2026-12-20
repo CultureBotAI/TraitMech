@@ -25,9 +25,11 @@ evidence:
   notes: Kerfeld et al. review bacterial microcompartments; the carboxysome is the
     archetypal protein-shelled CO2-fixing microcompartment.
 - reference: DOI:10.1038/nrmicro1913
-  notes: Yeates et al. describe protein-based organelles in bacteria (carboxysomes
-    and related microcompartments), including the carboxysome shell and its encapsulated
-    enzymes.
+  snippet: a prototypical bacterial microcompartment
+  notes: Yeates et al., PubMed abstract, PMID:18679172. The review describes the protein
+    shell and identifies RuBisCO and carbonic anhydrase as carboxysome cargo. It supplies
+    classification and composition evidence. The timing of shell recruitment comes
+    from separate primary studies.
 - reference: DOI:10.1021/acs.biomac.2c00781
   snippet: absence of Rubisco
   notes: Original engineered alpha-shell study inspected as a limit on generalization.
@@ -54,11 +56,13 @@ canonical_examples:
 causal_graphs:
 - graph_id: carboxysome_co2_concentrating
   title: Beta-carboxysome cargo-shell coupling, assembly and conditional carbon fixation
-  description: A representative PCC7942 assembly mechanism separates direct genetic
-    and interaction evidence from inferred shell transport and integrated physiological
-    effects.
+  description: In Synechococcus elongatus PCC 7942, a visible RuBisCO focus precedes
+    the appearance of a shell marker at that site. Separate studies address how the
+    cargo associates with the shell and how shell function contributes to carbon assimilation.
   scope_status: MECHANISTIC
-  scope_notes: Kinney et al. (2012) studies native PCC7942 CcmN deletion, C-terminal
+  scope_notes: Chen et al. (2013) followed the appearance of labeled RuBisCO and CcmK4.
+    The measurements leave open when other shell components arrive and when the compartment
+    closes. Kinney et al. (2012) studies native PCC7942 CcmN deletion, C-terminal
     truncation and full-length complementation, plus recombinant co-purification.
     These support CcmM-CcmN-CcmK2 coupling without resolving atomic contacts, exact
     assembly order, CcmN-only sufficiency or CcaA activation. Faulkner et al. (2020)
@@ -221,6 +225,17 @@ causal_graphs:
     description: Conditional PCC7942 growth under the source culture conditions, distinct
       from a universal ecological fitness benefit. Elevated carbon dioxide can bypass
       the represented defects.
+  - node_id: carboxysome_rubisco_accumulation
+    label: accumulation of RuBisCO in a nascent carboxysome
+    node_type: BIOLOGICAL_PROCESS
+    description: RuBisCO accumulates in a growing focus in the cyanobacterial cell.
+      In the time series, a focus becomes visible before a strong shell signal appears
+      at the same site.
+  - node_id: carboxysome_shell_recruitment
+    label: recruitment of shell protein to a nascent carboxysome
+    node_type: BIOLOGICAL_PROCESS
+    description: Shell protein accumulates at the site of a preexisting RuBisCO focus.
+      Colocalization alone leaves the timing of complete enclosure open.
   edges:
   - subject: carboxysome_ccmn
     predicate: enables
@@ -368,6 +383,38 @@ causal_graphs:
         deletion and rescue by full-length complementation. Growth is an integrated
         physiological endpoint; high carbon dioxide can bypass the organelle defect
         and field ecological advantage was not measured.
+  - subject: carboxysome_rubisco_accumulation
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: carboxysome_biogenesis
+    description: The development of a RuBisCO-rich focus is an early stage of beta-carboxysome
+      formation in the observed cells.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0076127
+      snippet: first detected as small seeds of RuBisCO
+      notes: Chen et al., abstract and Figure 3A. The authors followed the intensity
+        of individual foci. The signal increased over time, with different rates among
+        foci. Components may already have associated before the signal becomes visible.
+  - subject: carboxysome_shell_recruitment
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: carboxysome_biogenesis
+    description: At the same site, the CcmK4 signal becomes detectable later than
+      the RuBisCO signal.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0076127
+      snippet: shell protein associates with nascent carboxysomes at a later point
+      notes: Chen et al., Figure 3D–L and Results. The timing comparison concerns
+        CcmK4, a different shell protein from CcmK2 in the interaction study. The
+        caption and text each refer to the cargo as both RbcL-mOrange and RbcL-GFP.
+        The observed lag cannot establish that all shell proteins were absent from
+        the early focus.
+    - reference: DOI:10.1016/j.cell.2013.10.044
+      snippet: shell proteins encapsulate this procarboxysome
+      notes: Cameron et al., PubMed abstract. The authors describe an interior compartment
+        forming before shell encapsulation. This supports the order of the two stages.
+        The abstract gives no time interval and does not identify the reporters used
+        by Chen et al.
 curation_history:
 - timestamp: '2026-06-03T00:00:00Z'
   curator: claude
@@ -463,16 +510,26 @@ curation_history:
     status and historical evidence; added experimental-system limits and an explicit
     assembly/permeability discussion.
   llm_assisted: true
+- timestamp: '2026-12-20T09:32:18Z'
+  curator: codex
+  action: CURATE_CAUSAL_GRAPH
+  changes: Link accumulation of RuBisCO and later detection of CcmK4 to carboxysome
+    biogenesis in Synechococcus elongatus PCC 7942. Distinguish the onset of the signal
+    from the start or completion of shell assembly. Retain the separate CcmK2 evidence
+    and both canonical examples. Supply an excerpt for the classification of the carboxysome
+    and recheck the earlier evidence.
+  llm_assisted: true
 discussions:
 - discussion_id: carboxysome-assembly-and-permeability-scope
   prompt: Resolve native transport, assembly chronology and lineage-specific carbon-concentrating
     mechanisms.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The supported PCC7942 coupling branch does not resolve the order or complete
-    requirements of assembly. CcmN-associated CcaA was not detected in the represented
-    pulldown, and CcmM carbonic-anhydrase activation is not established. The S39A
-    phenotype does not isolate flux from shell organization. Engineered alpha-shell
+  rationale: Imaging in PCC 7942 places a detectable RuBisCO focus before a clear
+    CcmK4 signal. The timing of the other shell proteins, the cause of shell recruitment
+    and the point of complete closure remain open. CcmN-associated CcaA was not detected
+    in the represented pulldown, and CcmM carbonic-anhydrase activation is not established.
+    The S39A phenotype does not isolate flux from shell organization. Engineered alpha-shell
     pH measurements and synthetic whole-shell gas simulations cannot set universal
     native permeability, internal pH or CO2-retention values. Complete alpha assembly
     and carbonic-anhydrase chemistry need separate directly supported branches.
