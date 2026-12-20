@@ -246159,6 +246159,66 @@
         "note": "Strain NPM01. Table 1 reports high-speed-video launch measurements from six spores, with mean initial speed 1.42 +/- 0.12 m/s (s.e.m.); the listed flight distance is modeled, not directly measured. Organisms and culture methods at https://doi.org/10.1371/journal.pone.0004163 identify NPM01 as isolated from a contaminated manufacturing facility and report spore formation on potato dextrose agar within 24 h. That primary provenance passage was read directly; no engineered-strain origin is inferred. NCBI Taxonomy resolves the species ID and label. This example concerns NPM01 under the reported conditions, not every strain or life stage."
       }
     ],
+    "causal_graphs": [
+      {
+        "graph_id": "ballistospore_coalescence_and_motion",
+        "title": "Physical basis of ballistospore discharge",
+        "description": "The graph covers the motion of a mature spore. It stops at release.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "Images show a drop moving with a departing spore. The authors use physical analysis to explain why the spore moves. The graph excludes spore development and later flight. Observations on model particles do not establish a fungal protein mechanism.",
+        "physical_driver": "ballistospore_drop_coalescence",
+        "nodes": [
+          {
+            "node_id": "ballistospore_drop_coalescence",
+            "label": "Coalescence of liquid on the spore surface",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Liquid on the spore surface merges with a drop. The authors attribute the accompanying motion to surface tension."
+          },
+          {
+            "node_id": "ballistospore_momentum",
+            "label": "Momentum imparted to a mature spore",
+            "node_type": "STATE",
+            "description": "The spore has acquired momentum during coalescence."
+          },
+          {
+            "node_id": "ballistospore_release_trait",
+            "label": "ballistospore discharge",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000661"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "ballistospore_drop_coalescence",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "ballistospore_momentum",
+            "description": "The authors attribute the change in momentum to coalescence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pone.0004163",
+                "snippet": "a fast redistribution of mass, which imparts momentum to the spore",
+                "notes": "Stolze-Rybczynski et al. (2009) explain momentum transfer in the Introduction. Figure 1c shows a drop accompanying a departing spore of Armillaria tabescens. Table 1 reports measurements for Sporobolomyces salmonicolor. Figure 3 shows modeled trajectories."
+              }
+            ]
+          },
+          {
+            "subject": "ballistospore_momentum",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "ballistospore_release_trait",
+            "description": "The momentum imparted to the mature spore accounts for its departure.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1242/jeb.029975",
+                "snippet": "creates a momentum that propels the spore forward",
+                "notes": "Noblin, Yang and Dumais (2009), abstract. The authors relate movement of the spore to momentum transfer. This supports the physical explanation across studies without attributing their observations to the yeast isolate in the other paper."
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "discussions": [
       {
         "discussion_id": "ballistospore-discharge-scope-and-hierarchy",
@@ -246173,10 +246233,12 @@
         "discussion_id": "ballistospore-discharge-mechanism-and-readouts",
         "prompt": "Keep measured discharge, formation defects and physical models distinct.",
         "kind": "KNOWLEDGE_GAP",
-        "status": "OPEN",
+        "status": "RESOLVED",
         "rationale": "The cited studies support a surface-tension mechanism, not an unknown-mechanism claim. A causal graph is deferred until the full mechanical study and supplementary observations are inspected and the repository's protein-required MECHANISTIC graph convention is reconciled with a physical coalescence mechanism. Do not invent a protein motor or label a physical causal model NONMECHANISTIC merely to pass the audit. PHS1 possession or expression does not establish discharge; the 2014 formation-defect experiments do not isolate a universal ejection pathway. Negative mirror transfer can reflect impaired production, release or subsequent growth. The 2017 study at https://pmc.ncbi.nlm.nih.gov/articles/PMC5550963/ remains an unread research lead: PMC returned a challenge and two XML requests failed. It is not counted as verified evidence.",
         "posed_by": "codex",
-        "posed_date": "2026-10-07"
+        "posed_date": "2026-10-07",
+        "resolved_date": "2026-12-20",
+        "resolution_note": "The 2017 paper and its written supplement were subsequently reviewed (DOI:10.1098/rsif.2017.0083). The model particles and simulations provide physical context. The graph uses the fungal observations and their mechanical interpretation in the 2009 studies. Evidence for a developmental role of Phs1 does not establish its involvement in the release of a mature spore. The physical mechanism is now represented separately from protein-mediated mechanisms."
       }
     ],
     "curation_history": [
@@ -246192,6 +246254,13 @@
         "curator": "codex",
         "action": "CORRECTED_EVIDENCE_SNIPPET",
         "changes": "Replaced the subjectless Results fragment with a complete, exact Introduction sentence describing Buller's-drop fusion (#1781). Updated the section locator; retained the original minting event and all experimental and source-access qualifications.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-20T19:22:19Z",
+        "curator": "codex",
+        "action": "CURATE_PHYSICAL_MECHANISM",
+        "changes": "Link observed spore release to its physical explanation with separate edge citations. Resolve the discussion about the physical model and developmental readouts after checking the primary reports, written supplement and source taxonomy. Keep the hierarchy question open. Preserve the definition, canonical example and all existing evidence.",
         "llm_assisted": true
       }
     ]

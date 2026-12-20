@@ -15512,7 +15512,7 @@ window.searchData = [
   "discussion_id": "ballistospore-discharge-mechanism-and-readouts",
   "prompt": "Keep measured discharge, formation defects and physical models distinct.",
   "kind": "KNOWLEDGE_GAP",
-  "status": "OPEN",
+  "status": "RESOLVED",
   "is_gap": "Knowledge gap",
   "source_name": "ballistospore discharge",
   "source_id": "traitmech:000661",
