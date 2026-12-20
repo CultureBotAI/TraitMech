@@ -291970,6 +291970,16 @@
         "reference": "DOI:10.1128/EC.00203-13",
         "snippet": "These strains are wild isolates, except for A56.",
         "notes": "Materials and Methods, Strains and growth conditions; reverified in the preserved publisher PDF text extraction. NRRL1555 appears in the preceding list and A56 is distinguished as backcrossed. Native PDF retrieval was denied; no figure pixels were acquired from this source. This supports provenance, not a separate phototropism experiment."
+      },
+      {
+        "reference": "DOI:10.1111/j.1751-1097.1996.tb05674.x",
+        "snippet": "roughly to the same extent in far UV and blue light",
+        "notes": "Campuzano et al. (1996), abstract. In Phycomyces blakesleeanus, the first mutant class shows a similar change in phototropic sensitivity in both spectral regions. The second class retains greater sensitivity in the far ultraviolet. The comparison addresses groups and supplies no effect size for an individual strain."
+      },
+      {
+        "reference": "DOI:10.1104/pp.91.4.1586",
+        "snippet": "positive phototropic bending under far UV irradiation",
+        "notes": "Popescu et al. (1989), abstract. At low intensity, sporangiophores can bend toward far-ultraviolet light. The authors also observed conditions with no net curvature. Wavelength alone cannot predict the direction of growth."
       }
     ],
     "canonical_examples": [
@@ -292026,22 +292036,29 @@
         "action": "CURATE_FUNGAL_PHOTOTROPISM_MAD_PROTEINS",
         "changes": "Add one representative fungal graph with 11 nodes and 12 edge-evidenced relationships. Separate native MadA/MadB/MadC contributions to positive sporangiophore bending from heterologous MadA-MadB and MadC-Ras associations, yeast heat-shock complementation and mycelial WC-family photoinduction. Do not infer native light-dependent complex assembly, Ras GTP hydrolysis, direct promoter occupancy, transcription-to-bending mediation or an established asymmetric-growth pathway. The single MadC-mutant transcriptome comparison remains context, with its prose/Figure4 count discrepancy retained. Add five unreviewed NRRL1555 protein references in verified proteome UP000077315: MadA A0A167JAR0 entry40, MadB A0A167PTN4 entry43, MadC A0A167JXY3 entry32, RasA A0A162WM86 entry42 and RasB A0A163E1H2 entry42, all sequence1. Complete primary MadA/MadB/MadC deposition translations match the selected references. Native DQ229146/madA and DQ229145/wcoA labels resolve the reversed2006 footnote; current L51 records and historical stocks or constructs remain distinct. Retain the broad definition, identifier, parent and PROPOSED status, while refreshing source scopes and the natural NRRL1555 canonical-example note. Broad domain identifiers are not used as exact whole-protein groundings. Ten selected source objects and immutable library records were verified, with publication pending; twenty exact evidence occurrences retained. Sanz supplementary content, raw RNA-seq and three spreadsheets remain uninspected. No paid research, delegation, independent sign-off or status promotion.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-20T01:23:53Z",
+        "curator": "codex",
+        "action": "CURATE_CAUSAL_GRAPH",
+        "changes": "Extend the Phycomyces graph to include growth away from a light source in the reported far-ultraviolet comparison. Add five relationships and two reviewed labels. Distinguish light intensity, direction and wavelength. Match madA parental lines and madC strain A905 across papers. Preserve the gene-level madB comparison while leaving the A865 allele unresolved. Keep the light sensor and the route to asymmetric growth open. Preserve all five protein examples and all earlier relationships.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "phototropism_fungal_mad_proteins",
-        "title": "Fungal Mad proteins, directional growth and assay-bounded signaling evidence",
-        "description": "Native contributions to positive phototropism, separately scoped protein-association, heterologous complementation and mycelial transcription observations.",
+        "title": "Growth toward and away from light in Phycomyces",
+        "description": "MadA, MadB and MadC contribute to both directions of sporangiophore bending in Phycomyces blakesleeanus. The graph also records protein associations, heterologous complementation and mycelial transcription in their respective assay contexts.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Representative Phycomyces blakesleeanus mechanism. Sporangiophore bending, mycelial transcript measurements, yeast association/complementation and recombinant E. coli copurification are distinct experimental contexts. The graph deliberately leaves the molecular link to asymmetric growth unresolved: no direct native light-to-Ras activation, GTPase catalysis, promoter occupancy, calcium/vesicle/polarity pathway or transcription-to-bending mediation is asserted. Whole-protein references have verified strain/proteome identity and deposited MadA/MadB/MadC sequence matches, without authenticating every experimental stock or fusion. Other fungal phototropism mechanisms and negative responses remain within the trait but outside this positive realization.",
+        "scope_notes": "The two growth responses come from different illumination comparisons. In the far ultraviolet, the direction depends on intensity, wavelength and other light cues. The genetic evidence supports contributions to curvature. The identity of the far-ultraviolet sensor and the steps linking light to asymmetric growth remain unresolved. Mycelial transcription, yeast interactions and complementation, and recombinant protein copurification in E. coli are separate observations. They leave native Ras activation, GTP hydrolysis, promoter occupancy and effects on growth polarity open. The reference sequences represent NRRL 1555 and do not authenticate each experimental stock or fusion.",
         "nodes": [
           {
             "node_id": "ptrop_trait",
             "label": "phototropism",
             "node_type": "TRAIT",
             "grounding": "traitmech:000598",
-            "description": "Directional growth in response to light. The represented positive fungal response is one realization, not a requirement that every organism or wavelength produces growth toward light."
+            "description": "Growth toward or away from a light source. The two responses shown here illustrate how the same fungus can express this trait in different directions."
           },
           {
             "node_id": "ptrop_directional_light",
@@ -292237,6 +292254,22 @@
                 ]
               }
             ]
+          },
+          {
+            "node_id": "ptrop_far_uv",
+            "label": "unilateral far-ultraviolet illumination",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "Light arriving from one side in the far-ultraviolet comparisons that elicited growth away from the source. The authors use the term far ultraviolet for the tested spectral region.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "ENVO:21001216 covers ultraviolet radiation across a broader spectral range and lacks the directional condition. ENVO:01001216 specifies a stellar origin."
+          },
+          {
+            "node_id": "ptrop_bending_away",
+            "label": "sporangiophore growth away from far-ultraviolet light",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The growing sporangiophore curves away from the illuminated side. Negative phototropism describes the direction of curvature. The organ continues to grow.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0009638 covers either direction and has response to blue light as a parent in the checked release. GO:0009411 covers many ultraviolet responses. GO:0046957 describes phototaxis. None specifies growth of this organ away from the light."
           }
         ],
         "edges": [
@@ -292405,6 +292438,91 @@
                 "reference": "DOI:10.1073/pnas.0900879106",
                 "snippet": "madA or madB",
                 "notes": "Selected transcript responses are impaired in the madB mutant background. This is a distinct endpoint from sporangiophore bending and from heterologous MadA-MadB association."
+              }
+            ]
+          },
+          {
+            "subject": "ptrop_far_uv",
+            "predicate": "positively regulates",
+            "predicate_id": "RO:0002213",
+            "object": "ptrop_bending_away",
+            "description": "In the reported negative-response range, light from one side elicits bending away from the source.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s004250050321",
+                "snippet": "Far-UV light elicits negative phototropism",
+                "notes": "Galland (1998), abstract. The two single-cue responses have opposite directions. The combined-light comparisons show that competing cues can change the outcome. The positive predicate describes induction of bending away from the source."
+              },
+              {
+                "reference": "DOI:10.1007/BF00326304",
+                "snippet": "NRRL 1555 90 90",
+                "notes": "Campuzano et al. (1994), Table 2. The two angles for NRRL 1555 have equal magnitudes. The column headings specify growth away from the far-ultraviolet source and toward the blue source. The authors report a near-ultraviolet component in the former illumination."
+              }
+            ]
+          },
+          {
+            "subject": "ptrop_mada",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "ptrop_bending_away",
+            "description": "MadA contributes to the capacity of the sporangiophore to curve away from far-ultraviolet light.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/BF00326304",
+                "snippet": "A896, A897, and A898 were defective in the madA gene",
+                "notes": "Campuzano et al. (1994), Tables 1\u20133. A896, A897, A898 and the madA comparator A22 show zero curvature in the far-ultraviolet column while retaining gravity and obstacle responses. Table 1 pairs the first three strains with parents A893, A894 and A895, respectively. Idnurm et al. (2006) independently identify madA lesions in A893 and A895."
+              }
+            ]
+          },
+          {
+            "subject": "ptrop_madb",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "ptrop_bending_away",
+            "description": "The madB comparator and the broader class comparison implicate MadB in the negative response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/BF00326304",
+                "snippet": "madA, madB, and madC",
+                "notes": "Campuzano et al. (1994), Tables 1\u20133 and discussion. A865 shows zero curvature in the far-ultraviolet comparison and retains gravity and avoidance responses. The paper consistently assigns A865 to madB. Tables 1 and 2 print different allele numbers, 104 and 106. Only the gene assignment is used."
+              },
+              {
+                "reference": "DOI:10.1111/j.1751-1097.1996.tb05674.x",
+                "snippet": "genes madA, B, C, I",
+                "notes": "The 1996 comparison explicitly includes madB in the class with altered sensitivity in both spectral regions. Its group result leaves the identity of the A865 allele unresolved."
+              }
+            ]
+          },
+          {
+            "subject": "ptrop_madc",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "ptrop_bending_away",
+            "description": "MadC contributes to negative curvature in the far-ultraviolet comparison.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/BF00326304",
+                "snippet": "A905 was affected in the madC gene",
+                "notes": "Campuzano et al. (1994), Tables 1\u20133. A905 and the madC comparator A702 show zero bending in the far-ultraviolet comparison. Both retain gravity and avoidance responses. The reported complementation test places A905 with A702."
+              },
+              {
+                "reference": "DOI:10.1038/srep44790",
+                "snippet": "allele 5: strain A905",
+                "notes": "Polaino et al. (2017), Figure 1, genetic analysis and Supplementary Table S1. The later mapping study identifies A905 with madC. Its figure groups alleles by sequence and the supplement uses the historical madC406 designation. The earlier study supplies the directional comparison."
+              }
+            ]
+          },
+          {
+            "subject": "ptrop_bending_away",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "ptrop_trait",
+            "description": "Directional growth away from the source is an instance of negative phototropism.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s004250050321",
+                "snippet": "bending away from the light source",
+                "notes": "Galland (1998), abstract. The growing sporangiophore curves away from the source. The endpoint is growth orientation, distinct from a change in elongation rate or locomotion."
               }
             ]
           }
