@@ -52,6 +52,22 @@ evidence:
     binding affinity, an obligatory intracellular intermediate or an exact polyamine
     species. The source-specific recombinant sequence and unresolved DLS length discrepancy
     remain qualified.
+- reference: DOI:10.1073/pnas.2211549119
+  snippet: very closely matched
+  notes: Heintze et al. (2022), PMID:36459651, Results and Fig. 3B. The authors found
+    that pore densities and spatial distributions in the rescue lines approached wild
+    type. They scored 50 wild-type valves and 13 to 19 valves per modified line. These
+    are valve counts. The box plots show medians for three knockout and three rescue
+    lines per gene. Rescue lines vary. The text reports means for the density comparisons.
+- reference: DOI:10.1038/s42003-026-10583-4
+  snippet: Si-dependent morphology of the valves
+  notes: Aram et al. (2026), PMID:42373950, Figs. 1–3 and 6. The study revisits the
+    earlier single mutants. The dAnk1 and dAnk3 double mutant had very few pores under
+    ample silicate. Long gaps between ribs became more frequent with limited silicate.
+    The study detected no significant genotype difference in soluble silica per cell
+    or in insoluble silica per cell divided by squared cell diameter (Fig. 3B–C and
+    Methods). Those comparisons do not establish equal total silica production or
+    a transport mechanism.
 discussions:
 - discussion_id: diatom-frustule-production-scope-and-mappings
   prompt: Keep frustule-element formation distinct from possession and other silica
@@ -129,11 +145,21 @@ curation_history:
     Data 5, reproduce Supplementary Table 2 with the group means and preserve the
     limits on replication and molecular interpretation.
   llm_assisted: true
+- timestamp: '2026-12-19T23:47:18Z'
+  curator: codex
+  action: CURATE_CAUSAL_GRAPH
+  changes: Add the contribution of dAnk1, dAnk2 and dAnk3 to the patterning of cribrum
+    pores during cell-wall silica deposition in Thalassiosira pseudonana. Check each
+    individual reference against Dataset S01. Distinguish differences in pore position
+    and density from silicate-dependent gaps and from size-normalized silica measurements.
+    Preserve the Silicanin-1 evidence and leave direct molecular interactions open.
+  llm_assisted: true
 causal_graphs:
 - graph_id: frustule_sin1_silica_deposition
-  title: Sin1 contributes to diatom cell-wall silica deposition
-  description: In Thalassiosira pseudonana, Sin1 contributes to the amount of silica
-    in the wall and to the pattern of short silica bridges between the ribs of a valve.
+  title: Silica deposition and patterning of diatom valves
+  description: In Thalassiosira pseudonana, Silicanin-1 contributes to wall silica
+    deposition and the formation of short bridges between valve ribs. The dAnk proteins
+    influence the number and arrangement of pores in the silica between ribs.
   scope_status: MECHANISTIC
   scope_notes: A representative T. pseudonana CCMP1335 branch links Sin1 to cell-wall
     biosilica deposition and the frustule-production phenotype. The 2019 three-line
@@ -148,7 +174,11 @@ causal_graphs:
     Cas9 activity; ammonium-associated morphology changes motivated the source conditions.
     Isolated-wall mechanics are distinct from live-cell fitness. Other diatoms, inherited
     valves, scales, setae and auxospore structures are outside this representative
-    mechanism claim.
+    mechanism claim. In the same species, the dAnk comparisons address a separate
+    feature of developing valves. Pore density changes in opposite directions across
+    the single mutants. The effects of combined dAnk1 and dAnk3 loss depend on silicate
+    availability. These observations establish a contribution to patterning without
+    establishing a direct interaction with Sin1, a pore template or a silica transporter.
   nodes:
   - node_id: frustule_sin1
     label: Silicanin-1
@@ -225,6 +255,113 @@ causal_graphs:
       of the pinned GO release for labels and synonyms naming valve cross-connections,
       a frustule or silica deposition did not identify an exact match. The valve itself
       is a structure.
+  - node_id: frustule_dank1
+    node_type: GENE_OR_PROTEIN
+    label: dAnk1
+    gene_symbols:
+    - dAnk1
+    description: Ankyrin repeat protein dAnk1 associated with developing diatom valves.
+    protein_examples:
+    - uniprot_id: UniProtKB:B8C482
+      protein_label: dAnk1
+      gene_symbol: THAPSDRAFT_23225
+      taxon_id: NCBITaxon:35128
+      taxon_label: Thalassiosira pseudonana
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-19'
+      entry_version: 62
+      sequence_version: 1
+      proteome_id: UP000001449
+      role: The 538-residue reference represents dAnk1 in the studied species. UniProt
+        retains a generic name and predicted protein status. The article and supplementary
+        protein table establish the name and locus. The accession describes the reference
+        protein, distinct from the experimental fusion proteins and altered alleles.
+      evidence:
+      - reference: DOI:10.1073/pnas.2211549119
+        snippet: dAnk1 (Tp23225)
+        notes: Heintze et al. (2022), Results and Fig. 1. Dataset S01, Sheet1 row
+          365, pairs THAPSDRAFT_23225 with B8C482 as a single accession with 10 peptide
+          hits. The tagged protein showed a relatively uniform distribution at the
+          developing valve.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The InterPro matches IPR036770 and IPR052420 describe broader
+      protein groups. None uniquely identifies dAnk1. The individual accession belongs
+      on the taxon-specific example.
+  - node_id: frustule_dank2
+    node_type: GENE_OR_PROTEIN
+    label: dAnk2
+    gene_symbols:
+    - dAnk2
+    description: Ankyrin repeat protein dAnk2 associated with developing diatom valves.
+    protein_examples:
+    - uniprot_id: UniProtKB:B8C237
+      protein_label: dAnk2
+      gene_symbol: THAPSDRAFT_5147
+      taxon_id: NCBITaxon:35128
+      taxon_label: Thalassiosira pseudonana
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-19'
+      entry_version: 83
+      sequence_version: 1
+      proteome_id: UP000001449
+      role: The 622-residue reference represents dAnk2 in the studied species. UniProt
+        retains a generic name and predicted protein status. The article and supplementary
+        protein table establish the name and locus. The accession describes the reference
+        protein, distinct from the experimental fusion proteins and altered alleles.
+      evidence:
+      - reference: DOI:10.1073/pnas.2211549119
+        snippet: dAnk2 (Tp5147)
+        notes: Heintze et al. (2022), Results and Fig. 1. Dataset S01, Sheet1 row
+          969, pairs THAPSDRAFT_5147 with B8C237 as a single accession with 7 peptide
+          hits. The tagged protein showed a punctate distribution at the developing
+          valve. The separate tube phenotype concerns fultoportulae.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR002110, IPR036770 and IPR052420 and Pfam PF12796
+      and PF13857 describe domains or broader groups. None uniquely identifies dAnk2.
+      The individual accession belongs on the taxon-specific example.
+  - node_id: frustule_dank3
+    node_type: GENE_OR_PROTEIN
+    label: dAnk3
+    gene_symbols:
+    - dAnk3
+    description: Ankyrin repeat protein dAnk3 associated with developing diatom valves.
+    protein_examples:
+    - uniprot_id: UniProtKB:B8BSB4
+      protein_label: dAnk3
+      gene_symbol: THAPSDRAFT_21058
+      taxon_id: NCBITaxon:35128
+      taxon_label: Thalassiosira pseudonana
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-19'
+      entry_version: 65
+      sequence_version: 1
+      proteome_id: UP000001449
+      role: The 488-residue reference represents dAnk3 in the studied species. UniProt
+        retains a generic name and predicted protein status. The article and supplementary
+        protein table establish the name and locus. The accession describes the reference
+        protein, distinct from the experimental fusion proteins and altered alleles.
+      evidence:
+      - reference: DOI:10.1073/pnas.2211549119
+        snippet: dAnk3 (Tp21058)
+        notes: Heintze et al. (2022), Results and Fig. 1. Dataset S01, Sheet1 row
+          258, pairs THAPSDRAFT_21058 with B8BSB4 as a single accession with 11 peptide
+          hits. The tagged protein showed a punctate distribution at the developing
+          valve. Its single-mutant pore phenotype can be distinguished from the gaps
+          under combined loss of dAnk1 and dAnk3.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The InterPro matches IPR036770 and IPR052420 describe broader
+      protein groups. None uniquely identifies dAnk3. The individual accession belongs
+      on the taxon-specific example.
+  - node_id: frustule_cribrum_pore_patterning
+    label: patterning of cribrum pores in the diatom valve
+    node_type: BIOLOGICAL_PROCESS
+    description: Formation of an array of small openings as silica fills the space
+      between the valve ribs. The spacing and density of these openings describe different
+      aspects of the pattern.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The pinned GO release yielded response terms for silicon dioxide
+      and a cuticle mineralization term. None describes the formation of this pore
+      array. A pore is a structure and does not name the patterning process.
   edges:
   - subject: frustule_sin1
     predicate: contributes to
@@ -292,6 +429,70 @@ causal_graphs:
         adjacent ribs in Figure 2. The relation classifies bridge formation as one
         part of wall deposition in this species. A valve can still form with very
         few bridges.
+  - subject: frustule_dank1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: frustule_cribrum_pore_patterning
+    description: dAnk1 contributes to the position and density of pores between valve
+      ribs.
+    evidence:
+    - reference: DOI:10.1073/pnas.2211549119
+      snippet: single row of pores
+      notes: Heintze et al. (2022), Figs. 2 and 3. Pores often occupied one central
+        row. Mean density fell to 65.3 pores per square micrometre from 105.4 in wild
+        type. The rescue comparison supports a contribution to patterning.
+    - reference: DOI:10.1038/s42003-026-10583-4
+      snippet: clustering centrally between adjacent ribs
+      notes: Aram et al. (2026), Fig. 1, silicate-replete cells. The dAnk1 line again
+        showed pores concentrated midway between the ribs.
+  - subject: frustule_dank2
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: frustule_cribrum_pore_patterning
+    description: dAnk2 contributes to the normal density of cribrum pores.
+    evidence:
+    - reference: DOI:10.1073/pnas.2211549119
+      snippet: was ~40% increased
+      notes: Heintze et al. (2022), Figs. 2 and 3. Mean density rose to 147.2 pores
+        per square micrometre from 105.4 in wild type. Loss of dAnk2 increased density
+        even though the mean diameter decreased. The rescue comparison supports a
+        contribution to patterning.
+    - reference: DOI:10.1038/s42003-026-10583-4
+      snippet: increase in pore density
+      notes: Aram et al. (2026), Fig. 1, silicate-replete cells. The dAnk2 line again
+        had more pores per unit area. This result concerns the small openings between
+        ribs, independently of the structures at the valve rim.
+  - subject: frustule_dank3
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: frustule_cribrum_pore_patterning
+    description: dAnk3 contributes to pore density and the continuity of pore rows.
+    evidence:
+    - reference: DOI:10.1073/pnas.2211549119
+      snippet: positions in these rows are skipped
+      notes: Heintze et al. (2022), Figs. 2 and 3. Mean density fell to 48.8 from
+        105.4 pores per square micrometre. The neighbor distributions suggest skipped
+        positions within otherwise regularly spaced rows. Figure 3A–B gives counts
+        per square micrometre. The corresponding unit in the dAnk3 text lacks the
+        negative sign. The rescue comparison supports a contribution to patterning.
+    - reference: DOI:10.1038/s42003-026-10583-4
+      snippet: reduction in pore number
+      notes: Aram et al. (2026), Fig. 1, silicate-replete cells. The dAnk3 line again
+        had fewer pores. The silicate-dependent gaps in the double mutant cannot be
+        attributed to dAnk3 alone.
+  - subject: frustule_cribrum_pore_patterning
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: frustule_silica_deposition
+    description: Cribrum pores take shape during silica deposition between the growing
+      ribs of the valve.
+    evidence:
+    - reference: DOI:10.1073/pnas.2211549119
+      snippet: remains silica free
+      notes: Heintze et al. (2022), Results and Fig. 4A–D. Images of successive developmental
+        stages show silica spreading between ribs while small openings persist. The
+        proposed droplet model in the accompanying diagrams is an interpretation of
+        the images.
 canonical_examples:
 - taxon_id: NCBITaxon:35128
   taxon_label: Thalassiosira pseudonana
