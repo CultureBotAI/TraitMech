@@ -13037,7 +13037,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#pha_granule_carbon_energy_storage"
   ],
-  "rationale": "Primary H16 polymerization and PhaM organization are represented. Broader synthase classes, phasins, PhaR regulation, exact depolymerase reactions, nutrient responses and reserve-dependent fitness require source-specific curation. Santolin 2024 (DOI:10.1016/j.jbc.2024.107523) combines engineered Re2058/pCB113 extracts, binding assays and E. coli reporter tests; its working model is not a fully demonstrated native H16 cycle. Bresan 2016 (DOI:10.1038/srep26612) finds no detectable native granule coating with a phospholipid-binding reporter, but this is not chemical exclusion of every lipid in every taxon. The legacy GO granule definition must not silently impose a phospholipid monolayer.",
+  "rationale": "The position of visible granules helps explain inheritance in H16. It remains unclear what limits the growth of an individual granule and how often two granules fuse. Beeby et al. (DOI:10.1128/JB.06125-11) describe a discontinuous surface layer. A phospholipid reporter did not detect a native coating in the comparisons of Bresan et al. (DOI:10.1038/srep26612). Neither observation establishes universal surface chemistry. The monolayer in the definition of GO:0070088 remains a limitation of the legacy cross-reference. The regulatory model of Santolin et al. (DOI:10.1016/j.jbc.2024.107523) combines several experimental systems. Phasin and PhaR regulation, depolymerization, nutrient responses, fitness effects and other PHA lineages still require separate evidence.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
