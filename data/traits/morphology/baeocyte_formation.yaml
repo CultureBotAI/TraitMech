@@ -56,15 +56,17 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-07'
 - discussion_id: baeocyte-formation-mechanism
-  prompt: Resolve developmental mechanisms without inferring them from sequence features.
+  prompt: What initiates partitioning, and how do the division planes develop in each
+    strain?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: Formation, release and subsequent growth are distinct stages. Do not
-    impose an invariant cell count, diameter, release route, motility, dormancy, sheath
-    state or lack of growth between divisions on the whole class. Gene predictions
-    and static morphology do not establish a protein-resolved formation mechanism.
-    A causal graph is deferred pending direct perturbation evidence and authority-verified
-    protein examples; the mechanism is not claimed biologically absent.
+  rationale: In Waterburya agarophytonicola KI4, many small daughters occupy the space
+    inside the mother cell before release. Wall breakage releases them. The images
+    show different cells and leave the order of individual divisions open. Successive
+    binary divisions in Pleurocapsa sp. CALU 1126 do not establish that sequence in
+    KI4. The class requires no fixed count, size, release route, motility, dormancy,
+    sheath state or growth interval. A protein mechanism remains open pending functional
+    evidence for baeocyte production and verified protein examples in the same organism.
   posed_by: codex
   posed_date: '2026-10-07'
 curation_history:
@@ -77,3 +79,62 @@ curation_history:
     morphology distinct from resistant endospores, coenobia and inferred protein mechanisms;
     existing records unchanged.
   llm_assisted: true
+- timestamp: '2026-12-26T07:37:54Z'
+  curator: codex
+  action: CURATE_PHYSICAL_MECHANISM
+  changes: Connect division within the maternal wall to the small size of the enclosed
+    daughters in Waterburya agarophytonicola KI4. Separate formation from wall rupture
+    and subsequent growth. Leave the order of divisions and the molecular trigger
+    open.
+  llm_assisted: true
+causal_graphs:
+- graph_id: waterburya_enclosed_partitioning
+  title: How one mother cell gives rise to many small daughters
+  description: In Waterburya agarophytonicola KI4, division partitions the contents
+    of a mature cell while its wall still encloses the daughters. Each daughter occupies
+    only part of the space inside that wall. The wall then breaks and releases the
+    baeocytes.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: Bonthond et al. describe multiple fission and show many distinct daughters
+    within a single maternal outline. This geometry explains why the enclosed daughters
+    are smaller than the mother. Figure 4 shows different cells. It does not reveal
+    the sequence of division planes, the timing of growth between divisions or the
+    trigger for fission. Wall rupture explains release and occurs after the daughters
+    have formed.
+  physical_driver: maternal_cell_partition_before_wall_rupture
+  nodes:
+  - node_id: maternal_cell_partition_before_wall_rupture
+    label: Partitioning of the mother cell before its wall breaks
+    node_type: BIOLOGICAL_PROCESS
+    description: The maternal wall surrounds the cell as internal divisions split
+      its contents into separate compartments.
+  - node_id: cyanobacterial_baeocyte_formation_trait
+    label: baeocyte formation
+    node_type: TRAIT
+    description: A cyanobacterium produces small reproductive cells called baeocytes
+      inside a mother cell.
+    grounding: traitmech:000672
+  edges:
+  - subject: maternal_cell_partition_before_wall_rupture
+    predicate: causes
+    predicate_id: biolink:causes
+    object: cyanobacterial_baeocyte_formation_trait
+    description: Dividing one enclosed volume among many daughters limits the space
+      each can occupy. The daughters are already small and distinct before release.
+    evidence:
+    - reference: DOI:10.1007/s10482-021-01672-x
+      snippet: large, mature cells ready to form baeocytes through multiple fission
+      notes: Bonthond et al., species description on page 2199. The authors identify
+        multiple fission as the process that divides a mature cell. The description
+        also records smaller mother cells.
+    - reference: DOI:10.1007/s10482-021-01672-x
+      snippet: Aggregation of the cells and initial baeocyte formation within mother
+        cell
+      notes: Figure 4c on page 2200. The arrow identifies the dividing mother among
+        other cells. Panel b shows why neighboring cells outside this boundary cannot
+        by themselves establish division.
+    - reference: DOI:10.1007/s10482-021-01672-x
+      snippet: Unreleased baeocytes abundant, 64 or 128 per one mother cell
+      notes: Species description on page 2199 and Figure 4e–f. Many daughters fit
+        inside one maternal outline. These counts come from the text and apply to
+        the study. The genus description assigns wall breakage to release.

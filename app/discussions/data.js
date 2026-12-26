@@ -11625,7 +11625,7 @@ window.searchData = [
  },
  {
   "discussion_id": "baeocyte-formation-mechanism",
-  "prompt": "Resolve developmental mechanisms without inferring them from sequence features.",
+  "prompt": "What initiates partitioning, and how do the division planes develop in each strain?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -11633,7 +11633,7 @@ window.searchData = [
   "source_id": "traitmech:000672",
   "source_file": "baeocyte_formation.yaml",
   "attaches_to": [],
-  "rationale": "Formation, release and subsequent growth are distinct stages. Do not impose an invariant cell count, diameter, release route, motility, dormancy, sheath state or lack of growth between divisions on the whole class. Gene predictions and static morphology do not establish a protein-resolved formation mechanism. A causal graph is deferred pending direct perturbation evidence and authority-verified protein examples; the mechanism is not claimed biologically absent.",
+  "rationale": "In Waterburya agarophytonicola KI4, many small daughters occupy the space inside the mother cell before release. Wall breakage releases them. The images show different cells and leave the order of individual divisions open. Successive binary divisions in Pleurocapsa sp. CALU 1126 do not establish that sequence in KI4. The class requires no fixed count, size, release route, motility, dormancy, sheath state or growth interval. A protein mechanism remains open pending functional evidence for baeocyte production and verified protein examples in the same organism.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
