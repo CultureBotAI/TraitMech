@@ -12543,7 +12543,7 @@ window.searchData = [
  },
  {
   "discussion_id": "nonconstricting-ring-mechanism",
-  "prompt": "Separate ring morphogenesis from adhesion and infection mechanisms.",
+  "prompt": "What evidence shows how the tip of the curved branch closes a nonconstricting ring?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12551,10 +12551,14 @@ window.searchData = [
   "source_id": "traitmech:000680",
   "source_file": "fungal_nonconstricting_ring_trap_formation.yaml",
   "attaches_to": [],
-  "rationale": "The observed developmental sequence is not evidence that a particular protein is necessary or sufficient. Formation, adhesion, capture, penetration and digestion are separate endpoints; formation alone does not guarantee capture in every condition. A protein-resolved causal graph needs direct perturbation/complementation evidence and taxon-paired accessions. Do not transfer inflation mechanisms from constricting rings or adhesion proteins from knobs and nets. No universal stalk length, detachment, induction medium or prey requirement is asserted; mechanism is deferred, not claimed absent.",
+  "rationale": "Saikawa and Takahashi describe the tip joining without the opposing bud seen in their constricting comparator. Their time series for the TGU isolate covers development. The quoted caption for Figure 8 describes a ring already in use. It cannot show what brought the tip into contact or caused fusion.\n\nAn uninflated loop is ambiguous. A constricting ring can already be closed while it is still immature. Likewise, a species name in a list of strains gives no result for ring formation. The studies below illustrate both limits.\n\nKeep ring closure separate from adhesion, capture, penetration and digestion. The studies leave open how stalk length and detachment vary and whether all rings require the same growth conditions or the presence of prey. A molecular explanation needs direct evidence for a protein in this type of ring and a verified identity in the same organism. Results for inflating rings, adhesive knobs and nets cannot supply that link.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1111/lam.12557",
+   "DOI:10.1111/lam.12557",
+   "DOI:10.1038/s41467-023-43235-w"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_nonconstricting_ring_trap_formation.html#nonconstricting-ring-mechanism"
  },
