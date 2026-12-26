@@ -35,6 +35,13 @@ canonical_examples:
     that also reduced swimming and swarming, so pleiotropy is possible. Exemplifies
     non-flagellar surface motility, a mechanism independent of the flagellar motor.'
   reference: DOI:10.1038/s41467-024-52732-5
+- taxon_id: NCBITaxon:3055
+  taxon_label: Chlamydomonas reinhardtii
+  reference: DOI:10.1038/s41598-020-79887-7
+  note: Coppola and Kantsler measured the swimming speed of wild-type cells after
+    the pump stopped. The tracks in Figure 3 show individual cells moving through
+    the liquid. This example concerns swimming itself, independent of any preference
+    for a particular viscosity.
 causal_graphs:
 - graph_id: motility_locomotion_machinery
   scope_status: NONMECHANISTIC
@@ -214,6 +221,122 @@ causal_graphs:
     - reference: DOI:10.1038/s41467-024-50277-1
       notes: The archaellum enables cell motility in archaea.
     predicate_id: METPO:2007700
+- graph_id: motility_algal_flagellar_propulsion
+  title: How an inner dynein arm helps a green alga swim
+  description: Chlamydomonas reinhardtii pulls itself through water with two beating
+    flagella. The alpha heavy chain helps build the I1 arm inside each flagellum.
+    Cells lacking I1 still swim, but cover less ground in the same time even when
+    their flagella beat at nearly the usual frequency.
+  scope_status: MECHANISTIC
+  scope_notes: This example concerns propulsion in a biflagellate alga. The speed
+    comparisons come from cells with outer dynein arms. A separate study of cells
+    with one flagellum links I1 to the shape of the stroke. The two studies leave
+    open how much of the speed difference that change in stroke explains. Swimming
+    alone does not establish a directional response to a stimulus.
+  nodes:
+  - node_id: motility_algal_i1_alpha
+    label: dynein I1 alpha heavy chain
+    node_type: GENE_OR_PROTEIN
+    description: The alpha heavy chain is one of two distinct heavy chains in the
+      I1 inner arm of a motile flagellum.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Dynein motor domains are shared with the beta heavy chain and
+      with other axonemal dyneins. A family identifier would lose the distinction
+      between the two I1 chains. The protein example identifies the alpha chain.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q9SMH3
+      protein_label: Dynein-1-alpha heavy chain, flagellar inner arm I1 complex
+      gene_symbol: DHC1
+      taxon_id: NCBITaxon:3055
+      taxon_label: Chlamydomonas reinhardtii
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-16'
+      entry_version: 129
+      sequence_version: 1
+      role: DHC1, also called PF9 or IDA1, encodes the alpha heavy chain of the I1
+        inner dynein arm. The accession identifies the intact protein in this species.
+        The studies used several strains, some lacking all or part of this chain.
+      evidence:
+      - reference: DOI:10.1091/mbc.8.4.607
+        snippet: the Dhc1 gene encodes the 1 alpha Dhc subunit
+        notes: Myster et al. (1997), abstract. Immunoblotting identified the subunit.
+          The reviewed UniProt entry links DHC1 to both locus names.
+  - node_id: motility_algal_i1_assembly
+    label: inner dynein arm assembly
+    node_type: BIOLOGICAL_PROCESS
+    description: Subunits of I1 assemble together at their characteristic position
+      on the microtubule scaffold inside the flagellum.
+    grounding: GO:0036159
+  - node_id: motility_algal_swimming_stroke
+    label: cilium movement involved in cell motility
+    node_type: BIOLOGICAL_PROCESS
+    description: The two flagella beat in a breaststroke pattern. The shape and timing
+      of the power and recovery strokes affect how the cell moves through the liquid.
+    grounding: GO:0060294
+  - node_id: motility_algal_trait
+    label: motility
+    node_type: TRAIT
+    description: The organism can move through its surroundings under its own power.
+      Here a single algal cell swims through liquid.
+    grounding: METPO:1000701
+  edges:
+  - subject: motility_algal_i1_alpha
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: motility_algal_i1_assembly
+    description: The alpha chain helps other I1 subunits assemble in the flagellum.
+      Part of the chain can support assembly even when its motor domain is absent.
+    evidence:
+    - reference: DOI:10.1091/mbc.8.4.607
+      snippet: the pf9-3 mutant fails to assemble the I1 inner arm complex
+      notes: Myster et al. (1997), abstract. Biochemical and structural observations
+        link loss of the DHC1 product to loss of the I1 arm.
+    - reference: DOI:10.1083/jcb.146.4.801
+      snippet: still assembled with the 1β Dhc and other I1 subunits
+      notes: Myster et al. (1999), abstract. Short alpha chains lacking the motor
+        domain supported partially functional complexes in the correct position.
+  - subject: motility_algal_i1_assembly
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: motility_algal_swimming_stroke
+    description: An intact I1 arm helps the beating flagella drive the cell forward.
+      Cells without I1 swim more slowly, and cells with a partially functional arm
+      recover much of the lost speed.
+    evidence:
+    - reference: DOI:10.1083/jcb.146.4.801
+      snippet: their swimming velocities are intermediate in speed between pf9 and
+        wild type
+      notes: Myster et al. (1999), Results and Table II, outer arms present. Wild
+        type and pf9-3 swam at 150.3 and 72.3 µm/s on average, with mean beat frequencies
+        of 61.1 and 60.8 Hz. G4+OA and E2+OA reached 136.9 and 136.7 µm/s with a truncated
+        alpha chain.
+    - reference: DOI:10.1002/cm.21252
+      snippet: the shortened recovery stroke of ida1 flagella
+      notes: Wilson et al. (2015), Discussion and Figure 12. These cells had one flagellum
+        and rotated in place. The study shows how the stroke differs in the absence
+        of I1. It did not measure forward swimming in these cells.
+  - subject: motility_algal_swimming_stroke
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: motility_algal_trait
+    description: The paired flagella pull the cell through the liquid. Individual
+      swimming tracks show displacement of the whole cell.
+    evidence:
+    - reference: DOI:10.1038/s41598-020-79887-7
+      snippet: achieves locomotion through breaststroke-like beating
+      notes: Coppola and Kantsler, Introduction. The authors identify the two flagella
+        and describe how the alga swims.
+    - reference: DOI:10.1038/s41598-020-79887-7
+      snippet: Swimming velocity of wild-type (top) and short flagella (bottom) Chlamydomonas
+        reinhardtii algae
+      notes: Coppola and Kantsler, Figure 2a. The top panel reports wild-type swimming
+        speeds after the pump stopped. The comparison concerns flagellar length and
+        does not identify an I1 defect.
+    - reference: DOI:10.1038/s41598-020-79887-7
+      snippet: typical 3s trajectories for CR swimming in different viscosity media
+      notes: Coppola and Kantsler, Figure 3. The lower panels show paths of individual
+        cells. The scale varies across panels, so apparent path lengths alone cannot
+        establish a speed difference.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.904440+00:00'
   curator: seed_from_metpo
@@ -356,4 +479,12 @@ curation_history:
     this record is an upper class whose graph is NONMECHANISTIC and spans alternative
     mechanisms. Taxon ids and labels were verified against NCBI taxonomy and every
     DOI resolved through Crossref. No gene or operon was promoted to a primary entry.'
+  llm_assisted: true
+- timestamp: '2026-12-26T10:14:37Z'
+  curator: codex
+  action: CURATE_ALGAL_MOTILITY
+  changes: Add Chlamydomonas reinhardtii as a swimming example. Link the alpha heavy
+    chain to I1 assembly, the flagellar stroke and cell movement. Separate the speed
+    measurements in swimming cells from the stroke observations in cells with one
+    flagellum. Retain the earlier overview of microbial locomotion.
   llm_assisted: true
