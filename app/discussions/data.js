@@ -18738,7 +18738,7 @@ window.searchData = [
  },
  {
   "discussion_id": "myzocytosis-native-feeding-mechanism",
-  "prompt": "Separate observed aspiration from inferred apparatus and protein functions.",
+  "prompt": "What moves prey contents through the feeding tube after contact?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -18746,10 +18746,16 @@ window.searchData = [
   "source_id": "traitmech:000631",
   "source_file": "myzocytosis.yaml",
   "attaches_to": [],
-  "rationale": "Fixed-cell contact ultrastructure does not establish every step by continuous observation. The 2023 paper cites earlier cytochalasin experiments; those experiments were not independently audited here. Its CellMask staining description alone is not accepted as proof of a specific actin mechanism. The 2024 molecular data are from a different isolate than the feeding micrographs, and trichocyst-mediated capture remains uncertain. The 2012 study did not measure the proposed toxin. Obtain taxon-paired functional evidence before adding protein accessions or a causal graph. Ancestral feeding and apicomplexan invasion similarities are hypotheses, not proof of one universal apparatus or molecular mechanism.",
+  "rationale": "In Oxytoxum lohmannii, a current brings prey to the front of the cell. Shrinkage of the prey and deformation of plastids show what happens during transfer. They leave the force driving it unresolved. The time over which a prey cell shrinks and the duration of an entire feeding event measure different things. A plastid inside a grazer can also remain after the grazer has engulfed a whole cell and discarded other material. To distinguish the routes, the observation must establish what crosses the feeding connection. The driver needs evidence in that same feeding event or a directly comparable one. In Cooney et al., the isolate used for molecular data differs from the one imaged. The role of trichocysts in capture remains uncertain. The earlier Colpodella review found that fixed sections and membrane staining could not establish a specific role for actin. The earlier experiments it cited were outside that review. The Karlodinium study did not measure the proposed toxin. Similarity to other forms of feeding or invasion alone cannot establish a shared apparatus.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 5,
+  "evidence_refs": [
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1038/s41598-024-56848-y",
+   "DOI:10.1038/s41598-024-56848-y",
+   "DOI:10.1073/pnas.2220100120"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/myzocytosis.html#myzocytosis-native-feeding-mechanism"
  },
