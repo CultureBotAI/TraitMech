@@ -20363,7 +20363,7 @@ window.searchData = [
  },
  {
   "discussion_id": "axopodial-contraction-assay-comparability",
-  "prompt": "Establish comparable time-resolved assays for rapid axopodial contraction.",
+  "prompt": "Which measurements track the length of a single axopodium throughout rapid contraction?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -20371,7 +20371,7 @@ window.searchData = [
   "source_id": "traitmech:000682",
   "source_file": "rapid_axopodial_contraction.yaml",
   "attaches_to": [],
-  "rationale": "Carried forward from axopodial-contraction-scope-and-parent when only its hierarchy gap was resolved. Preserve stimulus, cell state, projection identity, length readout and temporal resolution when comparing assays. The published speed is not a universal cutoff; re-elongation, slow structural loss and drug-induced microtubule disassembly alone do not establish the rapid physiological response. No new comparative assay or biological experiment was performed by this hierarchy repair.",
+  "rationale": "In Actinocoryne contractilis the film shows when shrinkage becomes visible, while the curves track the stalk. In Echinosphaerium needle deflection measures force during a contact response. The reports of feeding and stimulated contraction in Raphidocystis contractilis give speeds under different conditions. Comparing rates requires the same projection landmarks, a time scale and a clear account of the stimulus and cell state. Keep slow retraction and subsequent regrowth separate from the rapid response. The evidence does not establish a common speed threshold.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
