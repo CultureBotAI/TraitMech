@@ -20502,7 +20502,7 @@ window.searchData = [
  },
  {
   "discussion_id": "rheotropism-native-mechanism-and-exemplars",
-  "prompt": "Resolve strain provenance and discriminate mechanical from chemical cues.",
+  "prompt": "How does airflow change growth on the two sides of a bending sporangiophore?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -20510,7 +20510,7 @@ window.searchData = [
   "source_id": "traitmech:000600",
   "source_file": "rheotropism.yaml",
   "attaches_to": [],
-  "rationale": "Flow can redistribute chemical signals as well as impose mechanical forces. Do not require a direct mechanoreceptor or transfer a mechanism across species, growth stages or fluid media. Inspect the remaining full texts and establish natural strain provenance and NCBI identity before adding canonical examples. Resolve native causal evidence and taxon-paired protein accessions before a mechanistic graph; do not use NONMECHANISTIC to bypass grounding requirements.",
+  "rationale": "The measured paths establish windward growth in Phycomyces blakesleeanus NRRL 1555(-). The moving barrier changes the airflow. Even a stationary surface can affect the direction of growth. A measurement of how far the whole stalk extends under load cannot locate a difference between its two sides. The study could not distinguish the proposed effect of gas transfer from sensing by a receptor. Do not assign this strain to the other studies or generalize the response to all growth stages. A physical mechanism needs direct evidence linking local changes to the bend. A molecular mechanism also needs functional evidence and verified protein examples in the same organism.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
