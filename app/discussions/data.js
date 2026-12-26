@@ -16706,7 +16706,7 @@ window.searchData = [
  },
  {
   "discussion_id": "diatom-perizonium-production-exemplars-and-mechanisms",
-  "prompt": "What determines where the first transverse band forms and how later bands are added?",
+  "prompt": "What positions the bands, and why do their ends meet in some parts of the wall but leave gaps elsewhere?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16714,14 +16714,15 @@ window.searchData = [
   "source_id": "traitmech:000693",
   "source_file": "diatom_perizonium_production.yaml",
   "attaches_to": [],
-  "rationale": "Figures 4 and 5 identify the species of each illustrated Plagiogramma auxospore. The captions leave the parental clones unspecified. The authors name pairs in Figures 14D and 16E, where they show valves of the progeny. Those pair assignments cannot be transferred to the earlier band images. Table 2 distinguishes the original isolates, the same clones after years in culture and their progeny.\n\nThe silica label helps locate a band relative to the first valve. Comparing different cells leaves the interval between deposits unresolved. An explanation of band placement still needs evidence linking a physical process or identified molecular machinery to the formation of the bands in the same species. Shape control is a separate question.",
+  "rationale": "In Plagiogramma tsawwassen the ends of successive open bands meet along the ventral side. Their contacts form the seam visible in Figure 5B. The image cannot tell us how the cell positions the ends or whether they adhere. The timing model in the 2017 paper draws on an early stage of P. staurophorum. It cannot establish the interval between deposits in P. tsawwassen.\n\nThe distinction between alignment and contact matters in the 2022 study of clone HK328. The transverse bands usually leave a gap along the ventral surface, but the authors report contact nearer the ends of the cell. Mather and colleagues describe a longitudinal perizonium in Tabularia fasciculata even in the absence of transverse bands. A ventral seam is therefore one arrangement within the trait.\n\nFigures 4 and 5 identify the species of each illustrated Plagiogramma auxospore. The captions leave the parental clones unspecified. The authors name pairs in Figures 14D and 16E, where they show valves of the progeny. Those pair assignments cannot be transferred to the earlier band images. Table 2 distinguishes the original isolates, the same clones after years in culture and their progeny.\n\nThe silica label helps locate a band relative to the first valve. What initiates silica deposition and whether the bands constrain the shape of the growing cell remain separate questions.",
   "num_experiments": 0,
-  "num_evidence": 4,
+  "num_evidence": 5,
   "evidence_refs": [
    "DOI:10.1371/journal.pone.0272778",
    "DOI:10.1371/journal.pone.0272778",
    "DOI:10.1371/journal.pone.0181413",
-   "DOI:10.1371/journal.pone.0181413"
+   "DOI:10.1371/journal.pone.0181413",
+   "DOI:10.1371/journal.pone.0272778"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/diatom_perizonium_production.html#diatom-perizonium-production-exemplars-and-mechanisms"
