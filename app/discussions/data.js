@@ -2960,15 +2960,17 @@ window.searchData = [
  },
  {
   "discussion_id": "druantia-type-ii-full-system-defense-gap",
-  "prompt": "Resolve full-system defense and accessory functions beyond isolated DruE assays.",
+  "prompt": "What evidence connects the complete type II locus to defense in its source organism?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Druantia type II system",
   "source_id": "traitmech:000579",
   "source_file": "druantia_type_ii_system.yaml",
-  "attaches_to": [],
-  "rationale": "DruM/F/G/E possession is an architecture class, not an assay result or a universal helicase mechanism. Hou et al. version 2 provides real DruE biochemistry; the remaining gap is not absence of protein evidence. RCSB entry 9WAE entity 1 maps Pf-5 PFL_3016 to UniProtKB:Q4KCB1, a live unreviewed entry checked 2026-10-03. No full-system causal graph is asserted because native-host phage restriction, accessory regulation and the unwinding-to-restriction transition are unresolved. The measured isolated-protein results remain in the evidence notes. Do not transfer type-III nuclease chemistry to type II or turn mitomycin-C growth effects into an infection trigger. A missing profile or incomplete assembly cannot establish component absence; inspect complete locus context. Organism-level subtype possession classes are not disjoint because a genome may encode several loci.",
+  "attaches_to": [
+   "causal_graphs#druantia_ii"
+  ],
+  "rationale": "Doron and colleagues list type II directly in Table 1. Payne and colleagues use it as the point of comparison for a different variant. These passages establish the classification. The full system remains an open question.\n\nDruM/F/G/E possession is an architecture class, not an assay result or a universal helicase mechanism. Hou et al. version 2 provides real DruE biochemistry; the remaining gap is not absence of protein evidence. RCSB entry 9WAE entity 1 maps Pf-5 PFL_3016 to UniProtKB:Q4KCB1, a live unreviewed entry checked 2026-10-03. No full-system causal graph is asserted because native-host phage restriction, accessory regulation and the unwinding-to-restriction transition are unresolved. The measured isolated-protein results remain in the evidence notes. Do not transfer type-III nuclease chemistry to type II or turn mitomycin-C growth effects into an infection trigger. A missing profile or incomplete assembly cannot establish component absence; inspect complete locus context. Organism-level subtype possession classes are not disjoint because a genome may encode several loci.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

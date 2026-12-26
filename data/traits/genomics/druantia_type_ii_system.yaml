@@ -47,6 +47,11 @@ evidence:
     and three total matches are required; no forbidden slots are declared. A call
     alone need not establish the complete DruM/F/G/E architecture. Exchangeable matches
     and missing profiles do not establish biological equivalence or component absence.'
+- reference: DOI:10.1126/science.aar4120
+  snippet: Druantia DruABCDE (type I) DruMFGE (type II) DruHE (III)
+  notes: Doron et al., Table 1, opening of the Druantia row. This entry names type
+    II directly. In the Payne et al. passage above, type II serves as the comparison
+    for a different variant. The two passages address locus classification.
 canonical_examples:
 - taxon_id: NCBITaxon:220664
   taxon_label: Pseudomonas protegens Pf-5
@@ -57,23 +62,30 @@ canonical_examples:
     taxon 220664 to Pseudomonas protegens Pf-5.'
 discussions:
 - discussion_id: druantia-type-ii-full-system-defense-gap
-  prompt: Resolve full-system defense and accessory functions beyond isolated DruE
-    assays.
+  prompt: What evidence connects the complete type II locus to defense in its source
+    organism?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: DruM/F/G/E possession is an architecture class, not an assay result or
-    a universal helicase mechanism. Hou et al. version 2 provides real DruE biochemistry;
-    the remaining gap is not absence of protein evidence. RCSB entry 9WAE entity 1
-    maps Pf-5 PFL_3016 to UniProtKB:Q4KCB1, a live unreviewed entry checked 2026-10-03.
+  rationale: 'Doron and colleagues list type II directly in Table 1. Payne and colleagues
+    use it as the point of comparison for a different variant. These passages establish
+    the classification. The full system remains an open question.
+
+
+    DruM/F/G/E possession is an architecture class, not an assay result or a universal
+    helicase mechanism. Hou et al. version 2 provides real DruE biochemistry; the
+    remaining gap is not absence of protein evidence. RCSB entry 9WAE entity 1 maps
+    Pf-5 PFL_3016 to UniProtKB:Q4KCB1, a live unreviewed entry checked 2026-10-03.
     No full-system causal graph is asserted because native-host phage restriction,
     accessory regulation and the unwinding-to-restriction transition are unresolved.
     The measured isolated-protein results remain in the evidence notes. Do not transfer
     type-III nuclease chemistry to type II or turn mitomycin-C growth effects into
     an infection trigger. A missing profile or incomplete assembly cannot establish
     component absence; inspect complete locus context. Organism-level subtype possession
-    classes are not disjoint because a genome may encode several loci.
+    classes are not disjoint because a genome may encode several loci.'
   posed_by: codex
   posed_date: '2026-10-03'
+  attaches_to:
+  - causal_graphs#druantia_ii
 curation_history:
 - timestamp: '2026-10-03T21:24:00Z'
   curator: codex
@@ -92,3 +104,81 @@ curation_history:
     of new defence system variants after checking primary PMC8565338 XML; the snippet,
     architecture claim and Figure 2C locator are unchanged. Addresses issue #1639.'
   llm_assisted: true
+- timestamp: '2026-12-26T18:11:34Z'
+  curator: codex
+  action: DOCUMENT_DRUANTIA_TYPE_II_CLASSIFICATION
+  changes: Add the direct Table 1 entry and trace the two locus types to their shared
+    family. Identify which variant the later quotation describes. Keep the full-system
+    question open and preserve the definition, hierarchy and example.
+  llm_assisted: true
+causal_graphs:
+- graph_id: druantia_type_ii_classification
+  title: Which locus does the type II comparison describe?
+  description: Doron and colleagues list type II under Druantia. Payne and colleagues
+    compare a different variant with type II. The two records share a family and describe
+    distinct locus types.
+  scope_status: NONMECHANISTIC
+  scope_notes: Each link classifies organisms by the loci they possess. The comparison
+    covers types II and IV only. An organism can carry separate loci of both types.
+    Family membership alone leaves activity in that organism unresolved.
+  nodes:
+  - node_id: druantia_ii
+    label: Druantia type II system
+    node_type: TRAIT
+    grounding: traitmech:000579
+    description: The original table names type II. It serves as the reference for
+      the later comparison.
+  - node_id: druantia_family
+    label: Druantia system
+    node_type: TRAIT
+    grounding: traitmech:000234
+    description: Druantia includes the types in the original table and the later type
+      IV proposal.
+  - node_id: druantia_iv
+    label: Druantia type IV system
+    node_type: TRAIT
+    grounding: traitmech:000577
+    description: The variant that Payne and colleagues compare with type II has its
+      own record.
+  - node_id: defense_system
+    label: phage defense system
+    node_type: TRAIT
+    grounding: traitmech:000209
+    description: This parent class groups Druantia with other phage defense system
+      families.
+  edges:
+  - subject: druantia_ii
+    predicate: is a
+    object: druantia_family
+    description: Type II appears under Druantia in the original classification.
+    evidence:
+    - reference: DOI:10.1126/science.aar4120
+      snippet: Druantia DruABCDE (type I) DruMFGE (type II) DruHE (III)
+      notes: The second entry in the Druantia row of Table 1 supplies the type II
+        name directly. The table groups loci by type and leaves the activity of any
+        particular example open.
+    predicate_id: rdfs:subClassOf
+  - subject: druantia_iv
+    predicate: is a
+    object: druantia_family
+    description: The authors compare a proposed fourth Druantia type with type II.
+    evidence:
+    - reference: DOI:10.1093/nar/gkab883
+      snippet: the Druantia-like system lacks the type II requisite DruM and DruG
+        proteins, instead encoding a hypothetical protein
+      notes: The subject of this sentence is the variant. Type II provides the comparison.
+        The type IV assignment comes from the earlier review of Figure 2C and the
+        accompanying Results. The excerpt alone omits the numeral IV.
+    predicate_id: rdfs:subClassOf
+  - subject: druantia_family
+    predicate: is a
+    object: defense_system
+    description: Druantia belongs to the phage defense system category.
+    evidence:
+    - reference: https://raw.githubusercontent.com/mdmparis/defense-finder-models/afb0e5a8b466be53586b13266f5d38d98c3ac268/List_system_article.md
+      snippet: '| Druantia | 10\.1126/science\.aar4120 | Systematic discovery of antiphage
+        defense systems in the microbial pangenome |'
+      notes: The DefenseFinder article list links the family name to the original
+        antiphage system paper. The row refers to the family as a whole. It provides
+        no separate test of type II activity.
+    predicate_id: rdfs:subClassOf
