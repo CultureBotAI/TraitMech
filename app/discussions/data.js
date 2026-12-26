@@ -12599,7 +12599,7 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-rhizomorph-formation-and-function",
-  "prompt": "Separate formation from transport, invasion and gene mechanisms.",
+  "prompt": "What brings separate hyphae together at the growing tip of a rhizomorph?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12607,10 +12607,15 @@ window.searchData = [
   "source_id": "traitmech:000662",
   "source_file": "fungal_rhizomorph_formation.yaml",
   "attaches_to": [],
-  "rationale": "Formation does not by itself prove pathogenicity, low-oxygen adaptation, a fixed invasion force or a universal hollow canal. Pareek et al. distinguish air pores from rhizomorphs; oxygen measurements on cut structures do not show intact-rind permeability. Their Results/Table 1 onset discrepancy remains unresolved. Culture versus field observations and hyphal/tip counts require explicit conditions and denominators. Physical growth and aeration have experimental support, but a formation-regulatory graph requires further primary perturbation evidence and authority-verified protein examples. No complete protein pathway is inferred from expression, gene possession, osmolyte composition or structure alone. The graph is deferred, not claimed to be biologically absent.",
+  "rationale": "In Armillaria luteobubalina, rhizomorphs arise from air pores. The extracellular patches joining parallel hyphae belong to the pore. In A. gallica, the force measurements start with a tip that has already formed. In Pusillomyces cuieirasensis, a branched aerial network can bear structures that the authors attribute to an unidentified colonist. None of these observations shows how hyphae first assemble into a common tip. A causal account needs evidence linking a local interaction to that transition in the same fungus. The reported onset dates for A. luteobubalina still disagree. Oxygen transport through cut structures leaves the permeability of the intact rind unresolved. Formation alone establishes neither an ability to cause disease nor an adaptation to low oxygen.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 4,
+  "evidence_refs": [
+   "DOI:10.1016/j.mycres.2005.09.006",
+   "DOI:10.1016/j.fgb.2009.04.005",
+   "DOI:10.3114/fuse.2024.14.03",
+   "DOI:10.3114/fuse.2024.14.03"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_rhizomorph_formation.html#fungal-rhizomorph-formation-and-function"
  },
