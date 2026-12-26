@@ -213864,10 +213864,10 @@
       },
       {
         "discussion_id": "necridium-formation-mechanism",
-        "prompt": "Resolve the formation mechanism without inferring protein causality.",
+        "prompt": "What selects a cell for degeneration, and what starts membrane breakdown?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "Cell degeneration, communication loss and fragmentation are observed, but the inspected evidence does not establish a protein-resolved necridium-formation mechanism. SepJ sequence similarity and septal localization in the 2014 paper do not establish its causal role in necridium formation. Programmed cell death is an interpretation, not proof of conserved apoptosis machinery. Do not impose a fixed cell shape, spacing, cold trigger, adhesion function or fitness benefit. A causal graph is deferred pending direct mechanism evidence and authority-verified protein examples; the mechanism is not claimed biologically absent.",
+        "rationale": "In Mastigocladus laminosus SAG 4.84, the authors infer that membrane breakdown proceeds mainly from one end of the separation cell. That observation explains how a local break can form. The identity of the initiating signal and the cause of the asymmetry remain open. SepJ sequence similarity and localization at cell junctions do not establish a role in selecting or dismantling the cell. A molecular mechanism requires functional evidence and verified protein examples in the same organism. The observations do not imply conserved apoptosis machinery, fixed cell shape or spacing, a cold trigger, adhesion or a fitness benefit.",
         "posed_by": "codex",
         "posed_date": "2026-10-08"
       }
@@ -213879,6 +213879,64 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added necridium formation with three primary DOI references, three verbatim snippets and a source-qualified SAG 4.84 example. Ignored-and-hidden novelty and current-main/worktree/complete-open-PR reservation checks support 000674 and v550 block 1062700-1062799. Kept separation-cell morphology distinct from hormogonium formation, generic cell death and inferred protein mechanisms; existing records unchanged. Timestamp is observed UTC curation time.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T08:10:48Z",
+        "curator": "codex",
+        "action": "CURATE_PHYSICAL_MECHANISM",
+        "changes": "Connect membrane breakdown at one end of a degenerating cell to formation of a local break point. Distinguish the sealed neighbor from the remnant and leave the trigger, cell selection and timing of sealing open.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "mastigocladus_local_membrane_breakdown",
+        "title": "How one cell becomes a break point in a filament",
+        "description": "In Mastigocladus laminosus SAG 4.84, the membrane of a degenerating cell breaks down mainly at one end. The opening leaves a weak point in the chain of cells. After separation, an empty remnant can remain on the released filament while the living cell at the new tip has sealed boundaries.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "N\u00fcrnberg and colleagues interpret the uneven membrane stain in Figure 5B\u2013D together with the remnant and sealed cell in Figure 6. The panels show different preparations. They support a local loss of membrane continuity during formation of the separation cell. They do not track the order of membrane loss and sealing in one cell. The graph leaves open which cell begins to degenerate, what starts the process and what force finally parts the filament. The lack of tracer recovery over 24 seconds is a separate observation.",
+        "physical_driver": "asymmetric_necridial_membrane_breakdown",
+        "nodes": [
+          {
+            "node_id": "asymmetric_necridial_membrane_breakdown",
+            "label": "Membrane breakdown mainly at one end of a degenerating cell",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The cytoplasmic membrane loses continuity at one end of a cell in the chain. The adjacent cell retains its own membrane boundary."
+          },
+          {
+            "node_id": "necridium_formation_trait",
+            "label": "necridium formation",
+            "node_type": "TRAIT",
+            "description": "A filamentous cyanobacterium forms a degenerating cell at which the chain can separate.",
+            "grounding": "traitmech:000674"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "asymmetric_necridial_membrane_breakdown",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "necridium_formation_trait",
+            "description": "Loss of membrane continuity opens the degenerating cell at one end. This creates a site where the chain can part while the neighboring cell stays enclosed. The opening accounts for the physical separation stage of necridium formation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12506",
+                "snippet": "the cytoplasmic membrane of the necridium deteriorates mainly from one terminus of the cell",
+                "notes": "N\u00fcrnberg et al., accepted manuscript, page 18, lines 383\u2013386. The authors infer the direction of membrane loss from Figure 5B\u2013D. In Figure 6A a remnant at the released end lacks the DNA signal of the adjacent cells."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12506",
+                "snippet": "Filament breakage, however, is only possible by the disintegration of the membranes of the necridium.",
+                "notes": "Page 18, lines 381\u2013382. The authors interpret membrane breakdown as necessary for release. This does not establish that it initiates differentiation or suffices to pull the filament apart."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12506",
+                "snippet": "plasma membrane (PM) and outer membrane (OM) are sealed at the terminal cell",
+                "notes": "Figure 6B caption on page 36 and electron micrograph on page 42. The new terminal cell has sealed membranes. The image shows the endpoint and leaves the timing of sealing open."
+              }
+            ]
+          }
+        ]
       }
     ]
   },

@@ -12959,7 +12959,7 @@ window.searchData = [
  },
  {
   "discussion_id": "necridium-formation-mechanism",
-  "prompt": "Resolve the formation mechanism without inferring protein causality.",
+  "prompt": "What selects a cell for degeneration, and what starts membrane breakdown?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12967,7 +12967,7 @@ window.searchData = [
   "source_id": "traitmech:000674",
   "source_file": "necridium_formation.yaml",
   "attaches_to": [],
-  "rationale": "Cell degeneration, communication loss and fragmentation are observed, but the inspected evidence does not establish a protein-resolved necridium-formation mechanism. SepJ sequence similarity and septal localization in the 2014 paper do not establish its causal role in necridium formation. Programmed cell death is an interpretation, not proof of conserved apoptosis machinery. Do not impose a fixed cell shape, spacing, cold trigger, adhesion function or fitness benefit. A causal graph is deferred pending direct mechanism evidence and authority-verified protein examples; the mechanism is not claimed biologically absent.",
+  "rationale": "In Mastigocladus laminosus SAG 4.84, the authors infer that membrane breakdown proceeds mainly from one end of the separation cell. That observation explains how a local break can form. The identity of the initiating signal and the cause of the asymmetry remain open. SepJ sequence similarity and localization at cell junctions do not establish a role in selecting or dismantling the cell. A molecular mechanism requires functional evidence and verified protein examples in the same organism. The observations do not imply conserved apoptosis machinery, fixed cell shape or spacing, a cold trigger, adhesion or a fitness benefit.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
