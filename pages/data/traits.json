@@ -22364,7 +22364,7 @@
     "identifier": "METPO:1000622",
     "label": "halotolerant",
     "definition": "A halophily preference in which an organism can tolerate high salt concentrations but does not require them for growth.",
-    "definition_source": "DOI:10.1093/femsre/fuy009",
+    "definition_source": "DOI:10.3390/genes10050381",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -22374,30 +22374,40 @@
     "evidence": [
       {
         "reference": "DOI:10.1093/femsre/fuy009",
-        "snippet": "highly halotolerant representatives",
-        "notes": "Supports halotolerant microorganisms as high-salt tolerant without strict salt requirement."
+        "snippet": "the synthesis or accumulation of organic osmotic, so-called compatible solutes",
+        "notes": "The review describes a strategy shared by microbes with different salt requirements. Solute accumulation alone does not establish whether the organism also grows at low salinity."
       },
       {
         "reference": "PMID:27621824",
         "snippet": "Halomonas massiliensis sp. nov., a new halotolerant bacterium",
         "notes": "Organism example: Halomonas massiliensis is described as halotolerant."
+      },
+      {
+        "reference": "DOI:10.3390/genes10050381",
+        "snippet": "Most of these fungi do not require salt for growth and have optimum growth in the absence of salt.",
+        "notes": "The authors call these fungi halotolerant in the next sentence. They distinguish growth at high salt from a requirement for it. A salt-free optimum is a feature of the fungi in this passage, not a requirement of the trait."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2018.03238",
+        "snippet": "colony formation over an extended period in the presence of salt or glucose",
+        "notes": "The left plot in Figure 6A shows colony formation by Saccharomyces cerevisiae BY4741 at elevated NaCl relative to the control without added NaCl. Figure 7 assesses viability after exposure. The glucose comparison addresses another trait."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:1570",
-        "taxon_label": "Halobacillus halophilus",
-        "note": "Model halotolerant/moderately halophilic bacterium (chloride-dependent osmoadaptation). Staphylococcus aureus is the classic salt-tolerant clinical exemplar.",
-        "reference": "PMID:18442383"
+        "taxon_id": "NCBITaxon:4932",
+        "taxon_label": "Saccharomyces cerevisiae",
+        "reference": "DOI:10.3389/fmicb.2018.03238",
+        "note": "Stratford et al. report growth of budding yeast with and without added NaCl. Table S1 (pp. 1 and 9) lists an NaCl minimum inhibitory concentration of 2.4 M for NCYC 87, a distillery isolate (https://www.ncyc.co.uk/catalogue/saccharomyces-cerevisiae-87). This is the first concentration with no detectable growth. The table specifies two weeks and the broth Methods specify 28 days. Figure 6A compares colonies at elevated NaCl with a control without added NaCl in the laboratory strain BY4741. The Gpd1 comparison applies to that strain."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "halotolerant_salt_stress_response",
-        "title": "Halotolerant salt-stress response mechanism",
-        "description": "Evidence-backed causal sketch linking halotolerance to survival under high salinity without strict salt requirement.",
+        "title": "How microbes cope with salt stress",
+        "description": "Several groups of microbes accumulate compatible solutes in saline environments. Some also require salt for growth.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "scope_notes": "This overview describes strategies shared by organisms with different salt requirements. The pathway examples do not establish a salt requirement or assign a protein to a particular strain. The separate yeast graph addresses colony formation during prolonged exposure to salt.",
         "nodes": [
           {
             "node_id": "halotolerant_trait",
@@ -22649,6 +22659,135 @@
             "predicate_id": "RO:0002234"
           }
         ]
+      },
+      {
+        "graph_id": "yeast_gpd1_and_growth_in_salt",
+        "title": "How glycerol synthesis supports yeast growth in salt",
+        "description": "Gpd1 contributes to glycerol synthesis. Budding yeast lacking Gpd1 produced less glycerol under salt stress and stopped forming colonies at lower salt concentrations than the parent strain.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The growth comparison concerns Saccharomyces cerevisiae BY4741. Glycerol and colony formation were measured in separate cultures. The results support a contribution from glycerol synthesis but do not identify the glycerol content of an individual colony founder. The acute viability assay gave a different result. Other microbes can tolerate salt by other routes.",
+        "nodes": [
+          {
+            "node_id": "halotolerance_gpd1",
+            "label": "cytosolic NAD-dependent glycerol-3-phosphate dehydrogenase 1",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Gpd1 contributes to glycerol production during osmotic stress.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The activity term describes the reaction. A shared domain cannot distinguish the stress-responsive Gpd1 isoenzyme from Gpd2. The protein example identifies a reference sequence.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q00055",
+                "protein_label": "Glycerol-3-phosphate dehydrogenase [NAD(+)] 1",
+                "gene_symbol": "GPD1",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002311",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 229,
+                "sequence_version": 4,
+                "role": "S288c reference for the cytosolic Gpd1 enzyme. The BY4741 comparison identifies the same locus, YDL022W. The reference sequence does not establish the exact allele in BY4741 or NCYC 87.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                    "snippet": "the NADH-dependent cytosolic glycerol-3-phosphate dehydrogenase",
+                    "notes": "Albertyn et al. identify the enzyme encoded by GPD1. The reviewed entry links its activity annotation to this study (PMID:8196651)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "halotolerance_gpd_activity",
+            "label": "glycerol-3-phosphate dehydrogenase (NAD+) activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0141152",
+            "description": "In the direction of glycerol synthesis the enzyme uses NADH to reduce dihydroxyacetone phosphate to glycerol 3-phosphate."
+          },
+          {
+            "node_id": "halotolerance_glycerol_synthesis",
+            "label": "glycerol biosynthetic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0006114",
+            "description": "The cell makes glycerol, a compatible solute, through a phosphorylated intermediate."
+          },
+          {
+            "node_id": "yeast_colony_growth_with_salt",
+            "label": "colony growth during sustained salt exposure",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The fraction of cells that form colonies while NaCl remains present declines as the salt concentration rises."
+          },
+          {
+            "node_id": "halotolerance_in_yeast",
+            "label": "halotolerant",
+            "node_type": "TRAIT",
+            "grounding": "METPO:1000622",
+            "description": "The yeast grows at elevated salinity and also grows without added NaCl."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "halotolerance_gpd1",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "halotolerance_gpd_activity",
+            "description": "Gpd1 catalyzes the NADH-dependent reaction that supplies glycerol 3-phosphate.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                "snippet": "cytosolic glycerol-3-phosphate dehydrogenase, and we named it GPD1",
+                "notes": "Albertyn et al. identify the gene and its enzymatic activity. The reviewed reference entry assigns the same reaction."
+              }
+            ]
+          },
+          {
+            "subject": "halotolerance_gpd_activity",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "halotolerance_glycerol_synthesis",
+            "description": "The dehydrogenase supplies the intermediate for glycerol production. Free glycerol appears after removal of the phosphate group.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                "snippet": "gpd1 delta mutants produced very little glycerol",
+                "notes": "The authors report reduced glycerol production and sensitivity to osmotic stress. This observation alone does not isolate a salt effect."
+              }
+            ]
+          },
+          {
+            "subject": "halotolerance_glycerol_synthesis",
+            "predicate": "causally upstream of",
+            "predicate_id": "RO:0002411",
+            "object": "yeast_colony_growth_with_salt",
+            "description": "Gpd1 contributes to glycerol production and helps a fraction of the yeast population continue to form colonies under salt stress.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2018.03238",
+                "snippet": "complete growth inhibition at decreased salt and glucose concentrations",
+                "notes": "The salt plot shows that the strain lacking Gpd1 lost colony formation sooner as salinity increased. Table S2 reports less glycerol per cell in that strain at the intermediate salinity. The missing value at the highest salinity is not a zero."
+              },
+              {
+                "reference": "DOI:10.3389/fmicb.2018.03238",
+                "snippet": "Gpd1-dependent glycerol synthesis may be a key and relevant determinant enabling growth",
+                "notes": "The authors propose that glycerol synthesis helps explain the difference in growth. Colony counts and glycerol content come from separate measurements. Other effects of Gpd1 remain possible."
+              }
+            ]
+          },
+          {
+            "subject": "yeast_colony_growth_with_salt",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "halotolerance_in_yeast",
+            "description": "Growth in the continued presence of high salt, together with growth without added NaCl, demonstrates halotolerance in this yeast.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2018.03238",
+                "snippet": "growth of rare yeast subpopulations at low Aw, brought about by glucose and in particular salt",
+                "notes": "The left panel compares colony formation across NaCl concentrations with the control without added NaCl. Only a fraction of cells grew at the high end. Figure 7 tests survival after brief exposure and cannot substitute for that comparison."
+              }
+            ]
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -22784,6 +22923,40 @@
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope halotolerant_salt_stress_response=NONMECHANISTIC with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (ectABC_operon, betA_betB).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T22:46:47Z",
+        "curator": "codex",
+        "action": "CURATE_YEAST_GROWTH_IN_SALT",
+        "changes": "Add a yeast graph for sustained growth alongside the general salt response. Replace the chloride-dependent example with a measured yeast comparison and explain the limits of the former citation. Separate colony formation from acute viability.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "halotolerant-salt-requirement",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "RESOLVED",
+        "prompt": "Does the evidence for Halobacillus halophilus establish that it grows without a high salt requirement?",
+        "rationale": "The former example cited a review of chloride dependence. Growth under high salinity establishes only one part of this phenotype. A measurement of chloride dependence alone cannot establish the full range of NaCl concentrations compatible with growth.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-26",
+        "resolved_date": "2026-12-26",
+        "resolution_note": "Keep Halobacillus halophilus as a comparison. The cited studies do not establish both parts of the definition. The yeast study includes growth controls without added NaCl.",
+        "evidence": [
+          {
+            "reference": "DOI:10.1186/1746-1448-4-4",
+            "snippet": "The moderate halophile Halobacillus halophilus is the paradigm for chloride dependent growth in prokaryotes.",
+            "supports": "PARTIAL",
+            "explanation": "The authors of the review cited as PMID:18442383 call this organism a moderate halophile and discuss how it responds to chloride."
+          },
+          {
+            "reference": "DOI:10.1128/aem.64.10.3813-3817.1998",
+            "snippet": "the final yield was also strictly dependent on the Cl- concentration",
+            "supports": "PARTIAL",
+            "explanation": "The study measured growth as external chloride varied. The authors also report that bromide could substitute for chloride. Neither observation establishes growth without a high salt requirement."
+          }
+        ]
       }
     ]
   },

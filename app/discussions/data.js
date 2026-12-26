@@ -816,6 +816,26 @@ window.searchData = [
   "page_url": "../../pages/traits/ecology/periplasmic_bacterial_predation.html#periplasmic-predation-stage-evidence-limits"
  },
  {
+  "discussion_id": "halotolerant-salt-requirement",
+  "prompt": "Does the evidence for Halobacillus halophilus establish that it grows without a high salt requirement?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "RESOLVED",
+  "is_gap": "Knowledge gap",
+  "source_name": "halotolerant",
+  "source_id": "METPO:1000622",
+  "source_file": "halotolerant.yaml",
+  "attaches_to": [],
+  "rationale": "The former example cited a review of chloride dependence. Growth under high salinity establishes only one part of this phenotype. A measurement of chloride dependence alone cannot establish the full range of NaCl concentrations compatible with growth.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1186/1746-1448-4-4",
+   "DOI:10.1128/aem.64.10.3813-3817.1998"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/halotolerant.html#halotolerant-salt-requirement"
+ },
+ {
   "discussion_id": "abi2-family-boundary-gap",
   "prompt": "Resolve the natural Abi2 locus breadth, phage trigger, and AbiD/F-group mapping before minting narrower Abi2 mechanism children.",
   "kind": "KNOWLEDGE_GAP",
@@ -21495,9 +21515,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1066,
- "total_knowledge_gaps": 715,
- "total_source_entries": 704,
+ "total_discussions": 1067,
+ "total_knowledge_gaps": 716,
+ "total_source_entries": 705,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
