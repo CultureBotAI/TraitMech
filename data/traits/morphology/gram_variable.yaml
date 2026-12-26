@@ -131,6 +131,70 @@ causal_graphs:
       notes: The authors quantified a negative subset at one stage in the group that
         included Arthrobacter.
     predicate_id: METPO:2007500
+- graph_id: gram_variability_and_side_wall_lysis
+  title: Why more cells stained Gram negative as cultures aged
+  description: In cultures that already showed both Gram reactions, damage to the
+    side wall caused some nondividing cells to lyse. Those cells still looked like
+    rods but stained Gram negative. They increased the share of negative cells in
+    the mixture.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: Beveridge used a modified stain with a platinum marker. The reported
+    ranges apply to a group that included Arthrobacter globiformis. This graph explains
+    a change in the mixture as cultures entered stationary phase. It leaves open why
+    the earlier subset of dividing cells stained negative and what caused the side
+    wall lesions.
+  physical_driver: mixed_stain_side_wall_lesions
+  nodes:
+  - node_id: mixed_stain_side_wall_lesions
+    label: lesions in the side wall of nondividing cells
+    node_type: STATE
+    description: Local breaks in the side wall allowed some nondividing cells to rupture.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation specifies the side wall of a nondividing cell.
+      The general quality of damage in PATO and the cell wall term in GO each omit
+      that distinction.
+  - node_id: mixed_stain_cytolysis
+    label: cytolysis
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0019835
+    description: Beveridge reported lysis of the affected cells. They retained a rod
+      shape despite the damage.
+  - node_id: mixed_stain_gram_variability
+    label: gram variable
+    node_type: TRAIT
+    grounding: METPO:1000700
+    description: Both reactions occur in one culture. The change explained here is
+      an increase in the fraction of cells that stain Gram negative.
+  edges:
+  - subject: mixed_stain_side_wall_lesions
+    predicate: causes
+    predicate_id: biolink:causes
+    object: mixed_stain_cytolysis
+    description: Lesions in the side wall caused lysis in a subset of nondividing
+      cells.
+    evidence:
+    - reference: DOI:10.1128/jb.172.3.1609-1620.1990
+      snippet: lysis of nondividing cells by means of lesions in the side walls
+      notes: Beveridge identifies the side wall as the site of damage in these cells.
+        The earlier observation of fragility at the division site concerned cells
+        that had begun to form a septum.
+  - subject: mixed_stain_cytolysis
+    predicate: causes
+    predicate_id: biolink:causes
+    object: mixed_stain_gram_variability
+    description: Lysis added to the negative fraction in cultures where some cells
+      already stained negative and others positive.
+    evidence:
+    - reference: DOI:10.1128/jb.172.3.1609-1620.1990
+      snippet: increase toward gram negativity (now 15 to 40%) due to the increased
+        lysis
+      notes: Beveridge reports 10 to 30% negative cells in mid-exponential growth
+        and 15 to 40% by stationary phase. The author attributes the increase to lysis.
+        These are group ranges. They do not give a change for any one species.
+    - reference: DOI:10.1128/jb.172.3.1609-1620.1990
+      snippet: these cells maintained their rod shape but stained gram negative
+      notes: The affected rods still had a recognizable outline when they stained
+        negative. Shape alone could not reveal which cells had lysed.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.903723+00:00'
   curator: seed_from_metpo
@@ -239,4 +303,12 @@ curation_history:
     variable reaction to a subset of cells in the microscopy study. Separate the evidence
     about the division site and side wall from an inference about every cell, and
     distinguish variation across cells from different colors within one cell.
+  llm_assisted: true
+- timestamp: '2026-12-26T23:11:55Z'
+  curator: codex
+  action: LINK_SIDE_WALL_DAMAGE_TO_GRAM_VARIATION
+  changes: Link side wall lesions to lysis in nondividing cells and to the resulting
+    increase in the Gram-negative fraction. Keep the earlier division site observation
+    separate. Attribute the proportions to the study group that included Arthrobacter
+    globiformis.
   llm_assisted: true
