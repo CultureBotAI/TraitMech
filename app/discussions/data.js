@@ -21392,10 +21392,12 @@ window.searchData = [
   "source_id": "traitmech:000613",
   "source_file": "unisexual_reproduction.yaml",
   "attaches_to": [],
-  "rationale": "One mating type does not mean one strain: non-isogenic same-type partners can exchange genetic material. Solo selfing overlaps homothallism (traitmech:000609), but the whole class is not restricted to single-isolate self-fertility. It is not a subclass of parasexuality (traitmech:000607), because meiotic cycles are also included. Pheromone-producing opposite-type helper cells are not necessarily genetic contributors, so do not require their physical absence. Use released phenotype METPO:1000059 in both record and proposal; PHYSIOLOGY is only a filesystem category. MAT sequence content, population mating-type bias or hyphae alone do not establish reproductive completion. Do not require universal meiosis, spores, cell fusion, clonality or absence of outcrossing. Resolve context-dependent same-sex mating terminology and external phenotype/process mappings before adding synonyms or xrefs. The existing homothallism evidence note, citing DOI:10.5598/imafungus.2015.06.01.13, groups unisexual reproduction within a homothallism umbrella. That wording conflicts with interpreting the current single-isolate self-fertility definition as a universal superclass here. Our scope decision interprets the umbrella as including unisexual selfing, not as evidence that every same-type outcrossing partner is independently self-fertile. Preserve the older source attribution and retain phenotype while the operational and umbrella scopes await curator reconciliation; issue #1703 records this explicit distinction.",
+  "rationale": "One mating type does not mean one strain: non-isogenic same-type partners can exchange genetic material. Solo selfing overlaps homothallism (traitmech:000609), but the whole class is not restricted to single-isolate self-fertility. It is not a subclass of parasexuality (traitmech:000607), because meiotic cycles are also included. Pheromone-producing opposite-type helper cells are not necessarily genetic contributors, so do not require their physical absence. Use released phenotype METPO:1000059 in both record and proposal; PHYSIOLOGY is only a filesystem category. MAT sequence content, population mating-type bias or hyphae alone do not establish reproductive completion. Do not require universal meiosis, spores, cell fusion, clonality or absence of outcrossing. Resolve context-dependent same-sex mating terminology and external phenotype/process mappings before adding synonyms or xrefs. The existing homothallism evidence note, citing DOI:10.5598/imafungus.2015.06.01.13, groups unisexual reproduction within a homothallism umbrella. That wording conflicts with interpreting the current single-isolate self-fertility definition as a universal superclass here. Our scope decision interprets the umbrella as including unisexual selfing, not as evidence that every same-type outcrossing partner is independently self-fertile. Preserve the older source attribution and retain phenotype while the operational and umbrella scopes await curator reconciliation; issue #1703 records this explicit distinction. A single fruiting structure can also have several origins. In Phaffia rhodozyma, the shape of a basidium alone cannot tell us which cells contributed to its formation.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pgen.1006110"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/unisexual_reproduction.html#unisexual-reproduction-scope-and-hierarchy"
  },
@@ -21409,10 +21411,13 @@ window.searchData = [
   "source_id": "traitmech:000613",
   "source_file": "unisexual_reproduction.yaml",
   "attaches_to": [],
-  "rationale": "Complete unread primary experiments and supplements before expanding mechanistic claims. Keep solo meiosis, non-isogenic same-type fusion and parasexual chromosome loss separate. Hyphal growth, cell fusion, ploidy change and viable progeny are different readouts, not interchangeable proof of a completed cycle. XL280 is a laboratory-cross derivative; Candida deletion and marked strains also do not establish natural canonical provenance. Verify natural strains and current taxonomic authority before adding examples, and native protein accessions before causal edges. No graph or unverified taxon/protein CURIE is asserted. Manual full-text matching is not an abstract-resolver VERIFIED verdict.",
+  "rationale": "Complete unread primary experiments and supplements before expanding mechanistic claims. Keep solo meiosis, non-isogenic same-type fusion and parasexual chromosome loss separate. Hyphal growth, cell fusion, ploidy change and viable progeny are different readouts, not interchangeable proof of a completed cycle. XL280 is a laboratory-cross derivative; Candida deletion and marked strains also do not establish natural canonical provenance. Verify natural strains and current taxonomic authority before adding examples, and native protein accessions before causal edges. No graph or unverified taxon/protein CURIE is asserted. Manual full-text matching is not an abstract-resolver VERIFIED verdict. In Huntiella moniliformis, the authors favor sexual reproduction. They also consider haploid fruiting as an explanation for spores in a culture of one mating type. The two interpretations differ in whether the spores arose through a sexual cycle.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1016/j.fgb.2015.04.008",
+   "DOI:10.1371/journal.pone.0192517"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/unisexual_reproduction.html#unisexual-reproduction-mechanism-and-examples"
  },
