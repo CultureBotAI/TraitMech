@@ -18067,7 +18067,7 @@ window.searchData = [
  },
  {
   "discussion_id": "kinetocyst-discharge-exemplars-and-mechanism",
-  "prompt": "Resolve assay-strain provenance and release-specific molecular evidence.",
+  "prompt": "What initiates kinetocyst discharge, and which culture was observed?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -18075,7 +18075,7 @@ window.searchData = [
   "source_id": "traitmech:000687",
   "source_file": "kinetocyst_discharge.yaml",
   "attaches_to": [],
-  "rationale": "No canonical examples are assigned: full primary assay Methods and their relation to the deposited natural culture need joint verification. The evidence items have different scopes, not three equivalent discharge replications. Organelle ultrastructure and protein localization alone do not establish a causal release pathway. Separate assembly, movement, triggering, extrusion, attachment and ingestion before adding graph edges. A protein mechanism needs direct functional evidence and taxon-paired accessions; sequence features alone cannot provide that support. Mechanism is deferred, not claimed absent.",
+  "rationale": "The meeting abstract shows how the contents and ring change during ejection. It leaves open whether the ring expands before the contents move. The membrane study addresses transport of the attached organelle. Keep that movement separate from release, prey attachment and axopodial contraction. UniProt Taxonomy 2792838 lists Raphidiophrys contractilis as a synonym of Raphidocystis contractilis. The 1995 description (DOI:10.1111/j.1550-7408.1995.tb01581.x) describes a pond isolate that contracts its axopodia during feeding. The name alone cannot trace the discharge observations to that isolate. A canonical example needs evidence for the origin of the culture used in the discharge study. A physical explanation needs a direct link between a local change and ejection. A molecular explanation needs functional evidence for a verified protein in the observed organism.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
