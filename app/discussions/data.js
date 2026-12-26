@@ -16500,12 +16500,13 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "Direct microbial substrate-turnover evidence is available for recombinant S. septatus TH-2 SSAP in Arima et al. 2006. The current native Q75V72 entry (unreviewed, entry 46/sequence 1) has neither a proteome nor an experimental PDB cross-reference and reports evidence inferred from homology, so it does not meet the maintained unreviewed-example route. A predicted model or S. griseus ortholog is not a substitute. The cystinyl p-nitroanilide assay and API ZYM naphthylamide are distinct representations; complete cleavage of both disulfide-linked arms and exact product stoichiometry remain unverified. The previous claim that the cited API reagent list supplied an IUBMB EC 3.4.11.3 reaction was incorrect. This bounded review does not establish absence of an eligible enzyme elsewhere.",
+  "rationale": "Two microbial preparations hydrolyzed cystinyl nitroanilide. Arima and colleagues measured wild-type SSAP from Streptomyces septatus TH-2. The unreviewed Q75V72 entry (entry 46, sequence 1) has no proteome or experimental PDB cross-reference. Tisljar and Wolf distinguished the yeast preparation yscXVI from yscII. The APE1 paper describes yscI. Neither result identifies a sequence for yscXVI. The separate diagnostic assay lists L-cystyl-2-naphthylamide. ChEBI distinguishes a monoamide (CHEBI:90427) and a diamide (CHEBI:90428). The reagent name alone cannot select either structure or establish complete cleavage. The assay also cannot establish EC 3.4.11.3.",
   "num_experiments": 0,
-  "num_evidence": 2,
+  "num_evidence": 3,
   "evidence_refs": [
    "DOI:10.1128/AEM.01460-06",
-   "DOI:10.3389/fmicb.2023.1285950"
+   "DOI:10.3389/fmicb.2023.1285950",
+   "DOI:10.1016/0014-5793(93)81566-i"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/cystine_arylamidase_activity.html#cystine-arylamidase-activity-causal-graph-source-gap"
