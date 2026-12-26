@@ -30,7 +30,9 @@ evidence:
     adaptive origin untested in this yeast study. The record preserves that limit:
     reversible state variation and differential stress survival do not alone establish
     evolutionary optimization. Binary states and a purely stochastic mechanism are
-    not required.'
+    not required. Figure 2B and Video S3 show changes in growth within yeast families.
+    Figure 3C relates growth before heat stress to subsequent survival. The authors
+    found a separate contribution from Tsl1 after accounting for growth rate.'
 - reference: DOI:10.1038/s41467-024-46297-6
   snippet: Mobile cells grow faster but are stress-sensitive, while non-mobile cells
     prioritise stress resistance over growth.
@@ -80,18 +82,20 @@ discussions:
     differential growth or survival. In budding yeast, pedigrees support transitions
     in both directions before glucose withdrawal. The later response helps infer the
     earlier state. In Haematococcus pluvialis, the return of mixed populations after
-    transfer leaves the role of the new medium unresolved. A protein that protects
-    one state can affect survival without causing the transition. The origin of diversification
-    by selection and its long-term advantage require separate evidence about environmental
-    frequencies and competing strategies. No fixed switching rate, binary state space
-    or universal protein mechanism is assumed. Canonical examples await checks of
-    strain provenance, taxonomy and the complete phenotype. MED, Crossref and visible
-    publisher links checked on 2026-10-12 exposed no correction or retraction for
-    the three retained papers; commentary, review and preprint links are not independent
-    experiments. This bounded check does not exclude every possible notice. Pinned/current
-    METPO RDF and ignored/hidden novelty searches found no exact active or deprecated
-    term; earlier research mentions remain leads, not primary records. The pinned
-    ontology is unchanged.
+    transfer leaves the role of the new medium unresolved. In the heat study, Tsl1
+    helps yeast survive. The authors found no significant improvement in fit when
+    they allowed the effect of TSL1 genotype to vary with growth rate. Whether Tsl1
+    changes the probability of entering or leaving a growth state remains open. The
+    origin of diversification by selection and its long-term advantage require separate
+    evidence about environmental frequencies and competing strategies. No fixed switching
+    rate, binary state space or universal protein mechanism is assumed. Canonical
+    examples await checks of strain provenance, taxonomy and the complete phenotype.
+    MED, Crossref and visible publisher links checked on 2026-10-12 exposed no correction
+    or retraction for the three retained papers; commentary, review and preprint links
+    are not independent experiments. This bounded check does not exclude every possible
+    notice. Pinned/current METPO RDF and ignored/hidden novelty searches found no
+    exact active or deprecated term; earlier research mentions remain leads, not primary
+    records. The pinned ontology is unchanged.
   posed_by: codex
   posed_date: '2026-10-12'
   evidence:
@@ -132,6 +136,13 @@ discussions:
     explanation: Rudnicki et al. show two stages of strain G1002 in Figure 2. The
       red cells appear after stress. These images cannot establish switching between
       the two green forms reported by Tang et al. in a different strain.
+  - reference: DOI:10.3389/fcell.2021.607628
+    snippet: the one faster than the other and the reverse amongst our four replicates
+    supports: PARTIAL
+    explanation: Arabaciyan et al. compared groups sorted by initial Tsl1 fluorescence.
+      Which group grew faster varied across replicates. The result cautions against
+      assigning control of growth to Tsl1 abundance. This study used a different tag
+      and did not retest survival after heat stress.
 curation_history:
 - timestamp: '2026-10-12T06:39:53Z'
   curator: codex
@@ -168,3 +179,147 @@ curation_history:
     from the growth comparison and from red cells observed after stress. Leave the
     molecular cause of reversible state changes open.
   llm_assisted: true
+- timestamp: '2026-12-26T21:53:43Z'
+  curator: codex
+  action: CURATE_YEAST_GROWTH_AND_SURVIVAL
+  changes: Trace both directions of growth change in yeast families and the trade-off
+    between growth and survival. Restrict the Tsl1 contribution to survival after
+    accounting for growth rate. Leave the molecular cause of switching open.
+  llm_assisted: true
+canonical_examples:
+- taxon_id: NCBITaxon:4932
+  taxon_label: Saccharomyces cerevisiae
+  reference: DOI:10.1371/journal.pbio.1001325
+  note: Budding yeast is a model for a growth and survival trade-off within a clone.
+    Levy et al. found a range of growth rates in wild-type populations. In yeast carrying
+    a Tsl1-GFP reporter they followed changes in both directions before stress (Figure
+    2B and Video S3). Slower-growing microcolonies more often had a survivor after
+    heat stress (Figure 3C). The example refers to the species in these observations.
+    It makes no claim about every isolate or selection for the trait.
+causal_graphs:
+- graph_id: diversifying_bet_hedging_yeast_heat_survival
+  title: Growth and survival in budding yeast
+  description: Budding yeast families give rise to both faster and slower growers
+    before heat stress. Slow-growing microcolonies more often contain a survivor,
+    and Tsl1 improves the chance of survival after accounting for growth rate.
+  scope_status: MECHANISTIC
+  scope_notes: Levy et al. observed growth changes in both directions under the same
+    culture conditions. They interpreted these changes and the trade-off between growth
+    and survival as diversifying bet hedging in Saccharomyces cerevisiae. The graph
+    covers the contribution of Tsl1 to survival. The cause of the changes in growth
+    rate, the possible influence of local cues and the evolutionary origin of the
+    trade-off remain open.
+  nodes:
+  - node_id: tsl1_regulatory_subunit
+    label: Trehalose synthase regulatory subunit Tsl1
+    node_type: GENE_OR_PROTEIN
+    description: The protein has a regulatory role in the trehalose synthase complex.
+      In the Levy study its abundance also marked growth state.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0005946 denotes the whole complex. GO:0030234 covers enzyme
+      regulators broadly. The InterPro matches IPR001830, IPR003337 and IPR036412
+      describe features shared with other proteins. None distinguishes the Tsl1 subunit.
+    protein_examples:
+    - uniprot_id: UniProtKB:P38427
+      protein_label: Trehalose synthase complex regulatory subunit TSL1
+      gene_symbol: TSL1
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-15'
+      entry_version: 211
+      sequence_version: 1
+      role: Regulatory subunit of the trehalose synthase complex. Tsl1 contributes
+        to survival after heat stress in budding yeast.
+      evidence:
+      - reference: DOI:10.1371/journal.pbio.1001325
+        snippet: TSL1 contributes to survival in slow-growing colonies.
+        notes: Levy et al. compared yeast expressing Tsl1-GFP with a derivative lacking
+          the Tsl1 coding region. A separate comparison in Figure 3D also supports
+          a protective role. P38427 identifies the S288c reference product of TSL1
+          (YML100W). The reference sequence represents the native subunit. The experimental
+          fusion includes GFP.
+  - node_id: yeast_microcolony_survival_after_heat
+    label: Survival of yeast microcolonies after heat stress
+    node_type: BIOLOGICAL_PROCESS
+    description: At least one cell in a microcolony resumes division after heat stress.
+      The chance of this outcome varies with growth rate before stress.
+  - node_id: reversible_growth_changes_within_yeast_lineages
+    label: Reversible changes in growth rate within a yeast lineage
+    node_type: BIOLOGICAL_PROCESS
+    description: Descendants can grow more slowly or more rapidly than the cell that
+      founded the microcolony. Growth rates span a continuum.
+  - node_id: diversifying_bet_hedging_trait
+    label: diversifying bet hedging
+    node_type: TRAIT
+    grounding: traitmech:000708
+    description: A clonal population spreads risk across growth states that differ
+      in their success before and after a change in conditions.
+  edges:
+  - subject: tsl1_regulatory_subunit
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: yeast_microcolony_survival_after_heat
+    description: Functional Tsl1 increases the probability that at least one cell
+      survives heat stress, after accounting for growth before stress.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001325
+      snippet: functional Tsl1 improves survival when controlling for growth rate
+      notes: Levy et al. compared the Tsl1-GFP strain and its coding-region replacement.
+        They scored microcolonies that contained at least one survivor. Figure 3D
+        used a separate population assay.
+    - reference: DOI:10.1371/journal.pbio.1001325
+      snippet: The full model was not significantly better than a reduced model with
+        the two main effects but without the interaction.
+      notes: Growth rate and TSL1 genotype each contributed to the fit. The comparison
+        leaves open whether Tsl1 has a larger protective effect in slow growers.
+  - subject: yeast_microcolony_survival_after_heat
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: diversifying_bet_hedging_trait
+    description: Slower growth yields fewer descendants before stress but a greater
+      chance that the lineage survives a sudden change.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001325
+      snippet: slower growing microcolonies being more likely to contain a survivor
+      notes: Both genotypes show this pattern. Growth predicts survival, while the
+        cause of the difference between growth states remains open.
+    - reference: DOI:10.1371/journal.pbio.1001325
+      snippet: a spectrum of metastable inheritable epigenetic states that confer
+        differential fitnesses across environments
+      notes: The authors interpret the opposing advantages of faster growth and greater
+        survival in the same clonal population as risk spreading. The study leaves
+        long-term fitness under fluctuating conditions unmeasured.
+    - reference: DOI:10.1371/journal.pgen.1007744
+      snippet: individual microcolonies are more likely to survive the slower they
+        are growing before heat shock
+      notes: Li et al. report this relationship in the wild-type TSL1-GFP background.
+        They measured growth and the presence of a survivor in each microcolony. This
+        comparison concerns growth before stress and does not test what caused a change
+        in growth.
+  - subject: reversible_growth_changes_within_yeast_lineages
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: diversifying_bet_hedging_trait
+    description: Cells give rise to descendants with different growth rates before
+      stress, allowing a lineage to occupy states with different prospects of survival.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001325
+      snippet: Microcolonies founded by a fast-dividing cell occasionally produce
+        a highly fluorescent cell with a low cell-division rate
+      notes: In the growth assay the authors followed individual families. High Tsl1-GFP
+        fluorescence marked slow division. Its appearance does not establish what
+        caused the change.
+    - reference: DOI:10.1371/journal.pbio.1001325
+      snippet: a highly fluorescent cell with a low cell-division rate can produce
+        low-fluorescence fast-growing progeny
+      notes: The movie illustrates the reverse direction under the same growth conditions.
+        The field starts with small groups of cells and becomes crowded, limiting
+        reconstruction of the pedigree.
+    - reference: DOI:10.1371/journal.pbio.1001325
+      snippet: reversible and environment-independent interconversion of phenotypic
+        states that results in heterogeneity of survival
+      notes: The authors infer environmental independence from interconversion during
+        growth before the challenge. Local conditions around every cell were not measured.
+        The observations do not establish how selection shaped the distribution.

@@ -16825,15 +16825,16 @@ window.searchData = [
   "source_id": "traitmech:000708",
   "source_file": "diversifying_bet_hedging.yaml",
   "attaches_to": [],
-  "rationale": "A population can change composition when one state grows faster. To identify a cause of switching, follow related cells and distinguish changes of state from differential growth or survival. In budding yeast, pedigrees support transitions in both directions before glucose withdrawal. The later response helps infer the earlier state. In Haematococcus pluvialis, the return of mixed populations after transfer leaves the role of the new medium unresolved. A protein that protects one state can affect survival without causing the transition. The origin of diversification by selection and its long-term advantage require separate evidence about environmental frequencies and competing strategies. No fixed switching rate, binary state space or universal protein mechanism is assumed. Canonical examples await checks of strain provenance, taxonomy and the complete phenotype. MED, Crossref and visible publisher links checked on 2026-10-12 exposed no correction or retraction for the three retained papers; commentary, review and preprint links are not independent experiments. This bounded check does not exclude every possible notice. Pinned/current METPO RDF and ignored/hidden novelty searches found no exact active or deprecated term; earlier research mentions remain leads, not primary records. The pinned ontology is unchanged.",
+  "rationale": "A population can change composition when one state grows faster. To identify a cause of switching, follow related cells and distinguish changes of state from differential growth or survival. In budding yeast, pedigrees support transitions in both directions before glucose withdrawal. The later response helps infer the earlier state. In Haematococcus pluvialis, the return of mixed populations after transfer leaves the role of the new medium unresolved. In the heat study, Tsl1 helps yeast survive. The authors found no significant improvement in fit when they allowed the effect of TSL1 genotype to vary with growth rate. Whether Tsl1 changes the probability of entering or leaving a growth state remains open. The origin of diversification by selection and its long-term advantage require separate evidence about environmental frequencies and competing strategies. No fixed switching rate, binary state space or universal protein mechanism is assumed. Canonical examples await checks of strain provenance, taxonomy and the complete phenotype. MED, Crossref and visible publisher links checked on 2026-10-12 exposed no correction or retraction for the three retained papers; commentary, review and preprint links are not independent experiments. This bounded check does not exclude every possible notice. Pinned/current METPO RDF and ignored/hidden novelty searches found no exact active or deprecated term; earlier research mentions remain leads, not primary records. The pinned ontology is unchanged.",
   "num_experiments": 0,
-  "num_evidence": 5,
+  "num_evidence": 6,
   "evidence_refs": [
    "DOI:10.1016/j.cub.2020.08.092",
    "DOI:10.1371/journal.pbio.1001325",
    "DOI:10.1371/journal.pgen.1007744",
    "DOI:10.1038/s41467-024-46297-6",
-   "DOI:10.3390/pr14081230"
+   "DOI:10.3390/pr14081230",
+   "DOI:10.3389/fcell.2021.607628"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/diversifying_bet_hedging.html#bet-hedging-evidence-and-mechanism-limits"
