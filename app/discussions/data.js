@@ -15255,7 +15255,7 @@ window.searchData = [
  },
  {
   "discussion_id": "autophagic-glycogen-degradation-assays-and-exemplars",
-  "prompt": "Resolve polymer turnover, natural exemplars and mechanisms.",
+  "prompt": "Which measurements show the fate of glycogen after it enters a vacuole?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -15263,10 +15263,14 @@ window.searchData = [
   "source_id": "traitmech:000647",
   "source_file": "autophagic_glycogen_degradation.yaml",
   "attaches_to": [],
-  "rationale": "Keep glycogen-bound reporter cleavage, vacuolar localization, whole-cell glycogen content and endogenous polymer hydrolysis distinct. The three accessible 2024 main articles and their original figures have now been inspected; they establish delivery/reporter behavior and a conditional storage boundary, leaving the polymer-degradation bridge unresolved. Do not impose universal Sga1, Atg45, Atg11, starvation, sporulation, selectivity or macroautophagy. Species, genetic backgrounds, reporters and nutrient conditions differ. Atg45-dependent vacuolar storage during sporulation is boundary evidence, not positive evidence of this endpoint. The Magnaporthe Sga1 and Wang studies remain abstract-only in this current review. Obtain source-specific Methods, original figures and construct/stock provenance before promoting their mechanistic claims. Canonical examples remain unset: an engineered laboratory example still requires direct support for the defined degradation endpoint, while natural examples also require natural-strain provenance. Protein graphs need native taxon-paired references and supported causal steps. Human disease models, a human CBM20 reporter domain and an Aspergillus assay enzyme do not supply native microbial mechanism evidence.",
+  "rationale": "A cell can deliver glycogen to a vacuole and store it there. The yeast observations during sporulation illustrate this possibility. Cleavage of a protein attached to glycogen does not establish cleavage of the polymer. Whole-cell measurements combine material from different compartments. The yeast enzyme study and the amoeba sections below address different parts of the question in different organisms. Neither traces the fate of the same cargo from enclosure through hydrolysis. Keep the candidate enzyme, autophagy route and nutrient conditions specific to each study. The earlier Magnaporthe assessment remains limited to an abstract. Evidence for the complete process in a named organism is still needed for an example or a molecular mechanism. Reporter domains and assay enzymes from other organisms cannot identify an endogenous catalyst.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1016/0167-4838(89)90294-X",
+   "DOI:10.1083/jcb.75.1.218",
+   "DOI:10.1083/jcb.75.1.218"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/autophagic_glycogen_degradation.html#autophagic-glycogen-degradation-assays-and-exemplars"
  },
