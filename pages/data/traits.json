@@ -3297,7 +3297,7 @@
     "identifier": "traitmech:000042",
     "label": "commensalism",
     "definition": "A symbiosis in which the microorganism benefits from the association (e.g. resources, shelter, transport) while the host's fitness remains essentially unaffected.",
-    "definition_source": "DOI:10.1038/s41579-021-00550-7",
+    "definition_source": "DOI:10.1146/annurev-ecolsys-011720-040844",
     "trait_category": "ECOLOGY",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -3313,230 +3313,172 @@
     ],
     "evidence": [
       {
-        "reference": "DOI:10.1038/s41579-021-00550-7",
-        "snippet": "Symbiotic interactions can be neutral, harmful or have beneficial effects on the host organism. However, growing evidence suggests that microbial symbionts can evolve rapidly, resulting in drastic transitions along the parasite-mutualist continuum.",
-        "notes": "Drew et al. place commensalism on the parasite-mutualist continuum as a near-neutral host interaction."
+        "reference": "DOI:10.1146/annurev-ecolsys-011720-040844",
+        "snippet": "one species benefits and the other experiences no net effect",
+        "notes": "The ecological review defines commensalism by the net effect on each participant."
       },
       {
-        "reference": "DOI:10.1073/pnas.1218525110",
-        "notes": "McFall-Ngai et al. support commensal colonization as a major class of host-associated microbial lifestyles."
-      }
-    ],
-    "canonical_examples": [
-      {
-        "taxon_id": "NCBITaxon:1282",
-        "taxon_label": "Staphylococcus epidermidis",
-        "note": "Archetypal human skin commensal.",
-        "reference": "PMID:33180890"
+        "reference": "DOI:10.1038/s41579-021-00550-7",
+        "snippet": "Symbiotic interactions can be neutral, harmful or have beneficial effects on the host organism.",
+        "notes": "The review distinguishes the effects of symbiosis on host fitness."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "commensalism_neutral_host",
-        "title": "Commensalism benefits microbe without affecting host fitness",
+        "title": "How commensalism affects the two partners",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This broad ecological, host-relationship, habitat, or hazard classification spans multiple taxa and mechanisms; contextual protein nodes do not receive token UniProt examples.",
-        "description": "Evidence-backed causal sketch linking host colonization to microbial benefit while host fitness is essentially neutral.",
+        "scope_notes": "The classification depends on the partners, the setting and the observation period. Similar final abundance or similar gene expression leaves lifetime reproductive fitness uncertain. The bacterial and algal studies illustrate the limits of these measures.",
+        "description": "One partner benefits and the other experiences little net change in fitness. A bacterial comparison shows why growth rate and final abundance can give different impressions of the effect on one partner.",
         "nodes": [
           {
             "node_id": "commensalism_trait",
             "label": "commensalism",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000042",
-            "description": "Microbe benefits from association; host fitness essentially neutral."
+            "description": "A symbiosis in which the microorganism benefits from the association (e.g. resources, shelter, transport) while the host's fitness remains essentially unaffected.",
+            "grounding": "traitmech:000042"
           },
           {
-            "node_id": "host_colonization",
-            "label": "host colonization",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Persistent establishment of microbes on or in a host."
+            "node_id": "symbiosis_trait",
+            "label": "symbiosis",
+            "node_type": "TRAIT",
+            "description": "A sustained close association between organisms of different species.",
+            "grounding": "traitmech:000040"
+          },
+          {
+            "node_id": "benefit_to_microbial_partner",
+            "label": "benefit to the microbial partner",
+            "node_type": "QUALITY",
+            "description": "A benefit that the microorganism gains from its association with the other partner.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The benefit depends on the association. A term for growth alone would exclude other documented forms of benefit."
           },
           {
             "node_id": "neutral_host_fitness",
-            "label": "neutral host fitness effect",
+            "label": "little net effect on host fitness",
             "node_type": "QUALITY",
-            "description": "No detectable net fitness change for the host partner."
-          },
-          {
-            "node_id": "secretory_iga",
+            "description": "The association has little net effect on the fitness of the host in the context under consideration.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Contextual protein family or multiprotein aggregate reviewed for this nonmechanistic classification; no single semantic family captures it.",
-            "label": "secretory IgA",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Host mucosal antibody that can promote commensal colonization of the mucus layer."
+            "grounding_notes": "The comparison concerns the net effect on fitness. A rate of growth or a single abundance measurement cannot represent it fully."
           },
           {
-            "node_id": "mucus_layer",
-            "label": "host mucus / mucins",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Host-derived mucin glycan layer providing niche and nutrients for mucin-foraging microbes."
+            "node_id": "partner_growth_rate",
+            "label": "growth rate",
+            "node_type": "QUALITY",
+            "description": "The rate at which the number or size of organisms changes during an observation period.",
+            "grounding": "PATO:0001492"
           },
           {
-            "node_id": "glycan_binding_proteins",
+            "node_id": "partner_abundance_at_endpoint",
+            "label": "estimated abundance at the end of observation",
+            "node_type": "QUALITY",
+            "description": "The reported endpoint for one bacterial partner was an estimate based on the optical density of the population and the share attributed to that partner.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Contextual protein family or multiprotein aggregate reviewed for this nonmechanistic classification; no single semantic family captures it.",
-            "label": "bacterial glycan-binding proteins",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Microbial adhesins mediating attachment to host mucin glycans."
+            "grounding_notes": "Final abundance and growth rate are distinct quantities. The study uses a measure of optical density for its endpoint comparison."
           },
           {
-            "node_id": "mucin_attachment",
-            "label": "attachment to mucin",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Microbial adhesion to the host mucin layer supporting persistent colonization."
-          },
-          {
-            "node_id": "eps_production",
-            "label": "extracellular glucan / EPS production",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Synthesis of extracellular polysaccharides that build the biofilm matrix."
-          },
-          {
-            "node_id": "biofilm_matrix",
-            "label": "EPS biofilm matrix",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Extracellular polymeric matrix protecting cells from shear forces and antimicrobials."
-          },
-          {
-            "node_id": "persistence_protection",
-            "label": "protection from shear and antimicrobials",
+            "node_id": "algal_transcriptome_comparison",
+            "label": "similarity of algal gene expression",
             "node_type": "QUALITY",
-            "description": "Resistance to physical removal and antimicrobials supporting host-niche persistence."
-          },
-          {
-            "node_id": "low_virulence",
-            "label": "low virulence / no detectable host cost",
-            "node_type": "QUALITY",
-            "description": "Microbe benefits from the host without causing a detectable fitness cost."
+            "description": "Similarity between gene expression profiles of algae with and without their bacterial partners.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This comparison records an expression response. It does not directly measure survival or reproductive success."
           }
         ],
         "edges": [
           {
-            "subject": "host_colonization",
-            "predicate": "confers",
-            "object": "commensalism_trait",
-            "description": "Persistent colonization without harm or benefit to the host realizes the commensal lifestyle.",
+            "subject": "commensalism_trait",
+            "predicate": "is a",
+            "object": "symbiosis_trait",
+            "description": "Commensalism is a form of symbiosis defined by the effects on both partners.",
             "evidence": [
               {
-                "reference": "DOI:10.1073/pnas.1218525110",
-                "notes": "McFall-Ngai et al. support commensal colonization as a major class of host-associated microbial lifestyles."
+                "reference": "DOI:10.1038/s41579-021-00550-7",
+                "snippet": "Symbiotic interactions can be neutral",
+                "notes": "The review includes a neutral effect on the host among the outcomes of symbiosis."
               }
             ],
-            "predicate_id": "METPO:2007700"
+            "predicate_id": "rdfs:subClassOf"
           },
           {
             "subject": "commensalism_trait",
             "predicate": "associated with",
-            "object": "neutral_host_fitness",
-            "description": "Commensal interactions sit on the near-neutral point of the parasite-mutualist continuum.",
+            "object": "benefit_to_microbial_partner",
+            "description": "The microorganism benefits from the association. Evidence about the effect on its partner is also needed.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41579-021-00550-7",
-                "notes": "Drew et al. place commensalism on the parasite-mutualist continuum as a near-neutral host interaction."
+                "reference": "DOI:10.1146/annurev-ecolsys-011720-040844",
+                "snippet": "one species benefits",
+                "notes": "The definition requires a benefit to one participant."
+              },
+              {
+                "reference": "DOI:10.64898/2026.02.09.704904",
+                "snippet": "benefit from microalgal host exudates",
+                "notes": "The authors of the preprint propose a benefit for bacteria associated with microalgae."
+              },
+              {
+                "reference": "DOI:10.1038/s41598-017-18630-1",
+                "snippet": "Growth of Marinobacter HL-58 was enabled",
+                "notes": "The authors describe growth in the presence of the other partner."
               }
             ],
             "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "secretory_iga",
-            "predicate": "promotes",
-            "object": "host_colonization",
-            "description": "Secretory IgA can help commensal bacteria colonize the mucus layer.",
+            "subject": "commensalism_trait",
+            "predicate": "associated with",
+            "object": "neutral_host_fitness",
+            "description": "The host experiences little net change in fitness under the conditions being assessed.",
             "evidence": [
               {
-                "reference": "DOI:10.1126/science.adi3338",
-                "notes": "IgA can act as a carrot as well as a stick, helping bacteria colonize the mucus layer."
+                "reference": "DOI:10.1146/annurev-ecolsys-011720-040844",
+                "snippet": "the other experiences no net effect",
+                "notes": "The review describes the other participant in the same interaction."
               }
             ],
-            "predicate_id": "RO:0002213"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "mucus_layer",
-            "predicate": "provides resources for",
-            "object": "host_colonization",
-            "description": "Host mucin glycans provide niche and nutrients enabling commensal persistence.",
+            "subject": "partner_abundance_at_endpoint",
+            "predicate": "associated with",
+            "object": "neutral_host_fitness",
+            "description": "The investigators used the similar final abundance of Halomonas HL-48 to support their interpretation of a small net effect on this partner.",
             "evidence": [
               {
-                "reference": "DOI:10.1126/science.adi3338",
-                "notes": "Mucin glycan availability selectively feeds mucin-degrading taxa, providing a host-derived resource."
-              }
-            ]
-          },
-          {
-            "subject": "glycan_binding_proteins",
-            "predicate": "enables",
-            "object": "mucin_attachment",
-            "description": "Bacterial glycan-binding proteins mediate attachment to host mucin.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1126/science.adi3338",
-                "notes": "Bacteria attach to mucin via glycan-binding proteins."
+                "reference": "DOI:10.1038/s41598-017-18630-1",
+                "snippet": "no significant reduction in the overall fitness of Halomonas HL-48",
+                "notes": "The study compared estimates after 46 hours. The authors estimated the contribution of each species from the total optical density and its relative abundance. The comparison leaves open whether the association affected the reproductive success of Halomonas over longer periods."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "mucin_attachment",
-            "predicate": "enables",
-            "object": "host_colonization",
-            "description": "Attachment to the mucin layer supports persistent host colonization.",
+            "subject": "partner_growth_rate",
+            "predicate": "associated with",
+            "object": "partner_abundance_at_endpoint",
+            "description": "Halomonas HL-48 grew more slowly in the association and reached nearly the same final abundance.",
             "evidence": [
               {
-                "reference": "DOI:10.1126/science.adi3338",
-                "notes": "Attachment to mucin via glycan-binding proteins underlies persistent colonization of the mucus niche."
+                "reference": "DOI:10.1038/s41598-017-18630-1",
+                "snippet": "Halomonas HL-48 exhibited a decreased specific growth rate (18%)",
+                "notes": "The authors report an 18% lower specific growth rate in the same comparison. The rate and the final abundance describe different aspects of growth."
               }
             ],
-            "predicate_id": "RO:0002327"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "eps_production",
-            "predicate": "has output",
-            "object": "biofilm_matrix",
-            "description": "Synthesis of extracellular glucans builds the EPS biofilm matrix.",
+            "subject": "algal_transcriptome_comparison",
+            "predicate": "associated with",
+            "object": "neutral_host_fitness",
+            "description": "A preprint used similarity of algal gene expression to suggest a small effect on the algae. The comparison leaves reproductive fitness open.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fcimb.2024.1357631",
-                "notes": "Synthesis of extracellular glucans builds the EPS biofilm matrix."
+                "reference": "DOI:10.64898/2026.02.09.704904",
+                "snippet": "microalgal transcriptomes remained largely unaltered",
+                "notes": "The abstract of version 1 describes a comparison of algal transcriptomes. A small transcriptional response alone cannot establish neutrality."
               }
             ],
-            "predicate_id": "RO:0002234"
-          },
-          {
-            "subject": "biofilm_matrix",
-            "predicate": "confers",
-            "object": "persistence_protection",
-            "description": "The EPS biofilm matrix protects cells from shear forces and antimicrobials.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fcimb.2024.1357631",
-                "notes": "Protects cells from shear forces and confers resistance to antimicrobials."
-              }
-            ]
-          },
-          {
-            "subject": "persistence_protection",
-            "predicate": "promotes",
-            "object": "host_colonization",
-            "description": "Protection from removal and antimicrobials supports persistence in the host niche.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3389/fcimb.2024.1357631",
-                "notes": "Biofilm-conferred resistance supports persistence in a host niche."
-              }
-            ],
-            "predicate_id": "RO:0002213"
-          },
-          {
-            "subject": "low_virulence",
-            "predicate": "operationalizes",
-            "object": "commensalism_trait",
-            "description": "Benefit to the microbe with no detectable host cost operationalizes commensalism.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1038/s41579-021-00550-7",
-                "notes": "Commensals benefit from the interaction with hosts but do not cause a detectable cost."
-              }
-            ]
+            "predicate_id": "biolink:associated_with"
           }
         ]
       }
@@ -3603,6 +3545,13 @@
         "curator": "claude",
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1038/s41579-021-00550-7 (Drew et al. 2021, already present on causal_graphs[0].edges[11].evidence[0]) to record-level evidence[0] to match definition_source (Cycle 8 Stage 5 remediation of F-C8S4-DEF-SRC-002 in group G-C8S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T14:58:21Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_PARTNER_BENEFIT_FROM_HOST_FITNESS",
+        "changes": "Compare growth rate, endpoint abundance and gene expression. Preserve the graph identifier and discussion anchor. Move the unverified skin example to the source inventory pending evidence for outcomes in both partners.",
         "llm_assisted": true
       }
     ],
