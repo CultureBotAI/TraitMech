@@ -2922,15 +2922,17 @@ window.searchData = [
  },
  {
   "discussion_id": "druantia-subtype-mechanism-gap",
-  "prompt": "Resolve Druantia subtype mechanisms separately from architecture-based possession classes.",
+  "prompt": "Which findings about individual Druantia types apply to the whole family?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Druantia system",
   "source_id": "traitmech:000234",
   "source_file": "druantia_system.yaml",
-  "attaches_to": [],
-  "rationale": "Doron et al. separated Type I DruABCDE, Type II DruMFGE, and Type III DruHE architectures and validated one Type I locus, while Wu et al. define a Type III mechanism in which DruH likely senses infection and DruE engages ssDNA-containing intermediates. Druantia III system now captures the DruE/DruH Type III branch from the pinned Druantia_III DefenseFinder row, but the parent record remains at the DruE-core family level until separate review resolves Type I and Type II partner functions, Type IV partner functions represented by the pinned Druantia_IV HMM rows, exact phage triggers, native host breadth, and Zorya-coupled versus standalone outputs across Druantia loci. Druantia type IV system (traitmech:000577) now captures the DruE/F/L architecture described by Payne et al. (DOI:10.1093/nar/gkab883), without the type-II DruM/G components. This resolves the architectural child, not type-IV experimental defense or partner chemistry. The family definition no longer requires universal helicase-nuclease DNA processing. Wu et al.'s family-wide conservation claim is a hypothesis in a type-III preprint. The overgeneralized parent graph is removed; the characterized III branch remains at traitmech:000560. New proposal v454 replaces the unminted v111 family row without changing the local family identifier or historical TSV. Type I architecture is now represented by traitmech:000578 Druantia type I system: DruB/C/D/E with optional DruA. Doron's optional DUF4338 component and the Ralstonia study's mapping of that domain to DruA qualify the earlier five-gene shorthand. The five-profile PADLOC rule and three-match DefenseFinder threshold are detection criteria, not identical biological definitions. This resolves the type-I architecture lead, not its partner functions or native-host mechanism. Type II architecture is now represented by traitmech:000579 Druantia type II system, defined by DruM/F/G/E possession using DOI:10.1093/nar/gkab883. Hou et al. version 2 (DOI:10.65215/LTSpreprints.2026.06.18.000273, 2026-07-08 preprint) adds Pf-5 DruE biochemistry and a limited heterologous assay, not full-system or native-host phage-defense validation. The architectural lead is resolved; accessory roles and the transition from DNA unwinding to phage restriction remain open.",
+  "attaches_to": [
+   "causal_graphs#druantia_family"
+  ],
+  "rationale": "The four records describe what an organism carries. They share a DruE-family component. Whether it has the same role in each type is an open question. The earlier family graph extended an interpretation of type III to the other types. The Wu et al. preprint presents that extension as a hypothesis.\n\nThe example on this record comes from a type I study. It cannot establish activity in every host or subtype. For type II, the second version of the Hou et al. preprint (DOI:10.65215/LTSpreprints.2026.06.18.000273) examines one component. That evidence leaves the contribution of its partners and the behavior of the complete system in its native host unresolved. The type III record discusses the evidence for that branch, including the open question of activity with and without Zorya. Payne et al. distinguish type IV by comparative analysis. The functional tests they report for other families cannot establish type IV activity.\n\nKeep the roles of the partners, the events that initiate each response and the range of native hosts open for each type. A database match alone answers none of these questions.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
