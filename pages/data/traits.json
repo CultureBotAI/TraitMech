@@ -301405,7 +301405,7 @@
       {
         "reference": "DOI:10.1111/j.1550-7408.1995.tb01581.x",
         "snippet": "This heliozoan was also found to carry out rapid axopodial contraction during food uptake at a velocity of about 1 mm/s.",
-        "notes": "Kinoshita et al. (1995), abstract in the Crossref record for the original species description. The authors observed rapid contraction during feeding in the field isolate they named Raphidiophrys contractilis. The molecular masses reported for tubulins do not identify a source of force. This abstract gives no frame interval or full time course. The speed applies to this observation."
+        "notes": "Kinoshita et al. (1995), abstract in the Crossref record for the original species description. The authors observed rapid contraction during feeding in the field isolate they named Raphidiophrys contractilis. The molecular masses reported for tubulins do not identify a source of force. This abstract gives no frame interval or full time course. The speed applies to this observation. The organism came from a brackish pond in Shukkeien Garden, Hiroshima, Japan. The archived UniProt Taxonomy record for NCBITaxon:2792838 lists the original combination as a synonym of Raphidocystis contractilis."
       },
       {
         "reference": "DOI:10.1083/jcb.118.3.585",
@@ -301440,9 +301440,16 @@
         "prompt": "What supplies the force that shortens an axopodium in Raphidocystis contractilis?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The original species description establishes a natural isolate and a feeding response. The later stimulation study reports a calcium requirement. The tubulin images show a change in distribution after shortening. They leave the order of events unresolved, and the diagram of multiple breaks is a model. The reports do not trace the later cultures to the original pond isolate. Keep the contractile tubules of Actinophrys and the force measurements in Echinosphaerium separate. A physical explanation requires direct evidence linking a local change to shortening of the whole projection. A molecular explanation also requires functional evidence for a verified protein in the same organism.",
+        "rationale": "Fluid motion can trigger the withdrawal of all the axopodia in Raphidocystis contractilis. The authors attribute the stimulus to shear. They varied the flow into a chamber and observed the response to a drop of medium in a separate comparison. Neither observation measures the inward force.\n\nKhan and colleagues found that the response to stimulation required extracellular calcium. The calcium requirement leaves open how the cell detects the disturbance and what pulls the projections in. Images taken before and after contraction show a change in tubulin distribution. The proposed sequence of breaks remains a model. The reports do not identify a common stock.\n\nThe distinction between a trigger and a source of force also matters when comparing species. The tubules in Actinophrys and the force measurements in Echinosphaerium concern other organisms.",
         "posed_by": "codex",
-        "posed_date": "2026-10-08"
+        "posed_date": "2026-10-08",
+        "evidence": [
+          {
+            "reference": "DOI:10.2108/zsj.20.1367",
+            "snippet": "For inducing contraction, extracellular Ca(2+) was required.",
+            "notes": "Khan et al. (2003), abstract, PMID 14624035. This requirement applies to the stimulation responses in their study. The experiment does not locate calcium entry or identify a force generator. The authors used the name Raphidiophrys contractilis."
+          }
+        ]
       },
       {
         "discussion_id": "axopodial-contraction-assay-comparability",
@@ -301518,20 +301525,78 @@
         "action": "CURATE_ACTINOPHRYS_FEEDING_RESPONSE",
         "changes": "Verify the species and the original feeding observation. Separate the return of tubule shape after cold exposure from contraction in isolated material. Keep the force measurements in Echinosphaerium separate and the driver of rapid shortening in Actinophrys open.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T21:15:32Z",
+        "curator": "codex",
+        "action": "CURATE_PHYSICAL_MECHANISM",
+        "changes": "Link the response in living cells to the mechanical disturbance and contrast it with gentle flow. Keep the original pond isolate distinct from the later culture. Leave the source of the inward force open.",
+        "llm_assisted": true
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:2792838",
         "taxon_label": "Raphidocystis contractilis",
-        "reference": "DOI:10.1111/j.1550-7408.1995.tb01581.x",
-        "note": "Kinoshita and colleagues isolated this heliozoan from a brackish pond in Shukkeien Garden in Hiroshima, Japan. The original description reports rapid shortening of its axopodia during food uptake at about 1 mm/s. The archived UniProt Taxonomy entry lists Raphidiophrys contractilis as a synonym and includes the authors and year of the original name. This species-level example concerns the 1995 isolate. The abstract gives no culture accession. The shared species name does not establish that later experiments used the same stock."
+        "reference": "DOI:10.4467/16890027AP.20.001.12157",
+        "note": "Ikeda et al. (2020) recorded a living Raphidocystis contractilis cell before and after a mechanical disturbance of the surrounding liquid. The axopodia withdrew together. The authors give no culture accession. The species was originally described as Raphidiophrys contractilis. The name change does not trace these cells to the pond isolate described in 1995."
       },
       {
         "taxon_id": "NCBITaxon:238771",
         "taxon_label": "Actinophrys sol",
         "reference": "DOI:10.1111/j.1550-7408.2001.tb00187.x",
         "note": "Kinoshita et al. (2001) observed rapid contraction of the axopodia of Actinophrys sol during food uptake. The tubules inside the projections shortened and took on a granular appearance. This example refers to the feeding response. The abstract gives neither a strain designation nor a speed for that response."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "rapid_axopodial_contraction_fluid_stimulus",
+        "title": "How moving liquid triggers withdrawal of the axopodia",
+        "description": "A disturbance of the liquid around Raphidocystis contractilis can make the cell draw in its radiating projections together. The authors saw no rapid contraction during gentle flow.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "The graph explains the physical trigger in the living cells studied by Ikeda and colleagues. They disturbed the surrounding medium and recorded a coordinated withdrawal. They also found a range of gentle flow that did not elicit the response. They attribute the stimulus to fluid shear. They did not measure stress at an individual projection. The graph leaves the sensor, the source of inward force and the sequence of changes in the microtubules open. The response during feeding may have a different trigger.",
+        "physical_driver": "fluid_motion_against_raphidocystis",
+        "nodes": [
+          {
+            "node_id": "fluid_motion_against_raphidocystis",
+            "label": "Mechanical disturbance by moving liquid",
+            "node_type": "STATE",
+            "description": "Liquid moving past the cell exerts a mechanical load on its exposed surface. The authors identify fluid shear as a stimulus that can elicit the response."
+          },
+          {
+            "node_id": "rapid_axopodial_contraction_trait",
+            "label": "rapid axopodial contraction",
+            "grounding": "traitmech:000682",
+            "node_type": "TRAIT",
+            "description": "The cell rapidly shortens its axopodia. In the video comparison the projections around the cell withdrew together."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "fluid_motion_against_raphidocystis",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "rapid_axopodial_contraction_trait",
+            "description": "Mechanical stimulation by the moving liquid triggers coordinated withdrawal. The axopodia around the cell shortened to less than a tenth of their initial length.",
+            "evidence": [
+              {
+                "reference": "DOI:10.4467/16890027AP.20.001.12157",
+                "snippet": "rapid contraction can be easily induced even by subtle fluid shear stress",
+                "notes": "Ikeda et al. (2020), Discussion, page 8. The authors identify shear as a physical trigger. Their interpretation concerns the effect of moving liquid on the cell. It leaves the origin of the force inside the cell open."
+              },
+              {
+                "reference": "DOI:10.4467/16890027AP.20.001.12157",
+                "snippet": "all axopodia retracted into the cell body",
+                "notes": "Ikeda et al. (2020), Video microscopy and Results, page 3, and Figure 1A and B, page 4. The authors disturbed the liquid with a drop of medium and observed the response in a living cell. The reported length fell below 10% of its initial value. The two images show the extent of withdrawal without resolving its speed."
+              },
+              {
+                "reference": "DOI:10.4467/16890027AP.20.001.12157",
+                "snippet": "did not evoke rapid axopodial contraction",
+                "notes": "Ikeda et al. (2020), Results, pages 3 and 5. In a separate chamber test the authors varied flow. Gentle flow of culture medium did not trigger contraction. The volumetric flow in that device cannot specify the local shear stress at the cell."
+              }
+            ]
+          }
+        ]
       }
     ]
   },

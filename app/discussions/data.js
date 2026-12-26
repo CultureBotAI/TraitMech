@@ -20503,10 +20503,12 @@ window.searchData = [
   "source_id": "traitmech:000682",
   "source_file": "rapid_axopodial_contraction.yaml",
   "attaches_to": [],
-  "rationale": "The original species description establishes a natural isolate and a feeding response. The later stimulation study reports a calcium requirement. The tubulin images show a change in distribution after shortening. They leave the order of events unresolved, and the diagram of multiple breaks is a model. The reports do not trace the later cultures to the original pond isolate. Keep the contractile tubules of Actinophrys and the force measurements in Echinosphaerium separate. A physical explanation requires direct evidence linking a local change to shortening of the whole projection. A molecular explanation also requires functional evidence for a verified protein in the same organism.",
+  "rationale": "Fluid motion can trigger the withdrawal of all the axopodia in Raphidocystis contractilis. The authors attribute the stimulus to shear. They varied the flow into a chamber and observed the response to a drop of medium in a separate comparison. Neither observation measures the inward force.\n\nKhan and colleagues found that the response to stimulation required extracellular calcium. The calcium requirement leaves open how the cell detects the disturbance and what pulls the projections in. Images taken before and after contraction show a change in tubulin distribution. The proposed sequence of breaks remains a model. The reports do not identify a common stock.\n\nThe distinction between a trigger and a source of force also matters when comparing species. The tubules in Actinophrys and the force measurements in Echinosphaerium concern other organisms.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.2108/zsj.20.1367"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/rapid_axopodial_contraction.html#axopodial-contraction-provenance-and-mechanism"
  },
