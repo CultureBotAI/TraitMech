@@ -14504,7 +14504,7 @@ window.searchData = [
  },
  {
   "discussion_id": "aerotropism-controls-and-native-mechanism",
-  "prompt": "Resolve oxygen-gradient controls and a directly supported native molecular mechanism.",
+  "prompt": "How strong is the evidence that oxygen directed growth toward the opening?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -14512,13 +14512,16 @@ window.searchData = [
   "source_id": "traitmech:000601",
   "source_file": "aerotropism.yaml",
   "attaches_to": [],
-  "rationale": "Current original-PDF inspection resolves the Aoki1998 access gap and adds Robinson1973 primary observations. They support oxygen-associated directed hyphal or germ-tube growth with the stated controls and limitations. The unequal-respiration/apical-vesicle explanation remains a hypothesis; neither paper establishes a selective oxygen-sensing protein, measured vesicle asymmetry or a causal protein-to-direction chain. Growth dependence, germination, initial emergence and later tip turning must remain distinct. Brand2012 review wording about Rsr1 cannot substitute for an oxygen-specific primary assay; the cited Brand2008 full-text routes failed, so its complete experimental scope remains unchecked. Carlile and Tew1988 DOI10.1016/S0007-1536(88)80071-8 and the Tayagui2023 microfluidic-conference report DOI10.1109/MEMS49605.2023.10052442 remain unread leads, not counted trait or mechanism evidence. Negative aerotropism is not newly verified. No exact organism/protein accession is assigned to K or the unaccessioned Geotrichum preparation. Identify selective directional perturbations with growth controls and taxon-paired protein evidence before adding a mechanistic graph; do not import aerotaxis, touch, electric-field or pheromone pathways. This is an unresolved evidence gap, not proof that a molecular mechanism cannot be found.",
+  "rationale": "Robinson observed Geotrichum candidum growing toward an opening. Aoki et al. later described this as positive aerotropism. Their statement about Geotrichum cites Robinson. It adds no independent observation of that species.\n\nIn Robinson\u2019s Table 1 the third and fifth rows compare different groups of single spores. For spores aligned radially, 85 of 100 in the third row and 48 of 100 in the fifth produced a tube at the nearer end. For spores aligned tangentially, the counts at the two nearer corners were 78 and 30 out of 100. The reported 95% germination refers to the entire test layer. The orientation counts concern selected spores in a narrow ring. Those numbers cannot give the probability that a spore in the ring germinated and subsequently turned.\n\nThe oxygen profile in Figure 3 is a hypothesis. The observations leave the identity of the cue and the role of local growth differences open. An exact species name cannot resolve the identity of the stock culture. No strain or protein accession is assigned to this material or to the K strain in the later paper.\n\nAoki et al. studied a different fungus. Neither report identifies a protein that links oxygen sensing to a change in direction. The Rsr1 statement in Brand (2012) still needs verification against the primary paper by Brand et al. (2008). The available evidence does not justify transferring a response to touch, electrical fields or pheromones to oxygen sensing. The papers by Carlile and Tew (1988, DOI:10.1016/S0007-1536(88)80071-8) and Tayagui et al. (2023, DOI:10.1109/MEMS49605.2023.10052442) remain unread leads. A negative response remains unverified.",
   "num_experiments": 0,
-  "num_evidence": 3,
+  "num_evidence": 6,
   "evidence_refs": [
    "DOI:10.1007/BF02464003",
    "DOI:10.1111/j.1469-8137.1973.tb02113.x",
-   "DOI:10.1111/j.1469-8137.1973.tb02113.x"
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
+   "DOI:10.1007/BF02464003"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/aerotropism.html#aerotropism-controls-and-native-mechanism"
