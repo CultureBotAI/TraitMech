@@ -271521,6 +271521,64 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added kleptoplasty with four DOI-backed snippets and a natural, strain-qualified Rapaza example. Ignored-and-hidden searches and pinned METPO review found no exact record. Reserved METPO:1058200 in v505. Kept plastid retention independent of photosynthesis, preserved the collection alias conflict and deferred unresolved protein groundings without inferring a causal graph.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T07:45:19Z",
+        "curator": "codex",
+        "action": "CURATE_PHYSICAL_MECHANISM",
+        "changes": "Connect separation of a prey plastid within the phagosome to its retention when the host expels the remaining prey cytoplasm. Distinguish the observed sequence from the membrane model. Keep donor recognition, protein import and the collection alias unresolved.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "rapaza_plastid_separation",
+        "title": "How Rapaza keeps a plastid while expelling the rest of its prey",
+        "description": "Rapaza viridis NIES-4477 engulfs a whole Tetraselmis cell. Inside the compartment that holds the prey, the plastid separates from the material the host expels. The plastid stays inside Rapaza and later subdivides.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "Karnkowska et al. followed ingestion and expulsion by microscopy. Figure 1 shows prey material leaving the host and plastid material remaining inside. The authors place the separation within the phagosome in their model in Figure 2. The graph explains selective retention in this host and prey pair. It leaves the recognition signal, origin of the surrounding membranes and maintenance of photosynthesis open.",
+        "physical_driver": "prey_plastid_segregation_inside_phagosome",
+        "nodes": [
+          {
+            "node_id": "prey_plastid_segregation_inside_phagosome",
+            "label": "Separation of the prey plastid inside the phagosome",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The phagosome initially contains an entire algal cell. The plastid separates from the rest of the ingested cytoplasm before that material leaves the host."
+          },
+          {
+            "node_id": "kleptoplasty_trait",
+            "label": "kleptoplasty",
+            "node_type": "TRAIT",
+            "description": "A host retains a plastid from algal prey after it discards other parts of the ingested cell.",
+            "grounding": "traitmech:000629"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "prey_plastid_segregation_inside_phagosome",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "kleptoplasty_trait",
+            "description": "Physical separation keeps the plastid out of the material expelled by Rapaza. The host therefore retains the plastid after it has discarded the rest of the prey cytoplasm.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2220100120",
+                "snippet": "the plastid of Tetraselmis sp. was sorted and segregated from the other cellular material",
+                "notes": "Karnkowska et al., Results, page 2. The authors describe separation within the first half hour after ingestion. They report that the rest of the material subsequently leaves the cell."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.2220100120",
+                "snippet": "R. viridis excretes the ingested cytoplasmic components of the Tetraselmis, except the plastid",
+                "notes": "Figure 1D\u2013F, page 3. The authors identify expulsion in the half-hour to one-hour window. Panels G\u2013L show plastid material in the host at later times. Uptake alone would leave the fate of the plastid unresolved."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.2220100120",
+                "snippet": "R. viridis segregates the plastid of the ingested Tetraselmis from the other cytoplasmic components within the phagosome",
+                "notes": "Figure 2B, page 4. The drawing interprets the sequence in Figure 1. It locates the separation inside the phagosome. The membrane rearrangements depicted in the drawing remain a model."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
