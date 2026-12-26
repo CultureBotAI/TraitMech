@@ -40,6 +40,13 @@ evidence:
   notes: Tisljar and Wolf identify the yeast as Saccharomyces cerevisiae. Table IV
     on page 194 documents hydrolysis of cystinyl-4-nitroanilide by the purified enzyme.
     The paper uses yscXVI as a biochemical name and leaves the gene assignment open.
+- reference: https://labware.saccosystem.com/download-pdf/10729/l020673.pdf
+  snippet: Cystine arylamidase L-cystyl-2-naphthylamide
+  notes: The bioMérieux API ZYM instructions, revision 07883E (June 2009), English
+    reading table, row 8 on PDF page 6, pair the assay with this substrate name. The
+    row gives neither a structural formula nor a registry identifier. It documents
+    the test name and reagent for this edition. It cannot identify the enzyme in a
+    positive isolate.
 canonical_examples:
 - taxon_id: NCBITaxon:2498453
   taxon_label: Geminicoccus harenae
@@ -66,21 +73,31 @@ discussions:
   posed_by: codex
   posed_date: '2026-09-11'
 - discussion_id: cystine-arylamidase-activity-causal-graph-source-gap
-  prompt: Resolve an eligible exact microbial protein example and the reporter-chemistry
-    boundary before adding a representative cystine-arylamide causal graph.
+  prompt: Which reporter did each enzyme hydrolyze, and can the activity be assigned
+    to a protein sequence?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
   - causal_graphs
-  rationale: Two microbial preparations hydrolyzed cystinyl nitroanilide. Arima and
-    colleagues measured wild-type SSAP from Streptomyces septatus TH-2. The unreviewed
-    Q75V72 entry (entry 46, sequence 1) has no proteome or experimental PDB cross-reference.
-    Tisljar and Wolf distinguished the yeast preparation yscXVI from yscII. The APE1
-    paper describes yscI. Neither result identifies a sequence for yscXVI. The separate
-    diagnostic assay lists L-cystyl-2-naphthylamide. ChEBI distinguishes a monoamide
-    (CHEBI:90427) and a diamide (CHEBI:90428). The reagent name alone cannot select
-    either structure or establish complete cleavage. The assay also cannot establish
+  rationale: 'The English reading table in the June 2009 API ZYM insert and the later
+    diagnostic table both name L-cystyl-2-naphthylamide. Neither table identifies
+    the structure as the monoamide (CHEBI:90427) or the diamide (CHEBI:90428). The
+    diagnostic result alone cannot establish how many bonds were cleaved or assign
     EC 3.4.11.3.
+
+
+    The nitroanilide studies concern a different reporter. Arima and colleagues measured
+    wild-type SSAP from Streptomyces septatus TH-2. The unreviewed Q75V72 entry (entry
+    46, sequence 1) has no proteome or experimental PDB cross-reference. Tisljar and
+    Wolf distinguished the yeast preparation yscXVI from yscII. The APE1 paper describes
+    yscI. Neither identifies a sequence for yscXVI.
+
+
+    Song and colleagues list Cys-pNA among the exceptions to hydrolysis by An-APa.
+    The abbreviation leaves the oxidation state unclear. The paper supplies no positive
+    link between this enzyme and cystinyl reporter turnover. A sequence assignment
+    for one purified enzyme would still require separate evidence before it could
+    explain the diagnostic result in another organism.'
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
@@ -104,6 +121,14 @@ discussions:
       with that of other reporters. Activity persisted in yeast deficient in yscII.
       On page 195 the authors exclude yscII and leave the enzyme identity unresolved.
       The work does not establish how many bonds were cleaved per reporter molecule.
+  - reference: DOI:10.1007/s10068-020-00813-8
+    supports: PARTIAL
+    snippet: substrates except Asp-pNA, Gln-pNA and Cys-pNA.
+    explanation: Song et al., page 1494, right column, and Figure 4B on page 1497
+      list Cys-pNA among the exceptions for purified An-APa. The panel marks it n.d.
+      The authors do not identify the abbreviated substrate as the oxidized cystinyl
+      reporter here. This result cannot establish activity on that reporter or on
+      the diagnostic naphthylamide.
 curation_history:
 - timestamp: '2026-09-11T19:19:57Z'
   curator: codex
@@ -145,4 +170,11 @@ curation_history:
     the nitroanilide measurement from the diagnostic naphthylamide, whose monoamide
     or diamide identity remains open. Keep the molecular graph pending a traceable
     protein.
+  llm_assisted: true
+- timestamp: '2026-12-26T17:59:42Z'
+  curator: codex
+  action: VERIFY_CYSTINE_ASSAY_REAGENT
+  changes: Cite the manufacturer reading table for the naphthylamide name. Record
+    the Cys-pNA exception in Song et al. separately from the positive cystinyl assays.
+    Keep the exact chemical form and protein assignment open. Preserve both examples.
   llm_assisted: true

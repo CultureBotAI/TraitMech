@@ -16537,7 +16537,7 @@ window.searchData = [
  },
  {
   "discussion_id": "cystine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Resolve an eligible exact microbial protein example and the reporter-chemistry boundary before adding a representative cystine-arylamide causal graph.",
+  "prompt": "Which reporter did each enzyme hydrolyze, and can the activity be assigned to a protein sequence?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16547,13 +16547,14 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "Two microbial preparations hydrolyzed cystinyl nitroanilide. Arima and colleagues measured wild-type SSAP from Streptomyces septatus TH-2. The unreviewed Q75V72 entry (entry 46, sequence 1) has no proteome or experimental PDB cross-reference. Tisljar and Wolf distinguished the yeast preparation yscXVI from yscII. The APE1 paper describes yscI. Neither result identifies a sequence for yscXVI. The separate diagnostic assay lists L-cystyl-2-naphthylamide. ChEBI distinguishes a monoamide (CHEBI:90427) and a diamide (CHEBI:90428). The reagent name alone cannot select either structure or establish complete cleavage. The assay also cannot establish EC 3.4.11.3.",
+  "rationale": "The English reading table in the June 2009 API ZYM insert and the later diagnostic table both name L-cystyl-2-naphthylamide. Neither table identifies the structure as the monoamide (CHEBI:90427) or the diamide (CHEBI:90428). The diagnostic result alone cannot establish how many bonds were cleaved or assign EC 3.4.11.3.\n\nThe nitroanilide studies concern a different reporter. Arima and colleagues measured wild-type SSAP from Streptomyces septatus TH-2. The unreviewed Q75V72 entry (entry 46, sequence 1) has no proteome or experimental PDB cross-reference. Tisljar and Wolf distinguished the yeast preparation yscXVI from yscII. The APE1 paper describes yscI. Neither identifies a sequence for yscXVI.\n\nSong and colleagues list Cys-pNA among the exceptions to hydrolysis by An-APa. The abbreviation leaves the oxidation state unclear. The paper supplies no positive link between this enzyme and cystinyl reporter turnover. A sequence assignment for one purified enzyme would still require separate evidence before it could explain the diagnostic result in another organism.",
   "num_experiments": 0,
-  "num_evidence": 3,
+  "num_evidence": 4,
   "evidence_refs": [
    "DOI:10.1128/AEM.01460-06",
    "DOI:10.3389/fmicb.2023.1285950",
-   "DOI:10.1016/0014-5793(93)81566-i"
+   "DOI:10.1016/0014-5793(93)81566-i",
+   "DOI:10.1007/s10068-020-00813-8"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/cystine_arylamidase_activity.html#cystine-arylamidase-activity-causal-graph-source-gap"
