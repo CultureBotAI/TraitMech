@@ -36,15 +36,13 @@ canonical_examples:
     eight had formed. The authors also observed division in only two planes.
 causal_graphs:
 - graph_id: cubical_coccal_packets_and_delayed_separation
-  title: Division and delayed separation in cubical packets of cocci
-  description: In Sporosarcina ureae, successive divisions in perpendicular planes
-    can leave daughter cells together through the eight-cell stage. A tetrad can also
-    be part of a larger packet, as described in Kytococcus sedentarius.
+  title: Recognizing a cubical packet of cocci
+  description: The cells are round. The group has a cubical outline and usually contains
+    eight cells. A group of four can be part of a larger packet.
   scope_status: NONMECHANISTIC
-  scope_notes: This is a description of cell arrangement. The sequence of division
-    and separation comes from microscopy of S. ureae. A tetrad alone does not show
-    that a third plane was used. Cubical groups occur in more than one genus, and
-    their appearance does not identify the proteins involved in separation.
+  scope_notes: The descriptions of Kytococcus and Kocuria distinguish the shape of
+    the group from that of a single cell. A tetrad by itself gives no evidence of
+    division in a third plane.
   nodes:
   - node_id: sarcina_trait
     label: sarcina arrangement
@@ -58,23 +56,6 @@ causal_graphs:
     description: The shape of an individual cell, distinguished from the arrangement
       of its neighbors.
     grounding: METPO:1000668
-  - node_id: successive_cell_divisions
-    label: cell division
-    node_type: BIOLOGICAL_PROCESS
-    description: Cell division considered over successive generations of cocci.
-    grounding: GO:0051301
-  - node_id: perpendicular_division_planes
-    label: perpendicular to
-    node_type: QUALITY
-    description: The relation between division planes at right angles to one another
-      in the observed S. ureae cells.
-    grounding: PATO:0002434
-  - node_id: incompletely_separated_cells
-    label: attached to
-    node_type: QUALITY
-    description: The continued connection of daughter cells before separation was
-      complete in S. ureae.
-    grounding: PATO:0001667
   - node_id: cubical_shape_of_the_group
     label: cuboid
     node_type: QUALITY
@@ -84,35 +65,11 @@ causal_graphs:
   - node_id: tetrad_within_a_packet
     label: tetrad in the formation or structure of a packet
     node_type: QUALITY
-    description: A tetrad considered as a stage in division or a subgroup of a larger
-      packet.
+    description: A group of four cocci within a larger packet in Kytococcus sedentarius.
     grounding_status: REVIEWED_LABEL_ONLY
     grounding_notes: The placement of a tetrad within a larger group is more specific
       than the tetrad arrangement or a cell count alone.
   edges:
-  - subject: successive_cell_divisions
-    predicate: associated with
-    object: perpendicular_division_planes
-    description: The microscopy study of S. ureae reported division in two or three
-      planes at right angles.
-    evidence:
-    - reference: DOI:10.1139/m80-036
-      snippet: two or three perpendicular planes
-      notes: The number of planes varied.
-    predicate_id: biolink:associated_with
-  - subject: perpendicular_division_planes
-    predicate: associated with
-    object: tetrad_within_a_packet
-    description: In the S. ureae sequence, secondary septa at right angles to the
-      first septum led to a group of four.
-    evidence:
-    - reference: DOI:10.1139/m80-036
-      snippet: perpendicular septa were initiated
-      notes: The next sentence describes the four-cell stage.
-    - reference: DOI:10.1139/m80-036
-      snippet: form a tetrad
-      notes: The count at that stage is four.
-    predicate_id: biolink:associated_with
   - subject: tetrad_within_a_packet
     predicate: associated with
     object: cubical_shape_of_the_group
@@ -123,16 +80,6 @@ causal_graphs:
       notes: The type strain account specifies the relation between the smaller and
         larger groups.
     predicate_id: biolink:associated_with
-  - subject: incompletely_separated_cells
-    predicate: contributes to
-    object: sarcina_trait
-    description: In S. ureae, delayed separation often kept the cells together through
-      the eight-cell stage.
-    evidence:
-    - reference: DOI:10.1139/m80-036
-      snippet: Separation of the cells was incomplete
-      notes: The same sentence gives the stage at which the cells often separated.
-    predicate_id: RO:0002326
   - subject: shape_of_individual_cocci
     predicate: associated with
     object: cubical_shape_of_the_group
@@ -155,6 +102,137 @@ causal_graphs:
       snippet: tetrads, cubical packets of eight and irregular clusters
       notes: The authors list these appearances separately.
     predicate_id: METPO:2007500
+- graph_id: sporosarcina_packet_formation
+  title: How successive divisions can produce a cube of eight cells
+  description: In Sporosarcina ureae, daughter cells often stayed together through
+    the eight-cell stage. When the cells divide in three mutually perpendicular planes,
+    they can form two layers of four in a single packet.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: Beveridge examined thin sections and freeze-etched cells by electron
+    microscopy. The study reports division in two or three planes. The cubical geometry
+    is an inference for the three-plane case. A count of eight alone cannot establish
+    the shape. The cause of delayed separation remains open.
+  physical_driver: three_plane_division_before_separation
+  nodes:
+  - node_id: three_plane_division_before_separation
+    label: division in three perpendicular planes before separation
+    node_type: STATE
+    description: When a third division plane lies at right angles to the first two,
+      further division gives two layers of four cells. Delayed separation holds the
+      layers together.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This state combines the number and orientation of the planes
+      with continued attachment. GO cell division allows the daughters to separate,
+      and the two PATO relations each describe only one part of the geometry.
+  - node_id: successive_cell_divisions
+    label: cell division
+    node_type: BIOLOGICAL_PROCESS
+    description: Sporosarcina ureae can divide again while the daughter cells are
+      still attached.
+    grounding: GO:0051301
+  - node_id: sporosarcina_division_planes
+    label: perpendicular to
+    node_type: QUALITY
+    description: The relation between division planes at right angles to one another
+      in the observed S. ureae cells.
+    grounding: PATO:0002434
+  - node_id: packet_four_cell_stage
+    label: four cells after secondary septation
+    node_type: STATE
+    description: During the second round of division, new septa partition the pair
+      into four cells.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The tetrad arrangement describes a group of four. This stage
+      also specifies when the group arose in the division sequence.
+  - node_id: incompletely_separated_cells
+    label: attached to
+    node_type: QUALITY
+    description: The cells remained connected across the first division plane while
+      new septa formed.
+    grounding: PATO:0001667
+  - node_id: sporosarcina_packet_trait
+    label: sarcina arrangement
+    node_type: TRAIT
+    grounding: traitmech:000120
+    description: In the three-plane case the daughters form a single cubical packet
+      of eight cocci.
+  edges:
+  - subject: successive_cell_divisions
+    predicate: associated with
+    object: sporosarcina_division_planes
+    description: Beveridge observed two or three planes of division at right angles
+      to one another.
+    evidence:
+    - reference: DOI:10.1139/m80-036
+      snippet: division occurred in two or three perpendicular planes
+      notes: Both patterns occurred in the species. Only the three-plane case accounts
+        for a cube.
+    predicate_id: biolink:associated_with
+  - subject: successive_cell_divisions
+    predicate: causes
+    object: packet_four_cell_stage
+    description: After the first septum closed, new septa at right angles to it divided
+      the pair into four cells.
+    evidence:
+    - reference: DOI:10.1139/m80-036
+      snippet: After the septal annulus had fused, perpendicular septa were initiated
+      notes: The first septum had closed before the next ones began.
+    - reference: DOI:10.1139/m80-036
+      snippet: these secondary septa proceeded to form a tetrad of cells
+      notes: This step explains the group of four. The abstract does not track a particular
+        tetrad through the next division.
+    predicate_id: biolink:causes
+  - subject: packet_four_cell_stage
+    predicate: associated with
+    object: incompletely_separated_cells
+    description: As the tetrad formed, the outer wall layer was only beginning to
+      grow inward across the first division plane.
+    evidence:
+    - reference: DOI:10.1139/m80-036
+      snippet: the RS layer began a gradual peripheral ingrowth along the first division
+        plane
+      notes: Beveridge calls the outer layer the regularly structured (RS) layer.
+        Its growth coincided with the delay in separation. The observation leaves
+        the cause of the delay open.
+    predicate_id: biolink:associated_with
+  - subject: sporosarcina_division_planes
+    predicate: contributes to
+    object: three_plane_division_before_separation
+    description: In the three-plane case, the third division places the daughters
+      along an axis perpendicular to the plane of the tetrad.
+    evidence:
+    - reference: DOI:10.1139/m80-036
+      snippet: two or three perpendicular planes
+      notes: This is a geometric interpretation of the three-plane observation. Further
+        divisions in the same two planes need not produce a cube.
+    predicate_id: RO:0002326
+  - subject: incompletely_separated_cells
+    predicate: contributes to
+    object: three_plane_division_before_separation
+    description: Delayed separation keeps the daughters together as they divide again.
+    evidence:
+    - reference: DOI:10.1139/m80-036
+      snippet: Separation of the cells was incomplete until the centripetal growth
+        of the RS layer had finished
+      notes: The cells could remain joined after the secondary septa formed. The timing
+        of separation alone gives no information about the angle of the next septum.
+    predicate_id: RO:0002326
+  - subject: three_plane_division_before_separation
+    predicate: causes
+    object: sporosarcina_packet_trait
+    description: Three rounds of division in mutually perpendicular planes place daughters
+      in two layers of four. Continued attachment keeps the eight cells in one cubical
+      packet.
+    evidence:
+    - reference: DOI:10.1139/m80-036
+      snippet: division occurred in two or three perpendicular planes
+      notes: The two layers follow from the geometry when each daughter divides along
+        the third axis while the group remains intact.
+    - reference: DOI:10.1139/m80-036
+      snippet: often this was not until a packet of eight cells had been formed
+      notes: Beveridge often observed eight cells before separation finished. The
+        abstract does not specify the division planes for each packet of eight.
+    predicate_id: biolink:causes
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
   curator: claude
@@ -224,4 +302,11 @@ curation_history:
   changes: Define the arrangement by the group that is visible. Replace the example
     with a species in which the authors observed eight cells together. Limit statements
     about the sequence of divisions to the microscopy study.
+  llm_assisted: true
+- timestamp: '2026-12-26T23:23:34Z'
+  curator: codex
+  action: TRACE_CUBICAL_PACKET_FORMATION
+  changes: Separate the morphology of packets in Kytococcus and Kocuria from the division
+    sequence in Sporosarcina ureae. Trace the four-cell stage and delayed separation.
+    Limit the cubical geometry to divisions in three perpendicular planes.
   llm_assisted: true
