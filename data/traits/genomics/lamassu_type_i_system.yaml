@@ -75,6 +75,8 @@ discussions:
     graph is asserted.
   posed_by: codex
   posed_date: '2026-10-03'
+  attaches_to:
+  - causal_graphs#lamassu_type_i_class
 curation_history:
 - timestamp: '2026-10-03T15:57:07Z'
   curator: codex
@@ -86,3 +88,65 @@ curation_history:
     Linked existing parent, short-family and type-II discussions without changing
     their biological definitions or hierarchy.
   llm_assisted: true
+- timestamp: '2026-12-26T16:33:31Z'
+  curator: codex
+  action: DOCUMENT_LAMASSU_TYPE_I_CLASSIFICATION
+  changes: Record the two direct parent links and explain why a missing annotation
+    cannot establish type I. Preserve the distinction between individual systems and
+    organism-level possession. Link the existing question about classification and
+    function to type I without changing the example or any parent assignments.
+  llm_assisted: true
+causal_graphs:
+- graph_id: lamassu_component_types
+  title: How Lamassu types I and II relate to the parent class
+  description: The two names distinguish systems by component composition. Both are
+    subclasses of Lamassu.
+  scope_status: NONMECHANISTIC
+  scope_notes: The classification applies to each system separately. A missing annotation
+    leaves the type uncertain. An organism could carry systems of both types, so these
+    possession traits can overlap. The short and long families describe a separate
+    structural comparison. Neither type alone establishes activity.
+  nodes:
+  - node_id: lamassu_type_i_class
+    label: Lamassu type I system
+    node_type: TRAIT
+    grounding: traitmech:000573
+    description: The type I definition requires evidence that LmuC is absent from
+      the system.
+  - node_id: lamassu_type_ii_class
+    label: Lamassu type II system
+    node_type: TRAIT
+    grounding: traitmech:000572
+    description: Type II includes LmuC. The name specifies composition without setting
+      an exact gene count.
+  - node_id: lamassu_parent
+    label: Lamassu system
+    node_type: TRAIT
+    grounding: traitmech:000232
+    description: The shared parent class covers both types.
+  edges:
+  - subject: lamassu_type_i_class
+    predicate: is a
+    object: lamassu_parent
+    description: Type I is a component class within Lamassu.
+    evidence:
+    - reference: DOI:10.1073/pnas.2519643122
+      snippet: We observed loss of LmuC in a specific clade (Clade S, Fig. 1B), an
+        architecture previously called type I Lamassu shown to be antiphage
+      notes: Haudiquet and colleagues identify the reported architecture as type I
+        Lamassu. Their observation concerns one clade. It does not make the whole
+        short family equivalent to type I or establish activity across the class.
+    predicate_id: rdfs:subClassOf
+  - subject: lamassu_type_ii_class
+    predicate: is a
+    object: lamassu_parent
+    description: Type II is a second component class within Lamassu.
+    evidence:
+    - reference: DOI:10.1093/nar/gkab883
+      snippet: Similarly, an additional hypothetical protein (LmuC) was identified
+        in about 10.2% of the Lamassu systems detected (371 systems) (Lamassu type
+        II).
+      notes: Payne and colleagues use type II for the group with the additional component.
+        The percentage describes the systems in their survey. It gives no population
+        estimate for either type outside that survey.
+    predicate_id: rdfs:subClassOf

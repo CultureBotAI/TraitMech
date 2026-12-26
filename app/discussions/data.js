@@ -5862,7 +5862,9 @@ window.searchData = [
   "source_name": "Lamassu type I system",
   "source_id": "traitmech:000573",
   "source_file": "lamassu_type_i_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#lamassu_type_i_class"
+  ],
   "rationale": "Type I denotes the literature-supported LmuA/LmuB architecture without LmuC, not an isolated LmuB hit, a failed LmuC detector call, an incomplete assembly or a knockout of a type-II locus. Component absence must be established in the biological locus; absence from a purified complex alone is insufficient. The reported clade S is in the short family, but the component definition is not equated with that whole family or a protein length bin. Keep the broad Lamassu parent until wider phylogenetic scope is established; no existing detector-defined effector subtype is reparented from an optional LmuC rule. Type-II loci can coexist in the same genome, so these organism-level possession traits are not asserted disjoint. Source-specific nuclease activity is not generalized to all type-I effectors. A family-wide mechanism, native-host activity and the paper's B. cellulasensis nomenclature relative to current NCBI naming remain unresolved. No causal mechanism graph is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,
