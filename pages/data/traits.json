@@ -263856,7 +263856,7 @@
       {
         "reference": "DOI:10.1038/s41467-024-46297-6",
         "snippet": "Mobile cells grow faster but are stress-sensitive, while non-mobile cells prioritise stress resistance over growth.",
-        "notes": "Tang et al. 2024, PMID:38453919; scientific abstract, directly checked against publisher and source-qualified MED text. The Introduction and Discussion distinguish early diversification of Haematococcus pluvialis cultures from later stress-induced conversion. Growth and survival are fitness proxies, not a demonstration of optimized long-term geometric mean fitness. Figures, supplements and raw data were not independently assessed; proposed transcriptional explanations are not encoded as causal edges."
+        "notes": "Tang et al. 2024, PMID:38453919, PMC10920660. In Haematococcus pluvialis FACHB-712, mobile and non-mobile cells coexist during the green stage. The authors compared growth in medium recovered from a ten-day culture. In a separate comparison, populations started from each phenotype in fresh medium contained both phenotypes ten days later. The final fractions reflect both state changes and differences in how fast each group grows. They cannot by themselves establish switching rates or independence from environmental cues. The survival and growth measurements leave long-term fitness optimization open. The abstract, Results, Methods and figure legends were checked in the article XML. Figure images, supplements and raw data were outside this check."
       }
     ],
     "discussions": [
@@ -263871,12 +263871,44 @@
       },
       {
         "discussion_id": "bet-hedging-evidence-and-mechanism-limits",
-        "prompt": "Assess adaptive origin, natural exemplars and molecular mechanisms separately from the operational phenotype.",
+        "prompt": "What causes cells in a clonal lineage to change state before the environment changes?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "This first-pass class does not assert that every cited system was selected for diversification or has a measured long-term fitness advantage. Levy et al. Box 1 distinguishes those stronger claims from its operational usage; testing arithmetic and geometric mean fitness requires an explicit environmental distribution and comparison strategy. No fixed switching rate, binary state space or universal protein mechanism is asserted. Canonical taxa await strain-provenance and taxonomy checks; causal_graphs, xrefs and synonyms are omitted. MED, Crossref and visible publisher links checked on 2026-10-12 exposed no correction or retraction for the three retained papers; commentary, review and preprint links are not independent experiments. This bounded check does not exclude every possible notice. Pinned/current METPO RDF and ignored/hidden novelty searches found no exact active or deprecated term; earlier research mentions remain leads, not primary records. The pinned ontology is unchanged.",
+        "rationale": "A population can change composition when one state grows faster. To identify a cause of switching, follow related cells and distinguish changes of state from differential growth or survival. In budding yeast, pedigrees support transitions in both directions before glucose withdrawal. The later response helps infer the earlier state. In Haematococcus pluvialis, the return of mixed populations after transfer leaves the role of the new medium unresolved. A protein that protects one state can affect survival without causing the transition. The origin of diversification by selection and its long-term advantage require separate evidence about environmental frequencies and competing strategies. No fixed switching rate, binary state space or universal protein mechanism is assumed. Canonical examples await checks of strain provenance, taxonomy and the complete phenotype. MED, Crossref and visible publisher links checked on 2026-10-12 exposed no correction or retraction for the three retained papers; commentary, review and preprint links are not independent experiments. This bounded check does not exclude every possible notice. Pinned/current METPO RDF and ignored/hidden novelty searches found no exact active or deprecated term; earlier research mentions remain leads, not primary records. The pinned ontology is unchanged.",
         "posed_by": "codex",
-        "posed_date": "2026-10-12"
+        "posed_date": "2026-10-12",
+        "evidence": [
+          {
+            "reference": "DOI:10.1016/j.cub.2020.08.092",
+            "snippet": "assuming the fewest state switches necessary to produce the observed phenotypic patterns within a lineage",
+            "supports": "PARTIAL",
+            "explanation": "Bagamery et al. classified budding yeast by how they responded to glucose withdrawal. They reconstructed birth states from relatives and estimated transitions in both directions. Growth before withdrawal was measured from the area of each family of cells. The transporter used to score the later response does not identify what initiated a switch."
+          },
+          {
+            "reference": "DOI:10.1371/journal.pbio.1001325",
+            "snippet": "TSL1 directly contributes to heat resistance under these conditions",
+            "supports": "PARTIAL",
+            "explanation": "Levy et al. tested survival after heat stress. This comparison establishes a protective contribution of Tsl1. It leaves open how cells enter or leave the slow-growing state."
+          },
+          {
+            "reference": "DOI:10.1371/journal.pgen.1007744",
+            "snippet": "Msn4 is not required for heterogeneous Tsl1 expression but is required for normal abundance of slower-growing cells",
+            "supports": "PARTIAL",
+            "explanation": "Li et al. distinguish variation in the abundance of a stress protein from the fraction of cells that grow slowly. Neither measurement gives the probability of a change of state within a family."
+          },
+          {
+            "reference": "DOI:10.1038/s41467-024-46297-6",
+            "snippet": "both populations initiated with mobile and those initiated with the non-mobile phenotype formed diversified phenotypes",
+            "supports": "PARTIAL",
+            "explanation": "Tang et al. report 20.1% and 17.6% non-mobile cells in the two populations on day ten. Figure 5b gives population composition. Figure 5c depicts the proposed transitions in a diagram. The comparison leaves the histories of individual cells unresolved."
+          },
+          {
+            "reference": "DOI:10.3390/pr14081230",
+            "snippet": "Motile vegetative cells (green phase); (b) red aplanospores after stress induction",
+            "supports": "PARTIAL",
+            "explanation": "Rudnicki et al. show two stages of strain G1002 in Figure 2. The red cells appear after stress. These images cannot establish switching between the two green forms reported by Tang et al. in a different strain."
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -263899,6 +263931,13 @@
         "curator": "codex",
         "action": "CORRECTED_SCOPE_WORDING",
         "changes": "Addressed external review #1890: corrected the inverted implication in the first scope discussion. Environment-independent interconversion remains required; a purely stochastic mechanism is not required, consistent with Levy et al. Box 1. Preserved the definition, evidence, proposal definition and both previous events. Timestamp is the observed UTC correction decision.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T15:35:18Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_LINEAGE_SWITCHING_FROM_POPULATION_COMPOSITION",
+        "changes": "Separate the yeast pedigree inference from measurements of growth and heat survival. Distinguish the return of mixed green algal populations in fresh medium from the growth comparison and from red cells observed after stress. Leave the molecular cause of reversible state changes open.",
         "llm_assisted": true
       }
     ]

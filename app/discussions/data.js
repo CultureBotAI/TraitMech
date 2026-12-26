@@ -16734,7 +16734,7 @@ window.searchData = [
  },
  {
   "discussion_id": "bet-hedging-evidence-and-mechanism-limits",
-  "prompt": "Assess adaptive origin, natural exemplars and molecular mechanisms separately from the operational phenotype.",
+  "prompt": "What causes cells in a clonal lineage to change state before the environment changes?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16742,10 +16742,16 @@ window.searchData = [
   "source_id": "traitmech:000708",
   "source_file": "diversifying_bet_hedging.yaml",
   "attaches_to": [],
-  "rationale": "This first-pass class does not assert that every cited system was selected for diversification or has a measured long-term fitness advantage. Levy et al. Box 1 distinguishes those stronger claims from its operational usage; testing arithmetic and geometric mean fitness requires an explicit environmental distribution and comparison strategy. No fixed switching rate, binary state space or universal protein mechanism is asserted. Canonical taxa await strain-provenance and taxonomy checks; causal_graphs, xrefs and synonyms are omitted. MED, Crossref and visible publisher links checked on 2026-10-12 exposed no correction or retraction for the three retained papers; commentary, review and preprint links are not independent experiments. This bounded check does not exclude every possible notice. Pinned/current METPO RDF and ignored/hidden novelty searches found no exact active or deprecated term; earlier research mentions remain leads, not primary records. The pinned ontology is unchanged.",
+  "rationale": "A population can change composition when one state grows faster. To identify a cause of switching, follow related cells and distinguish changes of state from differential growth or survival. In budding yeast, pedigrees support transitions in both directions before glucose withdrawal. The later response helps infer the earlier state. In Haematococcus pluvialis, the return of mixed populations after transfer leaves the role of the new medium unresolved. A protein that protects one state can affect survival without causing the transition. The origin of diversification by selection and its long-term advantage require separate evidence about environmental frequencies and competing strategies. No fixed switching rate, binary state space or universal protein mechanism is assumed. Canonical examples await checks of strain provenance, taxonomy and the complete phenotype. MED, Crossref and visible publisher links checked on 2026-10-12 exposed no correction or retraction for the three retained papers; commentary, review and preprint links are not independent experiments. This bounded check does not exclude every possible notice. Pinned/current METPO RDF and ignored/hidden novelty searches found no exact active or deprecated term; earlier research mentions remain leads, not primary records. The pinned ontology is unchanged.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 5,
+  "evidence_refs": [
+   "DOI:10.1016/j.cub.2020.08.092",
+   "DOI:10.1371/journal.pbio.1001325",
+   "DOI:10.1371/journal.pgen.1007744",
+   "DOI:10.1038/s41467-024-46297-6",
+   "DOI:10.3390/pr14081230"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/diversifying_bet_hedging.html#bet-hedging-evidence-and-mechanism-limits"
  },
