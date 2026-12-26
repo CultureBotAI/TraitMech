@@ -5828,7 +5828,9 @@ window.searchData = [
   "source_name": "Lamassu-SMEK system",
   "source_id": "traitmech:000569",
   "source_file": "lamassu_smek_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#lamassu_smek_class"
+  ],
   "rationale": "The paper describes SMEK as short-Lamassu-specific, while Dataset S1 has 124 short-profile calls and one long-profile call with two distinct LmuB hits. The pinned model accepts both lengths. Reconcile that exceptional call with phylogeny and locus context before claiming a biological long-LmuB subtype or short-only distribution. The definition therefore captures architecture without a length restriction. The pinned legacy summary TSV and HMM inventory lack SMEK entries although the executable model and SMEK profile exist. This whole-system trait is not equivalent to DS-27 (traitmech:000451), whose existing definition denotes a single-gene transcriptional unit with the working label SMEK. No DS-27 assay phenotype or exact synonym is transferred. SMEK-specific Lamassu antiviral validation, substrates, activation order, domain-name expansion and accession-level protein mechanisms remain unresolved. Cap4 and Lipase experiments do not establish SMEK chemistry. No causal graph is asserted from these computational architecture calls alone. The direct parent is now traitmech:000572 Lamassu type II system because this definition already includes LmuC. This component-based refinement neither resolves the long-profile exception nor restricts the trait to short Lamassu, and does not confer experimental validation on the computational calls.",
   "num_experiments": 0,
   "num_evidence": 0,
