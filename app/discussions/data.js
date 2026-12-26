@@ -13274,7 +13274,7 @@ window.searchData = [
  },
  {
   "discussion_id": "synnema-formation-development-and-mechanism",
-  "prompt": "Resolve stage-specific mechanisms before adding a causal graph.",
+  "prompt": "How do hyphae begin to adhere as the stalk grows from a knot?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13282,7 +13282,7 @@ window.searchData = [
   "source_id": "traitmech:000656",
   "source_file": "synnema_formation.yaml",
   "attaches_to": [],
-  "rationale": "The fertile-form qualifier preserves the documented sporeless synnemata of the brlA-null P. expansum strain. Formation does not require already mature conidiophores or conidia, a universal shape, size, color, spore wetness, growth medium or nutritional trigger. BrlA perturbation separates developmental stages in that experiment; it does not establish a universal stalk-formation gene or a mechanism in Cephalotrichum. Defer a causal graph pending organism-specific perturbations and accession-level review. Gene possession alone does not establish this phenotype. Use the 2017 paper's directly examined CBS 209.63 material, not older sequences attributed to CBS 159.66 that the authors identify as erroneous.",
+  "rationale": "Li and colleagues describe hyphae growing side by side and adhering in wild-type Cordyceps cicadae strain 2-2, reported as Isaria cicadae. The developmental comparison implicates IcFBR1 but leaves open whether it acts directly at contacts between hyphae. A molecular graph needs a verified protein accession and functional evidence for the proposed step in the same organism. The sporeless stalks in a Penicillium expansum mutant distinguish stalk formation from completed conidiation. Neither experiment establishes how Cephalotrichum lignatile produces its stalk. Keep the 2017 observations with CBS 209.63 because the authors flagged a discrepancy in older sequences attributed to CBS 159.66.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
