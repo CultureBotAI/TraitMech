@@ -2981,15 +2981,17 @@ window.searchData = [
  },
  {
   "discussion_id": "druantia-type-iv-functional-and-architecture-gap",
-  "prompt": "Resolve type-IV defense activity, DruL function and complete locus boundaries.",
+  "prompt": "Which organism carries the complete type IV locus, and what evidence connects it to defense?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Druantia type IV system",
   "source_id": "traitmech:000577",
   "source_file": "druantia_type_iv_system.yaml",
-  "attaches_to": [],
-  "rationale": "The sources support a recurring organism-level DruE/F/L locus architecture distinct from type-II DruM/F/G/E, not a measured resistance phenotype. A complete accession-resolved natural locus, independently resolved taxon and type-IV-specific functional assays remain to be curated before adding a canonical example or causal mechanism graph. DruE helicase/nuclease activity established for type III is not generalized to type IV. DruL and optional DruK roles remain unresolved by this evidence bundle. Neither executable detector forbids DruM/G; mixed or incomplete calls require biological locus review, not automatic conversion to this absence-qualified class. No individual protein, HMM hit, source key, unverified xref or mutually disjoint organism-level possession is asserted.",
+  "attaches_to": [
+   "causal_graphs#druantia_iv"
+  ],
+  "rationale": "The sources support a recurring organism-level DruE/F/L locus architecture distinct from type-II DruM/F/G/E, not a measured resistance phenotype. A complete accession-resolved natural locus, independently resolved taxon and type-IV-specific functional assays remain to be curated before adding a canonical example or causal mechanism graph. DruE helicase/nuclease activity established for type III is not generalized to type IV. DruL and optional DruK roles remain unresolved by this evidence bundle. Neither executable detector forbids DruM/G; mixed or incomplete calls require biological locus review, not automatic conversion to this absence-qualified class. No individual protein, HMM hit, source key, unverified xref or mutually disjoint organism-level possession is asserted.\n\nThe family example concerns type I. The comparison with type II supplies no taxon for type IV, and the two catalog entries describe how the systems are classified. A verified example and evidence of activity remain separate questions.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
