@@ -18197,7 +18197,7 @@ window.searchData = [
  },
  {
   "discussion_id": "kinetocyst-discharge-exemplars-and-mechanism",
-  "prompt": "What initiates kinetocyst discharge, and which culture was observed?",
+  "prompt": "What starts kinetocyst discharge in Raphidocystis contractilis, and what role does the ring play?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -18205,10 +18205,13 @@ window.searchData = [
   "source_id": "traitmech:000687",
   "source_file": "kinetocyst_discharge.yaml",
   "attaches_to": [],
-  "rationale": "The meeting abstract shows how the contents and ring change during ejection. It leaves open whether the ring expands before the contents move. The membrane study addresses transport of the attached organelle. Keep that movement separate from release, prey attachment and axopodial contraction. UniProt Taxonomy 2792838 lists Raphidiophrys contractilis as a synonym of Raphidocystis contractilis. The 1995 description (DOI:10.1111/j.1550-7408.1995.tb01581.x) describes a pond isolate that contracts its axopodia during feeding. The name alone cannot trace the discharge observations to that isolate. A canonical example needs evidence for the origin of the culture used in the discharge study. A physical explanation needs a direct link between a local change and ejection. A molecular explanation needs functional evidence for a verified protein in the observed organism.",
+  "rationale": "The ring expands as the contents spread. The abstract leaves open which change begins first and whether the ring supplies force. The authors propose that a \u03b2-1,3-glucan binding protein on the filaments helps recognize prey. Its position alone cannot establish a role in ejection.\n\nThe unreviewed UniProtKB entry A0A3G9DX28 lists RAC-MVP1 from strain RAC1. Its sequence citation concerns glucan binding and food capture. Wan and Suzaki give neither an accession for the protein they labelled nor a strain for the cells they observed. The link to this sequence remains open.\n\nNCBI Taxonomy and UniProt Taxonomy place the name Raphidiophrys contractilis under Raphidocystis contractilis (NCBITaxon:2792838). The 1995 description (DOI:10.1111/j.1550-7408.1995.tb01581.x) traces a culture to a Hiroshima pond. Neither that account of axopodial contraction nor the study of organelle transport identifies the stock in the discharge study. A causal graph needs evidence that a physical change or a specific protein drives release in this organism.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "https://protistology.jp/journal/congress_ab/53th_kobe/Abstract%20Book%20Kobe2020.pdf",
+   "https://protistology.jp/journal/congress_ab/53th_kobe/Abstract%20Book%20Kobe2020.pdf"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/kinetocyst_discharge.html#kinetocyst-discharge-exemplars-and-mechanism"
  },
