@@ -126529,7 +126529,10 @@
         "status": "OPEN",
         "rationale": "Short denotes the phylogenetic and structural LmuB family, not an arbitrary amino-acid cutoff or an isolated short protein. LmuC-loss clade S and effector-domain-loss clade O preclude requiring one universal three-component effector architecture. Type I/II component classifications and effector names are not exact synonyms for this family. HNH's explicitly short-form definition supports its new parent; SMEK's unresolved long-profile call prevents the same inference. Other table-defined subtypes require their own scope review before reparenting. The Vc-Cap4 mechanism already described on the Lamassu parent is not assumed universal across short-family effectors, so no duplicate or universal mechanism graph is asserted here. A registry Hypothetical label must not be equated with clade O's effector-domain loss without explicit evidence. The LmuC-loss architecture is now represented separately by traitmech:000573 Lamassu type I system. The paper identifies clade S as type I; clade O's effector-domain loss remains a distinct question. The new component class is not treated as a synonym for this whole length family, and its broader phylogenetic distribution is left open rather than inferred from one clade. Existing hierarchy and mechanism scope are unchanged.",
         "posed_by": "codex",
-        "posed_date": "2026-10-03"
+        "posed_date": "2026-10-03",
+        "attaches_to": [
+          "causal_graphs#short_lamassu_family"
+        ]
       }
     ],
     "curation_history": [
@@ -126567,6 +126570,75 @@
         "action": "TRACK_TYPE_I_CLASS",
         "changes": "Linked traitmech:000573 Lamassu type I system to the existing component-architecture discussion using DOI:10.1073/pnas.2519643122 and DOI:10.1038/s41589-025-02102-z. Preserved all definitions, parents, evidence, examples and prior history. Component absence, LmuB-length family and experimental activity remain separate claims.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T16:08:31Z",
+        "curator": "codex",
+        "action": "DOCUMENT_SHORT_LAMASSU_CLASSIFICATION",
+        "changes": "Trace both subclass relations to previously checked paper excerpts and the records that preserve them. Distinguish structural family membership from the type II classification. Link the open question about ambiguous cases and family-wide function to the short family. Preserve the definition, parent, example and prior evidence.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "short_lamassu_family_membership",
+        "title": "Where short Lamassu fits in the Lamassu family",
+        "description": "The Lamassu-HNH class belongs to the short family. Its separate type II classification describes a different feature of the same locus.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "The paper groups Lamassu systems by LmuB phylogeny and coiled-coil structure. Short describes membership in one of those groups. Total length alone cannot settle a borderline case. The type II label describes component composition. Neither classification establishes a shared biochemical mechanism or activity in an individual organism.",
+        "nodes": [
+          {
+            "node_id": "lamassu_hnh_class",
+            "label": "Lamassu-HNH system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000568",
+            "description": "The curated Lamassu-HNH class explicitly requires the short form of LmuB. A detector label alone may have a broader meaning."
+          },
+          {
+            "node_id": "short_lamassu_family",
+            "label": "short Lamassu system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000570",
+            "description": "This family has shorter LmuB coiled-coil regions than the long family. The distinction is comparative."
+          },
+          {
+            "node_id": "lamassu_parent",
+            "label": "Lamassu system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000232",
+            "description": "The parent class includes both short and long families."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "lamassu_hnh_class",
+            "predicate": "is a",
+            "object": "short_lamassu_family",
+            "description": "The short-form restriction in the Lamassu-HNH definition places that class within short Lamassu.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2519643122",
+                "snippet": "others are type-specific like the flavin-containing monooxygenase (FMO) for long Lamassu, and HNH, SMEK, and Lipase for short Lamassu.",
+                "notes": "The paper places HNH in the short family. This edge applies to the curated HNH class. The other names in the excerpt have separate definitions, and the graph leaves their placement open."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "short_lamassu_family",
+            "predicate": "is a",
+            "object": "lamassu_parent",
+            "description": "Short Lamassu is one of the two major families in the Lamassu comparison.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2519643122",
+                "snippet": "two major clades, which were mainly distinguished by the length of coiled-coil regions",
+                "notes": "The LmuB phylogeny in Figure 1 distinguishes the short and long families within Lamassu. A difference between the groups does not establish a cutoff for assigning a borderline case."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          }
+        ]
       }
     ]
   },

@@ -8009,7 +8009,9 @@ window.searchData = [
   "source_name": "short Lamassu system",
   "source_id": "traitmech:000570",
   "source_file": "short_lamassu_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#short_lamassu_family"
+  ],
   "rationale": "Short denotes the phylogenetic and structural LmuB family, not an arbitrary amino-acid cutoff or an isolated short protein. LmuC-loss clade S and effector-domain-loss clade O preclude requiring one universal three-component effector architecture. Type I/II component classifications and effector names are not exact synonyms for this family. HNH's explicitly short-form definition supports its new parent; SMEK's unresolved long-profile call prevents the same inference. Other table-defined subtypes require their own scope review before reparenting. The Vc-Cap4 mechanism already described on the Lamassu parent is not assumed universal across short-family effectors, so no duplicate or universal mechanism graph is asserted here. A registry Hypothetical label must not be equated with clade O's effector-domain loss without explicit evidence. The LmuC-loss architecture is now represented separately by traitmech:000573 Lamassu type I system. The paper identifies clade S as type I; clade O's effector-domain loss remains a distinct question. The new component class is not treated as a synonym for this whole length family, and its broader phylogenetic distribution is left open rather than inferred from one clade. Existing hierarchy and mechanism scope are unchanged.",
   "num_experiments": 0,
   "num_evidence": 0,
