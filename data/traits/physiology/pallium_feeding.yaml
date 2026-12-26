@@ -70,17 +70,18 @@ discussions:
   posed_by: codex
   posed_date: '2026-10-06'
 - discussion_id: pallium-feeding-native-mechanism
-  prompt: Resolve membrane dynamics and native protein functions.
+  prompt: How does the pallium change during digestion, and which proteins move nutrients
+    into the cell?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The 1992 Discussion proposes digestive-granule functions, membrane storage
-    and transport routes from ultrastructure. It explicitly leaves fixation artifacts
-    versus biological inner-membrane reorganization unresolved and requests time-course
-    evidence. Apparatus similarity to peduncles does not prove identical feeding mechanics
-    or protein function. Obtain taxon-paired functional and accession evidence before
-    adding protein examples or a causal graph. No actin, centrin or enzyme accession
-    is inferred from micrographs, and no gene or profile is treated as proof of this
-    feeding phenotype.
+  rationale: The spreading pallium explains how Oblea rotunda surrounds food outside
+    the cell body. How the membrane changes during digestion remains open. In sections
+    of Protoperidinium spinulosum, the inner membrane may have reorganized in life
+    or disappeared during fixation. The 1992 authors propose functions for granules
+    and routes for transport. Neither these proposals nor structural similarities
+    to peduncles identify a motor, digestive enzyme or transporter. A molecular graph
+    needs functional evidence and verified protein accessions from the same feeder.
+    Sequence similarity alone cannot establish this phenotype.
   posed_by: codex
   posed_date: '2026-10-06'
 curation_history:
@@ -93,3 +94,66 @@ curation_history:
     access limits and unresolved membrane topology; deferred unsupported protein mechanisms
     and sequence inference.
   llm_assisted: true
+- timestamp: '2026-12-26T08:00:28Z'
+  curator: codex
+  action: CURATE_PHYSICAL_MECHANISM
+  changes: Link widening of the pallium at the prey surface to formation of a feeding
+    pocket outside the cell body. Distinguish the Oblea sequence from the study-wide
+    account of transport. Keep membrane dynamics, protein function and the feeding
+    hierarchy open.
+  llm_assisted: true
+causal_graphs:
+- graph_id: oblea_pallium_deployment
+  title: How Oblea rotunda wraps food outside its cell body
+  description: A narrow extension reaches the attached prey. Its tip spreads over
+    the prey surface while the base stays connected to the dinoflagellate. The resulting
+    pocket holds food outside the rigid cell covering, where the contents can break
+    down and pass through the pallium.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: Figure 2B follows Oblea rotunda as its pallium wraps a Pyramimonas
+    cell. The change in width at the prey surface explains how a narrow extension
+    forms a feeding pocket outside the cell body. Jacobson and Anderson describe liquefaction
+    and transport across their observations. The drawing alone cannot trace nutrient
+    uptake. The graph covers enclosure in this encounter and leaves the force behind
+    extension, the chemistry of digestion and the route across membranes open. Other
+    feeders can wrap only part of a food particle.
+  physical_driver: lateral_spread_over_attached_prey
+  nodes:
+  - node_id: lateral_spread_over_attached_prey
+    label: Lateral spreading at the prey surface
+    node_type: BIOLOGICAL_PROCESS
+    description: The narrow pallium of Oblea rotunda widens where it meets the prey
+      and folds around the prey surface. A slender connection to the feeding cell
+      remains.
+  - node_id: pallium_feeding_trait
+    label: pallium feeding
+    node_type: TRAIT
+    description: The feeder surrounds food with a membrane outside its main cell body
+      and takes up material released during digestion.
+    grounding: traitmech:000632
+  edges:
+  - subject: lateral_spread_over_attached_prey
+    predicate: causes
+    predicate_id: biolink:causes
+    object: pallium_feeding_trait
+    description: As the tip widens, it wraps the prey in a pocket connected to the
+      feeder. This puts the site of digestion outside the rigid covering and gives
+      the released contents a route to the cell without the whole prey having to enter
+      it.
+    evidence:
+    - reference: DOI:10.1111/j.1529-8817.1986.tb00021.x
+      snippet: spreading laterally only after contact was made with the prey
+      notes: Jacobson and Anderson, page 256, right column. The authors include Oblea
+        rotunda in the group that showed this sequence. Figure 2B on page 252 shows
+        the prey at the end of a thin connection and then within the expanded tip.
+    - reference: DOI:10.1111/j.1529-8817.1986.tb00021.x
+      snippet: it occurs within a feeding vacuole, albeit a vacuole outside the theca
+      notes: Discussion on page 256. The authors locate digestion outside the rigid
+        cell covering when the membrane encloses the whole prey. They distinguish
+        partial enclosure of long prey.
+    - reference: DOI:10.1111/j.1529-8817.1986.tb00021.x
+      snippet: The contents of the phytoplankton prey are liquified and transported
+        through the pallium
+      notes: Abstract on page 249, original spelling. This study-wide observation
+        supports passage of prey contents through the pallium. Figure 2B records the
+        shape change in Oblea and does not measure transport.

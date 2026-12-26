@@ -19246,7 +19246,7 @@ window.searchData = [
  },
  {
   "discussion_id": "pallium-feeding-native-mechanism",
-  "prompt": "Resolve membrane dynamics and native protein functions.",
+  "prompt": "How does the pallium change during digestion, and which proteins move nutrients into the cell?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -19254,7 +19254,7 @@ window.searchData = [
   "source_id": "traitmech:000632",
   "source_file": "pallium_feeding.yaml",
   "attaches_to": [],
-  "rationale": "The 1992 Discussion proposes digestive-granule functions, membrane storage and transport routes from ultrastructure. It explicitly leaves fixation artifacts versus biological inner-membrane reorganization unresolved and requests time-course evidence. Apparatus similarity to peduncles does not prove identical feeding mechanics or protein function. Obtain taxon-paired functional and accession evidence before adding protein examples or a causal graph. No actin, centrin or enzyme accession is inferred from micrographs, and no gene or profile is treated as proof of this feeding phenotype.",
+  "rationale": "The spreading pallium explains how Oblea rotunda surrounds food outside the cell body. How the membrane changes during digestion remains open. In sections of Protoperidinium spinulosum, the inner membrane may have reorganized in life or disappeared during fixation. The 1992 authors propose functions for granules and routes for transport. Neither these proposals nor structural similarities to peduncles identify a motor, digestive enzyme or transporter. A molecular graph needs functional evidence and verified protein accessions from the same feeder. Sequence similarity alone cannot establish this phenotype.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
