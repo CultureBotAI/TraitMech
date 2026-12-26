@@ -16601,8 +16601,11 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "Biomineralization traitmech:000690 is strictly broader. This is production, not a material band, inherited band possession, silica uptake, or auxosporulation alone. Incunabular scales, epizonium, initial valve/girdle frustules and setae are not automatically this endpoint. Scaly bands in mediophytes do not justify universal parenting to siliceous scale production. Existing frustule/seta boundary notes are not unresolved exact perizonium groundings. No requirement for both transverse and longitudinal bands, a single geometry, one-at-a-time secretion, deposition during expansion, or sexual origin is imposed. No organism-level disjointness or fitness effect is asserted. Exact synonyms, properizonium terminology and external phenotype equivalences remain unasserted pending authority review; structure terms are not automatically phenotype xrefs.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pone.0272778",
+   "DOI:10.1371/journal.pone.0272778"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/diatom_perizonium_production.html#diatom-perizonium-production-scope-and-mappings"
  },
@@ -16618,8 +16621,12 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "No canonical examples are assigned: source clone origins were read, but current taxonomy and figure-to-mating-pair attribution need reconciliation, including atypical or aged cultures. Keep mineral deposition, band patterning and shape control separate. Static microscopy, PDMPO/EDS observations and sequence features alone do not establish a conserved causal protein mechanism or necessity for shape control. Protein edges require functional evidence and taxon-paired accessions. Mechanism is deferred, not claimed absent.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pone.0272778",
+   "DOI:10.1371/journal.pone.0272778",
+   "DOI:10.1371/journal.pone.0181413"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/diatom_perizonium_production.html#diatom-perizonium-production-exemplars-and-mechanisms"
  },
