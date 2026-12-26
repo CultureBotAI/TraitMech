@@ -5108,15 +5108,17 @@ window.searchData = [
  },
  {
   "discussion_id": "hachiman-type-i-absence-and-subtype-scope",
-  "prompt": "Resolve type-I subtype mechanisms without equating missing hits with component absence.",
+  "prompt": "Which observations apply across Hachiman type I, and which are specific to a subtype or strain?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Hachiman type I system",
   "source_id": "traitmech:000575",
   "source_file": "hachiman_type_i_system.yaml",
-  "attaches_to": [],
-  "rationale": "Type I denotes the literature-defined HamAB architecture without HamC, not an isolated HamA/HamB hit, an incomplete assembly, a purified-complex omission or automatic reclassification of a type-II HamC knockout. A genome may possess both type-I and type-II loci, so these possession traits are not disjoint. Cui et al. separate four HamA-domain subtypes within type I; experimental support for I-A/I-B does not validate every predicted subtype or establish one universal nuclease domain, DNA substrate, trigger or antiviral spectrum. Subtype classes remain discovery leads requiring separate source review. The broader Hachiman record already retains source-qualified I-A/I-B mechanism evidence; no duplicate or universal causal graph is added here. Native-locus activity and broader accession-resolved functional generalization remain open.",
+  "attaches_to": [
+   "causal_graphs#hachiman_i"
+  ],
+  "rationale": "Type I denotes the literature-defined HamAB architecture without HamC, not an isolated HamA/HamB hit, an incomplete assembly, a purified-complex omission or automatic reclassification of a type-II HamC knockout. A genome may possess both type-I and type-II loci, so these possession traits are not disjoint. Cui et al. separate four HamA-domain subtypes within type I; experimental support for I-A/I-B does not validate every predicted subtype or establish one universal nuclease domain, DNA substrate, trigger or antiviral spectrum. Subtype classes remain discovery leads requiring separate source review.\n\nThe family record summarizes findings for I-A and I-B. The example here concerns I-B in MG1655. The family example cites other strains of the same species. The shared species name gives no reason to transfer those observations to MG1655. Activity in the original strain and the extent to which results apply across subtypes remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

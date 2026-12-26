@@ -19,7 +19,10 @@ evidence:
   notes: 'Results, new-subtype classification: Payne et al. distinguish the original
     HamAB architecture from the newly identified HamC-associated systems. Figure 2C
     depicts the component contrast. These names classify system architecture, not
-    individual proteins or organism-level disjoint classes.'
+    individual proteins or organism-level disjoint classes. This passage is the source
+    of the exact synonym Hachiman type I. The definition cites Cui and colleagues
+    because they spell out the criterion for membership. Their terms I-A and I-B name
+    subtypes within type I.'
 - reference: DOI:10.1038/s41467-025-57851-1
   snippet: Payne et al. classified the Hachiman systems that contain only HamA and
     HamB as type I
@@ -58,23 +61,29 @@ canonical_examples:
     interval alone.
 discussions:
 - discussion_id: hachiman-type-i-absence-and-subtype-scope
-  prompt: Resolve type-I subtype mechanisms without equating missing hits with component
-    absence.
+  prompt: Which observations apply across Hachiman type I, and which are specific
+    to a subtype or strain?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: Type I denotes the literature-defined HamAB architecture without HamC,
+  rationale: 'Type I denotes the literature-defined HamAB architecture without HamC,
     not an isolated HamA/HamB hit, an incomplete assembly, a purified-complex omission
     or automatic reclassification of a type-II HamC knockout. A genome may possess
     both type-I and type-II loci, so these possession traits are not disjoint. Cui
     et al. separate four HamA-domain subtypes within type I; experimental support
     for I-A/I-B does not validate every predicted subtype or establish one universal
     nuclease domain, DNA substrate, trigger or antiviral spectrum. Subtype classes
-    remain discovery leads requiring separate source review. The broader Hachiman
-    record already retains source-qualified I-A/I-B mechanism evidence; no duplicate
-    or universal causal graph is added here. Native-locus activity and broader accession-resolved
-    functional generalization remain open.
+    remain discovery leads requiring separate source review.
+
+
+    The family record summarizes findings for I-A and I-B. The example here concerns
+    I-B in MG1655. The family example cites other strains of the same species. The
+    shared species name gives no reason to transfer those observations to MG1655.
+    Activity in the original strain and the extent to which results apply across subtypes
+    remain open.'
   posed_by: codex
   posed_date: '2026-10-03'
+  attaches_to:
+  - causal_graphs#hachiman_i
 curation_history:
 - timestamp: '2026-10-03T18:37:00Z'
   curator: codex
@@ -85,3 +94,69 @@ curation_history:
     and hidden files; the fresh METPO seed has no exact class. Reserved METPO:1052900
     in v452. Kept natural source, engineered assays and subtype chemistry distinct.
   llm_assisted: true
+- timestamp: '2026-12-26T18:51:24Z'
+  curator: codex
+  action: DOCUMENT_HACHIMAN_TYPE_I_CLASSIFICATION
+  changes: Trace the exact synonym to Payne and the membership criterion to Cui. Follow
+    both parent links. Verify the MG1655 label against archived taxonomy and distinguish
+    the source strain from the strains in the family example. Leave the scope of functional
+    findings open.
+  llm_assisted: true
+causal_graphs:
+- graph_id: hachiman_type_i_classification
+  title: What does the name Hachiman type I include?
+  description: Payne and colleagues named the original group type I. Cui and colleagues
+    use that name for a class that includes the subtypes I-A and I-B.
+  scope_status: NONMECHANISTIC
+  scope_notes: These links classify organisms by the kind of locus they carry. The
+    MG1655 example illustrates one subtype. Evidence from that example cannot establish
+    how every member of the class functions.
+  nodes:
+  - node_id: hachiman_i
+    label: Hachiman type I system
+    node_type: TRAIT
+    grounding: traitmech:000575
+    description: Type I includes I-A and I-B. Neither subtype name covers the whole
+      class.
+  - node_id: hachiman_family
+    label: Hachiman system
+    node_type: TRAIT
+    grounding: traitmech:000219
+    description: Hachiman is the common parent of type I and type II.
+  - node_id: defense_system
+    label: phage defense system
+    node_type: TRAIT
+    grounding: traitmech:000209
+    description: The broader category includes families associated with defense against
+      phages.
+  edges:
+  - subject: hachiman_i
+    predicate: is a
+    object: hachiman_family
+    description: Type I is one of the two Hachiman classes named by Payne and colleagues.
+    evidence:
+    - reference: DOI:10.1093/nar/gkab883
+      snippet: We refer to the new Hachiman systems as type II, and the original Hachiman
+        systems as type I.
+      notes: The authors use type I for the original group within Hachiman. The words
+        original and new refer to the order of description. They give no evolutionary
+        ordering.
+    - reference: DOI:10.1038/s41467-025-57851-1
+      snippet: Payne et al. classified the Hachiman systems that contain only HamA
+        and HamB as type I
+      notes: Cui and colleagues credit Payne for the name and state the criterion
+        used in the definition. Their account of I-A and I-B concerns subdivisions
+        of this class.
+    predicate_id: rdfs:subClassOf
+  - subject: hachiman_family
+    predicate: is a
+    object: defense_system
+    description: Hachiman belongs to the broader class of phage defense systems.
+    evidence:
+    - reference: DOI:10.1038/s41467-025-57851-1
+      snippet: The Hachiman system is a novel prokaryotic antiphage defense system
+        comprising HamA and HamB proteins
+      notes: This passage identifies the family as an antiphage system. It comes from
+        the same paper as the definition and makes no claim about activity in the
+        strain used as the type I example.
+    predicate_id: rdfs:subClassOf
