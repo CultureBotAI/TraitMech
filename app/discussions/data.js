@@ -18859,8 +18859,10 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "This is the microorganism's attracting capability, not its own chemotaxis or a nematode's sensory trait. Passive retention, co-occurrence, trapping, paralysis, killing or consumption alone are insufficient; attraction need not imply any of those outcomes. Neither infection nor predatory intent is required. Phenotype METPO:1000059 is the conservative parent; the trap-formation, fungal-nematophagy and lethal-nematicidal records are related, not equivalents or necessary parents. Pinned/current METPO annotations and templates yielded no exact active or deprecated counterpart in the documented screen. v597 proposes the missing class. No exact synonyms, xrefs or organism-level disjointness are asserted.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1038/s41467-023-43235-w"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/nematode_attracting_activity.html#nematode-attraction-scope-and-hierarchy"
  },
@@ -18876,8 +18878,10 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "Hsueh's five-compound exclusivity caption conflicts with a 2-methyl-1-butanol medium-control signal in its source workbook; no exclusive chemical signature is adopted. The published review exchange questions sex-pheromone mimicry and adaptation; host neuronal genetics do not establish fungal genes. Choi's host odr-10 allele is ky32 in Methods/captions but ky10 in Results; no correction is inferred. Its shared supplement link yields a colony-count image, not a separately verified S2 diacetyl calibration. Choi's typeset PDF and complete raw statistics were not audited. Strain provenance and authority taxonomy remain unchecked for canonical-example purposes. No shared microbial mechanism, proteins or causal graph is asserted. Source hashes, native outcomes, bounded notice checks and inspection limits are retained in the source verification sidecar.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pbio.3002400"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/nematode_attracting_activity.html#nematode-attraction-source-and-mechanism-limits"
  },
