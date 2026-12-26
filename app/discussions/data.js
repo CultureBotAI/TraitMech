@@ -12197,10 +12197,12 @@ window.searchData = [
   "source_id": "traitmech:000671",
   "source_file": "fungal_auxiliary_cell_formation.yaml",
   "attaches_to": [],
-  "rationale": "The sections of Gigaspora margarita show cells after they formed. They leave open which local change initiates expansion. Counts of cells, clusters, spores and measurements of hyphal biomass describe different features. In Scutellospora reticulata, isolated cells supported hyphal regrowth without root colonization in the assays reported. Those observations do not trace nutrient transfer or establish a universal propagule function, lifespan, wall structure or dependence on a host. A physical explanation needs a direct link between a local change and formation of the swelling. A molecular explanation needs causal evidence for an identified fungal protein. Host transformation and sequence profiles alone leave that link unresolved.",
+  "rationale": "Kuga and colleagues examined auxiliary cells of Gigaspora margarita MAFF520054 after the swellings had formed. In a different isolate, K-1 (MAFF520052), Sugiura and colleagues observed auxiliary cells both with and without added myristate. They reported longer runner hyphae with myristate. Hyphal length cannot tell us how often or where a swelling begins. Counts of cells, clusters, spores and measurements of hyphal biomass describe different features. In Scutellospora reticulata, isolated cells supported hyphal regrowth without root colonization in the assays reported. Those observations do not trace nutrient transfer or establish a universal propagule function, lifespan, wall structure or dependence on a host. A physical explanation needs a direct link between a local change and formation of the swelling. A molecular explanation needs causal evidence for an identified fungal protein. Host transformation and sequence profiles alone leave that link unresolved.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.2006948117"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_auxiliary_cell_formation.html#fungal-auxiliary-cell-function"
  },
