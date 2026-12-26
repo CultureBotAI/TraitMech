@@ -12970,6 +12970,26 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/microbial_haustorium_formation.html#microbial-haustorium-formation-and-function"
  },
  {
+  "discussion_id": "microbial-haustorium-yeast-peg-evidence",
+  "prompt": "Do the reported yeast penetration pegs form a haustorial interface?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "microbial haustorium formation",
+  "source_id": "traitmech:000663",
+  "source_file": "microbial_haustorium_formation.yaml",
+  "attaches_to": [],
+  "rationale": "Junker and colleagues compare yeast penetration pegs with haustoria in their introduction. The comparison describes a resemblance. Rij and colleagues show a peg in Saccharomycopsis schoenii and identify a feature of its wall. Neither passage establishes that the peg forms the specialized interface with a living host cell that defines this trait.\n\nIn the field material of Tremella mesenterica, the authors describe a connection between two cells. That observation illustrates one kind of interface. A micropore need not occur in every haustorium. The yeast observations leave the identity of the structure and the cause of haustorium formation open.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1371/journal.ppat.1007692",
+   "DOI:10.1371/journal.ppat.1012503"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/microbial_haustorium_formation.html#microbial-haustorium-yeast-peg-evidence"
+ },
+ {
   "discussion_id": "motile-mechanism-scope",
   "prompt": "Extend source-bounded motility mechanisms without conflating propulsion and regulation.",
   "kind": "KNOWLEDGE_GAP",
@@ -21427,8 +21447,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1064,
- "total_knowledge_gaps": 713,
+ "total_discussions": 1065,
+ "total_knowledge_gaps": 714,
  "total_source_entries": 704,
  "kinds": [
   "CONTROVERSY",
