@@ -20683,10 +20683,13 @@ window.searchData = [
   "source_id": "traitmech:000600",
   "source_file": "rheotropism.yaml",
   "attaches_to": [],
-  "rationale": "The measured paths establish windward growth in Phycomyces blakesleeanus NRRL 1555(-). The moving barrier changes the airflow. Even a stationary surface can affect the direction of growth. A measurement of how far the whole stalk extends under load cannot locate a difference between its two sides. The study could not distinguish the proposed effect of gas transfer from sensing by a receptor. Do not assign this strain to the other studies or generalize the response to all growth stages. A physical mechanism needs direct evidence linking local changes to the bend. A molecular mechanism also needs functional evidence and verified protein examples in the same organism.",
+  "rationale": "Reversing the direction of surface travel reverses the wind along the barrier. The initial paths in the two groups also differ in direction. This explains the source of the directional cue. The measurements leave open how the growing zone detects the cue and which side of the wall extends faster.\n\nThe 1982 study reports the extension of a whole stalk under load. The humidified wind study also measures wall extensibility. Neither locates a difference between opposite sides during a turn. In a separate experiment the equilibrium angle under wind and gravity increased with humidity, contrary to one prediction of the proposed gas transfer model. The equilibrium angle and the initial paths answer different questions.\n\nThe experiments leave the identity of any chemical signal and the role of a receptor unresolved. The NRRL 1555(-) identification applies to the 1982 study.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1104/pp.76.1.275",
+   "DOI:10.1085/jgp.84.5.727"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/rheotropism.html#rheotropism-native-mechanism-and-exemplars"
  },
