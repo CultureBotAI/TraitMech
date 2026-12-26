@@ -20756,7 +20756,7 @@ window.searchData = [
  },
  {
   "discussion_id": "stalk-contraction-provenance-and-mechanism",
-  "prompt": "Resolve source isolates and endpoint-specific mechanisms before adding taxa or proteins.",
+  "prompt": "Which isolates were studied, and which molecular components produce force in their stalks?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -20764,7 +20764,7 @@ window.searchData = [
   "source_id": "traitmech:000730",
   "source_file": "stalk_contraction.yaml",
   "attaches_to": [],
-  "rationale": "Keep study organism names as qualified observations until culture provenance and current taxonomic identities are independently verified. Two distinct experimental papers support the endpoint; Part II of the Kamiguri study is not counted as independent replication. Preserve stimulus, load, viscosity, cell state, geometry, sampling and temporal resolution when comparing assays. Do not generalize calcium-wave models, spasmoneme chemistry, force estimates or energy claims to all microbial stalks. Protein sequence features alone cannot establish this phenotype. A protein-resolved causal graph needs authority-checked taxon-paired accessions and edge-specific experimental support. Mechanism is deferred, not asserted absent. MED/Crossref notice-field and limited publisher checks are not comprehensive correction/retraction clearance; failed retrievals and uninspected supplements remain explicit source-access limits.",
+  "rationale": "Ryu et al. identify their laboratory culture as Vorticella convallaria. Its name matches taxon 60850, but its isolate identity remains open. Kamiguri et al. report Vorticella sp. only. The observed coiling explains the change in extension. The molecular origin of the force remains open. Two distinct experimental papers support the endpoint; Part II of the Kamiguri study is not counted as independent replication. Preserve stimulus, load, viscosity, cell state, geometry, sampling and temporal resolution when comparing assays. Do not generalize calcium-wave models, spasmoneme chemistry, force estimates or energy claims to all microbial stalks. Protein sequence features alone cannot establish this phenotype. A protein-resolved causal graph needs authority-checked taxon-paired accessions and edge-specific experimental support. The protein mechanism remains unresolved. MED/Crossref notice-field and limited publisher checks are not comprehensive correction/retraction clearance; failed retrievals and uninspected supplements remain explicit source-access limits.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
