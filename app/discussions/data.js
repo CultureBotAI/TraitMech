@@ -5664,7 +5664,9 @@ window.searchData = [
   "source_name": "Lamassu Hydrolase-Protease system",
   "source_id": "traitmech:000567",
   "source_file": "lamassu_hydrolase_protease_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#lamassu_pair_class"
+  ],
   "rationale": "The pinned XML uses four mandatory components and newer Lamassu__ profile names, but its companion TSV uses three mandatory legacy profiles and accessory LmuC. The inventory's Hydrolase_protease LmuB and hydrolase_protease LmuC rows also differ from both representations. Model-summary reconciliation is required before using that TSV for genotype calls. The definition follows the biological paired architecture and executable model, not the table's thresholds. Exact substrates, activation order, native-host activity, and accession-level protein examples remain unresolved. No causal mechanism graph is asserted without those molecular anchors. The single-effector table-defined siblings are not asserted to be parents or equivalents of this paired system. The direct parent is now traitmech:000572 Lamassu type II system because the biological definition already includes LmuC. The paired effector architecture illustrates why type II is not restricted to exactly three genes. This refinement does not resolve the legacy detector-summary drift or assign the whole trait to one LmuB-length family.",
   "num_experiments": 0,
   "num_evidence": 0,

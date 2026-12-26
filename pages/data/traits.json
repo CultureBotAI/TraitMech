@@ -101756,7 +101756,10 @@
         "status": "OPEN",
         "rationale": "The pinned XML uses four mandatory components and newer Lamassu__ profile names, but its companion TSV uses three mandatory legacy profiles and accessory LmuC. The inventory's Hydrolase_protease LmuB and hydrolase_protease LmuC rows also differ from both representations. Model-summary reconciliation is required before using that TSV for genotype calls. The definition follows the biological paired architecture and executable model, not the table's thresholds. Exact substrates, activation order, native-host activity, and accession-level protein examples remain unresolved. No causal mechanism graph is asserted without those molecular anchors. The single-effector table-defined siblings are not asserted to be parents or equivalents of this paired system. The direct parent is now traitmech:000572 Lamassu type II system because the biological definition already includes LmuC. The paired effector architecture illustrates why type II is not restricted to exactly three genes. This refinement does not resolve the legacy detector-summary drift or assign the whole trait to one LmuB-length family.",
         "posed_by": "codex",
-        "posed_date": "2026-10-03"
+        "posed_date": "2026-10-03",
+        "attaches_to": [
+          "causal_graphs#lamassu_pair_class"
+        ]
       }
     ],
     "curation_history": [
@@ -101773,6 +101776,122 @@
         "action": "ADD_TYPE_II_PARENT",
         "changes": "Linked traitmech:000572 Lamassu type II system using the LmuC-containing classification in DOI:10.1093/nar/gkab883. Preserved biological definitions, evidence, examples and length-family distinctions. Historical proposal parent axioms remain true; v449 documents the additional subclass relations for upstream minting. This is not new experimental validation.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T17:03:05Z",
+        "curator": "codex",
+        "action": "DOCUMENT_LAMASSU_PAIR_CLASSIFICATION",
+        "changes": "Trace four existing parent links. Separate the definition supporting the type II placement from the catalogue labels. Link the open question about source disagreement and function to the paired class. Preserve all definitions, synonyms, parent assignments and examples.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "lamassu_paired_classification",
+        "title": "Where does the paired Hydrolase-Protease class belong?",
+        "description": "The paired class reaches Lamassu through type II. The catalogue entries named Hydrolase and Protease each link directly to Lamassu.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "The four links follow existing parent assignments. The type II placement depends on the definition of the paired system. Shared words in the names do not establish additional parents, equivalence or mutual exclusion. The catalogue and its accompanying model disagree about the paired entry. Neither resolves the question of biochemical activity.",
+        "nodes": [
+          {
+            "node_id": "lamassu_pair_class",
+            "label": "Lamassu Hydrolase-Protease system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000567",
+            "description": "The paired name describes one class in which the two terms refer to parts of the same system."
+          },
+          {
+            "node_id": "type_ii_class",
+            "label": "Lamassu type II system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000572",
+            "description": "This class covers Lamassu systems whose definition includes LmuC. The number of genes can vary."
+          },
+          {
+            "node_id": "lamassu_family",
+            "label": "Lamassu system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000232",
+            "description": "The family is the shared ancestor of all three named entries."
+          },
+          {
+            "node_id": "hydrolase_class",
+            "label": "Lamassu-Hydrolase system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000561",
+            "description": "This class follows the separate catalogue entry named Lamassu-Hydrolase."
+          },
+          {
+            "node_id": "protease_class",
+            "label": "Lamassu-Protease system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000565",
+            "description": "This class follows the separate catalogue entry named Lamassu-Protease."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "lamassu_pair_class",
+            "predicate": "is a",
+            "object": "type_ii_class",
+            "description": "The paired class meets the type II criterion in its curated definition.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2519643122",
+                "snippet": "Protease (accompanied by a hydrolase-like protein)",
+                "notes": "Haudiquet and colleagues name the pair together. The earlier review cites Figure 1A for the wider context. The passage identifies the pair. The type II inference uses LmuC in the definition and the published criterion on the next link."
+              },
+              {
+                "reference": "https://raw.githubusercontent.com/mdmparis/defense-finder-models/afb0e5a8b466be53586b13266f5d38d98c3ac268/DefenseFinder_rules.tsv",
+                "snippet": "Lamassu-Fam\tLamassu-Hydrolase_Protease\t3\t3",
+                "notes": "The summary table has a separate label for the pair. Its description differs from the accompanying model. This row documents the name and family only. It cannot establish the type II assignment by itself."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "type_ii_class",
+            "predicate": "is a",
+            "object": "lamassu_family",
+            "description": "Type II is a component class within Lamassu.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1093/nar/gkab883",
+                "snippet": "Similarly, an additional hypothetical protein (LmuC) was identified in about 10.2% of the Lamassu systems detected (371 systems) (Lamassu type II).",
+                "notes": "Payne and colleagues name the group with the additional component. The survey percentage describes their sample. The presence of a paired module is compatible with this definition."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "hydrolase_class",
+            "predicate": "is a",
+            "object": "lamassu_family",
+            "description": "The Hydrolase catalogue entry belongs to the Lamassu family.",
+            "evidence": [
+              {
+                "reference": "https://raw.githubusercontent.com/mdmparis/defense-finder-models/afb0e5a8b466be53586b13266f5d38d98c3ac268/DefenseFinder_rules.tsv",
+                "snippet": "Lamassu-Fam\tLamassu-Hydrolase\t2\t2",
+                "notes": "The family and subtype columns identify Lamassu-Hydrolase as its own entry. The word hydrolase in the paired name gives no basis for placing the pair below this class."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "protease_class",
+            "predicate": "is a",
+            "object": "lamassu_family",
+            "description": "The Protease catalogue entry also belongs to the Lamassu family.",
+            "evidence": [
+              {
+                "reference": "https://raw.githubusercontent.com/mdmparis/defense-finder-models/afb0e5a8b466be53586b13266f5d38d98c3ac268/DefenseFinder_rules.tsv",
+                "snippet": "Lamassu-Fam\tLamassu-Protease\t2\t2",
+                "notes": "This row names Lamassu-Protease separately from the paired entry. Its family assignment alone cannot establish the activity of either class."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          }
+        ]
       }
     ]
   },
