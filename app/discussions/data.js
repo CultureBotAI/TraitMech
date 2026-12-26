@@ -20345,7 +20345,7 @@ window.searchData = [
  },
  {
   "discussion_id": "axopodial-contraction-provenance-and-mechanism",
-  "prompt": "Resolve culture provenance and taxon-specific contraction mechanisms.",
+  "prompt": "What supplies the force that shortens an axopodium in Raphidocystis contractilis?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -20353,7 +20353,7 @@ window.searchData = [
   "source_id": "traitmech:000682",
   "source_file": "rapid_axopodial_contraction.yaml",
   "attaches_to": [],
-  "rationale": "The directly read abstracts do not establish natural strain provenance or accession-level identities for canonical examples. Retain the source-named organisms as qualified evidence, not universal taxon assertions; resolve their current taxonomy and original culture descriptions before adding exemplars. Calcium dependence, microtubule disassembly and contractile-tubule observations must not be combined into one universal heliozoan mechanism. A protein-resolved graph requires direct perturbation evidence and taxon-paired accessions. Mechanism is deferred, not claimed absent; tubulin sequence features alone do not establish this response.",
+  "rationale": "The original species description establishes a natural isolate and a feeding response. The later stimulation study reports a calcium requirement. The tubulin images show a change in distribution after shortening. They leave the order of events unresolved, and the diagram of multiple breaks is a model. The reports do not trace the later cultures to the original pond isolate. Keep the contractile tubules of Actinophrys and the force measurements in Echinosphaerium separate. A physical explanation requires direct evidence linking a local change to shortening of the whole projection. A molecular explanation also requires functional evidence for a verified protein in the same organism.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
