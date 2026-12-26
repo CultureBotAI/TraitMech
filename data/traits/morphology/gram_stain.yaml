@@ -19,161 +19,339 @@ created_by: Luke Wang
 evidence:
 - reference: DOI:10.3109/10520299609117151
   snippet: retention of a crystal violet:iodine complex
-  notes: Supports Gram staining as differential retention of crystal violet-iodine
-    complex.
+  notes: Popescu and Doyle (1996), review abstract. Retention of the primary dye complex
+    distinguishes the positive reaction. The review proposes a role for wall thickness.
+    The color of a cell alone gives no measurement of that thickness.
+- reference: DOI:10.1128/jb.156.2.846-858.1983
+  snippet: This electron-dense probe allowed the staining mechanism to be followed
+    and compared with cellular perturbations
+  notes: Beveridge and Davies (1983), abstract. The authors substituted a platinum
+    compound for the usual iodine mordant and tracked the resulting complex in Bacillus
+    subtilis and Escherichia coli. The two species illustrate contrasting outcomes
+    in that comparison.
+- reference: DOI:10.1021/acschembio.5b00042
+  snippet: CV unable to traverse the CM
+  notes: Wilhelm et al. (2015), abstract. Optical measurements tracked crystal violet
+    (CV). The authors found the dye in the peptidoglycan mesh and observed no passage
+    through the cytoplasmic membrane (CM) over the interval studied.
+- reference: DOI:10.1128/jb.114.1.378-389.1973
+  snippet: Gram-negative rods of the type species, Arthrobacter globiformis, were
+    also examined and found to produce a gram-positive type of wall
+  notes: Ward and Claus (1973), abstract. Thin sections of negatively staining Arthrobacter
+    globiformis rods showed a wall that the authors classified as Gram positive. A
+    negative color reaction alone cannot establish the presence of an outer membrane.
 canonical_examples:
 - taxon_id: NCBITaxon:562
   taxon_label: Escherichia coli
-  reference: PMID:9278503
-  note: Escherichia coli exemplifies the Gram-negative outcome of the differential
-    stain and its thin-peptidoglycan, outer-membrane envelope branch.
+  reference: DOI:10.1128/jb.156.2.846-858.1983
+  note: Beveridge and Davies observed loss of both the surface and cell-associated
+    deposits of a crystal violet–platinum marker in Escherichia coli. The outer membrane
+    detached during the same comparison.
 - taxon_id: NCBITaxon:1423
   taxon_label: Bacillus subtilis
-  reference: PMID:9384377
-  note: Bacillus subtilis exemplifies the Gram-positive outcome and thick-peptidoglycan
-    envelope branch of this broad stain class.
+  reference: DOI:10.1128/jb.156.2.846-858.1983
+  note: Beveridge and Davies observed Bacillus subtilis retaining the marker they
+    described as internal after the surface deposit disappeared. This observation
+    concerns the labeled complex. It leaves the location of free dye open.
 causal_graphs:
 - graph_id: gram_stain_cell_envelope_retention
-  title: Gram stain cell-envelope retention mechanism
-  description: Evidence-backed causal sketch linking Gram stain phenotype to crystal
-    violet-iodine complex formation, peptidoglycan architecture, outer membrane loss
-    during decolorization, and counterstaining.
+  title: How retention of the primary stain distinguishes Gram reactions
+  description: Both positive and negative cells can form a dye precipitate. Cells
+    that retain the primary color appear purple. When little primary color remains,
+    the counterstain gives cells a pink or red appearance. A single culture can show
+    both reactions.
   scope_status: NONMECHANISTIC
-  scope_notes: This record describes a differential staining assay and envelope-level
-    classification, for which one inherited protein example would be misleading.
+  scope_notes: This graph classifies the observed colors. It distinguishes crystal
+    violet in optical measurements from a platinum complex tracked by electron microscopy.
+    The location of the marker alone cannot establish that free dye entered the cytoplasm.
+    In the Escherichia coli comparison, loss of the marker accompanied loss of the
+    outer membrane. A negative reaction alone cannot identify the wall structure,
+    as the Arthrobacter observations illustrate.
   nodes:
   - node_id: gram_stain_trait
     label: gram stain
     node_type: TRAIT
+    description: A classification based on the extent to which cells retain the primary
+      stain.
     grounding: METPO:1000697
-    description: Differential staining phenotype based on retention of crystal violet
-      dye.
-  - node_id: crystal_violet
-    label: crystal violet
+  - node_id: primary_crystal_violet
+    label: crystal violet cation
     node_type: CHEMICAL
-    description: Primary dye used in the Gram staining procedure.
-    grounding: CHEBI:41688
-  - node_id: iodine_mordant
-    label: iodine mordant
+    description: The positively charged, colored component of crystal violet.
+    grounding: CHEBI:77181
+  - node_id: gram_test_dye_precipitate
+    label: crystal violet–iodide precipitate
     node_type: CHEMICAL
-    description: Iodine solution that forms a dye-iodine complex with crystal violet.
-  - node_id: crystal_violet_iodine_complex
-    label: crystal violet-iodine complex
-    node_type: CHEMICAL
-    description: Dye complex retained or removed during Gram staining.
-  - node_id: peptidoglycan_cell_wall
-    label: peptidoglycan cell wall
+    description: Insoluble material formed by the dye cation and iodide in the conventional
+      stain.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The individual dye cation and its chloride salt have different
+      chemical identities from the precipitate formed with iodide.
+  - node_id: gram_stain_peptidoglycan_wall
+    label: peptidoglycan-based cell wall
     node_type: CELLULAR_LOCALIZATION
+    description: The wall mesh in which optical measurements located the dye on the
+      time scale of staining.
     grounding: GO:0009274
-    description: Cell-wall polymer layer influencing stain retention.
-  - node_id: outer_membrane
+  - node_id: gram_stain_outer_membrane
     label: outer membrane
     node_type: CELLULAR_LOCALIZATION
-    description: Gram-negative cell-envelope membrane disrupted during decolorization.
+    description: The outer membrane observed in the Escherichia coli comparison.
     grounding: GO:0019867
-  - node_id: alcohol_decolorization
-    label: alcohol decolorization
-    node_type: EXPERIMENTAL_FACTOR
-    description: Decolorization step that differentiates Gram-positive and Gram-negative
-      staining.
-  - node_id: crystal_violet_iodine_retention
-    label: crystal violet-iodine retention
+  - node_id: retention_of_primary_cell_stain
+    label: retention of the primary stain
+    node_type: STATE
+    description: Enough primary stain remains associated with the cell to determine
+      its visible color.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Retention describes an outcome in the stained cell. A chemical
+      identifier would only identify the dye.
+  - node_id: loss_of_primary_cell_stain
+    label: loss of primary stain
+    node_type: STATE
+    description: The cell retains little or none of the primary color.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This state describes a loss of color observed in a stained cell.
+      It leaves the cause of dye loss open.
+  - node_id: different_gram_reactions_within_culture
+    label: variability
     node_type: QUALITY
-    description: Retention of the crystal violet-iodine complex after Gram decolorization.
+    description: Differences between cells in the same culture in their response to
+      the stain.
+    grounding: PATO:0001303
+  - node_id: gram_positive_trait
+    label: gram positive
+    node_type: TRAIT
+    description: The cell retains enough primary stain to appear purple.
+    grounding: METPO:1000698
+  - node_id: gram_negative_trait
+    label: gram negative
+    node_type: TRAIT
+    description: The cell loses enough primary stain for the pink or red counterstain
+      to predominate.
+    grounding: METPO:1000699
+  - node_id: gram_variable_trait
+    label: gram variable
+    node_type: TRAIT
+    description: Cells in one culture show both positive and negative reactions.
+    grounding: METPO:1000700
+  - node_id: gram_stain_platinum_complex
+    label: crystal violet–platinum marker complex
+    node_type: CHEMICAL
+    description: The electron-dense complex used to compare deposits in two species
+      by microscopy.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The comparison uses a platinum-containing anion in place of iodide.
+      An identifier for crystal violet alone would omit that distinction.
+  - node_id: retained_violet_color
+    label: purple
+    node_type: QUALITY
+    description: The purple color visible in a typical Gram-positive cell.
+    grounding: PATO:0000951
+  - node_id: gram_second_dye
+    label: counterstain
+    node_type: CHEMICAL
+    description: The second dye that supplies the visible color when the primary color
+      has largely disappeared.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The review describes more than one dye in this role. A single
+      compound identifier would restrict the claim to one of those dyes.
+  - node_id: gram_negative_color
+    label: color
+    node_type: QUALITY
+    description: Pink or red is the visible color of a typical cell with the negative
+      reaction.
+    grounding: PATO:0000014
   edges:
-  - subject: crystal_violet
-    predicate: contributes to
-    object: crystal_violet_iodine_complex
-    description: Crystal violet contributes the dye cation to the insoluble crystal
-      violet-iodide precipitate formed during the Gram stain.
+  - subject: primary_crystal_violet
+    predicate: part of
+    object: gram_test_dye_precipitate
+    description: The colored cation is a constituent of the insoluble complex.
     evidence:
     - reference: DOI:10.1128/jb.156.2.837-845.1983
-      snippet: interacts with aqueous KI-I2 during the Gram stain via a simple metathetical
-        anion exchange
-      notes: Verified against the open Davies et al. abstract; crystal violet reacts
-        with the iodide mordant during Gram staining to form the insoluble dye-iodide
-        precipitate.
-    predicate_id: RO:0002326
-  - subject: peptidoglycan_cell_wall
+      snippet: There is an apparent 1:1 stoichiometry between anion (I-) and cation
+        (hexamethyl-para-rosaniline+)
+      notes: Davies et al. (1983) describe ion exchange and identify the cation that
+        gives the precipitate its color. They report formation of a precipitate in
+        both reaction types.
+    predicate_id: biolink:part_of
+  - subject: primary_crystal_violet
+    predicate: part of
+    object: gram_stain_platinum_complex
+    description: The platinum marker also contains the crystal violet cation.
+    evidence:
+    - reference: DOI:10.1128/jb.156.2.846-858.1983
+      snippet: A crystal violet (CV)-TPt chemical complex was formed within the cell
+        substance and at the cell surface of B. subtilis
+      notes: Beveridge and Davies observed deposits of the platinum complex. Their
+        term for material within the cell does not resolve the position of free dye
+        relative to the cytoplasmic membrane.
+    predicate_id: biolink:part_of
+  - subject: primary_crystal_violet
+    predicate: associated with
+    object: gram_stain_peptidoglycan_wall
+    description: Wilhelm and colleagues localized crystal violet to the peptidoglycan
+      mesh over the interval they studied.
+    evidence:
+    - reference: DOI:10.1021/acschembio.5b00042
+      snippet: CV is kinetically trapped within the PM
+      notes: The authors use PM for the peptidoglycan mesh and distinguish it from
+        the cytoplasmic membrane.
+    predicate_id: biolink:associated_with
+  - subject: gram_stain_peptidoglycan_wall
     predicate: contributes to
-    object: crystal_violet_iodine_retention
-    description: Peptidoglycan wall architecture determines whether the dye complex
-      remains after decolorization.
+    object: retention_of_primary_cell_stain
+    description: The wall helps retain the primary dye complex in cells with a positive
+      reaction.
     evidence:
     - reference: DOI:10.3109/10520299609117151
-      snippet: Gram-positive microorganisms require a relatively thick cell wall
-      notes: Verified against the public Popescu and Doyle abstract; the Gram-positive
-        cell wall is the structural determinant for retaining the dye-iodine complex.
+      snippet: cell wall of Gram-positive microorganisms is responsible for retention
+      notes: Popescu and Doyle summarize evidence for a contribution from the cell
+        wall. The edge leaves open what determines retention in any particular cell.
     predicate_id: RO:0002326
-  - subject: alcohol_decolorization
-    predicate: contributes to
-    object: gram_stain_trait
-    description: Decolorization contributes to the differential Gram reaction by damaging
-      Gram-negative cell surfaces and causing dye-complex loss.
+  - subject: gram_test_dye_precipitate
+    predicate: associated with
+    object: retention_of_primary_cell_stain
+    description: The conventional positive reaction involves retention of the dye
+      precipitate. Its initial formation alone cannot distinguish the two reactions.
+    predicate_id: biolink:associated_with
     evidence:
-    - reference: DOI:10.3109/10520299609117151
-      snippet: staining procedures damage the cell surface resulting in loss of dye
-        complexes
-      notes: Verified against the public Popescu and Doyle abstract; decolorization
-        is retained as an assay step contributing to the broad Gram stain phenotype
-        rather than asserted as complete outer-membrane removal.
-    predicate_id: RO:0002326
-  - subject: outer_membrane
-    predicate: regulates
-    object: gram_stain_trait
-    description: The Gram-negative outer membrane contributes to dye loss and counterstain
-      appearance.
+    - reference: DOI:10.1128/jb.156.2.837-845.1983
+      snippet: the cellular substance of bacteria (both gram-positive and gram-negative
+        types)
+      notes: The chemical study reports precipitate in both types of cells.
+    - reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+      snippet: an insoluble complex is formed which is retained by the Gram-positive
+        bacterial cell wall
+      notes: The review describes the material retained in the conventional positive
+        reaction.
+  - subject: gram_stain_platinum_complex
+    predicate: associated with
+    object: retention_of_primary_cell_stain
+    description: In the Bacillus subtilis comparison, a labeled complex remained associated
+      with cells after the surface deposit disappeared.
     evidence:
-    - reference: DOI:10.1038/s41579-019-0201-x
-      snippet: defining feature of the Gram-negative cell envelope
-      notes: Supports the outer membrane as a defining Gram-negative envelope feature.
-    predicate_id: RO:0002211
-  - subject: peptidoglycan_cell_wall
+    - reference: DOI:10.1128/jb.156.2.846-858.1983
+      snippet: the internal complex was retained by the cell wall and remained within
+        the cell
+      notes: Beveridge and Davies describe a retained marker in Bacillus subtilis.
+        Their description refers to the complex observed by electron microscopy.
+    predicate_id: biolink:associated_with
+  - subject: gram_stain_platinum_complex
+    predicate: associated with
+    object: loss_of_primary_cell_stain
+    description: Escherichia coli lost the labeled complex from both sites in the
+      comparison.
+    evidence:
+    - reference: DOI:10.1128/jb.156.2.846-858.1983
+      snippet: the ethanol decolorization step removed both surface-bound and cellular
+        CV-TPt
+      notes: The comparison concerns the platinum marker in Escherichia coli.
+    predicate_id: biolink:associated_with
+  - subject: gram_stain_outer_membrane
+    predicate: associated with
+    object: loss_of_primary_cell_stain
+    description: The outer membrane detached as the Escherichia coli cells lost the
+      marker. These events occurred together in this comparison.
+    evidence:
+    - reference: DOI:10.1128/jb.156.2.846-858.1983
+      snippet: During its removal, the outer membrane was sloughed off the cells
+      notes: The authors report two changes in the same Escherichia coli cells. The
+        observation alone cannot establish that membrane loss caused the loss of marker.
+    predicate_id: biolink:associated_with
+  - subject: retention_of_primary_cell_stain
     predicate: causes
-    object: gram_stain_trait
-    description: Peptidoglycan wall structure is the major structural determinant
-      of differential Gram-stain retention.
+    object: retained_violet_color
+    description: Persistence of the primary dye accounts for the purple appearance.
     evidence:
-    - reference: DOI:10.3109/10520299609117151
-      snippet: Gram-stainability is a function of the cell wall
-      notes: Verified against the public Popescu and Doyle abstract; the review ties
-        the Gram reaction to the cell wall rather than chemistry of intracellular
-        constituents.
+    - reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+      snippet: Therefore, Gram-positive bacteria appear almost purple
+      notes: The review attributes the purple appearance to the retained primary dye
+        complex.
     predicate_id: biolink:causes
-  - subject: iodine_mordant
-    predicate: contributes to
-    object: crystal_violet_iodine_complex
-    description: The iodide mordant supplies the bulky anion that reacts with crystal
-      violet to form the dye-iodide precipitate.
+  - subject: loss_of_primary_cell_stain
+    predicate: associated with
+    object: gram_second_dye
+    description: Cells retaining little primary dye are scored by the color of the
+      second stain.
     evidence:
-    - reference: DOI:10.1128/jb.156.2.837-845.1983
-      snippet: apparent 1:1 stoichiometry between anion (I-) and cation
-      notes: Verified against the open Davies et al. abstract; the iodide anion and
-        crystal-violet cation react stoichiometrically in the Gram stain.
-    predicate_id: RO:0002326
-  - subject: crystal_violet_iodine_complex
-    predicate: contributes to
-    object: crystal_violet_iodine_retention
-    description: The insoluble crystal violet-iodine complex is the retained dye precipitate
-      that initiates the Gram reaction.
+    - reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+      snippet: Gram-negative bacteria retain the dye to a lesser extent or not at
+        all and have to be counterstained with a second dye
+      notes: The second dye supplies visible color when little of the original color
+        remains.
+    predicate_id: biolink:associated_with
+  - subject: gram_second_dye
+    predicate: causes
+    object: gram_negative_color
+    description: The second dye gives these cells their pink or reddish appearance.
     evidence:
-    - reference: DOI:10.1128/jb.156.2.837-845.1983
-      snippet: same precipitate which forms in the cellular substance of bacteria
-      notes: Verified against the open Davies et al. abstract; the crystal violet-iodide
-        precipitate forms inside both Gram-positive and Gram-negative bacteria before
-        the differential decolorization step.
-    predicate_id: RO:0002326
-  - subject: crystal_violet_iodine_retention
-    predicate: confers
+    - reference: DOI:10.1128/microbiolspec.gpp3-0044-2018
+      snippet: safranin or fuchsine, appearing pink or reddish
+      notes: The review relates the pink or red color to the counterstain.
+    predicate_id: biolink:causes
+  - subject: retained_violet_color
+    predicate: defines
+    object: gram_positive_trait
+    description: A purple appearance from retained primary stain identifies a positive
+      reaction.
+    evidence:
+    - reference: https://w3id.org/metpo/1000698
+      snippet: retains crystal violet dye and appears purple
+      notes: The local class uses the observed color and retention criterion. The
+        broader METPO wording also mentions wall thickness.
+    predicate_id: METPO:2007500
+  - subject: gram_negative_color
+    predicate: defines
+    object: gram_negative_trait
+    description: A pink or red appearance from the counterstain after loss of the
+      primary color identifies a negative reaction.
+    evidence:
+    - reference: https://w3id.org/metpo/1000699
+      snippet: do not retain crystal violet dye and appear pink or red
+      notes: The local class uses the visible outcome. The METPO definition also describes
+        an envelope type, which the observed color cannot establish on its own.
+    predicate_id: METPO:2007500
+  - subject: different_gram_reactions_within_culture
+    predicate: defines
+    object: gram_variable_trait
+    description: Both reactions occur among cells of a single culture.
+    evidence:
+    - reference: DOI:10.1128/jb.172.3.1609-1620.1990
+      snippet: by mid-exponential phase, 10 to 30% of the cells were gram negative
+      notes: Beveridge (1990) reports this subset for one group of variable cultures.
+        The percentage describes that group and stage. It is not a threshold for the
+        variable class.
+    predicate_id: METPO:2007500
+  - subject: gram_positive_trait
+    predicate: is a
     object: gram_stain_trait
-    description: Differential retention of the dye-iodine complex is the proximal
-      assay state for the Gram stain phenotype.
+    description: The positive reaction is one subclass of Gram stain.
     evidence:
-    - reference: DOI:10.3109/10520299609117151
-      snippet: irrespective of composition, to retain the dye
-      notes: Verified against the public Popescu and Doyle abstract; the review frames
-        dye retention as the proximal state in the Gram-stain assay.
-    predicate_id: METPO:2007700
+    - reference: https://w3id.org/metpo/1000698
+      snippet: A gram stain in which an organism retains crystal violet dye
+      notes: METPO places the positive class directly under Gram stain.
+    predicate_id: rdfs:subClassOf
+  - subject: gram_negative_trait
+    predicate: is a
+    object: gram_stain_trait
+    description: The negative reaction is another subclass of Gram stain.
+    evidence:
+    - reference: https://w3id.org/metpo/1000699
+      snippet: A gram stain in which bacteria do not retain
+      notes: METPO gives the negative reaction the same parent.
+    predicate_id: rdfs:subClassOf
+  - subject: gram_variable_trait
+    predicate: is a
+    object: gram_stain_trait
+    description: The variable reaction describes a culture in terms of the stain results
+      of its cells.
+    evidence:
+    - reference: https://w3id.org/metpo/1000700
+      snippet: bacteria from the same culture show both gram-positive and gram-negative
+        staining characteristics
+      notes: METPO places the variable response under Gram stain.
+    predicate_id: rdfs:subClassOf
 curation_history:
 - timestamp: '2026-05-05T01:35:46.901879+00:00'
   curator: seed_from_metpo
@@ -241,4 +419,11 @@ curation_history:
   changes: 'Addressed PR #664 adversarial review issue #682: replaced nested Popescu
     and Doyle dye-retention snippets with distinct exact cell-wall and dye-retention
     wording.'
+  llm_assisted: true
+- timestamp: '2026-12-26T10:53:54Z'
+  curator: codex
+  action: REVIEW_GRAM_REACTION_EVIDENCE
+  changes: Separate the conventional dye precipitate from the platinum marker. Trace
+    the two visible colors and the mixed reaction to their classes. Use direct observations
+    of the two species and explain why stain color alone cannot establish wall structure.
   llm_assisted: true

@@ -29,23 +29,48 @@ def _current() -> dict:
 
 
 def _before() -> dict:
+    # The live record has since been re-curated. Exercise the original migration
+    # against its actual source graph, including the untouched outer membrane edge.
+    path = ROOT / "tests" / "fixtures" / "gram_stain_before_183.yaml"
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def test_historical_migration_refuses_to_overwrite_the_current_review():
     doc = _current()
-    graph = doc["causal_graphs"][0]
-    added_node_ids = {node["node_id"] for node in NODE_ADDITIONS}
-    added_edge_keys = {_edge_key(edge) for edge in EDGE_ADDITIONS}
-    after_edges_by_key = {
-        _edge_key(replacement["after"]): replacement["before"] for replacement in EDGE_REPLACEMENTS
+    original = copy.deepcopy(doc)
+    with pytest.raises(ValueError, match="missing source edge"):
+        transform(SLUG, doc)
+    assert doc == original
+
+
+def test_gram_reaction_classes_and_marker_observations():
+    (graph,) = _current()["causal_graphs"]
+    assert graph["scope_status"] == "NONMECHANISTIC"
+    nodes = {node["node_id"]: node for node in graph["nodes"]}
+    (parent,) = (key for key, node in nodes.items() if node.get("grounding") == "METPO:1000697")
+    edges = graph["edges"]
+    incoming = [edge for edge in edges if edge["object"] == parent]
+    assert all(edge["predicate_id"] == "rdfs:subClassOf" for edge in incoming)
+    assert {nodes[edge["subject"]]["grounding"] for edge in incoming} == {
+        "METPO:1000698",
+        "METPO:1000699",
+        "METPO:1000700",
     }
 
-    graph["nodes"] = [
-        copy.deepcopy(node) for node in graph["nodes"] if node["node_id"] not in added_node_ids
-    ]
-    graph["edges"] = [
-        copy.deepcopy(after_edges_by_key.get(_edge_key(edge), edge))
-        for edge in graph["edges"]
-        if _edge_key(edge) not in added_edge_keys
-    ]
-    return doc
+    # The microscopy comparison followed a platinum marker in both species.
+    # Its loss coincided with shedding of the outer membrane in E. coli.
+    by_key = {_edge_key(edge): edge for edge in edges}
+    for state in ("retention_of_primary_cell_stain", "loss_of_primary_cell_stain"):
+        edge = by_key["gram_stain_platinum_complex", "associated with", state]
+        assert edge["evidence"][0]["reference"] == "DOI:10.1128/jb.156.2.846-858.1983"
+    assert ("gram_stain_outer_membrane", "associated with", "loss_of_primary_cell_stain") in by_key
+    assert ("primary_crystal_violet", "part of", "gram_test_dye_precipitate") in by_key
+
+    # The corpus connectivity report deliberately skips classification graphs.
+    linked = {parent}
+    for _ in nodes:
+        linked |= {edge["subject"] for edge in edges if edge["object"] in linked}
+    assert linked == set(nodes)
 
 
 def _transform_from_before() -> dict:
