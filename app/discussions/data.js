@@ -17874,7 +17874,7 @@ window.searchData = [
  },
  {
   "discussion_id": "haptocyst-discharge-provenance-and-mechanism",
-  "prompt": "Verify natural exemplars and separate release from attachment and ingestion.",
+  "prompt": "What causes haptocyst contents to leave the tentacle in Ephelota gemmipara?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -17882,10 +17882,13 @@ window.searchData = [
   "source_id": "traitmech:000686",
   "source_file": "haptocyst_discharge.yaml",
   "attaches_to": [],
-  "rationale": "Experimental culture provenance and current strain-level taxonomy remain unchecked; no canonical examples are assigned. The two citations support different claims and are not replicate discharge assays. Tentacular ultrastructure does not establish a conserved protein mechanism, toxin composition or signaling pathway. A future graph needs direct perturbation evidence and taxon-paired accessions, separating assembly, triggering, extrusion, attachment and ingestion. Mechanism is deferred, not claimed absent. Sequence features alone would not establish any of these causal transitions.",
+  "rationale": "Benwitz describes two membranes of Ephelota becoming continuous during discharge. The structures that had been inside the organelle reach the prey surface. This supports outward release without fusion between the two cells. The abstract leaves open what initiates that change and what moves the contents outward.\n\nBardele and Grell describe first contact in Acineta tuberosa (NCBITaxon:692520). Their proposed inner tube concerns the subsequent movement of prey material into the tentacle. Joining the two papers into one sequence would mix species and directions of movement.\n\nBoth sources identify species. Neither summary establishes the origin of the stock. A causal graph still needs evidence linking a physical change or an identified protein to release in the same organism.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1515/znc-1984-7-821",
+   "DOI:10.1007/BF00331480"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/haptocyst_discharge.html#haptocyst-discharge-provenance-and-mechanism"
  },
