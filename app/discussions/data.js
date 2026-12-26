@@ -13905,7 +13905,7 @@ window.searchData = [
  },
  {
   "discussion_id": "non-hemolytic-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the genetic absence of hemolysin/cytolysin operons in gamma-hemolytic strains before considering a mechanism representation.",
+  "prompt": "What explains the absence of detectable red cell lysis in an individual strain?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13913,9 +13913,9 @@ window.searchData = [
   "source_id": "METPO:1005027",
   "source_file": "non_hemolytic.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#non_hemolytic_result"
   ],
-  "rationale": "This record represents a negative diagnostic phenotype (gamma-hemolysis / absence of red-blood-cell lysis in DOI:10.14202/vetworld.2025.3622-3630) supported by a single screening snippet without a canonical example.",
+  "rationale": "The scoring rule explains how the authors classified the observation. The same classification can apply to different organisms. The result alone does not identify a missing gene, establish what happens under other conditions or demonstrate that an organism is harmless. A biological explanation requires independent evidence in the strain where the observation was made.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
