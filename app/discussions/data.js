@@ -9107,15 +9107,17 @@ window.searchData = [
  },
  {
   "discussion_id": "zorya-type-iii-component-and-mechanism-scope",
-  "prompt": "Resolve type-III component roles without transferring type-I/II mechanisms.",
+  "prompt": "Which observations apply specifically to Zorya III?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Zorya type III system",
   "source_id": "traitmech:000576",
   "source_file": "zorya_type_iii_system.yaml",
-  "attaches_to": [],
-  "rationale": "The accepted architecture follows Payne Figure 2C and Discussion plus Mariano Figure 1 and Introduction, not Payne's conflicting Results wording or a detector key alone. ZorF/ZorG regulation of ZorAB is a proposal; no direct component-resolved mechanism is asserted here. Neither type-I phage-DNA degradation nor type-II ZorE nickase activity is assigned to type III. The ion substrate, activation trigger, native-host activity, individual component dependence and antiviral breadth remain open. The four-component definition is not weakened to match DefenseFinder's three-match threshold, and a missing hit or incomplete assembly is not proof of biological component absence. Multiple subtype loci may coexist in a genome; no organism-level disjointness is asserted. No mechanistic graph or protein examples are added without accession-resolved functional evidence.",
+  "attaches_to": [
+   "causal_graphs#zorya_iii"
+  ],
+  "rationale": "Payne and colleagues use \u201cZorya type III\u201d and Mariano and colleagues use \u201cZorya III\u201d for the same class. The earlier review of Payne found a conflict within the paper. The Results paragraph says zorBC. The Discussion and Figure 2C agree with the later description in the Introduction and Figure 1 of Mariano. The definition follows those concordant passages.\n\nThe label describes a locus. Separate loci can give one organism more than one possession trait. A partial database match cannot establish the complete class. A missing match in an incomplete assembly cannot establish absence.\n\nThe example identifies the strain of origin. The reported assay used a different host. Mariano cites Payne for the classification and studies types I and II. Those experiments leave the roles of the type III components, their proposed regulation, the trigger, ion specificity, activity in the source strain and breadth of protection unresolved. A functional account needs evidence specific to type III and verified protein identities.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

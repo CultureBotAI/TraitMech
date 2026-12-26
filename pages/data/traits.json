@@ -138717,6 +138717,11 @@
         "synonym_text": "Zorya type III",
         "synonym_type": "EXACT_SYNONYM",
         "source": "DOI:10.1093/nar/gkab883"
+      },
+      {
+        "synonym_text": "Zorya III",
+        "synonym_type": "EXACT_SYNONYM",
+        "source": "DOI:10.1038/s41467-025-57397-2"
       }
     ],
     "evidence": [
@@ -138752,12 +138757,15 @@
     "discussions": [
       {
         "discussion_id": "zorya-type-iii-component-and-mechanism-scope",
-        "prompt": "Resolve type-III component roles without transferring type-I/II mechanisms.",
+        "prompt": "Which observations apply specifically to Zorya III?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The accepted architecture follows Payne Figure 2C and Discussion plus Mariano Figure 1 and Introduction, not Payne's conflicting Results wording or a detector key alone. ZorF/ZorG regulation of ZorAB is a proposal; no direct component-resolved mechanism is asserted here. Neither type-I phage-DNA degradation nor type-II ZorE nickase activity is assigned to type III. The ion substrate, activation trigger, native-host activity, individual component dependence and antiviral breadth remain open. The four-component definition is not weakened to match DefenseFinder's three-match threshold, and a missing hit or incomplete assembly is not proof of biological component absence. Multiple subtype loci may coexist in a genome; no organism-level disjointness is asserted. No mechanistic graph or protein examples are added without accession-resolved functional evidence.",
+        "rationale": "Payne and colleagues use \u201cZorya type III\u201d and Mariano and colleagues use \u201cZorya III\u201d for the same class. The earlier review of Payne found a conflict within the paper. The Results paragraph says zorBC. The Discussion and Figure 2C agree with the later description in the Introduction and Figure 1 of Mariano. The definition follows those concordant passages.\n\nThe label describes a locus. Separate loci can give one organism more than one possession trait. A partial database match cannot establish the complete class. A missing match in an incomplete assembly cannot establish absence.\n\nThe example identifies the strain of origin. The reported assay used a different host. Mariano cites Payne for the classification and studies types I and II. Those experiments leave the roles of the type III components, their proposed regulation, the trigger, ion specificity, activity in the source strain and breadth of protection unresolved. A functional account needs evidence specific to type III and verified protein identities.",
         "posed_by": "codex",
-        "posed_date": "2026-10-03"
+        "posed_date": "2026-10-03",
+        "attaches_to": [
+          "causal_graphs#zorya_iii"
+        ]
       }
     ],
     "curation_history": [
@@ -138767,6 +138775,101 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added the literature-defined ZorA/B/F/G possession class with two DOI sources, four exact snippets, pinned executable detection rules and the NCBI-resolved DSM 12575 source-strain example. Ignored-and-hidden novelty and allocation searches found no exact record or METPO term; reserved METPO:1053000 in v453. Kept source strain, heterologous assay, predicted regulation and detector thresholds distinct.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T17:47:26Z",
+        "curator": "codex",
+        "action": "DOCUMENT_ZORYA_TYPE_III_CLASSIFICATION",
+        "changes": "Add the short name used by Mariano and colleagues as an exact synonym for Zorya type III. Link the three named classes to their common parent. Explain the conflicting wording recorded in the first study and distinguish a later use of the name from evidence of function. Preserve the definition, parent and example.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "zorya_type_iii_classification",
+        "title": "Where does the name Zorya III fit?",
+        "description": "Zorya III and Zorya type III name the same class. Types I, II and III each have Zorya as their direct parent.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "The links classify possession of a locus. Each quoted passage supports the name on its own branch. Observations about one type cannot establish activity in the others. The three branches reflect the current records and need not exhaust the family.",
+        "nodes": [
+          {
+            "node_id": "zorya_iii",
+            "label": "Zorya type III system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000576",
+            "description": "The short name Zorya III and the longer form Zorya type III refer to this same record."
+          },
+          {
+            "node_id": "zorya_family",
+            "label": "Zorya system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000217",
+            "description": "The family name leaves the type unspecified."
+          },
+          {
+            "node_id": "zorya_i",
+            "label": "Zorya type I system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000554",
+            "description": "The literature uses Zorya I for the first of the two types compared by Mariano and colleagues."
+          },
+          {
+            "node_id": "zorya_ii",
+            "label": "Zorya type II system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000552",
+            "description": "Zorya II is the other type in that comparison."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "zorya_iii",
+            "predicate": "is a",
+            "object": "zorya_family",
+            "description": "Both written forms place type III in the Zorya family.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1093/nar/gkab883",
+                "snippet": "our data demonstrate activity of the Zorya type III system comprised of ZorA, ZorB, ZorF and ZorG",
+                "notes": "Payne and colleagues use the longer name in their Discussion. The original curation note explains why the wording elsewhere in the Results needs caution. The reported activity does not establish activity in the strain of origin."
+              },
+              {
+                "reference": "DOI:10.1038/s41467-025-57397-2",
+                "snippet": "Zorya III instead encodes a DUF3348 domain protein (ZorF) and a DUF2894 domain protein (ZorG)",
+                "notes": "Mariano and colleagues shorten the name to Zorya III. The passage describes the same distinguishing pair and credits the earlier classification. It adds evidence for usage of the name."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "zorya_i",
+            "predicate": "is a",
+            "object": "zorya_family",
+            "description": "Zorya I belongs directly to the same family.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-025-57397-2",
+                "snippet": "We observed that homologs of Zorya I from Serratia marcescens ATCC 274 and Zorya II from E. coli ATCC 8739 provide protection against several phages from the Durham collection",
+                "notes": "This sentence uses the two names Zorya I and Zorya II side by side. The comparison concerns those two types alone."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "zorya_ii",
+            "predicate": "is a",
+            "object": "zorya_family",
+            "description": "Zorya II is a separate class under Zorya.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-025-57397-2",
+                "snippet": "For Zorya II, anti-phage activity requires the presence of the ZorE effector, which we show is recruited by ZorAB",
+                "notes": "The opening words identify the subject as Zorya II. The rest of the sentence concerns that type alone. It supplies no functional evidence for Zorya III."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          }
+        ]
       }
     ]
   },
