@@ -21,142 +21,234 @@ evidence:
   notes: Philippot et al., "Going back to the roots", define the rhizosphere as a
     distinct, root-influenced microbial habitat.
 - reference: DOI:10.1038/nrmicro.2017.87
-  notes: Fierer supports the rhizosphere as a high-activity subset of the broader
-    soil microbiome.
+  snippet: shape soil microbial communities across space and time
+  notes: The soil review describes variation in community composition across sites
+    and over time. It provides background for the comparison of compartments.
+- reference: DOI:10.1038/nature11237
+  snippet: The communities in each compartment are strongly influenced by soil type.
+  notes: The Arabidopsis study compared bulk soil, soil around the root and the root
+    interior. The authors observed differences by soil type in every compartment.
+- reference: DOI:10.1128/AEM.02135-19
+  snippet: a core set of bacteria and fungi that was found in >95% of rhizosphere
+    or bulk soil samples
+  notes: The authors refer to either sample type in describing this frequency. They
+    report enrichment of bacterial families near wheat roots separately. Frequency
+    alone cannot establish enrichment.
+- reference: DOI:10.1146/annurev.phyto.39.1.461
+  snippet: Pseudomonas, one of the best root colonizers
+  notes: The review describes a genus used to study root colonization. The chickpea
+    study identifies the particular isolate used as an example here.
+- reference: DOI:10.1139/w02-054
+  snippet: Pseudomonas fluorescens NBRI2650
+  notes: The authors use this species name and strain designation in the report of
+    an isolate from the chickpea rhizosphere.
 canonical_examples:
 - taxon_id: NCBITaxon:294
   taxon_label: Pseudomonas fluorescens
-  note: Canonical rhizosphere-colonising / biocontrol model.
-  reference: PMID:11701873
+  reference: DOI:10.1139/w02-054
+  note: The authors report Pseudomonas fluorescens NBRI2650 from the soil surrounding
+    chickpea roots. The species name follows the study. This occurrence does not imply
+    that every strain lives in the rhizosphere.
 causal_graphs:
 - graph_id: rhizosphere_root_exudate
-  title: Root exudates structure the rhizosphere microbial habitat
+  title: Bacterial occurrence around roots and differences from bulk soil
   scope_status: NONMECHANISTIC
-  scope_notes: This broad ecological, host-relationship, habitat, or hazard classification
-    spans multiple taxa and mechanisms; contextual protein nodes do not receive token
-    UniProt examples.
-  description: Evidence-backed causal sketch linking root exudates to the high-activity
-    rhizosphere community.
+  scope_notes: This graph describes a habitat association. Occurrence records and
+    comparisons of community membership do not identify how a strain reached a root.
+    Frequent detection in a set of samples is a separate observation from enrichment
+    around roots. Neither establishes a universal requirement for motility or biofilm
+    formation.
+  description: Soil near a root, soil away from roots and the root interior represent
+    different sampling locations. A chickpea isolate illustrates occurrence. The Arabidopsis
+    and wheat comparisons show how bacterial communities differ among samples.
   nodes:
   - node_id: rhizosphere_trait
     label: rhizosphere association
     node_type: TRAIT
+    description: Occurrence of an organism in soil influenced by plant roots.
     grounding: traitmech:000051
-    description: Persistent residence in the root-influenced soil zone.
-  - node_id: root_exudates
-    label: root exudates
-    node_type: CHEMICAL
-    description: Plant-derived carbon compounds released from roots into surrounding
-      soil.
-  - node_id: rhizosphere_habitat
-    label: rhizosphere habitat
+  - node_id: soil_as_the_root_zone_matrix
+    label: soil
     node_type: ENVIRONMENTAL_FACTOR
-    description: Root-influenced soil zone with elevated microbial activity.
-  - node_id: bacterial_chemotaxis
-    label: bacterial chemotaxis
-    node_type: BIOLOGICAL_PROCESS
-    description: Directed bacterial movement along chemical gradients of root exudate
-      compounds.
-  - node_id: flagellar_motility
-    label: flagellum-dependent cell motility
-    node_type: BIOLOGICAL_PROCESS
-    description: Flagella-driven swimming motility that propels cells toward roots.
-  - node_id: mcp_chemoreceptor
+    description: Soil provides the material in which the root zone develops.
+    grounding: ENVO:00001998
+  - node_id: rhizosphere_around_the_plant_root
+    label: rhizosphere
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The soil directly influenced by a root and its secretions.
+    grounding: ENVO:00005801
+  - node_id: bulk_soil_in_a_rhizosphere_comparison
+    label: bulk soil
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Soil outside the immediate influence of the root in these comparisons.
+    grounding: ENVO:00005802
+  - node_id: root_interior_in_a_rhizosphere_comparison
+    label: root interior in a comparison of microbial communities
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The compartment within the root in the Arabidopsis study.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Contextual protein family or multiprotein aggregate reviewed
-      for this nonmechanistic classification; no single semantic family captures it.
-    label: methyl-accepting chemotaxis protein (MCP)
-    node_type: GENE_OR_PROTEIN
-    description: Transmembrane chemoreceptor that senses root exudate compounds and
-      initiates chemotactic signaling.
-  - node_id: che_signaling
-    label: CheA/CheW/CheY chemotaxis signaling
-    node_type: PATHWAY
-    description: Canonical two-component chemotaxis phosphorelay coupling chemoreception
-      to flagellar motility.
-  - node_id: root_colonization
-    label: root colonization
-    node_type: BIOLOGICAL_PROCESS
-    description: Establishment of bacteria on and around plant roots.
-  - node_id: biofilm_formation
-    label: biofilm formation
-    node_type: BIOLOGICAL_PROCESS
-    description: Aggregation of cells into structured, matrix-enclosed communities
-      on root surfaces.
-    grounding: GO:0042710
+    grounding_notes: The sampled region lies within the root. The rhizoplane denotes
+      its external surface and the rhizosphere includes soil.
+  - node_id: differences_in_bacterial_community_membership_near_roots
+    label: differences among bacterial communities near roots
+    node_type: QUALITY
+    description: Differences in bacterial community membership among bulk soil, the
+      soil surrounding a root and the root interior.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is a comparison of communities across sampling locations.
+      A location alone cannot denote the observed difference.
+  - node_id: enrichment_of_bacterial_families_around_wheat_roots
+    label: enrichment of bacterial families around wheat roots
+    node_type: QUALITY
+    description: Several bacterial families were more abundant in the wheat rhizosphere.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A contrast between two communities differs from the growth rate
+      of an individual population.
+  - node_id: occurrence_of_a_pseudomonad_in_the_chickpea_rhizosphere
+    label: occurrence in the chickpea rhizosphere
+    node_type: QUALITY
+    description: The paper reports a strain of Pseudomonas fluorescens from the soil
+      around chickpea roots.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This is a taxon occurrence in a specified habitat. A term for
+      the soil or for a microbial process would omit the reported association.
+  - node_id: frequency_in_wheat_samples
+    label: frequency of detection across wheat study samples
+    node_type: QUALITY
+    description: Proportion of samples in which a taxon was detected. The study separately
+      considered samples near roots and in bulk soil.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The study groups taxa by how often they were detected. Neither
+      a particular soil material nor an abundance value describes this sampling frequency.
+  - node_id: soil_type_in_the_arabidopsis_comparison
+    label: soil type in the Arabidopsis comparison
+    node_type: ENVIRONMENTAL_FACTOR
+    description: The two soils compared in the Arabidopsis study differed in their
+      geochemical properties.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The contrast is between the two source soils. Soil and bulk soil
+      have their own nodes for the material and the sampled compartment.
   edges:
-  - subject: root_exudates
-    predicate: causes
-    object: rhizosphere_habitat
-    description: Root exudates create a distinct, C-enriched soil microhabitat.
+  - subject: soil_as_the_root_zone_matrix
+    predicate: associated with
+    object: rhizosphere_around_the_plant_root
+    description: The root and soil interface supports interactions among organisms.
     evidence:
     - reference: DOI:10.1038/nrmicro3109
-      notes: Philippot et al. define the rhizosphere as a root-influenced soil zone
-        shaped by exudates.
-    predicate_id: biolink:causes
-  - subject: rhizosphere_habitat
-    predicate: confers
+      snippet: interactions among a myriad of microorganisms and invertebrates
+      notes: The review describes the root and soil interface.
+    predicate_id: biolink:associated_with
+  - subject: rhizosphere_around_the_plant_root
+    predicate: associated with
+    object: differences_in_bacterial_community_membership_near_roots
+    predicate_id: biolink:associated_with
+    description: The Arabidopsis study sampled the soil immediately around the root
+      as a distinct compartment.
+    evidence:
+    - reference: DOI:10.1038/nature11237
+      snippet: rhizosphere (immediately surrounding the root)
+      notes: The authors compared bacterial communities in this compartment with those
+        in bulk soil and within roots.
+  - subject: bulk_soil_in_a_rhizosphere_comparison
+    predicate: associated with
+    object: differences_in_bacterial_community_membership_near_roots
+    description: The Arabidopsis comparison also included bacterial communities in
+      bulk soil.
+    evidence:
+    - reference: DOI:10.1038/nature11237
+      snippet: different bacterial communities in two geochemically distinct bulk
+        soils
+      notes: The study reports differences in community membership.
+    predicate_id: biolink:associated_with
+  - subject: root_interior_in_a_rhizosphere_comparison
+    predicate: associated with
+    object: differences_in_bacterial_community_membership_near_roots
+    description: The investigators assessed the community inside the root separately.
+    evidence:
+    - reference: DOI:10.1038/nature11237
+      snippet: endophytic compartment (within the root)
+      notes: The paper specifies what the internal sample represents.
+    predicate_id: biolink:associated_with
+  - subject: rhizosphere_around_the_plant_root
+    predicate: associated with
+    object: enrichment_of_bacterial_families_around_wheat_roots
+    description: The wheat study reports enrichment of bacterial families in soil
+      influenced by roots.
+    evidence:
+    - reference: DOI:10.1128/AEM.02135-19
+      snippet: Wheat rhizospheres were especially enriched in many bacterial families
+      notes: The wheat study reports differences in the representation of bacterial
+        families in the rhizosphere.
+    predicate_id: biolink:associated_with
+  - subject: enrichment_of_bacterial_families_around_wheat_roots
+    predicate: associated with
     object: rhizosphere_trait
-    description: The rhizosphere habitat supports the rhizosphere-associated lifestyle.
+    predicate_id: biolink:associated_with
+    description: The enrichment comparison supports an association between particular
+      bacterial groups and soil around wheat roots.
     evidence:
-    - reference: DOI:10.1038/nrmicro.2017.87
-      notes: Fierer documents the rhizosphere as a high-activity subset of the broader
-        soil microbiome.
-    predicate_id: METPO:2007700
-  - subject: mcp_chemoreceptor
-    predicate: positively regulates
-    object: bacterial_chemotaxis
-    description: MCP chemoreceptors sense diverse root exudates to drive chemotaxis.
+    - reference: DOI:10.1128/AEM.02135-19
+      snippet: Wheat rhizospheres were especially enriched in many bacterial families,
+        while only a few fungal taxa were enriched in the rhizosphere.
+      notes: The paper reports this contrast at the level of groups. It does not show
+        that all members of a family have the same habitat.
+  - subject: rhizosphere_around_the_plant_root
+    predicate: associated with
+    object: occurrence_of_a_pseudomonad_in_the_chickpea_rhizosphere
+    description: The strain came from the microbial community around chickpea roots.
     evidence:
-    - reference: DOI:10.3389/fpls.2024.1491495
-      notes: Bacteria use transmembrane chemoreceptors (MCPs) to sense diverse root
-        exudates.
-    predicate_id: RO:0002213
-  - subject: che_signaling
-    predicate: positively regulates
-    object: flagellar_motility
-    description: Phosphorylated CheY interacts with motility proteins to mediate movement.
-    evidence:
-    - reference: DOI:10.3389/fpls.2024.1491495
-      notes: Phosphorylated CheY interacts with motility proteins, mediating bacterial
-        movement.
-    predicate_id: RO:0002213
-  - subject: bacterial_chemotaxis
-    predicate: enables
-    object: root_colonization
-    description: Chemotaxis is the first step in root colonization by motile bacteria.
-    evidence:
-    - reference: DOI:10.3390/biology13020095
-      notes: Chemotaxis is the first step in the root colonization by motile bacteria.
-    predicate_id: RO:0002327
-  - subject: flagellar_motility
-    predicate: positively regulates
+    - reference: DOI:10.1139/w02-054
+      snippet: bacterial strains from the rhizosphere of chickpea
+      notes: The study identifies the plant and sample location.
+    predicate_id: biolink:associated_with
+  - subject: occurrence_of_a_pseudomonad_in_the_chickpea_rhizosphere
+    predicate: associated with
     object: rhizosphere_trait
-    description: Flagellar motility is required for efficient root colonization /
-      rhizosphere association.
+    predicate_id: biolink:associated_with
+    description: The study identifies NBRI2650 as an example of a bacterium found
+      in the chickpea rhizosphere.
     evidence:
-    - reference: DOI:10.1093/femsre/fuad066
-      notes: Disruption of chemotaxis or flagellin synthesis led to a 100-fold decrease
-        in root colonization efficiency.
-    predicate_id: RO:0002213
-  - subject: root_exudates
-    predicate: positively regulates
-    object: biofilm_formation
-    description: Root exudates serve as carbon sources prerequisite for biofilm formation.
+    - reference: DOI:10.1139/w02-054
+      snippet: Pseudomonas fluorescens NBRI2650 was isolated after screening 360 bacterial
+        strains from the rhizosphere of chickpea
+      notes: An isolate record establishes occurrence. It does not measure prevalence
+        or demonstrate an exclusive association with chickpea.
+  - subject: soil_type_in_the_arabidopsis_comparison
+    predicate: associated with
+    object: differences_in_bacterial_community_membership_near_roots
+    predicate_id: biolink:associated_with
+    description: Differences in the source soil were reflected in all three compartments.
     evidence:
-    - reference: DOI:10.3389/fpls.2024.1491495
-      notes: Root exudates serve as carbon sources that are prerequisites for biofilm
-        formation.
-    predicate_id: RO:0002213
-  - subject: biofilm_formation
-    predicate: positively regulates
-    object: rhizosphere_trait
-    description: Biofilms provide nutrient-rich microenvironments and protection supporting
-      rhizosphere persistence.
+    - reference: DOI:10.1038/nature11237
+      snippet: The communities in each compartment are strongly influenced by soil
+        type.
+      notes: The sampling location alone does not explain the differences among these
+        communities.
+  - subject: rhizosphere_around_the_plant_root
+    predicate: associated with
+    object: frequency_in_wheat_samples
+    predicate_id: biolink:associated_with
+    description: The authors considered frequency of detection when describing the
+      core group of taxa.
     evidence:
-    - reference: DOI:10.3390/biology13020095
-      notes: Biofilms provide nutrient-rich microenvironments and protection.
-    predicate_id: RO:0002213
+    - reference: DOI:10.1128/AEM.02135-19
+      snippet: a core set of bacteria and fungi that was found in >95% of rhizosphere
+        or bulk soil samples
+      notes: The frequency statement includes bulk soil as an alternative. It is not
+        an estimate of the proportion of all taxa that prefer the rhizosphere.
+  - subject: frequency_in_wheat_samples
+    predicate: associated with
+    object: differences_in_bacterial_community_membership_near_roots
+    predicate_id: biolink:associated_with
+    description: The authors also describe a smaller group of abundant root-associated
+      bacteria across soil backgrounds.
+    evidence:
+    - reference: DOI:10.1128/AEM.02135-19
+      snippet: a relatively small group of core rhizosphere bacteria that were highly
+        abundant on wheat roots regardless of soil origin and land use history
+      notes: The authors distinguish high abundance on roots from the broader occurrence
+        criterion. The result does not identify every frequently detected taxon as
+        enriched.
 curation_history:
 - timestamp: '2026-06-02T00:00:00Z'
   curator: claude
@@ -218,4 +310,11 @@ curation_history:
     et al. 2013, already present on causal_graphs[0].edges[0].evidence[0]) to record-level
     evidence[0] to match definition_source (Cycle 8 Stage 5 remediation of F-C8S4-DEF-SRC-011
     in group G-C8S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-26T14:32:30Z'
+  curator: codex
+  action: DISTINGUISH_RHIZOSPHERE_OCCURRENCE_FROM_ENRICHMENT
+  changes: Distinguish the root interior, rhizosphere and bulk soil. Separate the
+    chickpea isolate from community comparisons in Arabidopsis and wheat. Preserve
+    the earlier graph identifier and trace each earlier claim to its review decision.
   llm_assisted: true
