@@ -12225,7 +12225,7 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-bas-formation-and-function",
-  "prompt": "Separate formation from absorption, host dependence and mechanism.",
+  "prompt": "Which observations show how a cluster of branches forms on a runner hypha?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12233,10 +12233,13 @@ window.searchData = [
   "source_id": "traitmech:000665",
   "source_file": "fungal_branched_absorbing_structure_formation.yaml",
   "attaches_to": [],
-  "rationale": "Absorbing is the established structure name, not a required flux measurement. Preserve distinctions from intracellular arbuscules, densely packed coils and generic branching. Sugiura et al. (2020), DOI:10.1073/pnas.2006948117, is now assessed through official main-text extraction for a myristate-associated asymbiotic morphology response; original morphology images and complete supplements remain inaccessible, so exact branching-order verification remains open. Do not preserve the earlier claim that this paper is wholly unassessed. The source separates nutrient uptake and carbon/energy utilization from proposed mediation of differentiation. N-myristoyltransferase expression does not demonstrate its necessity for BAS formation. Liquid-culture aggregation also limits recognition of typical BAS. Bago et al.'s tested host dependence must not become a universal restriction, and Kameoka et al.'s transcriptional associations remain distinct from functional perturbation. A protein-resolved formation graph remains unresolved in this bounded review; this is not a claim that such evidence is biologically absent. Bounded search leads concerning SISP1, MST2 and DES2 require exact endpoint checks, without transferring intracellular-arbuscule or yeast-assay results to BAS formation.",
+  "rationale": "The defining pattern is repeated branching into two progressively finer hyphae. A cluster of short branches on a runner is consistent with this pattern. The views in Sugiura et al. (2020), Figure 1, do not follow one cluster through development. In liquid culture, overlapping hyphae also made clusters difficult to recognize. The absence of a recognizable cluster in that setting leaves its formation uncertain. The observations without a host qualify the earlier evidence on host dependence. Neither uptake by an existing branch nor the reported increase in NMT1 expression establishes what initiates a fork. The earlier leads on SISP1, MST2 and DES2 still need evidence specific to formation of these clusters. Observations of arbuscules inside roots or transport in yeast cannot settle this question.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.2006948117",
+   "DOI:10.1073/pnas.2006948117"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_branched_absorbing_structure_formation.html#fungal-bas-formation-and-function"
  },
