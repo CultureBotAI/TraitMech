@@ -5940,7 +5940,9 @@ window.searchData = [
   "source_name": "long Lamassu system",
   "source_id": "traitmech:000571",
   "source_file": "long_lamassu_system.yaml",
-  "attaches_to": [],
+  "attaches_to": [
+   "causal_graphs#long_lamassu_family"
+  ],
   "rationale": "Long denotes a phylogenetic and structural family, not an isolated protein, a fixed amino-acid threshold, an effector name, or the component-number type II category. A raw long-profile hit alone does not settle membership of an ambiguous locus. The published detection sheet uses gene_name for actual hits and hit_gene_ref for potentially exchangeable model slots; these fields must not be conflated. Hydrolase-Protease spans both length families; the legacy FMO record's detector-defined scope and SMEK's long-profile exception need separate reconciliation before reparenting. No universal effector chemistry, LmuC requirement, zinc-hook count, or stoichiometry is imposed. The experimentally resolved short Vc-Cap4 activation mechanism is not transferred to this family. Native-host activity, accession-level protein anchors and family-wide activation remain open, so no causal mechanism graph is asserted.",
   "num_experiments": 0,
   "num_evidence": 0,

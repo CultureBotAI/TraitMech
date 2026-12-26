@@ -103734,7 +103734,10 @@
         "status": "OPEN",
         "rationale": "Long denotes a phylogenetic and structural family, not an isolated protein, a fixed amino-acid threshold, an effector name, or the component-number type II category. A raw long-profile hit alone does not settle membership of an ambiguous locus. The published detection sheet uses gene_name for actual hits and hit_gene_ref for potentially exchangeable model slots; these fields must not be conflated. Hydrolase-Protease spans both length families; the legacy FMO record's detector-defined scope and SMEK's long-profile exception need separate reconciliation before reparenting. No universal effector chemistry, LmuC requirement, zinc-hook count, or stoichiometry is imposed. The experimentally resolved short Vc-Cap4 activation mechanism is not transferred to this family. Native-host activity, accession-level protein anchors and family-wide activation remain open, so no causal mechanism graph is asserted.",
         "posed_by": "codex",
-        "posed_date": "2026-10-03"
+        "posed_date": "2026-10-03",
+        "attaches_to": [
+          "causal_graphs#long_lamassu_family"
+        ]
       }
     ],
     "curation_history": [
@@ -103744,6 +103747,75 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added the literature-defined long Lamassu family with exact primary paper and dataset snippets and a strain-qualified B4077 example. Distinguished actual profile hits from model slots without adopting a length cutoff or transferring short-family mechanisms. Ignored-and-hidden searches found no exact record or METPO term. Reserved METPO:1052500 in proposals/metpo_traitmech_v448; left sibling hierarchies unchanged pending their own scope reconciliation.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T16:17:26Z",
+        "curator": "codex",
+        "action": "DOCUMENT_LONG_LAMASSU_CLASSIFICATION",
+        "changes": "Trace the two subclass links to the recorded clade comparison and the passage naming both families. Keep the question about borderline cases and shared function open. Preserve parent links, the existing example and the distinction between class membership and a computational label.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "long_and_short_lamassu_families",
+        "title": "Long and short Lamassu share a parent",
+        "description": "The two families differ mainly in the length of the coiled-coil regions of LmuB. Each belongs directly under Lamassu.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "The names long and short refer to the two groups in a phylogenetic comparison. Total protein length alone cannot establish family membership. The graph leaves borderline cases open. It makes no prediction about activity and does not imply that an organism can carry only one of the two families.",
+        "nodes": [
+          {
+            "node_id": "long_lamassu_family",
+            "label": "long Lamassu system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000571",
+            "description": "The family with relatively long coiled-coil regions in the comparison."
+          },
+          {
+            "node_id": "short_lamassu_family",
+            "label": "short Lamassu system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000570",
+            "description": "The family with relatively short coiled-coil regions in the same comparison."
+          },
+          {
+            "node_id": "lamassu_parent",
+            "label": "Lamassu system",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000232",
+            "description": "The broader class includes both families."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "long_lamassu_family",
+            "predicate": "is a",
+            "object": "lamassu_parent",
+            "description": "The long family is one of the two major groups within Lamassu.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2519643122",
+                "snippet": "two major clades, which were mainly distinguished by the length of coiled-coil regions",
+                "notes": "The account of Figure 1 in the long-family record identifies the clade with longer coiled-coil regions. The comparison supplies no fixed length cutoff."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "short_lamassu_family",
+            "predicate": "is a",
+            "object": "lamassu_parent",
+            "description": "The short family belongs to the same broader Lamassu class.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2519643122",
+                "snippet": "others are type-specific like the flavin-containing monooxygenase (FMO) for long Lamassu, and HNH, SMEK, and Lipase for short Lamassu.",
+                "notes": "The authors use long and short for two groups within Lamassu. Their examples illustrate how they use these terms. Assigning individual subtypes requires a separate comparison of definitions."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          }
+        ]
       }
     ]
   },
