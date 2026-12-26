@@ -18030,8 +18030,10 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "This physiological trait is not a literal nucleus, nucleomorph or sequence feature. Whole living prey/endosymbionts, DNA detection and horizontal transfer alone are insufficient. Kleptoplasty traitmech:000629 concerns plastids; phagocytosis traitmech:000627 concerns uptake; phagotrophy traitmech:000628 concerns nutrient assimilation. Endosymbiosis traitmech:000045 describes a microorganism living inside its host, not selective nuclear retention. These overlapping concepts are not exact equivalents or established universal parents. Retain phenotype METPO:1000059 pending a closer acquisition hierarchy. No fixed retention time, nuclear division, fusion, host-genome integration or universal photosynthetic role is required. No unverified synonym or ontology xref is asserted.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.2220100120"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/karyoklepty.html#karyoklepty-organismal-scope-and-parent"
  },
@@ -18045,10 +18047,12 @@ window.searchData = [
   "source_id": "traitmech:000630",
   "source_file": "karyoklepty.yaml",
   "attaches_to": [],
-  "rationale": "The 2017 study discusses strain-dependent alternatives to nuclear division and fusion. Its snapshots do not establish a universal inheritance mechanism. The 2007 abstract supports transcriptional function, but source-specific retention intervals and plastid dependencies are not class restrictions. Protein identities and host-control machinery remain unresolved here; no causal graph is asserted from transcript abundance, inferred targeting or nuclear enlargement alone.",
+  "rationale": "The 2017 microscopy study shows central and peripheral prey nuclei in fixed cells. It leaves open whether a daughter inherits the same central nucleus or replaces it with another prey nucleus. The 2007 abstract supports transcription by retained nuclei. The 2015 and 2021 studies assess contributions to the host transcriptome. Neither the number of distinct prey genes expressed nor their share of total RNA measures how many cells retained a nucleus. The mechanism of selective retention and the extent of host control remain open.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1186/s12864-015-2052-9"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/karyoklepty.html#karyoklepty-control-and-inheritance-mechanism"
  },
