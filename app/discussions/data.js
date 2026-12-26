@@ -13425,7 +13425,7 @@ window.searchData = [
  },
  {
   "discussion_id": "coagulase-negative-causal-graph-source-gap",
-  "prompt": "Add primary literature evidence for the absence of coagulase genes (coa/vwb) in coagulase-negative staphylococci before considering any mechanism representation.",
+  "prompt": "What explains a negative coagulase result in an individual isolate?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13433,9 +13433,9 @@ window.searchData = [
   "source_id": "METPO:1007091",
   "source_file": "coagulase_negative.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#coagulase_negative_result"
   ],
-  "rationale": "This record represents a negative diagnostic test-outcome phenotype uniting coagulase-negative staphylococci (DOI:10.3390/microorganisms9040830; NBK563240) by the absence of plasma clotting rather than an active multi-step biochemical pathway.",
+  "rationale": "METPO defines the class by the test result. A negative reading alone cannot establish whether an isolate lacks a particular gene. A molecular explanation would need evidence connecting the activity measurement to the proposed cause in that isolate. The parent record describes production of active factors. Its position in the hierarchy should not be read as evidence of activity in a negative sample.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
