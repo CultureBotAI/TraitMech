@@ -12481,7 +12481,7 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-mycelial-cord-mechanism-and-readout",
-  "prompt": "Separate cord formation from network function and total hyphal coverage.",
+  "prompt": "Where do hyphae first touch, and when does matrix begin to hold them together?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12489,7 +12489,7 @@ window.searchData = [
   "source_id": "traitmech:000669",
   "source_file": "fungal_mycelial_cord_formation.yaml",
   "attaches_to": [],
-  "rationale": "A formation-regulatory protein graph is deferred pending primary perturbation evidence and authority-verified protein anchors, not because mechanisms are absent. Visible cords alone do not prove transport efficiency, resource sensing or a universal foraging response. The 1986 authors describe variable curvature and did not discriminate soluble, volatile and other microenvironmental causes. Numerical network edges are not molecular causal edges. Total hyphal image coverage is not a cord-specific formation count or fraction.",
+  "rationale": "Umar and van Griensven attribute the formation of minute cords in Agaricus bisporus to the first extracellular matrix. The matrix holds neighboring hyphae together. The abstract leaves open what brings the hyphae into contact, where this happens relative to the advancing tips and which molecules give the matrix its adhesive properties.\n\nVan Iersel and colleagues observed new cords within an established network as well as in newly colonized regions. Their study provides spatial context for the species. Their abstract does not report tracking matrix deposition at individual contacts. An increase in cord area can also reflect widening. Total hyphal coverage cannot distinguish these events.\n\nThe role of ABH3 in cord assembly remains unresolved. The 1986 study of other fungi also left the cause of variable curvature open. Cord formation alone does not establish a particular rate of transport or a response to a specific resource cue.",
   "num_experiments": 0,
   "num_evidence": 3,
   "evidence_refs": [

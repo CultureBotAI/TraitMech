@@ -206639,8 +206639,8 @@
       },
       {
         "reference": "DOI:10.1017/s0953756297005893",
-        "snippet": "The hyphae of the cord are held together through a semi-fluid medium, the extracellular matrix",
-        "notes": "Umar and van Griensven, publisher abstract. In Agaricus bisporus the authors attribute cohesion to the matrix and describe minute cords during early matrix production. They distinguish this stage from continued secretion by differentiated hyphae. The abstract does not locate the first contacts relative to an advancing front."
+        "snippet": "The mycelial cord is the first well-organized tissue of the fruiting mycelium",
+        "notes": "Umar and van Griensven (1998) describe the first small cords of Agaricus bisporus among loose, vegetatively growing hyphae. They attribute cohesion to extracellular matrix. The publisher abstract distinguishes the initial matrix from its continued production by differentiated cells. It gives no position for the first contact relative to the advancing margin."
       },
       {
         "reference": "DOI:10.1016/j.funbio.2026.101799",
@@ -206654,6 +206654,12 @@
         "taxon_label": "Phanerochaete velutina",
         "reference": "DOI:10.1099/00221287-132-1-203",
         "note": "The unnumbered isolate in Dowson et al. (1986), Methods p. 204 at https://doi.org/10.1099/00221287-132-1-203, originated from decayed Fagus sylvatica wood at Farleigh Hungerford Woods, Wiltshire, UK (ST795563). Colonized beech blocks produced cords on moist unsterile sandy loam at 20 C in darkness; actual Figure 1d-f shows controls at 8, 12 and 44 days. NCBI EFetch confirms species 194680. No later collection number or all-strain claim is inferred."
+      },
+      {
+        "taxon_id": "NCBITaxon:5341",
+        "taxon_label": "Agaricus bisporus",
+        "reference": "DOI:10.1017/s0953756297005893",
+        "note": "Umar and van Griensven describe minute cords in the white button mushroom. A semifluid matrix holds the hyphae together. Van Iersel et al. (DOI:10.1016/j.funbio.2026.101799) separately report cords forming in the established network as hyphae extend into new substrate. The abstracts identify the species. They do not establish a common strain or the precise site of the first contact."
       }
     ],
     "discussions": [
@@ -206676,10 +206682,10 @@
       },
       {
         "discussion_id": "fungal-mycelial-cord-mechanism-and-readout",
-        "prompt": "Separate cord formation from network function and total hyphal coverage.",
+        "prompt": "Where do hyphae first touch, and when does matrix begin to hold them together?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "A formation-regulatory protein graph is deferred pending primary perturbation evidence and authority-verified protein anchors, not because mechanisms are absent. Visible cords alone do not prove transport efficiency, resource sensing or a universal foraging response. The 1986 authors describe variable curvature and did not discriminate soluble, volatile and other microenvironmental causes. Numerical network edges are not molecular causal edges. Total hyphal image coverage is not a cord-specific formation count or fraction.",
+        "rationale": "Umar and van Griensven attribute the formation of minute cords in Agaricus bisporus to the first extracellular matrix. The matrix holds neighboring hyphae together. The abstract leaves open what brings the hyphae into contact, where this happens relative to the advancing tips and which molecules give the matrix its adhesive properties.\n\nVan Iersel and colleagues observed new cords within an established network as well as in newly colonized regions. Their study provides spatial context for the species. Their abstract does not report tracking matrix deposition at individual contacts. An increase in cord area can also reflect widening. Total hyphal coverage cannot distinguish these events.\n\nThe role of ABH3 in cord assembly remains unresolved. The 1986 study of other fungi also left the cause of variable curvature open. Cord formation alone does not establish a particular rate of transport or a response to a specific resource cue.",
         "posed_by": "codex",
         "posed_date": "2026-10-07",
         "evidence": [
@@ -206718,6 +206724,59 @@
         "action": "DISTINGUISH_FUNGAL_CORD_BUNDLING_AND_WIDENING",
         "changes": "Document how young branches may join a leading hypha. Separate the evidence for matrix cohesion in Agaricus from the position of the first bundle behind a diffuse front. Record why cord area and aerial emergence cannot identify the cause of that first contact.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T20:39:36Z",
+        "curator": "codex",
+        "action": "CURATE_PHYSICAL_MECHANISM",
+        "changes": "Add a species example and a physical graph for the cohesion step. Move the matrix excerpt to its edge and pair it with the authors\u2019 statement about initial cord formation. Keep the position of first contact, the molecular basis of adhesion and the contribution of ABH3 unresolved.",
+        "llm_assisted": true
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "fungal_mycelial_cord_formation_matrix",
+        "title": "How extracellular matrix binds hyphae into cords",
+        "description": "In Agaricus bisporus, a semifluid extracellular matrix binds neighboring hyphae into small cords.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "This graph covers the cohesion step in Agaricus bisporus. Umar and van Griensven describe loose vegetative hyphae around cords and attribute the formation of minute cords to the first matrix. Van Iersel and colleagues independently observed cord formation within an existing network as the colony extended. Applying the tissue observation to that part of the colony is an inference. Neither abstract locates the first hyphal contact relative to the growing front. The graph leaves the cause of contact and the molecular basis of adhesion open.",
+        "physical_driver": "early_cord_matrix_cohesion",
+        "nodes": [
+          {
+            "node_id": "early_cord_matrix_cohesion",
+            "label": "Binding of neighboring hyphae by extracellular matrix",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The first semifluid matrix between adjacent hyphae holds the filaments together as a group."
+          },
+          {
+            "node_id": "fungal_mycelial_cord_formation_trait",
+            "label": "fungal mycelial cord formation",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000669",
+            "description": "Hyphae aggregate into linear cords behind the advancing margin of diffuse mycelium. The observation explained here is the formation of small cord tissue."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "early_cord_matrix_cohesion",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "fungal_mycelial_cord_formation_trait",
+            "description": "By holding adjacent hyphae together, the early matrix turns a loose group of filaments into a small cord.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1017/s0953756297005893",
+                "snippet": "The hyphae of the cord are held together through a semi-fluid medium, the extracellular matrix",
+                "notes": "Umar and van Griensven, publisher abstract, description of the hyphae in a cord. The authors identify the material between hyphae and explain how it binds them together."
+              },
+              {
+                "reference": "DOI:10.1017/s0953756297005893",
+                "snippet": "This primary matrix production leads to the formation of minute cord tissues in which oxalate crystals are no longer present.",
+                "notes": "The authors explicitly link the first matrix to the formation of small cords. They describe continued matrix production by differentiated cells separately. The absence of crystals helps distinguish the tissues and does not establish a cause."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
