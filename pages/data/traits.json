@@ -274281,7 +274281,7 @@
       {
         "reference": "DOI:10.1248/cpb.38.246",
         "snippet": "Leu-Gly-\u03b2NA 30.8",
-        "notes": "Original Watanabe et al. Table III on p247, visually checked: the partially purified Saccharomyces cerevisiae IFO1466 preparation hydrolyzed this reporter at 30.8% relative to Arg-Arg-\u03b2NA at 100%. The described assay used 1 mM substrate, 20 mM Tris-HCl pH 8.0, 0.2 mL reaction volume and 60 minutes at 37 C, detecting liberated beta-naphthylamine by the cited Goldbarg-Rutenburg method. The 91-fold purification and 18.7% yield were measured using Arg-Arg reporter; single-protein homogeneity was not established. No Leu-Gly replicate count, error bars or kinetic constants are supplied. TLC coproduct and inhibitor/metal experiments used Arg-Arg reporter. A gene, sequence and connection to modern Q08225 are unresolved."
+        "notes": "Watanabe and colleagues, pp. 246\u2013247, Table III. In the partially purified Saccharomyces cerevisiae IFO 1466 preparation, relative activity was 30.8% for Leu-Gly-\u03b2NA and 0% for Gly-Gly-\u03b2NA, with Arg-Arg-\u03b2NA set to 100%. Changing the first residue changes the reported activity even though both reporters end in Gly-\u03b2NA. These percentages compare activities. They do not measure the fraction of substrate consumed. The assay recipe on p. 246 explicitly describes Arg-Arg-\u03b2NA. The 91-fold purification, 18.7% yield, inhibitor comparisons and chromatographic check for the released dipeptide also concern Arg-Arg. Table III gives no separate Leu-Gly recipe, replicate count, uncertainty or kinetic constants. The study leaves the protein sequence and the Leu-Gly coproduct unresolved."
       },
       {
         "reference": "DOI:10.1177/00220345860650111101",
@@ -274320,7 +274320,15 @@
         "status": "OPEN",
         "rationale": "An exact organism-level ontology match remains unresolved. Broad peptide hydrolysis does not establish activity on this dipeptidyl arylamide; hydrolysis of free leucyl-glycine is a distinct reaction.",
         "posed_by": "codex",
-        "posed_date": "2026-09-14"
+        "posed_date": "2026-09-14",
+        "evidence": [
+          {
+            "reference": "https://www.ebi.ac.uk/chebi/CHEBI:90741",
+            "snippet": "L-leucylglycine 2-naphthylamide",
+            "supports": "PARTIAL",
+            "explanation": "CHEBI:90741 identifies a compound with a free leucine amino group and a reporter attached to the glycine carboxyl. It distinguishes this substrate from free Leu-Gly and from longer peptides that end in the same two residues. The compound cannot serve as an exact match for a microbial phenotype."
+          }
+        ]
       },
       {
         "discussion_id": "leucyl-glycine-arylamidase-activity-causal-graph-source-gap",
@@ -274338,13 +274346,25 @@
             "reference": "DOI:10.1248/cpb.38.246",
             "supports": "PARTIAL",
             "snippet": "Leu-Gly-\u03b2NA 30.8",
-            "explanation": "Original Table III directly supports hydrolytic activity of the partially purified preparation, but the paper leaves molecular identity unresolved and confirms coproducts only for Arg-Arg reporter."
+            "explanation": "Table I tracks Arg-Arg and single-residue Arg reporter activities during purification. The product check on p. 247 identifies intact Arg-Arg. Table III gives a relative activity for Leu-Gly but no corresponding product analysis. The measurements leave direct release of Leu-Gly and successive cleavages unresolved."
           },
           {
             "reference": "DOI:10.1177/00220345860650111101",
             "supports": "PARTIAL",
             "snippet": "L-Leucyl-glycine-p-naphthylamide Leu-Gly",
             "explanation": "The explicitly derived primary-text representation describes a concrete reporter assay with whole bacterial suspensions, without assigning an enzyme sequence or excluding sequential cleavage."
+          },
+          {
+            "reference": "https://www.brenda-enzymes.org/enzyme.php?OrganismID=984&UniProtAcc=Q08225&ecno=3.4.14.4",
+            "snippet": "Leu-Gly-2-naphthylamide + H2O",
+            "supports": "PARTIAL",
+            "explanation": "The BRENDA page title includes Q08225. The Leu-Gly reaction row has a dash in the UniProt column and cites Watanabe as reference 586911. Its product list adds no independent measurement of released Leu-Gly. The six rows that name Q08225 concern other substrates."
+          },
+          {
+            "reference": "DOI:10.5562/cca2107",
+            "snippet": "Arg-Arg-2NA hydrolysis",
+            "supports": "PARTIAL",
+            "explanation": "The YOL057W study identifies BY4741 as the source of the yeast gene. The kinetic comparison uses Arg-Arg. It cannot identify the catalyst behind the Leu-Gly result in IFO 1466."
           }
         ]
       }
@@ -274376,6 +274396,13 @@
         "curator": "codex",
         "action": "CLARIFY_LEUGLY_ARYLAMIDASE_EVIDENCE_GAP",
         "changes": "Add directly observed Leu-Gly naphthylamide turnover to the diagnostic evidence while retaining the unresolved causal-graph gap. Original Watanabe Table III reports 30.8% relative activity versus Arg-Arg reporter in a partially purified S. cerevisiae IFO1466 preparation, with the stated 1 mM, 20 mM Tris-HCl pH 8.0, 37 C, sixty-minute assay. Preserve the lack of sequence identity, single-protein homogeneity, Leu-Gly kinetics and direct coproduct confirmation. Modern Q08225 and BY4741 Arg-Arg experiments do not establish a sequence bridge. Suido uploaded primary text supplies a distinct whole-cell Leu-Gly assay; distinguish substrate stock from final concentration and retain original-PDF and interleaved-table limitations. Native Amygdalobacter Table 3, Hall original p3428 and Olleya original Methods and species description support their separate diagnostic positives. Do not transfer whole-cell phenotype to DPP7 or a modern yeast reference, infer intact dipeptide release or add an unsupported graph. Narrow the ontology gap without an exhaustive absence claim. Nine selected objects comprise eight native originals and one explicit derived extraction; two are verified shared and seven remain pending. Seven short evidence occurrences include two manually verified original scanned-table occurrences and five text-verified occurrences. Preserve definition/source, identifier, hierarchy, synonyms, prior history and PROPOSED status. No paid research or independent sign-off.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T13:30:44Z",
+        "curator": "codex",
+        "action": "TRACE_LEUCYL_GLYCINE_REPORTER_SPECIFICITY",
+        "changes": "Compare Leu-Gly with Gly-Gly in the original table. Restrict the assay description and product identification to Arg-Arg. Check the protein annotation on the individual BRENDA reaction row. Keep the Leu-Gly cleavage route and responsible protein unresolved.",
         "llm_assisted": true
       }
     ]

@@ -18303,8 +18303,10 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "An exact organism-level ontology match remains unresolved. Broad peptide hydrolysis does not establish activity on this dipeptidyl arylamide; hydrolysis of free leucyl-glycine is a distinct reaction.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "https://www.ebi.ac.uk/chebi/CHEBI:90741"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/leucyl_glycine_arylamidase_activity.html#leucyl-glycine-arylamidase-activity-xref-gap"
  },
@@ -18322,10 +18324,12 @@ window.searchData = [
   ],
   "rationale": "Direct reporter turnover is available beyond diagnostic lists: Watanabe et al. report activity in a partially purified IFO1466 yeast preparation, and Suido et al. describe a whole-cell Leu-Gly naphthylamide assay. The yeast preparation lacks sequence identity; Q08225 is a modern S288c reference without a verified bridge to that experiment, while the inspected sequence-defined BY4741 study tests Arg-Arg reporter. Arg-Arg coproduct analysis cannot establish intact Leu-Gly release or exclude every sequential-cleavage route. Exact commercial-kit chemistry and the catalytic proteins in the diagnostic isolates remain unresolved. This is a bounded evidence gap, not proof that no mechanism can be established.",
   "num_experiments": 0,
-  "num_evidence": 2,
+  "num_evidence": 4,
   "evidence_refs": [
    "DOI:10.1248/cpb.38.246",
-   "DOI:10.1177/00220345860650111101"
+   "DOI:10.1177/00220345860650111101",
+   "https://www.brenda-enzymes.org/enzyme.php?OrganismID=984&UniProtAcc=Q08225&ecno=3.4.14.4",
+   "DOI:10.5562/cca2107"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/leucyl_glycine_arylamidase_activity.html#leucyl-glycine-arylamidase-activity-causal-graph-source-gap"
