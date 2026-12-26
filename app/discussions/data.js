@@ -20518,6 +20518,27 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/rapid_axopodial_contraction.html#axopodial-contraction-assay-comparability"
  },
  {
+  "discussion_id": "axopodial-contraction-actinophrys-force",
+  "prompt": "Do the tubules in Actinophrys sol supply the force that shortens the whole axopodium?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "rapid axopodial contraction",
+  "source_id": "traitmech:000682",
+  "source_file": "rapid_axopodial_contraction.yaml",
+  "attaches_to": [],
+  "rationale": "Kinoshita et al. observed changes in the tubules during feeding. The return of their elongated shape after cold exposure shows that the change in appearance can reverse. The two observations concern different responses.\n\nArikawa et al. saw repeated contraction and relaxation in material isolated from Actinophrys sol. The preparation contained many proteins. Even an unrelated protein added to the extract came down with the precipitate. Its composition alone cannot identify a force generator.\n\nThe force estimates from needle bending concern Echinosphaerium. The abstract gives only the genus. Those measurements cannot tell us how much force the tubules exert in a feeding Actinophrys cell or whether they drive the shortening of its axopodium.",
+  "num_experiments": 0,
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1111/j.1550-7408.2001.tb00187.x",
+   "DOI:10.1002/cm.20106",
+   "DOI:10.1002/cm.20106"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/rapid_axopodial_contraction.html#axopodial-contraction-actinophrys-force"
+ },
+ {
   "discussion_id": "replicative-aging-operational-scope",
   "prompt": "Assess remaining upstream terminology for the explicitly decline-qualified phenotype.",
   "kind": "CURATION_TODO",
@@ -21451,8 +21472,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1065,
- "total_knowledge_gaps": 714,
+ "total_discussions": 1066,
+ "total_knowledge_gaps": 715,
  "total_source_entries": 704,
  "kinds": [
   "CONTROVERSY",
