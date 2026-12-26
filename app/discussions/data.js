@@ -11899,7 +11899,7 @@ window.searchData = [
  },
  {
   "discussion_id": "false-branching-mechanism",
-  "prompt": "Resolve mechanisms separately for each developmental mode.",
+  "prompt": "What makes a trichome or its sheath break at a particular site?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -11907,7 +11907,7 @@ window.searchData = [
   "source_id": "traitmech:000675",
   "source_file": "false_branching.yaml",
   "attaches_to": [],
-  "rationale": "The inspected microscopy supports a phenotype and cellular developmental routes, not an accession-resolved protein mechanism. Taxonomic sequence markers do not establish causality. Do not require necridia, heterocytes, a fixed branch count, one division plane, a universal trigger or a fitness benefit. No causal graph is proposed pending direct mechanistic evidence and verified protein examples; a mechanism is not claimed biologically absent.",
+  "rationale": "In Scytonema foetidum the authors describe breaks at lateral loops and separation near necridia. The geometry explains how a false branch can arise. The sequence markers used to identify the species do not identify the cause of breakage. Neither a necridium nor a heterocyte is obligatory. Bundle partitioning remains a separate route. The images do not establish a universal number of branches, division plane, trigger or fitness effect.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

@@ -16,7 +16,7 @@ METPO source class and (optionally) to literature evidence.
 
 | Category | REVIEWED | PROPOSED | DEPRECATED | causal_graphs | Total |
 |---|---:|---:|---:|---:|---:|
-| MORPHOLOGY | 88 | 37 | 0 | 117 | 129 |
+| MORPHOLOGY | 88 | 37 | 0 | 118 | 129 |
 | PHYSIOLOGY | 45 | 159 | 0 | 174 | 205 |
 | ENVIRONMENT | 121 | 0 | 0 | 122 | 122 |
 | ECOLOGY | 26 | 14 | 0 | 33 | 40 |
@@ -26,7 +26,7 @@ METPO source class and (optionally) to literature evidence.
 | OBSERVATION | 0 | 0 | 20 | 0 | 20 |
 | QUANTITATIVE_PROPERTY | 0 | 0 | 7 | 0 | 7 |
 | OTHER | 0 | 1 | 0 | 28 | 32 |
-| **TOTAL** | **427** | **616** | **50** | **941** | **1130** |
+| **TOTAL** | **427** | **616** | **50** | **942** | **1130** |
 
 Of the 477 records with a terminal curation status, 427 are `REVIEWED` and 50
 are `DEPRECATED`. The 616 `PROPOSED` records comprise 14 ecology records,
@@ -34,7 +34,7 @@ are `DEPRECATED`. The 616 `PROPOSED` records comprise 14 ecology records,
 368 genomics records, and 1 other record, and 37 records are still `SEEDED`
 (one environment, four morphology, one physiology, and 31 other).
 
-Across the corpus, 941 records contain at least one causal graph. This count
+Across the corpus, 942 records contain at least one causal graph. This count
 includes descriptive graphs. The 50 deprecated records (23 metabolism,
 20 observation and 7 quantitative_property) represent generic relations
 or measurements in the upstream METPO seed. They are retained for
