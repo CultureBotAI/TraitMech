@@ -16602,14 +16602,15 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The English reading table in the June 2009 API ZYM insert and the later diagnostic table both name L-cystyl-2-naphthylamide. Neither table identifies the structure as the monoamide (CHEBI:90427) or the diamide (CHEBI:90428). The diagnostic result alone cannot establish how many bonds were cleaved or assign EC 3.4.11.3.\n\nThe nitroanilide studies concern a different reporter. Arima and colleagues measured wild-type SSAP from Streptomyces septatus TH-2. The unreviewed Q75V72 entry (entry 46, sequence 1) has no proteome or experimental PDB cross-reference. Tisljar and Wolf distinguished the yeast preparation yscXVI from yscII. The APE1 paper describes yscI. Neither identifies a sequence for yscXVI.\n\nSong and colleagues list Cys-pNA among the exceptions to hydrolysis by An-APa. The abbreviation leaves the oxidation state unclear. The paper supplies no positive link between this enzyme and cystinyl reporter turnover. A sequence assignment for one purified enzyme would still require separate evidence before it could explain the diagnostic result in another organism.",
+  "rationale": "The English reading table in the June 2009 API ZYM insert and the later diagnostic table both name L-cystyl-2-naphthylamide. Neither table identifies the structure as the monoamide (CHEBI:90427) or the diamide (CHEBI:90428). The diagnostic result alone cannot establish how many bonds were cleaved or assign EC 3.4.11.3.\n\nThe nitroanilide studies concern a different reporter. Arima and colleagues measured wild-type SSAP from Streptomyces septatus TH-2. The unreviewed Q75V72 entry (entry 46, sequence 1) has no proteome or experimental PDB cross-reference.\n\nIn yeast, the purified yscXVI preparation lost activity after metal chelation and regained it when the investigators supplied metal ions. These observations support a requirement for metal but leave the native ion and protein sequence open. Activity persisted in YHH26, the strain lacking yscII. The authors therefore excluded yscII.\n\nThe similar names can hide a second distinction. Tisljar and Wolf tentatively equated yscI with LAP IV and yscII with LAP I. The UniProtKB entry P14904 lists APE1, LAP4 and YSC1 for strain S288C. Its cited gene paper names yscI. The YHH26 comparison did not test yscI. A direct link between the purified yscXVI and a sequence is still missing.\n\nSong and colleagues list Cys-pNA among the exceptions to hydrolysis by An-APa. The abbreviation leaves the oxidation state unclear. The paper supplies no positive link between this enzyme and cystinyl reporter turnover. A sequence assignment for one purified enzyme would still require separate evidence before it could explain the diagnostic result in another organism.",
   "num_experiments": 0,
-  "num_evidence": 4,
+  "num_evidence": 5,
   "evidence_refs": [
    "DOI:10.1128/AEM.01460-06",
    "DOI:10.3389/fmicb.2023.1285950",
    "DOI:10.1016/0014-5793(93)81566-i",
-   "DOI:10.1007/s10068-020-00813-8"
+   "DOI:10.1007/s10068-020-00813-8",
+   "DOI:10.1016/0014-5793(93)81566-i"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/cystine_arylamidase_activity.html#cystine-arylamidase-activity-causal-graph-source-gap"

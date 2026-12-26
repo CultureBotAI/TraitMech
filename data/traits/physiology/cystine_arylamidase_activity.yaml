@@ -37,9 +37,11 @@ evidence:
     is identical.
 - reference: DOI:10.1016/0014-5793(93)81566-i
   snippet: Aminopeptidase yscXVI was purified from the yeast Saccharomyces cerevisiae.
-  notes: Tisljar and Wolf identify the yeast as Saccharomyces cerevisiae. Table IV
-    on page 194 documents hydrolysis of cystinyl-4-nitroanilide by the purified enzyme.
-    The paper uses yscXVI as a biochemical name and leaves the gene assignment open.
+  notes: Tisljar and Wolf (1993) purified yscXVI from Saccharomyces cerevisiae FABYSD-17C
+    (page 191, section 2.1). They measured release of 4-nitroaniline (page 192, section
+    2.2). In Table IV on page 194, the rate for cystinyl-4-nitroanilide sets the reference
+    value of 100. The lysine and leucine reporters gave higher rates. The study leaves
+    the gene assignment open.
 - reference: https://labware.saccosystem.com/download-pdf/10729/l020673.pdf
   snippet: Cystine arylamidase L-cystyl-2-naphthylamide
   notes: The bioMérieux API ZYM instructions, revision 07883E (June 2009), English
@@ -58,9 +60,10 @@ canonical_examples:
 - taxon_id: NCBITaxon:4932
   taxon_label: Saccharomyces cerevisiae
   reference: DOI:10.1016/0014-5793(93)81566-i
-  note: The yeast aminopeptidase yscXVI hydrolyzed cystinyl-4-nitroanilide. The authors
-    measured this activity on a purified preparation. They did not test the diagnostic
-    naphthylamide in that comparison.
+  note: The authors purified aminopeptidase yscXVI from strain FABYSD-17C. The preparation
+    hydrolyzed cystinyl-4-nitroanilide. YHH26 was a separate strain used to test whether
+    the activity persisted without yscII. The authors did not test the diagnostic
+    naphthylamide in this comparison.
 discussions:
 - discussion_id: cystine-arylamidase-activity-xref-gap
   prompt: Resolve an exact external ontology class for cystine arylamidase activity
@@ -88,9 +91,21 @@ discussions:
 
     The nitroanilide studies concern a different reporter. Arima and colleagues measured
     wild-type SSAP from Streptomyces septatus TH-2. The unreviewed Q75V72 entry (entry
-    46, sequence 1) has no proteome or experimental PDB cross-reference. Tisljar and
-    Wolf distinguished the yeast preparation yscXVI from yscII. The APE1 paper describes
-    yscI. Neither identifies a sequence for yscXVI.
+    46, sequence 1) has no proteome or experimental PDB cross-reference.
+
+
+    In yeast, the purified yscXVI preparation lost activity after metal chelation
+    and regained it when the investigators supplied metal ions. These observations
+    support a requirement for metal but leave the native ion and protein sequence
+    open. Activity persisted in YHH26, the strain lacking yscII. The authors therefore
+    excluded yscII.
+
+
+    The similar names can hide a second distinction. Tisljar and Wolf tentatively
+    equated yscI with LAP IV and yscII with LAP I. The UniProtKB entry P14904 lists
+    APE1, LAP4 and YSC1 for strain S288C. Its cited gene paper names yscI. The YHH26
+    comparison did not test yscI. A direct link between the purified yscXVI and a
+    sequence is still missing.
 
 
     Song and colleagues list Cys-pNA among the exceptions to hydrolysis by An-APa.
@@ -129,6 +144,14 @@ discussions:
       The authors do not identify the abbreviated substrate as the oxidized cystinyl
       reporter here. This result cannot establish activity on that reporter or on
       the diagnostic naphthylamide.
+  - reference: DOI:10.1016/0014-5793(93)81566-i
+    supports: PARTIAL
+    snippet: abolished by chelating agents and restored
+    explanation: Table III sets untreated activity at 100 and reports 4 after EDTA.
+      The abstract describes a loss of activity. The table retains a small residual
+      signal. Separate additions of manganese, zinc or cobalt restored activity to
+      different degrees. These comparisons support metal dependence without identifying
+      the native metal or the gene.
 curation_history:
 - timestamp: '2026-09-11T19:19:57Z'
   curator: codex
@@ -177,4 +200,11 @@ curation_history:
   changes: Cite the manufacturer reading table for the naphthylamide name. Record
     the Cys-pNA exception in Song et al. separately from the positive cystinyl assays.
     Keep the exact chemical form and protein assignment open. Preserve both examples.
+  llm_assisted: true
+- timestamp: '2026-12-26T21:39:19Z'
+  curator: codex
+  action: CURATE_YEAST_AMINOPEPTIDASE_EVIDENCE
+  changes: Trace cystinyl reporter cleavage to the FABYSD-17C preparation and separate
+    it from the YHH26 control. Compare the residual activity in Table III with the
+    abstract. Distinguish yscI, yscII and yscXVI and retain the open protein assignment.
   llm_assisted: true
