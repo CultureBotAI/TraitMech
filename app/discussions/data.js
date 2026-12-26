@@ -12441,8 +12441,10 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "Use phenotype METPO:1000059. The definition adopts the developmental cord sense in the cited terminology source; it does not claim every historical cord, strand or rhizomorph label has this meaning. The broad root-like formation record traitmech:000662 retains its Koch (2017) unmelanized culture usage and Oliveira (2024) narrower organized-tip usage. Its scope discussion is linked, not declared solved. No exact synonyms, xrefs, parent-child or disjointness axioms between these records are asserted. Mycelial growth 000074 is bacterial; hyphal anastomosis 000605 requires cytoplasmic continuity; filament shaped 1000674 describes a cell, while filamentous colony 1007066 and rhizoid colony 1007068 describe colony outlines. Those are not this multihyphal developmental architecture. No universal pigment, rind, vessel-hypha, diameter or habitat condition is imposed.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1007/s10267-008-0450-4"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_mycelial_cord_formation.html#fungal-mycelial-cord-scope-and-hierarchy"
  },
@@ -12458,8 +12460,12 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "A formation-regulatory protein graph is deferred pending primary perturbation evidence and authority-verified protein anchors, not because mechanisms are absent. Visible cords alone do not prove transport efficiency, resource sensing or a universal foraging response. The 1986 authors describe variable curvature and did not discriminate soluble, volatile and other microenvironmental causes. Numerical network edges are not molecular causal edges. Total hyphal image coverage is not a cord-specific formation count or fraction.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.5943/mycosphere/9/5/3",
+   "DOI:10.1016/j.funbio.2026.101799",
+   "DOI:10.1099/00221287-144-8-2345"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_mycelial_cord_formation.html#fungal-mycelial-cord-mechanism-and-readout"
  },
