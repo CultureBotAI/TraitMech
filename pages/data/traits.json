@@ -210405,6 +210405,74 @@
             "predicate_id": "rdfs:subClassOf"
           }
         ]
+      },
+      {
+        "graph_id": "gram_stain_marker_escape",
+        "title": "How openings in the cell envelope let the Gram stain marker escape",
+        "description": "In some Escherichia coli cells, the researchers saw a crystal violet complex and cell debris leaking through small openings in the cell envelope. This gives one route by which cells lost the primary stain.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "Beveridge and Davies used a platinum salt in place of iodine to follow the complex by electron microscopy. They saw openings only occasionally. The images cannot establish how much of the marker left by this route or whether detachment of the outer membrane caused the openings. The comparison concerns the labeled complex. It leaves the location of free crystal violet open.",
+        "physical_driver": "gram_marker_envelope_openings",
+        "nodes": [
+          {
+            "node_id": "gram_marker_envelope_openings",
+            "label": "openings in the cell wall and plasma membrane",
+            "node_type": "STATE",
+            "description": "Small gaps in the peptidoglycan wall and plasma membrane provide a passage for the marker to leave the cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation concerns a gap in two layers of the envelope. A term for either layer alone would omit the opening."
+          },
+          {
+            "node_id": "gram_marker_leakage",
+            "label": "leakage of the crystal violet\u2013platinum complex",
+            "node_type": "STATE",
+            "description": "The marker escapes through the openings along with some cell debris.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This describes the movement of a specific dye complex through a damaged envelope. It does not imply transport through a protein channel."
+          },
+          {
+            "node_id": "gram_marker_reaction",
+            "label": "gram stain",
+            "node_type": "TRAIT",
+            "grounding": "METPO:1000697",
+            "description": "The outcome here is how much primary stain the cell retains in the modified Gram stain."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "gram_marker_envelope_openings",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "gram_marker_leakage",
+            "description": "The openings allowed the complex to leak out of the affected Escherichia coli cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "Occasionally, small holes within the murein and plasma membrane could be distinguished through which leaked CV-TPt and some cellular debris.",
+                "notes": "Beveridge and Davies describe material passing through gaps in the wall and plasma membrane. Murein is peptidoglycan. The authors report the escape of the marker separately from the detachment of the outer membrane."
+              }
+            ]
+          },
+          {
+            "subject": "gram_marker_leakage",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "gram_marker_reaction",
+            "description": "Leakage reduced the amount of primary stain that remained in these cells. Loss of the surface deposit alone would leave the fate of the rest of the stain unresolved.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "the ethanol decolorization step removed both surface-bound and cellular CV-TPt",
+                "notes": "Escherichia coli lost both deposits. The authors saw a route for loss of the cell-associated marker in some cells. They did not measure the fraction that escaped through those openings."
+              },
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "the internal complex was retained by the cell wall and remained within the cell",
+                "notes": "Bacillus subtilis lost the surface deposit too, yet retained the other deposit. The authors call it internal. Its position does not tell us whether free dye crossed the plasma membrane."
+              }
+            ]
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -210483,6 +210551,13 @@
         "curator": "codex",
         "action": "REVIEW_GRAM_REACTION_EVIDENCE",
         "changes": "Separate the conventional dye precipitate from the platinum marker. Trace the two visible colors and the mixed reaction to their classes. Use direct observations of the two species and explain why stain color alone cannot establish wall structure.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T23:00:11Z",
+        "curator": "codex",
+        "action": "TRACE_GRAM_STAIN_MARKER_ESCAPE",
+        "changes": "Add a physical mechanism for loss of the platinum marker in some Escherichia coli cells. Contrast the retained deposit in Bacillus subtilis. Keep the conventional color classification separate and leave the cause and frequency of the openings unresolved.",
         "llm_assisted": true
       }
     ]
