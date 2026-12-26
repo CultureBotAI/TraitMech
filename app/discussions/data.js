@@ -15628,6 +15628,27 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/behavioral_habituation.html#habituation-historical-identity"
  },
  {
+  "discussion_id": "habituation-slime-mould-responses",
+  "prompt": "Which part of the slime mould response changes with experience?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "behavioral habituation",
+  "source_id": "traitmech:000714",
+  "source_file": "behavioral_habituation.yaml",
+  "attaches_to": [],
+  "rationale": "The bridge study separates the delay before first contact from the time spent crossing. The plasmodia still avoided an unfamiliar repellent, so a general loss of movement cannot explain the pattern. Recovery depended on the repellent and on which response the authors measured.\n\nA separate study of salt measured when exploration began and how quickly it spread. Salt exposure affected the later expansion. The data leave open whether internal sodium accounts for the change. The study used a different culture source and a different stimulus. Its results cannot explain the quinine and caffeine responses by themselves.",
+  "num_experiments": 0,
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1098/rspb.2016.0446",
+   "DOI:10.1098/rspb.2016.0446",
+   "DOI:10.1098/rstb.2018.0368"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/behavioral_habituation.html#habituation-slime-mould-responses"
+ },
+ {
   "discussion_id": "beta-galactosidase-activity-xref-gap",
   "prompt": "Resolve an exact external ontology class for beta-galactosidase activity before adding a TraitRecord xref.",
   "kind": "CURATION_TODO",
@@ -21402,8 +21423,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1063,
- "total_knowledge_gaps": 712,
+ "total_discussions": 1064,
+ "total_knowledge_gaps": 713,
  "total_source_entries": 704,
  "kinds": [
   "CONTROVERSY",
