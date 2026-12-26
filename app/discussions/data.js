@@ -20686,7 +20686,7 @@ window.searchData = [
  },
  {
   "discussion_id": "siliceous-scale-production-exemplars-and-mechanism",
-  "prompt": "Verify assay-strain identity and production-specific molecular evidence.",
+  "prompt": "Which molecular components control mineral deposition inside a developing scale?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -20694,7 +20694,7 @@ window.searchData = [
   "source_id": "traitmech:000688",
   "source_file": "siliceous_scale_production.yaml",
   "attaches_to": [],
-  "rationale": "No canonical examples are assigned until primary assay Methods, strain provenance and current taxonomy are jointly reconciled. NIES-4060 is currently catalogued as Paulinella micropora (MYN1) at https://mcc.next.nbrp.jp/strainList.do?strainNumber=NIES-4060; its reference list links the 2016 historical chromatophora paper, but this collection association is not an independent production experiment or authority to rename every historical observation. The two primary abstracts support a reusable phenotype through different methods, not one conserved molecular pathway. Ultrastructure and cytoskeletal association alone cannot establish causal protein requirements. Separate deposition, vesicle transport, extrusion and assembly before adding causal edges. A protein mechanism needs functional evidence and taxon-paired accessions; sequence features alone cannot supply that support. Mechanism is deferred, not claimed absent.",
+  "rationale": "Prymnesium neolepis TMR5 forms scales inside the cell before secretion. The SIT1 and LPCL1 sequence records come from PZ241. An assigned sequence or a protein recovered from mature scales does not establish a requirement for scale formation. The effects of cytoskeletal disruption on cell division, deposition and release need separate interpretation. The NIES collection and a later study link MYN1 to Paulinella micropora NIES-4060. The 2016 article uses the historical name P. chromatophora. Its full Methods and figures remain unchecked. Keep the other isolates and their mechanisms separate.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
