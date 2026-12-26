@@ -16209,9 +16209,10 @@ window.searchData = [
   "source_id": "traitmech:000729",
   "source_file": "cellular_contraction.yaml",
   "attaches_to": [
-   "causal_graphs#cellcon_stentor_protein_contributions"
+   "causal_graphs#cellcon_stentor_protein_contributions",
+   "causal_graphs#cellcon_vorticella_projection_geometry"
   ],
-  "rationale": "The Stentor example links Sfi1 and centrin 3 to active body shortening. The WM001 reference sequences do not establish the complete sequences in Carolina stock 131598. The author manuscript provides the experimental comparisons. Figures 1 and 3 show localization and antibody bands. The original contraction panels in Figure 6 and supplementary controls still need inspection. The Figure 6J control conflicts with the direction stated in its caption. Sfi1 cross-depletion and antibody specificity complicate attribution. How these proteins generate force, whether centrin redistribution mediates the phenotype and how the cell recovers remain open. Heliozoan projections and vorticellid stalks require separate mechanistic evidence. Some historical reports give only abstract-level support for the present assessment.",
+  "rationale": "The Stentor example links Sfi1 and centrin 3 to active body shortening. The WM001 reference sequences do not establish the complete sequences in Carolina stock 131598. The author manuscript provides the experimental comparisons. Figures 1 and 3 show localization and antibody bands. The original contraction panels in Figure 6 and supplementary controls still need inspection. The Figure 6J control conflicts with the direction stated in its caption. Sfi1 cross-depletion and antibody specificity complicate attribution. How these proteins generate force, whether centrin redistribution mediates the phenotype and how the cell recovers remain open. The separate Vorticella graph explains how coiling reduces stalk extension. Force generation in the stalk and rapid shortening of heliozoan projections remain open. Some historical reports give only abstract-level support for the present assessment.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

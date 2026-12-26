@@ -251664,11 +251664,12 @@
         "prompt": "Resolve additional contraction systems, native force generation and exact assay-stock sequences.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The Stentor example links Sfi1 and centrin 3 to active body shortening. The WM001 reference sequences do not establish the complete sequences in Carolina stock 131598. The author manuscript provides the experimental comparisons. Figures 1 and 3 show localization and antibody bands. The original contraction panels in Figure 6 and supplementary controls still need inspection. The Figure 6J control conflicts with the direction stated in its caption. Sfi1 cross-depletion and antibody specificity complicate attribution. How these proteins generate force, whether centrin redistribution mediates the phenotype and how the cell recovers remain open. Heliozoan projections and vorticellid stalks require separate mechanistic evidence. Some historical reports give only abstract-level support for the present assessment.",
+        "rationale": "The Stentor example links Sfi1 and centrin 3 to active body shortening. The WM001 reference sequences do not establish the complete sequences in Carolina stock 131598. The author manuscript provides the experimental comparisons. Figures 1 and 3 show localization and antibody bands. The original contraction panels in Figure 6 and supplementary controls still need inspection. The Figure 6J control conflicts with the direction stated in its caption. Sfi1 cross-depletion and antibody specificity complicate attribution. How these proteins generate force, whether centrin redistribution mediates the phenotype and how the cell recovers remain open. The separate Vorticella graph explains how coiling reduces stalk extension. Force generation in the stalk and rapid shortening of heliozoan projections remain open. Some historical reports give only abstract-level support for the present assessment.",
         "posed_by": "codex",
         "posed_date": "2026-10-14",
         "attaches_to": [
-          "causal_graphs#cellcon_stentor_protein_contributions"
+          "causal_graphs#cellcon_stentor_protein_contributions",
+          "causal_graphs#cellcon_vorticella_projection_geometry"
         ]
       }
     ],
@@ -251699,6 +251700,13 @@
         "curator": "codex",
         "action": "ADD_REPRESENTATIVE_STENTOR_CONTRACTION_CONTRIBUTIONS",
         "changes": "Add one four-node, three-edge representative Stentor branch to the broad active body-or-projection shortening phenotype. Keep Sfi1 and centrin3 RNAi contributions distinct from direct force generation, sufficiency and untested cortical-redistribution mediation. Reuse exact qualified WM001 protein references and a Carolina-stock laboratory phenotype without authenticating its complete sequence. Separate mechanical response time from electrical response frequency. Reuse the original images of Figures 1 and 3 for context. Use the Results and Figure 6I caption for centrin 3 and exclude the inconsistent Figure 6J comparison. Figure 6 images and supplementary controls remain unverified. Reverify all three original root excerpts, including original heliozoan PDF figures and native abstract boundaries, without transferring Stentor proteins to axopodial or stalk systems. Retain thirteen selected native objects, two newly acquired and eleven reused, eight exact excerpts and actual library states. Definition, hierarchy, PROPOSED status, earlier histories and first two discussions remain unchanged. Broader mechanism coverage remains open.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T09:49:49Z",
+        "curator": "codex",
+        "action": "CURATE_PHYSICAL_MECHANISM",
+        "changes": "Add a physical mechanism for the projection branch of cellular contraction. Separate projected stalk length in Vorticella convallaria from the length traced between turns in a genus-level study. Retain the Stentor body response and its protein evidence unchanged. Keep the origin of force and the mechanism of axopodial shortening open.",
         "llm_assisted": true
       }
     ],
@@ -251834,6 +251842,60 @@
             ]
           }
         ]
+      },
+      {
+        "graph_id": "cellcon_vorticella_projection_geometry",
+        "title": "How a coiling stalk reduces the reach of a cell projection",
+        "description": "In an attached Vorticella, the stalk bends into successive turns. The cell body moves toward the fixed base as the stalk draws in. This is the projection form of cellular contraction.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "Ryu et al. observed Vorticella convallaria retracting against flow and measured the projected length of the stalk. Kamiguri et al. tracked the turns in a separate Vorticella sp. and found that the length measured along the stalk stayed constant. The geometric explanation applies once active coiling begins. It leaves the source of force open. Movement of the cell body alone cannot establish that the body itself shortens.",
+        "physical_driver": "cellcon_anchored_stalk_turns",
+        "nodes": [
+          {
+            "node_id": "cellcon_anchored_stalk_turns",
+            "label": "Progressive coiling of an anchored stalk",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The initially straight stalk bends near the cell body. Successive turns form toward the fixed base, taking parts of the stalk out of line with its original axis."
+          },
+          {
+            "node_id": "cellcon_projection_trait",
+            "label": "cell body or cytoplasmic projection contraction",
+            "node_type": "TRAIT",
+            "description": "A microbial cell actively reduces its length or the extension of a projection. Here the distance from the stalk base to the junction with the cell body decreases.",
+            "grounding": "traitmech:000729"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "cellcon_anchored_stalk_turns",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "cellcon_projection_trait",
+            "description": "Each turn puts more of the stalk into a curve, so less of its length extends along the original axis. The ends approach one another even if the length along the stalk stays constant.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bpj.2012.07.038",
+                "snippet": "the contracted zooid was in contact with the surface.",
+                "notes": "Ryu et al., Figure 1A, page 861. The side view shows where the cell body ends up during retraction against flow. Panels B and C are geometric models. The authors describe stalk coiling on page 860."
+              },
+              {
+                "reference": "DOI:10.1016/j.bpj.2012.07.038",
+                "snippet": "Averaged projected stalk length S of three representative stalled contractions",
+                "notes": "Ryu et al., Figure 2B, page 862. In each trace the projected stalk length falls from its extended value. More resistance limits the excursion. The top view measures a projection and cannot establish the length along the coil."
+              },
+              {
+                "reference": "DOI:10.2142/biophysics.8.1",
+                "snippet": "Subsequently, the contraction spreads to the base of the stalk.",
+                "notes": "Kamiguri et al., Results and Discussion, Figures 3 and 4. The first bend forms next to the cell body. The tracked turn nearer the base starts moving later. The authors identify the organism only to genus."
+              },
+              {
+                "reference": "DOI:10.2142/biophysics.8.1",
+                "snippet": "the length of the stalk itself does not change on the contraction process",
+                "notes": "Kamiguri et al., Results and Discussion, Figures 3\u20135. The authors sum distances between successive turning points and separately track the position of the junction with the cell body. This distinction explains how coiling changes the span. It does not establish a constant contour length in every species."
+              }
+            ]
+          }
+        ]
       }
     ],
     "canonical_examples": [
@@ -251842,6 +251904,12 @@
         "taxon_label": "Stentor coeruleus",
         "reference": "DOI:10.1016/j.cub.2026.06.062",
         "note": "Yan et al. (2026) observed active body shortening in controls from Carolina Biological stock 131598 cultured at 21 \u00b0C. The study describes empty-vector or LF4 controls and distinguishes full response frequency from the extent of shortening among responders. Taxon 5963 identifies the species. The reference proteome comes from WM001. This example covers the laboratory response without assuming uniform behavior or genotype across isolates."
+      },
+      {
+        "taxon_id": "NCBITaxon:60850",
+        "taxon_label": "Vorticella convallaria",
+        "reference": "DOI:10.1016/j.bpj.2012.07.038",
+        "note": "Ryu et al. tracked the stalk of a surface-attached cell as it pulled the cell body toward the attachment site against the flow. Figures 1A and 2A\u2013B show the change in position and the projected stalk length. The authors identify the laboratory culture to species. The original isolate is unknown."
       }
     ]
   },
