@@ -16700,7 +16700,7 @@ window.searchData = [
  },
  {
   "discussion_id": "diatom-perizonium-production-exemplars-and-mechanisms",
-  "prompt": "Resolve canonical study material and formation-specific causal evidence.",
+  "prompt": "What determines where the first transverse band forms and how later bands are added?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16708,12 +16708,13 @@ window.searchData = [
   "source_id": "traitmech:000693",
   "source_file": "diatom_perizonium_production.yaml",
   "attaches_to": [],
-  "rationale": "No canonical examples are assigned: source clone origins were read, but current taxonomy and figure-to-mating-pair attribution need reconciliation, including atypical or aged cultures. Keep mineral deposition, band patterning and shape control separate. Static microscopy, PDMPO/EDS observations and sequence features alone do not establish a conserved causal protein mechanism or necessity for shape control. Protein edges require functional evidence and taxon-paired accessions. Mechanism is deferred, not claimed absent.",
+  "rationale": "Figures 4 and 5 identify the species of each illustrated Plagiogramma auxospore. The captions leave the parental clones unspecified. The authors name pairs in Figures 14D and 16E, where they show valves of the progeny. Those pair assignments cannot be transferred to the earlier band images. Table 2 distinguishes the original isolates, the same clones after years in culture and their progeny.\n\nThe silica label helps locate a band relative to the first valve. Comparing different cells leaves the interval between deposits unresolved. An explanation of band placement still needs evidence linking a physical process or identified molecular machinery to the formation of the bands in the same species. Shape control is a separate question.",
   "num_experiments": 0,
-  "num_evidence": 3,
+  "num_evidence": 4,
   "evidence_refs": [
    "DOI:10.1371/journal.pone.0272778",
    "DOI:10.1371/journal.pone.0272778",
+   "DOI:10.1371/journal.pone.0181413",
    "DOI:10.1371/journal.pone.0181413"
   ],
   "posed_by": "codex",
