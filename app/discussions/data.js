@@ -18793,12 +18793,14 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The inspected primary sources establish exact named-reporter assay conditions and positive microbial isolates, without assigning a sequence-defined catalytic protein or directly identifying reaction products. Broad acid/alkaline-phosphatase functions, mammalian reporter experiments, 2-naphthyl phosphate, p-nitrophenyl phosphate and AS-BI glucuronide hydrolysis do not establish this exact microbial mechanism. The earlier requirement for a native physiological substrate was overbroad: a supported synthetic-reporter mechanism can be curated on its own, while native substrate, localization, regulation and physiological benefit require separate evidence. This is a bounded unresolved source gap, not proof that no microbial enzyme can be identified.",
+  "rationale": "The bacterial panels show reporter activity in whole cells. In Aspergillus niger 1617 the same reporter stained several regions of a gel. The acid and alkaline stains used Naphthol AS-BI phosphate, while the solution assay used p-nitrophenyl phosphate. In Asteromonas gracilis the azo dye marked where the reaction product accumulated. Diffusion can affect that pattern. None of these observations links the named reporter to one sequence-defined enzyme or independently identifies both products. A graph of reporter hydrolysis can stand on its own once those links are supported. A native substrate, a cellular location and a physiological benefit each need separate evidence.",
   "num_experiments": 0,
-  "num_evidence": 2,
+  "num_evidence": 4,
   "evidence_refs": [
    "DOI:10.14202/vetworld.2024.143-149",
-   "DOI:10.1128/JCM.43.8.3713-3717.2005"
+   "DOI:10.1128/JCM.43.8.3713-3717.2005",
+   "DOI:10.2323/jgam.14.263",
+   "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu175207266101974&disposition=inline"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/naphthol_as_bi_phosphohydrolase_activity.html#naphthol-as-bi-phosphohydrolase-activity-causal-graph-source-gap"
