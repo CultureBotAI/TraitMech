@@ -14435,8 +14435,10 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "The class includes positive or negative directional growth, without requiring both in one organism. This is a polarity-neutral scope decision, not verification of a negative response: the avoidance lead below is unread. Aerotaxis denotes locomotion, not growth orientation. Oxygen tolerance, oxygen requirement, biomass, germination and extension rate alone are insufficient. This record uses the oxygen-gradient sense of aerotropism; air-flow-directed growth belongs to rheotropism, not this class solely because air supplies oxygen. Resolve external phenotype mappings and variant-label scopes before adding xrefs or synonyms. The local parent is chemotropism (traitmech:000597); its v474 METPO:1055100 proposal is not released. The v478 proposal therefore uses the existing METPO:1000059 phenotype parent; reconcile the narrower hierarchy when chemotropism is accepted.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/aerotropism.html#aerotropism-direction-and-stimulus-boundaries"
  },
@@ -14452,9 +14454,10 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "Current original-PDF inspection resolves the Aoki1998 access gap and adds Robinson1973 primary observations. They support oxygen-associated directed hyphal or germ-tube growth with the stated controls and limitations. The unequal-respiration/apical-vesicle explanation remains a hypothesis; neither paper establishes a selective oxygen-sensing protein, measured vesicle asymmetry or a causal protein-to-direction chain. Growth dependence, germination, initial emergence and later tip turning must remain distinct. Brand2012 review wording about Rsr1 cannot substitute for an oxygen-specific primary assay; the cited Brand2008 full-text routes failed, so its complete experimental scope remains unchecked. Carlile and Tew1988 DOI10.1016/S0007-1536(88)80071-8 and the Tayagui2023 microfluidic-conference report DOI10.1109/MEMS49605.2023.10052442 remain unread leads, not counted trait or mechanism evidence. Negative aerotropism is not newly verified. No exact organism/protein accession is assigned to K or the unaccessioned Geotrichum preparation. Identify selective directional perturbations with growth controls and taxon-paired protein evidence before adding a mechanistic graph; do not import aerotaxis, touch, electric-field or pheromone pathways. This is an unresolved evidence gap, not proof that a molecular mechanism cannot be found.",
   "num_experiments": 0,
-  "num_evidence": 2,
+  "num_evidence": 3,
   "evidence_refs": [
    "DOI:10.1007/BF02464003",
+   "DOI:10.1111/j.1469-8137.1973.tb02113.x",
    "DOI:10.1111/j.1469-8137.1973.tb02113.x"
   ],
   "posed_by": "codex",
