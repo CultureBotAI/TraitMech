@@ -214113,9 +214113,19 @@
         "notes": "Organism example: Klebsiella pneumoniae is described as non-motile."
       },
       {
-        "reference": "DOI:10.1146/annurev.micro.57.030502.090832",
-        "snippet": "flagellum",
-        "notes": "Bacterial flagellum review supports the absence or non-expression of the flagellar apparatus as the basis for non-motile phenotypes."
+        "reference": "DOI:10.1007/s10482-010-9453-1",
+        "snippet": "non-motile, non-sporulating",
+        "notes": "The species description lists two features of Yaniella soli JSM 070026. The first concerns movement."
+      },
+      {
+        "reference": "DOI:10.1016/j.resmic.2004.06.006",
+        "snippet": "Cells of anNAG3 stained Gram-positive did not form spores, and were not motile",
+        "notes": "The species description reports the lack of motility in Lactovum miscens anNAG3. The observation alone cannot identify a missing structure."
+      },
+      {
+        "reference": "DOI:10.1083/jcb.151.3.709",
+        "snippet": "those that carry no copies of wild-type IFT88 lack flagella and are nonmotile",
+        "notes": "Pazour et al., Results and Figure 5. The authors scored swimming in individual progeny of Chlamydomonas reinhardtii. The absence of movement applies to the affected cells. Wild-type cells swim."
       }
     ],
     "canonical_examples": [
@@ -214130,207 +214140,206 @@
         "taxon_label": "Streptococcus pneumoniae",
         "note": "non-motile coccus",
         "reference": "PMID:34779760"
+      },
+      {
+        "taxon_id": "NCBITaxon:587739",
+        "taxon_label": "Yaniella soli",
+        "reference": "DOI:10.1007/s10482-010-9453-1",
+        "note": "The species description identifies the forest soil isolate JSM 070026 as the type strain and describes its cells as nonmotile."
+      },
+      {
+        "taxon_id": "NCBITaxon:190387",
+        "taxon_label": "Lactovum miscens",
+        "reference": "DOI:10.1016/j.resmic.2004.06.006",
+        "note": "The authors report that cells of strain anNAG3, isolated from a forest floor solution, were nonmotile."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "non_motile_absent_motility_apparatus",
-        "title": "Non-motile absent motility apparatus",
-        "description": "DOI-backed graph linking absence or non-expression of the flagellar or pilus-based motility apparatus to the non-motile phenotype.",
+        "graph_id": "nonmotile_cells_and_passive_displacement",
+        "title": "Nonmotile cells can still move with a spreading colony",
+        "description": "As a colony grows, dividing cells can push their neighbors outward. Movement across a surface can therefore occur even when the displaced cells cannot propel themselves.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "scope_notes": "This comparison explains the difference between a change in position and movement under a cell\u2019s own power. The isolate descriptions establish nonmotility in Yaniella soli and Lactovum miscens. The reviews discuss passive sliding in other bacteria. They do not show that either soil isolate slides.",
         "nodes": [
           {
             "node_id": "non_motile_trait",
             "label": "non motile",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000703",
-            "description": "Lack of self-powered cellular movement."
+            "description": "The cell lacks the ability to move under its own power.",
+            "grounding": "METPO:1000703"
           },
           {
-            "node_id": "absent_flagellum",
-            "label": "absent or non-expressed flagellum",
-            "node_type": "ORGANELLE",
-            "description": "Genomic absence or silenced expression of the flagellar apparatus.",
-            "grounding": "GO:0009288"
-          },
-          {
-            "node_id": "absent_motility_pili",
-            "label": "absent motility pili",
-            "node_type": "ORGANELLE",
-            "description": "Lack of type IV or other motility-associated pili."
-          },
-          {
-            "node_id": "no_propulsion",
-            "label": "no propulsion",
+            "node_id": "passive_surface_spreading",
+            "label": "passive sliding on a surface",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Inability to generate self-motive force."
-          },
-          {
-            "node_id": "flagellum_biogenesis_disruption",
-            "label": "disrupted flagellum biogenesis",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Loss-of-function mutations affecting assembly of a functional flagellum."
-          },
-          {
-            "node_id": "c_di_gmp_high",
-            "label": "high intracellular cyclic di-GMP",
-            "node_type": "CHEMICAL",
-            "description": "Elevated second-messenger c-di-GMP that signals a sessile lifestyle."
-          },
-          {
-            "node_id": "flagellar_gene_repression",
-            "label": "repression of flagellar gene expression",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Downregulation of flagellar structural and regulatory genes."
-          },
-          {
-            "node_id": "flhdc_master_operon",
+            "description": "A cell shifts across a surface as its neighbors push it outward.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "FlhD4C2 flagellar master regulator complex",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Master protein regulator controlling the flagellar transcriptional hierarchy.",
-            "gene_symbols": [
-              "flhD",
-              "flhC"
-            ],
-            "operon": "flhDC"
+            "grounding_notes": "GO:0048870 describes self-propelled movement. Sliding here results from a force exerted by neighboring cells."
           },
           {
-            "node_id": "wspr_dgc",
+            "node_id": "outward_force_of_colony_growth",
+            "label": "outward force during colony growth",
+            "node_type": "QUALITY",
+            "description": "The push exerted by dividing cells on neighboring cells in a colony.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "WspR diguanylate cyclase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Diguanylate cyclase that synthesizes c-di-GMP when activated."
-          },
-          {
-            "node_id": "reduced_motility_state",
-            "label": "reduced or absent motility",
-            "node_type": "STATE",
-            "description": "Diminished flagellar motility that can manifest as a non-motile phenotype."
+            "grounding_notes": "The relevant quantity is a force on neighboring cells. A term for the process of cell division alone would omit that distinction."
           }
         ],
         "edges": [
           {
-            "subject": "absent_flagellum",
-            "predicate": "prevents",
-            "object": "no_propulsion",
-            "description": "Without a flagellum cells cannot generate flagellar propulsion.",
+            "subject": "non_motile_trait",
+            "predicate": "associated with",
+            "object": "passive_surface_spreading",
+            "description": "Nonmotile cells can be displaced along a surface.",
             "evidence": [
               {
-                "reference": "DOI:10.1146/annurev.micro.57.030502.090832",
-                "snippet": "flagellum",
-                "notes": "Supports the flagellum as the major bacterial motility organelle."
+                "reference": "DOI:10.1038/s41579-021-00626-4",
+                "snippet": "non-motile cells slide over surfaces",
+                "notes": "The review describes cells that slide as the colony grows. A change in position need not imply self-propulsion."
               }
             ],
-            "predicate_id": "RO:0002212"
+            "predicate_id": "biolink:associated_with"
           },
           {
-            "subject": "absent_motility_pili",
-            "predicate": "prevents",
-            "object": "no_propulsion",
-            "description": "Without motility pili cells cannot generate twitching or related pilus-driven movement.",
+            "subject": "outward_force_of_colony_growth",
+            "predicate": "contributes to",
+            "object": "passive_surface_spreading",
+            "description": "As the colony grows, dividing cells push adjacent cells outward.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/nrmicro2218",
-                "snippet": "type IV pili",
-                "notes": "Type-IV-pili review supports type IV pili as the cellular basis for twitching motility (and their absence as the basis for non-twitching/non-motile phenotype)."
+                "reference": "DOI:10.1111/1462-2920.13741",
+                "snippet": "powered by the pushing force of dividing cells",
+                "notes": "The sliding review identifies pressure from dividing cells as a source of displacement. Surface properties also contribute."
+              },
+              {
+                "reference": "DOI:10.1038/s41579-021-00626-4",
+                "snippet": "outward forces due to colony growth",
+                "notes": "The authors describe the direction of the force exerted by the growing colony."
               }
             ],
-            "predicate_id": "RO:0002212"
-          },
+            "predicate_id": "RO:0002326"
+          }
+        ]
+      },
+      {
+        "graph_id": "nonmotile_algal_flagellar_assembly",
+        "title": "Why cells with only flagellar stubs fail to swim",
+        "description": "In Chlamydomonas reinhardtii, IFT88 helps build the two flagella that propel a swimming cell. When assembly stops near the cell surface, short stubs remain. The affected cells lack the long beating structures that pull the cell through water.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Pazour et al. compared cells lacking functional IFT88 with swimming controls and cells in which swimming returned. The result concerns self-propulsion in liquid in the affected algal cells. It does not establish that the species is normally nonmotile or that the bacterial examples share this mechanism. A slow swimmer still moves under its own power.",
+        "nodes": [
           {
-            "subject": "no_propulsion",
-            "predicate": "manifests as",
-            "object": "non_motile_trait",
-            "description": "Lack of propulsion manifests the non-motile trait.",
-            "evidence": [
+            "node_id": "nonmotile_algal_ift88",
+            "label": "intraflagellar transport subunit IFT88",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "A subunit of the transport particles involved in building a eukaryotic flagellum.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A term for the entire transport complex would include other subunits. The example identifies IFT88 through two matching peptides, the reference locus and the sequence of a named structural component.",
+            "protein_examples": [
               {
-                "reference": "DOI:10.3389/fmicb.2025.1514643",
-                "snippet": "They are Gram-negative, non-motile rods",
-                "notes": "Supports the trait endpoint in a representative organism."
-              }
-            ],
-            "predicate_id": "METPO:2007400"
-          },
-          {
-            "subject": "flagellum_biogenesis_disruption",
-            "predicate": "prevents",
-            "object": "no_propulsion",
-            "description": "Disrupted flagellum biogenesis yields a non-functional flagellum and loss of propulsion.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1186/s12866-024-03387-1",
-                "notes": "flagellum biogenesis was affected in mutants and lack of functional flagellum confirmed in motility assays."
-              }
-            ],
-            "predicate_id": "RO:0002212"
-          },
-          {
-            "subject": "wspr_dgc",
-            "predicate": "increases amount of",
-            "object": "c_di_gmp_high",
-            "description": "WspR diguanylate cyclase produces c-di-GMP when phosphorylated, raising intracellular levels.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/aem.01548-23",
-                "notes": "WspR produces c-di-GMP when phosphorylated; high c-di-GMP represses motility."
+                "uniprot_id": "UniProtKB:A8JCJ2",
+                "protein_label": "Uncharacterized protein",
+                "taxon_id": "NCBITaxon:3055",
+                "taxon_label": "Chlamydomonas reinhardtii",
+                "entry_status": "UNREVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 98,
+                "sequence_version": 1,
+                "proteome_id": "UP000006906",
+                "role": "IFT88 is a subunit of the transport machinery that builds the flagellum. A8JCJ2 represents the intact protein at the reference locus. It matches 781 of 782 residues in the earlier sequence Q9FPW0. The difference at residue 325 does not identify the cause of nonmotility in the study.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1083/jcb.151.3.709",
+                    "snippet": "Perfect matches to both IFT88 tryptic peptides are found in the open reading frame",
+                    "notes": "Pazour et al., Results on protein identity. Both published peptides match only A8JCJ2 in the reference proteome. Cheng et al. (2017), Table 1, assigns IFT88 to Cre07.g335750. Reck et al. (2016), Table 2, identifies the same protein in flagella. The sequence of PDB 8BD7 entity 1 matches the reference protein."
+                  }
+                ]
               }
             ]
           },
           {
-            "subject": "c_di_gmp_high",
+            "node_id": "nonmotile_algal_flagellar_stubs",
+            "label": "flagellar stubs at the transition zone",
+            "node_type": "STATE",
+            "description": "The basal bodies are present, but the flagellar microtubules end near the cell surface instead of extending into long shafts."
+          },
+          {
+            "node_id": "nonmotile_algal_loss_of_propulsion",
+            "label": "loss of flagellar propulsion",
+            "node_type": "STATE",
+            "description": "The cell lacks an extended pair of flagella that can beat against the surrounding liquid and pull the cell forward."
+          },
+          {
+            "node_id": "nonmotile_algal_trait",
+            "label": "non motile",
+            "node_type": "TRAIT",
+            "description": "The affected cells show no self-propelled swimming during the observation.",
+            "grounding": "METPO:1000703"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "nonmotile_algal_ift88",
+            "predicate": "prevents",
+            "predicate_id": "RO:0002212",
+            "object": "nonmotile_algal_flagellar_stubs",
+            "description": "Functional IFT88 allows flagellar assembly to continue beyond the transition zone. Without it, only short stubs form above the basal bodies.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1083/jcb.151.3.709",
+                "snippet": "the basal bodies were structurally normal but the flagella did not extend beyond the transition zone",
+                "notes": "Pazour et al., Results and Figure 3. Electron microscopy distinguishes a failure to extend the shaft from loss of the basal body."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.151.3.709",
+                "snippet": "Cells that carry at least one copy of wild-type IFT88 have normal flagella and motility",
+                "notes": "Pazour et al., Results and Figure 5. The comparison with affected siblings establishes the direction of the effect. Functional IFT88 protects against this particular assembly defect."
+              }
+            ]
+          },
+          {
+            "subject": "nonmotile_algal_flagellar_stubs",
             "predicate": "causes",
-            "object": "flagellar_gene_repression",
-            "description": "High c-di-GMP causes FleQ to cease activating flagellar genes, repressing flagellar gene expression.",
+            "predicate_id": "biolink:causes",
+            "object": "nonmotile_algal_loss_of_propulsion",
+            "description": "Stubs that end at the cell surface cannot perform the sweeping stroke of a full flagellum. The cell loses the thrust normally generated by its two flagella.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/jb.00365-23",
-                "notes": "At high c-di-GMP, FleQ ceases to activate flagellar genes."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "flhdc_master_operon",
-            "predicate": "positively regulates",
-            "object": "flagellar_gene_repression",
-            "description": "Repression of the flhDC master operon decreases flagellar gene expression; included as the master-regulator control point.",
-            "evidence": [
+                "reference": "DOI:10.1083/jcb.151.3.709",
+                "snippet": "the microtubules do not extend beyond the transition zone",
+                "notes": "Pazour et al., Figure 3 caption. Short remnants explain why the authors describe the cells as lacking flagella when discussing swimming."
+              },
               {
-                "reference": "DOI:10.3390/foods13223709",
-                "notes": "OmpR binds the flhDC operon promoter and represses transcription, decreasing flagellar gene expression and motility."
+                "reference": "DOI:10.1038/s41598-020-79887-7",
+                "snippet": "achieves locomotion through breaststroke-like beating",
+                "notes": "Coppola and Kantsler, Introduction. The authors describe propulsion in this biflagellate alga. Their observations establish the normal movement used for comparison. They did not test an IFT88 defect."
               }
-            ],
-            "predicate_id": "RO:0002213"
+            ]
           },
           {
-            "subject": "flagellar_gene_repression",
-            "predicate": "causes",
-            "object": "reduced_motility_state",
-            "description": "Repression of flagellar genes leads to reduced or absent motility.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/jb.00365-23",
-                "notes": "Loss of flagellar gene activation lowers motility, which can manifest as a non-motile state."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "reduced_motility_state",
+            "subject": "nonmotile_algal_loss_of_propulsion",
             "predicate": "manifests as",
-            "object": "non_motile_trait",
-            "description": "Sufficiently reduced/absent motility manifests the non-motile trait.",
+            "predicate_id": "METPO:2007400",
+            "object": "nonmotile_algal_trait",
+            "description": "The cells with the assembly defect failed to swim. In the same study, swimming returned when functional IFT88 was present again.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/aem.01548-23",
-                "notes": "Elevated c-di-GMP regulatory output yields a non-motile mutant phenotype."
+                "reference": "DOI:10.1083/jcb.151.3.709",
+                "snippet": "the offspring scored for motility by light microscopy",
+                "notes": "Pazour et al., Figure 5 caption. The authors examined the movement of the cells directly. The motility score was separate from the molecular test."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.151.3.709",
+                "snippet": "the nonmotile cells did not carry a copy of the wild-type gene",
+                "notes": "Pazour et al., Figure 5 caption. The progeny lacking the wild-type gene were the nonmotile group."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.151.3.709",
+                "snippet": "The complemented cell lines swam like wild-type cells",
+                "notes": "Pazour et al., Results on recovery of swimming. Restoring IFT88 resolved the swimming defect. Release of daughters from the mother wall is a separate observation."
               }
-            ],
-            "predicate_id": "METPO:2007400"
+            ]
           }
         ]
       }
@@ -214404,6 +214413,13 @@
         "curator": "claude",
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope non_motile_absent_motility_apparatus=NONMECHANISTIC with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (flhdc_master_operon, wspr_dgc).",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T10:28:49Z",
+        "curator": "codex",
+        "action": "CURATE_NONMOTILITY",
+        "changes": "Replace the reversed links to loss of propulsion and the unsupported jump from slower movement to nonmotility. Show how flagellar stubs explain the lack of swimming in affected Chlamydomonas cells. Separate that mechanism from passive movement with colony growth. Replace a one-word excerpt with primary observations, add two soil isolates and retain both earlier examples.",
         "llm_assisted": true
       }
     ]
