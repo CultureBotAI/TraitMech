@@ -5119,15 +5119,17 @@ window.searchData = [
  },
  {
   "discussion_id": "hachiman-type-ii-component-and-mechanism-scope",
-  "prompt": "Resolve HamC function and type-II mechanisms beyond heterologous defense assays.",
+  "prompt": "Which findings apply specifically to Hachiman type II?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Hachiman type II system",
   "source_id": "traitmech:000574",
   "source_file": "hachiman_type_ii_system.yaml",
-  "attaches_to": [],
-  "rationale": "Type II denotes the HamABC locus architecture, not a HamC hit alone, a source database row or a fixed phage-protection phenotype. Type-I DNA-damage sensing and DNA-cleavage mechanisms are not generalized to this class; HamC's biochemical role and necessity remain unresolved by these sources. No causal mechanism graph or unverified protein accession is asserted. Native-host assays and accession-resolved functional evidence remain desirable. DefenseFinder and PADLOC have different component-count rules; inspect complete locus context before converting calls into trait assertions. Component absence cannot be inferred from a failed hit or incomplete assembly. Type I remains a separate discovery lead, and coexisting loci would not make organism-level type-I and type-II possession traits disjoint. The type-I lead is now represented by traitmech:000575 Hachiman type I system for the literature-defined HamC-lacking HamAB architecture. This does not imply organism-level disjointness, turn missing detector hits into absence evidence, or transfer type-I chemistry to type II. HamC function and type-II mechanisms remain unresolved.",
+  "attaches_to": [
+   "causal_graphs#hachiman_ii"
+  ],
+  "rationale": "Type I already has its own record, traitmech:000575. Payne and colleagues named the two types together. Cui and colleagues use the same classification. Their account of the names does not add a second experiment on type II.\n\nThe type II definition concerns a complete locus. An isolated match cannot establish the class. Differences between database rules, an incomplete assembly or a missing match can leave the assignment uncertain. A genome could contain separate loci of both types.\n\nThe source organism in the example and the host used in the reported assay are different. The assay leaves activity in the source organism unresolved. The type I studies cited on the family record cannot establish the mechanism of type II. The role of HamC and whether it is necessary remain open.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
