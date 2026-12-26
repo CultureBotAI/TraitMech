@@ -2943,15 +2943,17 @@ window.searchData = [
  },
  {
   "discussion_id": "druantia-type-i-components-and-mechanism",
-  "prompt": "Resolve type-I partner functions and reconcile incomplete detector calls.",
+  "prompt": "Which findings apply across the reported forms of Druantia type I?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
   "source_name": "Druantia type I system",
   "source_id": "traitmech:000578",
   "source_file": "druantia_type_i_system.yaml",
-  "attaches_to": [],
-  "rationale": "DruB/C/D/E with optional DruA is a literature-based architecture class. The five-gene Ralstonia description and PADLOC rule do not override Doron's optional DUF4338 component. Conversely, DefenseFinder's three-match threshold does not establish a complete locus. Missing profiles, incomplete assemblies and engineered deletions do not by themselves establish natural component absence or a new subtype. Full locus context is required, and a genome may encode several Druantia subtypes. The specific functions of type-I partners, the phage trigger, native-host activity and defense breadth remain open. Do not transfer the DruH/type-III helicase-nuclease mechanism to type I, or infer biochemical activity from a DruE profile. No protein examples or causal graph are added without component-resolved functional evidence and accession anchors.",
+  "attaches_to": [
+   "causal_graphs#druantia_i"
+  ],
+  "rationale": "DruB/C/D/E with optional DruA is a literature-based architecture class. The five-gene Ralstonia description and PADLOC rule do not override Doron's optional DUF4338 component. Conversely, DefenseFinder's three-match threshold does not establish a complete locus. Missing profiles, incomplete assemblies and engineered deletions do not by themselves establish natural component absence or a new subtype. Full locus context is required, and a genome may encode several Druantia subtypes. The specific functions of type-I partners, the phage trigger, native-host activity and defense breadth remain open. Do not transfer the DruH/type-III helicase-nuclease mechanism to type I, or infer biochemical activity from a DruE profile.\n\nThe graph explains the scope of the name. The table and figure describe a particular form, while the authors qualify its distribution in the text. The example identifies the source of the locus. Assigning a molecular mechanism still requires direct evidence for the roles of individual components and verified protein identifiers.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
