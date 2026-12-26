@@ -261008,6 +261008,11 @@
         "reference": "DOI:10.1016/j.jsb.2025.108205",
         "snippet": "Here, we study a relatively large species, Chaetoceros rostratus, that forms long and intricate setae.",
         "notes": "Safadi et al. 2025, PMID:40294667, online 2025-04-26, June issue. Complete scientific Abstract directly read in source-qualified Europe PMC CORE on 2026-10-10 using EXT_ID:40294667 AND SRC:MED; one exact MED result with matching ID, title and DOI. The abstract reports in-cell cryo-electron tomography during seta formation in Chaetoceros rostratus under the source name and describes an organic sheath covering newly formed silica outside the plasma membrane. Structural macromolecules might regulate architecture; their necessity is not demonstrated by this abstract. Full Methods, actual figures and supplements were not inspected. This is a distinct primary study with overlapping authors, not independent-laboratory replication. No current taxon or strain provenance is assigned from the abstract alone."
+      },
+      {
+        "reference": "DOI:10.1046/j.1529-8817.1998.340995.x",
+        "snippet": "These nascent setae are lined internally by a cylindrical, fibrous band",
+        "notes": "Pickett-Heaps (1998), abstract of the electron microscopy study of Chaetoceros decipiens. The author describes a band in growing protrusions and reports variable microtubule arrangements. Its proposed actin content and role in driving tip movement remain hypotheses. Only the abstract was inspected. The band in this species cannot identify the machinery in C. tenuissimus."
       }
     ],
     "discussions": [
@@ -261022,10 +261027,10 @@
       },
       {
         "discussion_id": "diatom-seta-production-exemplars-and-mechanisms",
-        "prompt": "Resolve study-strain provenance and formation-specific causal evidence.",
+        "prompt": "How does the growing tip acquire silicon and maintain the shape of a seta?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "No canonical examples are assigned before checking collection provenance and current taxonomy. The two studies support seta formation, but structural localization alone does not establish a conserved protein mechanism. Microtubule pushing, a guiding organic scaffold and a diffusion-based silicon route remain hypotheses in Mayzel et al.; unobserved vesicle transport is not proof of its absence. Separate mineral deposition, shape control and organic-sheath assembly when evaluating functional perturbations. Protein edges require direct causal evidence and taxon-paired accessions; sequence features alone are insufficient. Mechanism is deferred, not claimed absent.",
+        "rationale": "The culture name in Mayzel et al. matches Chaetoceros tenuissimus (NCBITaxon:426638). A strain accession remains unresolved. Labeling identifies where the growing wall gains silica. The origin of the extension force, the supply route for silicon and the control of the helical pattern remain open. The authors propose microtubule growth and an organic scaffold. Pickett-Heaps proposes a role for actin in C. decipiens. Neither model identifies a causal protein in C. tenuissimus. A protein assignment needs direct functional evidence and a taxon-matched accession.",
         "posed_by": "codex",
         "posed_date": "2026-10-10"
       }
@@ -261037,6 +261042,87 @@
         "action": "MINTED_TRAITMECH_ID",
         "changes": "Added diatom seta production beneath biomineralization with two primary DOI citations and directly checked short snippets. Ignored-and-hidden main/worktree/open-PR reservation checks support 000692 and v568 block 1064500-1064599. Existing trait records unchanged; mappings, canonical taxa and mechanisms remain open. Timestamp records the observed UTC curation decision.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-26T07:07:49Z",
+        "curator": "codex",
+        "action": "CURATE_PHYSICAL_MECHANISM",
+        "changes": "Add a species-level Chaetoceros tenuissimus example and a physical graph for growth of the mineral wall. Distinguish prolonged silicon limitation from the separate per-valve comparison. Document the fibrous band reported in C. decipiens and leave the identities of the proteins and source strain open.",
+        "llm_assisted": true
+      }
+    ],
+    "canonical_examples": [
+      {
+        "taxon_id": "NCBITaxon:426638",
+        "taxon_label": "Chaetoceros tenuissimus",
+        "reference": "DOI:10.1038/s41467-021-24944-6",
+        "note": "Mayzel et al. observed new silica at a growing seta tip in Chaetoceros tenuissimus. They credit Yuji Tomaru and Kim Thamatrakoln with isolating and supplying the cultures. The species name matches UniProt Taxonomy. The article does not give a collection accession for the imaged cells."
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "chaetoceros_seta_tip_accretion",
+        "title": "How a diatom extends the silica wall of a seta",
+        "description": "Chaetoceros tenuissimus adds silica at the distal end of a growing seta. Prolonged silicon limitation reduces the number of setae even while the cell continues to form valves.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "This graph covers mineral growth after a protrusion has formed in C. tenuissimus. A short pulse labeled new silica at the tip. Tomograms show a helical silica wall outside the cell membrane there. Together these observations support extension of the wall by addition at its tip. They leave the initiation of the protrusion, the force advancing it and the route of silicon delivery unresolved. The silicon comparison measures formation per cell, without measuring the deposition rate at a single tip.",
+        "physical_driver": "seta_tip_silica_accretion",
+        "nodes": [
+          {
+            "node_id": "seta_tip_silica_accretion",
+            "label": "Silica accretion at the seta tip",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "New mineral joins the distal end of the silica wall around the cytoplasmic projection."
+          },
+          {
+            "node_id": "seta_sustained_silicon_limitation",
+            "label": "Sustained silicon limitation during seta formation",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "The available silicon in the surrounding water stays low across several cell divisions."
+          },
+          {
+            "node_id": "diatom_seta_production_trait",
+            "label": "diatom seta production",
+            "node_type": "TRAIT",
+            "description": "The diatom forms a siliceous extension from the rim of a valve.",
+            "grounding": "traitmech:000692"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "seta_tip_silica_accretion",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "diatom_seta_production_trait",
+            "description": "Adding silica at the free end extends the siliceous wall of the growing seta.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-021-24944-6",
+                "snippet": "Only the seta tip is labeled with PDMPO (arrows), indicating that this is the forming end of the seta.",
+                "notes": "Mayzel et al., Figure 2d\u2013e and Results. The dye enters newly formed silica. A brief pulse marked the distal end during growth. This locates mineral addition in time and space."
+              },
+              {
+                "reference": "DOI:10.1038/s41467-021-24944-6",
+                "snippet": "Each seta is enveloped by a silica structure constructed of helical longitudinal rods and short transversal elements",
+                "notes": "Mayzel et al., Figures 1d and 3c\u2013i and Results. Tomography resolves the helical wall outside the membrane at a forming tip. The images show the structure that gains mineral. They do not track individual rods moving or measure a pushing force."
+              }
+            ]
+          },
+          {
+            "subject": "seta_sustained_silicon_limitation",
+            "predicate": "limits",
+            "predicate_id": "RO:0002212",
+            "object": "diatom_seta_production_trait",
+            "description": "After several generations with little available silicon, more cells formed short setae or lacked them altogether.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1038/s41467-021-24944-6",
+                "snippet": "a growing fraction of the cells had shorter setae or lacked them altogether",
+                "notes": "Mayzel et al., Figure 5a\u2013c and e\u2013g. The authors varied silicon availability and scored setae per cell. Cells continued dividing and making valves. The effect was mild after the first division. The separate germanium comparison counts setae per valve."
+              }
+            ]
+          }
+        ]
       }
     ]
   },

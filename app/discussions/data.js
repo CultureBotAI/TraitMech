@@ -16632,7 +16632,7 @@ window.searchData = [
  },
  {
   "discussion_id": "diatom-seta-production-exemplars-and-mechanisms",
-  "prompt": "Resolve study-strain provenance and formation-specific causal evidence.",
+  "prompt": "How does the growing tip acquire silicon and maintain the shape of a seta?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16640,7 +16640,7 @@ window.searchData = [
   "source_id": "traitmech:000692",
   "source_file": "diatom_seta_production.yaml",
   "attaches_to": [],
-  "rationale": "No canonical examples are assigned before checking collection provenance and current taxonomy. The two studies support seta formation, but structural localization alone does not establish a conserved protein mechanism. Microtubule pushing, a guiding organic scaffold and a diffusion-based silicon route remain hypotheses in Mayzel et al.; unobserved vesicle transport is not proof of its absence. Separate mineral deposition, shape control and organic-sheath assembly when evaluating functional perturbations. Protein edges require direct causal evidence and taxon-paired accessions; sequence features alone are insufficient. Mechanism is deferred, not claimed absent.",
+  "rationale": "The culture name in Mayzel et al. matches Chaetoceros tenuissimus (NCBITaxon:426638). A strain accession remains unresolved. Labeling identifies where the growing wall gains silica. The origin of the extension force, the supply route for silicon and the control of the helical pattern remain open. The authors propose microtubule growth and an organic scaffold. Pickett-Heaps proposes a role for actin in C. decipiens. Neither model identifies a causal protein in C. tenuissimus. A protein assignment needs direct functional evidence and a taxon-matched accession.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
