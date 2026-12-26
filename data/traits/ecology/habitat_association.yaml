@@ -15,150 +15,230 @@ synonyms:
   source: DOI:10.1038/nrmicro1341
 evidence:
 - reference: DOI:10.1038/nrmicro1341
-  snippet: free-living microbial taxa
-  notes: Martiny et al., "Microbial biogeography", support habitat/niche as a structuring
-    axis of microbial distribution; parent of the habitat sub-variants.
+  snippet: free-living microbial taxa exhibit biogeographic patterns
+  notes: The review considers both the observed patterns and possible reasons for
+    them.
+- reference: DOI:10.1186/1745-6150-2-27
+  snippet: ('Candidatus Pelagibacter ubique'; strain HTCC1062), obtained from the
+    cold, productive Oregon coast
+  notes: The reference isolate came from the Oregon coast. The metagenomic samples
+    came from the Sargasso Sea.
+- reference: DOI:10.1073/pnas.0611525104
+  snippet: 21,752 16S rRNA sequences compiled from 111 studies of diverse physical
+    environments
+  notes: The authors compared the phylogenetic composition of bacterial communities
+    across surveys.
 - reference: DOI:10.1038/nrmicro.2017.87
-  notes: Fierer, "Embracing the unknown", supports environment-specific microbial
-    community membership (e.g. the soil microbiome) underpinning habitat association.
+  snippet: a gram of soil can contain thousands of individual microbial taxa
+  notes: The review gives an example of richness within a sample. It does not establish
+    a soil requirement for any particular taxon.
+- reference: DOI:10.1126/science.1114057
+  snippet: The SAR11 clade consists of very small, heterotrophic marine alpha-proteobacteria
+    that are found throughout the oceans
+  notes: The original genome paper describes where the clade occurs. The separate
+    metagenomic comparison gives the coastal origin of the named isolate.
 canonical_examples:
 - taxon_id: NCBITaxon:335992
   taxon_label: Candidatus Pelagibacter ubique HTCC1062
-  reference: PMID:16109880
-  note: Strain HTCC1062 was isolated from the Oregon coastal ocean and the genome
-    paper characterizes its streamlined marine-plankton habitat association; this
-    exemplifies the marine branch of the broad habitat class.
+  reference: DOI:10.1186/1745-6150-2-27
+  note: The comparison identifies HTCC1062 as a marine isolate from the Oregon coast.
+    The authors used its genome to study related populations in the Sargasso Sea.
+    They did not report finding the same strain there.
 causal_graphs:
 - graph_id: habitat_association_biogeographic_structure
-  title: Habitat association structures microbial biogeography
+  title: Habitat records for a coastal isolate and for microbial communities
   scope_status: NONMECHANISTIC
-  scope_notes: This broad ecological, host-relationship, habitat, or hazard classification
-    spans multiple taxa and mechanisms; contextual protein nodes do not receive token
-    UniProt examples.
-  description: Evidence-backed causal sketch linking environmental habitat to the
-    biogeographic patterning of microbial taxa.
+  scope_notes: The graph relates an occurrence record to a habitat classification.
+    A single observation cannot establish a species-wide range or a requirement for
+    that habitat. The survey comparisons concern groups of organisms. They cannot
+    assign a molecular mechanism or a salinity requirement to an individual strain.
+  description: The Oregon coast is the reported origin of one marine isolate. The
+    broader SAR11 group occurs across the oceans. Soil and salinity surveys illustrate
+    how community membership varies across habitats.
   nodes:
   - node_id: habitat_association_trait
     label: habitat association
     node_type: TRAIT
+    description: Classification of the environment associated with an organism.
     grounding: traitmech:000047
-    description: Ecological classification of the organism's primary environment.
-  - node_id: habitat
+  - node_id: habitat_of_a_microbe_in_a_distribution_study
     label: habitat
     node_type: ENVIRONMENTAL_FACTOR
-    description: Free-living, host-associated, soil, rhizosphere, or gut habitat.
+    description: Environmental system that supports the microbial population of interest.
     grounding: ENVO:01000739
-  - node_id: biogeographic_structure
-    label: biogeographic community structure
-    node_type: QUALITY
-    description: Habitat-specific microbial community membership.
-  - node_id: community_composition
-    label: microbial community composition
-    node_type: QUALITY
-    description: Taxonomic membership and structure of a microbial community in a
-      habitat.
-  - node_id: environmental_stress
-    label: environmental stress
+  - node_id: ocean_habitat_in_the_sar11_comparison
+    label: ocean
     node_type: ENVIRONMENTAL_FACTOR
-    description: Abiotic stress (e.g. pH, salinity, contaminant load) imposed by a
-      habitat.
-  - node_id: selection_assembly
-    label: deterministic selection in community assembly
-    node_type: BIOLOGICAL_PROCESS
-    description: Deterministic assembly process favoring environmentally adapted taxa.
-  - node_id: ecological_drift
-    label: ecological drift in community assembly
-    node_type: BIOLOGICAL_PROCESS
-    description: Stochastic demographic process contributing to community turnover.
-  - node_id: dispersal_limitation
-    label: dispersal limitation in community assembly
-    node_type: BIOLOGICAL_PROCESS
-    description: Spatial/historical process limiting taxon movement between habitats.
-  - node_id: salinity
-    label: salinity
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Salt concentration; major abiotic filter structuring aquatic communities.
-  - node_id: osmolyte_transport_synthesis_proteins
-    label: osmolyte transport and synthesis proteins
-    node_type: GENE_OR_PROTEIN
-    description: Protein systems for compatible-solute transport and synthesis that
-      contribute to salt tolerance.
+    description: Marine environment in the comparison of coastal and open ocean populations.
+    grounding: ENVO:00000015
+  - node_id: geographic_origin_of_the_marine_reference_isolate
+    label: coastal origin of the reference isolate
+    node_type: QUALITY
+    description: Place of origin reported for the marine isolate used as a reference.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This aggregate spans multiple transporter and biosynthetic protein
-      families and is retained only as contextual protein information.
+    grounding_notes: The observation links a particular isolate to a location. An
+      ocean habitat alone does not identify that occurrence.
+  - node_id: soil_in_the_microbial_habitat_comparison
+    label: soil
+    node_type: ENVIRONMENTAL_FACTOR
+    description: Soil as an example of a material that supports microbial communities.
+    grounding: ENVO:00001998
+  - node_id: variation_in_local_microbial_community_composition
+    label: microbial community composition across environments
+    node_type: QUALITY
+    description: Differences in which microbial lineages occur in samples and how
+      closely those lineages are related.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This describes a comparison of the membership of several communities.
+      A community itself is a collection of organisms.
+  - node_id: geographic_pattern_of_microbial_distributions
+    label: geographic pattern of microbial distributions
+    node_type: QUALITY
+    description: Geographic variation in the occurrence of microbial taxa.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A distribution across multiple sites differs from any single
+      habitat or environmental condition.
+  - node_id: salinity_in_surveys_of_microbe_distributions
+    label: salinity
+    node_type: QUALITY
+    description: Salinity of the environments in the synthesis of bacterial surveys.
+    grounding: PATO:0085001
+  - node_id: marine_distribution_of_sar11
+    label: oceanic distribution of the SAR11 clade
+    node_type: QUALITY
+    description: Occurrence of members of SAR11 across marine environments.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A distribution across locations for a specified clade differs
+      from the name of a taxon or the name of an ocean.
+  - node_id: soil_sample_richness
+    label: number of microbial taxa in a soil sample
+    node_type: QUALITY
+    description: Richness counts distinct taxa within a sample. It does not measure
+      the evolutionary distances between them.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This comparison concerns a count in one material. The soil term
+      names the material and the community node describes lineage composition.
   edges:
-  - subject: habitat
-    predicate: causes
-    object: habitat_association_trait
-    description: The organism's primary habitat sets its habitat-association classification.
-    evidence:
-    - reference: DOI:10.1038/nrmicro1341
-      notes: Martiny et al. show habitat as a structuring axis of microbial biogeography.
-    predicate_id: biolink:causes
-  - subject: habitat_association_trait
+  - subject: ocean_habitat_in_the_sar11_comparison
     predicate: associated with
-    object: biogeographic_structure
-    description: Habitat-associated taxa display environment-specific community membership.
+    object: geographic_origin_of_the_marine_reference_isolate
+    description: The reference isolate came from coastal waters off Oregon.
+    evidence:
+    - reference: DOI:10.1186/1745-6150-2-27
+      snippet: obtained from the cold, productive Oregon coast
+      notes: The authors identify its coastal origin.
+    predicate_id: biolink:associated_with
+  - subject: geographic_origin_of_the_marine_reference_isolate
+    predicate: associated with
+    object: habitat_association_trait
+    predicate_id: biolink:associated_with
+    description: The reported coastal origin supports a marine habitat association
+      for the reference strain.
+    evidence:
+    - reference: DOI:10.1186/1745-6150-2-27
+      snippet: an isolate of the marine alphaproteobacterium SAR11
+      notes: The same study names the isolate. Its place of origin alone cannot establish
+        where else it lives.
+  - subject: soil_in_the_microbial_habitat_comparison
+    predicate: associated with
+    object: soil_sample_richness
+    predicate_id: biolink:associated_with
+    description: A small soil sample can contain many different microbial taxa.
     evidence:
     - reference: DOI:10.1038/nrmicro.2017.87
-      notes: Fierer documents environment-specific community membership (e.g. the
-        soil microbiome).
+      snippet: a gram of soil can contain thousands of individual microbial taxa
+      notes: The review illustrates variation within a habitat without implying that
+        all soils have the same richness.
+  - subject: salinity_in_surveys_of_microbe_distributions
+    predicate: associated with
+    object: variation_in_local_microbial_community_composition
+    description: Across the surveys, salinity was a major correlate of community composition.
+    evidence:
+    - reference: DOI:10.1073/pnas.0611525104
+      snippet: the major environmental determinant of microbial community composition
+        is salinity
+      notes: The comparison concerns the surveyed communities.
     predicate_id: biolink:associated_with
-  - subject: habitat
-    predicate: structures
-    object: community_composition
-    description: The habitat/environment selects for spatial variation in community
-      composition.
+  - subject: variation_in_local_microbial_community_composition
+    predicate: associated with
+    object: habitat_of_a_microbe_in_a_distribution_study
+    description: The investigators compared the lineages present in samples from different
+      environments.
+    evidence:
+    - reference: DOI:10.1073/pnas.0611525104
+      snippet: We clustered the samples based on similarities in the phylogenetic
+        lineages that they contain
+      notes: These are comparisons among samples grouped by the lineages present.
+    predicate_id: biolink:associated_with
+  - subject: habitat_of_a_microbe_in_a_distribution_study
+    predicate: associated with
+    object: geographic_pattern_of_microbial_distributions
+    description: Differences in the environment can account for part of the geographic
+      variation in microbial diversity.
     evidence:
     - reference: DOI:10.1038/nrmicro1341
-      notes: Free-living taxa exhibit biogeographic patterns; the environment selects
-        for spatial variation in diversity (Martiny et al. review).
-  - subject: environmental_stress
-    predicate: increases
-    object: selection_assembly
-    description: Higher environmental stress increases the contribution of deterministic
-      selection to assembly.
+      snippet: in part, responsible for spatial variation in microbial diversity
+      notes: The review attributes part of the variation to the environment and considers
+        other explanations.
+    predicate_id: biolink:associated_with
+  - subject: geographic_pattern_of_microbial_distributions
+    predicate: associated with
+    object: habitat_association_trait
+    description: Patterns across sites provide broader context for assigning a habitat
+      to an organism.
     evidence:
-    - reference: DOI:10.1038/s41564-023-01573-x
-      notes: Selection producing more dissimilar communities increased with stress
-        (groundwater assembly study).
-    predicate_id: RO:0002213
-  - subject: environmental_stress
-    predicate: decreases
-    object: ecological_drift
-    description: Higher environmental stress decreases the contribution of stochastic
-      drift to assembly.
+    - reference: DOI:10.1038/nrmicro1341
+      snippet: A large body of research supports the idea that free-living microbial
+        taxa exhibit biogeographic patterns.
+      notes: The review supports differences in geographic occurrence across sites.
+        The explanation can differ among taxa.
+    predicate_id: biolink:associated_with
+  - subject: soil_sample_richness
+    predicate: associated with
+    object: variation_in_local_microbial_community_composition
+    predicate_id: biolink:associated_with
+    description: The survey found high species diversity in soil alongside lower than
+      average phylogenetic diversity.
     evidence:
-    - reference: DOI:10.1038/s41564-023-01573-x
-      notes: Drift showed negative correlation with stress; stochastic importance
-        decreased with increasing environmental stress.
-    predicate_id: RO:0002212
-  - subject: environmental_stress
-    predicate: decreases
-    object: dispersal_limitation
-    description: Higher environmental stress decreases the contribution of dispersal
-      limitation to assembly.
+    - reference: DOI:10.1073/pnas.0611525104
+      snippet: soil, which has high species-level diversity, has below-average phylogenetic
+        diversity
+      notes: The number of taxa in a sample and the relatedness of those taxa describe
+        different aspects of a community. The two sources address different scales
+        of diversity.
+  - subject: ocean_habitat_in_the_sar11_comparison
+    predicate: associated with
+    object: marine_distribution_of_sar11
+    predicate_id: biolink:associated_with
+    description: The genome study describes members of SAR11 across the oceans.
     evidence:
-    - reference: DOI:10.1038/s41564-023-01573-x
-      notes: Dispersal limitation showed negative correlations with stress.
-    predicate_id: RO:0002212
-  - subject: salinity
-    predicate: structures
-    object: community_composition
-    description: Salinity is a primary abiotic regulator of aquatic community composition.
+    - reference: DOI:10.1126/science.1114057
+      snippet: marine alpha-proteobacteria that are found throughout the oceans
+      notes: This distribution applies to the clade as a whole.
+  - subject: marine_distribution_of_sar11
+    predicate: associated with
+    object: geographic_pattern_of_microbial_distributions
+    predicate_id: biolink:associated_with
+    description: The coastal isolates and the SAR11 populations sampled in the Sargasso
+      Sea differed genetically.
     evidence:
-    - reference: DOI:10.1186/s40168-024-01979-7
-      notes: Lake microbiomes primarily regulated by salinity; saline vs freshwater
-        lakes show distinct taxonomic profiles.
-  - subject: salinity
-    predicate: enriches
-    object: osmolyte_transport_synthesis_proteins
-    description: Saline habitats enrich for osmolyte transport and synthesis protein
-      systems.
+    - reference: DOI:10.1186/1745-6150-2-27
+      snippet: significant evolutionary divergence between the coastal isolates and
+        Sargasso Sea populations
+      notes: The authors compared related populations. A match to a reference genome
+        does not establish the presence of the reference strain.
+  - subject: marine_distribution_of_sar11
+    predicate: associated with
+    object: geographic_origin_of_the_marine_reference_isolate
+    predicate_id: biolink:associated_with
+    description: The comparison used the coastal isolate as a reference for the open
+      ocean samples.
     evidence:
-    - reference: DOI:10.1186/s40168-024-01979-7
-      notes: Saline-lake microbiomes possess more genes encoding osmolyte transport
-        and synthesis.
+    - reference: DOI:10.1186/1745-6150-2-27
+      snippet: as a query sequence to study variation in SAR11 metagenome sequence
+        data from the Sargasso Sea
+      notes: This connection records how the study related two locations. It does
+        not extend the recorded range of HTCC1062.
 curation_history:
 - timestamp: '2026-06-02T00:00:00Z'
   curator: claude
@@ -216,4 +296,12 @@ curation_history:
     to record-level evidence[0] to match definition_source (Cycle 4 Stage 5 remediation
     of F-C4S4-DEF-SRC-001 in group G-C4S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS,
     issue #2002).'
+  llm_assisted: true
+- timestamp: '2026-12-26T14:24:37Z'
+  curator: codex
+  action: DISTINGUISH_ISOLATE_ORIGIN_FROM_COMMUNITY_DISTRIBUTION
+  changes: Connect habitat observations to their level of evidence. Distinguish the
+    Oregon coast isolate from related ocean populations and species richness from
+    phylogenetic diversity. Keep salinity at the scale of the community comparison
+    and document the disposition of all eight earlier edges.
   llm_assisted: true
