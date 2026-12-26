@@ -12189,7 +12189,7 @@ window.searchData = [
  },
  {
   "discussion_id": "fungal-auxiliary-cell-function",
-  "prompt": "Separate auxiliary-cell morphology, counting and function.",
+  "prompt": "What starts the local swelling that produces an auxiliary cell on a fungal hypha?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -12197,7 +12197,7 @@ window.searchData = [
   "source_id": "traitmech:000671",
   "source_file": "fungal_auxiliary_cell_formation.yaml",
   "attaches_to": [],
-  "rationale": "Keep individual compartments, clusters, hyphal biomass and spore counts distinct. Morphology or lipid content does not establish universal nutrient transfer, propagule function, lifespan, wall-layer number or obligate host dependence. Hyphal regrowth and root colonization are different endpoints. A protein-resolved formation graph is deferred pending direct causal perturbations and authority-verified fungal protein examples; it is not claimed biologically absent. Host transformation and sequence-profile assignments alone do not demonstrate the fungal formation mechanism.",
+  "rationale": "The sections of Gigaspora margarita show cells after they formed. They leave open which local change initiates expansion. Counts of cells, clusters, spores and measurements of hyphal biomass describe different features. In Scutellospora reticulata, isolated cells supported hyphal regrowth without root colonization in the assays reported. Those observations do not trace nutrient transfer or establish a universal propagule function, lifespan, wall structure or dependence on a host. A physical explanation needs a direct link between a local change and formation of the swelling. A molecular explanation needs causal evidence for an identified fungal protein. Host transformation and sequence profiles alone leave that link unresolved.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
