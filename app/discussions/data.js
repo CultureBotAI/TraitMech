@@ -12560,14 +12560,17 @@ window.searchData = [
   "source_name": "fungal mycelial cord formation",
   "source_id": "traitmech:000669",
   "source_file": "fungal_mycelial_cord_formation.yaml",
-  "attaches_to": [],
-  "rationale": "Umar and van Griensven attribute the formation of minute cords in Agaricus bisporus to the first extracellular matrix. The matrix holds neighboring hyphae together. The abstract leaves open what brings the hyphae into contact, where this happens relative to the advancing tips and which molecules give the matrix its adhesive properties.\n\nVan Iersel and colleagues observed new cords within an established network as well as in newly colonized regions. Their study provides spatial context for the species. Their abstract does not report tracking matrix deposition at individual contacts. An increase in cord area can also reflect widening. Total hyphal coverage cannot distinguish these events.\n\nThe role of ABH3 in cord assembly remains unresolved. The 1986 study of other fungi also left the cause of variable curvature open. Cord formation alone does not establish a particular rate of transport or a response to a specific resource cue.",
+  "attaches_to": [
+   "causal_graphs#fungal_mycelial_cord_formation_matrix"
+  ],
+  "rationale": "How do vegetative hyphae produce the first material that holds them together? In Agaricus bisporus, Umar and van Griensven describe cell death during initial matrix production. The abstract leaves open whether the dying cells supply the adhesive themselves. The comparison with programmed cell death in plants and animals is tentative. Once small cords form, differentiated cells maintain matrix production. The authors suggest that these cells secrete the material.\n\nWhat brings the hyphae into contact in the first place, and where does this happen relative to the advancing margin?\n\nVan Iersel and colleagues observed new cords within an established network as well as in newly colonized regions. Their study provides spatial context for the species. Their abstract does not report tracking matrix deposition at individual contacts. An increase in cord area can also reflect widening. Total hyphal coverage cannot distinguish these events.\n\nThe role of ABH3 in cord assembly remains unresolved. The 1986 study of other fungi also left the cause of variable curvature open. Cord formation alone does not establish a particular rate of transport or a response to a specific resource cue.",
   "num_experiments": 0,
-  "num_evidence": 3,
+  "num_evidence": 4,
   "evidence_refs": [
    "DOI:10.5943/mycosphere/9/5/3",
    "DOI:10.1016/j.funbio.2026.101799",
-   "DOI:10.1099/00221287-144-8-2345"
+   "DOI:10.1099/00221287-144-8-2345",
+   "DOI:10.1017/s0953756297005893"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_mycelial_cord_formation.html#fungal-mycelial-cord-mechanism-and-readout"
