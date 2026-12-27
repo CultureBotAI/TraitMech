@@ -196423,6 +196423,128 @@
             "predicate_id": "METPO:2007700"
           }
         ]
+      },
+      {
+        "graph_id": "small_cell_length_at_birth",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The measurement comes from an experimental lineage of Escherichia coli K-12 MG1655. The authors relate FtsZ accumulation to division timing across cycles. The trace gives the length of one daughter. It leaves the cause of the reported lengths in Oceanimonas pelagia open.",
+        "title": "A K-12 rod starts a new cycle at about 1.7 \u00b5m",
+        "description": "Earlier division can leave a short daughter. In one lineage a rod divided after roughly an hour of growth. The tracked daughter measured about 1.7 \u00b5m at birth and grew past 2 \u00b5m before its next division.",
+        "nodes": [
+          {
+            "node_id": "cell_length_small_trait",
+            "label": "cell length small",
+            "node_type": "TRAIT",
+            "description": "A cell-length phenotype in which the longer cell dimension lies approximately between 1.3 and 2 micrometers.",
+            "grounding": "METPO:1000884"
+          },
+          {
+            "node_id": "ftsz",
+            "label": "FtsZ",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "FtsZ assembles at the future division site. Its abundance can limit when a growing cell starts to divide.",
+            "gene_symbols": [
+              "ftsZ"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P0A9A6",
+                "protein_label": "Cell division protein FtsZ",
+                "gene_symbol": "ftsZ",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000000625",
+                "retrieved_on": "2026-12-17",
+                "entry_version": 163,
+                "sequence_version": 1,
+                "role": "The rate of accumulation of this division protein affects when a growing K-12 rod divides. Si et al. tracked FtsZ fused to mVenus.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1016/j.cub.2019.04.062",
+                    "snippet": "K-12 NCM3722 or K-12 MG1655",
+                    "notes": "The authors used derivatives of MG1655 for the oscillation experiments. P0A9A6 identifies native K-12 FtsZ at b0095. The fluorescent tag belongs to the experimental reporter."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR000158"
+          },
+          {
+            "node_id": "length_cytokinesis",
+            "label": "FtsZ-dependent cytokinesis",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "In these rods the septum separates the growing cell into two daughters.",
+            "grounding": "GO:0043093"
+          },
+          {
+            "node_id": "k12_short_birth_length",
+            "label": "daughter length of about 1.7 \u00b5m at birth",
+            "node_type": "QUALITY",
+            "description": "The length of the tracked daughter at the start of the cycle near hour 10.45 in Figure S6B.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This measurement specifies a length and a moment in the cell cycle. A general term for length would omit both."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "ftsz",
+            "predicate": "regulates",
+            "object": "length_cytokinesis",
+            "description": "Cells divided earlier when FtsZ accumulated faster.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2019.04.062",
+                "snippet": "mother cells accumulated FtsZ at a faster rate",
+                "notes": "Si et al. propose that division depends on the amount of FtsZ at the ring. The green trace in Figure S6B shows whole-cell concentration. It cannot establish the amount at the ring for this particular division."
+              },
+              {
+                "reference": "DOI:10.1016/j.cub.2019.04.062",
+                "snippet": "division size and generation time were oscillating accordingly",
+                "notes": "Figure S6A shows that changing FtsZ abundance affected both generation time and length at division. Growth rate showed little change."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "length_cytokinesis",
+            "predicate": "contributes to",
+            "object": "k12_short_birth_length",
+            "description": "A division near hour 10.45 left the tracked daughter about 1.7 \u00b5m long.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2019.04.062",
+                "snippet": "therefore divided early",
+                "notes": "The authors relate shorter birth lengths to earlier division of the mother. In the illustrated lineage about 1.05 hours elapsed before this division and about 2.3 hours before the next one."
+              },
+              {
+                "reference": "DOI:10.1016/j.cub.2019.04.062",
+                "snippet": "a continuous single lineage",
+                "notes": "In Figure S6B the next solid blue segment starts at the lower end of the ninth dashed drop. The length comes from that point. The other daughter is outside this comparison."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "k12_short_birth_length",
+            "predicate": "confers",
+            "object": "cell_length_small_trait",
+            "description": "The newborn rod measured between 1.3 and 2 \u00b5m.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.cub.2019.04.062",
+                "snippet": "Cell length is used as a proxy for cell size",
+                "notes": "The authors use the long dimension through the center of the cell as the size measure."
+              },
+              {
+                "reference": "DOI:10.1016/j.cub.2019.04.062",
+                "snippet": "cell size (\u00b5m)",
+                "notes": "The upper scale in Figure S6B gives length. The trace moves above and below 2 \u00b5m several times as the rod grows. It supports the classification at birth but leaves the precise time of crossing uncertain."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -196522,6 +196644,13 @@
         "curator": "codex",
         "action": "CLASSIFY_CELL_LENGTH_SMALL_BY_MEASUREMENT",
         "changes": "The rods of strain NTOU-MSR1 measured approximately 1.8 to 2.0 \u00b5m in length and 0.5 to 0.6 \u00b5m in width. The reported range lies within the inclusive limits of 1.3 and 2 \u00b5m. A cell measuring exactly 2 \u00b5m also meets the lower limit of the medium class. The description does not measure increments between divisions or establish a protein mechanism for this interval.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T11:41:06Z",
+        "curator": "codex",
+        "action": "CHECK_SHORT_BIRTH_LENGTH_IN_K12_LINEAGE",
+        "changes": "Check the length after the ninth division in Figure S6B and compare the time to division in adjacent cycles. Separate the birth length from the later fluctuations near 2 \u00b5m. Preserve the classification of Oceanimonas pelagia and its species evidence.",
         "llm_assisted": true
       }
     ]
