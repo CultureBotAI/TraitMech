@@ -285087,7 +285087,7 @@
       {
         "reference": "DOI:10.1371/journal.pgen.1010194",
         "snippet": "secrete their contents in response to extracellular events",
-        "notes": "Kuppannan et al. (2022), PMID 35587496, PMC9159632. Scientific abstract and selected body sections checked against original JATS. Figures 1\u20135 visually inspected in the publisher PDF. The stimulated flocculent layer is a bulk proxy. MN175 retains measurable release despite the negative categorical designation in S1 Table. The UC300 table entry also conflicts with the main-text description of its phenotype. S1 Table and S1 Dataset were inspected as native document and spreadsheet XML. The Figure 4D cargo-marker overlap means were 0.6821 for 11 wild-type observations and 0.7286 for 12 deletion observations. The same 11 control values recur in Figure 5D and are counted once."
+        "notes": "Kuppannan et al. (2022), PMID 35587496, PMC9159632. Scientific abstract and selected body sections checked against original JATS. Figures 1\u20135 visually inspected in the publisher PDF. The stimulated flocculent layer is a bulk proxy. MN175 retains measurable release despite the negative categorical designation in S1 Table. The UC300 table entry also conflicts with the main-text description of its phenotype. S1 Table and S1 Dataset were inspected as native document and spreadsheet XML. The Figure 4D cargo-marker overlap means were 0.6821 for 11 wild-type observations and 0.7286 for 12 deletion observations. The same 11 control values recur in Figure 5D and are counted once. In Figure 3G the caption counts 32 speckles from six cells. The first sheet of S1 Dataset contains 51 measured offsets. Grouping those values into bins reproduces the histogram. The sheet gives no cell identifiers. The images and offsets support tip localization but leave the number of independent observations unresolved."
       },
       {
         "reference": "DOI:10.1016/0309-1651(77)90012-1",
@@ -285136,6 +285136,13 @@
         "curator": "codex",
         "action": "ADD_MDL1_MUCOCYST_DISCHARGE_MECHANISM",
         "changes": "Record the two phenotypes of MDL1 disruption and mark the order of docking and release as inferred. Distinguish cargo abundance, crystalline cores, marker overlap, peripheral location and bulk secretion. Preserve the alternative genetic explanation in MN175. Keep the SB210 sequence separate from the assay backgrounds and verify eight excerpts in three publications.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T05:11:50Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_MUCOCYST_CORE_EXPANSION_FROM_ASSEMBLY",
+        "changes": "Add a physical mechanism and a study-specific example for efficient extrusion from mucocysts with expanding cores. Clarify what the docking images establish. Record the discrepancy between Figure 3G and the accompanying workbook and preserve the open questions about fusion and cargo processing.",
         "llm_assisted": true
       }
     ],
@@ -285214,7 +285221,7 @@
               {
                 "reference": "DOI:10.1371/journal.pgen.1010194",
                 "snippet": "largely prevents mucocyst docking",
-                "notes": "Scientific abstract and original Figure 4A\u2013F. Disruption of expressed MDL1 copies in a CU428 derivative eliminated detectable transcript. Most organelles were cytoplasmic despite polarized markers and crystalline cores. Figure 3 places tagged Mdl1p at the mucocyst tip before docking. Localization alone cannot establish causation."
+                "notes": "Scientific abstract and original Figure 4A\u2013F. Disruption of expressed MDL1 copies in a CU428 derivative eliminated detectable transcript. Most organelles were cytoplasmic despite polarized markers and crystalline cores. Figure 3D shows tagged Mdl1p near the ends of mucocysts. In Figure 3H the authors selected favorable views of undocked mucocysts in MN173 and observed the same polarity using a different marker. These fixed images show that localization can occur without docking. They cannot time the arrival of the protein or establish its role in fusion."
               }
             ]
           },
@@ -285261,6 +285268,55 @@
             ]
           }
         ]
+      },
+      {
+        "graph_id": "mucocyst_core_expansion",
+        "title": "How a mucocyst expels its contents",
+        "description": "In Tetrahymena thermophila, the crystalline core expands in a preferred direction during secretion. The expansion helps expel the stored material.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "Kumar et al. distinguish the assembly of a crystal from its expansion during release. They observed crystalline cores in cells with impaired expansion and inefficient extrusion. They interpret the loss of normal expansion as a cause of poor release. This graph covers that physical contribution to efficient extrusion. The available abstract leaves the force, the timing of membrane fusion and the amount of residual release unresolved. The docking study measures the position of the organelle and bulk secretion in separate comparisons. It cannot identify what drives expansion.",
+        "physical_driver": "directional_mucocyst_core_expansion",
+        "nodes": [
+          {
+            "node_id": "directional_mucocyst_core_expansion",
+            "label": "Directional expansion of the mucocyst core",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The packed crystal inside a mucocyst expands preferentially along one direction as the cell secretes its contents."
+          },
+          {
+            "node_id": "mucocyst_core_release_trait",
+            "label": "mucocyst discharge",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000684",
+            "description": "The cell releases material stored in a mucocyst to the exterior by exocytosis. The amount released can vary."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "directional_mucocyst_core_expansion",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "mucocyst_core_release_trait",
+            "description": "As the crystalline core expands in the direction of release, it pushes stored material out of the mucocyst. This movement contributes to efficient extrusion from the cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/ec.00058-15",
+                "snippet": "crystalline cores that expand rapidly during exocytosis",
+                "notes": "Kumar et al. describe the rapid change in shape during normal secretion in Tetrahymena thermophila. This sentence in the abstract identifies the physical event. The comparison below links it to release."
+              },
+              {
+                "reference": "DOI:10.1128/ec.00058-15",
+                "snippet": "\u0394cth4 cells succeed in assembling crystalline mucocyst cores.",
+                "notes": "The authors report that the mutant cells still assembled crystalline cores. Crystal formation alone therefore cannot explain the difference in release. The abstract also reports changes in cargo processing."
+              },
+              {
+                "reference": "DOI:10.1128/ec.00058-15",
+                "snippet": "those cores do not undergo normal directional expansion during exocytosis, and they thus fail to efficiently extrude from the cells.",
+                "notes": "The authors attribute inefficient extrusion to abnormal directional expansion. They also report a similar defect after changes to catalytic residues. These perturbations affect maturation. They leave open how much material can escape by other means and whether other steps also change."
+              }
+            ]
+          }
+        ]
       }
     ],
     "canonical_examples": [
@@ -285269,6 +285325,12 @@
         "taxon_label": "Tetrahymena thermophila",
         "reference": "DOI:10.1371/journal.pgen.1010194",
         "note": "Laboratory phenotype at species level. Kuppannan et al., Figure 1D, show extracellular flocculent material after stimulation of the wild-type comparator with dibucaine. The layer also traps cells, so its volume is a bulk release readout. The strain table lists CU428 as secretion positive, but the figure labels the comparator by phenotype. No particular genotype, natural isolate or identity with the SB210 reference is inferred."
+      },
+      {
+        "taxon_id": "NCBITaxon:5911",
+        "taxon_label": "Tetrahymena thermophila",
+        "reference": "DOI:10.1128/ec.00058-15",
+        "note": "Kumar et al. describe rapid expansion of crystalline cores during secretion in Tetrahymena thermophila. This species example covers the normal response described in the abstract. Cells with impaired expansion provide the comparison. The abstract gives no stock identifier. Kuppannan et al. examined docking in a separate study of the same species."
       }
     ]
   },
