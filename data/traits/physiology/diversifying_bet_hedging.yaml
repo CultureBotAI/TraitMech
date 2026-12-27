@@ -40,9 +40,10 @@ evidence:
     FACHB-712, mobile and non-mobile cells coexist during the green stage. The authors
     compared growth in medium recovered from a ten-day culture. In a separate comparison,
     populations started from each phenotype in fresh medium contained both phenotypes
-    ten days later. The final fractions reflect both state changes and differences
-    in how fast each group grows. They cannot by themselves establish switching rates
-    or independence from environmental cues. The survival and growth measurements
+    ten days later. The authors checked the starting cultures by microscopy. The reappearance
+    of the other green form supports diversification, but the final fractions can
+    also reflect differential growth. They cannot by themselves establish switching
+    rates or independence from environmental cues. The survival and growth measurements
     leave long-term fitness optimization open. The abstract, Results, Methods and
     figure legends were checked in the article XML. Figure images, supplements and
     raw data were outside this check.
@@ -77,25 +78,32 @@ discussions:
     changes?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: A population can change composition when one state grows faster. To identify
-    a cause of switching, follow related cells and distinguish changes of state from
-    differential growth or survival. In budding yeast, pedigrees support transitions
+  rationale: 'How common a state is depends both on how cells enter and leave it and
+    on how rapidly cells in that state grow. In budding yeast, pedigrees support transitions
     in both directions before glucose withdrawal. The later response helps infer the
-    earlier state. In Haematococcus pluvialis, the return of mixed populations after
-    transfer leaves the role of the new medium unresolved. In the heat study, Tsl1
-    helps yeast survive. The authors found no significant improvement in fit when
-    they allowed the effect of TSL1 genotype to vary with growth rate. Whether Tsl1
-    changes the probability of entering or leaving a growth state remains open. The
-    origin of diversification by selection and its long-term advantage require separate
-    evidence about environmental frequencies and competing strategies. No fixed switching
-    rate, binary state space or universal protein mechanism is assumed. Canonical
-    examples await checks of strain provenance, taxonomy and the complete phenotype.
+    earlier state. In a separate study, Msn2 and Msn4 each affected the distribution
+    of growth rates. Neither comparison counted changes of state within families.
+    Tsl1 contributed to survival after heat stress. Whether any of the three proteins
+    controls a transition remains open.
+
+
+    In Haematococcus pluvialis, each starting population appeared to contain only
+    one green form under the microscope. If the populations were pure and closed and
+    the scoring was accurate, differential growth alone could not produce a missing
+    form. Once both forms were present, differences in growth could alter their proportions.
+    Fresh medium could itself have prompted a change. Which cells changed, when they
+    did so and whether non-mobile cells reproduced directly remain open.
+
+
+    The origin of diversification by selection and its long-term advantage require
+    separate evidence about environmental frequencies and competing strategies. No
+    fixed switching rate, binary state space or universal protein mechanism is assumed.
     MED, Crossref and visible publisher links checked on 2026-10-12 exposed no correction
     or retraction for the three retained papers; commentary, review and preprint links
     are not independent experiments. This bounded check does not exclude every possible
     notice. Pinned/current METPO RDF and ignored/hidden novelty searches found no
     exact active or deprecated term; earlier research mentions remain leads, not primary
-    records. The pinned ontology is unchanged.
+    records. The pinned ontology is unchanged.'
   posed_by: codex
   posed_date: '2026-10-12'
   evidence:
@@ -118,17 +126,18 @@ discussions:
     snippet: Msn4 is not required for heterogeneous Tsl1 expression but is required
       for normal abundance of slower-growing cells
     supports: PARTIAL
-    explanation: Li et al. distinguish variation in the abundance of a stress protein
-      from the fraction of cells that grow slowly. Neither measurement gives the probability
-      of a change of state within a family.
+    explanation: Li et al., Figure 6. The growth rate distribution changed in both
+      comparisons. The relationship between Tsl1 fluorescence and growth persisted
+      without Msn4, whereas fluorescence was close to background without Msn2. Neither
+      panel measures the probability of a transition.
   - reference: DOI:10.1038/s41467-024-46297-6
     snippet: both populations initiated with mobile and those initiated with the non-mobile
       phenotype formed diversified phenotypes
     supports: PARTIAL
-    explanation: Tang et al. report 20.1% and 17.6% non-mobile cells in the two populations
-      on day ten. Figure 5b gives population composition. Figure 5c depicts the proposed
-      transitions in a diagram. The comparison leaves the histories of individual
-      cells unresolved.
+    explanation: On day ten the mean non-mobile share was 20.1% for mobile founders
+      and 17.6% for non-mobile founders. A two-sided Welch test on triplicate groups
+      found no significant difference (P > 0.05). This does not establish equivalence.
+      Figure 5b reports composition. Figure 5c illustrates the proposed transitions.
   - reference: DOI:10.3390/pr14081230
     snippet: Motile vegetative cells (green phase); (b) red aplanospores after stress
       induction
@@ -143,6 +152,8 @@ discussions:
       Which group grew faster varied across replicates. The result cautions against
       assigning control of growth to Tsl1 abundance. This study used a different tag
       and did not retest survival after heat stress.
+  attaches_to:
+  - causal_graphs#diversifying_bet_hedging_yeast_heat_survival
 curation_history:
 - timestamp: '2026-10-12T06:39:53Z'
   curator: codex
@@ -186,6 +197,14 @@ curation_history:
     between growth and survival. Restrict the Tsl1 contribution to survival after
     accounting for growth rate. Leave the molecular cause of switching open.
   llm_assisted: true
+- timestamp: '2026-12-27T16:44:47Z'
+  curator: codex
+  action: CURATE_GROWTH_DISTRIBUTION
+  changes: Connect Msn2 and Msn4 to the abundance of slower growers and preserve the
+    separate Tsl1 survival result. Add reviewed S288c examples with an explicit FY4
+    lineage qualification. Explain what the return of both green algal forms can establish
+    when the starting populations appear pure.
+  llm_assisted: true
 canonical_examples:
 - taxon_id: NCBITaxon:4932
   taxon_label: Saccharomyces cerevisiae
@@ -198,17 +217,16 @@ canonical_examples:
     It makes no claim about every isolate or selection for the trait.
 causal_graphs:
 - graph_id: diversifying_bet_hedging_yeast_heat_survival
-  title: Growth and survival in budding yeast
-  description: Budding yeast families give rise to both faster and slower growers
-    before heat stress. Slow-growing microcolonies more often contain a survivor,
-    and Tsl1 improves the chance of survival after accounting for growth rate.
+  title: Growth differences within a yeast clone and survival after heat stress
+  description: Even before stress, members of a yeast family can grow at different
+    rates. Msn2 and Msn4 each contribute to the abundance of slower growers. Slower-growing
+    microcolonies more often contain a survivor after heat stress. Tsl1 contributes
+    to survival even after accounting for growth rate.
   scope_status: MECHANISTIC
-  scope_notes: Levy et al. observed growth changes in both directions under the same
-    culture conditions. They interpreted these changes and the trade-off between growth
-    and survival as diversifying bet hedging in Saccharomyces cerevisiae. The graph
-    covers the contribution of Tsl1 to survival. The cause of the changes in growth
-    rate, the possible influence of local cues and the evolutionary origin of the
-    trade-off remain open.
+  scope_notes: Levy et al. followed growth changes in both directions within families.
+    Li et al. compared growth rates across microcolonies of budding yeast. Their comparisons
+    show how common slower growers are. They leave open how often a cell changes state,
+    whether local cues influence the changes and how selection shaped the distribution.
   nodes:
   - node_id: tsl1_regulatory_subunit
     label: Trehalose synthase regulatory subunit Tsl1
@@ -256,6 +274,70 @@ causal_graphs:
     grounding: traitmech:000708
     description: A clonal population spreads risk across growth states that differ
       in their success before and after a change in conditions.
+  - node_id: yeast_msn2_transcription_factor
+    label: Zinc finger transcription factor Msn2
+    node_type: GENE_OR_PROTEIN
+    description: In budding yeast, variation in Tsl1 reporter fluorescence depends
+      on Msn2 under benign conditions.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Msn2 and Msn4 share the InterPro annotations IPR013087, IPR036236
+      and IPR050331. These annotations cannot identify Msn2 uniquely. The strain-specific
+      example identifies the reference protein.
+    protein_examples:
+    - uniprot_id: UniProtKB:P33748
+      protein_label: Zinc finger protein MSN2
+      gene_symbol: MSN2
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-16'
+      entry_version: 216
+      sequence_version: 1
+      role: Msn2 is a transcription factor that contributes to the representation
+        of slower growers in a clonal budding yeast population.
+      evidence:
+      - reference: DOI:10.1371/journal.pgen.1007744
+        snippet: paralogous transcription factors Msn2 and Msn4
+        notes: Li et al. identify the two factors and distinguish their contributions
+          in Figure 6. UniProtKB:P33748 identifies the S288c product of MSN2 (YMR037C).
+          Wang et al. (DOI:10.1371/journal.pbio.1002041) place FY4 in the S288C lineage.
+          The reference entry does not establish the sequence of the study allele.
+  - node_id: yeast_msn4_transcription_factor
+    label: Zinc finger transcription factor Msn4
+    node_type: GENE_OR_PROTEIN
+    description: In budding yeast, Tsl1 reporter fluorescence still varies with growth
+      rate in the absence of Msn4.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Msn2 and Msn4 share the InterPro annotations IPR013087, IPR036236
+      and IPR050331. These annotations cannot identify Msn4 uniquely. The strain-specific
+      example identifies the reference protein.
+    protein_examples:
+    - uniprot_id: UniProtKB:P33749
+      protein_label: Zinc finger protein MSN4
+      gene_symbol: MSN4
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-16'
+      entry_version: 213
+      sequence_version: 1
+      role: Msn4 is a transcription factor that contributes to the representation
+        of slower growers in a clonal budding yeast population.
+      evidence:
+      - reference: DOI:10.1371/journal.pgen.1007744
+        snippet: paralogous transcription factors Msn2 and Msn4
+        notes: Li et al. identify the two factors and distinguish their contributions
+          in Figure 6. UniProtKB:P33749 identifies the S288c product of MSN4 (YKL062W).
+          Wang et al. (DOI:10.1371/journal.pbio.1002041) place FY4 in the S288C lineage.
+          The reference entry does not establish the sequence of the study allele.
+  - node_id: yeast_microcolony_growth_rate_distribution
+    label: Growth rate distribution among clonal yeast microcolonies
+    node_type: QUALITY
+    description: Growth rates span a continuum. The slower end of the distribution
+      describes how common slow growers are, without dividing cells into two fixed
+      classes.
   edges:
   - subject: tsl1_regulatory_subunit
     predicate: contributes to
@@ -301,9 +383,10 @@ causal_graphs:
   - subject: reversible_growth_changes_within_yeast_lineages
     predicate: contributes to
     predicate_id: RO:0002326
-    object: diversifying_bet_hedging_trait
-    description: Cells give rise to descendants with different growth rates before
-      stress, allowing a lineage to occupy states with different prospects of survival.
+    object: yeast_microcolony_growth_rate_distribution
+    description: Growth rates can persist across divisions or change in either direction,
+      so descendants of one founder can occupy different parts of the growth rate
+      distribution.
     evidence:
     - reference: DOI:10.1371/journal.pbio.1001325
       snippet: Microcolonies founded by a fast-dividing cell occasionally produce
@@ -323,3 +406,49 @@ causal_graphs:
       notes: The authors infer environmental independence from interconversion during
         growth before the challenge. Local conditions around every cell were not measured.
         The observations do not establish how selection shaped the distribution.
+  - subject: yeast_msn2_transcription_factor
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: yeast_microcolony_growth_rate_distribution
+    description: Msn2 contributes to the abundance of slower-growing microcolonies
+      in the FY4 background.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1007744
+      snippet: the growth-rate distribution of msn2-mutant cells has significantly
+        fewer slower-growing cells
+      notes: Li et al., Figure 6A. The authors compared the skew of the growth rate
+        distributions. The lower tail contained a smaller fraction of microcolonies
+        in the Msn2 comparison than in FY4. Figure 6B shows a separate measure of
+        Tsl1 fluorescence.
+  - subject: yeast_msn4_transcription_factor
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: yeast_microcolony_growth_rate_distribution
+    description: Msn4 also contributes to the abundance of slower-growing microcolonies
+      in the FY4 background.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1007744
+      snippet: msn4 mutants maintain heterogeneous Tsl1 expression but show reduced
+        abundance of slower-growing cells
+      notes: Li et al., Figure 6. Panel A shows a difference in the skew of growth
+        rates relative to FY4. In panel B, Tsl1 fluorescence still varies inversely
+        with growth rate. The fluorescence pattern alone therefore cannot account
+        for the distribution.
+  - subject: yeast_microcolony_growth_rate_distribution
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: diversifying_bet_hedging_trait
+    description: A range of growth rates allows a clone to include both fast growers
+      and slower growers with different prospects if conditions change.
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001325
+      snippet: wild-type yeast populations grown in a benign environment contain a
+        wide distribution of growth rates
+      notes: Levy et al. observed the distribution before stress. The authors base
+        their interpretation on reversible changes within families and a trade-off
+        between growth and subsequent survival. Variation alone would be insufficient.
+    - reference: DOI:10.1371/journal.pbio.1001325
+      snippet: a spectrum of metastable inheritable epigenetic states that confer
+        differential fitnesses across environments
+      notes: The authors interpret the continuum as risk spreading. The comparison
+        leaves the long-term evolutionary advantage open.
