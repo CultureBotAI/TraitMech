@@ -79,6 +79,14 @@ evidence:
     N30 and WT reporter backgrounds are explicit. Cdc48 E558Q/E588Q, Atg36 293/294,
     detergent and 20/22 h induction discrepancies remain qualified. Other supplemental
     pixels, raw-data bundles and exact constructs were not inspected.
+- reference: DOI:10.7554/eLife.74531
+  snippet: reduced Pex11-GFP processing
+  notes: Yu et al., Figure 4B–C. In yeast carrying a shortened Atg36 receptor, a segment
+    from Pex15 restored association with the exportomer through Pex6 in a two-hybrid
+    assay. In the cellular test, Atg36 phosphorylation and Pex11-GFP cleavage fell
+    together. The L22S control lost both effects. The comparison tests the effect
+    of restoring contact through a different partner. It leaves the native mechanism
+    of inhibition open.
 discussions:
 - discussion_id: pexophagy-selectivity-and-route-scope
   prompt: Review route-inclusive phenotype against narrower GO terminology.
@@ -117,13 +125,14 @@ discussions:
   attaches_to:
   - causal_graphs#pexophagy_atg36_adaptor
 - discussion_id: pexophagy-atg36-regulation-and-assay-limits
-  prompt: Resolve receptor regulation and native turnover beyond the represented branch.
+  prompt: How does ATP hydrolysis by Pex1/6 limit Atg36 phosphorylation at the peroxisome?
   kind: KNOWLEDGE_GAP
   status: OPEN
   posed_by: codex
   posed_date: '2026-12-14'
   attaches_to:
   - causal_graphs#pexophagy_atg36_adaptor
+  - causal_graphs#pexophagy_atg36_regulation
   rationale: Atg36 AIM perturbations delay rather than universally abolish processing;
     Atg11/Atg8 nuclear competition does not establish physiological binding chronology.
     Pex1/6 directly inhibits Hrr25 phosphorylation in a soluble assay, but its molecular
@@ -133,7 +142,22 @@ discussions:
     original construct/caption, detergent, residue-number and timing discrepancies.
     Reporter processing is not complete peroxisomal mass balance or a universal membrane
     route; other original supplemental data and independent scientific sign-off remain
-    outside this review.
+    outside this review. The regulatory graph distinguishes inhibition in a soluble
+    reaction from the contribution of Atg11 to turnover in cells. The results leave
+    open whether Pex1/6 limits kinase access, changes receptor conformation or alters
+    receptor residence at the membrane. Cytosolic phosphorylation alone cannot establish
+    cargo degradation.
+  evidence:
+  - reference: DOI:10.7554/eLife.74531
+    snippet: defective in Pex11-GFP processing
+    notes: Yu et al. report that a cytosolic Pex3 construct allowed Atg36 phosphorylation
+      while reporter processing remained defective. This comparison uses the Results
+      and Figure 3C. The associated supplement 1E image was outside this review.
+  - reference: DOI:10.7554/eLife.74531
+    snippet: remains an important future goal
+    notes: The Discussion presents competition for access and changes in receptor
+      conformation or abundance as alternative explanations. Neither has been resolved
+      by the purified phosphorylation assay.
 curation_history:
 - timestamp: '2026-10-06T11:04:55Z'
   curator: codex
@@ -165,6 +189,14 @@ curation_history:
     identifier, hierarchy, PROPOSED status and prior history remain unchanged. No
     purified native-membrane affinity, universal receptor, complete cargo mass balance,
     natural prevalence or independent sign-off is claimed.
+  llm_assisted: true
+- timestamp: '2026-12-27T02:35:44Z'
+  curator: codex
+  action: ADD_ATG36_PHOSPHORYLATION_CONTROL
+  changes: Add a regulatory graph with two reviewed yeast protein examples. Separate
+    the purified ATPase effect from receptor association and cellular reporter processing.
+    Preserve the original adaptor graph and canonical example. Leave the molecular
+    action of Pex1/6 open.
   llm_assisted: true
 canonical_examples:
 - taxon_id: NCBITaxon:4932
@@ -301,3 +333,177 @@ causal_graphs:
         vacuolar accumulation need not indicate failed delivery. The evidence supports
         bounded degradation without complete organelle mass balance or a universal
         receptor, damage state or route.
+- graph_id: pexophagy_atg36_regulation
+  title: How the peroxisomal exportomer restrains yeast pexophagy
+  description: The Pex1/6 ATPase limits phosphorylation of the receptor Atg36 by Hrr25.
+    Atg36 associates with Atg11, a scaffold needed for the increase in peroxisomal
+    reporter turnover when this restraint is weakened.
+  scope_status: MECHANISTIC
+  scope_notes: This branch concerns Saccharomyces cerevisiae. Purified components
+    establish the direction of the effect on phosphorylation. Cellular comparisons
+    test the contribution of receptor regulation to peroxisomal turnover. The Atg11
+    association and the effect of losing Atg11 come from separate assays. The graph
+    assigns neither a phosphorylation site nor a binding order. The Pex11-GFP measurements
+    track reporter processing and cannot quantify total peroxisome loss.
+  nodes:
+  - node_id: pexophagy_receptor_atg36
+    label: Atg36 pexophagy receptor
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - ATG36
+    description: Receptor that couples peroxisomes to the selective autophagy machinery
+      and undergoes phosphorylation by Hrr25.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The reviewed P46983 record lacks an InterPro or Pfam cross-reference
+      for this receptor. An activity term would leave its protein identity unspecified.
+    protein_examples:
+    - uniprot_id: UniProtKB:P46983
+      protein_label: Autophagy-related protein 36
+      gene_symbol: ATG36
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-14'
+      entry_version: 135
+      sequence_version: 1
+      role: S288c reference for Atg36, the peroxisomal receptor and substrate of Hrr25.
+        The assay strains carried tagged or modified forms.
+      evidence:
+      - reference: DOI:10.1038/emboj.2012.151
+        snippet: in all cases was Atg36-dependent
+        notes: Motley et al., Figure 1E. Peroxisomal reporter breakdown depended on
+          Atg36 across three carbon sources. The reviewed entry identifies the product
+          of YJL185C.
+  - node_id: pexophagy_scaffold_atg11
+    label: Atg11 selective autophagy scaffold
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - ATG11
+    description: Scaffold that associates with Atg36 during selective turnover of
+      peroxisomes.
+    grounding: InterPro:IPR040040
+    protein_examples:
+    - uniprot_id: UniProtKB:Q12527
+      protein_label: Autophagy-related protein 11
+      gene_symbol: ATG11
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-14'
+      entry_version: 176
+      sequence_version: 1
+      role: S288c reference for the Atg11 scaffold. The functional comparison used
+        BY4741 derivatives VDY5863 and VDY5864, whose individual sequences were not
+        verified.
+      evidence:
+      - reference: DOI:10.7554/eLife.74531
+        snippet: Atg11-dependent increase
+        notes: Yu et al., Figure 4C and Supplementary File 1. Loss of Atg11 suppressed
+          the increase in Pex11-GFP processing seen with the shortened receptor. The
+          scaffold also serves other forms of selective autophagy.
+  - node_id: pexophagy_pex1_pex6_atp_hydrolysis
+    label: ATP hydrolysis activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0016887
+    description: ATP hydrolysis by the Pex1/6 complex of the peroxisomal exportomer.
+      The inhibitory effect depends on which ATPase is present.
+  - node_id: pexophagy_atg36_phosphorylation
+    label: protein phosphorylation
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0006468
+    description: Phosphorylation of Atg36 by Hrr25. The purified assay measures overall
+      incorporation of phosphate into the receptor.
+  - node_id: pexophagy_regulated_turnover
+    label: pexophagy
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0000425
+    description: Selective peroxisomal macroautophagy in budding yeast. Cellular assays
+      follow delivery of peroxisomal cargo and its processing in the vacuole.
+  - node_id: pexophagy_regulated_trait
+    label: pexophagy
+    node_type: TRAIT
+    grounding: traitmech:000640
+    description: Capacity to deliver peroxisomes for selective degradation. Other
+      organisms can use different receptors or delivery routes.
+  edges:
+  - subject: pexophagy_pex1_pex6_atp_hydrolysis
+    predicate: negatively regulates
+    predicate_id: RO:0002212
+    object: pexophagy_atg36_phosphorylation
+    description: ATPase activity of Pex1/6 limits the phosphorylation of Atg36 by
+      Hrr25.
+    evidence:
+    - reference: DOI:10.7554/eLife.74531
+      snippet: inhibited overall Atg36 phosphorylation
+      notes: Yu et al., Figure 3F–G and Figure 3 supplement 2. With purified components,
+        Pex1/6 reduced Atg36 labeling by about 70%. A Walker B variant failed to reproduce
+        the effect. Cdc48 showed similar basal ATPase activity but little inhibition.
+        Hrr25 still phosphorylated Atg19 in the presence of Pex1/6. These controls
+        argue against general inhibition of the kinase.
+  - subject: pexophagy_receptor_atg36
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: pexophagy_atg36_phosphorylation
+    description: Atg36 is the substrate in this phosphorylation reaction.
+    evidence:
+    - reference: DOI:10.7554/eLife.74531
+      snippet: 32P-labeled Atg36 species
+      notes: Yu et al., Figure 3 supplement 2B–C. Labeled Atg36 accumulated with active
+        Hrr25. The kinase-inactive comparison lacked this time-dependent signal. These
+        measurements do not identify individual sites.
+  - subject: pexophagy_receptor_atg36
+    predicate: interacts with
+    predicate_id: biolink:interacts_with
+    object: pexophagy_scaffold_atg11
+    description: Atg36 associates with Atg11 under starvation conditions.
+    evidence:
+    - reference: DOI:10.1038/emboj.2012.151
+      snippet: Both HA–Atg11 and HA–Atg8 copurified with Atg36–PtA
+      notes: Motley et al., Figure 7A. The Atg11 signal rose in Atg36 isolates relative
+        to the Mvp1 control during starvation. Atg8 was assayed separately. Panels
+        B–C show receptor-dependent proximity to Atg11 puncta in cells with autophagosome
+        formation blocked. Neither assay establishes direct binding between two purified
+        proteins.
+  - subject: pexophagy_atg36_phosphorylation
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: pexophagy_regulated_turnover
+    description: Phosphorylation of the peroxisome-associated receptor promotes selective
+      turnover.
+    evidence:
+    - reference: DOI:10.7554/eLife.74531
+      snippet: Atg36 phosphoactivation by Hrr25
+      notes: Yu et al., Figures 1A–D and 4B–C. Phosphatase removed the mobility shift
+        and loss of Hrr25 suppressed it after Pex1 depletion. Impaired Pex6 function
+        increased receptor modification and Pex11-GFP cleavage. Restoring contact
+        with the exportomer reduced both signals. The authors also report a dependence
+        on kinase activity in Figure 1 supplement 1A. This inference combines complementary
+        comparisons. Phosphorylation alone is insufficient.
+  - subject: pexophagy_scaffold_atg11
+    predicate: acts upstream of or within, positive effect
+    predicate_id: RO:0004032
+    object: pexophagy_regulated_turnover
+    description: Atg11 supports the increase in peroxisomal cargo turnover seen with
+      the shortened Atg36 receptor.
+    evidence:
+    - reference: DOI:10.7554/eLife.74531
+      snippet: increase in Pex11-GFP processing
+      notes: Yu et al., Figure 4C. The third and fourth lanes both show modified Atg36.
+        Loss of Atg11 in the fourth lane reduced reporter cleavage toward the low
+        level seen without the receptor. The result separates receptor modification
+        from efficient processing.
+  - subject: pexophagy_regulated_turnover
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: pexophagy_regulated_trait
+    description: Selective vacuolar degradation of peroxisomal cargo realizes the
+      phenotype in this yeast.
+    evidence:
+    - reference: DOI:10.1038/emboj.2012.151
+      snippet: appearance of a vacuolar GFP signal
+      notes: Motley et al., Figure 1A–D. The Pex11-GFP breakdown product and the vacuolar
+        signal from a matrix reporter support turnover. Matrix puncta persisted in
+        cells deficient in vacuolar proteases. The comparison distinguishes entry
+        into the vacuole from breakdown.

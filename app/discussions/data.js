@@ -19529,7 +19529,7 @@ window.searchData = [
  },
  {
   "discussion_id": "pexophagy-atg36-regulation-and-assay-limits",
-  "prompt": "Resolve receptor regulation and native turnover beyond the represented branch.",
+  "prompt": "How does ATP hydrolysis by Pex1/6 limit Atg36 phosphorylation at the peroxisome?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -19537,12 +19537,16 @@ window.searchData = [
   "source_id": "traitmech:000640",
   "source_file": "pexophagy.yaml",
   "attaches_to": [
-   "causal_graphs#pexophagy_atg36_adaptor"
+   "causal_graphs#pexophagy_atg36_adaptor",
+   "causal_graphs#pexophagy_atg36_regulation"
   ],
-  "rationale": "Atg36 AIM perturbations delay rather than universally abolish processing; Atg11/Atg8 nuclear competition does not establish physiological binding chronology. Pex1/6 directly inhibits Hrr25 phosphorylation in a soluble assay, but its molecular processing mechanism and physiological damage-sensing role remain unresolved. Pex3 association is not a demonstrated purified Pex3-exportomer interface. Protein-complex, phosphorylation and degradation assays have distinct strain backgrounds. Preserve original construct/caption, detergent, residue-number and timing discrepancies. Reporter processing is not complete peroxisomal mass balance or a universal membrane route; other original supplemental data and independent scientific sign-off remain outside this review.",
+  "rationale": "Atg36 AIM perturbations delay rather than universally abolish processing; Atg11/Atg8 nuclear competition does not establish physiological binding chronology. Pex1/6 directly inhibits Hrr25 phosphorylation in a soluble assay, but its molecular processing mechanism and physiological damage-sensing role remain unresolved. Pex3 association is not a demonstrated purified Pex3-exportomer interface. Protein-complex, phosphorylation and degradation assays have distinct strain backgrounds. Preserve original construct/caption, detergent, residue-number and timing discrepancies. Reporter processing is not complete peroxisomal mass balance or a universal membrane route; other original supplemental data and independent scientific sign-off remain outside this review. The regulatory graph distinguishes inhibition in a soluble reaction from the contribution of Atg11 to turnover in cells. The results leave open whether Pex1/6 limits kinase access, changes receptor conformation or alters receptor residence at the membrane. Cytosolic phosphorylation alone cannot establish cargo degradation.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.7554/eLife.74531",
+   "DOI:10.7554/eLife.74531"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/pexophagy.html#pexophagy-atg36-regulation-and-assay-limits"
  },
