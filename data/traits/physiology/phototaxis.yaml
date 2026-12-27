@@ -156,6 +156,14 @@ curation_history:
     structures linked to Q93WP2 and Q8RUT8. Preserve the cyanobacterial Tax1 graph
     and its evidence.
   llm_assisted: true
+- timestamp: '2026-12-27T23:20:33Z'
+  curator: codex
+  action: CONNECT_PIGMENTED_EYESPOT_FORMATION_TO_PHOTOTACTIC_SIGN
+  changes: Trace the contribution of carotenoid synthesis to a visible eyespot. Separate
+    receptor-dependent reorientation in CC125 from directional responses of eyespot
+    mutants, wild type and a rescued strain. Distinguish observed focusing from the
+    proposed shielding of receptors.
+  llm_assisted: true
 causal_graphs:
 - graph_id: phototaxis_tax1_phosphotransfer_orientation
   title: Synechocystis Tax1 phosphotransfer and phototactic orientation
@@ -471,10 +479,10 @@ causal_graphs:
         trait anchor.'
     predicate_id: METPO:2007700
 - graph_id: phototaxis_algal_channelrhodopsins
-  title: Algal channelrhodopsins and the direction of swimming
-  description: Either receptor can support reorientation in the CC125 comparisons.
-    Receptor abundance and the time course of the response differ between the two
-    groups.
+  title: Light receptors, the eyespot and swimming direction in green algae
+  description: In Chlamydomonas reinhardtii CC125, either channelrhodopsin can support
+    a turn in response to light. A separate study shows that a pigmented eyespot helps
+    determine whether cells swim toward or away from the source.
   scope_status: MECHANISTIC
   scope_notes: This branch concerns Chlamydomonas reinhardtii. In CC125, loss of ChR1
     coincides with a large increase in ChR2. Cells with little ChR2 can depend on
@@ -482,7 +490,12 @@ causal_graphs:
     assay detects population reorientation without resolving individual headings.
     A separate study records swimming toward and away from light. The transient stop
     response, the sign of each CC125 trajectory and the intervening motor signals
-    remain outside the graph.
+    remain outside the graph. Ueki et al. used a wild type descended from CC124 and
+    CC125. They scored directions from cell headings. The comparisons with eyespot-deficient
+    cells concern the sign of the population response after redox treatment. Some
+    of these cells still orient. Both the wild type and lts1-211 focus light on the
+    far side of the cell. Shielding of the receptors by the eyespot is a proposed
+    explanation for the reversal.
   nodes:
   - node_id: algal_channelrhodopsin_1
     label: channelrhodopsin-1
@@ -559,6 +572,24 @@ causal_graphs:
     description: Directional active movement in response to light; positive and negative
       orientation are both instances.
     grounding: traitmech:000588
+  - node_id: algal_carotenoid_biosynthesis
+    label: carotenoid biosynthetic process
+    grounding: GO:0016117
+    node_type: BIOLOGICAL_PROCESS
+    description: The cell makes carotenoids, including beta-carotene, the main pigment
+      of the eyespot granules.
+  - node_id: algal_pigmented_eyespot_formation
+    label: formation of a pigmented eyespot
+    node_type: BIOLOGICAL_PROCESS
+    description: The cell assembles a visible spot containing layers of carotenoid-rich
+      granules. The experiments distinguish a detectable spot from the presence of
+      light-sensitive receptors.
+  - node_id: algal_eyespot
+    label: eyespot apparatus
+    grounding: GO:1990413
+    node_type: ORGANELLE
+    description: A pigmented structure involved in sensing the direction of illumination.
+      Most cells of the carotenoid-deficient strain lts1-211 lack a visible spot.
   edges:
   - subject: algal_channelrhodopsin_1
     predicate: contributes to
@@ -598,3 +629,76 @@ causal_graphs:
         scattering measurements in CC125 cannot by themselves establish the sign of
         each trajectory.
     predicate_id: METPO:2007700
+  - subject: algal_carotenoid_biosynthesis
+    predicate: causally upstream of
+    object: algal_pigmented_eyespot_formation
+    description: Carotenoid synthesis supports formation of the pigmented eyespot.
+      Restoring the functional phytoene synthase locus in lts1-211 restored both carotenoid
+      levels and visible eyespots.
+    predicate_id: RO:0002411
+    evidence:
+    - reference: DOI:10.1073/pnas.1525538113
+      snippet: Most lts1-211 cells have no detectable eyespot and reduced carotenoid
+        levels
+      notes: Ueki et al., Results for Figures 2D–E and 3. The mutant carries a substitution
+        in phytoene synthase. The authors measured reduced beta-carotene and lutein.
+        A faint spot remained detectable in rare cells.
+    - reference: DOI:10.1073/pnas.1525538113
+      snippet: contained a normal level of carotenoids, normal eyespots
+      notes: Ueki et al., Results for Figures 2 and 3A. Rescue with a genomic fragment
+        containing the wild-type phytoene synthase gene restored both features. This
+        comparison leaves open the individual contributions of the two pigments.
+  - subject: algal_pigmented_eyespot_formation
+    predicate: has output
+    object: algal_eyespot
+    description: The resulting eyespot contains layers of pigment granules. The rescued
+      strain shows a normal eyespot.
+    predicate_id: RO:0002234
+    evidence:
+    - reference: DOI:10.1073/pnas.1525538113
+      snippet: the Chlamydomonas eyespot contains multiple layers of carotenoid-rich
+        granules
+      notes: Ueki et al. describe the layers as structural context from earlier work.
+        Figure 2E compares visible eyespots in the wild type, lts1-211 and the rescued
+        strain. The images do not establish the order in which layers assemble.
+  - subject: algal_eyespot
+    predicate: participates in
+    object: algal_phototactic_reorientation
+    description: The eyespot helps set the direction of the response to light. Cells
+      lacking a visible eyespot can still orient, sometimes in the opposite direction.
+    predicate_id: biolink:participates_in
+    evidence:
+    - reference: DOI:10.1073/pnas.1525538113
+      snippet: normal eyespots, and showed the same sign of phototaxis as the wild
+        type
+      notes: Ueki et al., Figure 2B–C and E. The rescue restored the wild-type direction.
+        Figure S3 reports similar swimming speeds and beat frequencies in the mutant
+        and wild type. The index averages the cosine of each heading relative to light.
+    - reference: DOI:10.1073/pnas.1525538113
+      snippet: all eyeless mutants showed signs of phototaxis opposite to those of
+        strains with eyespots
+      notes: Ueki et al., Figure 4A–B. After treatment with redox reagents, eye1-1,
+        eye2-1 and eye3 responded oppositely to the wild type and lts1-211R. The authors
+        also describe conditions in which these mutants respond weakly or fail to
+        orient.
+  - subject: algal_pigmented_eyespot_formation
+    predicate: causally upstream of
+    object: algal_phototactic_reorientation
+    description: Formation of a pigmented eyespot contributes to the wild-type pattern
+      of turning toward light after oxidant treatment and away after treatment with
+      a scavenger. Eyespot-deficient mutants show the reverse pattern.
+    predicate_id: RO:0002411
+    evidence:
+    - reference: DOI:10.1073/pnas.1525538113
+      snippet: positive after treatment with ROS scavengers and negative after treatment
+        with ROS
+      notes: Ueki et al. report this direction for lts1-211. The wild type responds
+        with the opposite sign. Positive means swimming toward the light. The rescue
+        comparison and the other eyespot mutants support a role for the pigmented
+        spot.
+    - reference: DOI:10.1073/pnas.1525538113
+      snippet: all three eye mutants exhibited an opposite sign of phototaxis compared
+        with the wild type
+      notes: Ueki et al., Figures 4–6. The reversal after redox treatment also occurs
+        in three strains with other defects in eyespot formation. Both wild type and
+        lts1-211 focus light. The proposed shielding of the receptors remains a model.
