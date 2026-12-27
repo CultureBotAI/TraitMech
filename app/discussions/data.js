@@ -18192,12 +18192,15 @@ window.searchData = [
   "source_id": "traitmech:000630",
   "source_file": "karyoklepty.yaml",
   "attaches_to": [],
-  "rationale": "The 2017 microscopy study shows central and peripheral prey nuclei in fixed cells. It leaves open whether a daughter inherits the same central nucleus or replaces it with another prey nucleus. The 2007 abstract supports transcription by retained nuclei. The 2015 and 2021 studies assess contributions to the host transcriptome. Neither the number of distinct prey genes expressed nor their share of total RNA measures how many cells retained a nucleus. The mechanism of selective retention and the extent of host control remain open. In Mesodinium chamaeleon, the authors observed prey nuclei and detected prey RNA in separate experiments. The two observations support retention and use at the culture level. They leave open how the ciliate spares nuclei during digestion.",
+  "rationale": "The 2017 microscopy study shows central and peripheral prey nuclei in fixed cells. It leaves open whether a daughter inherits the same central nucleus or replaces it with another prey nucleus. The 2007 abstract supports transcription by retained nuclei. The 2015 and 2021 studies assess contributions to the host transcriptome. Neither the number of distinct prey genes expressed nor their share of total RNA measures how many cells retained a nucleus. The mechanism of selective retention and the extent of host control remain open. In Mesodinium chamaeleon, the authors observed prey nuclei and detected prey RNA in separate experiments. The two observations support retention and use at the culture level. They leave open how the ciliate spares nuclei during digestion. Two daughters can each have a centered prey nucleus if the original nucleus divides or if one daughter acquires a replacement from the extra nuclei already present. The studies differ on whether prey nuclei divide. Counts alone cannot distinguish these routes.",
   "num_experiments": 0,
-  "num_evidence": 2,
+  "num_evidence": 5,
   "evidence_refs": [
    "DOI:10.1186/s12864-015-2052-9",
-   "DOI:10.1093/ismejo/wrag204"
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1016/j.hal.2015.12.004",
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.1016/j.hal.2016.09.002"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/karyoklepty.html#karyoklepty-control-and-inheritance-mechanism"
