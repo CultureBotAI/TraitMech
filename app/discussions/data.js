@@ -18585,12 +18585,16 @@ window.searchData = [
   "source_id": "traitmech:000644",
   "source_file": "lipophagy.yaml",
   "attaches_to": [
-   "causal_graphs#lipophagy_ldo_vac8_contact"
+   "causal_graphs#lipophagy_ldo_vac8_contact",
+   "causal_graphs#lipophagy_vacuolar_turnover"
   ],
-  "rationale": "The LDO\u2013Vac8 contact function contributes within a representative microlipophagy route, without sufficiency for engulfment or degradation. Residual uptake in LDO mutants, Vac8 pleiotropy, tag perturbations and condition-specific dependencies limit universal claims. GST pull-down uses co-expressed proteins in bacterial lysate, not separately purified components. Predicted binding geometry and competition with NVJ partners remain models. The extracted DeltaC98 versus DeltaC94 and 57 cells versus 57 sections wording remain unresolved representation discrepancies. Original 2024 figure pixels, supplementary strain/statistics tables, native stock sequences and independent scientific sign-off remain open. Atg15 membrane disruption, vacuolar fraction neutral-lipid activity and cytosolic compensation must remain distinct.",
+  "rationale": "The LDO\u2013Vac8 contact function contributes within a representative microlipophagy route, without sufficiency for engulfment or degradation. Residual uptake in LDO mutants, Vac8 pleiotropy, tag perturbations and condition-specific dependencies limit universal claims. GST pull-down uses co-expressed proteins in bacterial lysate, not separately purified components. Predicted binding geometry and competition with NVJ partners remain models. The extracted DeltaC98 versus DeltaC94 and 57 cells versus 57 sections wording remain unresolved representation discrepancies. Original 2024 figure pixels, supplementary strain/statistics tables, native stock sequences and independent scientific sign-off remain open. Atg15 membrane disruption, vacuolar fraction neutral-lipid activity and cytosolic compensation must remain distinct. The vacuolar comparison separates Atg1-dependent delivery from an Atg15 contribution to turnover. The identity of the enzyme that hydrolyzes the neutral lipid core remains open.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1083/jcb.202306120",
+   "DOI:10.1080/15548627.2015.1056969"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/lipophagy.html#lipophagy-contact-to-degradation-limits"
  },
