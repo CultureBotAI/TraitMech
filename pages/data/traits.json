@@ -267433,7 +267433,7 @@
       {
         "reference": "DOI:10.1128/AEM.01460-06",
         "snippet": "including the oxidized form of cysteine-pNA, cystinyl-pNA",
-        "notes": "Arima et al. directly measured purified recombinant wild-type Streptomyces septatus TH-2 SSAP turnover of an oxidized cysteinyl reporter, with p-nitroaniline release at pH 6 and 37 C. The publisher-derived text distinguishes wild-type from engineered variants. This is a mechanistic lead for a separate reporter assay, not a gene assignment to the diagnostic exemplars or proof that the API naphthylamide is identical."
+        "notes": "Arima et al. measured p-nitroaniline release from cystinyl-pNA by purified recombinant wild-type SSAP from Streptomyces septatus TH-2. In Table 1 the cystine reporter scores 10 and the leucine reporter 100 on the same relative scale. The assays used different pH values, so the comparison cannot isolate the effect of substrate identity. The authors tested neither the API ZYM naphthylamide nor the enzyme from a diagnostic isolate in this comparison. The evidence comes from publisher-derived text."
       },
       {
         "reference": "DOI:10.1016/0014-5793(93)81566-i",
@@ -267463,12 +267463,26 @@
     "discussions": [
       {
         "discussion_id": "cystine-arylamidase-activity-xref-gap",
-        "prompt": "Resolve an exact external ontology class for cystine arylamidase activity before adding a TraitRecord xref.",
+        "prompt": "Which ontology term describes a cell\u2019s ability to produce an enzyme that hydrolyzes cystine arylamides?",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "GO:0004177 denotes a broad aminopeptidase molecular function rather than an exact cellular cystine-arylamidase-production phenotype. An exact organism-level external class remains unresolved in this record.",
+        "rationale": "GO:0004177 covers aminopeptidase activity broadly. MicrO distinguishes the molecular function (MICRO:0001254) from the assay (MICRO:0000674). Both specify the diamide. This phenotype describes a cell that produces active enzyme and includes other cystine arylamides. Neither term is an exact match.",
         "posed_by": "codex",
-        "posed_date": "2026-09-11"
+        "posed_date": "2026-09-11",
+        "evidence": [
+          {
+            "reference": "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+            "snippet": "An aminopeptidase activity which cleaves the chromogenic substrate L-cystine-di-2-naphthylamide.\n",
+            "supports": "PARTIAL",
+            "explanation": "MicrO defines a molecular function on a specific substrate. It places the function under MICRO:0001253, which names the reduced cysteine derivative (CHEBI:90426). That hierarchy alone cannot show that one enzyme hydrolyzes both compounds."
+          },
+          {
+            "reference": "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+            "snippet": "uses the substrate L-cystine-di-2-naphthylamide",
+            "supports": "PARTIAL",
+            "explanation": "MicrO links the assay to the diamide and to MICRO:0001254. The product link points to CHEBI:88330, the class of N-(2-naphthyl)carboxamides. Free 2-naphthylamine has a separate identifier (CHEBI:27878). The product link cannot establish release of the free amine."
+          }
+        ]
       },
       {
         "discussion_id": "cystine-arylamidase-activity-causal-graph-source-gap",
@@ -267478,7 +267492,7 @@
         "attaches_to": [
           "causal_graphs"
         ],
-        "rationale": "The English reading table in the June 2009 API ZYM insert and the later diagnostic table both name L-cystyl-2-naphthylamide. Neither table identifies the structure as the monoamide (CHEBI:90427) or the diamide (CHEBI:90428). The diagnostic result alone cannot establish how many bonds were cleaved or assign EC 3.4.11.3.\n\nThe nitroanilide studies concern a different reporter. Arima and colleagues measured wild-type SSAP from Streptomyces septatus TH-2. The unreviewed Q75V72 entry (entry 46, sequence 1) has no proteome or experimental PDB cross-reference.\n\nIn yeast, the purified yscXVI preparation lost activity after metal chelation and regained it when the investigators supplied metal ions. These observations support a requirement for metal but leave the native ion and protein sequence open. Activity persisted in YHH26, the strain lacking yscII. The authors therefore excluded yscII.\n\nThe similar names can hide a second distinction. Tisljar and Wolf tentatively equated yscI with LAP IV and yscII with LAP I. The UniProtKB entry P14904 lists APE1, LAP4 and YSC1 for strain S288C. Its cited gene paper names yscI. The YHH26 comparison did not test yscI. A direct link between the purified yscXVI and a sequence is still missing.\n\nSong and colleagues list Cys-pNA among the exceptions to hydrolysis by An-APa. The abbreviation leaves the oxidation state unclear. The paper supplies no positive link between this enzyme and cystinyl reporter turnover. A sequence assignment for one purified enzyme would still require separate evidence before it could explain the diagnostic result in another organism.",
+        "rationale": "The June 2009 API ZYM insert and the diagnostic study both name L-cystyl-2-naphthylamide. MicrO lists that name as a related synonym for an assay using the diamide (CHEBI:90428). Neither diagnostic table distinguishes the diamide from the monoamide (CHEBI:90427). A positive result cannot establish how many bonds the enzyme cleaved or identify it as EC 3.4.11.3.\n\nArima and colleagues showed that wild-type SSAP from Streptomyces septatus TH-2 released p-nitroaniline from cystinyl-pNA. The sequence citation for Q75V72 identifies TH-2. The unreviewed entry (version 46, sequence 1) lacks a proteome or experimental structure link. The authors tested a different reporter from the one in API ZYM.\n\nIn yeast, the purified yscXVI preparation lost activity after metal chelation and regained it when the investigators supplied metal ions. These observations support a requirement for metal but leave the native ion and protein sequence open. Activity persisted in YHH26, the strain lacking yscII. The authors therefore excluded yscII.\n\nThe similar names can hide a second distinction. Tisljar and Wolf tentatively equated yscI with LAP IV and yscII with LAP I. The UniProtKB entry P14904 lists APE1, LAP4 and YSC1 for strain S288C. Its cited gene paper names yscI. The YHH26 comparison did not test yscI. A direct link between the purified yscXVI and a sequence is still missing.\n\nSong and colleagues list Cys-pNA among the exceptions to hydrolysis by An-APa. The abbreviation leaves the oxidation state unclear. The paper supplies no positive link between this enzyme and cystinyl reporter turnover. A sequence assignment for one purified enzyme would still require separate evidence before it could explain the diagnostic result in another organism.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
@@ -267511,6 +267525,18 @@
             "supports": "PARTIAL",
             "snippet": "abolished by chelating agents and restored",
             "explanation": "Table III sets untreated activity at 100 and reports 4 after EDTA. The abstract describes a loss of activity. The table retains a small residual signal. Separate additions of manganese, zinc or cobalt restored activity to different degrees. These comparisons support metal dependence without identifying the native metal or the gene."
+          },
+          {
+            "reference": "DOI:10.1016/j.bbrc.2004.03.082",
+            "snippet": "the Ssap gene was cloned and sequenced",
+            "supports": "PARTIAL",
+            "explanation": "Arima and colleagues identify SSAP in strain TH-2. UniProtKB Q75V72 cites this study for the sequence and links AB125216 to BAD16780.1. The authors distinguish the related aminopeptidase from Streptomyces griseus. Its structure cannot stand in for a structure of SSAP."
+          },
+          {
+            "reference": "DOI:10.1128/AEM.01460-06",
+            "snippet": "Relative to that with pNA",
+            "supports": "PARTIAL",
+            "explanation": "In Table 3 the wild-type rates for cystinyl-pNA and the methyl ester are 6.2 and 0.18 \u00b5mol/min/mg. Dividing the ester rate by the arylamide rate gives the reported 0.03 after rounding. The prose reverses that order. Only the arylamide measurement bears directly on this phenotype."
           }
         ]
       }
@@ -267556,6 +267582,13 @@
         "curator": "codex",
         "action": "CURATE_YEAST_AMINOPEPTIDASE_EVIDENCE",
         "changes": "Trace cystinyl reporter cleavage to the FABYSD-17C preparation and separate it from the YHH26 control. Compare the residual activity in Table III with the abstract. Distinguish yscI, yscII and yscXVI and retain the open protein assignment.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T13:40:38Z",
+        "curator": "codex",
+        "action": "REVIEW_STREPTOMYCES_CYSTINYL_REPORTER",
+        "changes": "Compare the MicrO substrate and product links with ChEBI. Trace SSAP to the TH-2 sequence paper and check the direction of the wild-type ratio in Table 3. Keep the protein assignment and exact phenotype mapping open.",
         "llm_assisted": true
       }
     ]

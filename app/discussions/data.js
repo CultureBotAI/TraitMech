@@ -16756,7 +16756,7 @@ window.searchData = [
  },
  {
   "discussion_id": "cystine-arylamidase-activity-xref-gap",
-  "prompt": "Resolve an exact external ontology class for cystine arylamidase activity before adding a TraitRecord xref.",
+  "prompt": "Which ontology term describes a cell\u2019s ability to produce an enzyme that hydrolyzes cystine arylamides?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -16764,10 +16764,13 @@ window.searchData = [
   "source_id": "traitmech:000147",
   "source_file": "cystine_arylamidase_activity.yaml",
   "attaches_to": [],
-  "rationale": "GO:0004177 denotes a broad aminopeptidase molecular function rather than an exact cellular cystine-arylamidase-production phenotype. An exact organism-level external class remains unresolved in this record.",
+  "rationale": "GO:0004177 covers aminopeptidase activity broadly. MicrO distinguishes the molecular function (MICRO:0001254) from the assay (MICRO:0000674). Both specify the diamide. This phenotype describes a cell that produces active enzyme and includes other cystine arylamides. Neither term is an exact match.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/cystine_arylamidase_activity.html#cystine-arylamidase-activity-xref-gap"
  },
@@ -16783,15 +16786,17 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The English reading table in the June 2009 API ZYM insert and the later diagnostic table both name L-cystyl-2-naphthylamide. Neither table identifies the structure as the monoamide (CHEBI:90427) or the diamide (CHEBI:90428). The diagnostic result alone cannot establish how many bonds were cleaved or assign EC 3.4.11.3.\n\nThe nitroanilide studies concern a different reporter. Arima and colleagues measured wild-type SSAP from Streptomyces septatus TH-2. The unreviewed Q75V72 entry (entry 46, sequence 1) has no proteome or experimental PDB cross-reference.\n\nIn yeast, the purified yscXVI preparation lost activity after metal chelation and regained it when the investigators supplied metal ions. These observations support a requirement for metal but leave the native ion and protein sequence open. Activity persisted in YHH26, the strain lacking yscII. The authors therefore excluded yscII.\n\nThe similar names can hide a second distinction. Tisljar and Wolf tentatively equated yscI with LAP IV and yscII with LAP I. The UniProtKB entry P14904 lists APE1, LAP4 and YSC1 for strain S288C. Its cited gene paper names yscI. The YHH26 comparison did not test yscI. A direct link between the purified yscXVI and a sequence is still missing.\n\nSong and colleagues list Cys-pNA among the exceptions to hydrolysis by An-APa. The abbreviation leaves the oxidation state unclear. The paper supplies no positive link between this enzyme and cystinyl reporter turnover. A sequence assignment for one purified enzyme would still require separate evidence before it could explain the diagnostic result in another organism.",
+  "rationale": "The June 2009 API ZYM insert and the diagnostic study both name L-cystyl-2-naphthylamide. MicrO lists that name as a related synonym for an assay using the diamide (CHEBI:90428). Neither diagnostic table distinguishes the diamide from the monoamide (CHEBI:90427). A positive result cannot establish how many bonds the enzyme cleaved or identify it as EC 3.4.11.3.\n\nArima and colleagues showed that wild-type SSAP from Streptomyces septatus TH-2 released p-nitroaniline from cystinyl-pNA. The sequence citation for Q75V72 identifies TH-2. The unreviewed entry (version 46, sequence 1) lacks a proteome or experimental structure link. The authors tested a different reporter from the one in API ZYM.\n\nIn yeast, the purified yscXVI preparation lost activity after metal chelation and regained it when the investigators supplied metal ions. These observations support a requirement for metal but leave the native ion and protein sequence open. Activity persisted in YHH26, the strain lacking yscII. The authors therefore excluded yscII.\n\nThe similar names can hide a second distinction. Tisljar and Wolf tentatively equated yscI with LAP IV and yscII with LAP I. The UniProtKB entry P14904 lists APE1, LAP4 and YSC1 for strain S288C. Its cited gene paper names yscI. The YHH26 comparison did not test yscI. A direct link between the purified yscXVI and a sequence is still missing.\n\nSong and colleagues list Cys-pNA among the exceptions to hydrolysis by An-APa. The abbreviation leaves the oxidation state unclear. The paper supplies no positive link between this enzyme and cystinyl reporter turnover. A sequence assignment for one purified enzyme would still require separate evidence before it could explain the diagnostic result in another organism.",
   "num_experiments": 0,
-  "num_evidence": 5,
+  "num_evidence": 7,
   "evidence_refs": [
    "DOI:10.1128/AEM.01460-06",
    "DOI:10.3389/fmicb.2023.1285950",
    "DOI:10.1016/0014-5793(93)81566-i",
    "DOI:10.1007/s10068-020-00813-8",
-   "DOI:10.1016/0014-5793(93)81566-i"
+   "DOI:10.1016/0014-5793(93)81566-i",
+   "DOI:10.1016/j.bbrc.2004.03.082",
+   "DOI:10.1128/AEM.01460-06"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/cystine_arylamidase_activity.html#cystine-arylamidase-activity-causal-graph-source-gap"
