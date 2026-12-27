@@ -77,8 +77,29 @@ discussions:
     in mating. Seek direct tests of the transition from spore availability to partner
     choice, and independent evidence for microbial routes without fusion. The existing
     record does not require a particular recombination pattern or genetic outcome.
+    In the time series, the first visible bud marks one possible first action. The
+    same spore can mate later. Conversely, a diploid endpoint cannot establish who
+    mated. Establishing this route requires evidence about the origin of both nuclei.
   posed_by: codex
   posed_date: '2026-10-05'
+  evidence:
+  - reference: DOI:10.1091/mbc.E18-08-0528
+    snippet: the first time point with a visible bud
+    supports: PARTIAL
+    explanation: McClure et al. (2018) used this endpoint for separated spores. It
+      cannot date nuclear fusion in the intact tetrad in Figure 2E.
+  - reference: DOI:10.1083/jcb.200507168
+    snippet: single isolated spores, which gave rise to homozygous diploids
+    supports: PARTIAL
+    explanation: Taxis et al. (2005) recovered diploids from single spores as well
+      as from pairs. This comparison is separate from the marker counts in Figure
+      7C.
+  - reference: DOI:10.1083/jcb.200507168
+    snippet: isolated dyads that produced diploids with maximal amounts of preserved
+      heterozygosities
+    supports: PARTIAL
+    explanation: Taxis et al. (2005) distinguish the two pools by the heterozygosity
+      they retained. Ploidy by itself cannot distinguish their origins.
 curation_history:
 - timestamp: '2026-10-05T18:20:28Z'
   curator: codex
@@ -95,12 +116,19 @@ curation_history:
     compatible siblings mating after germination. Limit the graph to one route of
     automixis and verify eleven excerpts.
   llm_assisted: true
+- timestamp: '2026-12-27T21:09:26Z'
+  curator: codex
+  action: DISTINGUISH_CELL_AND_NUCLEAR_FUSION
+  changes: Separate the two parts of sibling mating and explain why nuclear fusion
+    restores diploidy in this route. Identify the spore that mated after budding and
+    distinguish its lineage from evidence about ploidy and marker retention in separate
+    experiments.
+  llm_assisted: true
 causal_graphs:
 - graph_id: budding_yeast_mating_between_sibling_spores
   title: Restoration of diploidy by sibling mating in budding yeast
-  description: The meiotic plaque helps partition haploid products into spores. Two
-    siblings of compatible mating types can mate after germination and restore diploidy
-    within one meiotic lineage.
+  description: Two compatible spores from one meiosis can mate after germination.
+    Their cytoplasms join in one cell. Fusion of their haploid nuclei restores diploidy.
   scope_status: MECHANISTIC
   scope_notes: This Saccharomyces cerevisiae route joins membrane assembly, spore
     production and observations of sibling mating from separate experiments. Mpc54p
@@ -108,7 +136,9 @@ causal_graphs:
     The graph concerns successful mating between products of one meiosis. Proximity
     and germination alone do not establish that outcome. Other forms of automixis
     can compensate for reduction without fusion. The Saccharomycodes stock example
-    supplies independent life-cycle context.
+    supplies independent life-cycle context. The time series identifies the mating
+    partners. The description of cell and nuclear fusion comes from the yeast life
+    cycle. The images do not time the two fusion events separately.
   nodes:
   - node_id: automixis_mpc54
     label: meiotic plaque component Mpc54p
@@ -161,8 +191,21 @@ causal_graphs:
     label: conjugation with cellular fusion
     node_type: BIOLOGICAL_PROCESS
     grounding: GO:0000747
-    description: In this route compatible siblings from one ascus mate. Their cells
-      and nuclei fuse to produce a diploid.
+    description: In the route shown, two compatible spores from the same ascus mate.
+      A spore that buds first can still mate with a sibling in its next cell cycle.
+  - node_id: automixis_sibling_cytoplasmic_fusion
+    label: cytogamy
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0000755
+    description: The mating cells join their cytoplasms. Here cytogamy has the Gene
+      Ontology meaning of cell fusion. The ciliate phenotype with the same name involves
+      pairing without exchange of gametic nuclei.
+  - node_id: automixis_sibling_karyogamy
+    label: karyogamy involved in conjugation with cellular fusion
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0000742
+    description: The two haploid nuclei fuse inside the shared cell, forming a single
+      diploid nucleus.
   - node_id: automixis_trait
     label: automixis
     node_type: TRAIT
@@ -228,12 +271,54 @@ causal_graphs:
       notes: McClure et al. (2018), Results and Figure 2B–E. The illustrated YJM1418
         tetrad showed mating, the YJM1338 tetrad showed budding and a separate YJM1418
         example included delayed sibling mating.
+    - reference: DOI:10.1091/mbc.E18-08-0528
+      snippet: the original early germinator mating with an intratetrad partner in
+        its second cell cycle
+      notes: McClure et al. (2018), Figure 2E. The YJM1418 spore that first produced
+        a bud later mated with a sibling. The authors identify the original spore
+        as the partner.
   - subject: automixis_sibling_mating
+    predicate: includes
+    predicate_id: biolink:has_part
+    object: automixis_sibling_cytoplasmic_fusion
+    description: Fusion of the two mating cells brings the contents of both siblings
+      into a common cytoplasm.
+    evidence:
+    - reference: DOI:10.1091/mbc.E18-08-0528
+      snippet: eventual fusion of the cells and nuclei
+      notes: McClure et al. (2018), Introduction. The authors describe cell fusion
+        as part of successful mating. Figure 2 tracks partners but does not measure
+        cytoplasmic mixing.
+  - subject: automixis_sibling_mating
+    predicate: includes
+    predicate_id: biolink:has_part
+    object: automixis_sibling_karyogamy
+    description: Successful mating in this yeast produces a zygote with one nucleus
+      containing both haploid contributions.
+    evidence:
+    - reference: DOI:10.1091/mbc.E18-08-0528
+      snippet: fusion of the cells and nuclei to form a diploid zygote
+      notes: McClure et al. (2018), Introduction. The life cycle explains where the
+        diploid nucleus comes from. The tetrad images do not separately resolve the
+        nuclei.
+  - subject: automixis_sibling_cytoplasmic_fusion
+    predicate: causally upstream of
+    predicate_id: RO:0002411
+    object: automixis_sibling_karyogamy
+    description: Cell fusion brings the two nuclei into one cytoplasm where they can
+      fuse. Sharing a cytoplasm alone does not establish nuclear fusion.
+    evidence:
+    - reference: DOI:10.1091/mbc.E18-08-0528
+      snippet: fusion of the cells and nuclei
+      notes: McClure et al. (2018), Introduction. The enabling role of a common cytoplasm
+        is an inference from this account and the process definitions in GO:0000755
+        and GO:0000742. The study did not measure a lag between the events.
+  - subject: automixis_sibling_karyogamy
     predicate: confers
     predicate_id: METPO:2007700
     object: automixis_trait
-    description: When the two partners are products of the same meiosis, fusion restores
-      diploidy with both nuclear contributions from one parent cell.
+    description: Fusion restores diploidy. The origin of both nuclei in the same meiosis
+      makes this route automictic.
     evidence:
     - reference: DOI:10.1091/mbc.E18-08-0528
       snippet: mate to regenerate a diploid
@@ -245,3 +330,9 @@ causal_graphs:
       notes: Taxis et al. (2005), Results and Figure 7C. Diploids retaining the markers
         support nonsister mating in a separate assay. Marker retention in a population
         cannot identify the ascus of origin of every mating pair. Panel B is a calculation.
+    - reference: DOI:10.1091/mbc.E18-08-0528
+      snippet: If a partner of the opposite mating type is available (e.g., a sibling
+        spore in a tetrad), germinating spores can mate to regenerate a diploid
+      notes: McClure et al. (2018), Introduction. Siblings of opposite mating types
+        provide the specific link between this general account of diploid formation
+        and the partners seen in Figure 2.

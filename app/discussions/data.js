@@ -15477,10 +15477,14 @@ window.searchData = [
   "source_id": "traitmech:000625",
   "source_file": "automixis.yaml",
   "attaches_to": [],
-  "rationale": "The budding yeast graph covers one fusion route. The spore production and sibling mating studies use different strains and endpoints. The pheromone reporter association cannot establish a unique cause of the strain differences in mating. Seek direct tests of the transition from spore availability to partner choice, and independent evidence for microbial routes without fusion. The existing record does not require a particular recombination pattern or genetic outcome.",
+  "rationale": "The budding yeast graph covers one fusion route. The spore production and sibling mating studies use different strains and endpoints. The pheromone reporter association cannot establish a unique cause of the strain differences in mating. Seek direct tests of the transition from spore availability to partner choice, and independent evidence for microbial routes without fusion. The existing record does not require a particular recombination pattern or genetic outcome. In the time series, the first visible bud marks one possible first action. The same spore can mate later. Conversely, a diploid endpoint cannot establish who mated. Establishing this route requires evidence about the origin of both nuclei.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1091/mbc.E18-08-0528",
+   "DOI:10.1083/jcb.200507168",
+   "DOI:10.1083/jcb.200507168"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/automixis.html#automixis-mechanism-and-coverage"
  },
