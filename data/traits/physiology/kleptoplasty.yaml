@@ -45,6 +45,14 @@ evidence:
     functional absence. Full text and figures were not accessed; no canonical example
     or nitrogen/sulfur mechanism is imported. Host versus plastid assimilation remains
     unresolved.
+- reference: DOI:10.1093/ismejo/wrag204
+  snippet: sequestered plastids (sPls) are no longer surrounded by the cryptophyte
+    periplast but remain cup-shaped
+  notes: Jacobs et al., Figure 1. The centrin signal outlining the prey in the feeding
+    panel disappears while the photosystem II D1 signal still outlines plastids. Loss
+    of this exterior marker suggests removal or digestion of the periplast. Its fate
+    cannot be determined from staining alone. The researchers collected the microscopy
+    and RNA samples in separate experiments.
 canonical_examples:
 - taxon_id: NCBITaxon:1112050
   taxon_label: Rapaza viridis
@@ -57,6 +65,13 @@ canonical_examples:
     Collection provenance at https://mcc.nbrp.jp/strainList.do?strainId=4475&strainNumberEn=NIES-4477
     conflicts with the primary papers on the ATCC alias; retain NIES-4477 without
     silently equating the conflicting aliases.
+- taxon_id: NCBITaxon:1132834
+  taxon_label: Mesodinium chamaeleon
+  reference: DOI:10.1093/ismejo/wrag204
+  note: Mesodinium chamaeleon NRMC-1802 acquired plastids from Storeatula major strain
+    g. Figure 1 shows cup-shaped plastids on days 1 and 2 and an enlarged plastid
+    alongside a prey nucleus on day 21. The images sample different cells, so the
+    age of an individual plastid remains unknown.
 discussions:
 - discussion_id: kleptoplasty-retention-and-hierarchy-scope
   prompt: Keep plastid retention distinct from uptake and acquired photosynthesis.
@@ -72,9 +87,25 @@ discussions:
     not generalized to all kleptoplasty. Retain phenotype METPO:1000059 pending a
     closer organelle-acquisition hierarchy. No fixed retention duration, plastid replication,
     complete nutritional dependence or loss of every other prey organelle is asserted.
-    No unverified synonym or ontology xref is added.
+    No unverified synonym or ontology xref is added. The two hosts illustrate why
+    the fate of the prey nucleus needs its own assessment. Rapaza loses the algal
+    nucleus during sorting. Mesodinium chamaeleon retains nuclear material alongside
+    plastids. See karyoklepty (traitmech:000630) for the separate question of nuclear
+    retention and use.
   posed_by: codex
   posed_date: '2026-10-05'
+  evidence:
+  - reference: DOI:10.1073/pnas.2220100120
+    snippet: the nucleus of Tetraselmis sp. was eliminated
+    notes: Karnkowska et al., Results on plastid sorting. The authors report nuclear
+      loss and refer to their supplementary Figure S3. This comparison relies on the
+      written result. The route of nuclear loss remains unresolved.
+  - reference: DOI:10.1093/ismejo/wrag204
+    snippet: a single KN remained closely associated with each plastid
+    notes: Jacobs et al., Results and Figures 1 and S1B. The authors describe close
+      association. Counts of nuclei and distinguishable plastids covary across ciliates,
+      with some points off the equality line. The counts cannot establish an invariant
+      ratio or a mechanism of inheritance.
 - discussion_id: kleptoplasty-rapaza-strain-alias-conflict
   prompt: Resolve the discordant ATCC alias with the collection.
   kind: CURATION_TODO
@@ -117,21 +148,48 @@ curation_history:
     from the membrane model. Keep donor recognition, protein import and the collection
     alias unresolved.
   llm_assisted: true
+- timestamp: '2026-12-27T01:44:21Z'
+  curator: codex
+  action: TRACE_PLASTID_SORTING_AND_CARGO_FATES
+  changes: Connect engulfment to phagosome formation and identify the incoming plastid
+    in the Rapaza graph. Distinguish the proposed location of sorting from observed
+    expulsion. Add Mesodinium chamaeleon as a second example of plastid retention
+    and document its accompanying prey nucleus.
+  llm_assisted: true
 causal_graphs:
 - graph_id: rapaza_plastid_separation
   title: How Rapaza keeps a plastid while expelling the rest of its prey
-  description: Rapaza viridis NIES-4477 engulfs a whole Tetraselmis cell. Inside the
-    compartment that holds the prey, the plastid separates from the material the host
-    expels. The plastid stays inside Rapaza and later subdivides.
+  description: Rapaza viridis NIES-4477 engulfs a whole Tetraselmis cell. In the resulting
+    phagosome, the incoming plastid separates from the rest of the prey cytoplasm.
+    Rapaza expels that material and keeps the plastid.
   scope_status: PHYSICAL_MECHANISM
-  scope_notes: Karnkowska et al. followed ingestion and expulsion by microscopy. Figure
-    1 shows prey material leaving the host and plastid material remaining inside.
-    The authors place the separation within the phagosome in their model in Figure
-    2. The graph explains selective retention in this host and prey pair. It leaves
-    the recognition signal, origin of the surrounding membranes and maintenance of
-    photosynthesis open.
+  scope_notes: Karnkowska et al. show the whole prey cell inside Rapaza and distinguish
+    its plastid from older kleptoplasts in the same host. Figure 1 documents ingestion,
+    expulsion and subsequent plastid subdivision in a time series. The fixed sections
+    sample different cells. Figure 2 places sorting inside the phagosome. The mechanism
+    of recognition, the origin of the membranes around the retained plastid and the
+    maintenance of photosynthesis remain open. This graph applies only to the Rapaza
+    and Tetraselmis pair.
   physical_driver: prey_plastid_segregation_inside_phagosome
   nodes:
+  - node_id: rapaza_prey_engulfment
+    label: phagocytosis, engulfment
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0006911
+    description: Rapaza encloses an entire Tetraselmis cell. This step ends at uptake,
+      before the prey components have different fates.
+  - node_id: rapaza_prey_phagosome
+    label: phagocytic vesicle
+    node_type: ORGANELLE
+    grounding: GO:0045335
+    description: The phagosome initially encloses the whole alga, including its plastid
+      and the cytoplasm that Rapaza later expels.
+  - node_id: rapaza_incoming_prey_plastid
+    label: plastid
+    node_type: ORGANELLE
+    grounding: GO:0009536
+    description: The plastid inside the newly ingested alga has a conspicuous large
+      pyrenoid. Older kleptoplasts can already be present elsewhere in the host.
   - node_id: prey_plastid_segregation_inside_phagosome
     label: Separation of the prey plastid inside the phagosome
     node_type: BIOLOGICAL_PROCESS
@@ -145,6 +203,49 @@ causal_graphs:
       parts of the ingested cell.
     grounding: traitmech:000629
   edges:
+  - subject: rapaza_prey_engulfment
+    predicate: has output
+    predicate_id: RO:0002234
+    object: rapaza_prey_phagosome
+    description: Engulfment forms the phagosome that encloses the prey.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: R. viridis captures and engulfs cells of Tetraselmis sp., forming the
+        phagosome
+      notes: Karnkowska et al., Figure 1A–C. The authors identify phagosome formation
+        during capture of the alga.
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: The cell of Tetraselmis is entirely contained within the phagosome
+        of R. viridis
+      notes: Figure 1M. An early electron micrograph shows the complete algal cell
+        within the compartment. The section establishes enclosure. Retention becomes
+        evident only after the host expels other prey material.
+  - subject: rapaza_prey_phagosome
+    predicate: contains process
+    predicate_id: BFO:0000067
+    object: prey_plastid_segregation_inside_phagosome
+    description: The authors place separation of the plastid from the surrounding
+      prey cytoplasm inside this phagosome.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: R. viridis segregates the plastid of the ingested Tetraselmis from
+        the other cytoplasmic components within the phagosome
+      notes: Figure 2B interprets the enclosed prey in Figure 1M and the expulsion
+        in Figure 1D–F. The drawing locates sorting inside the compartment. The images
+        leave the detailed membrane rearrangements unresolved.
+  - subject: rapaza_incoming_prey_plastid
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: prey_plastid_segregation_inside_phagosome
+    description: The plastid separated from the prey cytoplasm belongs to the newly
+      engulfed alga.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220100120
+      snippet: a whole Tetraselmis cell containing its plastid (TP)
+      notes: Figure 1M labels the incoming plastid TP and its large pyrenoid Tpy.
+        The same section distinguishes previously captured kleptoplasts labeled kP.
+        Figure 1D–F and the accompanying Results identify which part of the prey Rapaza
+        keeps.
   - subject: prey_plastid_segregation_inside_phagosome
     predicate: causes
     predicate_id: biolink:causes
