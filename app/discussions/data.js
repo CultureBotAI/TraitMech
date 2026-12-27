@@ -16493,12 +16493,15 @@ window.searchData = [
   "source_file": "cellular_contraction.yaml",
   "attaches_to": [
    "causal_graphs#cellcon_stentor_protein_contributions",
-   "causal_graphs#cellcon_vorticella_projection_geometry"
+   "causal_graphs#cellcon_vorticella_projection_geometry",
+   "causal_graphs#cellcon_heliozoan_projection_withdrawal"
   ],
-  "rationale": "The Stentor example links Sfi1 and centrin 3 to active body shortening. The WM001 reference sequences do not establish the complete sequences in Carolina stock 131598. The author manuscript provides the experimental comparisons. Figures 1 and 3 show localization and antibody bands. The original contraction panels in Figure 6 and supplementary controls still need inspection. The Figure 6J control conflicts with the direction stated in its caption. Sfi1 cross-depletion and antibody specificity complicate attribution. How these proteins generate force, whether centrin redistribution mediates the phenotype and how the cell recovers remain open. The separate Vorticella graph explains how coiling reduces stalk extension. Force generation in the stalk and rapid shortening of heliozoan projections remain open. Some historical reports give only abstract-level support for the present assessment.",
+  "rationale": "The Stentor example links Sfi1 and centrin 3 to active body shortening. The WM001 reference sequences do not establish the complete sequences in Carolina stock 131598. The author manuscript provides the experimental comparisons. Figures 1 and 3 show localization and antibody bands. The original contraction panels in Figure 6 and supplementary controls still need inspection. The Figure 6J control conflicts with the direction stated in its caption. Sfi1 cross-depletion and antibody specificity complicate attribution. How these proteins generate force, whether centrin redistribution mediates the phenotype and how the cell recovers remain open.\n\nTwo other cells reduce the reach of a projection in different ways. In Vorticella, coiling brings the ends of the stalk closer together. In Raphidocystis contractilis, a mechanical disturbance triggers withdrawal of the axopodia around the cell. Both responses leave the source of the inward force open.\n\nIkeda et al. recorded the living heliozoan before and after stimulation. Their Figure 4 shows why the live observation matters. Several ways of preserving cells also left short axopodia. Figures 5 and 7 show a change in the distribution of tubulin in fixed cells. They cannot establish whether microtubules broke before the projections began to shorten. The earlier study by Khan et al. reports a requirement for extracellular calcium under its own test conditions. Only its abstract was available for this comparison.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.2108/zsj.20.1367"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/cellular_contraction.html#cellular-contraction-provenance-and-mechanism"
  },

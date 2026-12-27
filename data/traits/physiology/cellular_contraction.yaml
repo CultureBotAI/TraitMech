@@ -82,7 +82,7 @@ discussions:
     assay-stock sequences.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: The Stentor example links Sfi1 and centrin 3 to active body shortening.
+  rationale: 'The Stentor example links Sfi1 and centrin 3 to active body shortening.
     The WM001 reference sequences do not establish the complete sequences in Carolina
     stock 131598. The author manuscript provides the experimental comparisons. Figures
     1 and 3 show localization and antibody bands. The original contraction panels
@@ -90,15 +90,36 @@ discussions:
     conflicts with the direction stated in its caption. Sfi1 cross-depletion and antibody
     specificity complicate attribution. How these proteins generate force, whether
     centrin redistribution mediates the phenotype and how the cell recovers remain
-    open. The separate Vorticella graph explains how coiling reduces stalk extension.
-    Force generation in the stalk and rapid shortening of heliozoan projections remain
-    open. Some historical reports give only abstract-level support for the present
-    assessment.
+    open.
+
+
+    Two other cells reduce the reach of a projection in different ways. In Vorticella,
+    coiling brings the ends of the stalk closer together. In Raphidocystis contractilis,
+    a mechanical disturbance triggers withdrawal of the axopodia around the cell.
+    Both responses leave the source of the inward force open.
+
+
+    Ikeda et al. recorded the living heliozoan before and after stimulation. Their
+    Figure 4 shows why the live observation matters. Several ways of preserving cells
+    also left short axopodia. Figures 5 and 7 show a change in the distribution of
+    tubulin in fixed cells. They cannot establish whether microtubules broke before
+    the projections began to shorten. The earlier study by Khan et al. reports a requirement
+    for extracellular calcium under its own test conditions. Only its abstract was
+    available for this comparison.'
   posed_by: codex
   posed_date: '2026-10-14'
   attaches_to:
   - causal_graphs#cellcon_stentor_protein_contributions
   - causal_graphs#cellcon_vorticella_projection_geometry
+  - causal_graphs#cellcon_heliozoan_projection_withdrawal
+  evidence:
+  - reference: DOI:10.2108/zsj.20.1367
+    snippet: For inducing contraction, extracellular Ca(2+) was required.
+    supports: PARTIAL
+    explanation: Khan et al. used the name Raphidiophrys contractilis. The requirement
+      applies to their induced response. The species name alone cannot establish that
+      the later flow study used the same stock or identify the step at which calcium
+      acts.
 curation_history:
 - timestamp: '2026-10-14T22:35:09Z'
   curator: codex
@@ -156,6 +177,13 @@ curation_history:
     between turns in a genus-level study. Retain the Stentor body response and its
     protein evidence unchanged. Keep the origin of force and the mechanism of axopodial
     shortening open.
+  llm_assisted: true
+- timestamp: '2026-12-27T15:37:22Z'
+  curator: codex
+  action: CURATE_AXOPODIAL_TRIGGER
+  changes: Link a disturbance in the surrounding liquid to coordinated axopodial withdrawal.
+    Distinguish the live response from shortening during preservation. Keep the source
+    of the inward force open.
   llm_assisted: true
 causal_graphs:
 - graph_id: cellcon_stentor_protein_contributions
@@ -367,6 +395,56 @@ causal_graphs:
         of the junction with the cell body. This distinction explains how coiling
         changes the span. It does not establish a constant contour length in every
         species.
+- graph_id: cellcon_heliozoan_projection_withdrawal
+  title: How moving liquid triggers withdrawal of a heliozoan’s projections
+  description: A disturbance in the water around Raphidocystis contractilis can make
+    its radial projections draw in. This is a form of cellular contraction in which
+    the projections shorten while the cell body stays roughly spherical.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: Ikeda et al. observed the response in a living cell and attributed
+    the stimulus to fluid shear. Gentle flow in a separate chamber test did not elicit
+    rapid withdrawal. The study gives no local stress measurement and does not identify
+    the source of the inward force. The response concerns the axopodia. The images
+    do not show shortening of the cell body.
+  physical_driver: cellcon_shear_at_heliozoan_surface
+  nodes:
+  - node_id: cellcon_shear_at_heliozoan_surface
+    label: Fluid shear at the cell surface
+    node_type: STATE
+    description: Moving liquid exerts a tangential force on the exposed surface of
+      a cell with extended axopodia. The disturbance acts as a mechanical stimulus.
+  - node_id: cellcon_axopodial_response
+    label: cell body or cytoplasmic projection contraction
+    grounding: traitmech:000729
+    node_type: TRAIT
+    description: Here the cell shortens its cytoplasmic projections. The axopodia
+      that previously radiated far from the cell body withdraw together.
+  edges:
+  - subject: cellcon_shear_at_heliozoan_surface
+    predicate: causes
+    predicate_id: biolink:causes
+    object: cellcon_axopodial_response
+    description: A sudden disturbance of the surrounding liquid triggers coordinated
+      withdrawal of the axopodia in Raphidocystis contractilis. The projections shorten
+      around the cell, reducing their reach in many directions at once.
+    evidence:
+    - reference: DOI:10.4467/16890027AP.20.001.12157
+      snippet: induced even by subtle fluid shear stress
+      notes: Ikeda et al. (2020), page 8. The authors identify fluid shear as the
+        stimulus. The cell supplies the response. The experiment does not show how
+        it generates the force for withdrawal.
+    - reference: DOI:10.4467/16890027AP.20.001.12157
+      snippet: all axopodia retracted into the cell body
+      notes: Ikeda et al. (2020), page 3 and Figure 1A–B on page 4. Video microscopy
+        showed the projections withdrawing together after a drop of medium disturbed
+        the liquid. The authors report a remaining length below one tenth of the initial
+        length. Some tips lie outside the first panel, so the images alone cannot
+        give that fraction.
+    - reference: DOI:10.4467/16890027AP.20.001.12157
+      snippet: did not evoke rapid axopodial contraction
+      notes: Ikeda et al. (2020), pages 3 and 5. Gentle flow of culture medium in
+        the chamber did not trigger rapid withdrawal. A volume per unit time in that
+        chamber cannot specify the shear stress at the cell surface.
 canonical_examples:
 - taxon_id: NCBITaxon:5963
   taxon_label: Stentor coeruleus
@@ -384,3 +462,10 @@ canonical_examples:
     body toward the attachment site against the flow. Figures 1A and 2A–B show the
     change in position and the projected stalk length. The authors identify the laboratory
     culture to species. The original isolate is unknown.
+- taxon_id: NCBITaxon:2792838
+  taxon_label: Raphidocystis contractilis
+  reference: DOI:10.4467/16890027AP.20.001.12157
+  note: Ikeda et al. (2020) observed the long radial projections of a living cell
+    withdraw together after a disturbance in the surrounding liquid. Figure 1 shows
+    the change in the projections, called axopodia. The species also appears in the
+    literature as Raphidiophrys contractilis. The study gives no culture accession.
