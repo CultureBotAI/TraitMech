@@ -12018,6 +12018,29 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/flagellated.html#flagellated-primary-assembly-scope"
  },
  {
+  "discussion_id": "flask-shaped-neck-width",
+  "prompt": "What sets the width of the neck as Lacrymaria olor extends?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "flask shaped",
+  "source_id": "METPO:1000675",
+  "source_file": "flask_shaped.yaml",
+  "attaches_to": [
+   "causal_graphs#lacrymaria_neck_unfolding"
+  ],
+  "rationale": "Qin et al. distinguish helical folding of the neck from small local bends in its supporting fibers. The authors report that the neck widens as the helix folds during contraction. Their images compare cell states. They leave open how much each type of folding changes the width of a given segment as it extends again. The physical models of Flaum and Prakash explain how folds guide extension. A further question is how the cell first establishes a narrow neck next to a broad body.",
+  "num_experiments": 0,
+  "num_evidence": 3,
+  "evidence_refs": [
+   "DOI:10.1016/j.cub.2024.09.003",
+   "DOI:10.1016/j.cub.2024.09.003",
+   "DOI:10.1126/science.adk5511"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/flask_shaped.html#flask-shaped-neck-width"
+ },
+ {
   "discussion_id": "adhesive-column-scope-and-parent",
   "prompt": "Resolve a closer fungal trap-morphology parent.",
   "kind": "CURATION_TODO",
@@ -21656,9 +21679,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1070,
- "total_knowledge_gaps": 718,
- "total_source_entries": 706,
+ "total_discussions": 1071,
+ "total_knowledge_gaps": 719,
+ "total_source_entries": 707,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

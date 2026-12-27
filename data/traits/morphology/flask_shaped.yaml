@@ -32,15 +32,15 @@ canonical_examples:
     varies as the neck extends and retracts.
 causal_graphs:
 - graph_id: flask_outline_and_reversible_ciliate_neck_extension
-  title: A narrow mobile neck gives a ciliate its flask outline
-  description: In Lacrymaria olor the folded surface opens as a narrow neck extends
-    from the wider cell body. Ciliary activity and contraction rearrange the helical
-    cytoskeleton as the neck lengthens and shortens.
+  title: Neck movement and the outline of a ciliate
+  description: A distinct neck at the front of a broader cell gives Lacrymaria olor
+    a flask outline. The neck repeatedly lengthens and shortens. The two movements
+    involve changes in a helical framework beneath the surface.
   scope_status: NONMECHANISTIC
-  scope_notes: The class describes the relative widths of two regions of a cell. The
-    ciliate example explains how an existing neck can change length. It leaves the
-    origin of that neck open. A polar bud, a stalk or a pear outline alone does not
-    establish the geometry, and no common protein mechanism is implied.
+  scope_notes: This graph relates the outline to the anatomy of the cell and describes
+    the movement cycle. Localization of cortical structures alone cannot explain how
+    a neck forms. The physical graph covers how an existing neck projects from the
+    body during extension.
   nodes:
   - node_id: flask_shaped_trait
     label: flask shaped
@@ -80,13 +80,6 @@ causal_graphs:
     node_type: CELLULAR_LOCALIZATION
     description: A microtubule network in the cortex of Lacrymaria.
     grounding: GO:0015630
-  - node_id: cortical_membrane_folds
-    label: unfolding of the ciliate surface
-    node_type: BIOLOGICAL_PROCESS
-    description: Folds in the layered surface open as the neck extends.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Unfolding here describes a geometric change in the cell surface
-      and cortex. It is distinct from unfolding of a protein.
   - node_id: cell_projection
     label: cell projection
     node_type: CELLULAR_LOCALIZATION
@@ -119,23 +112,18 @@ causal_graphs:
       snippet: the microtubule cytoskeleton
       notes: The named network is one component of the cortex.
     predicate_id: biolink:located_in
-  - subject: cortical_membrane_folds
-    predicate: occurs in
-    object: cell_cortex
-    description: The layered cortex and membrane unfold together.
+  - subject: cell_cortex
+    predicate: contributes to
+    object: extension_of_ciliate_neck
+    description: The cortex and membrane unfold together as the neck extends.
     evidence:
     - reference: DOI:10.1126/science.adk5511
       snippet: layered cortical cytoskeleton and membrane architecture
-      notes: The study relates the folds to the architecture of this cell surface.
-    predicate_id: biolink:occurs_in
-  - subject: cortical_membrane_folds
-    predicate: contributes to
-    object: extension_of_ciliate_neck
-    description: Opening the surface folds allows a large increase in neck length.
-    evidence:
+      notes: Flaum and Prakash identify the folded layers of the cell surface.
     - reference: DOI:10.1126/science.adk5511
       snippet: enables hyperextensions through the folding and unfolding
-      notes: The fold geometry provides a physical explanation for repeatable extension.
+      notes: Opening those folds allows repeated extension of the neck. The physical
+        graph follows this change in outline.
     predicate_id: RO:0002326
   - subject: cilium_movement
     predicate: contributes to
@@ -207,6 +195,116 @@ causal_graphs:
       notes: The outline is clearest when the neck projects beyond the rest of the
         cell.
     predicate_id: METPO:2007700
+- graph_id: lacrymaria_neck_unfolding
+  title: How unfolding reveals the flask outline of Lacrymaria olor
+  description: A resting cell has a compact outline. As folds in the cell surface
+    open, a slender neck extends well beyond the wider body. The contrast between
+    these two regions gives the extended cell its flask shape.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: Flaum and Prakash identify unfolding as the physical basis of extreme
+    extension. Coyle et al. tracked neck movement in single cells. Qin et al. show
+    the difference in width between the extended neck and the body. The geometric
+    inference concerns the outline visible during extension. It assumes an existing
+    slender neck. The observations leave open how that region first forms, what sets
+    its width and which forces open the folds.
+  physical_driver: cortical_membrane_folds
+  nodes:
+  - node_id: cell_cortex
+    label: cell cortex
+    node_type: CELLULAR_LOCALIZATION
+    description: The peripheral region beneath the surface of the ciliate.
+    grounding: GO:0005938
+  - node_id: cortical_membrane_folds
+    label: opening of the neck folds
+    node_type: BIOLOGICAL_PROCESS
+    description: Folds in the membrane and underlying cortex open as the anterior
+      region extends.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: PATO:0001910 describes a folded surface. The node represents
+      the opening of the folds during movement. GO:0030030 covers organization of
+      projections more broadly.
+  - node_id: lacrymaria_neck_reach
+    label: neck extended beyond the cell body
+    node_type: STATE
+    description: The neck projects from the front of the cell. At full reach its length
+      can exceed the length of the body several times over.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0042995 names a projection. PATO:0001154 compares length to
+      width. This state compares how far the neck projects with the length of the
+      rest of the cell.
+  - node_id: lacrymaria_slender_neck
+    label: slender
+    node_type: QUALITY
+    description: The extended neck is thin for its length. In side view it is also
+      much narrower than the main body of the cell.
+    grounding: PATO:0002212
+  - node_id: lacrymaria_flask_outline
+    label: flask shaped
+    node_type: TRAIT
+    description: A cell shape with a broad body and a distinct, narrower neck at one
+      end.
+    grounding: METPO:1000675
+  edges:
+  - subject: cell_cortex
+    predicate: contributes to
+    object: cortical_membrane_folds
+    description: The cortex and the overlying membrane form the layers that unfold
+      together.
+    evidence:
+    - reference: DOI:10.1126/science.adk5511
+      snippet: layered cortical cytoskeleton and membrane architecture
+      notes: Flaum and Prakash identify the two layers involved in reversible extension.
+    predicate_id: RO:0002326
+  - subject: cortical_membrane_folds
+    predicate: causes
+    object: lacrymaria_neck_reach
+    description: Opening the folds lets the neck extend far beyond the body of the
+      cell.
+    evidence:
+    - reference: DOI:10.1126/science.adk5511
+      snippet: enables hyperextensions through the folding and unfolding
+      notes: Flaum and Prakash attribute the large change in reach to the geometry
+        of the folded surface.
+    - reference: DOI:10.1126/science.adk5511
+      snippet: reversibly and repeatably extending its necklike protrusion
+      notes: The same cell can extend the projection repeatedly.
+    - reference: DOI:10.1016/j.cub.2019.09.034
+      snippet: more than seven times its body length
+      notes: Coyle et al. compare the reach of the neck to the length of the body
+        in a separate study. This observation establishes the scale of movement.
+    predicate_id: biolink:causes
+  - subject: lacrymaria_neck_reach
+    predicate: causes
+    object: lacrymaria_flask_outline
+    description: As the thin neck projects farther from the front of the broad body,
+      the two regions become distinct in the outline of the cell.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2024.09.003
+      snippet: Four states of the Lacrymaria cell
+      notes: Qin et al., Figure 1A. The extended cell has a long, thin anterior region
+        above a much wider body. The resting cell has a compact outline. The panel
+        compares states.
+    - reference: DOI:10.1016/j.cub.2024.09.003
+      snippet: the cell repeatedly extends and contracts its neck
+      notes: Qin et al. describe the change in reach within the active state. The
+        flask outline is most apparent during extension.
+    predicate_id: biolink:causes
+  - subject: lacrymaria_slender_neck
+    predicate: contributes to
+    object: lacrymaria_flask_outline
+    description: The small width of the neck relative to the body distinguishes the
+      flask outline from uniform elongation.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2019.09.034
+      snippet: tip of a slender "neck"
+      notes: Coyle et al. describe the proportions of the mobile neck. The width comparison
+        with the body is visible in Qin et al., Figure 1A.
+    - reference: DOI:10.1016/j.cub.2024.09.003
+      snippet: helical folding accompanied by an increase in the diameter of the neck
+      notes: Qin et al., Figure 2A–B and accompanying text. The neck broadens as it
+        folds during contraction. The two panels show how the neck differs from the
+        body in active and resting cells.
+    predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-05-05T01:35:46.890141+00:00'
   curator: seed_from_metpo
@@ -286,3 +384,43 @@ curation_history:
     the origin of the neck. Remove the unrelated definition citation and the inference
     of bacterial wall growth from a pear-shaped cell.
   llm_assisted: true
+- timestamp: '2026-12-27T09:34:31Z'
+  curator: codex
+  action: TRACE_REVERSIBLE_NECK_EXTENSION_IN_LACRYMARIA_OLOR
+  changes: Trace how folds in the surface open and the narrow neck projects beyond
+    the wider body. Separate the physical explanation of reach from the description
+    of cortical structures and movement. Keep the origin and width of the neck open.
+  llm_assisted: true
+discussions:
+- discussion_id: flask-shaped-neck-width
+  prompt: What sets the width of the neck as Lacrymaria olor extends?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  attaches_to:
+  - causal_graphs#lacrymaria_neck_unfolding
+  rationale: Qin et al. distinguish helical folding of the neck from small local bends
+    in its supporting fibers. The authors report that the neck widens as the helix
+    folds during contraction. Their images compare cell states. They leave open how
+    much each type of folding changes the width of a given segment as it extends again.
+    The physical models of Flaum and Prakash explain how folds guide extension. A
+    further question is how the cell first establishes a narrow neck next to a broad
+    body.
+  posed_by: codex
+  posed_date: '2026-12-27'
+  evidence:
+  - reference: DOI:10.1016/j.cub.2024.09.003
+    snippet: full folding in the resting state
+    supports: PARTIAL
+    explanation: Qin et al., Figure 2B. The resting cell shows the fully folded configuration.
+  - reference: DOI:10.1016/j.cub.2024.09.003
+    snippet: small and local folding
+    supports: PARTIAL
+    explanation: The authors also distinguish smaller bends along the fibers from
+      the larger helical pattern. They do not assign a separate width change to each
+      scale.
+  - reference: DOI:10.1126/science.adk5511
+    snippet: Physical models of this curved crease origami
+    supports: PARTIAL
+    explanation: Flaum and Prakash distinguish the geometry of their models from observations
+      of living cells. The abstract gives no separate estimate of the effects on neck
+      width.
