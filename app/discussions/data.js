@@ -20288,7 +20288,7 @@ window.searchData = [
  },
  {
   "discussion_id": "proteaphagy-context-exemplars-and-mechanisms",
-  "prompt": "Resolve cargo recognition, tag effects, alternative triggers and experimental strain provenance.",
+  "prompt": "How does Atg11 contribute to proteasome turnover when Atg17 is absent?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -20296,12 +20296,16 @@ window.searchData = [
   "source_id": "traitmech:000645",
   "source_file": "proteaphagy.yaml",
   "attaches_to": [
-   "causal_graphs#atg7_regulatory_particle_turnover"
+   "causal_graphs#atg7_regulatory_particle_turnover",
+   "causal_graphs#proteaphagy_atg11_context"
   ],
-  "rationale": "The representative graph addresses one nitrogen-starvation route using a regulatory-particle reporter. The exact status of untagged complexes during transit and their recognition mechanism remain unresolved. The 2020 follow-up documents beta5-tag effects. Figure 1c lane labels and legend disagree about time. The 2016 Rpn10 caption and the corrected Figure S3 from the separate inactive-particle study remain outside the supported pathway. Further evidence is needed for quality-control turnover, additional lineages and natural exemplars. The S288c protein example does not identify the assayed stock.",
+  "rationale": "The Atg7 graph addresses one nitrogen-starvation route using a regulatory-particle reporter. The exact status of untagged complexes during transit and their recognition mechanism remain unresolved. The 2020 follow-up documents beta5-tag effects. Figure 1c lane labels and legend disagree about time. The 2016 Rpn10 caption and the corrected Figure S3 from the separate inactive-particle study remain outside the supported pathway. Further evidence is needed for quality-control turnover, additional lineages and natural exemplars. The S288c protein examples do not identify the assayed stock. The second graph describes the residual signal. The genetic comparison cannot distinguish a role in cargo selection from another function of the scaffold.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1016/j.jbc.2021.101494",
+   "DOI:10.1016/j.jbc.2021.101494"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/proteaphagy.html#proteaphagy-context-exemplars-and-mechanisms"
  },

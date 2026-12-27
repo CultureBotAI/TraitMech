@@ -301066,6 +301066,11 @@
         "reference": "DOI:10.1016/j.jbc.2021.101494",
         "snippet": "several conditions that activated general autophagy did not induce proteaphagy",
         "notes": "PMID 34919962, PMC8732087. The original abstract, Methods and selected body sections including Figure 4 text distinguish specific cargo turnover from general autophagy. Under nitrogen starvation a second deletion of ATG11 removed residual Rpn1 processing in the ATG17 deletion. Single deletions and rapamycin give different comparisons. The authors discuss a scaffold role and leave receptor recognition open. No universal ATG11 requirement is inferred. Figure pixels and supplements were outside this reading."
+      },
+      {
+        "reference": "DOI:10.1074/jbc.M115.699124",
+        "snippet": "a minor Atg17-independent pathway",
+        "notes": "Waite et al. (2016), Table 1 and Figure 3C. Free GFP from the regulatory subunit Rpn1 was weak but visible at the last time point in sJR882, which lacks Atg17. It was prominent in sJR900, which lacks Atg11. Panel D follows a different subunit, \u03b25. These single deletions raised the possibility of residual turnover through another route. The later study tested both deletions together."
       }
     ],
     "discussions": [
@@ -301080,14 +301085,27 @@
       },
       {
         "discussion_id": "proteaphagy-context-exemplars-and-mechanisms",
-        "prompt": "Resolve cargo recognition, tag effects, alternative triggers and experimental strain provenance.",
+        "prompt": "How does Atg11 contribute to proteasome turnover when Atg17 is absent?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "The representative graph addresses one nitrogen-starvation route using a regulatory-particle reporter. The exact status of untagged complexes during transit and their recognition mechanism remain unresolved. The 2020 follow-up documents beta5-tag effects. Figure 1c lane labels and legend disagree about time. The 2016 Rpn10 caption and the corrected Figure S3 from the separate inactive-particle study remain outside the supported pathway. Further evidence is needed for quality-control turnover, additional lineages and natural exemplars. The S288c protein example does not identify the assayed stock.",
+        "rationale": "The Atg7 graph addresses one nitrogen-starvation route using a regulatory-particle reporter. The exact status of untagged complexes during transit and their recognition mechanism remain unresolved. The 2020 follow-up documents beta5-tag effects. Figure 1c lane labels and legend disagree about time. The 2016 Rpn10 caption and the corrected Figure S3 from the separate inactive-particle study remain outside the supported pathway. Further evidence is needed for quality-control turnover, additional lineages and natural exemplars. The S288c protein examples do not identify the assayed stock. The second graph describes the residual signal. The genetic comparison cannot distinguish a role in cargo selection from another function of the scaffold.",
         "posed_by": "codex",
         "posed_date": "2026-10-06",
         "attaches_to": [
-          "causal_graphs#atg7_regulatory_particle_turnover"
+          "causal_graphs#atg7_regulatory_particle_turnover",
+          "causal_graphs#proteaphagy_atg11_context"
+        ],
+        "evidence": [
+          {
+            "reference": "DOI:10.1016/j.jbc.2021.101494",
+            "snippet": "Whether or not a subset of proteasomes use a selective autophagy receptor that binds Atg11 remains to be determined.",
+            "notes": "The authors leave open whether an unidentified receptor recruits Atg11 to this cargo. The processing measurements alone do not show an interaction."
+          },
+          {
+            "reference": "DOI:10.1016/j.jbc.2021.101494",
+            "snippet": "the free GFP levels might be below our detection limit",
+            "notes": "Waite et al. (2022), Figure 4A. With rapamycin, the authors detected no free GFP in cells lacking Atg17 and no difference between the ATG11 single deletion and wild type. A weak signal could escape detection, so the nitrogen-starvation result cannot be transferred to this comparison."
+          }
         ]
       }
     ],
@@ -301104,6 +301122,13 @@
         "curator": "codex",
         "action": "ADD_ATG7_PROTEAPHAGY_GRAPH",
         "changes": "Connect Atg7 to delivery of regulatory-particle cargo and distinguish reporter turnover from direct receptor recognition. Preserve the nutritional and strain context. Include the correction record and verify eight excerpts.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T02:59:27Z",
+        "curator": "codex",
+        "action": "ADD_CONTEXT_DEPENDENT_ATG11_EVIDENCE",
+        "changes": "Add a graph for residual regulatory-particle turnover in yeast lacking Atg17. Compare the single and double deletions, check the Rpn1 reporter against vacuolar controls and preserve the Atg7 graph. Keep cargo recognition open.",
         "llm_assisted": true
       }
     ],
@@ -301216,6 +301241,102 @@
                 "reference": "DOI:10.1074/jbc.M115.699124",
                 "snippet": "targeted for vacuolar degradation through autophagy",
                 "notes": "The yeast study combines Rpn1 reporter localization and cleavage with perturbation of autophagy and vacuolar proteolysis. The definition permits subcomplex turnover. The data do not quantify loss of all subunits, complete destruction of every particle, or intact 26S uptake."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "graph_id": "proteaphagy_atg11_context",
+        "title": "When does proteasome turnover depend on Atg11?",
+        "description": "In nitrogen-starved budding yeast lacking Atg17, Atg11 supports the residual turnover of proteasome regulatory-particle cargo. The effect becomes clear when the two single deletions are compared with the double deletion.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This comparison follows Rpn1-GFP in Saccharomyces cerevisiae. The measured response is release of free GFP. Separate vacuolar controls support its interpretation as cargo turnover. The graph covers the fraction that persists without Atg17. It does not assign a constitutive requirement for Atg11, identify a proteasome receptor or establish that intact 26S particles enter the vacuole. The same dependence has not been established for the core particle or for rapamycin treatment.",
+        "nodes": [
+          {
+            "node_id": "proteaphagy_atg11_scaffold",
+            "label": "Atg11 selective autophagy scaffold",
+            "node_type": "GENE_OR_PROTEIN",
+            "gene_symbols": [
+              "ATG11"
+            ],
+            "description": "Scaffold implicated by the residual regulatory-particle turnover observed in yeast lacking Atg17.",
+            "grounding": "InterPro:IPR040040",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q12527",
+                "protein_label": "Autophagy-related protein 11",
+                "gene_symbol": "ATG11",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002311",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 176,
+                "sequence_version": 1,
+                "role": "S288c reference for Atg11 (YPR049C). The study names SUB61 and SUB62 as the parental strains. The reference sequence does not identify the allele in the reporter strains.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1016/j.jbc.2021.101494",
+                    "snippet": "The autophagic degradation of the remaining proteasomes depended on Atg11.",
+                    "notes": "Waite et al. (2022), Figure 4A and Discussion. The genetic comparison names ATG11 in yeast. The reviewed UniProtKB entry links the gene to Atg11 on chromosome XVI of S288c and to InterPro family IPR040040. The study establishes a conditional requirement and leaves direct cargo binding unresolved."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "proteaphagy_residual_rp_turnover",
+            "label": "residual autophagic turnover of proteasome regulatory particles in the absence of Atg17",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Breakdown of regulatory-particle cargo during nitrogen starvation that remains detectable without Atg17. Release of GFP from tagged Rpn1 reports this component of turnover.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0061816 describes selective degradation of proteasomes by macroautophagy. The measured fraction concerns one subcomplex in a particular genetic background. The comparison does not establish a selective receptor or the precise route of uptake."
+          },
+          {
+            "node_id": "proteaphagy_residual_trait",
+            "label": "proteaphagy",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000645",
+            "description": "The capacity for autophagic degradation of proteasome cargo includes turnover of a regulatory subcomplex."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "proteaphagy_atg11_scaffold",
+            "predicate": "acts upstream of or within, positive effect",
+            "predicate_id": "RO:0004032",
+            "object": "proteaphagy_residual_rp_turnover",
+            "description": "Atg11 supports the residual turnover of Rpn1-containing cargo during nitrogen starvation when Atg17 is absent.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.jbc.2021.101494",
+                "snippet": "the residual autophagy of proteasomes in the atg17\u0394 strain was abolished after deletion of ATG11",
+                "notes": "Waite et al. (2022), Results and Figure 4A. The authors compared wild type, both single deletions and the double deletion after 24 hours. Removing Atg11 from cells already lacking Atg17 eliminated the residual processing signal. The caption reports three independent experiments. This reading uses the text and caption. The panel image and strain supplement were unavailable for this comparison."
+              },
+              {
+                "reference": "DOI:10.1074/jbc.M115.699124",
+                "snippet": "ATG11 deleted cells were still able to efficiently perform nitrogen-induced proteasome autophagy",
+                "notes": "Waite et al. (2016), Table 1 and Figure 3C. The single ATG11 deletion in sJR900 retained Rpn1-GFP processing. This limits the requirement to the tested background lacking Atg17. Panel C does not contain the double deletion."
+              }
+            ]
+          },
+          {
+            "subject": "proteaphagy_residual_rp_turnover",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "proteaphagy_residual_trait",
+            "description": "The residual autophagic breakdown of regulatory-particle cargo is one instance of proteaphagy.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M115.699124",
+                "snippet": "The small amount of free GFP observed in the Rpn1-GFP strain",
+                "notes": "Waite et al. (2016), Figure 3A and C. A weak free GFP band persisted in the Atg17 comparison, whereas loss of Atg7 prevented detectable processing in the separate control. The authors distinguish this regulatory-particle result from the \u03b25 reporter in panel D."
+              },
+              {
+                "reference": "DOI:10.1074/jbc.M115.699124",
+                "snippet": "the free GFP appears as a result of the activity of vacuolar acidic hydrolases",
+                "notes": "Waite et al. (2016), Figure 2A and C. Reduced vacuolar proteolysis suppressed release of GFP from Rpn1 despite persistence of vacuolar fluorescence. This comparison supports the reporter interpretation. It does not locate the residual cargo in the double deletion or show direct cleavage by Pep4."
               }
             ]
           }
