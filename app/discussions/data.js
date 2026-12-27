@@ -20763,12 +20763,16 @@ window.searchData = [
   "source_id": "traitmech:000641",
   "source_file": "ribophagy.yaml",
   "attaches_to": [
-   "causal_graphs#ribophagy_rpl12_adaptor"
+   "causal_graphs#ribophagy_rpl12_adaptor",
+   "causal_graphs#ribophagy_large_subunit_ubiquitin"
   ],
-  "rationale": "A representative Rpl12 cargo-adaptor branch and a qualified YT25 laboratory reporter example now have source-backed experimental, strain-table and native reference inspection. Natural prevalence and exact physical stock sequences remain unresolved. The reviewed S288c P0CX53 reference differs from BY4741 reporter and AID/rescue constructs. IPR000911 describes a broad ribosomal family, not a function-specific ribophagy receptor identity. Preserve residual activity and separate 60S Ubp3/Ltn1 regulation, Rsa1-associated turnover, bulk RNA catabolism and the Rpl12 branch; their epistasis and condition dependence are not established here. Bacteria used for recombinant protein expression are not the phenotype-bearing organisms.",
+  "rationale": "A representative Rpl12 cargo-adaptor branch and a qualified YT25 laboratory reporter example now have source-backed experimental, strain-table and native reference inspection. Natural prevalence and exact physical stock sequences remain unresolved. The reviewed S288c P0CX53 reference differs from BY4741 reporter and AID/rescue constructs. IPR000911 describes a broad ribosomal family, not a function-specific ribophagy receptor identity. Preserve residual activity and separate 60S Ubp3/Ltn1 regulation, Rsa1-associated turnover, bulk RNA catabolism and the Rpl12 branch; their epistasis and condition dependence are not established here. Bacteria used for recombinant protein expression are not the phenotype-bearing organisms. The large-subunit graph now captures conditional effects of Ubp3 and Ltn1. The partial rescue leaves room for additional substrates. Direct cleavage of ubiquitin from native Rpl25 by Ubp3 and the role of Bre5 in substrate recognition remain open.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1083/jcb.201308139",
+   "DOI:10.1016/j.jmb.2026.170136"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/ribophagy.html#ribophagy-exemplars-and-native-mechanisms"
  },

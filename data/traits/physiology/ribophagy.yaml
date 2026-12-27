@@ -73,6 +73,13 @@ evidence:
     kinase and retained recombinant 2A-CC4 binding. Raw measurements, proteomic Tables
     1-3, exact stock sequences and most animal results were not assessed. No open
     license or final-PDF byte identity is inferred.
+- reference: DOI:10.1038/embor.2010.74
+  snippet: delayed GFP cleavage on starvation
+  notes: Ossareh-Nazari et al. (2010), Figure 3B–D. Loss of Ubp3 delayed processing
+    of Rpl25-GFP in nitrogen-starved yeast. The authors detected no significant change
+    for cytosolic Hog1-GFP in the single mutants. The panel shows the Hog1 blot. The
+    statistical comparison comes from the text. The double mutant did not show a significant
+    additional delay for Rpl25. This comparison cannot order the partners.
 discussions:
 - discussion_id: ribophagy-selectivity-and-terminology
   prompt: Review cargo selectivity and mechanism-dependent terminology.
@@ -104,11 +111,24 @@ discussions:
     ribophagy receptor identity. Preserve residual activity and separate 60S Ubp3/Ltn1
     regulation, Rsa1-associated turnover, bulk RNA catabolism and the Rpl12 branch;
     their epistasis and condition dependence are not established here. Bacteria used
-    for recombinant protein expression are not the phenotype-bearing organisms.
+    for recombinant protein expression are not the phenotype-bearing organisms. The
+    large-subunit graph now captures conditional effects of Ubp3 and Ltn1. The partial
+    rescue leaves room for additional substrates. Direct cleavage of ubiquitin from
+    native Rpl25 by Ubp3 and the role of Bre5 in substrate recognition remain open.
   posed_by: codex
   posed_date: '2026-10-06'
   attaches_to:
   - causal_graphs#ribophagy_rpl12_adaptor
+  - causal_graphs#ribophagy_large_subunit_ubiquitin
+  evidence:
+  - reference: DOI:10.1083/jcb.201308139
+    snippet: presumably direct target
+    notes: The authors qualify the proposed enzyme–substrate relationship in the Discussion.
+      Their genetic data support opposing effects on turnover.
+  - reference: DOI:10.1016/j.jmb.2026.170136
+    snippet: complex formation with Bre5 was not required
+    notes: The abstract reports activity without Bre5 in vitro. Bre5 may still contribute
+      to substrate recognition in cells.
 - discussion_id: ribophagy-rpl12-context-and-source-discrepancies
   prompt: Resolve receptor relationships, phosphorylation and exact assay stocks.
   kind: KNOWLEDGE_GAP
@@ -160,6 +180,14 @@ curation_history:
     hierarchy, PROPOSED status and prior history remain unchanged. No universal receptor,
     exact engineered-stock authentication, complete cargo mass balance, natural prevalence,
     paid research or independent sign-off is claimed.
+  llm_assisted: true
+- timestamp: '2026-12-27T02:09:23Z'
+  curator: codex
+  action: ADD_LARGE_SUBUNIT_UBIQUITIN_REGULATION
+  changes: Add a separate large-subunit graph with reviewed Ubp3 and Ltn1 examples.
+    Record partial rescue of reporter processing and distinguish the cellular role
+    of Bre5 from isolated catalytic activity. Keep the Rpl12 graph and canonical example
+    unchanged.
   llm_assisted: true
 canonical_examples:
 - taxon_id: NCBITaxon:4932
@@ -297,3 +325,192 @@ causal_graphs:
         endpoints differ in timing. The evidence supports bounded selective turnover,
         not complete intact-ribosome mass balance, natural prevalence, universal Rpl12
         necessity or equivalence of all yeast ribosome-degradation pathways.
+- graph_id: ribophagy_large_subunit_ubiquitin
+  title: Ubiquitin and selective turnover of the yeast 60S subunit
+  description: Ltn1 promotes addition of ubiquitin to Rpl25. The modification slows
+    turnover of the large ribosomal subunit when Ubp3 is absent. Ubp3 promotes turnover
+    in cells with Ltn1.
+  scope_status: MECHANISTIC
+  scope_notes: The experiments followed Saccharomyces cerevisiae during nitrogen starvation.
+    The effect of Ltn1 on reporter processing was clear in cells lacking Ubp3. Loss
+    of Ltn1 alone had little detectable effect. The studies distinguish selective
+    turnover of the large subunit from bulk autophagy. They leave open how this regulation
+    relates to Rpl12 or Rsa1, whether either enzyme acts directly on Rpl25 in vivo
+    and how much of the ribosome pool follows this route.
+  nodes:
+  - node_id: ribophagy_ubp3
+    label: Ubp3 deubiquitinase
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - UBP3
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: InterPro IPR028889 covers a shared catalytic domain. It cannot
+      distinguish the complete Ubp3 protein from other ubiquitin proteases. The reviewed
+      S288c example identifies the experimental gene.
+    description: Ubp3 is the catalytic subunit of the yeast Ubp3–Bre5 complex.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q01477
+      protein_label: Ubiquitin carboxyl-terminal hydrolase 3
+      gene_symbol: UBP3
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-20'
+      entry_version: 206
+      sequence_version: 1
+      role: Ubp3 promotes selective 60S turnover in yeast. The S288c reference identifies
+        UBP3 at YER151C. The reporter stocks were not sequenced in this review.
+      evidence:
+      - reference: DOI:10.1083/jcb.201308139
+        snippet: deletion of UBP3 led to delayed GFP cleavage
+        notes: Ossareh-Nazari et al. (2014), Figure 1. Rpl5 and Rpl25 reporters both
+          show a delay in the absence of Ubp3. The assignment to Q01477 follows the
+          yeast gene and species.
+  - node_id: ribophagy_ltn1
+    label: E3 ubiquitin-protein ligase listerin
+    node_type: GENE_OR_PROTEIN
+    gene_symbols:
+    - RKR1
+    - LTN1
+    grounding: InterPro:IPR039795
+    description: Ltn1 is a ribosome-associated E3 ligase. The family assignment identifies
+      the protein. The genetic comparisons establish its conditional role in turnover.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q04781
+      protein_label: E3 ubiquitin-protein ligase listerin
+      gene_symbol: RKR1
+      taxon_id: NCBITaxon:559292
+      taxon_label: Saccharomyces cerevisiae (strain ATCC 204508 / S288c)
+      entry_status: REVIEWED
+      proteome_id: UP000002311
+      retrieved_on: '2026-12-20'
+      entry_version: 183
+      sequence_version: 1
+      role: The study calls the yeast ligase Ltn1. S288c entry Q04781 lists RKR1 at
+        YMR247C with LTN1 as a synonym. This reference identifies the native protein
+        separately from the RING variant.
+      evidence:
+      - reference: DOI:10.1083/jcb.201308139
+        snippet: Ltn1/Rkr1, a 60S ribosome-associated E3
+        notes: Ossareh-Nazari et al. (2014) give both names for the ligase. Figure
+          2B compares loss of Ltn1 with loss of its RING domain. This role concerns
+          modification of a ribosomal protein, distinct from surveillance of nascent
+          chains.
+  - node_id: ribophagy_deubiquitinase_activity
+    label: cysteine-type deubiquitinase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0004843
+    description: Ubp3 can cleave ubiquitin linkages. The requirement for partners
+      in cells depends on the substrate and context.
+  - node_id: ribophagy_ligase_activity
+    label: ubiquitin protein ligase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0061630
+    description: The RING domain of Ltn1 supports transfer of ubiquitin to a target
+      protein.
+  - node_id: ribophagy_rpl25_monoubiquitination
+    label: protein monoubiquitination
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0006513
+    description: Addition of one ubiquitin to Rpl25, a protein of the 60S subunit.
+      The two adjacent lysines were tested together.
+  - node_id: ribophagy_60s_turnover
+    label: ribophagy
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0034517
+    description: The selective component of autophagic turnover of mature large ribosomal
+      subunits in yeast.
+  - node_id: ribophagy_60s_trait
+    label: ribophagy
+    node_type: TRAIT
+    grounding: traitmech:000641
+    description: The capacity of the cell to degrade mature ribosomes or their subunits
+      selectively through macroautophagy.
+  edges:
+  - subject: ribophagy_ubp3
+    predicate: enables
+    predicate_id: RO:0002327
+    object: ribophagy_deubiquitinase_activity
+    description: Ubp3 cleaves ubiquitin linkages.
+    evidence:
+    - reference: DOI:10.1016/j.jmb.2026.170136
+      snippet: catalytic activity of full length Ubp3
+      notes: Bostelmann-Arp et al., PMID:43154426, abstract. Full-length Ubp3 and
+        the isolated catalytic domain showed activity in vitro. Q01477 carries an
+        experimental annotation for the cysteine-type activity. The abstract does
+        not identify native ribosomal substrates.
+  - subject: ribophagy_ltn1
+    predicate: enables
+    predicate_id: RO:0002327
+    object: ribophagy_ligase_activity
+    description: Ltn1 provides the RING-dependent ligase activity.
+    evidence:
+    - reference: DOI:10.1083/jcb.201308139
+      snippet: Ltn1 E3 enzymatic activity
+      notes: Figure 2B–C and Figure S1B. Loss of the RING domain and loss of the ligase
+        both reduced the modified Rpl25 signal. The native Q04781 entry independently
+        identifies the enzyme class. The cellular comparison cannot isolate catalytic
+        rate from changes in protein abundance.
+  - subject: ribophagy_ligase_activity
+    predicate: causally upstream of or within
+    predicate_id: RO:0002418
+    object: ribophagy_rpl25_monoubiquitination
+    description: Ltn1 activity promotes monoubiquitination of Rpl25 in cells.
+    evidence:
+    - reference: DOI:10.1083/jcb.201308139
+      snippet: Rpl25-GFP was monoubiquitylated
+      notes: Figure 2A–C. Denaturing recovery of ubiquitin conjugates revealed a shifted
+        Rpl25 reporter band. Loss of Ltn1 or its RING domain strongly reduced that
+        band. The Rpl5 comparison in Figure S2 differs. Direct transfer by purified
+        Ltn1 to Rpl25 was not tested here.
+  - subject: ribophagy_deubiquitinase_activity
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: ribophagy_60s_turnover
+    description: Ubp3 activity promotes selective turnover of the 60S subunit when
+      Ltn1 is present.
+    evidence:
+    - reference: DOI:10.1038/ncb1723
+      snippet: catalytic activity of the Ubp3p/Bre5p ubiquitin protease
+      notes: Kraft et al., PMID:18391941, abstract. The catalytic requirement and
+        60S accumulation occur despite preserved general autophagy. This result concerns
+        an intracellular pathway involving Bre5.
+    - reference: DOI:10.1083/jcb.201308139
+      snippet: rescue of the cleavage defect
+      notes: Ossareh-Nazari et al. (2014), Figures 1 and 2C. Loss of Ubp3 delayed
+        processing of both reporters and prolonged the modified Rpl25 signal. Additional
+        loss of Ltn1 relieved the delay. These data leave the identities of other
+        Ubp3 substrates open.
+  - subject: ribophagy_rpl25_monoubiquitination
+    predicate: negatively regulates
+    predicate_id: RO:0002212
+    object: ribophagy_60s_turnover
+    description: Ubiquitin on Rpl25 limits large-subunit turnover, most clearly in
+      cells lacking Ubp3.
+    evidence:
+    - reference: DOI:10.1083/jcb.201308139
+      snippet: partially but significantly restored
+      notes: Figure 3A–E. The combined K74 and K75 substitutions reduced modification
+        and partly restored reporter processing, vacuolar localization and loss of
+        endogenous Rpl3 in cells lacking Ubp3. Residual modification prevents a single-site
+        conclusion. Figure S3A shows no additional rescue with loss of Ltn1. The effect
+        was small with Ubp3 present.
+  - subject: ribophagy_60s_turnover
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: ribophagy_60s_trait
+    description: Selective delivery and degradation of large ribosomal subunits give
+      yeast the ribophagy phenotype.
+    evidence:
+    - reference: DOI:10.1083/jcb.201308139
+      snippet: selective autophagic pathway for 60S ribosomal subunits
+      notes: Ossareh-Nazari et al. (2014), Figures 1 and 3. Vacuolar localization
+        and reporter cleavage measure distinct steps. The fraction of endogenous Rpl3
+        lost provides a separate readout. These measurements cannot give the fraction
+        of all ribosomes degraded.
+    - reference: DOI:10.1038/embor.2010.74
+      snippet: Hog1–GFP, a cytoplasmic control protein
+      notes: Figure 3C–D of the 2010 study contrasts Rpl25 processing with Hog1 turnover.
+        This supports a selective contribution alongside bulk autophagy. The comparison
+        does not establish a matching dependence for the small subunit.
