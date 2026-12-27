@@ -51,6 +51,20 @@ evidence:
     positivity. This is a negative comparator observation, not a positive canonical
     example or evidence that all arylamidase substrates are equivalent. Preculture
     conditions and the separate rapid32S combined assay do not define this reaction.'
+- reference: DOI:10.1371/journal.pone.0251791
+  snippet: alanine arylamidase, and glutamyl glutamic acid arylamidase activity
+  notes: Na et al. (2021), Table 1 and species description. The first column belongs
+    to Pseudoprevotella muciniphila E39. The Glu-Glu test was positive in columns
+    1, 2 and 5 and negative in 3 and 4. The adjacent glutamic acid decarboxylase row
+    measures a different reaction. The weak readings in its last two columns do not
+    apply to Glu-Glu.
+- reference: DOI:10.1099/ijsem.0.006017
+  snippet: histidine arylamidase, glutamyl glutamic acid arylamidase, serine arylamidase
+  notes: Srinivasan et al. (2023), Table 3 and species description. Columns 3 and
+    4 under Amygdalobacter nucleatus are positive for Glu-Glu. The table prints KA000274
+    for the type strain. The species description gives KA00274, also listed as DSM
+    112988 and ATCC TSD-275. The other positive isolate, ACE 1-034E1-9, is named consistently
+    in the table and abstract.
 canonical_examples:
 - taxon_id: NCBITaxon:3029272
   taxon_label: Amygdalobacter indicium
@@ -65,6 +79,17 @@ canonical_examples:
     for glutamyl glutamic acid arylamidase. The same strain tested negative for pyroglutamic
     acid arylamidase. The study did not identify the enzyme responsible for the positive
     reaction.
+- taxon_id: NCBITaxon:2133944
+  taxon_label: Pseudoprevotella muciniphila
+  reference: DOI:10.1371/journal.pone.0251791
+  note: Na et al., Table 1, column 1. E39 gave a positive Glu-Glu reaction. KCTC 15717
+    and JCM 32621 are deposits of that type strain.
+- taxon_id: NCBITaxon:3029274
+  taxon_label: Amygdalobacter nucleatus
+  reference: DOI:10.1099/ijsem.0.006017
+  note: Srinivasan et al., Table 3, API Rapid 32A. ACE 1-034E1-9 in column 4 gave
+    a positive Glu-Glu reaction. Column 3 is also positive. The extra zero in its
+    type strain label does not affect the assignment of column 4.
 discussions:
 - discussion_id: glutamyl-glutamic-acid-arylamidase-activity-xref-gap
   prompt: Resolve an exact external ontology class for glutamyl glutamic acid arylamidase
@@ -92,7 +117,7 @@ discussions:
   status: OPEN
   attaches_to:
   - causal_graphs
-  rationale: Source-backed diagnostic positivity and a named historical Glu-Glu naphthylamide
+  rationale: 'Source-backed diagnostic positivity and a named historical Glu-Glu naphthylamide
     assay are available. The inspected sources do not assign a purified enzyme, gene
     or sequence to this exact reporter or distinguish single-step dipeptide removal
     from sequential cleavage. The earlier EC 3.4.11.7 glutamyl-aminopeptidase suggestion
@@ -101,6 +126,13 @@ discussions:
     close that gap. Inter-residue alpha versus gamma linkage is not authenticated
     by the selected historical reagent name. This is a bounded evidence limitation,
     not a claim that a mechanism cannot exist.
+
+
+    The Glu-Glu and Leu-Gly results matched for all five strains in Na et al. They
+    differed for Fastidiosipila sanguinis CCUG 47711 in Srinivasan et al. The pyroglutamic
+    acid reaction was negative in every column of both tables, including strains with
+    opposite Glu-Glu readings. Neither comparison identifies the protein that cleaved
+    the Glu-Glu reporter or shows which bond it cleaved first.'
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
@@ -131,6 +163,27 @@ discussions:
       E. coli K-12 Ggt. That structure does not establish cleavage of an alpha-linked
       Glu-Glu reporter. Release of the chromophore alone cannot distinguish release
       of an intact dipeptide from successive cleavages.
+  - reference: DOI:10.1371/journal.pone.0251791
+    snippet: leucine arylamidase, pyroglutamic acid arylamidase
+    supports: PARTIAL
+    explanation: Na et al., Table 1. The footnote places pyroglutamic acid arylamidase
+      among the shared negative tests. The two dipeptide rows agree in each column.
+      Their agreement in this set of strains cannot establish that one enzyme accounts
+      for both reactions.
+  - reference: DOI:10.1099/ijsem.0.006017
+    snippet: Leucyl glycine arylamidase
+    supports: PARTIAL
+    explanation: Srinivasan et al., Table 3. The Leu-Gly row is positive in all five
+      columns. The Glu-Glu row is negative in the last column, which belongs to F.
+      sanguinis CCUG 47711. The authors obtained the comparator results in the same
+      study.
+  - reference: DOI:10.1099/ijsem.0.006017
+    snippet: Pyroglutamic acid arylamidase
+    supports: PARTIAL
+    explanation: Srinivasan et al., Table 3. All five pyroglutamic acid arylamidase
+      readings are negative, including the four positive and one negative Glu-Glu
+      examples. The separate row for glutamic acid decarboxylase includes a variable
+      result and cannot stand in for either arylamidase test.
 curation_history:
 - timestamp: '2026-09-12T14:23:58Z'
   curator: codex
@@ -183,4 +236,12 @@ curation_history:
   changes: Add CAM030 as a strain-level example and verify its two collection numbers.
     Distinguish the positive Glu-Glu test from the negative pyroglutamic acid test
     in the same isolate. Leave the cleavage order and protein assignment open.
+  llm_assisted: true
+- timestamp: '2026-12-27T03:11:36Z'
+  curator: codex
+  action: CHECK_GLU_GLU_PANEL_PAIRS_AND_STRAIN_IDENTITIES
+  changes: Add Pseudoprevotella muciniphila and Amygdalobacter nucleatus as species
+    examples. Check the column spans, distinguish weak and variable readings in a
+    different assay, and retain the discrepancy in the type strain code. The catalytic
+    protein and order of cleavage remain open.
   llm_assisted: true
