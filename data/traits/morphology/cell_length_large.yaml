@@ -78,6 +78,124 @@ causal_graphs:
         excludes it. Every length reported for this isolate exceeds 3 µm under either
         reading.
     predicate_id: METPO:2007700
+- graph_id: large_cell_length_at_division
+  scope_status: MECHANISTIC
+  scope_notes: The experiment followed derivatives of Escherichia coli K-12 MG1655.
+    The long cycles in Figure S6B illustrate one way a cell can exceed 3 µm. The boundary
+    serves to classify an observation. The study did not test whether cells sense
+    that length. The results do not explain the dimensions of Spirochaeta dissipatitropha.
+  title: How a growing rod can reach about 6 µm before it divides
+  description: When FtsZ accumulated more slowly, small daughter cells grew for longer
+    before dividing. In one lineage, the long cycles alternated with shorter ones.
+    The same lineage therefore reached different lengths at successive divisions.
+  nodes:
+  - node_id: cell_length_large_trait
+    label: cell length large
+    node_type: TRAIT
+    description: A cell-length phenotype in which the longer cell dimension exceeds
+      approximately 3 micrometers.
+    grounding: METPO:1000886
+  - node_id: ftsz
+    label: FtsZ
+    node_type: GENE_OR_PROTEIN
+    description: The amount of FtsZ at the division site changes as the cell grows.
+    gene_symbols:
+    - ftsZ
+    protein_examples:
+    - uniprot_id: UniProtKB:P0A9A6
+      protein_label: Cell division protein FtsZ
+      gene_symbol: ftsZ
+      taxon_id: NCBITaxon:83333
+      taxon_label: Escherichia coli (strain K12)
+      entry_status: REVIEWED
+      proteome_id: UP000000625
+      retrieved_on: '2026-12-17'
+      entry_version: 163
+      sequence_version: 1
+      role: Native FtsZ of Escherichia coli K-12. The investigators tracked a fluorescent
+        fusion to follow FtsZ during successive divisions.
+      evidence:
+      - reference: DOI:10.1016/j.cub.2019.04.062
+        snippet: K-12 NCM3722 or K-12 MG1655
+        notes: The strain description assigns the oscillation experiments to MG1655
+          derivatives. P0A9A6 identifies the native K-12 protein at locus b0095. Figure
+          S6 follows FtsZ fused to mVenus.
+    grounding: InterPro:IPR000158
+  - node_id: length_cytokinesis
+    label: FtsZ-dependent cytokinesis
+    node_type: BIOLOGICAL_PROCESS
+    description: In these rods the septum separates the growing cell into two daughters.
+    grounding: GO:0043093
+  - node_id: length_extension
+    label: length added between divisions
+    node_type: QUALITY
+    description: The difference between length at division and length at birth measures
+      how much an individual rod elongated.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This difference requires two measurements on the same cell. A
+      single length or a growth rate would describe a different quantity.
+  - node_id: k12_long_predivision_rod
+    label: rod length above 3 µm at division
+    node_type: QUALITY
+    description: Length along the long axis immediately before a division in the illustrated
+      K-12 lineage.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The observation combines a specific stage of the cell cycle with
+      a lower bound in micrometers. A general term for length would omit both restrictions.
+  edges:
+  - subject: ftsz
+    predicate: regulates
+    object: length_cytokinesis
+    description: The rate at which FtsZ accumulated affected when the rod divided.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: mother cells accumulated FtsZ at a faster rate
+      notes: Si et al. describe earlier division during faster accumulation. They
+        propose that division requires a certain amount of FtsZ at the ring. The proposed
+        threshold concerns the protein.
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: division size and generation time were oscillating accordingly
+      notes: Figure S6A shows changes in generation time and length at division when
+        the researchers varied FtsZ abundance. Growth rate changed little in this
+        comparison.
+    predicate_id: RO:0002211
+  - subject: length_cytokinesis
+    predicate: regulates
+    object: length_extension
+    description: A later division gave the growing rod more time to elongate.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: elongate longer to reach division
+      notes: The authors describe this response in daughters born small. The time
+        available for growth changed more than the rate of growth.
+    predicate_id: RO:0002211
+  - subject: length_extension
+    predicate: contributes to
+    object: k12_long_predivision_rod
+    description: In the longer cycles, cells that started below 3 µm grew to about
+      6 µm by division.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: a continuous single lineage
+      notes: Read the blue trace just before the downward steps near hours 5, 9 and
+        13 in Figure S6B. These approximate lengths come from the plotted scale. Other
+        divisions occurred at shorter lengths.
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: Cell length is used as a proxy for cell size
+      notes: The authors use length to represent size because width varies little
+        during elongation. They measure the long axis through the center of each cell.
+    predicate_id: RO:0002326
+  - subject: k12_long_predivision_rod
+    predicate: confers
+    object: cell_length_large_trait
+    description: Lengths near 6 µm fall above the lower limit of the large category.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: division length (µm)
+      notes: Figure S6A identifies the units for length at division. The long cycles
+        in S6B clear both the inclusive limit in METPO and the strict inequality in
+        its synonym. This comparison applies to individual observations.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.920780+00:00'
   curator: seed_from_metpo
@@ -179,4 +297,12 @@ curation_history:
     it. Every length reported for this isolate exceeds 3 µm under either reading.
     The dimensions do not establish delayed division or explain why this spirochete
     has a long, narrow body.
+  llm_assisted: true
+- timestamp: '2026-12-27T10:09:31Z'
+  curator: codex
+  action: TRACE_LENGTH_AT_DIVISION_IN_K12_RODS
+  changes: Trace FtsZ accumulation, the interval available for elongation and the
+    length at division in the single lineage shown by Si et al. Preserve the separate
+    classification of Spirochaeta dissipatitropha and keep the experimental cells
+    out of the canonical examples.
   llm_assisted: true
