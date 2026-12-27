@@ -18092,12 +18092,13 @@ window.searchData = [
   "source_id": "traitmech:000686",
   "source_file": "haptocyst_discharge.yaml",
   "attaches_to": [],
-  "rationale": "Benwitz describes two membranes of Ephelota becoming continuous during discharge. The structures that had been inside the organelle reach the prey surface. This supports outward release without fusion between the two cells. The abstract leaves open what initiates that change and what moves the contents outward.\n\nBardele and Grell describe first contact in Acineta tuberosa (NCBITaxon:692520). Their proposed inner tube concerns the subsequent movement of prey material into the tentacle. Joining the two papers into one sequence would mix species and directions of movement.\n\nBoth sources identify species. Neither summary establishes the origin of the stock. A causal graph still needs evidence linking a physical change or an identified protein to release in the same organism.",
+  "rationale": "Benwitz reports that the haptocyst membrane becomes continuous with the membrane of the Ephelota tentacle. The evidence for outward movement comes from a separate observation. Structures from inside the organelle attach to the prey surface. The two cells retain separate plasma membranes.\n\nWhy distinguish an opening from release? In Paramecium caudatum, an external marker reached trichocyst material that stayed inside the cell. This comparison shows why membrane continuity alone cannot tell us what moved the haptocyst contents. Whether those contents change shape during release in Ephelota remains open.\n\nBardele and Grell describe first contact in Acineta tuberosa (NCBITaxon:692520). Their proposed inner tube concerns the subsequent movement of prey material into the tentacle. Joining the two papers into one sequence would mix species and directions of movement.\n\nBoth sources identify species. Neither summary establishes the origin of the stock. A causal graph still needs evidence linking a physical change or an identified protein to release in the same organism.",
   "num_experiments": 0,
-  "num_evidence": 2,
+  "num_evidence": 3,
   "evidence_refs": [
    "DOI:10.1515/znc-1984-7-821",
-   "DOI:10.1007/BF00331480"
+   "DOI:10.1007/BF00331480",
+   "PMID:9681197"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/haptocyst_discharge.html#haptocyst-discharge-provenance-and-mechanism"
