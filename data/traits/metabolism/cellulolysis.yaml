@@ -96,9 +96,14 @@ causal_graphs:
       evidence:
       - reference: DOI:10.1016/S0022-2836(02)00497-7
         snippet: Cellobiohydrolase CelS plays an important role in the cellulosome
-        notes: The study identifies CelS in the complex and examines its catalytic
-          domain with an oligosaccharide substrate and a cellobiose product. UniProt
-          links the sequence to this work and to the deletion study.
+        notes: UniProtKB P0C2S5, entry version 82, cites this study of the CelS catalytic
+          domain bound to cellohexaose or cellobiose. The entry attributes the N-terminal
+          sequence to PDB 1L1Y.
+      - reference: DOI:10.1073/pnas.1003584107
+        snippet: Cel48S (also known as CelS
+        notes: Olson et al. identify Cel48S as CelS and describe its contribution
+          to cellulose use. Their paper supplies the physiological evidence. The species-level
+          accession does not establish the exact sequence in the strain they studied.
   - node_id: beta_glucosidase
     label: beta-glucosidase
     node_type: GENE_OR_PROTEIN
@@ -291,8 +296,13 @@ causal_graphs:
     evidence:
     - reference: DOI:10.1073/pnas.1003584107
       snippet: solubilizes cellulose with the aid of a multienzyme cellulosome complex
-      notes: The study links the organism to its enzyme complex and compares soluble
-        product formation after removing one component.
+      notes: Olson et al. describe the cellulosome of Acetivibrio thermocellus under
+        the earlier species name Clostridium thermocellum.
+    - reference: DOI:10.1073/pnas.1003584107
+      snippet: reported on a soluble glucose equivalent (SGE) basis
+      notes: The purified complex produced cellodextrins of different lengths. The
+        authors measured glucose after further digestion of these products. The glucose
+        equivalents therefore include sugars that the complex released as oligomers.
     predicate_id: METPO:2007700
   - subject: cellobiohydrolase
     predicate: part of
@@ -312,8 +322,16 @@ causal_graphs:
     evidence:
     - reference: DOI:10.1073/pnas.1003584107
       snippet: 60% lower than the parent strain
-      notes: The rate fell in the deletion strain. The same abstract reports complete
-        solubilization of the tested amount of crystalline cellulose.
+      notes: Table 1 gives maximum rates of crystalline cellulose consumption of 1.0
+        g/L/h for the parent and 0.4 g/L/h for the strain lacking Cel48S. The 60%
+        decrease refers to the rate in culture. Both complex activity and biomass
+        differed between strains.
+    - reference: DOI:10.1073/pnas.1003584107
+      snippet: all of the strains eventually solubilized >97% of the Avicel
+      notes: The Results quantify the extent of solubilization described as complete
+        in the abstract. The wild type, the parent and the strain lacking Cel48S each
+        solubilized more than 97% of the initial cellulose. Cel48S contributed to
+        the rate, but the cells could still use cellulose without it.
     predicate_id: RO:0002326
 curation_history:
 - timestamp: '2026-06-08T00:00:00Z'
@@ -466,4 +484,12 @@ curation_history:
   changes: Add primary evidence for the contribution of CelS and the interaction of
     cohesin and dockerin domains. Distinguish an effect on rate from an absolute requirement
     for hydrolysis and separate the regulation example in Thermobifida.
+  llm_assisted: true
+- timestamp: '2026-12-27T12:26:10Z'
+  curator: codex
+  action: CORRECT_CELS_CITATIONS_AND_RATE_EVIDENCE
+  changes: Cite the structure study listed in UniProtKB and use Olson et al. directly
+    for the CelS name and physiological comparison. Distinguish the glucose equivalents
+    measured for a purified complex from the maximum consumption rate and final extent
+    of cellulose use in cultures.
   llm_assisted: true
