@@ -284135,6 +284135,13 @@
         "action": "CURATE_CAUSAL_GRAPH",
         "changes": "Distinguish mitochondrial cargo recognition, recruitment of the autophagy machinery and vacuolar degradation in Saccharomyces cerevisiae. Add two verified protein examples and a laboratory phenotype comparison. Preserve the fission yeast Atg43 graph and flag the unresolved selectivity of the late reporter signal.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T04:26:37Z",
+        "curator": "codex",
+        "action": "DOCUMENT_ATG8_CONTACTS_IN_BUDDING_YEAST_MITOPHAGY",
+        "changes": "Add the reviewed Atg8 reference and three interaction edges to the budding yeast graph. Separate the peptide structure, membrane reconstitution and cellular reporter evidence. Preserve the fission yeast graph and keep the order of complex assembly open.",
+        "llm_assisted": true
       }
     ],
     "canonical_examples": [
@@ -284263,7 +284270,7 @@
         "title": "Atg32 recognition and Atg11 recruitment in budding yeast",
         "description": "Atg32 on mitochondria binds Atg8 and recruits Atg11. These contacts help the cell select mitochondrial cargo for enclosure and degradation in the vacuole.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "This graph covers selective macroautophagy in laboratory Saccharomyces cerevisiae. The evidence includes post-log respiratory growth and starvation in different experiments. Atg32 and Atg11 have complementary roles. Early complex assembly can precede membrane formation. Model membranes support tethering but do not establish the timing or stoichiometry of the native bridge. The graph excludes incidental capture during bulk autophagy and leaves micromitophagy and the fission yeast Atg43 pathway separate.",
+        "scope_notes": "This graph covers selective macroautophagy in laboratory Saccharomyces cerevisiae. The evidence includes post-log respiratory growth and starvation in different experiments. Atg32 and Atg11 have complementary roles. Early complex assembly can precede membrane formation. Model membranes support tethering but do not establish the timing or stoichiometry of the native bridge. The graph excludes incidental capture during bulk autophagy and leaves micromitophagy and the fission yeast Atg43 pathway separate. The three interaction edges describe contacts tested in separate assays. They imply neither simultaneous binding nor an order of assembly. Recruitment of a receptor fragment to a vesicle can occur through Atg11 even when the fragment cannot bind Atg8 on its own.",
         "nodes": [
           {
             "node_id": "mito_atg32",
@@ -284331,6 +284338,38 @@
             "grounding": "InterPro:IPR040040"
           },
           {
+            "node_id": "mito_atg8",
+            "label": "Autophagy protein Atg8 ubiquitin-like",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR004241",
+            "gene_symbols": [
+              "ATG8"
+            ],
+            "description": "Atg8 binds the mitochondrial receptor Atg32. In a model membrane system, membrane-bound Atg8 also recruits the scaffold Atg11.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P38182",
+                "protein_label": "Autophagy-related protein 8",
+                "gene_symbol": "ATG8",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002311",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 213,
+                "sequence_version": 1,
+                "role": "Atg8 binds a motif in the mitochondrial receptor Atg32. P38182 identifies the S288c reference protein encoded by YBL078C. The reference has 117 residues. Its link to structure 3VXW covers residues 1\u2013116 of chain A. This mapping does not establish the sequence of a laboratory stock.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1074/jbc.M111.299917",
+                    "snippet": "Atg32 interacts with Atg8, a ubiquitin-like protein localized to the autophagosome",
+                    "notes": "Kondo-Okamoto et al. report binding of an Atg32 peptide to Atg8 in budding yeast. The reviewed Atg8 entry cites this study for crystallography. The experiment with free Atg8 and the separate membrane experiments address different forms of the protein."
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "node_id": "atg32_mitochondrial_adaptor_activity",
             "node_type": "MOLECULAR_FUNCTION",
             "grounding": "GO:0140580",
@@ -284353,6 +284392,68 @@
           }
         ],
         "edges": [
+          {
+            "subject": "mito_atg8",
+            "predicate": "interacts with",
+            "predicate_id": "biolink:interacts_with",
+            "object": "mito_atg32",
+            "description": "Atg8 recognizes a short motif in the cytosolic region of Atg32. Disrupting the binding interface impairs mitophagy.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1074/jbc.M111.299917",
+                "snippet": "the Atg32 Atg8 family-interacting motif peptide binds Atg8",
+                "notes": "Kondo-Okamoto et al. report a peptide complex. The Atg32 entry maps chain B of 3VXW to residues 85\u201390. This contact covers only part of the receptor."
+              },
+              {
+                "reference": "DOI:10.1074/jbc.M111.299917",
+                "snippet": "Mutations in this binding interface impair association of Atg32 with the free form of Atg8 and mitophagy.",
+                "notes": "Binding and turnover both fell when the authors altered the interface. Their association assay concerns free Atg8. The experiment leaves room for additional contacts at a membrane."
+              }
+            ]
+          },
+          {
+            "subject": "mito_atg8",
+            "predicate": "interacts with",
+            "predicate_id": "biolink:interacts_with",
+            "object": "mito_atg11",
+            "description": "Atg11 associates with membrane-bound Atg8 in a reconstituted system.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1371/journal.pbio.3000377",
+                "snippet": "Atg11 colocalized with Atg8-positive membranes but not with membranes lacking Atg8",
+                "notes": "Matscheko et al. compared giant vesicles with and without conjugated Atg8 (Results and Figure S4B). The authors infer direct binding from the purified system. The comparison does not determine the order in which the proteins assemble in yeast."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pbio.3000377",
+                "snippet": "recruits Atg32WG to Atg8-decorated GUVs",
+                "notes": "In Figure 5A, Atg11 brought a receptor fragment with a disrupted Atg8-binding motif to vesicles carrying Atg8. The fragment failed to associate with these vesicles on its own. Recruitment in the presence of the scaffold therefore need not mean direct contact between the fragment and Atg8."
+              }
+            ]
+          },
+          {
+            "subject": "mito_atg11",
+            "predicate": "interacts with",
+            "predicate_id": "biolink:interacts_with",
+            "object": "mito_atg32",
+            "description": "Atg11 associates with Atg32. In yeast, a change at receptor residue 114 impairs this association while preserving a detectable interaction with Atg8.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1091/mbc.E11-02-0145",
+                "snippet": "PA-Atg32S114A coprecipitated HA-Atg11 to a negligible extent compared with PA-Atg32WT",
+                "notes": "Aoki et al., Figure 3C. The S114A receptor pulled down little tagged Atg11. In separate experiments the receptor still localized to mitochondria, yet the mitochondrial reporter showed no detectable processing. A pull-down alone cannot establish direct binding."
+              },
+              {
+                "reference": "DOI:10.1091/mbc.E11-02-0145",
+                "snippet": "grew on the selective plates",
+                "notes": "Aoki et al. report a two-hybrid signal with Atg8 for both wild-type Atg32 and the S114A variant (Supplemental Figure S5A). This assay cannot establish equal affinities or normal turnover."
+              },
+              {
+                "reference": "DOI:10.1371/journal.pbio.3000377",
+                "snippet": "in an Atg11-dependent manner",
+                "notes": "Matscheko et al., Results and Figure S4C. The scaffold recruited a modified Atg32 fragment to model membranes. In solution the authors could not confirm direct binding of Atg11 and Atg32. The membrane result leaves the native stoichiometry open."
+              }
+            ]
+          },
           {
             "subject": "mito_atg32",
             "predicate": "enables",
