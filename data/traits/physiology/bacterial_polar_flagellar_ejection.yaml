@@ -160,11 +160,20 @@ curation_history:
     and non-replicate structure counts explicit. Definition, hierarchy and PROPOSED
     status remain unchanged.
   llm_assisted: true
+- timestamp: '2026-12-27T22:11:17Z'
+  curator: codex
+  action: DISTINGUISH_PLED_ACTIVATION_AND_RELEASE
+  changes: Distinguish basal activity from stimulation of PleD and inhibition by its
+    product. Connect the biochemical and flagellar observations with separate citations.
+    Resolve the panel key for the restored control and distinguish a visible plug
+    from its molecular identity.
+  llm_assisted: true
 causal_graphs:
 - graph_id: polar_flagellar_ejection_pled_development
   title: PleD-dependent developmental polar flagellar release
-  description: PleD supports developmental release and supplies a cyclase output;
-    the downstream c-di-GMP connection is retained as an explicit mechanistic inference.
+  description: During the swarmer-to-stalked transition, PleD contributes to flagellar
+    release. The graph separates control of its cyclase activity from the proposed
+    role of its product in release.
   scope_status: MECHANISTIC
   scope_notes: Representative developmental release during the Caulobacter swarmer-to-stalked
     transition. PleD perturbation supports a contribution to efficient release; purified-protein
@@ -182,7 +191,11 @@ causal_graphs:
     text and both figures were assessed, but supplementary Methods and Figure S1 were
     inaccessible; exact composition of its wild-type/CapF material is not assigned.
     Static cryo-ET stages and structure counts are not individual-cell trajectories
-    or biological replication.
+    or biological replication. The phosphorylation, substrate and product inhibition
+    edges describe the purified enzyme. They do not establish the concentration of
+    c-di-GMP at the pole or the timing of release. The developmental relic contains
+    both P and L rings. Its appearance differs from the separated rings described
+    during filament withdrawal in Bdellovibrio.
   nodes:
   - node_id: polar_ejection_pled
     label: PleD response regulator
@@ -247,6 +260,19 @@ causal_graphs:
     grounding: traitmech:000732
     description: The active basal-release phenotype realized by this representative
       developmental route.
+  - node_id: polar_ejection_pled_phosphorylation
+    label: phosphorylation of PleD at Asp53
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0018217
+    description: Transfer of phosphate to the acceptor aspartate in the first receiver
+      domain of PleD. The GO term names the residue modification. The substrate and
+      site belong to this example.
+  - node_id: polar_ejection_gtp
+    label: GTP(4-)
+    node_type: CHEMICAL
+    grounding: CHEBI:37565
+    description: The GTP substrate in the ion form used by the curated reaction RHEA:24898.
+      The assay identifies the nucleotide without measuring its protonation state.
   edges:
   - subject: polar_ejection_pled
     predicate: enables
@@ -255,12 +281,10 @@ causal_graphs:
     description: PleD enables the cyclase reaction tested with purified protein.
     evidence:
     - reference: DOI:10.1101/gad.289504
-      snippet: PleD is a di-guanylate cyclase.
-      notes: Original Figure 5B compares purified PleD with no-protein controls; Figure
-        7A tests output-motif variants. Tagged recombinant protein produced in E.
-        coli establishes biochemical activity, not native cellular ejection by itself.
-        Basal activity in D53N means phosphorylation is not an absolute prerequisite
-        for every in vitro turnover.
+      snippet: Cyclic-di-GMP is produced by purified PleD protein.
+      notes: Panel B compares four samples with purified PleD and four controls without
+        protein. The product spot becomes more prominent in the PleD lanes. This comparison
+        concerns the tagged enzyme. It does not measure flagellar loss.
   - subject: polar_ejection_pled_cyclase
     predicate: has output
     predicate_id: RO:0002234
@@ -268,26 +292,33 @@ causal_graphs:
     description: The represented PleD cyclase reaction has c-di-GMP as its output.
     evidence:
     - reference: DOI:10.1101/gad.289504
-      snippet: cyclic di-guanosine monophosphate
-      notes: Abstract, Results and original Figure 5C with the Figure 6 chromatography/synthetic-standard
-        context support product identity. Figure 6 pixels were not inspected. No exact
-        in vivo concentration, localized chemical gradient or native feedback trajectory
-        is asserted; ChEBI supplies a defined ion representation.
+      snippet: The main peak had a molecular mass of 689
+      notes: The authors assign the principal product to c-di-GMP. Panel C labels
+        a peak at m/z 689. The caption gives a theoretical molecular weight of 688.4.
+        The dianion in the graph comes from the reaction annotation. The ion detected
+        by mass spectrometry does not establish the charge in the cell.
   - subject: polar_ejection_cdigmp
     predicate: contributes to
     predicate_id: RO:0002326
     object: polar_ejection_developmental_release
-    description: c-di-GMP is the supported signaling intermediary in the model of
-      PleD-dependent release.
+    description: The model assigns c-di-GMP a role in developmental release because
+      defects in the same PleD output motif affect both cyclase activity and flagellar
+      retention. This link is inferred across experiments.
     evidence:
     - reference: DOI:10.1101/gad.289504
-      snippet: failed to complement the pleD mutant phenotype
-      notes: Explicit mechanistic inference across Paul2004 Figure 7 biochemical loss
-        of output and Aldridge1999 Figure 4/Results on stable output-motif variants
-        and retained old-pole flagella. The latter also measures stalk synthesis and
-        FliF turnover, which are not ejection rates. No identified downstream receptor,
-        selective c-di-GMP rescue, proof of sufficiency or universal nutrient-starvation
-        pathway is claimed.
+      snippet: both mutant proteins completely lack di-guanylate cyclase activity
+        in vitro
+      notes: The two output motif variants lie at the baseline of Figure 7A. The deletion
+        is also represented in the microscopy study. The biochemical measurement establishes
+        loss of catalytic output. The microscopy leaves open whether another role
+        of the motif contributes to release.
+    - reference: DOI:10.1046/j.1365-2958.1999.01358.x
+      snippet: The arrows in B, C, E and F indicate stalked or swarmer poles where
+        an intact flagellum is observed.
+      notes: The key assigns these panels to the strain expressing PleD with the GGDEF
+        motif deleted. It assigns the restored copy to D, consistent with page 383.
+        The final sentence of the caption instead cites C for restoration. The images
+        do not show a selective rescue by c-di-GMP.
   - subject: polar_ejection_pled
     predicate: contributes to
     predicate_id: RO:0002326
@@ -296,14 +327,19 @@ causal_graphs:
       release.
     evidence:
     - reference: DOI:10.1046/j.1365-2958.1999.01358.x
-      snippet: The flagellar structures found at the stalked pole
-      notes: Original Figure 4 and Results pp. 382-383 compare wild-type NA1000, deficient/motif-mutant
-        cells and wild-type-pleD complementation; retained flagella at stalked poles
-        are qualitative intervention evidence. Not every mutant cell retains a flagellum,
-        and quantitative stalk counts cannot be recast as ejection frequencies. Kaplan2021
-        Figure 2 independently shows mutant retention with rare relics; its unavailable
-        supplementary Methods limit precise background assignment. Later Grunenfelder2004
-        stable-FliF and ClpA observations do not support a strict proteolysis prerequisite.
+      snippet: possessed a flagellum at either the end of the stalk, or at the stalked
+        pole of a stalkless cell
+      notes: The authors report retention in a fraction of predivisional cells deficient
+        in functional PleD. Figure 4A shows NA1000. Stalk development and FliF turnover
+        are separate readouts. The evidence supports a contribution to release without
+        requiring prior FliF degradation.
+    - reference: DOI:10.1016/j.jmb.2021.167004
+      snippet: the flagella were still present on stalked poles
+      notes: Panel A shows retention in a cell lacking PleD. The table lists 17 ring
+        remnants on stalked poles for 18 wild-type stalks, compared with zero for
+        41 stalks and two for 29 stalks in the two mutant samples. One further remnant
+        in the lower-density sample belongs to a lysed cell at a pole without a stalk.
+        These are structural counts. They cannot give the rate of release.
   - subject: polar_ejection_developmental_release
     predicate: confers
     predicate_id: METPO:2007700
@@ -311,14 +347,56 @@ causal_graphs:
     description: Developmental basal release realizes the defined ejection phenotype.
     evidence:
     - reference: DOI:10.1016/j.jmb.2021.167004
-      snippet: this programmed process of ejection leaves relics
-      notes: Main Results and original Figure 1 place residual PL subcomplexes on
-        or near differentiated stalks; Figure 2 tests PleD-deficient material. This
-        is the realization of the phenotype by the represented process, not an additional
-        molecular experiment. Static stages can be assembly/disassembly ambiguous,
-        and neither a plug nor its precise cleavage site is identified. Main counts
-        are sampled structures/tomograms, not biological-replicate numbers or ejection
-        rates.
+      snippet: leaves plugged PL-subcomplexes
+      notes: Panels E–H show remnants on stalks and I shows one nearby. Panel J labels
+        a plug in the average of the structures. Its molecular identity and the precise
+        point of separation remain unresolved in this experiment. A basal body alone
+        could also represent assembly.
+  - subject: polar_ejection_pled_phosphorylation
+    predicate: positively regulates
+    predicate_id: RO:0002213
+    object: polar_ejection_pled_cyclase
+    description: Phosphorylation increases the activity of purified PleD above its
+      basal rate.
+    evidence:
+    - reference: DOI:10.1101/gad.289504
+      snippet: an almost complete phosphotransfer to the response regulator
+      notes: The comparison with the D53N protein implicates Asp53 as the acceptor.
+        The authors detected little phosphorylated PleD and inferred transfer in part
+        from loss of label on the donor. The reference entry B8GZM2 assigns the modification
+        to Asp53 and cites this study. The figure was checked by text and caption.
+    - reference: DOI:10.1101/gad.289504
+      snippet: the di-guanylate cyclase activity of wild-type PleD was significantly
+        stimulated
+      notes: The relative initial rate with DivJ and ATP together is about 2.6 times
+        the PleD control on the plotted linear scale. Neither alone gives a comparable
+        increase. D53N retains basal activity without the increase seen for wild-type
+        PleD. The logarithmic scale and conditions in panel B differ.
+  - subject: polar_ejection_pled_cyclase
+    predicate: has input
+    predicate_id: RO:0002233
+    object: polar_ejection_gtp
+    description: PleD uses two GTP molecules to form one c-di-GMP molecule.
+    evidence:
+    - reference: DOI:10.1101/gad.289504
+      snippet: converts two molecules of GTP into cyclic diguanylic acid
+      notes: In the four PleD lanes of Figure 5B the GTP spot diminishes as the product
+        spot increases. The authors state the stoichiometry. The reaction linked to
+        the reference entry supplies the ion form.
+  - subject: polar_ejection_cdigmp
+    predicate: inhibits
+    predicate_id: RO:0002212
+    object: polar_ejection_pled_cyclase
+    description: Added c-di-GMP inhibits its own synthesis by purified PleD. The effect
+      of this feedback on the timing of ejection remains open.
+    evidence:
+    - reference: DOI:10.1101/gad.289504
+      snippet: strong inhibition was observed
+      notes: The authors added synthetic c-di-GMP and measured conversion of labelled
+        GTP. They report inhibition by c-di-GMP and no corresponding effect of ATP.
+        These observations establish product inhibition in vitro. They leave the binding
+        site and any effect on cellular release unresolved. The figure image was outside
+        this check.
 canonical_examples:
 - taxon_id: NCBITaxon:565050
   taxon_label: Caulobacter vibrioides NA1000
