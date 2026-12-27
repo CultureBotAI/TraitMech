@@ -19506,6 +19506,28 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/parasexuality.html#parasexuality-mechanism-and-strain-provenance"
  },
  {
+  "discussion_id": "parasexuality-mode-of-ploidy-reduction",
+  "prompt": "What distinguishes chromosome loss from meiosis when progeny inherit markers from both parents?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "parasexuality",
+  "source_id": "traitmech:000607",
+  "source_file": "parasexuality.yaml",
+  "attaches_to": [],
+  "rationale": "Reassortment shows that progeny inherited a new combination of markers. Both cycles can produce that outcome. To support parasexuality, the evidence must connect nuclear fusion to a reduction in ploidy through chromosome loss in the same lineage. Markers on separate chromosomes can reveal assortment. Two markers on one chromosome can reveal exchange within it. Neither observation identifies how the cell reduced its chromosome complement. A change in spore viability also leaves that question open.",
+  "num_experiments": 0,
+  "num_evidence": 4,
+  "evidence_refs": [
+   "DOI:10.5598/imafungus.2015.06.01.13",
+   "DOI:10.7554/eLife.79114",
+   "DOI:10.7554/eLife.79114",
+   "DOI:10.1371/journal.pgen.1006110"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/parasexuality.html#parasexuality-mode-of-ploidy-reduction"
+ },
+ {
   "discussion_id": "pexophagy-selectivity-and-route-scope",
   "prompt": "Review route-inclusive phenotype against narrower GO terminology.",
   "kind": "CURATION_TODO",
@@ -21564,8 +21586,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1067,
- "total_knowledge_gaps": 716,
+ "total_discussions": 1068,
+ "total_knowledge_gaps": 717,
  "total_source_entries": 705,
  "kinds": [
   "CONTROVERSY",
