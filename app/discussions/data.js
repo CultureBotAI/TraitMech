@@ -17171,6 +17171,27 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/endocytosis.html#endocytosis-binding-coupling-and-uptake-limits"
  },
  {
+  "discussion_id": "endocytosis-cup-contributions",
+  "prompt": "How much of the effect of RasG on fluid uptake depends on ForG?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "endocytosis",
+  "source_id": "traitmech:000636",
+  "source_file": "endocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#endocytosis_amoeba_cups"
+  ],
+  "rationale": "Junemann et al. detected an association with the N-terminal region of ForG. Several Ras proteins gave a signal. The active Ras probe also recognizes more than one protein. A signal at a cup cannot identify the effector responsible for fluid uptake. The particle comparison in Figure 6H concerns RasB. Veltman et al. found lower fluid uptake in two lines lacking RasG and discuss disagreement with earlier work. The experiments leave the order of the two contributions open.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.1611024113"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/endocytosis.html#endocytosis-cup-contributions"
+ },
+ {
   "discussion_id": "energy-taxis-stimulus-and-mapping-boundaries",
   "prompt": "Keep energy sensing distinct from stimulus-defined taxis classes.",
   "kind": "CURATION_TODO",
@@ -21805,8 +21826,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1074,
- "total_knowledge_gaps": 722,
+ "total_discussions": 1075,
+ "total_knowledge_gaps": 723,
  "total_source_entries": 709,
  "kinds": [
   "CONTROVERSY",
