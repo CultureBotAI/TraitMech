@@ -11681,7 +11681,7 @@ window.searchData = [
   "source_id": "traitmech:000672",
   "source_file": "baeocyte_formation.yaml",
   "attaches_to": [],
-  "rationale": "In Waterburya agarophytonicola KI4, many small daughters occupy the space inside the mother cell before release. Wall breakage releases them. The images show different cells and leave the order of individual divisions open. Successive binary divisions in Pleurocapsa sp. CALU 1126 do not establish that sequence in KI4. The class requires no fixed count, size, release route, motility, dormancy, sheath state or growth interval. A protein mechanism remains open pending functional evidence for baeocyte production and verified protein examples in the same organism.",
+  "rationale": "In Pleurocapsa sp. CALU 1126, Pinevich et al. describe multiple chromatin regions before the cell partitions. Repeated divisions without intervening growth account for the small size of the products. The observations leave open what initiates division and how the cell positions each new partition. The sequence study of CALU 1126 identifies a division gene but does not test its role in baeocyte formation.\n\nIn Waterburya agarophytonicola KI4, the daughters are already present when the outer wall breaks. Images of different cells do not establish the order or spacing of divisions. The CALU 1126 sequence cannot resolve those questions for KI4. The class requires no fixed number, size threshold, release route, motility, dormancy, sheath state or interval between divisions.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

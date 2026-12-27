@@ -192817,7 +192817,7 @@
       {
         "reference": "PMID:18365724",
         "snippet": "Electron microscopy of cyanobacteria Pleurocapsa sp. CALU 1126 revealed that multiple fission proceeds by successive binary fissions.",
-        "notes": "Pinevich et al. (2008), English scientific abstract directly retrieved at https://pubmed.ncbi.nlm.nih.gov/18365724/. Its following sentence identifies baeocytes as multiple-fission products and macrocytes as binary-fission products. This supports the reported division sequence in CALU 1126, not a universal simultaneous-cleavage requirement. Juvenile-cell differences and metabolic uncoupling are source-specific observations and interpretation, not the class definition. The Russian full paper, figures and strain provenance were not inspected; no CALU 1126 canonical example is assigned."
+        "notes": "Pinevich et al. (2008), English abstract, PMID:18365724. The authors distinguish baeocytes produced by multiple fission from macrocytes produced by ordinary binary fission. In CALU 1126 the multiple-fission episode itself consists of successive binary divisions. The juvenile cells differ in several other traits, including sheath state. Those differences apply to this comparison. The original Russian article and micrographs remain outside this review."
       }
     ],
     "canonical_examples": [
@@ -192826,6 +192826,12 @@
         "taxon_label": "Waterburya agarophytonicola KI4",
         "reference": "DOI:10.1007/s10482-021-01672-x",
         "note": "KI4, a non-axenic culture from seaweed apical material collected at Falckensteiner Strand near Kiel, Germany. Collection Methods report 15-degree near-dark artificial-seawater incubation and host-free subculture; the species description reports low-light liquid BG11 at 20 PSU. These are distinct culture descriptions, not an asserted Figure 4 acquisition protocol. C-A-99685 is a lyophilized filter herbarium specimen, not a living-culture accession. https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=2874699 confirms the strain-level current name with rank no rank, not a species-level ID or an independent phenotype assay."
+      },
+      {
+        "taxon_id": "NCBITaxon:360080",
+        "taxon_label": "Pleurocapsa sp. CALU 1126",
+        "reference": "PMID:18217367",
+        "note": "Pinevich et al. describe the mother cell dividing repeatedly without growth between divisions. Electron microscopy of the same named culture also supports this sequence (PMID:18365724). Skopina et al. identify CALU 1126 as a culture from the St. Petersburg State University collection on p. 69 (https://doi.org/10.17816/ecogen11169-76). NCBI uses the culture designation in the taxon name under unclassified Pleurocapsa. The original isolation site and the identity of individual laboratory stocks remain unverified."
       }
     ],
     "discussions": [
@@ -192843,7 +192849,7 @@
         "prompt": "What initiates partitioning, and how do the division planes develop in each strain?",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "In Waterburya agarophytonicola KI4, many small daughters occupy the space inside the mother cell before release. Wall breakage releases them. The images show different cells and leave the order of individual divisions open. Successive binary divisions in Pleurocapsa sp. CALU 1126 do not establish that sequence in KI4. The class requires no fixed count, size, release route, motility, dormancy, sheath state or growth interval. A protein mechanism remains open pending functional evidence for baeocyte production and verified protein examples in the same organism.",
+        "rationale": "In Pleurocapsa sp. CALU 1126, Pinevich et al. describe multiple chromatin regions before the cell partitions. Repeated divisions without intervening growth account for the small size of the products. The observations leave open what initiates division and how the cell positions each new partition. The sequence study of CALU 1126 identifies a division gene but does not test its role in baeocyte formation.\n\nIn Waterburya agarophytonicola KI4, the daughters are already present when the outer wall breaks. Images of different cells do not establish the order or spacing of divisions. The CALU 1126 sequence cannot resolve those questions for KI4. The class requires no fixed number, size threshold, release route, motility, dormancy, sheath state or interval between divisions.",
         "posed_by": "codex",
         "posed_date": "2026-10-07"
       }
@@ -192861,6 +192867,13 @@
         "curator": "codex",
         "action": "CURATE_PHYSICAL_MECHANISM",
         "changes": "Connect division within the maternal wall to the small size of the enclosed daughters in Waterburya agarophytonicola KI4. Separate formation from wall rupture and subsequent growth. Leave the order of divisions and the molecular trigger open.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T08:30:24Z",
+        "curator": "codex",
+        "action": "REVIEW_BAEOCYTE_PARTITION_GEOMETRY",
+        "changes": "Link successive divisions without intervening growth to progressively smaller shares of maternal material in CALU 1126. Check the culture designation and keep the timing of division in Waterburya KI4 open.",
         "llm_assisted": true
       }
     ],
@@ -192909,6 +192922,75 @@
                 "reference": "DOI:10.1007/s10482-021-01672-x",
                 "snippet": "Unreleased baeocytes abundant, 64 or 128 per one mother cell",
                 "notes": "Species description on page 2199 and Figure 4e\u2013f. Many daughters fit inside one maternal outline. These counts come from the text and apply to the study. The genus description assigns wall breakage to release."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "graph_id": "pleurocapsa_baeocyte_size_reduction",
+        "title": "Successive divisions produce small baeocytes in Pleurocapsa",
+        "description": "In Pleurocapsa sp. CALU 1126, the mother cell divides repeatedly without growth between divisions. Each round distributes the available cell material among more compartments, producing small reproductive cells.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "physical_driver": "calu_successive_divisions_without_growth",
+        "scope_notes": "The microscopy reports describe successive binary divisions and no intervening growth. The reduction in average size follows from partitioning a finite amount of cell material among more daughters. This inference requires neither equal splits nor synchronous division. The English abstracts give no measurements of the volume of individual daughters. They leave the trigger and division machinery open. The explanation applies to CALU 1126.",
+        "nodes": [
+          {
+            "node_id": "calu_successive_divisions_without_growth",
+            "label": "Successive divisions without intervening growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A macrocyte divides into two, and the resulting cells divide again before growing."
+          },
+          {
+            "node_id": "calu_progressively_smaller_compartments",
+            "label": "Smaller share of maternal material per daughter",
+            "node_type": "STATE",
+            "description": "As the number of compartments increases, the average share of the original cell material in each falls. Individual daughters may differ in size."
+          },
+          {
+            "node_id": "calu_baeocyte_formation_trait",
+            "label": "baeocyte formation",
+            "grounding": "traitmech:000672",
+            "node_type": "TRAIT",
+            "description": "Formation of small reproductive cells by multiple fission within a cyanobacterial mother cell."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "calu_successive_divisions_without_growth",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "calu_progressively_smaller_compartments",
+            "description": "Each division partitions material that the cells have had no opportunity to replenish by growth. The average share per daughter therefore decreases.",
+            "evidence": [
+              {
+                "reference": "PMID:18217367",
+                "snippet": "successive binary fissions of the macrocyte, while in between the mother cells (pre-baeocytes) do not grow",
+                "notes": "Pinevich et al. (2007) report the absence of intervening growth in CALU 1126. This supplies the physical constraint on daughter size."
+              },
+              {
+                "reference": "PMID:18365724",
+                "snippet": "multiple fission proceeds by successive binary fissions",
+                "notes": "Pinevich et al. (2008) report this sequence from electron microscopy of CALU 1126. The papers share authors and do not establish independent laboratory replication."
+              }
+            ]
+          },
+          {
+            "subject": "calu_progressively_smaller_compartments",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "calu_baeocyte_formation_trait",
+            "description": "Repeated subdivision yields small reproductive daughters within one mother cell. The products of this episode are the baeocytes.",
+            "evidence": [
+              {
+                "reference": "PMID:18217367",
+                "snippet": "multiple reproduction of the mother cell, the macrocyte, with formation of unique reproductive cells, the baeocytes",
+                "notes": "The cytokinesis study identifies the small compartments produced by this sequence as reproductive cells. The size explanation follows from the reported absence of growth between divisions."
+              },
+              {
+                "reference": "PMID:18365724",
+                "snippet": "baeocytes (products of multiple fission) was comparable with that of macrocytes (products of binary fission)",
+                "notes": "The authors distinguish the products of the entire division sequence from the products of ordinary binary fission. The comparison of cell numbers describes one observation and does not set a ratio for the trait."
               }
             ]
           }
