@@ -197582,6 +197582,129 @@
             "predicate_id": "METPO:2007700"
           }
         ]
+      },
+      {
+        "graph_id": "large_local_width_in_a_caulobacter_filament",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Only the wide sections of filaments in the FtsZ-depleted Caulobacter variant count here. The comparison with CB15N implicates MreB in maintaining a uniform width. The molecular driver of expansion within the bulge remains unknown. The study leaves the width of Marinobacterium lacunae unexplained.",
+        "title": "A bulge can exceed 1 \u00b5m across while the ends stay thin",
+        "description": "A Caulobacter cell with altered MreB can lose its uniform width as it grows. In filaments, an initially thin region can bulge outward and continue widening while thin extensions grow at the poles.",
+        "nodes": [
+          {
+            "node_id": "cell_width_large_trait",
+            "label": "cell width large",
+            "node_type": "TRAIT",
+            "description": "A cell-width phenotype in which the shorter cell dimension exceeds approximately 0.9 micrometers.",
+            "grounding": "METPO:1000890"
+          },
+          {
+            "node_id": "mreb",
+            "label": "MreB cytoskeletal protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "MreB contributes to the uniformity of cell width during elongation.",
+            "gene_symbols": [
+              "mreB"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0H3C7V4",
+                "protein_label": "Cell shape-determining protein MreB",
+                "gene_symbol": "mreB",
+                "taxon_id": "NCBITaxon:565050",
+                "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001364",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 44,
+                "sequence_version": 1,
+                "role": "Native MreB helps CB15N elongate at a uniform width. Harris and colleagues compared this strain with a derivative bearing an altered MreB protein.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/mmi.12811",
+                    "snippet": "wild-type C. crescentus (CB15N)",
+                    "notes": "The study calls the parent Caulobacter crescentus CB15N. UniProt uses Caulobacter vibrioides NA1000 / CB15N. The accession identifies the native protein. The variant and its fluorescent fusion have different sequences."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR004753"
+          },
+          {
+            "node_id": "cb15n_uneven_growth",
+            "label": "uneven growth along the rod",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Thin parts of a cell extend lengthwise while a bulge expands outward elsewhere on the same cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A term for cell growth or elongation alone would lose the spatial separation between extension and widening."
+          },
+          {
+            "node_id": "cb15n_local_width_over_one",
+            "label": "local width above 1 \u00b5m at a bulge",
+            "node_type": "QUALITY",
+            "description": "The transverse dimension at a wide part of a Caulobacter filament exceeds 1 \u00b5m. Thin regions occur along the same filament.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This observation specifies both a position on the cell and a numerical lower bound. The general cell width class describes neither."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "mreb",
+            "predicate": "regulates",
+            "object": "cb15n_uneven_growth",
+            "description": "Native MreB helps keep growth uniform along the rod. Cells with altered MreB could develop wide and thin regions within a single rod.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "promotes rod-like growth at a uniform width",
+                "notes": "Harris and colleagues attribute uniform elongation to MreB. Other factors influence the width that the cell maintains."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "A325P cells elongated in thin regions",
+                "notes": "In Figure 1, an initially thin daughter developed wide regions and a wide daughter grew thin extensions. Here the authors call regions above 0.7 \u00b5m wide. That comparison alone cannot place a region above 0.9 \u00b5m."
+              }
+            ],
+            "predicate_id": "RO:0002211"
+          },
+          {
+            "subject": "cb15n_uneven_growth",
+            "predicate": "contributes to",
+            "object": "cb15n_local_width_over_one",
+            "description": "Continued outward growth at a bulge could bring that part of a filament above 1 \u00b5m in width.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "able to develop wide bulges over time",
+                "notes": "In the Results for Figure 5B\u2013C, initially thin cells developed bulges and existing bulges continued to expand during FtsZ depletion. Tagged MreB was scarce in the expanding region. The authors infer that local expansion can proceed independently of both proteins."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "often grow to > 1 \u03bcm in width",
+                "notes": "The Discussion gives the width for filaments in Figure 5C. The authors report that the widest parts of dividing cells with the same MreB variant usually stayed below 1 \u00b5m. That observation leaves their position relative to 0.9 \u00b5m uncertain."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "cb15n_local_width_over_one",
+            "predicate": "confers",
+            "object": "cell_width_large_trait",
+            "description": "Where the bulge exceeded 1 \u00b5m across, its local width also exceeded the 0.9 \u00b5m boundary.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "dividing the area of that segment by its thickness",
+                "notes": "The authors estimated the transverse width of each short segment from the cell outline in a planar image."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "cell width at each position along the major axis",
+                "notes": "A single cell can span several width categories along its length. A local reading above 1 \u00b5m gives no lower bound of 1 \u00b5m for the average width of the filament."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -197667,6 +197790,13 @@
         "curator": "codex",
         "action": "DISTINGUISH_LARGE_CELL_WIDTH_FROM_COLONY_SIZE",
         "changes": "Verify the complete reported width under both readings of the lower limit. Remove the proposed nutrient response from the numerical category.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T11:56:48Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_LOCAL_WIDENING_FROM_UNIFORM_DIAMETER",
+        "changes": "Distinguish the contribution of MreB to uniform elongation from expansion of a bulge. Use the local width above 1 \u00b5m reported for Figure 5C. Preserve the independent measurement graph and canonical example for Marinobacterium lacunae.",
         "llm_assisted": true
       }
     ]
