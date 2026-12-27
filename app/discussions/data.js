@@ -19456,10 +19456,15 @@ window.searchData = [
   "source_id": "traitmech:000624",
   "source_file": "paedogamy.yaml",
   "attaches_to": [],
-  "rationale": "Bagmet et al. report fusion of the protoplasts in Nitzschia acidoclinata. Their account leaves the timing of nuclear fusion open. In Neidium cf. ampliatum, the nuclei fused after the auxospore began to expand. Keep that sequence specific to the reported organism. A causal explanation needs evidence for how the two gametes fuse within one gametangium. Chloroplast shape and the available photosynthetic and respiratory protein annotations do not identify that mechanism. The fungal mating evidence concerns different cell partners. Keep the Neidium identification tentative pending full methods and provenance.",
+  "rationale": "Bagmet and colleagues describe two gametes fusing in Nitzschia acidoclinata. The timing of nuclear fusion remains open in that species. In Neidium cf. ampliatum, the nuclei fused after the auxospore began to expand. The species identification remains tentative pending the full account of the material.\n\nAn auxospore in a culture of one clone leaves the number of parent cells open. In Plagiogramma tsawwassen the authors could distinguish clones that produced auxospores from those that produced only gametes. They could not establish the parentage of the auxospores. Their images of fusion show partners from separate gametangia.\n\nTo explain paedogamy, a study must connect the two gametes to a single gametangium and show what brings about their fusion. The proposed role of WDR55 in other diatoms rests on expression during several stages. The study leaves open which stage, if any, the protein affects. Chloroplast shape, photosynthetic and respiratory protein annotations, and observations of different partners in yeast cannot supply the missing link.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 4,
+  "evidence_refs": [
+   "DOI:10.1371/journal.pone.0181413",
+   "DOI:10.1371/journal.pone.0181413",
+   "https://hal.science/hal-04526238",
+   "https://hal.science/hal-04526238"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/paedogamy.html#paedogamy-mechanism-and-coverage"
  },
