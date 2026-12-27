@@ -160,10 +160,17 @@ discussions:
     Watanabe and colleagues distinguished two routes for the Arg-Arg reporter in a
     yeast extract. For Leu-Gly they give a relative activity in a partially purified
     preparation from Saccharomyces cerevisiae IFO 1466. They did not identify its
-    first products. The S288c entry Q08225 and the BY4741 study of Arg-Arg do not
-    assign the Leu-Gly result to a specific protein. Suido and colleagues measured
-    the reporter in whole cells. The precise kit reagents and the proteins responsible
-    in the diagnostic isolates remain open.
+    first products. Suido and colleagues measured the reporter in whole cells. The
+    precise kit reagents and the proteins responsible in the diagnostic isolates remain
+    open.
+
+
+    The direct assay annotation for the S288c protein Q08225 concerns dipeptidyl-peptidase
+    activity (GO:0008239). It cites the same paper as four BRENDA reaction rows. Those
+    rows cover Ala-Ala, Ala-Phe, Arg-Arg and His-Ser. The Leu-Gly row cites the IFO
+    1466 study and leaves the protein unspecified. A measurement of Leu-Gly turnover
+    by an identified protein would test the assignment. An omitted database row cannot
+    establish that the protein lacks this activity.
 
 
     The two single-residue tests cannot predict the Leu-Gly result. In Table 1 of
@@ -193,16 +200,18 @@ discussions:
   - reference: https://www.brenda-enzymes.org/enzyme.php?OrganismID=984&UniProtAcc=Q08225&ecno=3.4.14.4
     snippet: Leu-Gly-2-naphthylamide + H2O
     supports: PARTIAL
-    explanation: The BRENDA page title includes Q08225. The Leu-Gly reaction row has
-      a dash in the UniProt column and cites Watanabe as reference 586911. Its product
-      list adds no independent measurement of released Leu-Gly. The six rows that
-      name Q08225 concern other substrates.
+    explanation: BRENDA lists five of the ten reporters in Watanabe’s Table III under
+      reference 586911. Its Leu-Gly row gives a dash for UniProt. The listed products
+      provide no independent measurement of intact Leu-Gly. Four rows naming Q08225
+      cite reference 707596 (PMID:19825391). The two other Q08225 rows cite 732012
+      and repeat Ala-Ala and Arg-Arg with explicit L stereochemistry.
   - reference: DOI:10.5562/cca2107
     snippet: Arg-Arg-2NA hydrolysis
     supports: PARTIAL
-    explanation: The YOL057W study identifies BY4741 as the source of the yeast gene.
-      The kinetic comparison uses Arg-Arg. It cannot identify the catalyst behind
-      the Leu-Gly result in IFO 1466.
+    explanation: The study identifies BY4741 as the source of YOL057W. Table 2 reports
+      kinetics for Arg-Arg. The wild-type turnover number agrees with the dissertation’s
+      value for the tagged enzyme after converting minutes to seconds. This comparison
+      supplies no Leu-Gly measurement.
   - reference: DOI:10.1371/journal.pone.0251791
     snippet: phenylalanine arylamidase, leucine arylamidase
     supports: PARTIAL
@@ -239,6 +248,27 @@ discussions:
     explanation: The authors classified the activity by biochemical comparisons. Their
       result does not establish that the yeast protein was the product of YOL057W
       or that the same protein acted on both reporters.
+  - reference: https://rest.uniprot.org/uniprotkb/Q08225.json
+    snippet: F:dipeptidyl-peptidase activity
+    supports: PARTIAL
+    explanation: In Q08225, the GO:0008239 cross-reference carries IDA:SGD with direct
+      assay evidence from PMID:19825391. The annotation identifies the broad function.
+      Its evidence points to the same paper as BRENDA reference 707596. Counting the
+      annotation and the reaction rows separately would count that study twice.
+  - reference: DOI:10.1248/cpb.38.246
+    snippet: Ser-Tyr-βNA 0.02
+    supports: PARTIAL
+    explanation: Table III reports a small positive reading for Ser-Tyr on the scale
+      where Arg-Arg is 100. The BRENDA substrate table omits Ser-Tyr as well as four
+      reporters with zero readings. The original table distinguishes a low reading
+      from zero. A missing entry makes neither claim.
+  - reference: https://fulir.irb.hr/2157/1/Nina_Jajcanin_Jozic-2011-disertacija.pdf
+    snippet: Supstratna specifičnost kvaščeve DPP III-His6
+    supports: PARTIAL
+    explanation: On page 71 Jajčanin Jozić reports relative activities for the tagged
+      yeast enzyme on the same four reporters listed under BRENDA reference 707596.
+      Gly-Phe appears in the materials list on page 24. That listing gives no activity
+      measurement. Table 4.5 on page 87 reports kinetics for Arg-Arg.
 curation_history:
 - timestamp: '2026-09-14T00:53:00Z'
   curator: codex
@@ -313,4 +343,11 @@ curation_history:
   changes: Trace the two routes discussed for the Arg-Arg control. Check the Leu-Gly
     alternatives against ChEBI structures and MicrO and GO definitions. Keep the cleavage
     order and protein assignment open.
+  llm_assisted: true
+- timestamp: '2026-12-27T17:44:33Z'
+  curator: codex
+  action: TRACE_YEAST_DIPEPTIDYL_PEPTIDASE_ASSAY
+  changes: Match the Q08225 direct assay citation to four BRENDA rows. Check the missing
+    Ser-Tyr result against Table III and compare the tagged Arg-Arg controls. Preserve
+    the open Leu-Gly assignment and the four examples.
   llm_assisted: true

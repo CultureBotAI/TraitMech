@@ -18680,9 +18680,9 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "For L-leucylglycine 2-naphthylamide (CHEBI:90741), cleavage next to the dye precursor would release Leu-Gly (CHEBI:74534) and 2-naphthylamine (CHEBI:27878). Cleavage between the amino acids would instead leave glycine 2-naphthylamide (CHEBI:90347). A second cut could then release the same amine. If free Leu-Gly also undergoes hydrolysis, both routes can end with the same three products. The identity of the first products matters.\n\nWatanabe and colleagues distinguished two routes for the Arg-Arg reporter in a yeast extract. For Leu-Gly they give a relative activity in a partially purified preparation from Saccharomyces cerevisiae IFO 1466. They did not identify its first products. The S288c entry Q08225 and the BY4741 study of Arg-Arg do not assign the Leu-Gly result to a specific protein. Suido and colleagues measured the reporter in whole cells. The precise kit reagents and the proteins responsible in the diagnostic isolates remain open.\n\nThe two single-residue tests cannot predict the Leu-Gly result. In Table 1 of Na et al., all five strains tested negative with both single residues, yet three gave a positive Leu-Gly result and two gave a negative result. A positive reading in either single-residue test is therefore unnecessary for a positive Leu-Gly reading on this panel. The separate tests do not measure intermediates in the Leu-Gly reaction. A negative reading may also reflect the sensitivity of the assay. The results leave both intact dipeptide release and sequential cleavage open.",
+  "rationale": "For L-leucylglycine 2-naphthylamide (CHEBI:90741), cleavage next to the dye precursor would release Leu-Gly (CHEBI:74534) and 2-naphthylamine (CHEBI:27878). Cleavage between the amino acids would instead leave glycine 2-naphthylamide (CHEBI:90347). A second cut could then release the same amine. If free Leu-Gly also undergoes hydrolysis, both routes can end with the same three products. The identity of the first products matters.\n\nWatanabe and colleagues distinguished two routes for the Arg-Arg reporter in a yeast extract. For Leu-Gly they give a relative activity in a partially purified preparation from Saccharomyces cerevisiae IFO 1466. They did not identify its first products. Suido and colleagues measured the reporter in whole cells. The precise kit reagents and the proteins responsible in the diagnostic isolates remain open.\n\nThe direct assay annotation for the S288c protein Q08225 concerns dipeptidyl-peptidase activity (GO:0008239). It cites the same paper as four BRENDA reaction rows. Those rows cover Ala-Ala, Ala-Phe, Arg-Arg and His-Ser. The Leu-Gly row cites the IFO 1466 study and leaves the protein unspecified. A measurement of Leu-Gly turnover by an identified protein would test the assignment. An omitted database row cannot establish that the protein lacks this activity.\n\nThe two single-residue tests cannot predict the Leu-Gly result. In Table 1 of Na et al., all five strains tested negative with both single residues, yet three gave a positive Leu-Gly result and two gave a negative result. A positive reading in either single-residue test is therefore unnecessary for a positive Leu-Gly reading on this panel. The separate tests do not measure intermediates in the Leu-Gly reaction. A negative reading may also reflect the sensitivity of the assay. The results leave both intact dipeptide release and sequential cleavage open.",
   "num_experiments": 0,
-  "num_evidence": 9,
+  "num_evidence": 12,
   "evidence_refs": [
    "DOI:10.1248/cpb.38.246",
    "DOI:10.1177/00220345860650111101",
@@ -18692,7 +18692,10 @@ window.searchData = [
    "DOI:10.1371/journal.pone.0251791",
    "DOI:10.1099/ijsem.0.006017",
    "DOI:10.1248/cpb.38.246",
-   "DOI:10.1248/cpb.38.246"
+   "DOI:10.1248/cpb.38.246",
+   "https://rest.uniprot.org/uniprotkb/Q08225.json",
+   "DOI:10.1248/cpb.38.246",
+   "https://fulir.irb.hr/2157/1/Nina_Jajcanin_Jozic-2011-disertacija.pdf"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/leucyl_glycine_arylamidase_activity.html#leucyl-glycine-arylamidase-activity-causal-graph-source-gap"
