@@ -12330,15 +12330,20 @@ window.searchData = [
   "source_id": "traitmech:000665",
   "source_file": "fungal_branched_absorbing_structure_formation.yaml",
   "attaches_to": [],
-  "rationale": "The defining pattern is repeated branching into two progressively finer hyphae. A cluster of short branches on a runner is consistent with this pattern. The views in Sugiura et al. (2020), Figure 1, do not follow one cluster through development. In liquid culture, overlapping hyphae also made clusters difficult to recognize. The absence of a recognizable cluster in that setting leaves its formation uncertain. The observations without a host qualify the earlier evidence on host dependence. Neither uptake by an existing branch nor the reported increase in NMT1 expression establishes what initiates a fork. The earlier leads on SISP1, MST2 and DES2 still need evidence specific to formation of these clusters. Observations of arbuscules inside roots or transport in yeast cannot settle this question. Two branches at one point can also arise hours apart, as Richter et al. observed after a hypha encountered an obstacle. A view of the final shape alone cannot establish that a single tip split. For the MST2 lead, Wang et al. measured the time course of RiMST2 expression in colonized roots. The comparison across tissues in the same figure concerns three other genes. Neither series follows individual branches outside the root.",
+  "rationale": "The defining pattern is repeated branching into two progressively finer hyphae. A cluster of short branches on a runner is consistent with this pattern. The views in Sugiura et al. (2020), Figure 1, do not follow one cluster through development. In liquid culture, overlapping hyphae also made clusters difficult to recognize. The absence of a recognizable cluster in that setting leaves its formation uncertain. The observations without a host qualify the earlier evidence on host dependence. Neither uptake by an existing branch nor the reported increase in NMT1 expression establishes what initiates a fork. The earlier leads on SISP1, MST2 and DES2 still need evidence specific to formation of these clusters. Observations of arbuscules inside roots or transport in yeast cannot settle this question. Two branches at one point can also arise hours apart, as Richter et al. observed after a hypha encountered an obstacle. A view of the final shape alone cannot establish that a single tip split. For the MST2 lead, Wang et al. measured the time course of RiMST2 expression in colonized roots. The comparison across tissues in the same figure concerns three other genes. Neither series follows individual branches outside the root.\n\nMUCL 43194 is another name for DAOM 197198. In this strain, Richter et al. counted hyphae near the site of germination. They also saw the tip of one hypha join the side of another. Counting arms at a junction can therefore confuse fusion with branching. Sugiura et al. propose that use of myristate promotes cluster formation. Their fluorescent probes first reveal uptake at tips that already exist. The order of events before the first fork remains unknown.",
   "num_experiments": 0,
-  "num_evidence": 5,
+  "num_evidence": 10,
   "evidence_refs": [
    "DOI:10.1073/pnas.2006948117",
    "DOI:10.1073/pnas.2006948117",
    "DOI:10.1073/pnas.2006948117",
    "DOI:10.1039/d3lc00859b",
-   "DOI:10.1111/pbi.14006"
+   "DOI:10.1111/pbi.14006",
+   "DOI:10.1039/d3lc00859b",
+   "DOI:10.1039/d3lc00859b",
+   "DOI:10.1073/pnas.2006948117",
+   "DOI:10.1073/pnas.2006948117",
+   "DOI:10.1094/mpmi-01-22-0026-r"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_branched_absorbing_structure_formation.html#fungal-bas-formation-and-function"
