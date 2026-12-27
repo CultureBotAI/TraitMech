@@ -13514,6 +13514,32 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/type_iv_pilus.html#type-iv-pilus-mechanism-scope"
  },
  {
+  "discussion_id": "white-am1-pigment-identity",
+  "prompt": "Which change in carotenoid production accounts for the white colonies of CM502?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "white pigmented",
+  "source_id": "METPO:1003029",
+  "source_file": "white_pigmented.yaml",
+  "attaches_to": [
+   "causal_graphs#white_pigmented_low_chromophore"
+  ],
+  "rationale": "Mo and colleagues found that two other AM1 derivatives retained a light pink color after losing the major carotenoid. Extracts of both strains contained other compounds with absorption characteristic of carotenoids. The composition of the pigment mixture in CM502 remains uncertain. The 2003 abstract identifies four candidate genes, and the publication record lists GenBank AY331188. The archived AM1 protein entries use similar names at different loci. None of the three entries checked links the deposited accession to CM502. Assigning a particular enzyme to the white phenotype requires a direct identification of the historical allele.",
+  "num_experiments": 0,
+  "num_evidence": 6,
+  "evidence_refs": [
+   "DOI:10.1016/j.synbio.2023.08.002",
+   "DOI:10.1016/j.synbio.2023.08.002",
+   "DOI:10.1016/j.synbio.2023.08.002",
+   "DOI:10.1016/j.synbio.2023.08.002",
+   "DOI:10.1128/AEM.69.12.7563-7566.2003",
+   "DOI:10.1128/AEM.69.12.7563-7566.2003"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/white_pigmented.html#white-am1-pigment-identity"
+ },
+ {
   "discussion_id": "catalase-negative-assay-parent-gap",
   "prompt": "Resolve a non-assay parent for negative catalase-test phenotypes before narrowing parent_traits below phenotype.",
   "kind": "CURATION_TODO",
@@ -21726,9 +21752,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1073,
- "total_knowledge_gaps": 721,
- "total_source_entries": 708,
+ "total_discussions": 1074,
+ "total_knowledge_gaps": 722,
+ "total_source_entries": 709,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
