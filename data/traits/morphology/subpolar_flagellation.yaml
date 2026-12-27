@@ -25,74 +25,148 @@ curation_history:
   changes: Added NONMECHANISTIC causal_graphs entry (subpolar_flagellation_surface_assembly_sketch)
     anchored on existing verbatim record evidence snippets.
   llm_assisted: true
+- timestamp: '2026-12-27T05:34:57Z'
+  curator: codex
+  action: DISTINGUISH_FLAGELLAR_POSITION_FROM_NUMBER
+  changes: Replace a cross-species assembly claim with the measured positions of thick
+    and thin flagella in Bradyrhizobium 110spc4. Trace the strain to USDA 110 and
+    separate its measurements from the single Fla1 example in Rhodobacter. Keep site
+    selection open.
+  llm_assisted: true
 definition_source: DOI:10.1128/JB.01405-06
 evidence:
 - reference: DOI:10.1128/JB.01405-06
   snippet: The cell has two sets of flagellar systems, one thick flagellum and a few
     thin flagella, uniquely growing at subpolar positions.
-  notes: Kanbe et al. describe two morphologically distinct Bradyrhizobium flagellar
-    systems that both emerge from subpolar positions.
+  notes: Kanbe et al. report both types of flagella near a cell end in strain 110spc4.
+    Their Results give the distances from the end to the bases as percentages of cell
+    length.
 - reference: DOI:10.3390/biom10050774
   snippet: Under the growth conditions commonly used in the laboratory, a single subpolar
     flagellum that traverses the cell membrane, is assembled on the surface.
-  notes: Camarena and Dreyfus review the Rhodobacter sphaeroides Fla1 system as a
-    second bacterial example of subpolar flagellation.
+  notes: Camarena and Dreyfus review Rhodobacter sphaeroides. They identify the single
+    subpolar flagellum as Fla1 under the conditions they describe. The review gives
+    no corresponding distance distribution.
+- reference: DOI:10.3389/fmicb.2019.00924
+  snippet: B. diazoefficiens 110spc4 (wild type, a spontaneous spectinomycin-resistant
+    derivative of B. diazoefficiens USDA 110)
+  notes: Fernández et al. identify the strain in the Introduction. The Methods give
+    the older name B. japonicum USDA 110 and the designation 3I1b110. The genomic
+    comparison establishes why the two strain names should remain distinct.
 canonical_examples:
 - taxon_id: NCBITaxon:224911
   taxon_label: Bradyrhizobium diazoefficiens USDA 110
-  note: Kanbe et al. directly observed subpolar thick and thin flagella in Bradyrhizobium
-    japonicum 110spc4, a derivative of USDA 110 now assigned by NCBI to B. diazoefficiens.
+  note: Kanbe et al. measured attachment sites on strain 110spc4, which they called
+    Bradyrhizobium japonicum. The taxon identifier refers to its parent strain, USDA
+    110. Fernández et al. establish the lineage and document genomic differences between
+    the strains. The distances describe 110spc4 alone.
   reference: DOI:10.1128/JB.01405-06
 causal_graphs:
 - graph_id: subpolar_flagellation_surface_assembly_sketch
-  title: Subpolar flagellar assembly and cell-surface placement
-  description: Evidence-backed morphology sketch linking cell-surface assembly of
-    subpolar flagella to the subpolar flagellation phenotype.
+  title: Where flagella attach relative to the cell pole
+  description: In Bradyrhizobium diazoefficiens 110spc4, the mean distance from one
+    cell end to the base of the thick flagellum is 18.7% of cell length. The corresponding
+    mean for thin flagella is 23.5%. Kanbe et al. describe both sets as subpolar.
   scope_status: NONMECHANISTIC
-  scope_notes: Morphological placement sketch backed by DOI:10.1128/JB.01405-06 and
-    DOI:10.3390/biom10050774; strain-matched UniProtKB protein examples for the Bradyrhizobium
-    diazoefficiens USDA 110 subpolar flagellin or placement factors remain to be curated.
+  scope_notes: This comparison classifies attachment sites. Kanbe et al. could distinguish
+    cells missing the thick flagellum from cells missing the thin ones. Those observations
+    identify which filaments formed. They leave open what selected each attachment
+    site. The distances in 110spc4 provide no universal boundary for subpolar placement.
   nodes:
   - node_id: subpolar_flagellation_trait
     label: subpolar flagellation
     node_type: TRAIT
     grounding: METPO:1005037
-    description: Motility morphology in which flagella emerge from subpolar positions
-      near the cell pole.
-  - node_id: subpolar_flagellation_subpolar_flagellum
+    description: One or more flagella attach near a cell pole, offset from the tip.
+  - node_id: flagellar_arrangement_trait
+    label: flagellar arrangement
+    node_type: TRAIT
+    grounding: traitmech:000056
+    description: The number of flagella on a cell and the distribution of their attachment
+      sites.
+  - node_id: bacterial_flagellum
     label: bacterial-type flagellum
-    node_type: ORGANELLE
+    node_type: CELLULAR_LOCALIZATION
     grounding: GO:0009288
-    description: Flagellar organelle emerging at a subpolar position on the bacterial
-      cell surface.
-  - node_id: subpolar_flagellation_flagellum_assembly
-    label: bacterial-type flagellum assembly
-    node_type: BIOLOGICAL_PROCESS
-    grounding: GO:0044780
-    description: Assembly of a membrane-traversing subpolar flagellum on the cell
-      surface.
+    description: The base of the flagellum marks where it attaches to the cell.
+  - node_id: cell_pole
+    label: cell pole
+    node_type: CELLULAR_LOCALIZATION
+    grounding: GO:0060187
+    description: One end of the cell along its long axis.
+  - node_id: flagellar_position
+    label: position
+    node_type: QUALITY
+    grounding: PATO:0000140
+    description: The distance from a cell end to a flagellar base, expressed here
+      as a percentage of cell length.
+  - node_id: flagellar_number
+    label: amount
+    node_type: QUALITY
+    grounding: PATO:0000070
+    description: The number of flagella on an individual cell.
   edges:
-  - subject: subpolar_flagellation_subpolar_flagellum
-    predicate: confers
-    predicate_id: METPO:2007700
-    object: subpolar_flagellation_trait
-    description: Flagellar systems growing at subpolar positions confer the subpolar
-      flagellation morphology.
+  - subject: bacterial_flagellum
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: flagellar_position
+    description: In Bradyrhizobium diazoefficiens 110spc4, the reported distances
+      for the thick flagellum span 10 to 26% of cell length. Those for the thin flagella
+      span 9 to 44%. The ranges overlap.
     evidence:
     - reference: DOI:10.1128/JB.01405-06
-      snippet: The cell has two sets of flagellar systems, one thick flagellum and
-        a few thin flagella, uniquely growing at subpolar positions.
-      notes: Kanbe et al. describe thick and thin flagellar systems uniquely growing
-        at subpolar positions in Bradyrhizobium.
-  - subject: subpolar_flagellation_flagellum_assembly
-    predicate: contributes to
-    predicate_id: RO:0002326
-    object: subpolar_flagellation_subpolar_flagellum
-    description: Cell-surface flagellar assembly forms the membrane-traversing subpolar
-      flagellum.
+      snippet: from 10 to 26% of the cell length
+      notes: The Results following Figure 1 give a mean of 18.7% for the thick flagellum.
+        The authors mention 35 cells in this comparison.
+    - reference: DOI:10.1128/JB.01405-06
+      snippet: from 9 to 44% with an average of 23.5%
+      notes: The authors report a wider range for the thin flagella. They give no
+        separate count of thin flagellar bases here.
+  - subject: flagellar_position
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: cell_pole
+    description: Kanbe et al. measured the distance from one end of the cell to each
+      base and divided that distance by cell length.
     evidence:
+    - reference: DOI:10.1128/JB.01405-06
+      snippet: the distance of the flagellar base from one end of the cell
+      notes: The cell end provides the reference point. The length of the filament
+        does not enter this ratio.
+  - subject: flagellar_position
+    predicate: defines
+    predicate_id: METPO:2007500
+    object: subpolar_flagellation_trait
+    description: The term subpolar describes attachment near a pole, offset from the
+      tip. The published ranges illustrate this distinction in one strain.
+    evidence:
+    - reference: DOI:10.1128/JB.01405-06
+      snippet: near but not at the cell pole
+      notes: The authors apply this description to both distributions in 110spc4.
+        METPO:1005037 uses the same positional distinction without a numerical cutoff.
+  - subject: subpolar_flagellation_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: flagellar_arrangement_trait
+    description: Subpolar flagellation is an arrangement defined by the location of
+      the attachment sites.
+    evidence:
+    - reference: DOI:10.1128/JB.01405-06
+      snippet: both at the cell subpole
+      notes: The caption of Figure 1A assigns the same location to two kinds of flagella.
+        TraitMech groups the phenotype under flagellar arrangement.
+  - subject: bacterial_flagellum
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: flagellar_number
+    description: Bradyrhizobium 110spc4 typically bears one thick flagellum and several
+      thin ones. The Rhodobacter sphaeroides example has a single subpolar flagellum.
+    evidence:
+    - reference: DOI:10.1128/JB.01405-06
+      snippet: one thick flagellum and a few thin flagella
+      notes: Kanbe et al. describe the reference cells in the Results. Their Figure
+        1 caption assigns both types to the subpole.
     - reference: DOI:10.3390/biom10050774
-      snippet: Under the growth conditions commonly used in the laboratory, a single
-        subpolar flagellum that traverses the cell membrane, is assembled on the surface.
-      notes: Camarena and Dreyfus describe assembly of a single membrane-traversing
-        subpolar flagellum on the cell surface.
+      snippet: a single subpolar flagellum (later named as Fla1)
+      notes: Camarena and Dreyfus describe Fla1 in a separate species. The positional
+        term alone cannot predict the number of flagella.
