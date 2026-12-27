@@ -50,6 +50,13 @@ evidence:
     row gives neither a structural formula nor a registry identifier. It documents
     the test name and reagent for this edition. It cannot identify the enzyme in a
     positive isolate.
+- reference: DOI:10.1016/j.bbrc.2004.03.082
+  snippet: An aminopeptidase secreted from Streptomyces septatus TH-2 (SSAP) was identified
+    as a heat stable enzyme
+  notes: Arima et al. (2004), PMID:15063790, opening sentence of the indexed abstract.
+    TH-2 secreted the enzyme. The authors distinguish SSAP from a related enzyme in
+    Streptomyces griseus. They discuss lysyl reporter hydrolysis here. Evidence for
+    the cystinyl reporter comes from the wild-type enzyme in the 2006 study.
 canonical_examples:
 - taxon_id: NCBITaxon:2498453
   taxon_label: Geminicoccus harenae
@@ -65,6 +72,14 @@ canonical_examples:
     hydrolyzed cystinyl-4-nitroanilide. YHH26 was a separate strain used to test whether
     the activity persisted without yscII. The authors did not test the diagnostic
     naphthylamide in this comparison.
+- taxon_id: NCBITaxon:156648
+  taxon_label: Streptomyces septatus
+  reference: DOI:10.1128/AEM.01460-06
+  note: TH-2 is the source of the secreted aminopeptidase SSAP. Arima et al. (2004,
+    DOI:10.1016/j.bbrc.2004.03.082) describe secretion by this strain. Their 2006
+    study measured cystinyl-pNA hydrolysis by purified recombinant wild-type SSAP
+    produced in Escherichia coli. This biochemical example concerns the enzyme from
+    TH-2. The study leaves the API ZYM reaction of intact TH-2 cells open.
 discussions:
 - discussion_id: cystine-arylamidase-activity-xref-gap
   prompt: Which ontology term describes a cell’s ability to produce an enzyme that
@@ -108,10 +123,13 @@ discussions:
     it as EC 3.4.11.3.
 
 
-    Arima and colleagues showed that wild-type SSAP from Streptomyces septatus TH-2
-    released p-nitroaniline from cystinyl-pNA. The sequence citation for Q75V72 identifies
-    TH-2. The unreviewed entry (version 46, sequence 1) lacks a proteome or experimental
-    structure link. The authors tested a different reporter from the one in API ZYM.
+    Streptomyces septatus TH-2 secretes SSAP. The purified recombinant wild-type enzyme
+    released p-nitroaniline from cystinyl-pNA. The biochemical example identifies
+    the organism that supplied the enzyme. It gives no API ZYM result for TH-2. The
+    strain comment for Q75V72 belongs to the nucleotide sequence citation. SignalP
+    predicts the boundary between the signal peptide and the mature chain. The unreviewed
+    entry (version 46, sequence 1) lacks a proteome or experimental structure link.
+    Matching the source taxon leaves that gap open.
 
 
     In yeast, the purified yscXVI preparation lost activity after metal chelation
@@ -186,6 +204,18 @@ discussions:
       are 6.2 and 0.18 µmol/min/mg. Dividing the ester rate by the arylamide rate
       gives the reported 0.03 after rounding. The prose reverses that order. Only
       the arylamide measurement bears directly on this phenotype.
+  - reference: DOI:10.1128/AEM.01460-06
+    snippet: aminopeptidase from Streptomyces septatus TH-2 (SSAP)
+    supports: PARTIAL
+    explanation: The 2006 abstract identifies the enzyme source. Its discussion of
+      increased activity concerns variants. The wild-type row for cystinyl-pNA in
+      Table 2 supplies the relevant comparison.
+  - reference: DOI:10.1128/AEM.01460-06
+    snippet: Wild-type and single-mutant SSAPs were purified from the culture supernatant
+    supports: PARTIAL
+    explanation: Escherichia coli produced the recombinant enzyme. The authors assayed
+      the purified preparation. The measured activity does not establish an intact-cell
+      test result for the expression host or TH-2.
 curation_history:
 - timestamp: '2026-09-11T19:19:57Z'
   curator: codex
@@ -248,4 +278,11 @@ curation_history:
   changes: Compare the MicrO substrate and product links with ChEBI. Trace SSAP to
     the TH-2 sequence paper and check the direction of the wild-type ratio in Table
     3. Keep the protein assignment and exact phenotype mapping open.
+  llm_assisted: true
+- timestamp: '2026-12-27T18:27:43Z'
+  curator: codex
+  action: DISTINGUISH_SSAP_SOURCE_AND_REPORTER_ACTIVITY
+  changes: Separate natural secretion of SSAP from activity of the purified recombinant
+    enzyme. Add a qualified biochemical example and distinguish its taxon match from
+    the missing protein reference. Leave the intact-cell test and graph open.
   llm_assisted: true
