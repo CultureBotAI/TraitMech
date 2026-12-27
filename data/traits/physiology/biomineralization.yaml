@@ -144,6 +144,14 @@ curation_history:
     the repeated numerator in Supplementary Data 5 with the primary measurements and
     Supplementary Table 2. Keep the evidence for other mineral types separate.
   llm_assisted: true
+- timestamp: '2026-12-27T23:35:43Z'
+  curator: codex
+  action: ADD_COCCOLITH_CALCITE_DEPOSITION_TO_BIOMINERALIZATION
+  changes: Connect outward proton current and intracellular pH to calcification in
+    Coccolithus braarudii. Distinguish acclimation from transient acidification and
+    the channel reference from the native assay strain. Add PLY 182G as a canonical
+    example and retain the diatom silica graph.
+  llm_assisted: true
 causal_graphs:
 - graph_id: biomineral_sin1_silica_deposition
   title: Representative Sin1 contribution to microbial silica formation
@@ -274,6 +282,193 @@ causal_graphs:
         as the silica building blocks. This supports the existing parent relation.
         The classification does not extend the Sin1 result to other minerals or other
         organisms.
+- graph_id: biomineral_coccolith_calcite
+  title: Proton export and calcite deposition in coccoliths
+  description: Coccolithus braarudii forms calcium carbonate plates inside the cell.
+    Outward proton current helps control intracellular pH. Brief acidification slows
+    the accumulation of new calcite.
+  scope_status: MECHANISTIC
+  scope_notes: The native measurements concern C. braarudii PLY 182G. Longer exposure
+    to lower seawater pH and brief changes in intracellular pH were separate experiments.
+    If bicarbonate supplies the carbon, calcite formation generates a proton load.
+    The measurements do not trace protons from the coccolith vesicle to the cell surface.
+    The protein example identifies a channel family through expression in mammalian
+    cells. The native current may have more than one molecular source. This pathway
+    describes one form of algal biomineralization.
+  nodes:
+  - node_id: biomineral_hv1
+    label: Hv1 voltage-gated proton channel family
+    node_type: GENE_OR_PROTEIN
+    grounding: InterPro:IPR031846
+    gene_symbols:
+    - HVCN1
+    description: Voltage-gated channels that can conduct protons out of the cell when
+      the electrochemical gradient permits.
+    protein_examples:
+    - uniprot_id: UniProtKB:A0A0D3IF35
+      protein_label: Voltage-gated proton channel EhHv1
+      gene_symbol: HVCN1
+      taxon_id: NCBITaxon:280463
+      taxon_label: Emiliania huxleyi (strain CCMP1516)
+      entry_status: UNREVIEWED
+      retrieved_on: '2026-12-15'
+      entry_version: 8
+      sequence_version: 1
+      proteome_id: UP000013827
+      role: Taylor et al. measured currents from an expressed EhHVCN1 construct. The
+        339-residue reference links the CCMP1516 locus to this family. The database
+        lists predicted protein existence. The experiments in native calcifying cells
+        used another species, Coccolithus braarudii.
+      evidence:
+      - reference: DOI:10.1371/journal.pbio.1001085
+        snippet: 'JGI protein ID: 631975'
+        notes: Taylor et al., Methods and Figure 4. The authors checked the coding
+          sequence against CCMP1516 cDNA and used a codon-optimized construct. NCBI
+          Gene 17255936 links HVCN1 and EMIHUDRAFT_631975 to A0A0D3IF35. The registry
+          entry itself lacks a gene symbol. This identifies the locus without establishing
+          that the construct and the reference are identical throughout.
+  - node_id: biomineral_ph_acclimation
+    label: acclimation to lower seawater pH
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0071467
+    description: The cells acclimate to seawater at pH 7.55. This pH is lower than
+      the comparison conditions of 8.15 and 8.75 and remains above neutral.
+  - node_id: biomineral_proton_export
+    label: proton transmembrane export
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:1902600
+    description: Protons leave the cytoplasm across the plasma membrane. The transport
+      term covers both directions. Here the measurements concern outward current.
+  - node_id: biomineral_ph_control
+    label: regulation of intracellular pH
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0051453
+    description: The cell adjusts cytoplasmic pH during calcification. The measurements
+      do not resolve the pH inside the coccolith vesicle.
+  - node_id: biomineral_acidification
+    label: intracellular pH reduction
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0051452
+    description: A transient fall in cytoplasmic pH during exposure to lower external
+      pH or after removal of ammonium.
+  - node_id: biomineral_coccolith_calcification
+    label: intracellular coccolith calcification
+    node_type: BIOLOGICAL_PROCESS
+    description: The alga deposits calcite in new plates inside a coccolith vesicle.
+      The increase in birefringence estimates a relative rate of mineral production.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0031215 concerns shell calcification in the context of animal
+      development. Generic mineral formation would lose the intracellular site and
+      the specificity for coccolith calcite. The reviewed GO terms did not provide
+      an exact match.
+  - node_id: biomineral_coccolith_trait
+    label: coccolith production
+    node_type: TRAIT
+    grounding: traitmech:000689
+    description: Formation of calcite scales. Cells can make individual scales even
+      if their shape or arrangement is abnormal.
+  - node_id: biomineral_trait
+    label: biomineralization
+    node_type: TRAIT
+    grounding: traitmech:000690
+    description: The microbe mediates the formation of a mineral phase. Here the mineral
+      is calcite in a coccolith.
+  edges:
+  - subject: biomineral_hv1
+    predicate: contributes to
+    object: biomineral_proton_export
+    description: Coccolithophore Hv1 channels can carry an outward proton current.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001085
+      snippet: either EhHVCN1 or CpHVCN1 exhibited robust voltage-dependent outward
+        currents
+      notes: Taylor et al. expressed the two genes separately in HEK293 cells. The
+        pH dependence of the reversal potential supports proton conduction by EhHv1.
+        The two expressed channels activated faster than the native current. These
+        experiments cannot assign all native current to one isoform.
+  - subject: biomineral_ph_acclimation
+    predicate: causally upstream of, negative effect
+    object: biomineral_proton_export
+    description: Acclimation to lower seawater pH reduces the outward proton current
+      measured at a common external pH.
+    predicate_id: RO:0002305
+    evidence:
+    - reference: DOI:10.1073/pnas.2118009119
+      snippet: was greatly reduced in cells that had been acclimated to pH 7.55
+      notes: Kottmeier et al. recorded all groups at pH 8.15. Mean outward current
+        was smaller in cells acclimated at pH 7.55 than in either comparison group.
+        Reversal potentials support protons as the main charge carrier. The authors
+        found no significant change in HV1 or HV2 transcript abundance in acclimated
+        diploid cells.
+  - subject: biomineral_proton_export
+    predicate: contributes to
+    object: biomineral_ph_control
+    description: Outward proton flow raises cytoplasmic pH and helps the cell counter
+      acidification.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001085
+      snippet: induced significant reversible cytoplasmic alkalinisation
+      notes: Taylor et al. recorded current and pH together in native cells. Depolarization
+        activated outward current and raised intracellular pH. Voltage steps that
+        activated an inward chloride current produced no significant pH change.
+  - subject: biomineral_ph_control
+    predicate: contributes to
+    object: biomineral_coccolith_calcification
+    description: Maintaining intracellular pH helps sustain the rate of calcite deposition.
+    predicate_id: RO:0002326
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001085
+      snippet: a direct relationship between pHi homeostasis and calcification
+      notes: Taylor et al. observed a slower increase in calcite after two different
+        perturbations of intracellular pH. The later rates approached the initial
+        rates. Neither treatment isolates the effect of pH from every other cellular
+        response.
+  - subject: biomineral_acidification
+    predicate: causally upstream of, negative effect
+    object: biomineral_coccolith_calcification
+    description: Transient acidification slows the accumulation of new calcite. Production
+      continues and the rate subsequently recovers.
+    predicate_id: RO:0002305
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001085
+      snippet: to induce intracellular acidification while maintaining constant pHo
+      notes: In Taylor et al., low external pH acidified the cells during exposure.
+        At fixed external pH, ammonium first raised intracellular pH and washout lowered
+        it. Figure 6B shows about 31% and 33% of the initial rates in the middle interval,
+        respectively. By the final interval the slopes approached baseline, but less
+        calcite had accumulated than in controls.
+  - subject: biomineral_coccolith_calcification
+    predicate: confers
+    object: biomineral_coccolith_trait
+    description: Calcite deposition builds the mineral scales that constitute coccoliths.
+    predicate_id: METPO:2007700
+    evidence:
+    - reference: DOI:10.1371/journal.pbio.1001085
+      snippet: decalcified cells produce coccoliths and the resultant calcite accumulates
+      notes: Taylor et al. followed the increase in birefringence because internal
+        plates survived the removal of external plates. The signal tracks calcite
+        accumulation in the field of view. It cannot separate the rate of secretion
+        from the production of plates.
+    - reference: DOI:10.1073/pnas.2118009119
+      snippet: the Golgi-derived coccolith vesicle
+      notes: Kottmeier et al. identify the intracellular compartment in which the
+        scales form. The optical assay alone cannot locate the mineral inside the
+        cell.
+  - subject: biomineral_coccolith_trait
+    predicate: is a
+    object: biomineral_trait
+    description: Coccolith production is a form of biomineralization because the cell
+      forms calcium carbonate crystals.
+    predicate_id: rdfs:subClassOf
+    evidence:
+    - reference: DOI:10.1038/ncomms11228
+      snippet: form elaborate arrays of minute calcite crystals known as coccoliths
+      notes: Sviben et al. describe the mineral and identify the process as biomineralization.
+        This supports the classification of the phenotype. The channel experiments
+        and the intracellular calcium pools studied in this separate work address
+        different questions.
 canonical_examples:
 - taxon_id: NCBITaxon:35128
   taxon_label: Thalassiosira pseudonana
@@ -284,3 +479,11 @@ canonical_examples:
     Taxon 35128 and proteome UP000001449 connect the strain to assembly GCA_000149405.2.
     These records do not independently authenticate each experimental stock or extend
     the result to every isolate.
+- taxon_id: NCBITaxon:221442
+  taxon_label: Coccolithus braarudii
+  reference: DOI:10.1371/journal.pbio.1001085
+  note: Taylor et al. grew strain PLY 182G under the name Coccolithus pelagicus ssp.
+    braarudii. Kottmeier et al. identify the same strain as C. braarudii. After removal
+    of external plates, cells accumulated new calcite in coccoliths. The increase
+    in birefringence over time distinguishes new mineral production from the signal
+    of plates that remained inside the cells (Taylor et al., Figures 6 and S6).
