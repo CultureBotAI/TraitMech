@@ -17842,7 +17842,7 @@ window.searchData = [
  },
  {
   "discussion_id": "glutamyl-glutamic-acid-arylamidase-activity-xref-gap",
-  "prompt": "Resolve an exact external ontology class for glutamyl glutamic acid arylamidase activity before adding a TraitRecord xref.",
+  "prompt": "Which ontology term describes the cellular Glu-Glu arylamidase phenotype?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -17850,18 +17850,20 @@ window.searchData = [
   "source_id": "traitmech:000173",
   "source_file": "glutamyl_glutamic_acid_arylamidase_activity.yaml",
   "attaches_to": [],
-  "rationale": "An exact organism-level ontology match remains unresolved. A broad peptide-hydrolysis molecular function does not establish this reporter specificity, its inter-residue linkage or whether cleavage is direct or sequential.",
+  "rationale": "MicrO defines the test (MICRO:0000814) and an activity on a particular substrate (MICRO:0000322). Neither term denotes the ability of a cell to produce an enzyme with this activity. The assay links to a defined alpha-linked compound. A historical reagent name alone leaves that bond uncertain.\n\nThe activity sits under aminopeptidase activity (GO:0004177). Glutamyl aminopeptidase activity (GO:0004230) describes release of an N-terminal glutamate. Dipeptidyl-peptidase activity (GO:0008239) describes removal of a pair. These definitions do not establish which reaction accounts for the signal.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 3,
   "evidence_refs": [
-   "https://www.ebi.ac.uk/chebi/CHEBI:90727"
+   "https://www.ebi.ac.uk/chebi/CHEBI:90727",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/glutamyl_glutamic_acid_arylamidase_activity.html#glutamyl-glutamic-acid-arylamidase-activity-xref-gap"
  },
  {
   "discussion_id": "glutamyl-glutamic-acid-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Identify a microbial protein directly responsible for cleavage of an authenticated glutamyl-glutamic-acid arylamide before adding a causal graph.",
+  "prompt": "Which protein acts on a Glu-Glu arylamide of known linkage, and what are the first products?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -17871,9 +17873,9 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "Source-backed diagnostic positivity and a named historical Glu-Glu naphthylamide assay are available. The inspected sources do not assign a purified enzyme, gene or sequence to this exact reporter or distinguish single-step dipeptide removal from sequential cleavage. The earlier EC 3.4.11.7 glutamyl-aminopeptidase suggestion was not established for this dipeptidyl reporter. Free Glu-Glu dipeptidase activity, broad acidic-residue specificity, and experiments with other reporters do not close that gap. Inter-residue alpha versus gamma linkage is not authenticated by the selected historical reagent name. This is a bounded evidence limitation, not a claim that a mechanism cannot exist.\n\nThe Glu-Glu and Leu-Gly results matched for all five strains in Na et al. They differed for Fastidiosipila sanguinis CCUG 47711 in Srinivasan et al. The pyroglutamic acid reaction was negative in every column of both tables, including strains with opposite Glu-Glu readings. Neither comparison identifies the protein that cleaved the Glu-Glu reporter or shows which bond it cleaved first.",
+  "rationale": "For the alpha-linked reference (CHEBI:90727), cleavage next to the aromatic group would release Glu-Glu (CHEBI:5390) and 2-naphthylamine (CHEBI:27878). Cleavage between the residues would leave glutamate 2-naphthylamide. Either route can ultimately give two glutamates and the same amine. The free alpha and gamma dipeptides (CHEBI:5390 and CHEBI:73705) both have formula C10H16N2O7. Even an accurate mass for a released dipeptide cannot identify the linkage.\n\nThe historical panel does not identify the first products. Its glutamine substrate differs from the possible glutamate intermediate. The EcoCyc annotations in the E. coli K-12 Ggt entry (UniProtKB:P18956) cover gamma-linked cleavage and glutathione hydrolysis. The cited studies do not connect that protein or a glutamyl aminopeptidase to the two-residue reporter. An assignment requires direct evidence linking a microbial protein to that specific substrate and reaction.\n\nThe Glu-Glu and Leu-Gly results matched for all five strains in Na et al. They differed for Fastidiosipila sanguinis CCUG 47711 in Srinivasan et al. The pyroglutamic acid reaction was negative in every column of both tables, including strains with opposite Glu-Glu readings. Neither comparison identifies the protein that cleaved the Glu-Glu reporter or shows which bond it cleaved first.",
   "num_experiments": 0,
-  "num_evidence": 7,
+  "num_evidence": 9,
   "evidence_refs": [
    "DOI:10.1007/BF00429320",
    "DOI:10.1099/ijs.0.63642-0",
@@ -17881,7 +17883,9 @@ window.searchData = [
    "DOI:10.1073/pnas.0511020103",
    "DOI:10.1371/journal.pone.0251791",
    "DOI:10.1099/ijsem.0.006017",
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1099/ijsem.0.006017",
+   "https://iubmb.qmul.ac.uk/enzyme/EC2/3/2/2.html",
+   "DOI:10.1128/jb.168.3.1325-1331.1986"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/glutamyl_glutamic_acid_arylamidase_activity.html#glutamyl-glutamic-acid-arylamidase-activity-causal-graph-source-gap"
