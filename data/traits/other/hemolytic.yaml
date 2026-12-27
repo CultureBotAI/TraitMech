@@ -24,12 +24,25 @@ curation_history:
   changes: Recorded OPEN KNOWLEDGE_GAP discussion (hemolytic-causal-graph-source-gap)
     attached to causal_graphs documenting the source-limited mechanism gap.
   llm_assisted: true
-definition_source: DOI:10.3390/toxins5061140
+- timestamp: '2026-12-27T06:19:58Z'
+  curator: codex
+  action: CLASSIFY_POSITIVE_HEMOLYTIC_READING
+  changes: Cite METPO for the unchanged definition. Link the clear appearance to the
+    beta category and the beta category to a positive result using separate articles.
+    Retain the original example and parent. Keep the cause of lysis open and distinguish
+    the reported positive control from the two negative observations.
+  llm_assisted: true
+definition_source: https://w3id.org/metpo/1005026
 evidence:
 - reference: DOI:10.3390/toxins5061140
   snippet: hemolysis to toxigenic substances secreted by S. aureus
   notes: Berube and Bubeck Wardenburg review historical evidence that S. aureus secretes
     hemolytic toxins, supporting a hemolytic phenotype.
+- reference: DOI:10.3390/microorganisms12040776
+  snippet: Hemolytic activity induces the lysis of red blood cells
+  notes: Lee et al. (2024), section 3.5. This statement explains what the term means.
+    The two strains under study received the gamma classification. The authors report
+    beta hemolysis for the positive control.
 canonical_examples:
 - taxon_id: NCBITaxon:1280
   taxon_label: Staphylococcus aureus
@@ -38,23 +51,73 @@ canonical_examples:
   reference: DOI:10.3390/toxins5061140
 discussions:
 - discussion_id: hemolytic-causal-graph-source-gap
-  prompt: Add a second independent primary literature snippet covering erythrocyte
-    membrane lysis by secreted Staphylococcus aureus hemolysins (e.g. alpha-hemolysin
-    Hla) before constructing causal_graphs.
+  prompt: What accounts for the observed red cell lysis in the organism under study?
   kind: KNOWLEDGE_GAP
   status: OPEN
   attaches_to:
-  - causal_graphs
-  rationale: The current record carries a single 54-character phrase ('hemolysis to
-    toxigenic substances secreted by S. aureus' in DOI:10.3390/toxins5061140); constructing
-    a multi-edge graph from one short phrase would violate the snippet-diversity and
-    anti-clause-splitting rules.
+  - causal_graphs#hemolytic_result
+  rationale: The beta category identifies a positive observation. A classification
+    cannot tell us which process caused the lysis. The earlier review concerns one
+    species. A causal explanation would need independent primary evidence linking
+    the proposed cause to the observation in the same organism. The hemolytic label
+    alone carries no such attribution.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
   - reference: DOI:10.3390/toxins5061140
     supports: PARTIAL
     snippet: hemolysis to toxigenic substances secreted by S. aureus
-    explanation: Existing record-level evidence supports the diagnostic assay, test-outcome,
-      colony-shape, or ecological-scope definition, but does not provide multi-step
-      molecular mechanism quotes for a connected causal graph.
+    explanation: The earlier review gives historical context for one example. The
+      quoted phrase cannot establish a sequence of causal steps.
+causal_graphs:
+- graph_id: hemolytic_beta_reading
+  title: How a beta reading supports a hemolytic classification
+  description: Lee et al. classify a clear halo as beta hemolysis. Algammal et al.
+    describe the beta category as a positive result for hemolytic activity.
+  scope_status: NONMECHANISTIC
+  scope_notes: The graph interprets a reported observation. Beta hemolysis is one
+    way to document a positive result. The graph leaves other readings unclassified
+    and does not identify a cause of red cell lysis. The observation alone cannot
+    establish pathogenicity or predict a result under other conditions.
+  nodes:
+  - node_id: clear_halo
+    label: clear halo around a colony
+    node_type: QUALITY
+    description: Lee et al. distinguish a clear halo from a greenish halo and from
+      the absence of a halo.
+  - node_id: beta_hemolysis_reading
+    label: beta hemolysis
+    node_type: STATE
+    description: The authors write this category as β-hemolysis.
+  - node_id: hemolytic_result
+    label: hemolytic
+    node_type: TRAIT
+    grounding: METPO:1005026
+    description: A positive observation supports the ability to lyse red blood cells
+      in the reported context.
+  edges:
+  - subject: clear_halo
+    predicate: defines
+    object: beta_hemolysis_reading
+    description: Lee et al. assign a clear halo to the beta category.
+    evidence:
+    - reference: DOI:10.3390/microorganisms12040776
+      snippet: The presence of a greenish, clear, or no halo surrounding the colonies
+        was respectively considered as α-hemolysis, β-hemolysis, or γ-hemolysis.
+      notes: The word “respectively” pairs the second observation with the second
+        category. The same sentence defines the gamma reading used in the separate
+        non-hemolytic record.
+    predicate_id: METPO:2007500
+  - subject: beta_hemolysis_reading
+    predicate: defines
+    object: hemolytic_result
+    description: Algammal et al. interpret beta hemolysis as a positive result for
+      hemolytic activity.
+    evidence:
+    - reference: DOI:10.2147/IDR.S365254
+      snippet: The appearance of β-hemolysis surrounding the colonies indicates a
+        positive result
+      notes: Algammal et al. (2022) state the meaning of the beta category. This paper
+        supplies the positive interpretation independently of the scoring rule in
+        Lee et al.
+    predicate_id: METPO:2007500

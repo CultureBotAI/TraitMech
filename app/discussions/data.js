@@ -13709,7 +13709,7 @@ window.searchData = [
  },
  {
   "discussion_id": "hemolytic-causal-graph-source-gap",
-  "prompt": "Add a second independent primary literature snippet covering erythrocyte membrane lysis by secreted Staphylococcus aureus hemolysins (e.g. alpha-hemolysin Hla) before constructing causal_graphs.",
+  "prompt": "What accounts for the observed red cell lysis in the organism under study?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -13717,9 +13717,9 @@ window.searchData = [
   "source_id": "METPO:1005026",
   "source_file": "hemolytic.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#hemolytic_result"
   ],
-  "rationale": "The current record carries a single 54-character phrase ('hemolysis to toxigenic substances secreted by S. aureus' in DOI:10.3390/toxins5061140); constructing a multi-edge graph from one short phrase would violate the snippet-diversity and anti-clause-splitting rules.",
+  "rationale": "The beta category identifies a positive observation. A classification cannot tell us which process caused the lysis. The earlier review concerns one species. A causal explanation would need independent primary evidence linking the proposed cause to the observation in the same organism. The hemolytic label alone carries no such attribution.",
   "num_experiments": 0,
   "num_evidence": 1,
   "evidence_refs": [
