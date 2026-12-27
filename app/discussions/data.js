@@ -15521,7 +15521,7 @@ window.searchData = [
  },
  {
   "discussion_id": "bacterial-flagellar-internalization-provenance",
-  "prompt": "Preserve transient-state, source-version and replication limits.",
+  "prompt": "Which strain shows withdrawal, where does the filament go, and how often does this occur?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -15529,10 +15529,16 @@ window.searchData = [
   "source_id": "traitmech:000735",
   "source_file": "bacterial_flagellar_filament_internalization.yaml",
   "attaches_to": [],
-  "rationale": "HD100 is a qualified experimental observation, not an unqualified archetypal taxon assertion. Canonical examples remain omitted pending strain-provenance and representative-state review. The 2024 perspective and 2023 study satisfy two distinct supporting citations, not two independent experiments; supplements are part of the same study. Crossref and qualified MED identities and returned notice fields were checked, not comprehensive correction/retraction clearance. The 2023 linked post-publication review remains unread; unsuccessful publisher/PubMed access does not prove that no notice exists. Source scale-bar and preparation discrepancies are retained rather than silently harmonized. No raw-data reanalysis, exact synonym, equivalent external mapping, paid research or human scientific approval is implied. The 2026-12-15 review newly inspected selected 2023 structural material, the 2024 stator study and a 2026 protease preprint. The 2024 perspective and 2006 comparison keep their explicitly historical verification scope. Main-paper biochemical results do not authenticate an exact native protein accession or every experimental stock; no protein example or canonical taxon is added.",
+  "rationale": "Kaplan et al. identify the imaged strain as HD100. Two strain tables establish its type status. The DSM 50701 designation helps identify HD100 but leaves the source of the particular microscopy stock open. The evidence for withdrawal comes from the 2023 study. Its supplement and the same author's 2024 perspective describe that experiment. Independent replication and the frequency of withdrawal remain open.\n\nIn Figure S20, slices at different depths and rotated views show how the filament wraps around one cell inside its envelope. Figure S21 combines slices from another volume. An external segment can remain visible even in the late example. Table S2 lists 8 early, 4 intermediate and 30 late absorbed flagellum features. It gives no denominator for prevalence. Six unidentified periplasmic filamentous structures form a separate category. The images establish neither the force that moves the filament inward nor its eventual fate.\n\nThe main scale bar in Figure 3 differs from its caption. Preparation differences and possible effects of minicell enrichment also limit comparisons. The 2026-12-15 review covered selected 2023 structures, a 2024 stator study and a 2026 protease preprint. The 2006 comparison and 2024 perspective retain their earlier verification scope. Previous Crossref and MED checks did not exhaust correction or retraction notices. The linked post-publication review remains unread. No raw volumes were reanalysed. The strain evidence does not identify a protein responsible for withdrawal.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 5,
+  "evidence_refs": [
+   "DOI:10.1038/s41564-023-01401-2",
+   "DOI:10.1038/s41564-023-01401-2",
+   "DOI:10.1038/s42003-025-09010-x",
+   "DOI:10.1371/journal.ppat.1002524",
+   "DOI:10.1007/s11745-011-3614-5"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/bacterial_flagellar_filament_internalization.html#bacterial-flagellar-internalization-provenance"
  },
