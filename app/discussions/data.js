@@ -12729,16 +12729,18 @@ window.searchData = [
   "source_id": "traitmech:000662",
   "source_file": "fungal_rhizomorph_formation.yaml",
   "attaches_to": [],
-  "rationale": "In Armillaria luteobubalina, rhizomorphs arise from air pores. The extracellular patches joining parallel hyphae belong to the pore. In A. gallica, the force measurements start with a tip that has already formed. In Pusillomyces cuieirasensis, a branched aerial network can bear structures that the authors attribute to an unidentified colonist. None of these observations shows how hyphae first assemble into a common tip. A causal account needs evidence linking a local interaction to that transition in the same fungus. The reported onset dates for A. luteobubalina still disagree. Oxygen transport through cut structures leaves the permeability of the intact rind unresolved. Formation alone establishes neither an ability to cause disease nor an adaptation to low oxygen.",
+  "rationale": "In Armillaria luteobubalina, rhizomorphs arise from air pores. The extracellular patches joining parallel hyphae belong to the pore. In A. gallica, the tip bears a cup of mucilage. A sheath extends along the strand. The images leave open whether either structure holds neighboring hyphae together. The force measurements describe how hard the tip pushes against its surroundings. They give no measure of adhesion between hyphae. In Pusillomyces cuieirasensis, a branched aerial network can bear structures that the authors attribute to an unidentified colonist. None of these observations shows how hyphae first assemble into a common tip. A causal account needs evidence linking a local interaction to that transition in the same fungus. The reported onset dates for A. luteobubalina still disagree. Oxygen transport through cut structures leaves the permeability of the intact rind unresolved. Formation alone establishes neither an ability to cause disease nor an adaptation to low oxygen.",
   "num_experiments": 0,
-  "num_evidence": 6,
+  "num_evidence": 8,
   "evidence_refs": [
    "DOI:10.1016/j.mycres.2005.09.006",
    "DOI:10.1016/j.fgb.2009.04.005",
    "DOI:10.3114/fuse.2024.14.03",
    "DOI:10.3114/fuse.2024.14.03",
    "DOI:10.3114/fuse.2024.14.03",
-   "DOI:10.3114/fuse.2024.14.03"
+   "DOI:10.3114/fuse.2024.14.03",
+   "DOI:10.5943/mycosphere/9/5/3",
+   "DOI:10.1016/j.fgb.2009.04.005"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_rhizomorph_formation.html#fungal-rhizomorph-formation-and-function"
