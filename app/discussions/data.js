@@ -21553,10 +21553,16 @@ window.searchData = [
   "source_id": "traitmech:000633",
   "source_file": "trogocytosis.yaml",
   "attaches_to": [],
-  "rationale": "The two papers are distinct experiments from an overlapping research group, not independent taxon replication. Perturbation, localization and sequence similarity are different evidence types. Neither a conceptual model nor a homologous sequence establishes a universal pathway. Inspect the remaining figures and obtain taxon-paired functional and accession evidence before adding protein examples or a causal graph.",
+  "rationale": "The two papers are distinct experiments from an overlapping research group, not independent taxon replication. Perturbation, localization and sequence similarity are different evidence types. Neither a conceptual model nor a homologous sequence establishes a universal pathway. Inspect the remaining figures and obtain taxon-paired functional and accession evidence before adding protein examples or a causal graph.\n\nWhich amoeba takes the bite? In the account of feeding by Dictyostelium caveatum, D. discoideum is the prey. In the study of actin in feeding cups, D. discoideum is the feeding cell. A cup can surround part of a yeast particle on the way to swallowing it whole. To explain trogocytosis in a free-living amoeba, the observations must connect separation of a piece and its uptake to the same encounter with a living cell. The force moving a particle after the cup closes cannot explain an earlier separation.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 5,
+  "evidence_refs": [
+   "DOI:10.3390/cells10112975",
+   "DOI:10.1016/s0014-4827(85)80006-9",
+   "DOI:10.1111/j.1550-7408.1983.tb01416.x",
+   "DOI:10.1073/pnas.2220825120",
+   "DOI:10.1073/pnas.2220825120"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/trogocytosis.html#trogocytosis-native-mechanism"
  },
