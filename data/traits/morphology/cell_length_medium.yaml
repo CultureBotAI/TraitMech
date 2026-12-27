@@ -79,6 +79,110 @@ causal_graphs:
       notes: The cell measurements span the interval from 2 to 3 µm. The lower endpoint
         also meets the small class and the upper endpoint also meets the large class.
     predicate_id: METPO:2007700
+- graph_id: medium_cell_length_at_birth
+  scope_status: MECHANISTIC
+  scope_notes: The study followed derivatives of Escherichia coli K-12 MG1655. Two
+    birth lengths lie well inside the medium interval. Other divisions in the same
+    lineage produced longer or shorter daughters. The experiment leaves the division
+    schedule of Marinobacterium lacunae open.
+  title: How division produced daughters about 2.5 µm long
+  description: Faster accumulation of FtsZ brought division forward. In two short
+    cycles the rod divided at a length of about 4.9 µm. The daughter that the researchers
+    followed measured about 2.5 µm in one cycle and 2.4 µm in the other.
+  nodes:
+  - node_id: cell_length_medium_trait
+    label: cell length medium
+    node_type: TRAIT
+    description: A cell-length phenotype in which the longer cell dimension lies approximately
+      between 2 and 3 micrometers.
+    grounding: METPO:1000885
+  - node_id: ftsz
+    label: FtsZ
+    node_type: GENE_OR_PROTEIN
+    description: FtsZ assembles at the future division site. Its abundance can limit
+      when a growing cell starts to divide.
+    gene_symbols:
+    - ftsZ
+    protein_examples:
+    - uniprot_id: UniProtKB:P0A9A6
+      protein_label: Cell division protein FtsZ
+      gene_symbol: ftsZ
+      taxon_id: NCBITaxon:83333
+      taxon_label: Escherichia coli (strain K12)
+      entry_status: REVIEWED
+      proteome_id: UP000000625
+      retrieved_on: '2026-12-17'
+      entry_version: 163
+      sequence_version: 1
+      role: Native division protein in Escherichia coli K-12. The researchers followed
+        a fluorescent form of FtsZ through successive divisions.
+      evidence:
+      - reference: DOI:10.1016/j.cub.2019.04.062
+        snippet: K-12 NCM3722 or K-12 MG1655
+        notes: The strain description assigns the oscillation experiments to MG1655
+          derivatives. P0A9A6 identifies the native protein at locus b0095. Figure
+          S6 follows a fusion with mVenus.
+    grounding: InterPro:IPR000158
+  - node_id: length_cytokinesis
+    label: FtsZ-dependent cytokinesis
+    node_type: BIOLOGICAL_PROCESS
+    description: In these rods the septum separates the growing cell into two daughters.
+    grounding: GO:0043093
+  - node_id: k12_medium_birth_length
+    label: daughter length of about 2.4 to 2.5 µm at birth
+    node_type: QUALITY
+    description: The long dimension of the tracked daughter immediately after either
+      of two divisions in Figure S6B.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: A general term for length would omit the birth stage and the
+      two estimates from this lineage.
+  edges:
+  - subject: ftsz
+    predicate: regulates
+    object: length_cytokinesis
+    description: The rate of FtsZ accumulation influenced when the rod divided.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: mother cells accumulated FtsZ at a faster rate
+      notes: Si et al. relate faster accumulation to earlier division. They propose
+        that the amount of protein at the ring helps determine the timing.
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: division size and generation time were oscillating accordingly
+      notes: When the researchers varied FtsZ abundance, the interval between divisions
+        and the length at division changed together. Growth rate changed little in
+        Figure S6A.
+    predicate_id: RO:0002211
+  - subject: length_cytokinesis
+    predicate: contributes to
+    object: k12_medium_birth_length
+    description: After two short cycles, division of a rod about 4.9 µm long yielded
+      a daughter near the middle of the 2 to 3 µm interval.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: therefore divided early
+      notes: The authors explain how early division can produce smaller daughters.
+        In each of the two examples, the preceding division left a daughter longer
+        than 3 µm.
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: a continuous single lineage
+      notes: The lower ends of the dashed steps near 5.4 and 13.3 hours in Figure
+        S6B give birth lengths of about 2.5 and 2.4 µm. These estimates come from
+        the blue trace. The figure follows one daughter at each division.
+    predicate_id: RO:0002326
+  - subject: k12_medium_birth_length
+    predicate: confers
+    object: cell_length_medium_trait
+    description: Both birth lengths fall between the limits of the medium category.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: Cell length is used as a proxy for cell size
+      notes: The authors use the length of the long axis through the cell center.
+    - reference: DOI:10.1016/j.cub.2019.04.062
+      snippet: cell size (µm)
+      notes: The upper trace in Figure S6B gives length in micrometers. The limits
+        of 2 and 3 µm come from METPO. The experiment did not test whether cells sense
+        those limits.
+    predicate_id: METPO:2007700
 curation_history:
 - timestamp: '2026-05-05T01:35:46.920338+00:00'
   curator: seed_from_metpo
@@ -147,4 +251,11 @@ curation_history:
     from 2 to 3 µm. The lower endpoint also meets the small class and the upper endpoint
     also meets the large class. The reported range does not establish a particular
     growth rate or a common division schedule.
+  llm_assisted: true
+- timestamp: '2026-12-27T11:30:28Z'
+  curator: codex
+  action: TRACE_DAUGHTER_LENGTH_AFTER_K12_DIVISION
+  changes: Check the birth lengths against the time and length axes in Figure S6B.
+    Distinguish the tracked daughter from its mother and from the independent species
+    example Marinobacterium lacunae. Retain the original classification graph.
   llm_assisted: true
