@@ -20427,11 +20427,15 @@ window.searchData = [
   "source_name": "primary homothallism",
   "source_id": "traitmech:000614",
   "source_file": "primary_homothallism.yaml",
-  "attaches_to": [],
-  "rationale": "In Phaffia, the crosses and restorations support compatible signaling but leave direct ligand binding, native HD1\u2013HD2 association and the ordering of these events open. Table S3 combines three plates in each of three assays. Its plotted references differ from the article labels, and one displayed average of 30.7 corresponds to plate counts averaging 31.0. Table S2 reports a separate set of crosses. In Aspergillus, the location of the restoring copy changes the degree of recovery. The A4 sequence cannot authenticate all constructs or stocks. In Sordaria, failed complementation could reflect impaired fusion or a requirement for factors in the same nucleus. Distinguish formation of sexual structures, production of spores, germination and evidence of meiosis when extending the graph.",
+  "attaches_to": [
+   "causal_graphs#primary_homothallism_resident_determinants"
+  ],
+  "rationale": "In Phaffia, the crosses and restorations support compatible signaling but leave direct ligand binding, native HD1\u2013HD2 association and the ordering of these events open. Table S3 combines three plates in each of three assays. Its plotted references differ from the article labels, and one displayed average of 30.7 corresponds to plate counts averaging 31.0. Table S2 reports a separate set of crosses. In Aspergillus, the location of the restoring copy changes the degree of recovery. The A4 sequence cannot authenticate all constructs or stocks. In Sordaria, failed complementation could reflect impaired fusion or a requirement for factors in the same nucleus. Distinguish formation of sexual structures, production of spores, germination and evidence of meiosis when extending the graph.\n\nIn Sordaria, does the amount of pheromone precursor RNA explain the arrest? The fertile strain lacking SmtA-1 had about one sixteenth as much ppg2 RNA as the wild type. The sterile strain lacking SmtA-2 had about 20 times as much. More ppg2 RNA alone therefore cannot explain progression to fertile fruiting bodies. The paper proposes that SMTA-2 releases a block after nuclei pair. The developmental images leave the identity and timing of that block open.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1128/EC.00019-10"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/primary_homothallism.html#primary-homothallism-mechanism-and-readouts"
  },

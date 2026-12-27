@@ -68,6 +68,13 @@ canonical_examples:
     from rare barren structures. The authors also recognize outcrossing. This species-level
     example refers to the study controls. The FGSC A4 sequence reference does not
     establish the identity of those controls or the original source of every stock.
+- taxon_id: NCBITaxon:5147
+  taxon_label: Sordaria macrospora
+  reference: DOI:10.1128/EC.00019-10
+  note: Klix et al. (2010) identify S48977 as their wild type on page 896. Figure
+    1 shows the resident mating determinants. Figure 2 shows young fruiting bodies,
+    mature perithecia and asci in the wild type. This species example refers to that
+    laboratory control. Its original isolation history remains uncertain.
 discussions:
 - discussion_id: primary-homothallism-scope-and-hierarchy
   prompt: Distinguish functional self-fertility from co-occurring MAT sequences.
@@ -94,7 +101,7 @@ discussions:
     development in each lineage?
   kind: CURATION_TODO
   status: OPEN
-  rationale: In Phaffia, the crosses and restorations support compatible signaling
+  rationale: 'In Phaffia, the crosses and restorations support compatible signaling
     but leave direct ligand binding, native HD1–HD2 association and the ordering of
     these events open. Table S3 combines three plates in each of three assays. Its
     plotted references differ from the article labels, and one displayed average of
@@ -104,8 +111,26 @@ discussions:
     Sordaria, failed complementation could reflect impaired fusion or a requirement
     for factors in the same nucleus. Distinguish formation of sexual structures, production
     of spores, germination and evidence of meiosis when extending the graph.
+
+
+    In Sordaria, does the amount of pheromone precursor RNA explain the arrest? The
+    fertile strain lacking SmtA-1 had about one sixteenth as much ppg2 RNA as the
+    wild type. The sterile strain lacking SmtA-2 had about 20 times as much. More
+    ppg2 RNA alone therefore cannot explain progression to fertile fruiting bodies.
+    The paper proposes that SMTA-2 releases a block after nuclei pair. The developmental
+    images leave the identity and timing of that block open.'
   posed_by: codex
   posed_date: '2026-10-04'
+  attaches_to:
+  - causal_graphs#primary_homothallism_resident_determinants
+  evidence:
+  - reference: DOI:10.1128/EC.00019-10
+    snippet: Predicted model of the regulation of sexual development
+    supports: PARTIAL
+    explanation: Klix et al., Figure 5. The authors propose that SMTA-2 relieves an
+      arrest. Figures 2 and 3 show developmental stages and changes in transcript
+      levels. Neither figure directly measures pairing of nuclei or a molecular interaction
+      that releases the arrest.
 curation_history:
 - timestamp: '2026-10-05T05:50:00Z'
   curator: codex
@@ -126,20 +151,29 @@ curation_history:
     and gene presence from a functional test. Refine both species examples and verify
     eleven excerpts.
   llm_assisted: true
+- timestamp: '2026-12-27T16:29:25Z'
+  curator: codex
+  action: CURATE_SORDARIA_FRUITING
+  changes: Trace the contribution of SmtA-2 to maturation after young fruiting bodies
+    form. Add the wild-type Sordaria example and distinguish the observed arrest from
+    the proposed role of nuclear pairing. Preserve the separate Phaffia and Aspergillus
+    branches.
+  llm_assisted: true
 causal_graphs:
 - graph_id: primary_homothallism_resident_determinants
-  title: How resident mating-type determinants support self-fertility in two fungi
-  description: Phaffia rhodozyma and Aspergillus nidulans can complete sexual development
-    using compatible mating functions in a single genome. Genetic comparisons identify
-    different contributors in each fungus.
+  title: How mating-type determinants in one genome support self-fertility in three
+    fungi
+  description: Phaffia rhodozyma forms basidia and spores. Aspergillus nidulans and
+    Sordaria macrospora form fruiting bodies containing asci. Each can complete sexual
+    development without a mating partner. In Sordaria, the early fruiting body can
+    form even when it fails to mature.
   scope_status: MECHANISTIC
-  scope_notes: The two species illustrate separate routes to the same process. The
-    STE3 and HD1 evidence concerns Phaffia. The MatA and MatB evidence concerns Aspergillus.
-    The graph does not place all four proteins in one organism or require them to
-    interact. Self-fertile development can coexist with outcrossing. The presence
-    of mating-type sequences alone cannot establish the phenotype. The comparisons
-    leave ligand binding, homeodomain complex formation, direct transcriptional targets
-    and the origin of every spore unresolved.
+  scope_notes: The three fungi use different combinations of mating-type determinants.
+    The receptor and HD1 evidence concerns Phaffia. MatA and MatB concern Aspergillus.
+    The MAT1-1-2 evidence concerns maturation of Sordaria fruiting bodies. These branches
+    describe alternatives. Perithecium development is one part of the Sordaria route.
+    Self-fertility can coexist with outcrossing. The comparisons leave direct molecular
+    interactions and the ancestry of individual spores unresolved.
   nodes:
   - node_id: phom_ste3
     label: STE3-type fungal pheromone receptor
@@ -204,9 +238,10 @@ causal_graphs:
   - node_id: phom_self_development
     label: self-fertile sexual development directed by resident mating-type determinants
     node_type: BIOLOGICAL_PROCESS
-    description: Compatible mating functions encoded in one fungal genome permit sexual
-      development within a single lineage. The studies score basidia and basidiospores
-      in Phaffia and fertile fruiting bodies and ascospores in Aspergillus.
+    description: Compatible mating functions in a single genome support sexual development
+      within one lineage. The studies scored basidia and basidiospores in Phaffia,
+      fertile fruiting bodies and ascospores in Aspergillus, and the transition to
+      mature perithecia with asci in Sordaria.
     grounding_status: REVIEWED_LABEL_ONLY
     grounding_notes: GO:0007531 concerns specification of mating type and GO:0007533
       concerns switching. GO:0007618 requires a pairwise union. GO:0019953 and GO:0043935
@@ -218,6 +253,23 @@ causal_graphs:
     grounding: traitmech:000614
     description: Self-fertility through compatible mating-type determinants in one
       genome without a requirement for mating-type switching.
+  - node_id: phom_mat112
+    label: MAT1-1-2 mating-type protein
+    node_type: GENE_OR_PROTEIN
+    description: In Sordaria macrospora the SmtA-2 gene encodes the PPF domain protein
+      SMTA-2. Its contribution becomes apparent after fruiting body precursors form.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: Klix et al., Figure 1, place SmtA-2 at MAT1-1-2. A PPF domain
+      alone would not identify this mating determinant. The genetic comparison supports
+      a locus assignment. No verified protein accession for the study strain accompanies
+      this assignment.
+  - node_id: phom_perithecium
+    label: perithecium development
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0120165
+    description: A young fruiting body develops into a mature perithecium. In Sordaria
+      the mature structure contains spore-bearing sacs called asci. The earlier formation
+      of the precursor can occur separately.
   edges:
   - subject: phom_ste3
     predicate: contributes to
@@ -298,4 +350,40 @@ causal_graphs:
       notes: The Primary homothallism section describes expression of compatible determinants
         in one genome. The Aspergillus example can complete sexual development within
         a lineage founded by one haploid cell. This is a terminology source. The genetic
-        evidence for the two species comes from their respective studies.
+        evidence for each species comes from their respective studies.
+  - subject: phom_mat112
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: phom_perithecium
+    description: SMTA-2 supports progression from young fruiting bodies to mature
+      perithecia in Sordaria macrospora.
+    evidence:
+    - reference: DOI:10.1128/EC.00019-10
+      snippet: the PPF domain gene SmtA-2 (MAT1-1-2)
+      notes: Klix et al. (2010), page 895 and Figure 1. The locus contains genes corresponding
+        to both mating types. SmtA-2 differs from the HMG gene Smta-1 and the alpha-domain
+        gene SmtA-1.
+    - reference: DOI:10.1128/EC.00019-10
+      snippet: blocked in sexual development at the stage of early protoperithecium
+        formation
+      notes: Pages 897–898, Figure 2. The strains lacking SmtA-2 developed ascogonia
+        and young fruiting bodies but produced no mature perithecia or asci. Loss
+        of SmtA-1 or SmtA-3 alone allowed fertile development.
+    - reference: DOI:10.1128/EC.00019-10
+      snippet: complemented by the reintroduction of SmtA-2
+      notes: Page 897 and Figure 2, fourth column. Mature fruiting bodies and asci
+        returned. The images establish recovery of these structures. They do not measure
+        the fraction of spores that germinated.
+  - subject: phom_perithecium
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: phom_self_development
+    description: In the self-fertile Sordaria lineage, perithecia mature and produce
+      asci without a mating partner.
+    evidence:
+    - reference: DOI:10.1128/EC.00019-10
+      snippet: does not need a mating partner to complete the sexual cycle
+      notes: Page 895 and Figure 1 identify self-fertility and the mating genes together
+        at one locus. Figure 2 shows the progression from precursors to perithecia
+        and asci in the wild type. Perithecia alone would not establish self-fertility
+        in an unknown fungus.
