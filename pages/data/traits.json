@@ -17377,7 +17377,7 @@
   {
     "identifier": "traitmech:000010",
     "label": "desiccation tolerant",
-    "definition": "An environmental tolerance in which an organism survives extreme water loss and resumes growth after rehydration (anhydrobiosis), protecting cellular macromolecules during drying.",
+    "definition": "An environmental tolerance in which an organism survives extreme water loss during drying and resumes growth after rehydration.",
     "definition_source": "DOI:10.3390/microorganisms10020432",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
@@ -17395,243 +17395,304 @@
     "evidence": [
       {
         "reference": "DOI:10.3390/microorganisms10020432",
-        "snippet": "Anhydrobiosis (gr. life without water) is predominantly described as the ability of some organisms to lose all or almost all water and enter a state of suspension where the metabolism comes to a reversible standstill",
-        "notes": "Bacterial anhydrobiosis review supports desiccation tolerance as reversible survival of near-complete water loss."
+        "snippet": "lose almost all water and enter a state of reversible ametabolism",
+        "notes": "The review describes the reversible suspension of metabolism in anhydrobiosis. Recovery of growth after drying provides a separate observable endpoint."
       },
       {
-        "reference": "DOI:10.3390/genes14091803",
-        "snippet": "Deinococcus radiodurans, a Gram-positive extremophilic bacterium, is a remarkable example of such an organism, showcasing an impressive resistance to a wide array of stressors, including ionizing radiation, desiccation, UV radiation, and oxidizing agents",
-        "notes": "Organism example: Deinococcus radiodurans is desiccation-tolerant, sharing DNA-repair machinery with its radiation tolerance."
+        "reference": "DOI:10.1007/s11084-014-9367-4",
+        "snippet": "each aggregate was here counted as one colony forming unit",
+        "notes": "Chroococcidiopsis cells can remain in groups. A colony after rehydration demonstrates growth from a surviving unit. It cannot tell us how many cells in that unit survived."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2021.645028",
+        "snippet": "to allow germination and pseudo colony formation",
+        "notes": "Garg et al. assessed outgrowth after stress. The spots represent populations at different chlorophyll loads. Their appearance does not give the percentage of individual akinetes that survived."
+      },
+      {
+        "reference": "DOI:10.1016/j.ijfoodmicro.2010.11.025",
+        "snippet": "Xeromyces bisporus, unique in its strong xerophilicity",
+        "notes": "The fungal study measures growth at low water activity. It illustrates the separate phenotype of xerophily (traitmech:000011). The recovery comparisons here test growth after water returns."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:54298",
-        "taxon_label": "Chroococcidiopsis",
-        "note": "Extremely desiccation- and radiation-tolerant cyanobacterium from deserts and endolithic habitats.",
-        "reference": "PMID:34122375"
+        "taxon_id": "NCBITaxon:155894",
+        "taxon_label": "Chroococcidiopsis sp. CCMEE 029",
+        "reference": "DOI:10.1007/s11084-014-9367-4",
+        "note": "Previously dried cells of CCMEE 029 formed colonies after rehydration in the reported vacuum-only comparison. An aggregate counted as one colony-forming unit. The combined exposures gave different outcomes."
+      },
+      {
+        "taxon_id": "NCBITaxon:240292",
+        "taxon_label": "Trichormus variabilis ATCC 29413",
+        "reference": "DOI:10.3389/fmicb.2021.645028",
+        "note": "Garg et al. studied the FD lineage under the name Anabaena variabilis ATCC 29413. Wild-type akinetes showed more regrowth after drying than vegetative cells or akinetes of the envelope mutant. This observation concerns the dormant cell type."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "desiccation_anhydrobiosis_repair",
-        "title": "Desiccation tolerance via anhydrobiosis and DNA-damage repair",
-        "description": "Evidence-backed causal sketch linking near-complete water loss to a reversible anhydrobiotic state and post-rehydration DNA-damage repair.",
+        "graph_id": "desiccation_recovery_observations",
+        "title": "What counts as recovery after drying?",
+        "description": "A dried cell may retain an intact membrane or resume metabolic activity when water returns. Colony growth after rehydration shows that at least some cells also resumed division.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "scope_notes": "These observations in Chroococcidiopsis distinguish signs of cellular integrity from population growth. The papers examine different samples. The comparisons do not establish a specific repair pathway, measure complete metabolic arrest in every cell or demonstrate growth under dry conditions.",
         "nodes": [
           {
             "node_id": "desiccation_tolerant_trait",
             "label": "desiccation tolerant",
             "node_type": "TRAIT",
-            "grounding": "traitmech:000010",
-            "description": "Survival of extreme water loss with growth on rehydration."
+            "description": "The capacity to survive extreme water loss and grow again when water returns.",
+            "grounding": "traitmech:000010"
           },
           {
-            "node_id": "water_loss",
-            "label": "extreme water loss",
+            "node_id": "extreme_loss_of_water_in_desiccating_cells",
+            "label": "extreme water loss during drying",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Near-complete loss of cellular water during drying."
+            "description": "Loss of most of the water in a cell during drying.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The exposure is loss of cellular water. A response to this exposure is a separate process."
           },
           {
-            "node_id": "anhydrobiosis_state",
+            "node_id": "reversibly_inactive_state_during_desiccation",
             "label": "anhydrobiotic state",
             "node_type": "STATE",
-            "description": "Reversible suspended-metabolism state during dehydration."
-          },
-          {
-            "node_id": "dsb_repair",
-            "label": "double-strand break repair",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "grounding": "GO:0006302",
-            "description": "Repair of DNA double-strand breaks accumulated during drying."
-          },
-          {
-            "node_id": "oxidative_stress",
-            "label": "oxidative stress / ROS",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Accumulation of reactive oxygen species and oxidative damage during drying."
-          },
-          {
-            "node_id": "trehalose",
-            "label": "trehalose",
-            "node_type": "CHEMICAL",
-            "description": "Disaccharide osmolyte accumulated as a desiccation protectant."
-          },
-          {
-            "node_id": "plasma_membrane",
-            "label": "plasma membrane",
-            "node_type": "CELLULAR_LOCALIZATION",
-            "description": "Phospholipid bilayer whose head groups are stabilized during dehydration.",
-            "grounding": "GO:0005886"
-          },
-          {
-            "node_id": "vitrification",
-            "label": "vitrification / glass formation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Formation of a molecular glass that reduces motion and prevents crystallization."
-          },
-          {
-            "node_id": "sod_activity",
-            "label": "superoxide dismutase activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Enzymatic dismutation of superoxide as an antioxidant defense.",
-            "grounding": "GO:0004784"
-          },
-          {
-            "node_id": "catalase_activity",
-            "label": "catalase activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Enzymatic detoxification of hydrogen peroxide / ROS.",
-            "grounding": "GO:0004096"
-          },
-          {
-            "node_id": "chaperone_activity",
-            "label": "heat shock protein / chaperone activity",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Binding of denatured proteins to prevent aggregation and aid refolding on rehydration."
-          },
-          {
-            "node_id": "protein_aggregation",
-            "label": "protein aggregation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Aggregation/denaturation of proteins induced by water loss."
-          },
-          {
-            "node_id": "desiccation_idps",
+            "description": "A reversible suspension of metabolism associated with extreme water loss.",
             "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "desiccation-related intrinsically disordered proteins",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "IDPs (e.g. LEA/CAHS) that protect cellular components during drying."
+            "grounding_notes": "This state describes reversible suspension of metabolism. A general response to drying has a broader meaning."
+          },
+          {
+            "node_id": "viability_of_previously_dried_cells",
+            "label": "viability",
+            "node_type": "QUALITY",
+            "description": "Ability of cells to survive a dry period.",
+            "grounding": "PATO:0000169"
+          },
+          {
+            "node_id": "colony_growth_after_rehydration",
+            "label": "cell population proliferation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "An increase in population size as cells multiply.",
+            "grounding": "GO:0008283"
+          },
+          {
+            "node_id": "observed_cellular_responses_to_desiccation",
+            "label": "cellular response to desiccation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Changes in cell state or activity accompanying severe water loss.",
+            "grounding": "GO:0071465"
           }
         ],
         "edges": [
           {
-            "subject": "water_loss",
-            "predicate": "causes",
-            "object": "anhydrobiosis_state",
-            "description": "Extreme dehydration triggers entry into the anhydrobiotic state.",
+            "subject": "extreme_loss_of_water_in_desiccating_cells",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "reversibly_inactive_state_during_desiccation",
+            "description": "Some organisms suspend metabolism reversibly as they lose water.",
             "evidence": [
               {
                 "reference": "DOI:10.3390/microorganisms10020432",
-                "notes": "Anhydrobiosis review describes entry into a reversible metabolism-off state upon water loss."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "anhydrobiosis_state",
-            "predicate": "confers",
-            "object": "desiccation_tolerant_trait",
-            "description": "Reversible anhydrobiosis is the basis of desiccation survival.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/microorganisms10020432",
-                "notes": "Anhydrobiosis enables reversible survival of near-complete water loss."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "dsb_repair",
-            "predicate": "confers",
-            "object": "desiccation_tolerant_trait",
-            "description": "Efficient DNA double-strand-break repair restores integrity on rehydration.",
-            "evidence": [
-              {
-                "reference": "DOI:10.3390/genes14091803",
-                "notes": "Deinococcus radiodurans shares DNA-repair machinery between radiation and desiccation tolerance."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "water_loss",
-            "predicate": "causes",
-            "object": "oxidative_stress",
-            "description": "Drying below the protective water monolayer threshold induces oxidative stress / ROS.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1021/acs.chemrev.2c00659",
-                "notes": "Cross-kingdom review: desiccation tolerance organisms face oxidative stress and recover after rehydration."
-              }
-            ],
-            "predicate_id": "biolink:causes"
-          },
-          {
-            "subject": "trehalose",
-            "predicate": "stabilizes",
-            "object": "plasma_membrane",
-            "description": "Trehalose interacts with phospholipid polar head groups to stabilize membranes during dehydration.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1007/s00203-023-03683-w",
-                "notes": "Trehalose interacts with phospholipid polar groups to stabilize membranes."
+                "snippet": "Anhydrobiosis is the ability of selected organisms",
+                "notes": "The review limits this state to organisms capable of returning to activity. Drying by itself does not demonstrate survival."
               }
             ]
           },
           {
-            "subject": "trehalose",
-            "predicate": "promotes",
-            "object": "vitrification",
-            "description": "Trehalose-mediated vitrification reduces molecular motion and prevents crystallization in the dry state.",
+            "subject": "reversibly_inactive_state_during_desiccation",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "observed_cellular_responses_to_desiccation",
+            "description": "In a cyanobacterium described as anhydrobiotic, cells within the same dried aggregate can differ in their response.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s41598-023-31586-9",
-                "notes": "Trehalose-mediated vitrification reduces molecular motion and prevents crystallization."
+                "reference": "DOI:10.1007/s00792-008-0196-0",
+                "snippet": "co-occurrence of live and dead cells within dried aggregates",
+                "notes": "The study of CCMEE 029 describes a heterogeneous response. It does not follow each cell from entry into dormancy to division."
               }
-            ],
-            "predicate_id": "RO:0002213"
+            ]
           },
           {
-            "subject": "sod_activity",
-            "predicate": "negatively regulates",
-            "object": "oxidative_stress",
-            "description": "Superoxide dismutase is upregulated as a conserved antioxidant defense, lowering ROS.",
+            "subject": "observed_cellular_responses_to_desiccation",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "viability_of_previously_dried_cells",
+            "description": "Surviving cells retained intact membranes and showed metabolic activity after rewetting.",
             "evidence": [
               {
-                "reference": "DOI:10.1021/acs.chemrev.2c00659",
-                "notes": "Desiccation-tolerant organisms upregulate superoxide dismutase as conserved oxidative-stress defense."
+                "reference": "DOI:10.1007/s00792-008-0196-0",
+                "snippet": "preserve intact plasma membranes",
+                "notes": "The authors used several probes, including a readout of dehydrogenase activity. These markers alone do not demonstrate renewed division."
               }
-            ],
-            "predicate_id": "RO:0002212"
+            ]
           },
           {
-            "subject": "catalase_activity",
-            "predicate": "negatively regulates",
-            "object": "oxidative_stress",
-            "description": "Catalase detoxifies H2O2/ROS as a conserved oxidative-stress defense during drying.",
+            "subject": "viability_of_previously_dried_cells",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "desiccation_tolerant_trait",
+            "description": "Recovery after drying differs between cyanobacteria.",
             "evidence": [
               {
-                "reference": "DOI:10.1021/acs.chemrev.2c00659",
-                "notes": "Desiccation-tolerant organisms upregulate catalases for ROS detoxification."
+                "reference": "DOI:10.1093/pcp/pcad139",
+                "snippet": "Synechocystis is rapidly unable to revive, whereas Chroococcidiopsis is capable to recover",
+                "notes": "A separate comparison concerns an endolithic isolate and a freshwater cyanobacterium. The authors report recovery in the former. This comparison does not identify the mechanism in CCMEE 029."
               }
-            ],
-            "predicate_id": "RO:0002212"
+            ]
           },
           {
-            "subject": "chaperone_activity",
-            "predicate": "negatively regulates",
-            "object": "protein_aggregation",
-            "description": "Heat shock proteins bind denatured proteins, preventing aggregation and aiding repair on rehydration.",
+            "subject": "viability_of_previously_dried_cells",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "colony_growth_after_rehydration",
+            "description": "Growth after rehydration provides evidence of survival through the dry period.",
             "evidence": [
               {
-                "reference": "DOI:10.1007/s00203-023-03683-w",
-                "notes": "Heat shock proteins bind denatured proteins, preventing aggregation and aiding repair on rehydration."
+                "reference": "DOI:10.1007/s11084-014-9367-4",
+                "snippet": "retained their colony-forming ability, upon rehydration",
+                "notes": "The authors report recovery in dried CCMEE 029 and CCMEE 057 in the UVC comparison. Outcomes in the other exposure groups varied."
               }
-            ],
-            "predicate_id": "RO:0002212"
+            ]
           },
           {
-            "subject": "desiccation_idps",
-            "predicate": "synergizes with",
-            "object": "trehalose",
-            "description": "Desiccation-related IDPs synergize with endogenous cosolutes such as trehalose to enhance protection during drying.",
+            "subject": "colony_growth_after_rehydration",
+            "predicate": "defines",
+            "predicate_id": "METPO:2007500",
+            "object": "desiccation_tolerant_trait",
+            "description": "Colony formation after rehydration demonstrates renewed growth by previously dried cells.",
             "evidence": [
               {
-                "reference": "DOI:10.7554/eLife.97231",
-                "notes": "Desiccation-related IDPs synergize with endogenous cosolutes to enhance protection during drying."
+                "reference": "DOI:10.1007/s11084-014-9367-4",
+                "snippet": "cells exposed to space vacuum only formed colonies upon rehydration",
+                "notes": "The vacuum-only comparison concerns CCMEE 029. The combined exposure gave a different result. Colony formation demonstrates recovery at the level of the plated unit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "graph_id": "desiccation_akinete_envelope",
+        "title": "How the akinete envelope contributes to recovery after drying",
+        "description": "In Trichormus variabilis, the protein HglB contributes to the formation of glycolipid layers around dormant cells called akinetes. Akinetes lacking these layers can still germinate but show less regrowth after drying.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Garg et al. compared the FD lineage of ATCC 29413 with DR752. The mutant differentiated more slowly. Mature cultures of both strains produced filaments without prior drying. The comparison supports a protective contribution of the laminated layers. The insertion also affected expression of a neighboring gene in a heterocyst assay. The study did not isolate the effect of HglB by genetic rescue, measure water flow or establish the precise chemical reaction. The other cyanobacterial example supplies separate evidence of recovery.",
+        "nodes": [
+          {
+            "node_id": "dry_hglb",
+            "label": "HglB envelope-glycolipid biosynthesis protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "HglB contributes to the formation of envelope glycolipids. The exact catalytic step remains unresolved.",
+            "gene_symbols": [
+              "hglB"
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The archived reference has carrier and reductase domain annotations. They identify parts of the protein and do not establish an exact family identity for the whole protein. The accession identifies a strain-specific example.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q3M9X6",
+                "protein_label": "Thioester reductase",
+                "gene_symbol": "hglB",
+                "taxon_id": "NCBITaxon:240292",
+                "taxon_label": "Trichormus variabilis (strain ATCC 29413 / PCC 7937)",
+                "entry_status": "UNREVIEWED",
+                "proteome_id": "UP000002533",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 107,
+                "sequence_version": 1,
+                "role": "The 506-residue reference maps to Ava_2595 in ATCC 29413. The article uses the name hglB. The experimental FD stock and the mutant allele were not sequenced for this comparison.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.3389/fmicb.2021.645028",
+                    "snippet": "the homologous hglB gene Ava_2595",
+                    "notes": "The study identifies the locus in Anabaena variabilis. The UniProt entry links it to the Trichormus variabilis reference proteome. The database name alone cannot establish a substrate or a catalytic reaction."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "dry_layer_formation",
+            "label": "akinete envelope glycolipid-layer formation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The cell makes glycolipid and assembles the laminated portion of the akinete envelope. The experiments do not separate synthesis, transport and deposition."
+          },
+          {
+            "node_id": "dry_laminated_layers",
+            "label": "akinete envelope laminated glycolipid layers",
+            "node_type": "CELLULAR_LOCALIZATION",
+            "description": "Two electron-dense layers lie between the outer membrane and an outer polysaccharide layer. The polysaccharide layer remains visible in the mutant."
+          },
+          {
+            "node_id": "dry_akinete_outgrowth",
+            "label": "akinete outgrowth after drying",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Previously dried akinetes germinate and give rise to growing filaments when water returns. Colony outgrowth combines survival and subsequent growth."
+          },
+          {
+            "node_id": "desiccation_tolerant_trait",
+            "label": "desiccation tolerant",
+            "grounding": "traitmech:000010",
+            "node_type": "TRAIT",
+            "description": "The organism survives water loss and can grow again after rehydration. In this comparison the resistant cells are akinetes."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "dry_hglb",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "dry_layer_formation",
+            "description": "HglB contributes to the production of a glycolipid in the developing envelope.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2021.645028",
+                "snippet": "This specific band was not observed in the DR752 mutant akinete culture",
+                "notes": "Garg et al. compared lipid extracts. A band in the wild type was absent from the mutant. Migration on the plate and the genetic comparison do not determine the detailed chemistry of HglB."
+              }
+            ]
+          },
+          {
+            "subject": "dry_layer_formation",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "dry_laminated_layers",
+            "description": "The envelope acquires two laminated layers containing glycolipid.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2021.645028",
+                "snippet": "both darkly stained laminated layers were absent",
+                "notes": "Electron micrographs show two layers in the wild type. The mutant retains the outer polysaccharide layer. In Figure 4A the fluorescent outline seen around wild-type akinetes is also missing in the mutant."
+              }
+            ]
+          },
+          {
+            "subject": "dry_laminated_layers",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "dry_akinete_outgrowth",
+            "description": "The laminated envelope helps akinetes retain the capacity to grow after drying.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2021.645028",
+                "snippet": "While the WT akinetes survived desiccation easily, the germination efficiency of the mutant was severely reduced",
+                "notes": "Outgrowth after drying was lower in the mutant, with some growth still visible. The proposed reduction of water loss through the layers remains unmeasured."
+              },
+              {
+                "reference": "DOI:10.3389/fmicb.2021.645028",
+                "snippet": "Cell division and resuscitation of the photosynthetic pigments occurred at the same speed in WT and mutant",
+                "notes": "Both strains produced filaments in the separate germination comparison without drying. This argues against a general inability of the mutant to germinate. Figure 3A shows a delay during differentiation."
+              }
+            ]
+          },
+          {
+            "subject": "dry_akinete_outgrowth",
+            "predicate": "defines",
+            "predicate_id": "METPO:2007500",
+            "object": "desiccation_tolerant_trait",
+            "description": "Outgrowth from previously dried akinetes demonstrates survival followed by growth after rehydration.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2021.645028",
+                "snippet": "to determine their survival by colony formation",
+                "notes": "Garg et al. compared wild-type vegetative cells and akinetes from both strains. Wild-type akinetes retained the clearest outgrowth after drying. This population assay cannot separate survival during the dry period from the efficiency of later germination."
               }
             ]
           }
@@ -17701,6 +17762,39 @@
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope desiccation_anhydrobiosis_repair=NONMECHANISTIC with scope_notes; marked 1 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (desiccation_idps).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T23:51:51Z",
+        "curator": "codex",
+        "action": "LINK_AKINETE_ENVELOPE_TO_DESICCATION_TOLERANCE",
+        "changes": "Separate evidence of renewed growth from membrane integrity and low-water growth. Trace the contribution of HglB and the laminated layers in a strain with a matched protein reference. Move the earlier unverified mechanisms to an open discussion and record the disposition of every earlier edge.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "desiccation-envelope-and-recovery",
+        "prompt": "How do the laminated layers protect a drying akinete?",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The study connects a missing lipid band and two missing layers with reduced outgrowth after drying. The authors suggest that the layers slow water loss. They did not measure water flow. How much of the difference arises during drying, during rehydration or during subsequent growth remains open. The effect of the insertion on neighboring genes also limits assignment of the entire phenotype to HglB.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-27",
+        "attaches_to": [
+          "causal_graphs#desiccation_akinete_envelope"
+        ]
+      },
+      {
+        "discussion_id": "desiccation-other-organisms",
+        "prompt": "Which protective processes account for recovery in other organisms?",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "DNA repair, antioxidant activity, chaperones, trehalose, glass formation and disordered proteins remain candidates in other systems. Their contributions to survival need organism-specific comparisons that distinguish damage during drying from growth after rehydration. A positive membrane test or a persistent pigment signal alone cannot establish that a cell will divide. Growth at low water activity is a separate observation.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-27",
+        "attaches_to": [
+          "causal_graphs#desiccation_recovery_observations"
+        ]
       }
     ]
   },

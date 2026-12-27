@@ -816,6 +816,44 @@ window.searchData = [
   "page_url": "../../pages/traits/ecology/periplasmic_bacterial_predation.html#periplasmic-predation-stage-evidence-limits"
  },
  {
+  "discussion_id": "desiccation-envelope-and-recovery",
+  "prompt": "How do the laminated layers protect a drying akinete?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "desiccation tolerant",
+  "source_id": "traitmech:000010",
+  "source_file": "desiccation_tolerant.yaml",
+  "attaches_to": [
+   "causal_graphs#desiccation_akinete_envelope"
+  ],
+  "rationale": "The study connects a missing lipid band and two missing layers with reduced outgrowth after drying. The authors suggest that the layers slow water loss. They did not measure water flow. How much of the difference arises during drying, during rehydration or during subsequent growth remains open. The effect of the insertion on neighboring genes also limits assignment of the entire phenotype to HglB.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/desiccation_tolerant.html#desiccation-envelope-and-recovery"
+ },
+ {
+  "discussion_id": "desiccation-other-organisms",
+  "prompt": "Which protective processes account for recovery in other organisms?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "desiccation tolerant",
+  "source_id": "traitmech:000010",
+  "source_file": "desiccation_tolerant.yaml",
+  "attaches_to": [
+   "causal_graphs#desiccation_recovery_observations"
+  ],
+  "rationale": "DNA repair, antioxidant activity, chaperones, trehalose, glass formation and disordered proteins remain candidates in other systems. Their contributions to survival need organism-specific comparisons that distinguish damage during drying from growth after rehydration. A positive membrane test or a persistent pigment signal alone cannot establish that a cell will divide. Growth at low water activity is a separate observation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/desiccation_tolerant.html#desiccation-other-organisms"
+ },
+ {
   "discussion_id": "halotolerant-salt-requirement",
   "prompt": "Does the evidence for Halobacillus halophilus establish that it grows without a high salt requirement?",
   "kind": "KNOWLEDGE_GAP",
@@ -21898,9 +21936,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1076,
- "total_knowledge_gaps": 724,
- "total_source_entries": 709,
+ "total_discussions": 1078,
+ "total_knowledge_gaps": 726,
+ "total_source_entries": 710,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
