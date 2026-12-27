@@ -12153,10 +12153,15 @@ window.searchData = [
   "source_id": "traitmech:000679",
   "source_file": "fungal_adhesive_knob_trap_formation.yaml",
   "attaches_to": [],
-  "rationale": "Sequence features and expression correlations alone do not establish a necessary or sufficient gene effect. A protein-resolved causal graph requires perturbation and complementation evidence, relevant remaining figures and supplements, and taxon-paired accessions. Formation, adhesion, capture, penetration and digestion remain separate endpoints. No universal lectin, WSC-domain protein or signaling-gene requirement is asserted; mechanism is deferred, not claimed absent. Taxonomic membership alone does not establish this phenotype.",
+  "rationale": "Sequence features and expression correlations alone do not establish a necessary or sufficient gene effect. A protein-resolved causal graph requires perturbation and complementation evidence, relevant remaining figures and supplements, and taxon-paired accessions. Formation, adhesion, capture, penetration and digestion remain separate endpoints. No universal lectin, WSC-domain protein or signaling-gene requirement is asserted; mechanism is deferred, not claimed absent. Taxonomic membership alone does not establish this phenotype.\n\nWhat does a change in knob density tell us? Lei et al. count knobs per square centimetre. A field containing more hyphae could contain more knobs even if the fraction of tips forming knobs stayed the same. The images do not follow an identified tip through the change. Ji et al. describe the shape of a knob and measure the material on its surface. These observations leave open how the tip acquires that shape.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 4,
+  "evidence_refs": [
+   "DOI:10.1128/aem.02446-25",
+   "DOI:10.1016/j.isci.2020.101057",
+   "DOI:10.1111/lam.12557",
+   "DOI:10.1111/lam.12557"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_adhesive_knob_trap_formation.html#adhesive-knob-mechanism"
  },
