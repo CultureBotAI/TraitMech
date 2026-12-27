@@ -64,14 +64,33 @@ discussions:
     of separate pronuclei.
   kind: CURATION_TODO
   status: OPEN
-  rationale: Rad5 and germline Iswi contribute to forming gametic nuclei in ordinary
+  rationale: 'Rad5 and germline Iswi contribute to forming gametic nuclei in ordinary
     conjugation. The induced cytogamy reports do not identify a protein that redirects
     the sisters toward each other. Seek direct tests of that transition, strain provenance
     and the original Wichterman (1940) cytology, DOI:10.1002/jmor.1050660303. The
     1958 account remains tentative. Hamilton et al. (1988), DOI:10.1093/genetics/118.4.627,
     show that even progeny homozygosity does not by itself establish this route.
+
+
+    Exchange and fusion can fail independently. In the positioning study by Akematsu
+    et al. (2025), the partners did not exchange pronuclei. After separation each
+    cell had two micronuclei and retained its old macronucleus. In the earlier study
+    by Hamilton et al., the partners exchanged pronuclei but those nuclei divided
+    separately. Half the progeny had a macronucleus and a micronucleus of different
+    genetic origins. Evidence of cytogamy needs to distinguish both alternatives from
+    fusion of sisters in their original cell.'
   posed_by: codex
   posed_date: '2026-10-05'
+  attaches_to:
+  - causal_graphs#tetrahymena_paired_sister_nuclear_fusion
+  evidence:
+  - reference: DOI:10.1093/genetics/118.4.627
+    snippet: gametic pronuclei are exchanged between conjugants but do not fuse
+    supports: PARTIAL
+    explanation: Hamilton, Suhr-Jessen and Orias (1988), PMID:3366365, abstract. Separate
+      divisions after exchange produced homozygous progeny. This result explains why
+      homozygosity alone cannot identify sister fusion. The experiment leaves the
+      trigger for fusion unresolved.
 curation_history:
 - timestamp: '2026-10-05T16:16:00Z'
   curator: codex
@@ -106,11 +125,20 @@ curation_history:
     from the separate evidence for blocked exchange and paired self-fertilization.
     Verify fourteen excerpts.
   llm_assisted: true
+- timestamp: '2026-12-27T16:13:54Z'
+  curator: codex
+  action: CURATE_CYTOGAMY_EXCHANGE
+  changes: Distinguish retention of sister pronuclei from their fusion. Compare cells
+    that separated without exchange with cells that exchanged pronuclei but did not
+    fuse them. Keep the molecular trigger for sister fusion open.
+  llm_assisted: true
 causal_graphs:
 - graph_id: tetrahymena_paired_sister_nuclear_fusion
   title: Paired self-fertilization in Tetrahymena
-  description: A selected meiotic product divides. In the experimentally induced cytogamous
-    route, the sisters remain in their parent cell and fuse there.
+  description: One meiotic product divides to give two sister nuclei. In the reported
+    Tetrahymena experiments, a sudden increase in external osmolarity blocked exchange
+    between paired cells. In cells that self-fertilized, the sisters fused within
+    their parent cell.
   scope_status: MECHANISTIC
   scope_notes: This Tetrahymena thermophila graph connects the production of gametic
     nuclei in ordinary conjugation to an alternative fate in paired cells. The protein
@@ -119,6 +147,10 @@ causal_graphs:
     exchange is blocked. Other abnormalities can leave two separate nuclei or produce
     homozygous descendants without sister fusion. The phenotype is assigned to the
     self-fertilizing cell and does not require the same outcome in both partners.
+    The osmotic change explains the block in exchange in the reported experiment.
+    It does not identify the signal for nuclear fusion or explain all routes to cytogamy.
+    The species example and the SB210 reference sequences serve different purposes.
+    The source abstracts do not identify the experimental cells as SB210.
   nodes:
   - node_id: cytogamy_rad5
     label: Rad5 chromatin remodeler
@@ -210,6 +242,11 @@ causal_graphs:
     grounding: traitmech:000623
     description: A paired cell completes self-fertilization without gametic nuclear
       exchange.
+  - node_id: cytogamy_osmotic_shock
+    label: Hyperosmotic shock during pairing
+    node_type: STATE
+    description: A sudden increase in the osmolarity of the medium surrounding a conjugating
+      pair of Tetrahymena cells.
   edges:
   - subject: cytogamy_rad5
     predicate: contributes to
@@ -301,6 +338,20 @@ causal_graphs:
       notes: Frankel (2008), paragraph before Table 1. Pairing persists in this account
         of internal fertilization. The marker results from Orias and Hamilton support
         a single parental meiotic origin.
+  - subject: cytogamy_osmotic_shock
+    predicate: causes
+    predicate_id: biolink:causes
+    object: cytogamy_sister_retention
+    description: The osmotic change can block reciprocal exchange, leaving both sister
+      pronuclei in the cell where they formed.
+    evidence:
+    - reference: DOI:10.1126/science.760210
+      snippet: a hyperosmotic shock blocks the exchange of gametic nuclei
+      notes: Orias, Hamilton and Flacks (1979), PMID:760210, abstract. The authors
+        report that exchange stopped and self-fertilized cells resulted. Retention
+        of the two sisters follows from the account of their origin and fate. The
+        abstract does not trace each nucleus or establish why some retained nuclei
+        fuse.
 canonical_examples:
 - taxon_id: NCBITaxon:5911
   taxon_label: Tetrahymena thermophila

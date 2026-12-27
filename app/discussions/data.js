@@ -16832,11 +16832,15 @@ window.searchData = [
   "source_name": "cytogamy",
   "source_id": "traitmech:000623",
   "source_file": "cytogamy.yaml",
-  "attaches_to": [],
-  "rationale": "Rad5 and germline Iswi contribute to forming gametic nuclei in ordinary conjugation. The induced cytogamy reports do not identify a protein that redirects the sisters toward each other. Seek direct tests of that transition, strain provenance and the original Wichterman (1940) cytology, DOI:10.1002/jmor.1050660303. The 1958 account remains tentative. Hamilton et al. (1988), DOI:10.1093/genetics/118.4.627, show that even progeny homozygosity does not by itself establish this route.",
+  "attaches_to": [
+   "causal_graphs#tetrahymena_paired_sister_nuclear_fusion"
+  ],
+  "rationale": "Rad5 and germline Iswi contribute to forming gametic nuclei in ordinary conjugation. The induced cytogamy reports do not identify a protein that redirects the sisters toward each other. Seek direct tests of that transition, strain provenance and the original Wichterman (1940) cytology, DOI:10.1002/jmor.1050660303. The 1958 account remains tentative. Hamilton et al. (1988), DOI:10.1093/genetics/118.4.627, show that even progeny homozygosity does not by itself establish this route.\n\nExchange and fusion can fail independently. In the positioning study by Akematsu et al. (2025), the partners did not exchange pronuclei. After separation each cell had two micronuclei and retained its old macronucleus. In the earlier study by Hamilton et al., the partners exchanged pronuclei but those nuclei divided separately. Half the progeny had a macronucleus and a micronucleus of different genetic origins. Evidence of cytogamy needs to distinguish both alternatives from fusion of sisters in their original cell.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1093/genetics/118.4.627"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/cytogamy.html#cytogamy-mechanism-and-provenance"
  },
