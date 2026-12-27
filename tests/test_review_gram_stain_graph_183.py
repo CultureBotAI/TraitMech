@@ -23,9 +23,14 @@ from review_gram_stain_graph_183 import (  # noqa: E402
 )
 
 
-def _current() -> dict:
-    path = ROOT / "data" / "traits" / f"{SLUG}.yaml"
+def _current(slug: str = SLUG) -> dict:
+    path = ROOT / "data" / "traits" / f"{slug}.yaml"
     return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def _graph(doc: dict, scope: str) -> dict:
+    (graph,) = (g for g in doc["causal_graphs"] if g["scope_status"] == scope)
+    return graph
 
 
 def _before() -> dict:
@@ -38,14 +43,22 @@ def _before() -> dict:
 def test_historical_migration_refuses_to_overwrite_the_current_review():
     doc = _current()
     original = copy.deepcopy(doc)
+    with pytest.raises(ValueError, match="expected exactly one graph"):
+        transform(SLUG, doc)
+    assert doc == original
+
+
+def test_historical_migration_also_rejects_the_revised_classification_alone():
+    doc = _current()
+    doc["causal_graphs"] = [_graph(doc, "NONMECHANISTIC")]
+    original = copy.deepcopy(doc)
     with pytest.raises(ValueError, match="missing source edge"):
         transform(SLUG, doc)
     assert doc == original
 
 
 def test_gram_reaction_classes_and_marker_observations():
-    (graph,) = _current()["causal_graphs"]
-    assert graph["scope_status"] == "NONMECHANISTIC"
+    graph = _graph(_current(), "NONMECHANISTIC")
     nodes = {node["node_id"]: node for node in graph["nodes"]}
     (parent,) = (key for key, node in nodes.items() if node.get("grounding") == "METPO:1000697")
     edges = graph["edges"]
@@ -71,6 +84,30 @@ def test_gram_reaction_classes_and_marker_observations():
     for _ in nodes:
         linked |= {edge["subject"] for edge in edges if edge["object"] in linked}
     assert linked == set(nodes)
+
+
+def test_wall_retention_and_marker_escape_have_distinct_physical_drivers():
+    parent = _graph(_current(), "PHYSICAL_MECHANISM")
+    positive = _current("morphology/gram_positive")
+    classification = _graph(positive, "NONMECHANISTIC")
+    retention = _graph(positive, "PHYSICAL_MECHANISM")
+    assert "physical_driver" not in classification
+    assert parent["physical_driver"] == "gram_marker_envelope_openings"
+    assert retention["physical_driver"] == "bacillus_wall_barrier_to_marker_loss"
+
+    (trait,) = (n for n in retention["nodes"] if n["node_type"] == "TRAIT")
+    assert trait["grounding"] == positive["identifier"] == "METPO:1000698"
+    incoming = {e["subject"]: e for e in retention["edges"] if e["object"] == trait["node_id"]}
+    barrier = incoming[retention["physical_driver"]]
+    deposit = incoming["bacillus_inner_marker_deposit"]
+    assert barrier["predicate_id"] == "biolink:causes"
+    assert deposit["predicate_id"] == "RO:0002326"  # contributes to
+    (example,) = (e for e in positive["canonical_examples"] if e["taxon_id"] == "NCBITaxon:1423")
+    assert example["reference"] == "DOI:10.1128/jb.156.2.846-858.1983"
+    for edge in (barrier, deposit):
+        assert any(item["reference"] == example["reference"] for item in edge["evidence"])
+    assert any("cell surface" in item["snippet"] for item in barrier["evidence"])
+    assert any("retained by the cell wall" in item["snippet"] for item in barrier["evidence"])
 
 
 def _transform_from_before() -> dict:

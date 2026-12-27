@@ -209955,6 +209955,79 @@
             "predicate_id": "METPO:2007500"
           }
         ]
+      },
+      {
+        "graph_id": "gram_positive_wall_confinement",
+        "title": "Why Bacillus subtilis kept the dye after its surface deposit dissolved",
+        "description": "Bacillus subtilis formed two deposits of a crystal violet marker. During decolorization the surface deposit dissolved, but the wall held the other deposit inside the cell boundary. The second deposit accounts for the primary stain that remained.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "Beveridge and Davies used a platinum salt in place of iodine. The graph explains the retention component of a positive reaction in that comparison. It does not assign the marker to the cytoplasm, specify how wall pores behave or predict the final color of an individual cell. The ordinary iodine reaction is described separately.",
+        "physical_driver": "bacillus_wall_barrier_to_marker_loss",
+        "nodes": [
+          {
+            "node_id": "bacillus_wall_barrier_to_marker_loss",
+            "label": "cell wall barrier to marker loss",
+            "node_type": "QUALITY",
+            "description": "The Bacillus subtilis wall restricts outward movement of the cell-associated dye complex during decolorization.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The property concerns passage of a particular complex through the wall during staining. The cell wall term GO:0009275 denotes the structure itself."
+          },
+          {
+            "node_id": "bacillus_inner_marker_deposit",
+            "label": "crystal violet\u2013platinum deposit inside the cell boundary",
+            "node_type": "STATE",
+            "description": "Before decolorization, some of the insoluble marker lies inside the boundary of the cell. A separate deposit lies on the outer surface.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This state distinguishes two locations of the same precipitate. A dye identifier would omit the location, and the observation does not resolve which side of the plasma membrane contains the deposit."
+          },
+          {
+            "node_id": "bacillus_positive_marker_reaction",
+            "label": "gram positive",
+            "node_type": "TRAIT",
+            "grounding": "METPO:1000698",
+            "description": "The positive reaction is represented here by persistence of cell-associated primary stain after decolorization in the marker experiment."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "bacillus_wall_barrier_to_marker_loss",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "bacillus_positive_marker_reaction",
+            "description": "The wall held back the dye complex while decolorization removed the exposed surface material. This left Bacillus subtilis stained.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "the internal complex was retained by the cell wall and remained within the cell",
+                "notes": "The investigators attributed persistence of the internal marker to the wall. Escherichia coli lost both deposits in the same comparison."
+              },
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "dissolved the precipitate from the cell surface",
+                "notes": "The external deposit disappeared even in cells that kept the internal marker. Surface coverage alone cannot account for the positive result."
+              }
+            ]
+          },
+          {
+            "subject": "bacillus_inner_marker_deposit",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "bacillus_positive_marker_reaction",
+            "description": "The deposit inside the cell boundary supplied the dye that persisted. Formation of a precipitate alone does not distinguish the two Gram reactions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "within the cell substance and at the cell surface of B. subtilis",
+                "notes": "The authors distinguished the two sites before following the fate of the deposits. Their description does not place free crystal violet in the cytoplasm."
+              },
+              {
+                "reference": "DOI:10.1128/jb.156.2.837-845.1983",
+                "snippet": "an insoluble complex which was chemically and physically analogous to the dye-iodide precipitate",
+                "notes": "The platinum anion gave a visible analogue of the iodine reaction product. The two salts differ in composition. This comparison supports using the marker to study precipitation without assuming identical localization."
+              }
+            ]
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -210033,6 +210106,13 @@
         "curator": "codex",
         "action": "DISTINGUISH_RETAINED_DYE_FROM_INITIAL_PRECIPITATION",
         "changes": "Define a positive reaction by retention of the violet color. Preserve the comparison between the visible reaction and the microscopy marker. Separate the formation of a dye precipitate from retention of the primary color. Attribute the internal and surface deposits to the labeled microscopy comparison. Keep the location of free dye outside the scope of that observation.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T03:58:05Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_GRAM_POSITIVE_WALL_RETENTION_FROM_SURFACE_STAIN",
+        "changes": "Add a physical graph for the wall barrier and the location of the dye deposit in the platinum marker experiment. Preserve the classification graph for the conventional iodine stain. Leave the location of free dye relative to the plasma membrane open.",
         "llm_assisted": true
       }
     ]
