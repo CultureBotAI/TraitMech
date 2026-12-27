@@ -13274,6 +13274,30 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/s_layer.html#s-layer-taxonomic-assembly-and-attachment-diversity"
  },
  {
+  "discussion_id": "star-shaped-local-growth-arrest",
+  "prompt": "What stops expansion at the sites where the new lobes separate?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "star shaped",
+  "source_id": "METPO:1000685",
+  "source_file": "star_shaped.yaml",
+  "attaches_to": [
+   "causal_graphs#micrasterias_semicell_growth"
+  ],
+  "rationale": "The normal series in Micrasterias denticulata starts with a smooth bulge. The first pair of recesses leaves three lobes. A second pair leaves five. The order describes how the outline develops. Vannerum et al. time the first recesses from completion of the septum. Felhofer et al. count from mitosis. Those intervals have different starting points.\n\nA change in the plane of growth can change the entire outline. In Figure 8 of Vannerum et al., line 13 grew in several planes with few indentations. Those panels compare altered cells and focal sections. They cannot supply a time series for normal development or isolate a single cause of growth arrest.\n\nFelhofer et al. found a thicker primary wall even at a shallow new recess. Their Raman measurements leave open whether the wall became less extensible before growth stopped. The measurements concern the alga. The six points of Stella need a separate explanation.",
+  "num_experiments": 0,
+  "num_evidence": 4,
+  "evidence_refs": [
+   "DOI:10.1186/1471-2229-11-128",
+   "DOI:10.1186/1471-2229-11-128",
+   "DOI:10.1186/1471-2229-11-128",
+   "DOI:10.1007/s00709-021-01685-3"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/star_shaped.html#star-shaped-local-growth-arrest"
+ },
+ {
   "discussion_id": "sulfur-globule-lineage-specific-formation-and-mobilization",
   "prompt": "Resolve lineage-specific sulfur deposition, envelope function and stored-sulfur mobilization.",
   "kind": "KNOWLEDGE_GAP",
@@ -21632,9 +21656,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1069,
- "total_knowledge_gaps": 717,
- "total_source_entries": 705,
+ "total_discussions": 1070,
+ "total_knowledge_gaps": 718,
+ "total_source_entries": 706,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
