@@ -100,6 +100,14 @@ curation_history:
     numbering. Verify eight excerpts against the original sources. Retain the optional
     abstract service failure for the 1990 study.
   llm_assisted: true
+- timestamp: '2026-12-27T04:58:52Z'
+  curator: codex
+  action: DISTINGUISH_TRICHOCYST_EXPANSION_FROM_MEMBRANE_FUSION
+  changes: Add the wild-type laboratory example and a physical mechanism for extrusion
+    through an existing opening. Distinguish release in living cells from membrane
+    continuity in tnd1 and expansion of isolated organelles. Preserve the separate
+    calmodulin mechanism in Paramecium tetraurelia.
+  llm_assisted: true
 causal_graphs:
 - graph_id: tricho_calmodulin_site_and_release
   title: Calmodulin supports functional exocytotic sites and trichocyst discharge
@@ -255,6 +263,67 @@ causal_graphs:
         influx, docking, fusion alone, isolated decondensation or terminal damage,
         is the endpoint. Neither total emptying nor a universal stimulus/calcium threshold
         is required.
+- graph_id: trichocyst_matrix_expansion
+  title: How the trichocyst matrix expands during discharge
+  description: In Paramecium caudatum, the contents of a trichocyst change shape as
+    they leave the cell. The compact matrix stretches into a needle through an opening
+    at the cell surface.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: This graph covers rapid extrusion in wild-type Paramecium caudatum
+    after membrane fusion. Klauke et al. observed needles emerging from stimulated
+    cells and compared expansion in isolated organelles. In the tnd1 mutant, openings
+    can persist around condensed cargo. These observations support a physical contribution
+    of matrix expansion to expulsion. They leave the force, the trigger for fusion
+    and the molecular defect in tnd1 unresolved. Knoll et al. also reported slow extrusion
+    under different calcium conditions. The rapid response need not account for every
+    discharge. The calmodulin experiments in Paramecium tetraurelia address a separate
+    step in another species.
+  physical_driver: trichocyst_matrix_elongation
+  nodes:
+  - node_id: trichocyst_matrix_elongation
+    label: Elongation of the condensed trichocyst matrix
+    node_type: BIOLOGICAL_PROCESS
+    description: The packed material inside an open trichocyst extends lengthwise
+      to form a narrow needle. The matrix itself undergoes the shape change.
+  - node_id: trichocyst_matrix_release_trait
+    label: trichocyst discharge
+    node_type: TRAIT
+    grounding: traitmech:000683
+    description: A cell releases trichocyst contents to the exterior. An opening with
+      condensed material still inside falls short of this endpoint.
+  edges:
+  - subject: trichocyst_matrix_elongation
+    predicate: causes
+    predicate_id: biolink:causes
+    object: trichocyst_matrix_release_trait
+    description: Once the membranes have fused, the compact matrix extends through
+      the opening as a long needle. This expansion expels the contents of the responding
+      trichocyst.
+    evidence:
+    - reference: DOI:10.1016/s0143-4160(98)90030-6
+      snippet: vigorous trichocyst expulsion as long needles
+      notes: Klauke et al., page 352 and Figures 1–4. The wild-type cells expel needles
+        while the mutant retains its cargo. The Results distinguish the needles from
+        cilia. The caption reports that many trichocysts remain in a stimulated wild-type
+        cell. The images do not time the expansion of an individual matrix.
+    - reference: DOI:10.1016/s0143-4160(98)90030-6
+      snippet: normal extrusion by decondensation
+      notes: Page 353. The authors use this phrase to describe the rapid mode of release
+        missing in tnd1. A fluorescent marker in the medium can reach condensed material
+        in the mutant. The authors distinguish delayed loss of material from the usual
+        rapid extrusion.
+    - reference: DOI:10.1016/s0143-4160(98)90030-6
+      snippet: Occurrence of spontaneous exocytotic membrane fusion
+      notes: Figure 9a, c and e on page 356 shows openings in unstimulated tnd1 cells
+        with material still in place. These sections provide a separate check on membrane
+        continuity. They do not trace the history of a particular trichocyst in the
+        live images.
+    - reference: DOI:10.1016/s0143-4160(98)90030-6
+      snippet: readily stretched to needles, as occurring in vivo
+      notes: Page 355 and Figure 10 on page 357. Isolated wild-type trichocysts can
+        extend into needles, whereas the mutant organelles remain compact in the comparison.
+        This localizes the capacity for expansion to the organelle. The intact cells
+        in Figures 1 and 2 establish release across the cell surface.
 canonical_examples:
 - taxon_id: NCBITaxon:5888
   taxon_label: Paramecium tetraurelia
@@ -267,3 +336,10 @@ canonical_examples:
     the current d4-2 proteome. The calcium-influx-only or fusion-only mutants are
     not positive discharge examples. Current root assessment covers complete native
     OCR/captions, not newly viewed original figure pixels.'
+- taxon_id: NCBITaxon:5885
+  taxon_label: Paramecium caudatum
+  reference: DOI:10.1016/s0143-4160(98)90030-6
+  note: Klauke et al., Figures 1 and 2. Wild-type Paramecium caudatum cells released
+    elongated trichocyst contents after local stimulation. The authors distinguish
+    this stock from the nondischarge mutant tnd1. The example covers the wild-type
+    laboratory observation. Its collection history remains unknown.
