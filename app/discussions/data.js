@@ -16424,10 +16424,12 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#bodycon_stentor_protein_contributions"
   ],
-  "rationale": "A bounded Stentor graph now records Sfi1 and centrin3 genetic contributions with current taxon-paired reference proteins and a qualified laboratory example. Reference sequences belong to WM001, not an authenticated sequence of Carolina stock 131598. Original final-paper figure pixels and supplemental controls were unavailable; cross-RNAi and antibody limitations remain as reported in the manuscript. No mediation from cortical redistribution to contraction, direct calcium-to-protein force mechanism, protein sufficiency or recovery pathway is asserted. The Spirostomum studies retain their distinct stocks, rare selected RNAi phenotype, engineered constructs, nested sampling, prediction-versus-experiment boundaries and panel/vector/epitope inconsistencies. The bounded UniProt queries did not establish exact Spirostomum centrin/Sfi1 examples; tubulin fragments are not substitutes. Floyd event-level replication and Katoh full-method/strain provenance remain unresolved. Additional source-specific mechanisms can be added without narrowing the broad phenotype.",
+  "rationale": "A bounded Stentor graph now records Sfi1 and centrin3 genetic contributions with current taxon-paired reference proteins and a qualified laboratory example. Reference sequences belong to WM001, not an authenticated sequence of Carolina stock 131598. Original final-paper figure pixels and supplemental controls were unavailable; cross-RNAi and antibody limitations remain as reported in the manuscript. No mediation from cortical redistribution to contraction, direct calcium-to-protein force mechanism, protein sufficiency or recovery pathway is asserted. The Spirostomum studies retain their distinct stocks, rare selected RNAi phenotype, engineered constructs, nested sampling, prediction-versus-experiment boundaries and panel/vector/epitope inconsistencies. The bounded UniProt queries did not establish exact Spirostomum centrin/Sfi1 examples; tubulin fragments are not substitutes. Floyd event-level replication and Katoh full-method/strain provenance remain unresolved. Additional source-specific mechanisms can be added without narrowing the broad phenotype.\n\nIn Spirostomum ambiguum, small displacements along a row of bundles could add up to substantial shortening of the body. Lannan et al. imposed shortening in their model. The orientation of the surface helices helps distinguish the proposed arrangements, but fixed cells cannot show what moved first. Floyd et al. followed the outline of a living Spirostomum without identifying the species. That sequence cannot establish the motion of individual bundles in either named species.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.2601408123"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/cell_body_contraction.html#cell-body-contraction-mechanism-and-provenance"
  },

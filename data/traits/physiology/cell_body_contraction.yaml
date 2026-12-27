@@ -67,6 +67,15 @@ evidence:
     verified on 2026-12-15 against native PubMed XML with source identity and enclosing
     claim checked. Previously documented image and supplement inspections remain historical;
     this text refresh does not expand them.
+- reference: DOI:10.1073/pnas.2601408123
+  snippet: we observe a mesh of packed, parallelogram-shaped bundles that tile the
+    entire surface
+  notes: Lannan et al. (2026), Results and Figure 1A–D. Fixed Spirostomum ambiguum
+    cells in the contracted group were shorter and wider on average. Both sides of
+    the repeating mesh units were shorter and the angle between them was larger. The
+    lateral means of 3.6 and 2.8 µm imply about 22% shortening relative to the elongated
+    group. The text reports 30%. The comparison uses cell means from eight cells per
+    group for the mesh. It does not follow a single mesh through contraction.
 discussions:
 - discussion_id: cell-body-contraction-scope-and-parent
   prompt: Resolve a closer parent while distinguishing body shortening from other
@@ -112,7 +121,7 @@ discussions:
     body-contraction routes.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: A bounded Stentor graph now records Sfi1 and centrin3 genetic contributions
+  rationale: 'A bounded Stentor graph now records Sfi1 and centrin3 genetic contributions
     with current taxon-paired reference proteins and a qualified laboratory example.
     Reference sequences belong to WM001, not an authenticated sequence of Carolina
     stock 131598. Original final-paper figure pixels and supplemental controls were
@@ -125,10 +134,26 @@ discussions:
     centrin/Sfi1 examples; tubulin fragments are not substitutes. Floyd event-level
     replication and Katoh full-method/strain provenance remain unresolved. Additional
     source-specific mechanisms can be added without narrowing the broad phenotype.
+
+
+    In Spirostomum ambiguum, small displacements along a row of bundles could add
+    up to substantial shortening of the body. Lannan et al. imposed shortening in
+    their model. The orientation of the surface helices helps distinguish the proposed
+    arrangements, but fixed cells cannot show what moved first. Floyd et al. followed
+    the outline of a living Spirostomum without identifying the species. That sequence
+    cannot establish the motion of individual bundles in either named species.'
   posed_by: codex
   posed_date: '2026-10-14'
   attaches_to:
   - causal_graphs#bodycon_stentor_protein_contributions
+  evidence:
+  - reference: DOI:10.1073/pnas.2601408123
+    snippet: Longitudinally, from head to tail, the filament bundles act in series
+    supports: PARTIAL
+    explanation: Lannan et al. (2026), Discussion and Figure 6C. The authors propose
+      that local changes in length add along the axis of the cell. In Figure 2 the
+      model imposes shorter resting lengths on the strands. The fit to cell shape
+      leaves the source of force open.
 curation_history:
 - timestamp: '2026-10-14T17:32:15Z'
   curator: codex
@@ -192,11 +217,19 @@ curation_history:
     and preserve protected and unrelated records. Definition, hierarchy and PROPOSED
     status remain unchanged.
   llm_assisted: true
+- timestamp: '2026-12-27T15:53:44Z'
+  curator: codex
+  action: CURATE_CILIATE_CONTRACTION
+  changes: Add separate triggers to the Stentor graph. Distinguish response frequency,
+    completion time and length change. Compare the two Spirostomum species and flag
+    the disagreement between the reported lateral shortening and the published means.
+    Keep the model of force transmission open.
+  llm_assisted: true
 causal_graphs:
 - graph_id: bodycon_stentor_protein_contributions
-  title: Sfi1 and centrin3 contributions to Stentor body shortening
-  description: Qualified protein dependencies support active stimulus-evoked cell-body
-    contraction.
+  title: Triggers and protein contributions to Stentor body shortening
+  description: Mechanical stimulation or an electrical pulse can elicit shortening
+    in Stentor coeruleus. Sfi1 and centrin3 contribute to the response.
   scope_status: MECHANISTIC
   scope_notes: A bounded Stentor coeruleus mechanism records RNAi-supported contributions
     of Sfi1 scaffolding proteins and centrin3 to stimulus-evoked body shortening.
@@ -212,7 +245,10 @@ causal_graphs:
     and response definitions. The unreviewed WM001 reference sequences are not authenticated
     Carolina experimental-stock proteins. Separate Spirostomum structural/reconstitution
     studies inform the research context without supplying Stentor-specific force or
-    universal microbial edges.
+    universal microbial edges. The two stimuli are alternatives. Their arrows identify
+    what evoked shortening in controls. The study does not establish how either stimulus
+    reaches the contractile machinery. Both protein examples and all edges refer to
+    Stentor. The two Spirostomum examples document the broader phenotype.
   nodes:
   - node_id: bodycon_sfi1
     label: Sfi1-family scaffolding proteins
@@ -313,6 +349,18 @@ causal_graphs:
     grounding: traitmech:000728
     description: The broader microbial body-contraction phenotype realized by the
       represented Stentor response.
+  - node_id: bodycon_mechanical_input
+    label: Mechanical stimulation of an extended cell
+    node_type: STATE
+    description: An extended Stentor cell experiences a mechanical disturbance during
+      pipetting or when the slide is tapped. These assays measured different aspects
+      of the response.
+  - node_id: bodycon_electrical_input
+    label: Exposure to an electrical pulse
+    node_type: STATE
+    description: A Stentor cell experiences a brief electrical stimulus in the observation
+      chamber. The experiment leaves the electrical change across the cell membrane
+      unresolved.
   edges:
   - subject: bodycon_sfi1
     predicate: contributes to
@@ -361,6 +409,33 @@ causal_graphs:
         The posterior stalk-like region is part of the Stentor cell body, distinct
         from the separate vorticellid stalk excluded by this trait. No universal speed,
         stimulus threshold, degree of shortening or species-wide prevalence is asserted.
+  - subject: bodycon_mechanical_input
+    predicate: causes
+    predicate_id: biolink:causes
+    object: bodycon_evoked_shortening
+    description: A mechanical disturbance can evoke shortening of the extended Stentor
+      cell body.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2026.06.062
+      snippet: which induced contraction in control cells
+      notes: Yan et al. (2026), STAR Methods, Pipetting Assay, and Results, Figure
+        6B. About 87% of controls contracted after pipetting. The Results report four
+        trials and the caption reports three. A separate tap experiment in Figure
+        6C timed the interval from the start to the end of shortening. It did not
+        measure the delay after stimulation.
+  - subject: bodycon_electrical_input
+    predicate: causes
+    predicate_id: biolink:causes
+    object: bodycon_evoked_shortening
+    description: An electrical pulse can evoke shortening of the Stentor cell body.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2026.06.062
+      snippet: Stentor cells were stimulated to contract using an electrical pulse.
+      notes: Yan et al. (2026), STAR Methods, Electrical Pulse Assay, Results and
+        Figure 6D–G captions. Control cells responded at both pulse settings. Only
+        full contractions counted toward the response fraction. The length comparison
+        included partial and full responders and excluded cells that did not shorten.
+        Video timing did not resolve completion times.
 canonical_examples:
 - taxon_id: NCBITaxon:5963
   taxon_label: Stentor coeruleus
@@ -373,3 +448,17 @@ canonical_examples:
     taxonomy 5963 confirms the species label, while WM001 is the separate reference-proteome
     isolate. This is not a claim that every cell responds to every stimulus or a vorticellid-stalk
     phenotype.'
+- taxon_id: NCBITaxon:37688
+  taxon_label: Spirostomum ambiguum
+  reference: DOI:10.1073/pnas.2601408123
+  note: Lannan et al. (2026) compared elongated and contracted cells from a culture
+    supplied as Spirostomum ambiguum. Figure 1 shows the shorter, wider body and the
+    mesh beneath its surface. Carolina Biological item 131590 identifies the source
+    of the culture. The study compared separate groups of fixed cells.
+- taxon_id: NCBITaxon:402029
+  taxon_label: Spirostomum minus
+  reference: DOI:10.1126/sciadv.add6550
+  note: Zhang et al. (2023) show extended and contracted cells in Figure 1A and report
+    contraction in viable cells. They established clonal cultures from East Lake in
+    Wuhan and identified the species by morphology, protargol staining and small-subunit
+    ribosomal DNA. The observation applies to this isolate.
