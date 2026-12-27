@@ -18914,6 +18914,28 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/macropinocytosis.html#macropinocytosis-forg-mediation"
  },
  {
+  "discussion_id": "macropinocytosis-iqgc-recruitment-and-size",
+  "prompt": "Does IqgC limit vesicle size by accelerating GTP hydrolysis at the cup?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "macropinocytosis",
+  "source_id": "traitmech:000634",
+  "source_file": "macropinocytosis.yaml",
+  "attaches_to": [
+   "causal_graphs#macropinocytosis_iqgc_rasg"
+  ],
+  "rationale": "IqgC stimulates the GTPase activity of RasG in vitro. At the cup, RasG helps recruit IqgC. A change in binding can therefore change how much IqgC reaches the cup. The cellular comparisons do not isolate catalysis from recruitment. In AX2, vesicle size differed and the frequency comparison was inconclusive. In DdB, the rescue line formed smaller vesicles than the parent. Neither study measured fluid volume from all three dimensions of individual vesicles.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1073/pnas.1810268116",
+   "DOI:10.1098/rsob.230372"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/macropinocytosis.html#macropinocytosis-iqgc-recruitment-and-size"
+ },
+ {
   "discussion_id": "magnetotaxis-native-tethers-and-sensory-coupling",
   "prompt": "Resolve native molecular tethering and sensory coupling beyond the structural alignment branch.",
   "kind": "KNOWLEDGE_GAP",
@@ -21832,8 +21854,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1075,
- "total_knowledge_gaps": 723,
+ "total_discussions": 1076,
+ "total_knowledge_gaps": 724,
  "total_source_entries": 709,
  "kinds": [
   "CONTROVERSY",

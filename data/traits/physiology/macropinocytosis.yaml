@@ -37,6 +37,11 @@ evidence:
     distinct. Full-length autoinhibition release and exclusive actin-mediated causality
     for uptake were not isolated. Original PDF acquisition returned HTML, and movies/raw
     data were not reviewed.
+- reference: DOI:10.1098/rsob.230372
+  snippet: Cells deficient for IqgC form significantly larger macropinosomes
+  notes: In DdB, the median major axis at closure was 1.6 µm without IqgC and 1.3
+    µm in parental cells. Cells lacking IqgC accumulated more fluid tracer. The study
+    measured exocytosis separately and found similar kinetics.
 canonical_examples:
 - taxon_id: NCBITaxon:44689
   taxon_label: Dictyostelium discoideum
@@ -58,6 +63,13 @@ canonical_examples:
     The AX2 axenic/NF1-defective background is distinct from the retained DdB example
     and the AX4 genome reference. No universal uptake rate, absolute fluid volume
     or exact assay-stock sequence identity is asserted.'
+- taxon_id: NCBITaxon:44689
+  taxon_label: Dictyostelium discoideum
+  reference: DOI:10.1098/rsob.230372
+  note: Parental DdB amoebae with intact NF1 take up fluid in Figure 1b of Putar et
+    al. Figure 1c reports the major axis of 80 parental macropinosomes at closure.
+    The counts concern individual vesicles. The study compares the parent with cells
+    lacking IqgC and a separate rescue line.
 discussions:
 - discussion_id: macropinocytosis-scope-and-hierarchy
   prompt: Keep bulk-fluid uptake distinct from neighboring uptake traits.
@@ -111,6 +123,32 @@ discussions:
     cooperation and lipid targeting remain qualified models. Registry annotations
     are not independent replication; exact comparison to deposited cDNA LN901451 is
     unresolved after a native request timed out.
+- discussion_id: macropinocytosis-iqgc-recruitment-and-size
+  prompt: Does IqgC limit vesicle size by accelerating GTP hydrolysis at the cup?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  posed_by: codex
+  posed_date: '2026-12-27'
+  attaches_to:
+  - causal_graphs#macropinocytosis_iqgc_rasg
+  rationale: IqgC stimulates the GTPase activity of RasG in vitro. At the cup, RasG
+    helps recruit IqgC. A change in binding can therefore change how much IqgC reaches
+    the cup. The cellular comparisons do not isolate catalysis from recruitment. In
+    AX2, vesicle size differed and the frequency comparison was inconclusive. In DdB,
+    the rescue line formed smaller vesicles than the parent. Neither study measured
+    fluid volume from all three dimensions of individual vesicles.
+  evidence:
+  - reference: DOI:10.1073/pnas.1810268116
+    snippet: No significant difference in the frequency of macropinosome occurrence
+    supports: PARTIAL
+    explanation: This result concerns AX2. The reported p-value leaves the magnitude
+      of any frequency difference uncertain.
+  - reference: DOI:10.1098/rsob.230372
+    snippet: interaction with RasG is indispensable for the recruitment of IqgC
+    supports: PARTIAL
+    explanation: The full-length variants lacked both interaction and recruitment.
+      Supplementary Figure S2C also distinguishes general membrane association from
+      accumulation at the cup.
 curation_history:
 - timestamp: '2026-10-06T04:39:00Z'
   curator: codex
@@ -163,6 +201,13 @@ curation_history:
     Preserve first-pass private findings and regeneration receipts, and supersede
     their mistaken count in final provenance. Revalidate the corrected candidate and
     regenerate all affected maintained products.
+  llm_assisted: true
+- timestamp: '2026-12-27T19:07:51Z'
+  curator: codex
+  action: ADD_RASG_IQGC_MACROPINOCYTOSIS_GRAPH
+  changes: Distinguish IqgC recruitment and biochemical activity from the effects
+    of each protein on fluid uptake. Compare vesicle size at closure, event frequency
+    and the DdB rescue. Preserve the ForG graph and both earlier examples.
   llm_assisted: true
 causal_graphs:
 - graph_id: macropinocytosis_forg_contribution
@@ -276,3 +321,195 @@ causal_graphs:
         tracer assays. Reporter localization alone is not an uptake dependency. Phagocytic
         cup-actin measurements in Figure 7 are a separate particle-ingestion endpoint,
         and the graph does not assign them directly to fluid cups.
+- graph_id: macropinocytosis_iqgc_rasg
+  title: RasG and IqgC regulate fluid uptake in amoebae
+  description: RasG promotes fluid uptake and recruits IqgC to forming cups. IqgC
+    limits uptake and accelerates GTP hydrolysis by RasG in a biochemical assay. The
+    experiments leave open how much of the cellular effect depends on GTP hydrolysis.
+  scope_status: MECHANISTIC
+  scope_notes: The comparisons concern Dictyostelium discoideum. DdB retains NF1 and
+    AX2 lacks normal NF1 function. Results from these backgrounds are reported separately.
+    The graph distinguishes effects of whole proteins on fluid uptake from recruitment
+    and biochemical activity. Neither experiment places ForG downstream of this interaction.
+  nodes:
+  - node_id: mfluid_iqgc
+    label: IqgC protein
+    node_type: GENE_OR_PROTEIN
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The available domain matches describe parts of IqgC. They do
+      not establish an exact family for the whole protein. GO:0005096 describes its
+      measured activity. The species example carries the accession.
+    gene_symbols:
+    - iqgC
+    description: The Ras GTPase activator studied at forming macropinocytic cups.
+      The whole protein and its isolated domains have different localization patterns.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q54I64
+      protein_label: Ras GTPase-activating protein IqgC
+      gene_symbol: iqgC
+      taxon_id: NCBITaxon:44689
+      taxon_label: Dictyostelium discoideum
+      entry_status: UNREVIEWED
+      proteome_id: UP000002195
+      retrieved_on: '2026-12-14'
+      entry_version: 107
+      sequence_version: 1
+      role: IqgC limits fluid accumulation in DdB and AX2. The AX4 sequence provides
+        a locus reference for the protein.
+      evidence:
+      - reference: DOI:10.1073/pnas.1810268116
+        snippet: IqgC acts as a RasGAP
+        notes: The paper identifies the tested regulator as IqgC. The unreviewed Q54I64
+          entry links DDB_G0288977 to iqgC through dictyBase. It lists 817 residues
+          and predicted protein existence. The entry cannot establish the sequence
+          in either laboratory stock.
+  - node_id: mfluid_rasg
+    node_type: GENE_OR_PROTEIN
+    label: Small GTPase, Ras-type
+    grounding: InterPro:IPR020849
+    gene_symbols:
+    - rasG
+    description: The RasG protein tested in the uptake, recruitment and biochemical
+      comparisons. The family assignment does not extend these results to other Ras
+      proteins.
+    protein_examples:
+    - uniprot_id: UniProtKB:P15064
+      protein_label: Ras-like protein rasG
+      gene_symbol: rasG
+      taxon_id: NCBITaxon:44689
+      taxon_label: Dictyostelium discoideum
+      entry_status: REVIEWED
+      proteome_id: UP000002195
+      retrieved_on: '2026-12-14'
+      entry_version: 180
+      sequence_version: 1
+      role: RasG contributes to fluid uptake and helps concentrate IqgC at the forming
+        cup.
+      evidence:
+      - reference: DOI:10.7554/eLife.20085
+        snippet: Two independent RasG
+        notes: Veltman et al. identify HM1497 and HM1514 as two lines lacking RasG.
+          The P15064 reference maps rasG to DDB_G0293434. It is a species reference.
+          The paper does not verify the sequence of the parental Ax2 stock.
+  - node_id: mfluid_gap
+    label: GTPase activator activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0005096
+    description: Stimulation of GTP hydrolysis by a GTPase. The biochemical comparison
+      here uses recombinant RasG.
+  - node_id: mfluid_recruitment
+    label: protein localization to plasma membrane
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0072659
+    description: Enrichment of IqgC at the part of the plasma membrane forming a cup.
+      A general membrane signal alone does not show this redistribution.
+  - node_id: mfluid_cup
+    label: macropinocytic cup
+    node_type: CELLULAR_LOCALIZATION
+    grounding: GO:0070685
+    description: The surface projection surrounding extracellular fluid before the
+      vesicle seals.
+  - node_id: mfluid_uptake
+    label: macropinocytosis
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0044351
+    description: Closure of a surface cup around extracellular fluid to form a macropinosome.
+      Tracer accumulation and vesicle dimensions describe different aspects of uptake.
+  - node_id: mfluid_trait
+    label: macropinocytosis
+    node_type: TRAIT
+    grounding: traitmech:000634
+    description: The capacity for bulk fluid uptake through closure of large surface
+      cups.
+  edges:
+  - subject: mfluid_rasg
+    predicate: interacts with
+    predicate_id: biolink:interacts_with
+    object: mfluid_iqgc
+    description: Active RasG interacts with IqgC.
+    evidence:
+    - reference: DOI:10.1073/pnas.1810268116
+      snippet: IqgC interacts with WT and constitutively active RasG(Q61L) in live
+        cells
+      notes: The authors combined a two-hybrid comparison with pull-down, co-immunoprecipitation
+        and fluorescence complementation. The reporter experiments distinguish RasG
+        from a nonspecific RasB signal. They do not measure fluid uptake.
+  - subject: mfluid_rasg
+    predicate: acts upstream of or within, positive effect
+    predicate_id: RO:0004032
+    object: mfluid_recruitment
+    description: RasG helps concentrate IqgC at the forming cup.
+    evidence:
+    - reference: DOI:10.1098/rsob.230372
+      snippet: YFP-IqgC signal is not sharply delineated on macropinocytic cups in
+        rasG null cells
+      notes: The sharp IqgC outline seen in the control is lost in cells lacking RasG.
+        Three IqgC variants lacking a two-hybrid interaction also fail to concentrate
+        at the cup. These comparisons address initial recruitment. Retention after
+        closure may have other determinants.
+  - subject: mfluid_iqgc
+    predicate: located in
+    predicate_id: biolink:located_in
+    object: mfluid_cup
+    description: IqgC accumulates at nascent cups before closure.
+    evidence:
+    - reference: DOI:10.1073/pnas.1810268116
+      snippet: from the activation of a membrane patch until macropinosome closure
+      notes: The IqgC signal overlaps a probe for active Ras during cup formation.
+        The probe signal fades first. The relative timing cannot identify a particular
+        Ras protein or establish when RasG hydrolyzes GTP.
+  - subject: mfluid_iqgc
+    predicate: enables
+    predicate_id: RO:0002327
+    object: mfluid_gap
+    description: IqgC stimulates GTP hydrolysis by recombinant RasG.
+    evidence:
+    - reference: DOI:10.1073/pnas.1810268116
+      snippet: IqgC promotes Ras GTPase activity on WT RasG, but not on mutant Q61L
+      notes: Lower residual GTP gave less luminescence with wild-type RasG. The comparison
+        protein lacked this response. Panel A concerns human H-Ras. The purified assay
+        leaves the role of catalysis in the cell open.
+  - subject: mfluid_iqgc
+    predicate: acts upstream of or within, negative effect
+    predicate_id: RO:0004033
+    object: mfluid_uptake
+    description: IqgC limits fluid uptake in both tested backgrounds. Cells lacking
+      the protein form larger macropinosomes.
+    evidence:
+    - reference: DOI:10.1073/pnas.1810268116
+      snippet: IqgC negatively regulates TRITC-dextran uptake and the size of macropinosomes.
+      notes: In AX2 the median major axis rose from 2.0 to 2.2 µm without IqgC. The
+        event frequency comparison across three groups gave p = 0.1258. The higher
+        tracer signal emerged late in the time course.
+    - reference: DOI:10.1098/rsob.230372
+      snippet: iqgC null cells show more efficient fluid phase uptake compared to
+        parental cells
+      notes: The DdB rescue line showed less tracer accumulation than cells lacking
+        IqgC. Its median major axis of 1.1 µm fell below the parental 1.3 µm. The
+        single star over that pair in panel c indicates p < 0.05. The rescue reverses
+        the increase without reproducing the parental size distribution.
+  - subject: mfluid_rasg
+    predicate: acts upstream of or within, positive effect
+    predicate_id: RO:0004032
+    object: mfluid_uptake
+    description: RasG makes a positive net contribution to fluid uptake in the tested
+      Ax2 lines.
+    evidence:
+    - reference: DOI:10.7554/eLife.20085
+      snippet: both are also defective in fluid uptake
+      notes: The two lines lacking RasG took up 55.3 and 67.6 nL per million cells
+        per hour, compared with 114.7 in the parent. Table 1 reports no p-value for
+        these contrasts. The authors discuss a discrepancy with an earlier study.
+        The overall effect does not identify the contribution of IqgC recruitment.
+  - subject: mfluid_uptake
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: mfluid_trait
+    description: Closure around extracellular fluid gives the amoeba its macropinocytic
+      phenotype.
+    evidence:
+    - reference: DOI:10.1098/rsob.230372
+      snippet: measured upon macropinosome closure
+      notes: The parental DdB comparison combines uptake of a fluid tracer and measurement
+        of newly closed vesicles. A single axis in an image cannot establish the volume
+        of fluid captured in one event.
