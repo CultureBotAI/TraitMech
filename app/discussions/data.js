@@ -21151,7 +21151,7 @@ window.searchData = [
  },
  {
   "discussion_id": "toxicyst-discharge-scope-and-parent",
-  "prompt": "Resolve the exocytosis hierarchy without equating all extrusome types.",
+  "prompt": "Does toxicyst discharge always involve a fusion pore?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -21159,16 +21159,18 @@ window.searchData = [
   "source_id": "traitmech:000685",
   "source_file": "toxicyst_discharge.yaml",
   "attaches_to": [],
-  "rationale": "Parent phenotype METPO:1000059 is conservative. The 2024 Background describes telescopic discharge and/or membrane fusion; its Discussion reports fusion observations. These statements do not establish that every toxicyst-discharge phenotype satisfies the fusion-pore definition of exocytosis traitmech:000637. That placement remains unresolved, not excluded. Mere toxicyst possession, docking, predation, prey injury or cell lysis does not alone establish this trait. Preserve the organelle-specific scope rather than equating mucocyst discharge traitmech:000684, trichocyst discharge traitmech:000683, pexicysts or haptocysts. Historical type-I/II terminology needs reconciliation before synonym or hierarchy expansion. No exact synonyms, xrefs or organism-level disjointness are asserted. Prey killing and complete emptying are not universal defining requirements.",
+  "rationale": "Exocytosis (traitmech:000637) requires a fusion pore. The 2024 account mentions both telescopic discharge and membrane fusion. It leaves open whether every toxicyst releases its contents through such a pore. Retain the broader parent phenotype (METPO:1000059).\n\nThe National Institute for Environmental Studies account of Lacrymaria olor separates two events. It reports toxicyst discharge at the apical dome before the cell mouth opens. The cell mouth admits food. Its opening gives no evidence that the toxicyst membrane fused with the cell surface.\n\nAn organelle at the cell surface, prey injury or cell lysis alone cannot establish discharge. The definition requires neither complete emptying nor prey death. Historical type I and type II labels still need comparison with the structures described in each source. Keep toxicysts distinct from mucocysts (traitmech:000684), trichocysts (traitmech:000683), pexicysts and haptocysts. The classification leaves open which types can occur together in one organism.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "https://www.nies.go.jp/chiiki1/protoz/morpho/ciliopho/lacrymar.htm"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/toxicyst_discharge.html#toxicyst-discharge-scope-and-parent"
  },
  {
   "discussion_id": "toxicyst-discharge-provenance-and-mechanism",
-  "prompt": "Resolve experimental culture provenance and protein-level mechanisms.",
+  "prompt": "What evidence links a physical change or a protein to the release of toxicyst contents?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -21176,10 +21178,12 @@ window.searchData = [
   "source_id": "traitmech:000685",
   "source_file": "toxicyst_discharge.yaml",
   "attaches_to": [],
-  "rationale": "Natural provenance and strain-level taxonomy of the positive experimental cultures remain unchecked; no canonical examples are assigned. Wild-collected genomic material is not by itself a positive discharge assay for that isolate. Gene-family expansion, expression and predicted toxin annotations alone do not establish toxicyst discharge or a causal protein. A future graph needs source-specific perturbations and taxon-paired accessions, distinguishing assembly, triggering, extrusion and toxin action. Mechanism is deferred, not claimed absent. Do not transfer a calcium threshold, cargo chemistry or ecological function between species without evidence.",
+  "rationale": "The origin and strain identities of the experimental cultures remain uncertain. The wild specimens used for genomic analysis cannot serve as examples of discharge on that basis alone. No canonical example is assigned.\n\nAn image of a membrane opening cannot by itself show that the contents left the organelle. In Paramecium trichocysts, Klauke et al. observed continuity between membranes while the matrix remained compact. This comparison explains why the distinction matters. It leaves the behavior of toxicysts open.\n\nA physical explanation needs direct evidence that a particular change drives release in a documented example. A molecular explanation needs evidence for a causal role of an identified protein in the same organism. Gene family size, expression and predicted cargo functions alone cannot establish that role. Evidence for assembly or the effects of released material cannot establish how release occurs. The reported calcium response, cargo composition and ecological role may differ among species.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1016/s0143-4160(98)90030-6"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/toxicyst_discharge.html#toxicyst-discharge-provenance-and-mechanism"
  },
