@@ -19932,7 +19932,7 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#phagocytosis_forg_contribution"
   ],
-  "rationale": "Purified-fragment activity, reduced basal cup F-actin and cellular particle uptake are compatible with an actin-mediated contribution, but they do not isolate that mediation. Twenty-five sampled cup contours per line are technical observations, not biological replicate cultures. Growth rescue is separate from direct uptake rescue. Ras interaction assays do not measure purified binding or release of full-length autoinhibition. Exact comparison of reference Q1ZXK2 to deposited cDNA LN901451 remains unverified after timeout.",
+  "rationale": "In the 2016 study the authors measured growth after restoring ForG. They measured particle uptake separately. Their 25 cup contours per line sample individual cups. In 2023 K\u00f6rber et al. measured yeast particle uptake directly after restoring ForB to cells lacking both proteins (Figure S4D). Figure S7C shows actin profiles of the particular cups in S7B. These observations support a contribution from ForB when ForG is absent. They leave open how much of the uptake effect follows from actin assembly at the base. Movement of a closed phagosome occurs after internalization. Ras interaction assays leave purified binding and relief of full-length autoinhibition open. The exact match of Q1ZXK2 to LN901451 and of Q54SP2 to the assayed protein remains unresolved.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],

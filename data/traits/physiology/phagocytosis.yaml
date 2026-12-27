@@ -55,6 +55,15 @@ evidence:
     profiles, growth rescue and uptake are separate endpoints. These data support
     representative contributions without isolated proof that the biochemical activity
     mediates the cellular uptake phenotype.
+- reference: DOI:10.1073/pnas.2220825120
+  snippet: F-actin levels at the cup base of forB− cells were moderately reduced by
+    about 18%
+  notes: Körber et al. (2023), Figure 4A–D. The authors measured fluorescence along
+    partially closed cups around yeast particles. The signal at the base fell by about
+    54% in cells lacking ForG and nearly 70% in cells lacking both formins. Cups were
+    scarce in the latter group. The contours sample cups that formed and cannot measure
+    the probability of forming one. Panels C and D count cells containing particles
+    and cells with phagosomes at various stages of engulfment, respectively.
 canonical_examples:
 - taxon_id: NCBITaxon:418940
   taxon_label: Scyphosphaera apsteinii
@@ -123,13 +132,16 @@ discussions:
   posed_date: '2026-12-14'
   attaches_to:
   - causal_graphs#phagocytosis_forg_contribution
-  rationale: Purified-fragment activity, reduced basal cup F-actin and cellular particle
-    uptake are compatible with an actin-mediated contribution, but they do not isolate
-    that mediation. Twenty-five sampled cup contours per line are technical observations,
-    not biological replicate cultures. Growth rescue is separate from direct uptake
-    rescue. Ras interaction assays do not measure purified binding or release of full-length
-    autoinhibition. Exact comparison of reference Q1ZXK2 to deposited cDNA LN901451
-    remains unverified after timeout.
+  rationale: In the 2016 study the authors measured growth after restoring ForG. They
+    measured particle uptake separately. Their 25 cup contours per line sample individual
+    cups. In 2023 Körber et al. measured yeast particle uptake directly after restoring
+    ForB to cells lacking both proteins (Figure S4D). Figure S7C shows actin profiles
+    of the particular cups in S7B. These observations support a contribution from
+    ForB when ForG is absent. They leave open how much of the uptake effect follows
+    from actin assembly at the base. Movement of a closed phagosome occurs after internalization.
+    Ras interaction assays leave purified binding and relief of full-length autoinhibition
+    open. The exact match of Q1ZXK2 to LN901451 and of Q54SP2 to the assayed protein
+    remains unresolved.
 curation_history:
 - timestamp: '2026-10-05T20:40:00Z'
   curator: codex
@@ -177,19 +189,30 @@ curation_history:
     No universal machinery, nutritional flux, paid research or independent scientific
     sign-off is claimed.
   llm_assisted: true
+- timestamp: '2026-12-27T18:13:22Z'
+  curator: codex
+  action: DOCUMENT_FORB_CONTRIBUTION_TO_PARTICLE_UPTAKE
+  changes: Link ForB to actin polymerization and to particle engulfment in cells lacking
+    ForG. Check Q54SP2 against the published locus and length. Separate uptake recovery
+    from growth, selected cup profiles and movement after closure. Keep the role of
+    actin assembly in uptake open.
+  llm_assisted: true
 causal_graphs:
 - graph_id: phagocytosis_forg_contribution
-  title: ForG contributions to actin assembly and microbial particle engulfment
-  description: Separate biochemical and cellular branches capture the tested ForG
-    assembly region and its contribution to a representative phagocytic phenotype.
+  title: How ForB and ForG contribute to yeast particle uptake in an amoeba
+  description: Dictyostelium discoideum cells take up fewer yeast particles when they
+    lack ForG. In that background, restoring ForB to cells missing both formins recovers
+    part of the uptake. Purified fragments of both proteins promote actin assembly.
   scope_status: MECHANISTIC
-  scope_notes: Restricted to AX2-derived Dictyostelium laboratory cells and specified
-    purified-fragment assays. No actin-polymerization-to-engulfment edge asserts isolated
-    mediation. Whole protein, fragments, reporter localization, growth rescue, yeast
-    uptake and cup-actin profiles remain distinct. Residual uptake, technical sampling,
-    source discrepancies, unavailable exact stock-sequence comparison and uninspected
-    movies/raw data remain explicit. No transfer to RCC1456, choanoflagellates, host
-    immune cells or all microbial phagocytes is asserted.
+  scope_notes: The cellular evidence concerns Ax2 laboratory amoebae. Loss of ForB
+    alone gave a particle uptake rate close to the control mean. The positive effect
+    of ForB on uptake applies to cells lacking ForG. The fragment assays test actin
+    assembly outside cells. Fluorescence at the base of a cup measures local filament
+    content. Neither assay isolates the step that limits particle uptake. The graph
+    leaves open how actin assembly affects closure. Fluid uptake, growth and movement
+    of already internalized phagosomes are separate outcomes. The protein entries
+    are locus references. Exact sequences in the assay stocks remain unverified. The
+    graph makes no claim about other phagocytes.
   nodes:
   - node_id: phago_forg
     label: ForG protein
@@ -244,6 +267,40 @@ causal_graphs:
     grounding: traitmech:000627
     description: The microbial particle-engulfment capability, distinct from phagotrophic
       nutrition or host-cell uptake of microbes.
+  - node_id: phago_forb
+    label: ForB protein
+    node_type: GENE_OR_PROTEIN
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The InterPro matches describe domains and folds shared by multiple
+      formins. The PANTHER subfamily PTHR45725:SF8 bears the Formin-B name but falls
+      outside the accepted grounding prefixes. The UniProt entry supplies an organism-specific
+      example.
+    gene_symbols:
+    - forB
+    description: A formin whose contribution to particle uptake becomes apparent in
+      amoebae that lack ForG. The study compared the full-length protein in cells
+      with a shorter fragment in biochemical assays.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q54SP2
+      protein_label: Formin-B
+      gene_symbol: forB
+      taxon_id: NCBITaxon:44689
+      taxon_label: Dictyostelium discoideum
+      entry_status: REVIEWED
+      proteome_id: UP000002195
+      retrieved_on: '2026-12-20'
+      entry_version: 124
+      sequence_version: 1
+      role: Reference for the forB locus studied in the amoeba. The entry and the
+        full-length protein in the study both span 1,126 residues. The exact sequence
+        of the assay stock remains unverified.
+      evidence:
+      - reference: DOI:10.1073/pnas.2220825120
+        snippet: Formin B (ForB) is a DRF
+        notes: Körber et al., Results and supplement page 2. The authors identify
+          DDB_G0282297. The reviewed FORB_DICDI entry and the gene search agree on
+          that locus, the gene symbol, the taxon and membership in proteome UP000002195.
+          Neither length nor locus authenticates a particular tagged protein.
   edges:
   - subject: phago_forg
     predicate: acts upstream of or within, positive effect
@@ -277,6 +334,13 @@ causal_graphs:
         and do not constitute direct particle-uptake rescue. Accumulation does not
         establish absolute ingestion flux, nutritional assimilation or isolated actin-mediated
         causality.
+    - reference: DOI:10.1073/pnas.2220825120
+      snippet: loss of ForG reduced the uptake rate to 62.9 ± 16.0% compared to the
+        WT
+      notes: Figure 2H reports five independent experiments for cells lacking ForG
+        and eight for controls. The earlier study reported 55% of control uptake.
+        The measurements need separate denominators. Figure 4C scores whether a cell
+        contains particles at one time and cannot substitute for the rate.
   - subject: phago_engulfment
     predicate: confers
     predicate_id: METPO:2007700
@@ -293,3 +357,34 @@ causal_graphs:
         process fits engulfment without importing the additional lysosomal-delivery
         scope of GO:0006909. The organism is the phagocyte, not the ingested fungal
         particle.
+  - subject: phago_forb
+    predicate: acts upstream of or within, positive effect
+    predicate_id: RO:0004032
+    object: phago_actin_polymerization
+    description: The purified ForB fragment promotes actin assembly. In the presence
+      of profilin it increases filament elongation modestly.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220825120
+      snippet: ForB stimulated spontaneous actin assembly in a concentration-dependent
+        manner
+      notes: Figure S5A measures bulk assembly with ForB-2P. Panel D reports mean
+        elongation rates of 16.9 subunits per second with ForB-2P, 12.8 in the control
+        and 51.7 with ForG-3P. The Results point to C for elongation. C counts filaments
+        and gives P = 0.0501 for the ForB comparison. The elongation measurements
+        come from individual filaments in three movies. These rates do not measure
+        full-length ForB in a cup.
+  - subject: phago_forb
+    predicate: acts upstream of or within, positive effect
+    predicate_id: RO:0004032
+    object: phago_engulfment
+    description: ForB supports yeast particle engulfment in amoebae lacking ForG.
+      Removing ForB alone had little effect on mean uptake when ForG was present.
+    evidence:
+    - reference: DOI:10.1073/pnas.2220825120
+      snippet: the phagocytic defect was reverted to that of the forG− cells
+      notes: Figures 2H and S4D. With the control mean set to 100%, uptake averaged
+        100.3% without ForB, 62.9% without ForG and 26.5% without either. Restoring
+        tagged full-length ForB to cells lacking both brought uptake toward the level
+        in cells lacking ForG. This comparison concerns particle uptake. Plaque area
+        in S4C measures growth. The authors report recovery without testing equivalence.
+        The graph does not claim a required role for ForB in every cell.
