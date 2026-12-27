@@ -18301,12 +18301,13 @@ window.searchData = [
   "source_id": "traitmech:000629",
   "source_file": "kleptoplasty.yaml",
   "attaches_to": [],
-  "rationale": "This is an organism-level physiological trait, not an organelle or sequence feature. Whole living algal endosymbionts are not equivalent to extracted plastids. Phagocytosis traitmech:000627 describes uptake; phagotrophy traitmech:000628 requires nutrient assimilation. Neither is exact. Phototrophic METPO:1000660 and mixotrophic METPO:1000652 prescribe energy/carbon use that the generic retention definition does not require. The trophic_type Falcon report attributes an acquired-photosynthesis framing to Schenone 2024; that narrower usage is preserved as research provenance, not generalized to all kleptoplasty. Retain phenotype METPO:1000059 pending a closer organelle-acquisition hierarchy. No fixed retention duration, plastid replication, complete nutritional dependence or loss of every other prey organelle is asserted. No unverified synonym or ontology xref is added. The two hosts illustrate why the fate of the prey nucleus needs its own assessment. Rapaza loses the algal nucleus during sorting. Mesodinium chamaeleon retains nuclear material alongside plastids. See karyoklepty (traitmech:000630) for the separate question of nuclear retention and use.",
+  "rationale": "This is an organism-level physiological trait, not an organelle or sequence feature. Whole living algal endosymbionts are not equivalent to extracted plastids. Phagocytosis traitmech:000627 describes uptake; phagotrophy traitmech:000628 requires nutrient assimilation. Neither is exact. Phototrophic METPO:1000660 and mixotrophic METPO:1000652 prescribe energy/carbon use that the generic retention definition does not require. The trophic_type Falcon report attributes an acquired-photosynthesis framing to Schenone 2024; that narrower usage is preserved as research provenance, not generalized to all kleptoplasty. Retain phenotype METPO:1000059 pending a closer organelle-acquisition hierarchy. No fixed retention duration, plastid replication, complete nutritional dependence or loss of every other prey organelle is asserted. No unverified synonym or ontology xref is added. The two hosts illustrate why the fate of the prey nucleus needs its own assessment. Rapaza loses the algal nucleus during sorting. Mesodinium chamaeleon retains nuclear material alongside plastids. See karyoklepty (traitmech:000630) for the separate question of nuclear retention and use.\n\nIn Rapaza, a higher count of plastid pieces after uptake can coexist with a lower count per cell after the host divides. Fission creates more pieces from one captured plastid. Host division distributes those pieces among more cells. The researchers observed no increase in chlorophyll per unit of culture. That measurement leaves the share received by each daughter open. The observations in Mesodinium do not establish this route in that ciliate.",
   "num_experiments": 0,
-  "num_evidence": 2,
+  "num_evidence": 3,
   "evidence_refs": [
    "DOI:10.1073/pnas.2220100120",
-   "DOI:10.1093/ismejo/wrag204"
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1073/pnas.2220100120"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/kleptoplasty.html#kleptoplasty-retention-and-hierarchy-scope"
