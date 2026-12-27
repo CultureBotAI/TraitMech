@@ -19025,9 +19025,9 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The bacterial panels show reporter activity in whole cells. In Aspergillus niger 1617 the same reporter stained several regions of a gel. The acid and alkaline stains used Naphthol AS-BI phosphate, while the solution assay used p-nitrophenyl phosphate. In Asteromonas gracilis the azo dye marked where the reaction product accumulated. Diffusion can affect that pattern. None of these observations links the named reporter to one sequence-defined enzyme or independently identifies both products. A graph of reporter hydrolysis can stand on its own once those links are supported. A native substrate, a cellular location and a physiological benefit each need separate evidence. A positive acid phosphatase result cannot stand in for a positive Naphthol AS-BI result. CPCC 101082\u1d40 and H-12\u1d40 show opposite combinations of the two results. These comparisons leave open how many enzymes contribute to either signal.",
+  "rationale": "Two links are missing. The substrate in a historical panel must be identifiable, and the reaction must be attributable to a particular microbial protein.\n\nThe 2009 API ZYM instructions specify Naphthol AS-BI phosphate for test 12. The 1986 tables use different names for the substrates. The test number alone cannot resolve whether the reagents were the same. Acid phosphatase also gives an unreliable proxy for this reaction. CPCC 101082\u1d40 and H-12\u1d40 show opposite combinations of the two results.\n\nThe bacterial panels measure activity in whole cells. In Aspergillus niger 1617, several gel bands stained with the reporter. The purification that Nagasaki cites concerns another species. In Asteromonas gracilis, the azo dye marked where the reaction product accumulated, and diffusion can affect that pattern. These observations leave the catalyst and the identities of both products unresolved. A graph of reporter hydrolysis would need direct evidence for those links. A native substrate, a cellular location and a physiological benefit each need separate evidence.",
   "num_experiments": 0,
-  "num_evidence": 7,
+  "num_evidence": 11,
   "evidence_refs": [
    "DOI:10.14202/vetworld.2024.143-149",
    "DOI:10.1128/JCM.43.8.3713-3717.2005",
@@ -19035,7 +19035,11 @@ window.searchData = [
    "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu175207266101974&disposition=inline",
    "DOI:10.3389/fmicb.2022.1034816",
    "DOI:10.3389/fmicb.2023.1285950",
-   "DOI:10.1099/ijsem.0.002140"
+   "DOI:10.1099/ijsem.0.002140",
+   "DOI:10.2323/jgam.14.263",
+   "DOI:10.2323/jgam.14.263",
+   "DOI:10.1007/BF00429320",
+   "DOI:10.1007/BF00429320"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/naphthol_as_bi_phosphohydrolase_activity.html#naphthol-as-bi-phosphohydrolase-activity-causal-graph-source-gap"
