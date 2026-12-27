@@ -197512,6 +197512,164 @@
             "predicate_id": "METPO:2007700"
           }
         ]
+      },
+      {
+        "graph_id": "caulobacter_body_width_during_elongation",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The comparison concerns the body of Caulobacter strain CB15N during elongation. It supports a role for MreB in maintaining a similar width along the rod. What sets the diameter in each growth condition remains open. The measurements in Ruixingdingia sedimenti come from a different study.",
+        "title": "How Caulobacter keeps a similar width as it lengthens",
+        "description": "The growing rod stays close to 0.7 \u00b5m across. MreB changes position as the cell grows and divides. Cells with an altered form of MreB can develop narrow and wide regions side by side and pass different widths to their daughters.",
+        "nodes": [
+          {
+            "node_id": "cell_width_medium_trait",
+            "label": "cell width medium",
+            "node_type": "TRAIT",
+            "description": "A cell-width phenotype in which the shorter cell dimension lies approximately between 0.65 and 0.9 micrometers.",
+            "grounding": "METPO:1000889"
+          },
+          {
+            "node_id": "mreb",
+            "label": "MreB cytoskeletal protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "MreB contributes to the uniformity of cell width during elongation.",
+            "gene_symbols": [
+              "mreB"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0H3C7V4",
+                "protein_label": "Cell shape-determining protein MreB",
+                "gene_symbol": "mreB",
+                "taxon_id": "NCBITaxon:565050",
+                "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001364",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 44,
+                "sequence_version": 1,
+                "role": "Native MreB of strain CB15N. The comparison with a variant supports a role in keeping the rod uniform as it grows.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/mmi.12811",
+                    "snippet": "wild-type C. crescentus (CB15N)",
+                    "notes": "Harris and colleagues used the name Caulobacter crescentus. UniProtKB lists CB15N under Caulobacter vibrioides. The reference sequence at CCNA_01612 represents native MreB. The fluorescence images follow tagged proteins."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR004753"
+          },
+          {
+            "node_id": "cb15n_mreb_distribution",
+            "label": "redistribution of MreB during growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Early in the cell cycle MreB extends along the cell body. It then concentrates near the middle and spreads out again as division progresses.",
+            "grounding": "GO:0008104"
+          },
+          {
+            "node_id": "width_uniform_elongation",
+            "label": "uniform elongation of the rod",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The cylindrical portion lengthens while retaining a similar width along its axis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Cell growth includes increases in several dimensions. This comparison specifically concerns elongation at uniform width."
+          },
+          {
+            "node_id": "cb15n_body_width",
+            "label": "body width near 0.7 \u00b5m during elongation",
+            "node_type": "QUALITY",
+            "description": "The width of the elongating part of a wild-type CB15N rod stays close to 0.7 \u00b5m. The rounded ends and the site of division have different profiles.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The value describes the body of the rod over time. A general width term would omit the measured dimension and the phase of growth."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "mreb",
+            "predicate": "participates in",
+            "object": "cb15n_mreb_distribution",
+            "description": "MreB moves from a broad distribution to the middle of the cell and then spreads out again.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "MreB is spread along the length of cells",
+                "notes": "Figure 2 follows fluorescent MreB in living cells. Early in the cycle, signal extends along the rod."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "disperses again late during cell constriction",
+                "notes": "The signal concentrates at midcell before dispersing. The two rows in Figure 2B show width and fluorescence separately."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "cb15n_mreb_distribution",
+            "predicate": "associated with",
+            "object": "width_uniform_elongation",
+            "description": "A broad distribution of MreB accompanies uniform growth. In irregular cells the protein concentrates in thinner regions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "largely absent from wide regions",
+                "notes": "Figure 3 compares mean fluorescence among segments of different widths. The variant had little signal in broad regions. The images alone cannot tell whether a local change in width precedes a change in MreB distribution."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "mreb",
+            "predicate": "contributes to",
+            "object": "width_uniform_elongation",
+            "description": "MreB helps the growing rod retain a similar diameter along its length.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "promotes rod-like growth at a uniform width",
+                "notes": "The authors base this interpretation on the difference between the wild type and the MreB variant. Wild-type cells can maintain different widths under different conditions."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "one thin and one wide daughter",
+                "notes": "In Figure 1B a cell with uneven width gave rise to daughters of different widths. Both lineages later developed mixtures of narrow and wide regions."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "width_uniform_elongation",
+            "predicate": "contributes to",
+            "object": "cb15n_body_width",
+            "description": "As the wild-type rod lengthened, the width of its growing body stayed near 0.7 \u00b5m.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "maintaining a constant width of about 0.7 \u03bcm",
+                "notes": "The time series in Figure 1 tracks successive divisions. A local narrowing during division is distinct from a change across the body of the rod."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "dividing the area of that segment by its thickness",
+                "notes": "The authors estimated local width along the cell axis. Several measurements can therefore come from one cell."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "cb15n_body_width",
+            "predicate": "confers",
+            "object": "cell_width_medium_trait",
+            "description": "The reported body width lies inside the interval from 0.65 to 0.9 \u00b5m.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "the characteristic width for Caulobacter, 0.7 \u03bcm",
+                "notes": "Figure 3 shows the distribution of local widths. The main peak supports the characteristic value. The interval does not describe every segment of every cell."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -197611,6 +197769,13 @@
         "curator": "codex",
         "action": "CLASSIFY_THE_COMPLETE_WIDTH_INTERVAL_OF_LG4",
         "changes": "Distinguish the reported width from the longer dimension. Use the complete range from the species description and remove an assumption about growth rate.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T10:25:32Z",
+        "curator": "codex",
+        "action": "TRACE_MAINTENANCE_OF_ROD_WIDTH_IN_CAULOBACTER",
+        "changes": "Separate MreB localization from evidence of a role in uniform growth. Trace the body width through division and compare the widths inherited by daughter cells. Preserve the independent measurements for Ruixingdingia sedimenti LG-4.",
         "llm_assisted": true
       }
     ]
