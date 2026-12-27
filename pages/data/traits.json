@@ -209662,6 +209662,101 @@
             "predicate_id": "METPO:2007500"
           }
         ]
+      },
+      {
+        "graph_id": "gram_negative_marker_loss_at_two_sites",
+        "title": "How Escherichia coli lost both deposits of primary stain",
+        "description": "During decolorization, Escherichia coli lost the marker from its surface and from within the cell boundary. In some cells the researchers saw the complex leave through openings in the envelope. Bacillus subtilis also lost the surface deposit, yet its wall held back the inner one.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "The graph explains loss of primary stain in the comparison by Beveridge and Davies. They used a platinum salt in place of iodine. They saw leakage only occasionally. The abstract gives no estimate of the fraction lost this way. Detachment of the outer membrane accompanied dye loss. Its role in forming the openings remains unknown. The graph leaves the final counterstain color and the location of free dye open.",
+        "physical_driver": "gram_marker_envelope_openings",
+        "nodes": [
+          {
+            "node_id": "gram_marker_envelope_openings",
+            "label": "openings in the cell wall and plasma membrane",
+            "node_type": "STATE",
+            "description": "Small gaps in the peptidoglycan wall and plasma membrane provide a passage for the marker to leave the cell.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The observation concerns a gap in two layers of the envelope. A term for either layer alone would omit the opening."
+          },
+          {
+            "node_id": "gram_marker_leakage",
+            "label": "leakage of the crystal violet\u2013platinum complex",
+            "node_type": "STATE",
+            "description": "The marker escapes through the openings along with some cell debris.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This describes the movement of a specific dye complex through a damaged envelope. It does not imply transport through a protein channel."
+          },
+          {
+            "node_id": "gram_marker_surface_clearance",
+            "label": "loss of the surface deposit of crystal violet\u2013platinum",
+            "node_type": "STATE",
+            "description": "After decolorization the exposed deposit is absent. The surface cleared in both species in the microscopy comparison.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The state specifies the loss of one deposit from the cell surface. A chemical term for crystal violet would omit its partner and the location of the change."
+          },
+          {
+            "node_id": "gram_negative_marker_reaction",
+            "label": "gram negative",
+            "node_type": "TRAIT",
+            "grounding": "METPO:1000699",
+            "description": "The component of the negative reaction measured here is loss of primary stain from both sites in the modified Gram stain."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "gram_marker_envelope_openings",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "gram_marker_leakage",
+            "description": "Gaps across the wall and plasma membrane provided a route for the marker and some cell debris to escape together.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "Occasionally, small holes within the murein and plasma membrane could be distinguished through which leaked CV-TPt and some cellular debris.",
+                "notes": "Beveridge and Davies observed passage through the wall and plasma membrane. They describe shedding of the outer membrane separately. The authors saw this route occasionally and gave no count."
+              }
+            ]
+          },
+          {
+            "subject": "gram_marker_leakage",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "gram_negative_marker_reaction",
+            "description": "Escape of the complex depleted the cell-associated marker in the affected cells. Loss of this deposit distinguishes the negative reaction from the persistence of an inner deposit in Bacillus subtilis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "the ethanol decolorization step removed both surface-bound and cellular CV-TPt",
+                "notes": "The authors found loss at both sites in Escherichia coli. Leakage accounts for some of the material lost from inside the cell boundary. The abstract does not establish how the rest left."
+              },
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "the internal complex was retained by the cell wall and remained within the cell",
+                "notes": "The wall held the marker inside Bacillus subtilis despite clearing of the surface. This comparison identifies which deposit distinguished the two reactions."
+              }
+            ]
+          },
+          {
+            "subject": "gram_marker_surface_clearance",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "gram_negative_marker_reaction",
+            "description": "Clearing the exposed deposit removed one source of primary color. This change alone cannot distinguish the two reactions.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "removed both surface-bound and cellular CV-TPt",
+                "notes": "The surface deposit disappeared in Escherichia coli along with the cell-associated marker. The two locations refer to deposits of the same labeled complex."
+              },
+              {
+                "reference": "DOI:10.1128/jb.156.2.846-858.1983",
+                "snippet": "dissolved the precipitate from the cell surface",
+                "notes": "The positive comparator also lost surface material. No inference about the order of the two losses in Escherichia coli follows from this comparison."
+              }
+            ]
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -209768,6 +209863,13 @@
         "curator": "codex",
         "action": "SEPARATE_COUNTERSTAIN_COLOR_FROM_MEMBRANE_ARCHITECTURE",
         "changes": "Define a negative reaction by the loss of violet color and the appearance of the counterstain. Keep the structural comparison as an example. Use the primary microscopy comparison to identify the marker lost by Escherichia coli, link the visible color to the counterstain and preserve evidence that some negatively staining rods have a different wall type.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T07:18:53Z",
+        "curator": "codex",
+        "action": "TRACE_LOSS_OF_BOTH_GRAM_STAIN_DEPOSITS",
+        "changes": "Trace leakage through openings in the cell envelope and distinguish it from loss of the surface deposit, which also occurred in Bacillus subtilis. Preserve the color classification and leave the frequency and cause of the openings unresolved.",
         "llm_assisted": true
       }
     ]

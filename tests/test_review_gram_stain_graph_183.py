@@ -110,6 +110,34 @@ def test_wall_retention_and_marker_escape_have_distinct_physical_drivers():
     assert any("retained by the cell wall" in item["snippet"] for item in barrier["evidence"])
 
 
+def test_gram_negative_marker_loss_distinguishes_the_two_deposits():
+    negative = _current("morphology/gram_negative")
+    classification = _graph(negative, "NONMECHANISTIC")
+    mechanism = _graph(negative, "PHYSICAL_MECHANISM")
+    parent = _graph(_current(), "PHYSICAL_MECHANISM")
+    assert "physical_driver" not in classification
+    assert mechanism["physical_driver"] == parent["physical_driver"]
+    assert mechanism["physical_driver"] == "gram_marker_envelope_openings"
+    (trait,) = (n for n in mechanism["nodes"] if n["node_type"] == "TRAIT")
+    assert trait["grounding"] == negative["identifier"] == "METPO:1000699"
+
+    leakage = "gram_marker_leakage"
+    surface = "gram_marker_surface_clearance"
+    edges = {(e["subject"], e["object"]): e for e in mechanism["edges"]}
+    assert {pair: e["predicate_id"] for pair, e in edges.items()} == {
+        (mechanism["physical_driver"], leakage): "biolink:causes",
+        (leakage, trait["node_id"]): "biolink:causes",
+        (surface, trait["node_id"]): "RO:0002326",
+    }
+    (example,) = (e for e in negative["canonical_examples"] if e["taxon_id"] == "NCBITaxon:562")
+    for edge in mechanism["edges"]:
+        assert any(item["reference"] == example["reference"] for item in edge["evidence"])
+    passage = edges[mechanism["physical_driver"], leakage]
+    assert any("through which leaked" in item["snippet"] for item in passage["evidence"])
+    clearing = edges[surface, trait["node_id"]]
+    assert any("surface-bound and cellular" in item["snippet"] for item in clearing["evidence"])
+
+
 def _transform_from_before() -> dict:
     doc = _before()
 
