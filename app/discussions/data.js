@@ -18356,9 +18356,9 @@ window.searchData = [
   "source_id": "traitmech:000630",
   "source_file": "karyoklepty.yaml",
   "attaches_to": [],
-  "rationale": "The 2017 microscopy study shows central and peripheral prey nuclei in fixed cells. It leaves open whether a daughter inherits the same central nucleus or replaces it with another prey nucleus. The 2007 abstract supports transcription by retained nuclei. The 2015 and 2021 studies assess contributions to the host transcriptome. Neither the number of distinct prey genes expressed nor their share of total RNA measures how many cells retained a nucleus. The mechanism of selective retention and the extent of host control remain open. In Mesodinium chamaeleon, the authors observed prey nuclei and detected prey RNA in separate experiments. The two observations support retention and use at the culture level. They leave open how the ciliate spares nuclei during digestion. Two daughters can each have a centered prey nucleus if the original nucleus divides or if one daughter acquires a replacement from the extra nuclei already present. The studies differ on whether prey nuclei divide. Counts alone cannot distinguish these routes. The fraction of cells with a centered prey nucleus began to fall before mean carbon uptake declined in M. rubrum. In M. chamaeleon, transcript fractions covaried with electron transport. Neither study isolates the contribution of a retained nucleus to photosynthesis in the same cell. Could two peripheral nuclei fuse to form a larger central nucleus? The reported diameters imply that a presumed new central nucleus has about twice the volume of a peripheral nucleus if both have similar shapes. Growth of one nucleus could give the same ratio. In the Danish isolate the total number of prey nuclei per milliliter stayed roughly constant as peripheral nuclei disappeared. Fusion alone would lower that total. The authors favor movement and enlargement of a single nucleus, but the fixed samples cannot trace its path.",
+  "rationale": "How does Mesodinium keep a prey nucleus and use its products? In M. rubrum, stored peripheral nuclei could replace a central nucleus after host division. The central nucleus could also divide. The 2017 study used fixed cells, so it could not track a nucleus into either daughter. A nucleus classified as newly centered had an estimated volume about twice that of a peripheral nucleus, assuming similar shapes. Fusion and growth could each explain that difference. In the Danish isolate the total number of prey nuclei per milliliter stayed roughly steady as peripheral nuclei disappeared. Fusion alone would lower the total. The authors favor movement and enlargement of one nucleus.\n\nPrey RNA supports nuclear activity in the population. Neither the number of expressed genes nor their share of total RNA measures how many cells retained a nucleus. Two M. rubrum studies report different patterns of prey RNA for protein processing. Their RNA measurements leave open which cell supplies the proteins and how they reach their destinations.\n\nIn M. rubrum, the fraction of cells with a central prey nucleus fell before mean carbon uptake declined. In M. chamaeleon, the authors observed retained nuclei and detected prey RNA in separate experiments. Transcript fractions varied with electron transport. Neither comparison isolates the contribution of a nucleus to photosynthesis in the same cell or explains how the ciliate spares nuclei during digestion.",
   "num_experiments": 0,
-  "num_evidence": 12,
+  "num_evidence": 16,
   "evidence_refs": [
    "DOI:10.1186/s12864-015-2052-9",
    "DOI:10.1093/ismejo/wrag204",
@@ -18371,7 +18371,11 @@ window.searchData = [
    "DOI:10.1093/ismejo/wrag204",
    "DOI:10.3389/fmicb.2017.00423",
    "DOI:10.3389/fmicb.2017.00423",
-   "DOI:10.3389/fmicb.2017.00423"
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.1186/s12864-015-2052-9",
+   "DOI:10.1186/s12864-015-2052-9",
+   "DOI:10.1038/s41396-020-00830-9",
+   "DOI:10.1038/s41396-020-00830-9"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/karyoklepty.html#karyoklepty-control-and-inheritance-mechanism"
