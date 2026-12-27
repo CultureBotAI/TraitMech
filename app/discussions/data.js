@@ -18365,9 +18365,9 @@ window.searchData = [
   "source_id": "traitmech:000630",
   "source_file": "karyoklepty.yaml",
   "attaches_to": [],
-  "rationale": "How does Mesodinium keep a prey nucleus and use its products? In M. rubrum, stored peripheral nuclei could replace a central nucleus after host division. The central nucleus could also divide. The 2017 study used fixed cells, so it could not track a nucleus into either daughter. A nucleus classified as newly centered had an estimated volume about twice that of a peripheral nucleus, assuming similar shapes. Fusion and growth could each explain that difference. In the Danish isolate the total number of prey nuclei per milliliter stayed roughly steady as peripheral nuclei disappeared. Fusion alone would lower the total. The authors favor movement and enlargement of one nucleus.\n\nPrey RNA supports nuclear activity in the population. Neither the number of expressed genes nor their share of total RNA measures how many cells retained a nucleus. Two M. rubrum studies report different patterns of prey RNA for protein processing. Their RNA measurements leave open which cell supplies the proteins and how they reach their destinations.\n\nIn M. rubrum, the fraction of cells with a central prey nucleus fell before mean carbon uptake declined. In M. chamaeleon, the authors observed retained nuclei and detected prey RNA in separate experiments. Transcript fractions varied with electron transport. Neither comparison isolates the contribution of a nucleus to photosynthesis in the same cell or explains how the ciliate spares nuclei during digestion.",
+  "rationale": "How does Mesodinium keep a prey nucleus and use its products? In M. rubrum, stored peripheral nuclei could replace a central nucleus after host division. The central nucleus could also divide. The 2017 study used fixed cells, so it could not track a nucleus into either daughter. A nucleus classified as newly centered had an estimated volume about twice that of a peripheral nucleus, assuming similar shapes. Fusion and growth could each explain that difference. In the Danish isolate the total number of prey nuclei per milliliter stayed roughly steady as peripheral nuclei disappeared. Fusion alone would lower the total. The authors favor movement and enlargement of one nucleus.\n\nPrey RNA supports nuclear activity in the population. Neither the number of expressed genes nor their share of total RNA measures how many cells retained a nucleus. Two M. rubrum studies report different patterns of prey RNA for protein processing. Their RNA measurements leave open which cell supplies the proteins and how they reach their destinations.\n\nIn M. rubrum, the fraction of cells with a central prey nucleus fell before mean carbon uptake declined. In M. chamaeleon, microscopy and RNA measurements came from separate experiments. The share of prey RNA assigned to lipid metabolism rose with estimated electron transport per cell. That estimate depends on how much chlorophyll a cell contains. A cell with more pigment can have a higher rate even if the rate per unit of chlorophyll stays the same. Neither study isolates the contribution of a retained nucleus to photosynthesis in the same cell or explains how the ciliate spares nuclei during digestion.",
   "num_experiments": 0,
-  "num_evidence": 16,
+  "num_evidence": 18,
   "evidence_refs": [
    "DOI:10.1186/s12864-015-2052-9",
    "DOI:10.1093/ismejo/wrag204",
@@ -18384,7 +18384,9 @@ window.searchData = [
    "DOI:10.1186/s12864-015-2052-9",
    "DOI:10.1186/s12864-015-2052-9",
    "DOI:10.1038/s41396-020-00830-9",
-   "DOI:10.1038/s41396-020-00830-9"
+   "DOI:10.1038/s41396-020-00830-9",
+   "DOI:10.1093/ismejo/wrag204",
+   "DOI:10.1093/ismejo/wrag204"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/karyoklepty.html#karyoklepty-control-and-inheritance-mechanism"
