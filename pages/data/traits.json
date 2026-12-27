@@ -218710,6 +218710,143 @@
             ]
           }
         ]
+      },
+      {
+        "graph_id": "nonmotile_algal_dynein_arms",
+        "title": "Why losing two sets of dynein arms stops swimming",
+        "description": "Chlamydomonas reinhardtii can still swim slowly when it lacks either the I1 inner arm or the outer arms of its flagella. Cells missing both have short, paralyzed flagella and sink. Swimming can return even when only part of I1 assembles and the outer arms remain absent.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "This comparison concerns swimming in liquid in the cells studied by Myster et al. The double defect affects both flagellar length and movement. The study does not isolate their individual contributions. The separate IFT88 graph concerns failure to extend the flagellar shaft. Neither observation implies that the species normally lacks motility.",
+        "nodes": [
+          {
+            "node_id": "nonmotile_algal_i1_alpha",
+            "label": "dynein I1 alpha heavy chain",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "One of two heavy chains in the I1 inner arm of a beating flagellum.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The inner arm contains several subunits. A shared dynein motor domain cannot identify its alpha heavy chain. The protein example identifies this subunit in the alga.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q9SMH3",
+                "protein_label": "Dynein-1-alpha heavy chain, flagellar inner arm I1 complex",
+                "gene_symbol": "DHC1",
+                "taxon_id": "NCBITaxon:3055",
+                "taxon_label": "Chlamydomonas reinhardtii",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 129,
+                "sequence_version": 1,
+                "role": "The alpha heavy chain helps assemble the I1 inner dynein arm. Q9SMH3 identifies the intact protein. The swimming cells E2 and G4 contained shorter forms of the chain.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1091/mbc.8.4.607",
+                    "snippet": "the Dhc1 gene encodes the 1 alpha Dhc subunit",
+                    "notes": "Myster et al. (1997), abstract. The authors identified the subunit by immunoblotting. The reviewed entry lists PF9 and IDA1 as synonyms for DHC1 and cites AJ243806, the accession in the Figure 2 caption of Myster et al. (1999)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "nonmotile_inner_arm_assembly",
+            "label": "inner dynein arm assembly",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0036159",
+            "description": "Assembly of an inner arm on the microtubules inside a flagellum. The comparison here concerns the I1 arm and includes partial assembly."
+          },
+          {
+            "node_id": "nonmotile_combined_arm_loss",
+            "label": "loss of both I1 and the outer dynein arms",
+            "node_type": "STATE",
+            "description": "The flagella lack the I1 inner arm as well as the outer arms. Other inner arms fall outside this comparison."
+          },
+          {
+            "node_id": "nonmotile_paralyzed_flagella",
+            "label": "short, paralyzed flagella",
+            "node_type": "STATE",
+            "description": "The flagella are short and fail to beat. They cannot propel the cell through the liquid."
+          },
+          {
+            "node_id": "nonmotile_dynein_trait",
+            "label": "non motile",
+            "node_type": "TRAIT",
+            "grounding": "METPO:1000703",
+            "description": "The affected cell cannot swim under its own power. It can still sink."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "nonmotile_algal_i1_alpha",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "nonmotile_inner_arm_assembly",
+            "description": "The alpha heavy chain helps other subunits assemble into the I1 arm. Part of the complex can assemble even when this chain lacks its motor domain.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1091/mbc.8.4.607",
+                "snippet": "the pf9-3 mutant fails to assemble the I1 inner arm complex",
+                "notes": "Myster et al. (1997), abstract. The authors linked loss of the alpha heavy chain to failure of I1 assembly. These cells could still swim slowly."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.146.4.801",
+                "snippet": "still assembled with the 1\u03b2 Dhc and other I1 subunits into partially functional complexes",
+                "notes": "Myster et al. (1999), abstract. The shortened alpha chain retained an assembly role. Figure 8 shows partial I1 structures in G4+OA and E2+OA, which also have outer arms."
+              }
+            ]
+          },
+          {
+            "subject": "nonmotile_inner_arm_assembly",
+            "predicate": "prevents",
+            "predicate_id": "RO:0002212",
+            "object": "nonmotile_combined_arm_loss",
+            "description": "When outer arms are absent, assembly of even a partial I1 complex prevents the complete loss of both sets of arms.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1083/jcb.146.4.801",
+                "snippet": "pf28 cells, which lack outer arms but have the full complement of inner dynein arms",
+                "notes": "Myster et al. (1999), Results. The pf28 cells retained inner arms and could swim."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.146.4.801",
+                "snippet": "the IC140 antibody recognized a single polypeptide of \u223c140 kD in pf28 and each rescued transformant",
+                "notes": "Myster et al. (1999), Results on Figure 6C. The authors detected this I1 component in cells that recovered swimming. Table I identifies E2 and G4 as having partial I1 and no outer arms."
+              }
+            ]
+          },
+          {
+            "subject": "nonmotile_combined_arm_loss",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "nonmotile_paralyzed_flagella",
+            "description": "Flagella were short and paralyzed in cells missing both sets of arms. Cells missing either set alone still swam, as did cells that recovered part of I1.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1083/jcb.146.4.801",
+                "snippet": "double mutants assemble short, paralyzed flagella and sink in liquid medium",
+                "notes": "Myster et al. (1999), Results and Table I. The authors compare the combined defect with slow, smooth swimming when I1 alone is absent and slow, jerky swimming when the outer arms alone are absent."
+              },
+              {
+                "reference": "DOI:10.1083/jcb.146.4.801",
+                "snippet": "the rescued motility was due to the presence of the Dhc1 transgene",
+                "notes": "Myster et al. (1999), Results on inheritance of swimming in the E2 and G4 families. Immotile progeny reappeared. The authors concluded that a reversal of the original defect could not explain recovery."
+              }
+            ]
+          },
+          {
+            "subject": "nonmotile_paralyzed_flagella",
+            "predicate": "manifests as",
+            "predicate_id": "METPO:2007400",
+            "object": "nonmotile_dynein_trait",
+            "description": "The affected cells could no longer swim. The comparison rests on observations of movement as well as the appearance of the flagella.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1083/jcb.146.4.801",
+                "snippet": "The third class was immotile with short, stumpy flagella",
+                "notes": "Myster et al. (1999), Results on the three groups of progeny. Table II gives speeds for swimmers. It gives no numerical speed for the paralyzed cells. E2 and G4 both swam despite negative phototaxis scores."
+              }
+            ]
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -218788,6 +218925,13 @@
         "curator": "codex",
         "action": "CURATE_NONMOTILITY",
         "changes": "Replace the reversed links to loss of propulsion and the unsupported jump from slower movement to nonmotility. Show how flagellar stubs explain the lack of swimming in affected Chlamydomonas cells. Separate that mechanism from passive movement with colony growth. Replace a one-word excerpt with primary observations, add two soil isolates and retain both earlier examples.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T15:06:52Z",
+        "curator": "codex",
+        "action": "REVIEW_ALGAL_DYNEIN",
+        "changes": "Distinguish short, paralyzed flagella from the slow swimming seen with either defect alone. Record the contribution of the I1 alpha heavy chain to assembly and the return of swimming with partial I1. Keep the absence of a phototactic response separate from the absence of movement.",
         "llm_assisted": true
       }
     ]
