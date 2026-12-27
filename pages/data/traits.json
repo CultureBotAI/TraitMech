@@ -197813,9 +197813,15 @@
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:596154",
-        "taxon_label": "Alicycliphilus denitrificans (strain DSM 14773 / CIP 107495 / K601)",
+        "taxon_label": "Alicycliphilus denitrificans K601",
         "reference": "DOI:10.1099/ijs.0.02276-0",
         "note": "The species description reports a width of 0.6 \u00b5m for type strain K601. The range of 1 to 2 \u00b5m refers to length."
+      },
+      {
+        "taxon_id": "NCBITaxon:565050",
+        "taxon_label": "Caulobacter vibrioides NA1000",
+        "reference": "DOI:10.1111/mmi.12811",
+        "note": "Harris and colleagues report a typical width of about 0.6 \u00b5m for wild-type CB15N in minimal medium (M2G). This value in the Results for Figure 7 describes the cells. The maximum of the fluorescence curve occurs at a different width."
       }
     ],
     "causal_graphs": [
@@ -197874,6 +197880,186 @@
                 "reference": "DOI:10.1099/ijs.0.02276-0",
                 "snippet": "Cells were short rods, 0.6 microm wide",
                 "notes": "The reported width is inside the interval. Both endpoints also occur in neighboring classes. A range starting at 0.5 \u00b5m needs separate consideration."
+              }
+            ],
+            "predicate_id": "METPO:2007700"
+          }
+        ]
+      },
+      {
+        "graph_id": "caulobacter_narrow_width_in_minimal_medium",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The medium comparison establishes a difference in typical width between groups. MreB contributes to growth at a uniform width. How the cells adopt a different diameter remains open. The study gives no evidence of the same mechanism in Alicycliphilus denitrificans K601.",
+        "title": "How a Caulobacter rod maintains a narrower profile in minimal medium",
+        "description": "Wild-type cells measured about 0.6 \u00b5m across in minimal medium and about 0.7 \u00b5m in rich medium. Cells with altered MreB also grew thin in minimal medium, but their widths varied more.",
+        "nodes": [
+          {
+            "node_id": "cell_width_small_trait",
+            "label": "cell width small",
+            "node_type": "TRAIT",
+            "description": "A cell-width phenotype in which the shorter cell dimension lies approximately between 0.5 and 0.65 micrometers.",
+            "grounding": "METPO:1000888"
+          },
+          {
+            "node_id": "mreb",
+            "label": "MreB cytoskeletal protein",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "MreB contributes to the uniformity of cell width during elongation.",
+            "gene_symbols": [
+              "mreB"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:A0A0H3C7V4",
+                "protein_label": "Cell shape-determining protein MreB",
+                "gene_symbol": "mreB",
+                "taxon_id": "NCBITaxon:565050",
+                "taxon_label": "Caulobacter vibrioides (strain NA1000 / CB15N)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000001364",
+                "retrieved_on": "2026-12-10",
+                "entry_version": 44,
+                "sequence_version": 1,
+                "role": "MreB helps maintain uniform elongation at more than one diameter. The comparison leaves the origin of the change in diameter open.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/mmi.12811",
+                    "snippet": "wild-type C. crescentus (CB15N)",
+                    "notes": "The article uses Caulobacter crescentus. UniProtKB assigns native MreB at CCNA_01612 to Caulobacter vibrioides NA1000 / CB15N. The localization series follows fluorescent fusions."
+                  }
+                ]
+              }
+            ],
+            "grounding": "InterPro:IPR004753"
+          },
+          {
+            "node_id": "cb15n_width_specific_localization",
+            "label": "MreB distribution across regions of different widths",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The authors grouped segments of each rod by width and compared the mean fluorescence of tagged MreB in those groups.",
+            "grounding": "GO:0008104"
+          },
+          {
+            "node_id": "width_uniform_elongation",
+            "label": "uniform elongation of the rod",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The cylindrical portion lengthens while retaining a similar width along its axis.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Cell growth includes increases in several dimensions. This comparison specifically concerns elongation at uniform width."
+          },
+          {
+            "node_id": "cb15n_medium_comparison",
+            "label": "growth of CB15N in minimal medium",
+            "node_type": "STATE",
+            "description": "The study compares cells growing in M2G with cells growing in the rich medium PYE.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "This state specifies a strain growing in one medium in a comparison with another. A medium identifier would identify only the material."
+          },
+          {
+            "node_id": "cb15n_narrow_profile",
+            "label": "typical width near 0.6 \u00b5m in minimal medium",
+            "node_type": "QUALITY",
+            "description": "Wild-type CB15N cells have a narrower body in minimal medium than in rich medium.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "A generic width term omits the measured dimension and the condition under which it was observed."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "mreb",
+            "predicate": "participates in",
+            "object": "cb15n_width_specific_localization",
+            "description": "The local distribution of MreB varies along the cell.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "width-specific mean Venus-MreB intensity",
+                "notes": "Figure 7D groups segments by their width. The points represent mean fluorescence in each group."
+              }
+            ],
+            "predicate_id": "biolink:participates_in"
+          },
+          {
+            "subject": "cb15n_width_specific_localization",
+            "predicate": "associated with",
+            "object": "cb15n_narrow_profile",
+            "description": "The maximum of the fluorescence curve moves toward narrower regions in the cells grown in minimal medium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "shifting from about 0.8 \u03bcm in rich media to 0.7 \u03bcm in minimal media",
+                "notes": "The wild-type signal peaks near 0.7 \u00b5m in minimal medium. This value describes where the mean signal is strongest. The reported characteristic cell width is about 0.6 \u00b5m."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "PYE data is the same as Fig. 3.",
+                "notes": "The rich-medium measurements also appear in Figure 3. Background fluorescence differs between media, which limits comparisons of signal magnitude."
+              }
+            ],
+            "predicate_id": "biolink:associated_with"
+          },
+          {
+            "subject": "mreb",
+            "predicate": "contributes to",
+            "object": "width_uniform_elongation",
+            "description": "MreB helps the rod keep a similar diameter along its length.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "promotes rod-like growth at a uniform width",
+                "notes": "The authors distinguish maintenance of a uniform width from selection of a particular diameter."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "extending both above and below the characteristic width of wild-type cells",
+                "notes": "The comparison within minimal medium is informative. The MreB variant had a broader distribution of local widths even when the large bulges seen in rich medium disappeared."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "width_uniform_elongation",
+            "predicate": "contributes to",
+            "object": "cb15n_narrow_profile",
+            "description": "Uniform elongation helps the cells retain their narrower profile.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "wild-type cells are able to adopt different uniform widths in different growth conditions",
+                "notes": "Wild-type rods can grow uniformly at different widths. The study leaves open how growth conditions lead to a change in diameter."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "cb15n_medium_comparison",
+            "predicate": "contributes to",
+            "object": "cb15n_narrow_profile",
+            "description": "Cells grown in minimal medium were about 0.1 \u00b5m narrower than those grown in rich medium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "PYE (rich media) or M2G (minimal media)",
+                "notes": "These are the two growth conditions compared in Figure 7. The comparison does not isolate any one nutrient."
+              },
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "decreasing their width from about 0.7 to 0.6 \u03bcm",
+                "notes": "The Results give approximate widths for wild-type cells in the two groups. They do not follow the transition in an individual cell."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "cb15n_narrow_profile",
+            "predicate": "confers",
+            "object": "cell_width_small_trait",
+            "description": "The typical width of 0.6 \u00b5m falls inside the interval from 0.5 to 0.65 \u00b5m.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/mmi.12811",
+                "snippet": "wild-type cells increased their surface area to volume ratio in minimal media",
+                "notes": "The same Results sentence relates the narrower width to a larger ratio of surface area to volume. The width determines the classification. A ratio alone cannot supply a diameter."
               }
             ],
             "predicate_id": "METPO:2007700"
@@ -197978,6 +198164,13 @@
         "curator": "codex",
         "action": "RESOLVE_THE_BOUNDARY_OF_SMALL_CELL_WIDTH",
         "changes": "Place the earlier measurement at the shared endpoint on the parent. Cite a direct measurement of K601 inside the interval. Remove a general claim about the molecular origin of small widths.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T10:43:22Z",
+        "curator": "codex",
+        "action": "COMPARE_CAULOBACTER_WIDTH_ACROSS_MEDIA",
+        "changes": "Compare the typical widths in two media and distinguish them from the widths at peak MreB fluorescence. Record the wild-type measurement near 0.6 \u00b5m in minimal medium. Retain the separate K601 measurement and use both strain labels from NCBI Taxonomy.",
         "llm_assisted": true
       }
     ]
