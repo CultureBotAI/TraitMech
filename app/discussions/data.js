@@ -15409,10 +15409,12 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs#autophagy_atg15_body_membrane_disassembly"
   ],
-  "rationale": "Pep4/Prb1 dependence does not by itself identify individual direct cleavage sites or order. The CPY-targeted luminal domain separates delivery from activation, while immunopurified eluates contain multiple processed species. Original source-data PDFs, videos, primer Table S3 and raw construct sequences remain uninspected. The paper prints AUT5/CVT1; native ATG15 aliases are AUT5/CVT17. Registry membrane coordinates 15-35 differ from the paper 13-35; no silent correction is made. Figure S5 caption and panel/Methods preparation names differ. S288c reference P25641 is not X2180-1B stock identity. IPR033819 is a saccharopepsin domain and is not used as a whole-Pep4 grounding; broad Prb1 families are likewise not exact identities. The separately inspected 2023 Chaetomium and 2026 follow-up scientific abstracts provide bounded context. Their complete Methods, figures and precise mutation/processing claims require primary-source inspection before expanding the graph. No exhaustive literature/notice clearance or independent scientific sign-off is claimed.",
+  "rationale": "Pep4/Prb1 dependence does not by itself identify individual direct cleavage sites or order. The CPY-targeted luminal domain separates delivery from activation, while immunopurified eluates contain multiple processed species. Original source-data PDFs, videos, primer Table S3 and raw construct sequences remain uninspected. The paper prints AUT5/CVT1; native ATG15 aliases are AUT5/CVT17. Registry membrane coordinates 15-35 differ from the paper 13-35; no silent correction is made. Figure S5 caption and panel/Methods preparation names differ. S288c reference P25641 is not X2180-1B stock identity. IPR033819 is a saccharopepsin domain and is not used as a whole-Pep4 grounding; broad Prb1 families are likewise not exact identities. The separately inspected 2023 Chaetomium and 2026 follow-up scientific abstracts provide bounded context. Their complete Methods, figures and precise mutation/processing claims require primary-source inspection before expanding the graph. No exhaustive literature/notice clearance or independent scientific sign-off is claimed.\n\nFigure 2B and Figure S2D label the comparison strain WT. The captions and Table S1 identify SMY476, which lacks chromosomal ATG15 and carries tagged Atg15 on a plasmid. Both strains in that comparison also lack APE1. Figure 1F uses a separate set of strains. It establishes a requirement for each protease in the activity assay. Neither comparison identifies the protease that makes an activating cut.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1083/jcb.202306120"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/autophagy.html#autophagy-atg15-activation-and-assay-boundaries"
  },
