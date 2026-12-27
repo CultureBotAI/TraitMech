@@ -18625,7 +18625,7 @@ window.searchData = [
  },
  {
   "discussion_id": "leucyl-glycine-arylamidase-activity-xref-gap",
-  "prompt": "Resolve an exact external ontology class for leucyl glycine arylamidase activity before adding a TraitRecord xref.",
+  "prompt": "Which term describes the cellular phenotype, and which terms describe only the test or a possible enzyme activity?",
   "kind": "CURATION_TODO",
   "status": "OPEN",
   "is_gap": "Other discussion",
@@ -18633,18 +18633,20 @@ window.searchData = [
   "source_id": "traitmech:000178",
   "source_file": "leucyl_glycine_arylamidase_activity.yaml",
   "attaches_to": [],
-  "rationale": "An exact organism-level ontology match remains unresolved. Broad peptide hydrolysis does not establish activity on this dipeptidyl arylamide; hydrolysis of free leucyl-glycine is a distinct reaction.",
+  "rationale": "MicrO defines the assay (MICRO:0000808) and its molecular function (MICRO:0000330) for a particular naphthylamide. The phenotype concerns cells that produce enzymes active on leucyl-glycine arylamides. Neither MicrO term is equivalent to that phenotype.\n\nMicrO places the function under aminopeptidase activity (GO:0004177). GO distinguishes removal of one N-terminal residue from release of an N-terminal dipeptide (GO:0008239). Both definitions concern polypeptides. Hydrolysis of a free dipeptide (GO:0016805) is a third activity. The name of the assay cannot tell us which bonds the yeast preparation cleaved.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 3,
   "evidence_refs": [
-   "https://www.ebi.ac.uk/chebi/CHEBI:90741"
+   "https://www.ebi.ac.uk/chebi/CHEBI:90741",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/leucyl_glycine_arylamidase_activity.html#leucyl-glycine-arylamidase-activity-xref-gap"
  },
  {
   "discussion_id": "leucyl-glycine-arylamidase-activity-causal-graph-source-gap",
-  "prompt": "Resolve the exact microbial protein and supported cleavage route for leucyl-glycine arylamide hydrolysis before adding a causal graph.",
+  "prompt": "What evidence distinguishes release of intact Leu-Gly from removal of leucine first, and which protein acts on this reporter?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -18654,9 +18656,9 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "Direct reporter turnover is available beyond diagnostic lists: Watanabe et al. report activity in a partially purified IFO1466 yeast preparation, and Suido et al. describe a whole-cell Leu-Gly naphthylamide assay. The yeast preparation lacks sequence identity; Q08225 is a modern S288c reference without a verified bridge to that experiment, while the inspected sequence-defined BY4741 study tests Arg-Arg reporter. Arg-Arg coproduct analysis cannot establish intact Leu-Gly release or exclude every sequential-cleavage route. Exact commercial-kit chemistry and the catalytic proteins in the diagnostic isolates remain unresolved. This is a bounded evidence gap, not proof that no mechanism can be established.\n\nThe two single-residue tests cannot predict the Leu-Gly result. In Table 1 of Na et al., all five strains tested negative with both single residues, yet three gave a positive Leu-Gly result and two gave a negative result. A positive reading in either single-residue test is therefore unnecessary for a positive Leu-Gly reading on this panel. The separate tests do not measure intermediates in the Leu-Gly reaction. A negative reading may also reflect the sensitivity of the assay. The results leave both intact dipeptide release and sequential cleavage open.",
+  "rationale": "For L-leucylglycine 2-naphthylamide (CHEBI:90741), cleavage next to the dye precursor would release Leu-Gly (CHEBI:74534) and 2-naphthylamine (CHEBI:27878). Cleavage between the amino acids would instead leave glycine 2-naphthylamide (CHEBI:90347). A second cut could then release the same amine. If free Leu-Gly also undergoes hydrolysis, both routes can end with the same three products. The identity of the first products matters.\n\nWatanabe and colleagues distinguished two routes for the Arg-Arg reporter in a yeast extract. For Leu-Gly they give a relative activity in a partially purified preparation from Saccharomyces cerevisiae IFO 1466. They did not identify its first products. The S288c entry Q08225 and the BY4741 study of Arg-Arg do not assign the Leu-Gly result to a specific protein. Suido and colleagues measured the reporter in whole cells. The precise kit reagents and the proteins responsible in the diagnostic isolates remain open.\n\nThe two single-residue tests cannot predict the Leu-Gly result. In Table 1 of Na et al., all five strains tested negative with both single residues, yet three gave a positive Leu-Gly result and two gave a negative result. A positive reading in either single-residue test is therefore unnecessary for a positive Leu-Gly reading on this panel. The separate tests do not measure intermediates in the Leu-Gly reaction. A negative reading may also reflect the sensitivity of the assay. The results leave both intact dipeptide release and sequential cleavage open.",
   "num_experiments": 0,
-  "num_evidence": 7,
+  "num_evidence": 9,
   "evidence_refs": [
    "DOI:10.1248/cpb.38.246",
    "DOI:10.1177/00220345860650111101",
@@ -18664,7 +18666,9 @@ window.searchData = [
    "DOI:10.5562/cca2107",
    "DOI:10.1371/journal.pone.0251791",
    "DOI:10.1371/journal.pone.0251791",
-   "DOI:10.1099/ijsem.0.006017"
+   "DOI:10.1099/ijsem.0.006017",
+   "DOI:10.1248/cpb.38.246",
+   "DOI:10.1248/cpb.38.246"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/leucyl_glycine_arylamidase_activity.html#leucyl-glycine-arylamidase-activity-causal-graph-source-gap"
