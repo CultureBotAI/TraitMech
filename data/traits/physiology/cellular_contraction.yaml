@@ -105,7 +105,17 @@ discussions:
     tubulin in fixed cells. They cannot establish whether microtubules broke before
     the projections began to shorten. The earlier study by Khan et al. reports a requirement
     for extracellular calcium under its own test conditions. Only its abstract was
-    available for this comparison.'
+    available for this comparison.
+
+
+    In Stentor, partial shortening counts as contraction under this definition. Figure
+    6F groups partial responses with absent responses when counting full contractions.
+    A decline in the fraction of full responses could reflect more partial responses,
+    more failures to shorten or both. The ratios of final to initial length describe
+    only cells that shortened. They cannot supply the missing counts for the whole
+    population. Panel E gives three trials per sample, while H gives four biological
+    replicates for each control and six for each Sfi1 comparison. The captions do
+    not establish which cells the two panels share.'
   posed_by: codex
   posed_date: '2026-10-14'
   attaches_to:
@@ -120,6 +130,12 @@ discussions:
       applies to their induced response. The species name alone cannot establish that
       the later flow study used the same stock or identify the step at which calcium
       acts.
+  - reference: DOI:10.1016/j.cub.2026.06.062
+    supports: PARTIAL
+    snippet: Only cells that fully contracted
+    explanation: Yan et al., Figure 6F caption and Results. The full-response count
+      excludes cells that shortened partway. The length measurements include them.
+      Neither summary establishes the proportion of cells that shortened to any degree.
 curation_history:
 - timestamp: '2026-10-14T22:35:09Z'
   curator: codex
@@ -185,23 +201,34 @@ curation_history:
     Distinguish the live response from shortening during preservation. Keep the source
     of the inward force open.
   llm_assisted: true
+- timestamp: '2026-12-27T20:29:39Z'
+  curator: codex
+  action: DISTINGUISH_EVIDENCE_FOR_CELLULAR_CONTRACTION
+  changes: Separate elapsed time after a tap from the probability of full electrical
+    contraction. Explain why the reported full-response fractions and the length ratios
+    among responders cannot establish the fraction with any active shortening. Preserve
+    the two projection graphs and the reference protein examples.
+  llm_assisted: true
 causal_graphs:
 - graph_id: cellcon_stentor_protein_contributions
-  title: Representative Sfi1 and centrin3 contributions to cellular contraction
-  description: In Stentor coeruleus, reducing Sfi1 or centrin 3 expression impairs
-    the normal shortening of the cell body after stimulation.
+  title: Partial and complete shortening of the Stentor cell body
+  description: Stentor can shorten its cell body without reaching a compact sphere.
+    Sfi1 contributes to timely shortening after a tap. Sfi1 and centrin 3 also contribute
+    to full responses to electrical stimulation.
   scope_status: MECHANISTIC
-  scope_notes: This graph represents the response of Carolina stock 131598. The mechanical
-    and electrical assays measure different aspects of contraction. The study reports
-    the frequency of full responses, the time to shorten and the extent of shortening
-    among responders separately. Sfi1-1 provides the clearest sequence example because
-    depletion of Sfi1-2 and Sfi1-3 affects both paralogs. The original images in Figures
-    1 and 3 provide localization and antibody context. Figure 6 contributes text and
-    captions. Its images and the supplementary controls remain unverified. The WM001
-    sequences serve as references for the species. The experiments leave the molecular
-    source of force, the role of calcium binding and the consequences of centrin redistribution
-    unresolved. The posterior region is part of the Stentor body. The broader trait
-    also allows other mechanisms for shortening a projection or a stalk.
+  scope_notes: The observations concern Carolina stock 131598. The mechanical observations
+    follow movement once it begins. The electrical comparison counts full responses.
+    A cell that shortens partway exhibits this trait even though it falls outside
+    that count. The two paths describe observations of the same cell type. They leave
+    open whether the underlying machinery differs. Sfi1-1 provides the clearest sequence
+    example because depletion of Sfi1-2 and Sfi1-3 affects both paralogs. The original
+    images in Figures 1 and 3 provide localization and antibody context. Figure 6
+    contributes text and captions. Its images and the supplementary controls remain
+    unverified. The WM001 sequences serve as references for the species. The experiments
+    leave the molecular source of force, the role of calcium binding and the consequences
+    of centrin redistribution unresolved. The posterior region is part of the Stentor
+    body. The broader trait also allows other mechanisms for shortening a projection
+    or a stalk.
   nodes:
   - node_id: cellcon_sfi1
     label: Sfi1-family scaffolding proteins
@@ -273,70 +300,97 @@ causal_graphs:
       calmodulin-like proteins. EF-hand annotations describe parts of the protein,
       and the broader family includes other functions. Neither identifies the intact
       centrin 3 protein specifically.
-  - node_id: cellcon_evoked_shortening
-    label: stimulus-evoked cell-body shortening
+  - node_id: bodycon_body_shortening_after_tap
+    label: Body shortening after a mechanical tap in Stentor
     node_type: BIOLOGICAL_PROCESS
-    description: Active shortening of the Stentor cell body following the represented
-      mechanical or electrical stimuli. Response probability, completion time and
-      conditional extent are separate readouts.
+    description: The cell draws its extended body in. Some cells first take on a teardrop
+      shape and only later become spherical. A partial reduction in length already
+      meets the definition of contraction.
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This is the measured whole-cell shortening event in the source
-      experiments, not locomotion, passive shrinkage, contraction of a separate stalk
-      or a direct assay of purified filament force.
+    grounding_notes: This event is the observed movement of the body after a tap.
+      Generic contraction would include contraction of other structures and would
+      omit the stimulus.
   - node_id: cellcon_trait
     label: cell body or cytoplasmic projection contraction
     node_type: TRAIT
     grounding: traitmech:000729
     description: Active shortening of the cell body is one way to exhibit the broader
       contraction phenotype.
+  - node_id: bodycon_full_body_response
+    label: Full body contraction after electrical stimulation in Stentor
+    node_type: BIOLOGICAL_PROCESS
+    description: The body shortens fully. The authors distinguish this response from
+      partial shortening and from an absence of movement. Only a full response contributes
+      to the reported full-response fraction.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The authors scored complete and partial responses separately
+      for this comparison. A term for contraction alone would also include partial
+      responses.
   edges:
   - subject: cellcon_sfi1
     predicate: contributes to
     predicate_id: RO:0002326
-    object: cellcon_evoked_shortening
-    description: Sfi1 scaffolding proteins contribute to normal stimulus-evoked shortening
-      in the represented Stentor experiments.
+    object: bodycon_body_shortening_after_tap
+    description: Sfi1 proteins contribute to timely shortening of the cell body after
+      a tap.
     evidence:
     - reference: DOI:10.1016/j.cub.2026.06.062
-      snippet: show decreased contractility
-      notes: Yan et al. (2026), Results on contraction and Figure 6E caption. Fewer
-        cells contracted fully after Sfi1-1 or Sfi1-2 RNAi in the lower-voltage comparison.
-        Mechanical and higher-voltage assays give additional support. Sfi1-2 and Sfi1-3
-        cross-depletion limits attribution. The study reports changes in cortical
-        centrin distribution in parallel with impaired contraction. It leaves a causal
-        link between those two observations open.
-  - subject: cellcon_centrin3
-    predicate: contributes to
-    predicate_id: RO:0002326
-    object: cellcon_evoked_shortening
-    description: Centrin3 contributes to normal electrically evoked shortening in
-      the represented Stentor system.
-    evidence:
-    - reference: DOI:10.1016/j.cub.2026.06.062
-      snippet: most significant defect
-      notes: Yan et al. (2026), Results on contraction and Figure 6I–L captions. Panel
-        I reports fewer full contractions after centrin 3 RNAi than in controls. It
-        describes three biological replicates with technical repeats. SteCoe_19772
-        showed a smaller effect and SteCoe_15751 responded similarly to controls.
-        Panel J prints a control proportion of 0.084, inconsistent with the claimed
-        reduction relative to controls. I exclude that comparison from the inference.
-        Panels K and L measure length ratios among partial or full responders. The
-        experiments leave direct force generation and binding partners unresolved.
-  - subject: cellcon_evoked_shortening
+      snippet: the time between contraction initiation and termination
+      notes: Yan et al. report a longer interval for the Sfi1-1 and Sfi1-2 comparisons.
+        Timing starts at the first movement. The result leaves the delay before that
+        movement open. The caption does not define the spreads or establish equivalent
+        final lengths.
+  - subject: bodycon_body_shortening_after_tap
     predicate: confers
     predicate_id: METPO:2007700
     object: cellcon_trait
-    description: Shortening the entire Stentor cell body fulfills the body-contraction
-      part of this phenotype.
+    description: A cell can shorten partway before it reaches a compact shape. The
+      initial shortening already exhibits the trait.
     evidence:
     - reference: DOI:10.1016/j.cub.2026.06.062
-      snippet: Stentor can contract
-      notes: Yan et al. (2026), Results on contraction, STAR Methods and Figure 6
-        caption. Extended cells shorten toward a compact shape. The study distinguishes
-        pipetting, tapping and electrical stimulation. The posterior region belongs
-        to the cell body. Vorticella stalk coiling is a distinct example of reduced
-        extension and has its own narrower trait. Neither system defines a universal
-        stimulus or degree of shortening.
+      snippet: some finish contracting into a sphere after a delay
+      notes: Yan et al. describe a teardrop shape and delayed completion in some cells.
+        The change in body length is what counts here. A static image of a short cell
+        alone would be insufficient. The original movies remain unverified.
+  - subject: cellcon_sfi1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: bodycon_full_body_response
+    description: Sfi1 proteins contribute to the probability of a full electrical
+      response.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2026.06.062
+      snippet: showed fewer cells fully contracting
+      notes: Yan et al. report fewer full responses in the Sfi1-1 and Sfi1-2 comparisons.
+        Panel D compares with the control in the same medium. Cross-depletion limits
+        attribution to individual paralogs. The count alone leaves the fraction of
+        cells showing any shortening unresolved.
+  - subject: cellcon_centrin3
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: bodycon_full_body_response
+    description: Centrin 3 contributes to full contraction of the body in the electrical
+      comparison.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2026.06.062
+      snippet: centrin 3 had the most significant defect
+      notes: Yan et al. report a lower fraction of complete responses in panel I.
+        Technical repeats share biological replicates. The control in J conflicts
+        with the stated direction, so I supplies the comparison here. These observations
+        leave the source of force and the role of centrin redistribution open.
+  - subject: bodycon_full_body_response
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: cellcon_trait
+    description: A complete response to the electrical stimulus reduces body length
+      and thus exhibits the broader trait.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2026.06.062
+      snippet: change in cell length from the pulse stimulation experiments
+      notes: Yan et al. include partial and full responders in the comparison of final
+        length with initial length. Cells without shortening are absent from that
+        comparison. A full response suffices for the trait. It is not a requirement
+        for the trait.
 - graph_id: cellcon_vorticella_projection_geometry
   title: How a coiling stalk reduces the reach of a cell projection
   description: In an attached Vorticella, the stalk bends into successive turns. The
