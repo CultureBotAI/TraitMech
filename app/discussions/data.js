@@ -13696,7 +13696,7 @@ window.searchData = [
   "source_id": "METPO:1005025",
   "source_file": "hemolysis.yaml",
   "attaches_to": [
-   "causal_graphs"
+   "causal_graphs#hemolysis_trait"
   ],
   "rationale": "The current record carries a single 54-character phrase ('hemolysis to toxigenic substances secreted by S. aureus' in DOI:10.3390/toxins5061140); constructing a multi-edge graph from one short phrase would violate the snippet-diversity and anti-clause-splitting rules.",
   "num_experiments": 0,
@@ -13706,6 +13706,29 @@ window.searchData = [
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/other/hemolysis.html#hemolysis-causal-graph-source-gap"
+ },
+ {
+  "discussion_id": "hemolysis-outcome-parent",
+  "prompt": "Which parent can accommodate both presence and absence of hemolysis?",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "hemolysis",
+  "source_id": "METPO:1005025",
+  "source_file": "hemolysis.yaml",
+  "attaches_to": [
+   "causal_graphs#hemolysis_class_hierarchy"
+  ],
+  "rationale": "METPO:1005025 describes a positive ability and cites OMP:0005117. METPO also places the negative class METPO:1005027 beneath it. In TraitMech the negative class remains under METPO:1000059, as recorded in non-hemolytic-parent-gap. Before changing either parent, check whether a later METPO release supplies a neutral class for test outcomes. The OMP hierarchy illustrates that distinction without establishing an exact mapping.",
+  "num_experiments": 0,
+  "num_evidence": 3,
+  "evidence_refs": [
+   "http://purl.obolibrary.org/obo/OMP_0000099",
+   "http://purl.obolibrary.org/obo/OMP_0000208",
+   "http://purl.obolibrary.org/obo/OMP_0000206"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/other/hemolysis.html#hemolysis-outcome-parent"
  },
  {
   "discussion_id": "hemolytic-causal-graph-source-gap",
@@ -21590,7 +21613,7 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1068,
+ "total_discussions": 1069,
  "total_knowledge_gaps": 717,
  "total_source_entries": 705,
  "kinds": [

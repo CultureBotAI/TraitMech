@@ -236145,14 +236145,26 @@
         "action": "RECORD_MECHANISM_KNOWLEDGE_GAP",
         "changes": "Recorded OPEN KNOWLEDGE_GAP discussion (hemolysis-causal-graph-source-gap) attached to causal_graphs documenting the source-limited mechanism gap.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T06:31:28Z",
+        "curator": "codex",
+        "action": "DOCUMENT_HEMOLYSIS_CLASS_HIERARCHY",
+        "changes": "Cite the METPO definition and record the two subclass relationships shared by the source and the curated hierarchy. Document the conflicting placement of the negative class using the OMP definitions. Preserve the existing parent, synonym and example. Keep the organism-specific explanation open.",
+        "llm_assisted": true
       }
     ],
-    "definition_source": "DOI:10.3390/toxins5061140",
+    "definition_source": "https://w3id.org/metpo/1005025",
     "evidence": [
       {
         "reference": "DOI:10.3390/toxins5061140",
         "snippet": "hemolysis to toxigenic substances secreted by S. aureus",
         "notes": "Berube and Bubeck Wardenburg review historical evidence that S. aureus secretes hemolytic toxins."
+      },
+      {
+        "reference": "http://purl.obolibrary.org/obo/OMP_0005117",
+        "snippet": "A hemolysis test phenotype where a cell or cells causes hemolysis.",
+        "notes": "METPO cites this OMP term as the source of its definition. It denotes presence. OMP uses a separate class, OMP:0000099, for the question of whether the phenotype is present."
       }
     ],
     "canonical_examples": [
@@ -236170,7 +236182,7 @@
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
         "attaches_to": [
-          "causal_graphs"
+          "causal_graphs#hemolysis_trait"
         ],
         "rationale": "The current record carries a single 54-character phrase ('hemolysis to toxigenic substances secreted by S. aureus' in DOI:10.3390/toxins5061140); constructing a multi-edge graph from one short phrase would violate the snippet-diversity and anti-clause-splitting rules.",
         "posed_by": "claude",
@@ -236181,6 +236193,100 @@
             "supports": "PARTIAL",
             "snippet": "hemolysis to toxigenic substances secreted by S. aureus",
             "explanation": "Existing record-level evidence supports the diagnostic assay, test-outcome, colony-shape, or ecological-scope definition, but does not provide multi-step molecular mechanism quotes for a connected causal graph."
+          }
+        ]
+      },
+      {
+        "discussion_id": "hemolysis-outcome-parent",
+        "prompt": "Which parent can accommodate both presence and absence of hemolysis?",
+        "kind": "CURATION_TODO",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#hemolysis_class_hierarchy"
+        ],
+        "posed_by": "codex",
+        "posed_date": "2026-12-27",
+        "rationale": "METPO:1005025 describes a positive ability and cites OMP:0005117. METPO also places the negative class METPO:1005027 beneath it. In TraitMech the negative class remains under METPO:1000059, as recorded in non-hemolytic-parent-gap. Before changing either parent, check whether a later METPO release supplies a neutral class for test outcomes. The OMP hierarchy illustrates that distinction without establishing an exact mapping.",
+        "evidence": [
+          {
+            "reference": "http://purl.obolibrary.org/obo/OMP_0000099",
+            "snippet": "A differential test phenotype that describes whether a cell or cells exhibits the ability to lyse red blood cells.",
+            "supports": "SUPPORT",
+            "explanation": "The definition asks whether the phenotype is present. This leaves the answer open."
+          },
+          {
+            "reference": "http://purl.obolibrary.org/obo/OMP_0000208",
+            "snippet": "A hemolysis test phenotype where a cell or cells does not cause hemolysis.",
+            "supports": "SUPPORT",
+            "explanation": "OMP places absence directly under the test class, alongside presence."
+          },
+          {
+            "reference": "http://purl.obolibrary.org/obo/OMP_0000206",
+            "snippet": "A hemolysis test phenotype where the ability to cause hemolysis is altered relative to a designated control.",
+            "supports": "SUPPORT",
+            "explanation": "The same test class also covers change relative to a control. A comparison and a statement of presence answer different questions."
+          }
+        ]
+      }
+    ],
+    "causal_graphs": [
+      {
+        "graph_id": "hemolysis_class_hierarchy",
+        "title": "Where hemolysis fits in the phenotype hierarchy",
+        "description": "METPO places the adjective \u201chemolytic\u201d under \u201chemolysis\u201d and places hemolysis under phenotype. Both of the narrower definitions refer to the ability to lyse red blood cells.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "The graph records two subclass relationships. The positive meaning of the class does not imply a common biological mechanism across organisms. METPO also lists the negative outcome under hemolysis. TraitMech keeps that outcome directly under phenotype because absence does not imply the ability described here.",
+        "nodes": [
+          {
+            "node_id": "hemolytic_class",
+            "label": "hemolytic",
+            "node_type": "TRAIT",
+            "grounding": "METPO:1005026",
+            "description": "The adjective names the positive child class. The two METPO definitions give no additional criterion that distinguishes this child from its parent."
+          },
+          {
+            "node_id": "hemolysis_trait",
+            "label": "hemolysis",
+            "node_type": "TRAIT",
+            "grounding": "METPO:1005025",
+            "description": "The definition and the related synonym \u201cpresence of hemolysis\u201d give this class a positive meaning."
+          },
+          {
+            "node_id": "phenotype_class",
+            "label": "phenotype",
+            "node_type": "TRAIT",
+            "grounding": "METPO:1000059",
+            "description": "The broader class accommodates both the presence and the absence of a trait."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "hemolytic_class",
+            "predicate": "is a",
+            "object": "hemolysis_trait",
+            "description": "METPO names hemolysis as the direct parent of the hemolytic phenotype.",
+            "evidence": [
+              {
+                "reference": "https://w3id.org/metpo/1005026",
+                "snippet": "A phenotype in which an organism is capable of lysing red blood cells.",
+                "notes": "The METPO release of 12 June 2026 explicitly asserts METPO:1005026 rdfs:subClassOf METPO:1005025. The excerpt gives the definition of the narrower class."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
+          },
+          {
+            "subject": "hemolysis_trait",
+            "predicate": "is a",
+            "object": "phenotype_class",
+            "description": "METPO classifies the ability to lyse red blood cells as a phenotype.",
+            "evidence": [
+              {
+                "reference": "https://w3id.org/metpo/1005025",
+                "snippet": "A phenotype describing the ability of an organism to lyse red blood cells.",
+                "notes": "The METPO release of 12 June 2026 explicitly asserts METPO:1005025 rdfs:subClassOf METPO:1000059. The excerpt gives the definition of the narrower class."
+              }
+            ],
+            "predicate_id": "rdfs:subClassOf"
           }
         ]
       }
