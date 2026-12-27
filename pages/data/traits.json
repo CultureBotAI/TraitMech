@@ -290286,17 +290286,48 @@
         "action": "CURATE_PHYSICAL_MECHANISM",
         "changes": "Link widening of the pallium at the prey surface to formation of a feeding pocket outside the cell body. Distinguish the Oblea sequence from the study-wide account of transport. Keep membrane dynamics, protein function and the feeding hierarchy open.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T00:51:44Z",
+        "curator": "codex",
+        "action": "CURATE_PALLIUM_APPROACH_AND_CONTACT",
+        "changes": "Separate the pull of the tow filament from the outward motion of the pallium. Both bring the tip into contact with the prey before the tip spreads. Preserve the uncertainty about how the filament shortens and what initiates spreading.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "oblea_pallium_deployment",
         "title": "How Oblea rotunda wraps food outside its cell body",
-        "description": "A narrow extension reaches the attached prey. Its tip spreads over the prey surface while the base stays connected to the dinoflagellate. The resulting pocket holds food outside the rigid cell covering, where the contents can break down and pass through the pallium.",
+        "description": "A fine filament draws a Pyramimonas cell closer to Oblea rotunda. The pallium advances along the filament. When its tip reaches the prey, it spreads over the surface to form a feeding pocket outside the main cell body.",
         "scope_status": "PHYSICAL_MECHANISM",
-        "scope_notes": "Figure 2B follows Oblea rotunda as its pallium wraps a Pyramimonas cell. The change in width at the prey surface explains how a narrow extension forms a feeding pocket outside the cell body. Jacobson and Anderson describe liquefaction and transport across their observations. The drawing alone cannot trace nutrient uptake. The graph covers enclosure in this encounter and leaves the force behind extension, the chemistry of digestion and the route across membranes open. Other feeders can wrap only part of a food particle.",
+        "scope_notes": "Figure 2B follows one encounter. The filament already links the cells before the tip of the pallium reaches the prey. The authors describe the filament shortening as it pulls the prey closer. They leave open whether it contracts or the grazer draws it back in. Contact gives the pallium a surface to wrap. The observation does not identify a signal for spreading. Lateral spreading accounts for enclosure in this encounter. The account of digestion and transport draws on the wider study. Other feeders can wrap only part of a particle. The forces extending the pallium and the route across membranes remain open.",
         "physical_driver": "lateral_spread_over_attached_prey",
         "nodes": [
+          {
+            "node_id": "oblea_tow_filament_shortening",
+            "label": "Shortening of the tow filament",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A slender filament links Oblea rotunda to its prey. The exposed length decreases as the filament contracts or retracts."
+          },
+          {
+            "node_id": "oblea_inward_prey_motion",
+            "label": "Inward movement of the tethered prey",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The attached Pyramimonas cell moves toward the grazer while still outside its body."
+          },
+          {
+            "node_id": "oblea_pallium_advance",
+            "label": "Outward advance of the pallium",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "A narrow extension emerges from the grazer and advances along the line of the filament toward the prey."
+          },
+          {
+            "node_id": "oblea_pallium_tip_contact",
+            "label": "Contact between the pallium tip and the prey",
+            "node_type": "STATE",
+            "description": "The tip reaches the surface of the Pyramimonas cell. The filament had already attached to the prey earlier."
+          },
           {
             "node_id": "lateral_spread_over_attached_prey",
             "label": "Lateral spreading at the prey surface",
@@ -290312,6 +290343,72 @@
           }
         ],
         "edges": [
+          {
+            "subject": "oblea_tow_filament_shortening",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "oblea_inward_prey_motion",
+            "description": "As the exposed filament shortens, it pulls the attached prey toward Oblea.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1529-8817.1986.tb00021.x",
+                "snippet": "the filament is either contracted or retracted, pulling the prey closer",
+                "notes": "Jacobson and Anderson, p. 251, describe the pull during deployment in Figure 2A\u2013C. Both explanations for shortening predict the observed approach."
+              },
+              {
+                "reference": "DOI:10.1111/j.1529-8817.1986.tb00021.x",
+                "snippet": "both the longitudinal flagellum and the \u201ctow filament\u201d to be simultaneously visible",
+                "notes": "In Oblea rotunda the observers could see two separate threads at once under dark field illumination. They identify the tow filament as the link to the prey."
+              }
+            ]
+          },
+          {
+            "subject": "oblea_inward_prey_motion",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "oblea_pallium_tip_contact",
+            "description": "Movement of the prey toward the grazer reduces the distance the pallium must span.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1529-8817.1986.tb00021.x",
+                "snippet": "sequence of Oblea rotunda feeding on Pyramimonas sp., with times given.",
+                "notes": "Figure 2B, p. 252. In the drawings at 0, 20 and 30 seconds the prey moves closer to the grazer while the extension advances. The drawing at 50 seconds shows the prey within the expanded end."
+              }
+            ]
+          },
+          {
+            "subject": "oblea_pallium_advance",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "oblea_pallium_tip_contact",
+            "description": "As the prey approaches, the tip of the pallium advances from the other direction until the two meet.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1529-8817.1986.tb00021.x",
+                "snippet": "emerging pseudopod appears to extend along the filament",
+                "notes": "The account on p. 251 refers to Figure 2A\u2013C. In panel B, an extension from Oblea covers part of the distance at 20 seconds and reaches the prey by the drawing at 30 seconds."
+              },
+              {
+                "reference": "DOI:10.1111/j.1529-8817.1986.tb00021.x",
+                "snippet": "the pseudopod appears to emerge from the sulcal pore as a narrow tongue",
+                "notes": "Page 252 includes Oblea rotunda among the feeders in which the extension emerges as a narrow tongue. The figure does not show what generates the outward force."
+              }
+            ]
+          },
+          {
+            "subject": "oblea_pallium_tip_contact",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "lateral_spread_over_attached_prey",
+            "description": "Contact places the narrow tip against the surface over which the pallium spreads.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1529-8817.1986.tb00021.x",
+                "snippet": "spreading laterally only after contact was made with the prey",
+                "notes": "On p. 256 the authors include Oblea rotunda in the group that widened its extension after the tip touched prey. Figure 2B distinguishes this contact from the earlier attachment by a filament. The sequence leaves the trigger for widening open."
+              }
+            ]
+          },
           {
             "subject": "lateral_spread_over_attached_prey",
             "predicate": "causes",
