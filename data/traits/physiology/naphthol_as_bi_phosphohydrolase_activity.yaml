@@ -48,6 +48,28 @@ evidence:
     a 70% decrease after fixation in a separate assay with beta-glycerophosphate.
     That value cannot quantify the effect of fixation on Naphthol AS-BI phosphate
     hydrolysis.
+- reference: https://labware.saccosystem.com/download-pdf/10729/l020673.pdf
+  snippet: Naphthol-AS-BI-phosphate
+  notes: The English API ZYM reading table (07883E, June 2009, PDF page 6) assigns
+    Naphthol AS-BI phosphate to test 12. Its ditto mark repeats the pH of 5.4 from
+    test 11, which uses 2-naphthyl phosphate for acid phosphatase. Test 15 also gives
+    a blue signal but uses a glucuronide. Neither pH nor color alone identifies the
+    reaction. This document identifies the reagents in that edition. It does not establish
+    the lot or edition used in either study.
+- reference: DOI:10.3389/fmicb.2022.1034816
+  snippet: naphthol-AS-BI-phosphohydrolase, trypsin and valine arylamidase
+  notes: Jiang et al. (2022), species description and Table 1. Geminicoccus flavidas
+    CPCC 101082ᵀ gave a positive Naphthol AS-BI result and a negative acid phosphatase
+    result. The description spells the reporter AS-BI. The table note uses AS-B1 for
+    the shared positive reaction. The three strains have different acid phosphatase
+    readings. Each sign describes the assay result for that strain.
+- reference: DOI:10.1099/ijsem.0.002140
+  snippet: Data for A. marinus 2-3T obtained from this study.
+  notes: Wang et al. (2017), Table 1, page 3463. The asterisk on the API ZYM section
+    identifies the comparison data as measurements by the authors. The printed Naphthol
+    AS-BI row has a minus in column 1 for H-12ᵀ and a plus in column 2 for Amylibacter
+    marinus 2-3ᵀ. Text extraction drops the minus. The species description on page
+    3465 also places the H-12ᵀ result in the negative list within this same study.
 canonical_examples:
 - taxon_id: NCBITaxon:258224
   taxon_label: Corynebacterium resistens
@@ -65,6 +87,20 @@ canonical_examples:
     sparse reaction product in coiled membranes after staining with Naphthol AS-BI
     phosphate. The species name follows the thesis. The culture number identifies
     the material examined.
+- taxon_id: NCBITaxon:2506407
+  taxon_label: Geminicoccus flavidas
+  reference: DOI:10.3389/fmicb.2022.1034816
+  note: Jiang et al. report Naphthol AS-BI activity in Geminicoccus flavidas CPCC
+    101082ᵀ, also deposited as NBRC 113513ᵀ and KCTC 62853ᵀ. The 2023 correction assigns
+    KCTC 62854ᵀ to the distinct strain CPCC 101083ᵀ of G. harenae. The two strains
+    have different acid phosphatase readings.
+- taxon_id: NCBITaxon:1475483
+  taxon_label: Amylibacter marinus
+  reference: DOI:10.1099/ijsem.0.002140
+  note: Wang et al., Table 1, column 2. The type strain 2-3ᵀ of Amylibacter marinus
+    was the positive comparator for Naphthol AS-BI activity. H-12ᵀ, the subject of
+    the species description, tested negative. The authors report a change to sample
+    preparation for the API ZYM panel.
 discussions:
 - discussion_id: naphthol-as-bi-phosphohydrolase-activity-xref-gap
   prompt: Resolve an exact external ontology class for naphthol-AS-BI-phosphohydrolase
@@ -92,7 +128,10 @@ discussions:
     the named reporter to one sequence-defined enzyme or independently identifies
     both products. A graph of reporter hydrolysis can stand on its own once those
     links are supported. A native substrate, a cellular location and a physiological
-    benefit each need separate evidence.
+    benefit each need separate evidence. A positive acid phosphatase result cannot
+    stand in for a positive Naphthol AS-BI result. CPCC 101082ᵀ and H-12ᵀ show opposite
+    combinations of the two results. These comparisons leave open how many enzymes
+    contribute to either signal.
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
@@ -121,6 +160,24 @@ discussions:
       The author cautions that the product can diffuse at different rates in different
       structures. The particles cannot establish the exclusive location of a particular
       enzyme.
+  - reference: DOI:10.3389/fmicb.2022.1034816
+    snippet: leucine arylamidase and naphthol-AS-B1-phosphohydrolase
+    supports: PARTIAL
+    explanation: Jiang et al., Table 1. All three strains gave the reported Naphthol
+      result. The acid phosphatase row shows negative, weak and positive readings
+      in column order. The first species description spells the reporter AS-BI.
+  - reference: DOI:10.3389/fmicb.2023.1285950
+    snippet: weakly positive for acid phosphatase
+    supports: PARTIAL
+    explanation: The corrected description retains the weak acid phosphatase reading
+      for CPCC 101083ᵀ and corrects its collection number to KCTC 62854ᵀ. This corrects
+      the 2022 paper and supplies no additional replicate.
+  - reference: DOI:10.1099/ijsem.0.002140
+    snippet: acid phosphatase; negative for
+    supports: PARTIAL
+    explanation: Wang et al. (2017), page 3465. H-12ᵀ tested positive for acid phosphatase
+      and negative for Naphthol AS-BI activity. The paper calls this strain Amylibacter
+      cionae. The archived taxonomy lists that name under Neptunicoccus cionae.
 curation_history:
 - timestamp: '2026-09-12T15:09:52Z'
   curator: codex
@@ -172,4 +229,12 @@ curation_history:
   changes: Add a species example qualified by culture number and check the two controls
     for the dye reaction. Separate the effect of fixation measured with beta-glycerophosphate
     from the Naphthol AS-BI stain. Keep the identity of the catalyst open.
+  llm_assisted: true
+- timestamp: '2026-12-27T02:22:42Z'
+  curator: codex
+  action: DISTINGUISH_NAPHTHOL_AND_ACID_PHOSPHATASE_READOUTS
+  changes: Verify the two reporter substrates and both directions of disagreement.
+    Add strain-specific positive examples for Geminicoccus flavidas and Amylibacter
+    marinus. Check the corrected G. harenae accession and keep the catalyst and products
+    unresolved.
   llm_assisted: true

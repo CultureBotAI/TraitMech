@@ -18978,14 +18978,17 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "The bacterial panels show reporter activity in whole cells. In Aspergillus niger 1617 the same reporter stained several regions of a gel. The acid and alkaline stains used Naphthol AS-BI phosphate, while the solution assay used p-nitrophenyl phosphate. In Asteromonas gracilis the azo dye marked where the reaction product accumulated. Diffusion can affect that pattern. None of these observations links the named reporter to one sequence-defined enzyme or independently identifies both products. A graph of reporter hydrolysis can stand on its own once those links are supported. A native substrate, a cellular location and a physiological benefit each need separate evidence.",
+  "rationale": "The bacterial panels show reporter activity in whole cells. In Aspergillus niger 1617 the same reporter stained several regions of a gel. The acid and alkaline stains used Naphthol AS-BI phosphate, while the solution assay used p-nitrophenyl phosphate. In Asteromonas gracilis the azo dye marked where the reaction product accumulated. Diffusion can affect that pattern. None of these observations links the named reporter to one sequence-defined enzyme or independently identifies both products. A graph of reporter hydrolysis can stand on its own once those links are supported. A native substrate, a cellular location and a physiological benefit each need separate evidence. A positive acid phosphatase result cannot stand in for a positive Naphthol AS-BI result. CPCC 101082\u1d40 and H-12\u1d40 show opposite combinations of the two results. These comparisons leave open how many enzymes contribute to either signal.",
   "num_experiments": 0,
-  "num_evidence": 4,
+  "num_evidence": 7,
   "evidence_refs": [
    "DOI:10.14202/vetworld.2024.143-149",
    "DOI:10.1128/JCM.43.8.3713-3717.2005",
    "DOI:10.2323/jgam.14.263",
-   "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu175207266101974&disposition=inline"
+   "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu175207266101974&disposition=inline",
+   "DOI:10.3389/fmicb.2022.1034816",
+   "DOI:10.3389/fmicb.2023.1285950",
+   "DOI:10.1099/ijsem.0.002140"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/naphthol_as_bi_phosphohydrolase_activity.html#naphthol-as-bi-phosphohydrolase-activity-causal-graph-source-gap"
