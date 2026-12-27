@@ -18486,12 +18486,17 @@ window.searchData = [
   "source_id": "traitmech:000687",
   "source_file": "kinetocyst_discharge.yaml",
   "attaches_to": [],
-  "rationale": "The ring expands as the contents spread. The abstract leaves open which change begins first and whether the ring supplies force. The authors propose that a \u03b2-1,3-glucan binding protein on the filaments helps recognize prey. Its position alone cannot establish a role in ejection.\n\nThe unreviewed UniProtKB entry A0A3G9DX28 lists RAC-MVP1 from strain RAC1. Its sequence citation concerns glucan binding and food capture. Wan and Suzaki give neither an accession for the protein they labelled nor a strain for the cells they observed. The link to this sequence remains open.\n\nNCBI Taxonomy and UniProt Taxonomy place the name Raphidiophrys contractilis under Raphidocystis contractilis (NCBITaxon:2792838). The 1995 description (DOI:10.1111/j.1550-7408.1995.tb01581.x) traces a culture to a Hiroshima pond. Neither that account of axopodial contraction nor the study of organelle transport identifies the stock in the discharge study. A causal graph needs evidence that a physical change or a specific protein drives release in this organism.",
+  "rationale": "The ring expands as the contents spread. The abstract leaves open which change begins first and whether the ring supplies force. The authors propose that a \u03b2-1,3-glucan binding protein on the filaments helps recognize prey. Its position alone cannot establish a role in ejection.\n\nWan and Suzaki describe a ring with 96 repeating units in isolated kinetocysts. The number describes the structure of a ring. The observation of expansion comes from feeding cells.\n\nAn organelle can move along an axopodium without releasing its contents. In Ikeda et al., the arrowheads mark kinetocysts in Figure 1A but areas of weak tubulin staining in Figure 6. The authors report that the two sets of sites do not coincide. The 161 optical sections in Figure 6 show an extended projection at different depths. They cannot establish when a kinetocyst empties. Khan et al. report fewer kinetocysts and slower movement as the axopodia shorten. They did not track the fate of individual organelles.\n\nBardele proposed that the membrane domain at the attachment site might prevent premature fusion. The observations establish attachment. They leave open what allows release to begin.\n\nThe unreviewed UniProtKB entry A0A3G9DX28 lists RAC-MVP1 from strain RAC1. Its sequence citation concerns glucan binding and food capture. Wan and Suzaki give neither an accession for the protein they labelled nor a strain for the cells they observed. The link to this sequence remains open.\n\nNCBI Taxonomy and UniProt Taxonomy place the name Raphidiophrys contractilis under Raphidocystis contractilis (NCBITaxon:2792838). The 1995 description (DOI:10.1111/j.1550-7408.1995.tb01581.x) traces a culture to a Hiroshima pond. Neither that account of axopodial contraction nor the study of organelle transport identifies the stock in the discharge study. A causal graph needs evidence that a physical change or a specific protein drives release in this organism.",
   "num_experiments": 0,
-  "num_evidence": 2,
+  "num_evidence": 7,
   "evidence_refs": [
    "https://protistology.jp/journal/congress_ab/53th_kobe/Abstract%20Book%20Kobe2020.pdf",
-   "https://protistology.jp/journal/congress_ab/53th_kobe/Abstract%20Book%20Kobe2020.pdf"
+   "https://protistology.jp/journal/congress_ab/53th_kobe/Abstract%20Book%20Kobe2020.pdf",
+   "https://protistology.jp/journal/congress_ab/53th_kobe/Abstract%20Book%20Kobe2020.pdf",
+   "DOI:10.4467/16890027ap.20.001.12157",
+   "DOI:10.4467/16890027ap.20.001.12157",
+   "https://protistology.jp/journal/jjp38/007-108.pdf",
+   "DOI:10.1515/znc-1976-3-418"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/kinetocyst_discharge.html#kinetocyst-discharge-exemplars-and-mechanism"
