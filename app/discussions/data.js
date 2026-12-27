@@ -12713,16 +12713,37 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "In Armillaria luteobubalina, rhizomorphs arise from air pores. The extracellular patches joining parallel hyphae belong to the pore. In A. gallica, the force measurements start with a tip that has already formed. In Pusillomyces cuieirasensis, a branched aerial network can bear structures that the authors attribute to an unidentified colonist. None of these observations shows how hyphae first assemble into a common tip. A causal account needs evidence linking a local interaction to that transition in the same fungus. The reported onset dates for A. luteobubalina still disagree. Oxygen transport through cut structures leaves the permeability of the intact rind unresolved. Formation alone establishes neither an ability to cause disease nor an adaptation to low oxygen.",
   "num_experiments": 0,
-  "num_evidence": 5,
+  "num_evidence": 6,
   "evidence_refs": [
    "DOI:10.1016/j.mycres.2005.09.006",
    "DOI:10.1016/j.fgb.2009.04.005",
+   "DOI:10.3114/fuse.2024.14.03",
    "DOI:10.3114/fuse.2024.14.03",
    "DOI:10.3114/fuse.2024.14.03",
    "DOI:10.3114/fuse.2024.14.03"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_rhizomorph_formation.html#fungal-rhizomorph-formation-and-function"
+ },
+ {
+  "discussion_id": "fungal-rhizomorph-central-cavity",
+  "prompt": "How does the central cavity of a rhizomorph form?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "fungal rhizomorph formation",
+  "source_id": "traitmech:000662",
+  "source_file": "fungal_rhizomorph_formation.yaml",
+  "attaches_to": [],
+  "rationale": "In Armillaria gallica, the transverse sections show a central space bordered by vessel hyphae. Other views show wrinkled or collapsed walls. Yafetto suggests that loss of these hyphae could create the cavity. The images show different regions of fractured material. They cannot establish whether collapse preceded the opening of the cavity. The origin of this space is a separate question from how the hyphae first form a common tip.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.5943/mycosphere/9/5/3",
+   "DOI:10.5943/mycosphere/9/5/3"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/fungal_rhizomorph_formation.html#fungal-rhizomorph-central-cavity"
  },
  {
   "discussion_id": "fungal-root-mantle-scope-and-hierarchy",
@@ -21705,8 +21726,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1072,
- "total_knowledge_gaps": 720,
+ "total_discussions": 1073,
+ "total_knowledge_gaps": 721,
  "total_source_entries": 708,
  "kinds": [
   "CONTROVERSY",
