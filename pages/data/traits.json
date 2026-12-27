@@ -249095,6 +249095,13 @@
         "action": "ADD_GLYCOGEN_ASSOCIATED_PROTEIN_TURNOVER",
         "changes": "Add an Atg45-dependent cargo pathway alongside the Atg15 membrane pathway. Link the Atg8 interaction to the yeast reference protein and distinguish turnover of Gsy2 from hydrolysis of glycogen. Keep the existing autophagy example and the glycogen degradation question separate.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T07:00:41Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_GLYCOGEN_CAPTURE_AND_GSY2_TURNOVER",
+        "changes": "Add the Atg24 contribution to Gsy2 processing and the effect of Atg45 on glycogen sequestration. Compare the soluble Pgk1 control and identify the shared Atg15 deficiency in the microscopy. Leave glycogen hydrolysis unresolved.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
@@ -249335,10 +249342,10 @@
       },
       {
         "graph_id": "autophagy_glycogen_associated_gsy2",
-        "title": "How Atg45 promotes turnover of a glycogen-associated protein in yeast",
-        "description": "Glycogen associates with both the cargo protein Gsy2 and the receptor Atg45. Atg45 interacts with Atg8 and promotes vacuolar breakdown of Gsy2 during prolonged nitrogen starvation.",
+        "title": "Glycogen capture and turnover of the associated protein Gsy2 in yeast",
+        "description": "Atg45 promotes the capture of glycogen in autophagosomes. It also promotes vacuolar processing of Gsy2, a protein that binds glycogen. Loss of Atg24 reduces Gsy2 processing more strongly than it reduces processing of the soluble protein Pgk1.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Isoda et al. followed tagged Gsy2 in Saccharomyces cerevisiae. The positive effect of Atg45 applies to cells that produce glycogen. Association in cell extracts does not establish direct contact between purified partners. The microscopy and protein assays use different preparations. The images show sequestration of glycogen, while cleavage of the fusion protein reports turnover of protein cargo. Whether the vacuole hydrolyzes the polysaccharide remains open in traitmech:000647.",
+        "scope_notes": "Isoda et al. studied Saccharomyces cerevisiae. The Atg45 effect on Gsy2 applies to cells that produce glycogen. Recovery together in extracts does not establish direct contact between purified partners. Both microscopy groups lack Atg15 so that autophagic bodies persist for inspection. The protein assays measure release of GFP from tagged proteins. These comparisons leave the site and rate of glycogen hydrolysis open in traitmech:000647.",
         "nodes": [
           {
             "node_id": "autophagy_cargo_atg8",
@@ -249408,6 +249415,24 @@
             "node_type": "BIOLOGICAL_PROCESS",
             "grounding": "GO:0007039",
             "description": "After delivery to the vacuole, proteolysis of the Gsy2 fusion releases relatively protease-resistant GFP. This measurement need not imply complete destruction of every Gsy2 molecule."
+          },
+          {
+            "node_id": "autophagy_cargo_atg24",
+            "label": "Sorting nexin Atg24",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Isoda et al. identify Atg24 as Snx4. A general sorting nexin family would include other proteins. The local reference material did not verify a family identifier specific to this protein.",
+            "gene_symbols": [
+              "ATG24",
+              "SNX4"
+            ],
+            "description": "Atg24 contributes to processing of glycogen-associated Gsy2 in yeast. The comparison with a soluble reporter leaves open how Atg24 affects cargo selection."
+          },
+          {
+            "node_id": "autophagy_glycogen_sequestration",
+            "label": "Sequestration of glycogen in autophagosomes",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Autophagosomes enclose cytoplasmic glycogen. The fraction of autophagic bodies containing glycogen measures how often the cargo is present. It does not measure how much glycogen a cell degrades."
           },
           {
             "node_id": "autophagy_cargo_trait",
@@ -249509,6 +249534,63 @@
                 "reference": "DOI:10.1016/j.isci.2024.109810",
                 "snippet": "the degradation of Gsy2 was significantly decreased",
                 "notes": "Figure 2D shows less Gsy2 processing in cells lacking Atg2 or Atg17. Panels D and E compare the effects on Gsy2 with those on Pgk1. Loss of Atg24 affected the Gsy2 reporter more strongly than the Pgk1 reporter."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_cargo_atg24",
+            "predicate": "acts upstream of or within, positive effect",
+            "predicate_id": "RO:0004032",
+            "object": "autophagy_vacuolar_gsy2_breakdown",
+            "description": "Atg24 promotes autophagic processing of Gsy2 during prolonged nitrogen starvation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "In atg24\u0394 cells, the degradation of Gsy2 was clearly impaired, while that of Pgk1 was only slightly decreased",
+                "notes": "At 48 hours, each panel sets its own wild-type mean to one. The Gsy2 mean in cells lacking Atg24 falls below 0.3, while the Pgk1 mean remains above 0.8. These are visual bounds from separate plots with three observations per group. The comparison does not establish direct binding or a statistical interaction."
+              },
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "the degradation of Gsy2 under these conditions was dependent on Atg2, Atg17, and Atg24",
+                "notes": "All groups in Figure 4C express extra Atg45. Gsy2 processing remains low without Atg24. This comparison does not order Atg24 and Atg45 in a pathway. The Results point to Figure 2B for the earlier comparison, but the reporter blots appear in Figure 2D and E."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_cargo_atg45",
+            "predicate": "acts upstream of or within, positive effect",
+            "predicate_id": "RO:0004032",
+            "object": "autophagy_glycogen_sequestration",
+            "description": "Increasing Atg45 abundance raises the fraction of autophagic bodies containing glycogen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "in cells overexpressing Atg45, about 40% of autophagic bodies contained glycogen",
+                "notes": "At six hours, the authors compare the percentage of glycogen-containing bodies per cell in 30 cells per group. The authors report P < 0.0001 by a Wilcoxon rank-sum test. The text calls the comparison group wild type, but the panel labels and caption specify that both groups lack Atg15. They differ in Atg45 expression."
+              },
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "autophagosomes contained little glycogen in cells expressing Atg45 at WT levels",
+                "notes": "The cells with the usual level of Atg45 still contained cytoplasmic glycogen. The images support a difference in capture. The proposed change in membrane affinity remains a hypothesis."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_glycogen_sequestration",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "autophagy_cargo_glycogen",
+            "description": "The material enclosed during this step includes glycogen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "most autophagosomes contained high levels of glycogen in cells overexpressing Atg45",
+                "notes": "At six hours, the authors identified glycogen inside autophagosomes as well as within autophagic bodies in the vacuole. The images do not establish the fate of the enclosed polymer."
+              },
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "PATAg-stained structures that were not seen in glg1\u0394glg2\u0394atg15\u0394 cells",
+                "notes": "The stain detects several polysaccharides. Loss of these structures in the glycogen-deficient comparison supports their identification as glycogen. This control addresses cargo identity separately from the Atg45 comparison."
               }
             ]
           }
