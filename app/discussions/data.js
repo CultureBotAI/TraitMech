@@ -15490,16 +15490,18 @@ window.searchData = [
   "source_id": "traitmech:000647",
   "source_file": "autophagic_glycogen_degradation.yaml",
   "attaches_to": [],
-  "rationale": "A cell can deliver glycogen to a vacuole and store it there. The yeast observations during sporulation illustrate this possibility. Cleavage of a protein attached to glycogen does not establish cleavage of the polymer. Whole-cell measurements combine material from different compartments. The yeast enzyme study and the amoeba sections below address different parts of the question in different organisms. Neither traces the fate of the same cargo from enclosure through hydrolysis. Keep the candidate enzyme, autophagy route and nutrient conditions specific to each study. The earlier Magnaporthe assessment remains limited to an abstract. Evidence for the complete process in a named organism is still needed for an example or a molecular mechanism. Reporter domains and assay enzymes from other organisms cannot identify an endogenous catalyst.\n\nIn sporulating Saccharomyces cerevisiae, Isoda et al. observed glycogen both inside autophagic bodies and in the surrounding vacuolar fluid. A change in the amount of Atg45 or in the delivery of its cargo cannot establish where the cell consumes that cargo. The authors also considered breakdown near the developing spore membrane. That possibility remains open. The microscopy and the whole-cell measurements do not distinguish it from later use of stored glycogen.",
+  "rationale": "A cell can deliver glycogen to a vacuole and store it there. The yeast observations during sporulation illustrate this possibility. Cleavage of a protein attached to glycogen does not establish cleavage of the polymer. Whole-cell measurements combine material from different compartments. The yeast enzyme study and the amoeba sections below address different parts of the question in different organisms. Neither traces the fate of the same cargo from enclosure through hydrolysis. Keep the candidate enzyme, autophagy route and nutrient conditions specific to each study. The earlier Magnaporthe assessment remains limited to an abstract. Evidence for the complete process in a named organism is still needed for an example or a molecular mechanism. Reporter domains and assay enzymes from other organisms cannot identify an endogenous catalyst.\n\nIn sporulating Saccharomyces cerevisiae, Isoda et al. observed glycogen both inside autophagic bodies and in the surrounding vacuolar fluid. A change in the amount of Atg45 or in the delivery of its cargo cannot establish where the cell consumes that cargo. The authors also considered breakdown near the developing spore membrane. That possibility remains open. The microscopy and the whole-cell measurements do not distinguish it from later use of stored glycogen.\n\nWhat can the yeast enzyme annotations tell us? The S288c reference for Sga1 (UniProtKB P08019, locus YIL099W) links four experimental Gene Ontology annotations to three papers. Pugh et al. examined enzyme activity and location in different cell states. Lam et al. studied protein localization during sporulation. Wang et al. measured glycogen stores in stationary phase. None of these annotations links a particular pool of glycogen to the enzyme that consumed it. The annotation for glycogen catabolism (GO:0005980) is broader than selective degradation by macroautophagy (GO:0061723).",
   "num_experiments": 0,
-  "num_evidence": 6,
+  "num_evidence": 8,
   "evidence_refs": [
+   "DOI:10.1016/0167-4838(89)90294-X",
    "DOI:10.1016/0167-4838(89)90294-X",
    "DOI:10.1083/jcb.75.1.218",
    "DOI:10.1083/jcb.75.1.218",
    "DOI:10.1016/j.isci.2024.109810",
    "DOI:10.1016/j.isci.2024.109810",
-   "DOI:10.1128/EC.00333-13"
+   "DOI:10.1128/EC.00333-13",
+   "DOI:10.1128/MCB.21.17.5742-5752.2001"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/autophagic_glycogen_degradation.html#autophagic-glycogen-degradation-assays-and-exemplars"
