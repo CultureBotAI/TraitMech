@@ -11781,6 +11781,28 @@ window.searchData = [
   "page_url": "../../pages/traits/morphology/coenobium_formation.html#coenobium-formation-development-and-mechanism"
  },
  {
+  "discussion_id": "curved-shaped-after-release",
+  "prompt": "Why does a bend persist after a cell leaves the chamber?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "curved shaped",
+  "source_id": "METPO:1000670",
+  "source_file": "curved_shaped.yaml",
+  "attaches_to": [
+   "causal_graphs#caulobacter_curvature_under_confinement"
+  ],
+  "rationale": "A rod that simply springs back would straighten as soon as the constraint disappears. In Figure 4, released cells lost curvature gradually during growth and retained it when growth stopped. The authors suggest that confinement changes how the wall grows. Their measurements of unequal wall extension in Figure 3 concern other cells. How much new wall accumulated along each side of a confined rod remains unknown.",
+  "num_experiments": 0,
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1038/emboj.2009.61",
+   "DOI:10.1038/emboj.2009.61"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/morphology/curved_shaped.html#curved-shaped-after-release"
+ },
+ {
   "discussion_id": "multiseriate-trichome-scope",
   "prompt": "Review the closer multicellular morphology parent and terminology.",
   "kind": "CURATION_TODO",
@@ -21683,9 +21705,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1071,
- "total_knowledge_gaps": 719,
- "total_source_entries": 707,
+ "total_discussions": 1072,
+ "total_knowledge_gaps": 720,
+ "total_source_entries": 708,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
