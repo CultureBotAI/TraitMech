@@ -251683,6 +251683,13 @@
         "action": "DISTINGUISH_GLYCOGEN_DELIVERY_AND_GSY2_PROCESSING",
         "changes": "Add the Atg45 contributions to vacuolar transport of glycogen and localization of Gsy2 during sporulation. Connect delivery of the tagged protein to its processing. Distinguish the two microscopy comparisons and leave the site of polymer hydrolysis open.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T22:56:07Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_GLYCOGEN_SYNTHESIS_AND_GSY2_TURNOVER",
+        "changes": "Distinguish the effect of glycogen synthesis on the tagged Gsy2 protein during the first day of starvation from the contributions of Atg2 and Atg17 at 48 hours. Compare the soluble reporters. Keep hydrolysis of the delivered carbohydrate unresolved.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
@@ -251923,10 +251930,10 @@
       },
       {
         "graph_id": "autophagy_glycogen_associated_gsy2",
-        "title": "Glycogen delivery and Gsy2 turnover in yeast",
-        "description": "Atg45 helps yeast cells deliver glycogen and its associated protein Gsy2 to the vacuole during sporulation. The cells process Gsy2 there, while glycogen can accumulate in the vacuolar fluid.",
+        "title": "How glycogen affects autophagic turnover of Gsy2 in yeast",
+        "description": "Gsy2 helps make glycogen and associates with the polymer. Yeast cells that make glycogen process less tagged Gsy2 during the first day of nitrogen starvation. With prolonged starvation, Atg2, Atg17 and Atg24 support Gsy2 turnover. Atg45 promotes glycogen capture and helps deliver both glycogen and Gsy2 to the vacuole during sporulation.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Isoda et al. studied Saccharomyces cerevisiae. Figure 4D compares glycogen capture during nitrogen starvation in two groups that both lack Atg15. Figure 7A instead compares wild type and cells lacking Atg45 during sporulation in the SEY6210/SEY6211 background. During starvation the authors detected an Atg45 effect on Gsy2 processing in cells that made glycogen. The comparison in glycogen-deficient cells was inconclusive. Recovery together in extracts leaves direct binding open. Release of GFP measures processing of a tagged protein. The site and rate of glycogen hydrolysis remain open in traitmech:000647.",
+        "scope_notes": "Isoda et al. studied Saccharomyces cerevisiae. Figure 1D compares wild type with cells lacking both glycogenins. The negative effect refers to Gsy2 processing during the first day of nitrogen starvation. The experiments leave the step affected by glycogen open. Figures 2D and 2E show that Atg2 and Atg17 also affect a soluble reporter at 48 hours. Figure 4D compares glycogen capture during nitrogen starvation in two groups that both lack Atg15. Figure 7A instead compares wild type and cells lacking Atg45 during sporulation in the SEY6210/SEY6211 background. During starvation the authors detected an Atg45 effect on Gsy2 processing in cells that made glycogen. The comparison in glycogen-deficient cells was inconclusive. Recovery together in extracts leaves direct binding open. Release of GFP measures processing of a tagged protein. The site and rate of glycogen hydrolysis remain open in traitmech:000647.",
         "nodes": [
           {
             "node_id": "autophagy_cargo_atg8",
@@ -252035,6 +252042,35 @@
             "node_type": "TRAIT",
             "grounding": "traitmech:000638",
             "description": "The yeast cell degrades its own protein cargo through vacuolar delivery. Other cargos can use different routes."
+          },
+          {
+            "node_id": "autophagy_glycogen_synthesis",
+            "label": "glycogen biosynthetic process",
+            "grounding": "GO:0005978",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The glycogenins, glycogen synthases and branching enzyme cooperate to make glycogen in the cytosol. The study compares cells that can make this polymer with cells that lack both glycogenins."
+          },
+          {
+            "node_id": "autophagy_cargo_atg2",
+            "label": "Autophagy protein Atg2",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "An annotation for autophagosome assembly would describe a process shared by several proteins. The source identifies Atg2 specifically and the available evidence does not establish an exact whole-protein term.",
+            "gene_symbols": [
+              "ATG2"
+            ],
+            "description": "Loss of Atg2 reduces autophagic processing of both Gsy2 and the soluble reporter Pgk1."
+          },
+          {
+            "node_id": "autophagy_cargo_atg17",
+            "label": "Autophagy protein Atg17",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The comparison distinguishes Atg17 from Atg11 and other factors in the same pathway. A term for a complex or a shared autophagy function would lose that distinction. The local sources do not verify an exact family identifier.",
+            "gene_symbols": [
+              "ATG17"
+            ],
+            "description": "Atg17 supports processing of both reporters after prolonged nitrogen starvation."
           }
         ],
         "edges": [
@@ -252281,6 +252317,86 @@
                 "reference": "DOI:10.1016/j.isci.2024.109810",
                 "snippet": "Yellow arrowhead, autophagic body containing glycogen. Green arrow, autophagosome containing glycogen.",
                 "notes": "The arrowhead and arrow mark different structures in the wild-type section. They provide a spatial comparison. The image does not record the transition between them."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_cargo_gsy2",
+            "predicate": "participates in",
+            "predicate_id": "biolink:participates_in",
+            "object": "autophagy_glycogen_synthesis",
+            "description": "Gsy2 is one of the two yeast glycogen synthases.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "glycogen synthases (Gsy1, Gsy2), and glycogen branching enzyme (Glc3)",
+                "notes": "The authors list the enzymes involved in synthesis. The schematic places Gsy2 at the step that uses UDP-glucose. Its role in synthesis is distinct from its later fate as cargo."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_glycogen_synthesis",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "autophagy_cargo_glycogen",
+            "description": "Yeast cells synthesize and accumulate glycogen during nitrogen starvation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "we observed the synthesis and accumulation of glycogen in the cytoplasm of WT cells",
+                "notes": "The Results describe accumulation upon nitrogen starvation and its absence in cells lacking both glycogenins. Figure 1E provides a matching stain control in cells that lack Atg15. The supplementary panel cited for synthesis was outside this review."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_glycogen_synthesis",
+            "predicate": "causally upstream of, negative effect",
+            "predicate_id": "RO:0002305",
+            "object": "autophagy_vacuolar_gsy2_breakdown",
+            "description": "During the first day of nitrogen starvation, glycogen synthesis limits processing of the Gsy2 reporter. The experiment does not identify the intervening step.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "autophagic degradation of Gsy2, Glc3, and Gph1 was largely enhanced",
+                "notes": "The comparison removes both Glg1 and Glg2. At 24 hours the Gsy2 free GFP fraction is about 0.18 in glycogen-deficient cells and 0.03 in wild type. Pgk1 and Trp4 show smaller differences. The fractions measure processing of proteins."
+              },
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "glycogen suppresses autophagic degradation of these enzymes",
+                "notes": "The genetic comparison supports a negative effect on Gsy2 processing. Association with the polymer could alter capture. The experiment cannot isolate that step or rule out other effects of losing the glycogenins."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_cargo_atg2",
+            "predicate": "acts upstream of or within, positive effect",
+            "predicate_id": "RO:0004032",
+            "object": "autophagy_vacuolar_gsy2_breakdown",
+            "description": "Atg2 supports Gsy2 turnover during prolonged nitrogen starvation. The effect also extends to soluble cargo.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "In atg2\u0394 and atg17\u0394 cells, the degradation of Gsy2 was significantly decreased",
+                "notes": "Figure 2D separates the single deletions. After 48 hours the Atg2 comparison shows little processing relative to wild type. The parallel Pgk1 result in Figure 2E argues for a wider contribution to autophagy."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_cargo_atg17",
+            "predicate": "acts upstream of or within, positive effect",
+            "predicate_id": "RO:0004032",
+            "object": "autophagy_vacuolar_gsy2_breakdown",
+            "description": "Atg17 contributes to Gsy2 processing after 48 hours of nitrogen starvation. Both Gsy2 and Pgk1 show reduced processing in its absence.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "GFP-cleavage assay of Gsy2 in WT, atg2\u0394, atg11\u0394, atg17\u0394, or atg24\u0394 cells after 48 h",
+                "notes": "The Atg17 deletion retains about one fifth of the wild-type signal. Panel E shows a similar reduction for Pgk1. Each panel uses its own wild-type reference and reports three observations per group."
+              },
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "dependent on Atg2, Atg17, and Atg24, but only slightly reduced on Atg11",
+                "notes": "The authors report the same dependence on Atg17 when cells overexpress Atg45. This comparison leaves the order of action open."
               }
             ]
           }
