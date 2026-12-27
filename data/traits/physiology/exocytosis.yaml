@@ -39,17 +39,13 @@ evidence:
 - reference: DOI:10.1016/s0143-4160(98)90030-6
   snippet: This is a detailed characterization of a secretory mutant incapable of
     releasing secretory contents despite normal exocytotic membrane fusion performance.
-  notes: PMID:9681197. Scientific Abstract verified in PubMed XML and Europe PMC metadata.
-    Relevant Methods, Results and Discussion were read in the primary PDF at https://d-nb.info/1107191386/34;
-    pages 349-350 and 354-356, including Figures 6-9, were visually inspected. Paramecium
-    caudatum tnd1 retains condensed cargo despite fusion and extracellular fluorochrome
-    access. Figure 9 shows untriggered mutant cells, not a wildtype experiment. This
-    supports separation of fusion and discharge, not tnd1 as a positive example of
-    completed secretion. Reduced calcium binding is a proposed explanation, not a
-    proven molecular lesion. Other figures and tables were not visually audited. The
-    unchanged excerpt was freshly reverified in native NCBI PubMed XML on 2026-12-15;
-    enclosing PMID/DOI identity and first author Klauke were checked. That abstract
-    refresh does not expand the previously documented full-paper inspection scope.
+  notes: Klauke et al. (1998), PMID:9681197. The indexed abstract describes tnd1.
+    In the original article, Tables 1 and 3 and Figures 1 to 4 show that wild type
+    Paramecium caudatum cells discharge trichocyst contents. Figures 6 and 7 show
+    accessible material retained by the mutant. Figure 9 shows spontaneous fusion
+    in untriggered mutant cells. Figure 10 compares expansion in isolated organelles.
+    The images support a physical mechanism for rapid release. The authors suggest
+    a role for reduced calcium binding in tnd1. The molecular lesion remains open.
 discussions:
 - discussion_id: exocytosis-scope-and-mapping
   prompt: Separate the secretion phenotype from its component steps.
@@ -72,31 +68,47 @@ discussions:
     scope.
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: A source-qualified yeast Sec3/Sso2 mechanism and a laboratory secretion
-    reference now support one causal branch. Full 2017 main and supplemental sources,
-    the 2022 follow-up and a current Sso2 sequence reference were assessed. Natural
-    strain provenance for the historical ciliates remains unresolved; the fusion-only
-    tnd1 mutant is still boundary evidence. Other microbial mechanisms and regulated
-    release routes are not inferred from yeast. The graph preserves cross-assay inference,
-    construct/protocol and statistical inconsistencies, partial structural models
-    and distinct experimental backgrounds. The 2022 NPY recruitment model and exclusive
-    Sec3 mediation remain unproven, and no M7 liposome-fusion assay was performed.
-    Sec3 lacks an accepted exact experimental protein example. The historical CBORG
-    budget failures and bounded notice searches are access limitations, not independent
-    scientific sign-off or exhaustive notice clearance. The 2022 table places the
-    M7 cellular strains in MATalpha backgrounds while WT/M5/M6 controls are MATa;
-    these comparisons are not asserted to be otherwise-identical genotypes. Co-IP
-    strain names are HY3447/HY3448 in the table versus NY3447/NY3448 in the caption.
-    The initial text extractor omitted alpha symbols; raw OOXML and rendered tables
-    resolve that extraction defect. M5/M7 include a flanking E8 substitution. All
-    nine follow-up main figures and both strain tables were inspected, but supplemental
-    figure pixels and raw gels were not. Reported binding uncertainties and malformed
-    statistical/normalization descriptions are not converted into exact quantitative
-    graph parameters.
+  rationale: 'In Paramecium caudatum, opening a pore and releasing cargo are separable
+    events. The new ciliate graph covers the rapid expansion of trichocyst contents.
+    What controls expansion and how does the slower extrusion reported by Knoll et
+    al. occur? The observations leave both questions open. The ciliate example concerns
+    a wild type laboratory stock. The yeast and ciliate studies address different
+    mechanisms.
+
+
+    A source-qualified yeast Sec3/Sso2 mechanism and a laboratory secretion reference
+    now support one causal branch. Full 2017 main and supplemental sources, the 2022
+    follow-up and a current Sso2 sequence reference were assessed. Natural strain
+    provenance for the historical ciliates remains unresolved; the fusion-only tnd1
+    mutant is still boundary evidence. The yeast data do not establish regulated release
+    in ciliates. The graph preserves cross-assay inference, construct/protocol and
+    statistical inconsistencies, partial structural models and distinct experimental
+    backgrounds. The 2022 NPY recruitment model and exclusive Sec3 mediation remain
+    unproven, and no M7 liposome-fusion assay was performed. Sec3 lacks an accepted
+    exact experimental protein example. The historical CBORG budget failures and bounded
+    notice searches are access limitations, not independent scientific sign-off or
+    exhaustive notice clearance. The 2022 table places the M7 cellular strains in
+    MATalpha backgrounds while WT/M5/M6 controls are MATa; these comparisons are not
+    asserted to be otherwise-identical genotypes. Co-IP strain names are HY3447/HY3448
+    in the table versus NY3447/NY3448 in the caption. The initial text extractor omitted
+    alpha symbols; raw OOXML and rendered tables resolve that extraction defect. M5/M7
+    include a flanking E8 substitution. All nine follow-up main figures and both strain
+    tables were inspected, but supplemental figure pixels and raw gels were not. Reported
+    binding uncertainties and malformed statistical/normalization descriptions are
+    not converted into exact quantitative graph parameters.'
   posed_by: codex
   posed_date: '2026-10-06'
   attaches_to:
   - causal_graphs#exocy_yeast_snare_secretion
+  - causal_graphs#exocy_ciliate_matrix_expansion
+  evidence:
+  - reference: PMID:7684653
+    supports: PARTIAL
+    snippet: trichocyst contents were slowly extruded followed by resealing of the
+      fused membranes
+    explanation: Knoll and colleagues describe slow extrusion in Paramecium and report
+      some abnormal resealing. The abstract does not establish whether the same expansion
+      step drives both rapid and slow discharge.
 curation_history:
 - timestamp: '2026-10-06T08:06:46Z'
   curator: codex
@@ -124,6 +136,13 @@ curation_history:
     reused species object, with actual library receipts. Preserve the broader microbial
     phenotype, historical ciliate boundary evidence and open mapping question. Definition,
     hierarchy and PROPOSED status remain unchanged.
+  llm_assisted: true
+- timestamp: '2026-12-27T17:25:57Z'
+  curator: codex
+  action: ADD_CILIATE_EXOCYTOSIS_MECHANISM
+  changes: Separate fusion and exposure from matrix expansion. Cite intact cells and
+    isolated organelles, retain the mutant as a comparison and add the wild type ciliate
+    as a laboratory example. Preserve the yeast mechanism.
   llm_assisted: true
 causal_graphs:
 - graph_id: exocy_yeast_snare_secretion
@@ -316,6 +335,117 @@ causal_graphs:
         source control and relative defects in mutants, not total emptying of every
         vesicle, complete abolition in mutants, a free-medium release requirement
         or a universal calcium dependence.
+- graph_id: exocy_ciliate_matrix_expansion
+  title: How a ciliate expels trichocyst contents through a fusion pore
+  description: In Paramecium caudatum, fusion exposes a packed matrix to the exterior.
+    Rapid expansion of the matrix drives the contents out as a needle.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: Klauke et al. observed release from wild type cells and compared the
+    shapes of isolated trichocysts. In the tnd1 mutant a marker reaches condensed
+    material through openings that can persist for hours. The electron micrographs
+    show untriggered mutant cells. The authors did not track one pore across these
+    experiments. This graph covers rapid discharge. Knoll et al. (PMID:7684653) describe
+    slower extrusion in Paramecium under different conditions. The identity of the
+    molecular defect in tnd1 and the trigger for fusion remain open.
+  physical_driver: exocy_trichocyst_expansion
+  nodes:
+  - node_id: exocy_trichocyst
+    label: trichocyst
+    grounding: GO:0055039
+    node_type: ORGANELLE
+    description: A membrane encloses a compact matrix. Trichocysts lie just inside
+      the cell surface of Paramecium caudatum.
+  - node_id: exocy_trichocyst_membrane_fusion
+    label: membrane fusion
+    grounding: GO:0061025
+    node_type: BIOLOGICAL_PROCESS
+    description: The membrane of a responding trichocyst joins the plasma membrane
+      of the ciliate.
+  - node_id: exocy_exposed_matrix
+    label: Exposure of the trichocyst matrix through a fusion pore
+    node_type: STATE
+    description: Material inside the trichocyst is accessible from outside the cell.
+      The matrix can remain compact in this state.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: This state describes access through an opening. GO:0061025 denotes
+      the membrane merger and GO:0099500 includes release of contents. Neither identifies
+      exposure while contents can still be retained.
+  - node_id: exocy_trichocyst_expansion
+    label: Lengthwise expansion of the trichocyst matrix
+    node_type: BIOLOGICAL_PROCESS
+    description: The packed contents of an open trichocyst stretch into a long needle.
+      This change in shape drives rapid extrusion through the opening.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The matrix changes shape inside a secretory organelle. GO:0055039
+      names the organelle, while GO:0099500 describes the membrane and release event.
+      Neither names this change in the cargo.
+  - node_id: exocy_ciliate_secretion
+    label: exocytosis
+    node_type: TRAIT
+    grounding: traitmech:000637
+    description: The cell discharges material from a membrane-bounded compartment
+      through a fusion pore. In this example, needles extend beyond the cell surface.
+  edges:
+  - subject: exocy_trichocyst
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: exocy_trichocyst_membrane_fusion
+    description: The trichocyst supplies the membrane that joins the plasma membrane.
+    evidence:
+    - reference: DOI:10.1016/s0143-4160(98)90030-6
+      snippet: trichocysts whose membranes have fused in the absence of contents discharge
+      notes: Klauke et al., Figure 6. The authors identify the organelle membrane
+        involved. Figure 9c and 9e show the transition to the cell membrane in untriggered
+        tnd1 cells. Table 1 reports fusion in responding wild type cells as well.
+  - subject: exocy_trichocyst_membrane_fusion
+    predicate: causes
+    predicate_id: biolink:causes
+    object: exocy_exposed_matrix
+    description: Fusion opens a route from the medium to the trichocyst matrix.
+    evidence:
+    - reference: DOI:10.1016/s0143-4160(98)90030-6
+      snippet: Binding occurs only once membrane fusion has occurred
+      notes: Page 353 and Figures 6 and 7. An external marker reaches the contents
+        after fusion. Table 1 uses this binding as the readout of fusion. The two
+        scores therefore share evidence.
+  - subject: exocy_exposed_matrix
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: exocy_ciliate_secretion
+    description: The opening provides a path for cargo to leave. Condensed material
+      can stay in place even after the path opens.
+    evidence:
+    - reference: DOI:10.1016/s0143-4160(98)90030-6
+      snippet: no retention of condensed trichocyst contents after stimulation
+      notes: Figure 7 compares wild type cells with mutant cells that retain material
+        at openings. Figures 1 and 2 show expulsion in wild type cells. A missing
+        fluorescent spot by itself would be ambiguous.
+    - reference: DOI:10.1016/s0143-4160(98)90030-6
+      snippet: only wt cells release trichocysts
+      notes: Figures 1 to 4 and Table 3. The authors report fusion in both groups
+        in each of six paired comparisons and discharge only in the wild type. The
+        intervals in Table 3 describe the fraction of trichocysts released.
+  - subject: exocy_trichocyst_expansion
+    predicate: causes
+    predicate_id: biolink:causes
+    object: exocy_ciliate_secretion
+    description: As the matrix lengthens into a needle, it extends through the pore
+      to the exterior.
+    evidence:
+    - reference: DOI:10.1016/s0143-4160(98)90030-6
+      snippet: normal extrusion by decondensation
+      notes: Page 353. The authors distinguish rapid extrusion from delayed loss of
+        material that had remained at an opening.
+    - reference: DOI:10.1016/s0143-4160(98)90030-6
+      snippet: readily stretched to needles, as occurring in vivo during exocytosis
+      notes: Page 355 and Figure 10. Isolated wild type trichocysts stretch while
+        tnd1 trichocysts remain compact. The isolated organelles establish the capacity
+        for expansion. Figures 1 and 2 show discharge from intact cells.
+    - reference: DOI:10.1016/s0143-4160(98)90030-6
+      snippet: vigorous trichocyst expulsion as long needles
+      notes: Page 352. The authors distinguish needles that emerge from the cell from
+        the shorter curved cilia. The images leave the force and the duration of a
+        single expansion unresolved.
 canonical_examples:
 - taxon_id: NCBITaxon:4932
   taxon_label: Saccharomyces cerevisiae
@@ -328,3 +458,10 @@ canonical_examples:
     S288c genotype. The sequence-qualified Sso2 reference is a separate molecular
     identity. Neither the fusion-only Paramecium mutant nor the bacterial protein-expression
     host is a positive trait exemplar.
+- taxon_id: NCBITaxon:5885
+  taxon_label: Paramecium caudatum
+  reference: DOI:10.1016/s0143-4160(98)90030-6
+  note: Klauke et al., Figures 1 and 2 and Tables 1 and 3. Stimulated wild type cells
+    released elongated trichocyst contents. The comparison strain tnd1 retained compact
+    material despite membrane fusion. This example refers to the wild type laboratory
+    stock. Its collection history remains unresolved.
