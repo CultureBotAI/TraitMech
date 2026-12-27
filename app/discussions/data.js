@@ -18863,15 +18863,19 @@ window.searchData = [
   "source_id": "traitmech:000631",
   "source_file": "myzocytosis.yaml",
   "attaches_to": [],
-  "rationale": "In Oxytoxum lohmannii, a current brings prey to the front of the cell. Shrinkage of the prey and deformation of plastids show what happens during transfer. They leave the force driving it unresolved. The time over which a prey cell shrinks and the duration of an entire feeding event measure different things. A plastid inside a grazer can also remain after the grazer has engulfed a whole cell and discarded other material. To distinguish the routes, the observation must establish what crosses the feeding connection. The driver needs evidence in that same feeding event or a directly comparable one. In Cooney et al., the isolate used for molecular data differs from the one imaged. The role of trichocysts in capture remains uncertain. The earlier Colpodella review found that fixed sections and membrane staining could not establish a specific role for actin. The earlier experiments it cited were outside that review. The Karlodinium study did not measure the proposed toxin. Similarity to other forms of feeding or invasion alone cannot establish a shared apparatus.",
+  "rationale": "In Oxytoxum lohmannii, a current brings prey to the front of the cell. Shrinkage of the prey and deformation of plastids show what happens during transfer. They leave the force driving it unresolved. The time over which a prey cell shrinks and the duration of an entire feeding event measure different things. A plastid inside a grazer can also remain after the grazer has engulfed a whole cell and discarded other material. To distinguish the routes, the observation must establish what crosses the feeding connection. The driver needs evidence in that same feeding event or a directly comparable one. In Cooney et al., the isolate used for molecular data differs from the one imaged. The role of trichocysts in capture remains uncertain. The earlier Colpodella review found that fixed sections and membrane staining could not establish a specific role for actin. The earlier experiments it cited were outside that review. The Karlodinium study did not measure the proposed toxin. Similarity to other forms of feeding or invasion alone cannot establish a shared apparatus. A diatom\u2019s contents can contract during pallium feeding, when the grazer wraps its prey in a veil. Contraction alone therefore cannot identify tube feeding. The two feeding structures also share similar arrangements of microtubules. In some tube feeders a plate may have to move aside to admit a large food vacuole. That proposal concerns the width of the opening. It leaves the force moving material through the tube unexplained.",
   "num_experiments": 0,
-  "num_evidence": 5,
+  "num_evidence": 9,
   "evidence_refs": [
    "DOI:10.1111/jeu.13050",
    "DOI:10.1111/jeu.13050",
    "DOI:10.1038/s41598-024-56848-y",
    "DOI:10.1038/s41598-024-56848-y",
-   "DOI:10.1073/pnas.2220100120"
+   "DOI:10.1073/pnas.2220100120",
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1111/j.1529-8817.1986.tb00021.x",
+   "DOI:10.1111/j.0022-3646.1992.00069.x",
+   "DOI:10.1111/j.0022-3646.1992.00069.x"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/myzocytosis.html#myzocytosis-native-feeding-mechanism"
