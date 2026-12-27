@@ -59,52 +59,121 @@ canonical_examples:
 causal_graphs:
 - graph_id: ballistospore_coalescence_and_motion
   title: Physical basis of ballistospore discharge
-  description: The graph covers the motion of a mature spore. It stops at release.
+  description: As Buller’s drop grows, it meets liquid on the spore. The decrease
+    in surface free energy on fusion powers the movement of liquid that imparts momentum
+    to the spore.
   scope_status: PHYSICAL_MECHANISM
-  scope_notes: Images show a drop moving with a departing spore. The authors use physical
-    analysis to explain why the spore moves. The graph excludes spore development
-    and later flight. Observations on model particles do not establish a fungal protein
-    mechanism.
+  scope_notes: The physical explanation covers a mature spore up to detachment. Stolze-Rybczynski
+    et al. observed launches in seven species. Their images show a drop traveling
+    with Armillaria tabescens. They inferred the energy change from drop shape. The
+    yeast measurements concern Sporobolomyces salmonicolor NPM01. Drop shape varies
+    among species, and the fraction of energy spent on detachment remains uncertain.
   physical_driver: ballistospore_drop_coalescence
   nodes:
+  - node_id: ballistospore_drop_growth
+    label: Growth of Buller's drop toward liquid on the spore
+    node_type: BIOLOGICAL_PROCESS
+    description: Water condenses at the base of a mature spore and on the adjacent
+      surface. The growing drop brings the two liquid surfaces into contact.
   - node_id: ballistospore_drop_coalescence
     label: Coalescence of liquid on the spore surface
     node_type: BIOLOGICAL_PROCESS
-    description: Liquid on the spore surface merges with a drop. The authors attribute
-      the accompanying motion to surface tension.
+    description: Buller’s drop merges with liquid on the adjacent spore surface. That
+      liquid need not form a conspicuous lens.
+  - node_id: ballistospore_surface_energy_decrease
+    label: Decrease in surface free energy
+    node_type: STATE
+    description: The merged liquid has less surface free energy than the separate
+      drops. The difference supplies energy for motion.
+  - node_id: ballistospore_liquid_displacement
+    label: Rapid movement of liquid onto the spore
+    node_type: BIOLOGICAL_PROCESS
+    description: Buller’s drop moves from the small projection at the base of the
+      spore onto the adjacent wet surface. This redistributes mass.
   - node_id: ballistospore_momentum
     label: Momentum imparted to a mature spore
     node_type: STATE
-    description: The spore has acquired momentum during coalescence.
+    description: The rapid redistribution of liquid imparts forward momentum to the
+      mature spore.
   - node_id: ballistospore_release_trait
     label: ballistospore discharge
     node_type: TRAIT
     grounding: traitmech:000661
   edges:
+  - subject: ballistospore_drop_growth
+    predicate: causes
+    predicate_id: biolink:causes
+    object: ballistospore_drop_coalescence
+    description: The growing drop merges with the adjacent liquid when the two surfaces
+      meet.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: the expanding drops coalesce when their surfaces make contact
+      notes: Stolze-Rybczynski et al. describe contact as the onset of fusion. Figure
+        1a shows the starting geometry in Tilletia caries. It is a still image from
+        a different species than the sequence in Figure 1c.
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: Buller's drop forms by condensation of water upon the spore surface
+      notes: The authors identify condensation as the source of the growing drop.
+        Its size at contact depends on the shape and wetting of the spore surface.
   - subject: ballistospore_drop_coalescence
     predicate: causes
     predicate_id: biolink:causes
-    object: ballistospore_momentum
-    description: The authors attribute the change in momentum to coalescence.
+    object: ballistospore_surface_energy_decrease
+    description: Coalescence reduces the surface free energy of the liquid.
     evidence:
     - reference: DOI:10.1371/journal.pone.0004163
-      snippet: a fast redistribution of mass, which imparts momentum to the spore
-      notes: Stolze-Rybczynski et al. (2009) explain momentum transfer in the Introduction.
-        Figure 1c shows a drop accompanying a departing spore of Armillaria tabescens.
-        Table 1 reports measurements for Sporobolomyces salmonicolor. Figure 3 shows
-        modeled trajectories.
+      snippet: the collapse of the drop is associated with at least a 20% decrease
+        in surface free energy
+      notes: The authors estimate this change for Armillaria tabescens, in which the
+        departing spore carries a distinct hemisphere of liquid. The estimate applies
+        to that geometry. They did not measure this percentage in the yeast.
+  - subject: ballistospore_surface_energy_decrease
+    predicate: causes
+    predicate_id: biolink:causes
+    object: ballistospore_liquid_displacement
+    description: The decrease in surface free energy powers the movement of liquid.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: fluid movement is powered by the reduction in free energy (surface
+        tension) when the two drops fuse
+      notes: This is the physical explanation for the movement. The images show positions
+        of the liquid and spore. They do not measure energy.
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: Buller's drop flips onto the spore and is carried as a discrete hemisphere
+        during the launch
+      notes: In Armillaria tabescens the liquid on the spore lacks the prominent lens
+        seen in Figure 1a. The authors identify the drop in the departing pair in
+        Figure 1c.
+  - subject: ballistospore_liquid_displacement
+    predicate: causes
+    predicate_id: biolink:causes
+    object: ballistospore_momentum
+    description: The sudden shift of liquid imparts momentum to the spore.
+    evidence:
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: This fluid movement causes a fast redistribution of mass, which imparts
+        momentum to the spore
+      notes: The authors connect the motion of the liquid to that of the spore. Table
+        1 gives initial speeds for six launches in Sporobolomyces salmonicolor. The
+        yeast flight distance is a calculation.
   - subject: ballistospore_momentum
     predicate: causes
     predicate_id: biolink:causes
     object: ballistospore_release_trait
-    description: The momentum imparted to the mature spore accounts for its departure.
+    description: The impulse from the moving liquid propels the spore away from its
+      support.
     evidence:
     - reference: DOI:10.1242/jeb.029975
       snippet: creates a momentum that propels the spore forward
-      notes: Noblin, Yang and Dumais (2009), abstract. The authors relate movement
-        of the spore to momentum transfer. This supports the physical explanation
-        across studies without attributing their observations to the yeast isolate
-        in the other paper.
+      notes: Noblin, Yang and Dumais describe propulsion and distinguish the work
+        of detachment from the kinetic energy of the departing spore. Their abstract
+        identifies Sporobolomyces yeasts without specifying strain NPM01.
+    - reference: DOI:10.1371/journal.pone.0004163
+      snippet: the formation and collapse of the Buller's drop on the wet spore surface
+      notes: Stolze-Rybczynski et al. attribute discharge in all seven species to
+        this process. Figure 1c shows the drop departing with the spore in Armillaria
+        tabescens. Figure 3 shows calculated trajectories.
 discussions:
 - discussion_id: ballistospore-discharge-scope-and-hierarchy
   prompt: Review dispersal hierarchy without equating formation and discharge.
@@ -171,4 +240,11 @@ curation_history:
     after checking the primary reports, written supplement and source taxonomy. Keep
     the hierarchy question open. Preserve the definition, canonical example and all
     existing evidence.
+  llm_assisted: true
+- timestamp: '2026-12-27T07:49:34Z'
+  curator: codex
+  action: TRACE_DROP_CONTACT_AND_MOMENTUM_TRANSFER
+  changes: Trace the movement of liquid between coalescence and momentum transfer.
+    Distinguish species in the images and yeast measurements. Keep the energy estimate
+    specific to Armillaria tabescens and leave the work of detachment unresolved.
   llm_assisted: true
