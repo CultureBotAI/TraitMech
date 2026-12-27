@@ -111,12 +111,31 @@ discussions:
     activity before adding a TraitRecord xref.
   kind: CURATION_TODO
   status: OPEN
-  rationale: An exact organism-level external ontology match remains unresolved. A
-    broad phosphatase molecular function does not establish this reporter specificity
-    or the corresponding cellular enzyme-production phenotype; no exhaustive live-ontology
-    absence is claimed.
+  rationale: MicrO groups several Naphthol AS-BI names under the phosphoamidase assay
+    (MICRO:0000670). Its formal definition points to N-phosphocreatine and creatine.
+    The linked activity (GO:0050187) hydrolyzes a phosphorus–nitrogen bond. The Naphthol
+    AS-BI phosphate test concerns a phosphate ester. An assay name cannot establish
+    an exact match to this cellular phenotype or identify its enzyme.
   posed_by: codex
   posed_date: '2026-09-12'
+  evidence:
+  - reference: https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl
+    snippet: N-phosphocreatine + H2O <=> creatine + phosphate
+    supports: PARTIAL
+    explanation: The assay definition gives this example. Its formal restrictions
+      also refer to N-phosphocreatine (CHEBI:17287), creatine (CHEBI:16919) and phosphoamidase
+      activity. The Naphthol AS-BI names occur in the descriptive text and related
+      synonyms.
+  - reference: https://release.geneontology.org/2026-08-05/ontology/go-basic.obo
+    snippet: hydrolase activity, acting on phosphorus-nitrogen bonds
+    supports: PARTIAL
+    explanation: GO:0050187 points to RHEA:12977 and the creatine reaction. Transferring
+      this function to the reporter would change both the substrate and the bond.
+  - reference: https://release.geneontology.org/2026-08-05/ontology/go-basic.obo
+    snippet: hydrolysis of a phosphoric monoester
+    supports: PARTIAL
+    explanation: This broader function describes the bond class for an O-linked phosphate
+      monoester. It leaves the identity of the reporter and the protein open.
 - discussion_id: naphthol-as-bi-phosphohydrolase-activity-causal-graph-source-gap
   prompt: Identify a microbial protein directly responsible for authenticated Naphthol-AS-BI-phosphate
     hydrolysis and verify the supported reaction products before adding a causal graph.
@@ -141,7 +160,15 @@ discussions:
     reaction product accumulated, and diffusion can affect that pattern. These observations
     leave the catalyst and the identities of both products unresolved. A graph of
     reporter hydrolysis would need direct evidence for those links. A native substrate,
-    a cellular location and a physiological benefit each need separate evidence.'
+    a cellular location and a physiological benefit each need separate evidence.
+
+
+    Which product would a single cut release? MicrO names a phosphate ester of an
+    anisidide and proposes 7-bromo-2-naphthol as the product. Cleaving just the phosphate
+    ester would leave the amide attached. The expected organic fragment would retain
+    18 carbons and one nitrogen. A bromonaphthol has ten carbons and no nitrogen.
+    The color reading cannot resolve this discrepancy. The glucuronide in test 15
+    has a related reporter but a different bond to cleave.'
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
@@ -214,6 +241,20 @@ discussions:
       Row 42 lacks the asterisk that identifies activities also detected by API ZYM.
       Table 4 omits column 42 and gives no direction for that result. The wording
       alone cannot establish whether the formulations differed.
+  - reference: https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl
+    snippet: producing 7-bromo-2-naphthol
+    supports: PARTIAL
+    explanation: The same definition names 7-bromo-3-hydroxy-2-naphthoic-o-anisidide
+      phosphate as a substrate. Hydrolysis of the phosphate alone cannot remove the
+      group containing the amide nitrogen. No product measurement accompanies this
+      wording.
+  - reference: https://ftp.ebi.ac.uk/pub/databases/chebi/archive/rel254/ontology/chebi.obo
+    snippet: 6-bromo-3-[(2-methoxyphenyl)carbamoyl]naphthalen-2-yl
+    supports: PARTIAL
+    explanation: The definition of the AS-BI glucuronide retains a substituted carboxamide.
+      Subtracting glucuronic acid after adding water gives C18H14BrNO3 for the neutral
+      organic fragment. This is a structural comparison with test 15. It cannot establish
+      which products formed in test 12.
 curation_history:
 - timestamp: '2026-09-12T15:09:52Z'
   curator: codex
@@ -280,4 +321,12 @@ curation_history:
   changes: Trace the granule and gel observations in Aspergillus niger to the original
     figures. Identify A. nidulans as the species in the cited purification. Preserve
     both 1986 assay labels and leave the reagent identity and catalytic protein open.
+  llm_assisted: true
+- timestamp: '2026-12-27T18:53:13Z'
+  curator: codex
+  action: DISTINGUISH_NAPHTHOL_REPORTER_BONDS
+  changes: Trace the assay restrictions to the GO bond classes and ChEBI compounds.
+    Check whether the proposed organic product retains the carboxamide after loss
+    of phosphate. Separate the structural comparison with the glucuronide from measured
+    products. Leave the exact mapping, catalyst and products open.
   llm_assisted: true

@@ -19196,10 +19196,14 @@ window.searchData = [
   "source_id": "traitmech:000174",
   "source_file": "naphthol_as_bi_phosphohydrolase_activity.yaml",
   "attaches_to": [],
-  "rationale": "An exact organism-level external ontology match remains unresolved. A broad phosphatase molecular function does not establish this reporter specificity or the corresponding cellular enzyme-production phenotype; no exhaustive live-ontology absence is claimed.",
+  "rationale": "MicrO groups several Naphthol AS-BI names under the phosphoamidase assay (MICRO:0000670). Its formal definition points to N-phosphocreatine and creatine. The linked activity (GO:0050187) hydrolyzes a phosphorus\u2013nitrogen bond. The Naphthol AS-BI phosphate test concerns a phosphate ester. An assay name cannot establish an exact match to this cellular phenotype or identify its enzyme.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 3,
+  "evidence_refs": [
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://release.geneontology.org/2026-08-05/ontology/go-basic.obo",
+   "https://release.geneontology.org/2026-08-05/ontology/go-basic.obo"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/naphthol_as_bi_phosphohydrolase_activity.html#naphthol-as-bi-phosphohydrolase-activity-xref-gap"
  },
@@ -19215,9 +19219,9 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "Two links are missing. The substrate in a historical panel must be identifiable, and the reaction must be attributable to a particular microbial protein.\n\nThe 2009 API ZYM instructions specify Naphthol AS-BI phosphate for test 12. The 1986 tables use different names for the substrates. The test number alone cannot resolve whether the reagents were the same. Acid phosphatase also gives an unreliable proxy for this reaction. CPCC 101082\u1d40 and H-12\u1d40 show opposite combinations of the two results.\n\nThe bacterial panels measure activity in whole cells. In Aspergillus niger 1617, several gel bands stained with the reporter. The purification that Nagasaki cites concerns another species. In Asteromonas gracilis, the azo dye marked where the reaction product accumulated, and diffusion can affect that pattern. These observations leave the catalyst and the identities of both products unresolved. A graph of reporter hydrolysis would need direct evidence for those links. A native substrate, a cellular location and a physiological benefit each need separate evidence.",
+  "rationale": "Two links are missing. The substrate in a historical panel must be identifiable, and the reaction must be attributable to a particular microbial protein.\n\nThe 2009 API ZYM instructions specify Naphthol AS-BI phosphate for test 12. The 1986 tables use different names for the substrates. The test number alone cannot resolve whether the reagents were the same. Acid phosphatase also gives an unreliable proxy for this reaction. CPCC 101082\u1d40 and H-12\u1d40 show opposite combinations of the two results.\n\nThe bacterial panels measure activity in whole cells. In Aspergillus niger 1617, several gel bands stained with the reporter. The purification that Nagasaki cites concerns another species. In Asteromonas gracilis, the azo dye marked where the reaction product accumulated, and diffusion can affect that pattern. These observations leave the catalyst and the identities of both products unresolved. A graph of reporter hydrolysis would need direct evidence for those links. A native substrate, a cellular location and a physiological benefit each need separate evidence.\n\nWhich product would a single cut release? MicrO names a phosphate ester of an anisidide and proposes 7-bromo-2-naphthol as the product. Cleaving just the phosphate ester would leave the amide attached. The expected organic fragment would retain 18 carbons and one nitrogen. A bromonaphthol has ten carbons and no nitrogen. The color reading cannot resolve this discrepancy. The glucuronide in test 15 has a related reporter but a different bond to cleave.",
   "num_experiments": 0,
-  "num_evidence": 11,
+  "num_evidence": 13,
   "evidence_refs": [
    "DOI:10.14202/vetworld.2024.143-149",
    "DOI:10.1128/JCM.43.8.3713-3717.2005",
@@ -19229,7 +19233,9 @@ window.searchData = [
    "DOI:10.2323/jgam.14.263",
    "DOI:10.2323/jgam.14.263",
    "DOI:10.1007/BF00429320",
-   "DOI:10.1007/BF00429320"
+   "DOI:10.1007/BF00429320",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://ftp.ebi.ac.uk/pub/databases/chebi/archive/rel254/ontology/chebi.obo"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/naphthol_as_bi_phosphohydrolase_activity.html#naphthol-as-bi-phosphohydrolase-activity-causal-graph-source-gap"
