@@ -12091,13 +12091,15 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "Fresh NCBI taxon 47266 resolves Dactylellina cionopaga at species rank and retains Monacrosporium cionopagum and Dactylella cionopaga synonyms. The 2012 AS3.6776 (SQ27-3) soil-isolate example is now explicitly supported, but it is not equated to the 2020 YMF1.00569 or 2016 YMF1.01472 stock. Full Su2016 Methods establish a reported culture-collection context for YMF1.01472, not its isolation origin. Snodprot is a specific sequence-defined lead: current unreviewed UniProt G3FEJ1 (143 residues, entry 22/sequence 1) links AS3.6776, JF699730/AEN99945.1 and the 2012 paper. Current automatic signal-peptide prediction spans residues 1-19 whereas the paper predicted 17; neither is a measured cleavage site. Its temporal expression, fixed-sample localization and recombinant effects on nematode behavior do not establish fungal column formation. There is no column-specific Snodprot deletion/rescue or direct receptor interaction in the inspected paper; its proposed neuronal targets are hypotheses. Ji2020 adhesion-gene expansion and upregulation are correlations, with the cited perturbation performed in a network-former. Ammonia induction provides environmental-response evidence but no column-specific molecular sensor or signaling chain. Formation, adhesion, capture, penetration and digestion remain separate. A qualified natural phenotype example and an exact protein-reference lead do not close the graph gap; no mechanism is transferred from nets, knobs or rings and no generic placeholder is added. This is a bounded unresolved gap, not an assertion that no relevant mechanism exists anywhere.",
+  "rationale": "Fresh NCBI taxon 47266 resolves Dactylellina cionopaga at species rank and retains Monacrosporium cionopagum and Dactylella cionopaga synonyms. The 2012 AS3.6776 (SQ27-3) soil-isolate example is now explicitly supported, but it is not equated to the 2020 YMF1.00569 or 2016 YMF1.01472 stock. Full Su2016 Methods establish a reported culture-collection context for YMF1.01472, not its isolation origin. Snodprot is a specific sequence-defined lead: current unreviewed UniProt G3FEJ1 (143 residues, entry 22/sequence 1) links AS3.6776, JF699730/AEN99945.1 and the 2012 paper. Current automatic signal-peptide prediction spans residues 1-19 whereas the paper predicted 17; neither is a measured cleavage site. Its temporal expression, fixed-sample localization and recombinant effects on nematode behavior do not establish fungal column formation. There is no column-specific Snodprot deletion/rescue or direct receptor interaction in the inspected paper; its proposed neuronal targets are hypotheses. Ji2020 adhesion-gene expansion and upregulation are correlations, with the cited perturbation performed in a network-former. Ammonia induction provides environmental-response evidence but no column-specific molecular sensor or signaling chain. Formation, adhesion, capture, penetration and digestion remain separate. A qualified natural phenotype example and an exact protein-reference lead do not close the graph gap; no mechanism is transferred from nets, knobs or rings and no generic placeholder is added. This is a bounded unresolved gap, not an assertion that no relevant mechanism exists anywhere.\n\nWhat did the authors count? In Figure 1B of Yu et al., the two curves represent traps and adhering nematodes. The graph gives no separate count for columns. The two arrows in Figure 5B identify examples of columns in the same isolate. The image does not show the order in which the cells formed. In Su et al., the graph of trap counts concerns another species. Neither graph tracks the appearance of a column in an individual hypha.",
   "num_experiments": 0,
-  "num_evidence": 3,
+  "num_evidence": 5,
   "evidence_refs": [
    "DOI:10.1271/bbb.120173",
    "DOI:10.1111/lam.12557",
-   "DOI:10.1016/j.isci.2020.101057"
+   "DOI:10.1016/j.isci.2020.101057",
+   "DOI:10.1271/bbb.120173",
+   "DOI:10.1111/lam.12557"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_adhesive_column_trap_formation.html#adhesive-column-strains-and-mechanism"
@@ -12112,11 +12114,14 @@ window.searchData = [
   "source_id": "traitmech:000681",
   "source_file": "fungal_adhesive_column_trap_formation.yaml",
   "attaches_to": [],
-  "rationale": "The current definition retains serially arranged cells, supported by Ji's Introduction. The newly inspected 2020 Transparent Methods, Fungal strains, PDF page 12, describes columns containing one or more cells. Preserve this source-level difference pending review of single-cell columns versus knobs; do not silently broaden the child or make cell number the sole discriminator. Both usages fit fungal nematode-trap formation, so this question does not reopen the resolved parent gap. The supplement names YMF1.00569 from Deqin soil, not the 2016 paper's YMF1.01472. That provenance does not establish identity between the strains or a canonical example. The earlier evidence notes record limited supplement access at initial curation; this follow-up adds the inspected page without claiming a complete supplement audit.",
+  "rationale": "The current definition retains serially arranged cells, supported by Ji's Introduction. The newly inspected 2020 Transparent Methods, Fungal strains, PDF page 12, describes columns containing one or more cells. Preserve this source-level difference pending review of single-cell columns versus knobs; do not silently broaden the child or make cell number the sole discriminator. Both usages fit fungal nematode-trap formation, so this question does not reopen the resolved parent gap. The supplement names YMF1.00569 from Deqin soil, not the 2016 paper's YMF1.01472. That provenance does not establish identity between the strains or a canonical example. The earlier evidence notes record limited supplement access at initial curation; this follow-up adds the inspected page without claiming a complete supplement audit.\n\nThe position of the adhesive surface helps distinguish the forms. Ji et al. describe a series of cells in a column and a bulb at the end of a stalk in a knob. Figure 1G shows several columns. The number of columns in view gives no cell count for any one of them. The measurements in Figure 2 concern the thickness of material on the surface. Even the word \u201cbranch\u201d is ambiguous. Two papers call structures in Monacrosporium haptotylum branches and knobs, respectively. A report of a single cell needs enough detail to tell where the adhesive surface lies and how that cell relates to the supporting hypha.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 4,
   "evidence_refs": [
-   "DOI:10.1016/j.isci.2020.101057"
+   "DOI:10.1016/j.isci.2020.101057",
+   "DOI:10.1016/j.isci.2020.101057",
+   "DOI:10.1371/journal.pgen.1006017",
+   "DOI:10.1271/bbb.120173"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_adhesive_column_trap_formation.html#adhesive-column-cell-count-scope"
