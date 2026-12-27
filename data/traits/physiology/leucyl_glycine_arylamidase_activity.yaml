@@ -66,6 +66,12 @@ evidence:
     are unreported. The positive list on p. 1560 distinguishes leucyl glycine arylamidase
     from the separate leucine and glycine tests. The superscript T marks the type
     strain. CAM030, ACAM 1065 and CIP 108537 refer to the same isolate.
+- reference: DOI:10.1371/journal.pone.0251791
+  snippet: leucyl glycine arylamidase, alanine arylamidase
+  notes: Na et al. (2021), Table 1 and the species description. The Leu-Gly row is
+    positive for strain E39ᵀ in column 1. The table footnote lists both leucine arylamidase
+    and glycine arylamidase among the shared negative reactions. The species description
+    agrees with the table.
 canonical_examples:
 - taxon_id: NCBITaxon:3029272
   taxon_label: Amygdalobacter indicium
@@ -89,6 +95,13 @@ canonical_examples:
     (Table III). The species name follows the authors. The result applies to that
     preparation and does not assign the activity to a protein from reference strain
     S288c.
+- taxon_id: NCBITaxon:2133944
+  taxon_label: Pseudoprevotella muciniphila
+  reference: DOI:10.1371/journal.pone.0251791
+  note: Pseudoprevotella muciniphila E39ᵀ was positive for leucyl glycine arylamidase
+    in the API Rapid ID 32A panel. KCTC 15717 and JCM 32621 are deposits of this type
+    strain. The species identifier anchors this observation to E39ᵀ without extending
+    the result to other isolates.
 discussions:
 - discussion_id: leucyl-glycine-arylamidase-activity-xref-gap
   prompt: Resolve an exact external ontology class for leucyl glycine arylamidase
@@ -123,7 +136,16 @@ discussions:
     Arg-Arg reporter. Arg-Arg coproduct analysis cannot establish intact Leu-Gly release
     or exclude every sequential-cleavage route. Exact commercial-kit chemistry and
     the catalytic proteins in the diagnostic isolates remain unresolved. This is a
-    bounded evidence gap, not proof that no mechanism can be established.'
+    bounded evidence gap, not proof that no mechanism can be established.
+
+
+    The two single-residue tests cannot predict the Leu-Gly result. In Table 1 of
+    Na et al., all five strains tested negative with both single residues, yet three
+    gave a positive Leu-Gly result and two gave a negative result. A positive reading
+    in either single-residue test is therefore unnecessary for a positive Leu-Gly
+    reading on this panel. The separate tests do not measure intermediates in the
+    Leu-Gly reaction. A negative reading may also reflect the sensitivity of the assay.
+    The results leave both intact dipeptide release and sequential cleavage open.'
   posed_by: claude
   posed_date: '2026-10-23'
   evidence:
@@ -154,6 +176,27 @@ discussions:
     explanation: The YOL057W study identifies BY4741 as the source of the yeast gene.
       The kinetic comparison uses Arg-Arg. It cannot identify the catalyst behind
       the Leu-Gly result in IFO 1466.
+  - reference: DOI:10.1371/journal.pone.0251791
+    snippet: phenylalanine arylamidase, leucine arylamidase
+    supports: PARTIAL
+    explanation: Na et al., Table 1. The footnote places leucine arylamidase among
+      the reactions negative in all strains. The Leu-Gly row has positive results
+      in columns 1, 2 and 5 and negative results in 3 and 4. The table defines a separate
+      symbol for an undetermined result.
+  - reference: DOI:10.1371/journal.pone.0251791
+    snippet: tyrosine arylamidase, glycine arylamidase
+    supports: PARTIAL
+    explanation: The same footnote lists glycine arylamidase as negative in all five
+      strains. The type strain description confirms both negative readings for E39ᵀ.
+      The panel supplies no measurement of the glycine arylamide intermediate that
+      would arise after removal of leucine from the combined substrate.
+  - reference: DOI:10.1099/ijsem.0.006017
+    snippet: leucyl glycine arylamidase, phenylalanine arylamidase, leucine arylamidase
+    supports: PARTIAL
+    explanation: Srinivasan et al., Table 3. The API Rapid 32A section lists positive
+      readings for Leu-Gly, leucine and glycine in both Amygdalobacter indicium columns.
+      The second leucine row belongs to API ZYM. The three positive readings cannot
+      identify a shared catalyst.
 curation_history:
 - timestamp: '2026-09-14T00:53:00Z'
   curator: codex
@@ -213,4 +256,12 @@ curation_history:
     at species rank with IFO 1466 in the note. Distinguish the three positive panel
     tests from one another. Explain why the yeast controls leave the cleavage sequence
     open. Neither study identifies the protein responsible for Leu-Gly turnover.
+  llm_assisted: true
+- timestamp: '2026-12-27T02:47:28Z'
+  curator: codex
+  action: DISTINGUISH_LEU_GLY_FROM_SINGLE_RESIDUE_ASSAYS
+  changes: Add Pseudoprevotella muciniphila E39 as a reported positive type strain.
+    Check the shared negative reactions and the positive and negative Leu-Gly readings
+    within one panel. Distinguish the separate leucine assays in the Amygdalobacter
+    comparison. Keep the catalytic protein and cleavage order open.
   llm_assisted: true

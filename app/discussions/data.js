@@ -18483,14 +18483,17 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "Direct reporter turnover is available beyond diagnostic lists: Watanabe et al. report activity in a partially purified IFO1466 yeast preparation, and Suido et al. describe a whole-cell Leu-Gly naphthylamide assay. The yeast preparation lacks sequence identity; Q08225 is a modern S288c reference without a verified bridge to that experiment, while the inspected sequence-defined BY4741 study tests Arg-Arg reporter. Arg-Arg coproduct analysis cannot establish intact Leu-Gly release or exclude every sequential-cleavage route. Exact commercial-kit chemistry and the catalytic proteins in the diagnostic isolates remain unresolved. This is a bounded evidence gap, not proof that no mechanism can be established.",
+  "rationale": "Direct reporter turnover is available beyond diagnostic lists: Watanabe et al. report activity in a partially purified IFO1466 yeast preparation, and Suido et al. describe a whole-cell Leu-Gly naphthylamide assay. The yeast preparation lacks sequence identity; Q08225 is a modern S288c reference without a verified bridge to that experiment, while the inspected sequence-defined BY4741 study tests Arg-Arg reporter. Arg-Arg coproduct analysis cannot establish intact Leu-Gly release or exclude every sequential-cleavage route. Exact commercial-kit chemistry and the catalytic proteins in the diagnostic isolates remain unresolved. This is a bounded evidence gap, not proof that no mechanism can be established.\n\nThe two single-residue tests cannot predict the Leu-Gly result. In Table 1 of Na et al., all five strains tested negative with both single residues, yet three gave a positive Leu-Gly result and two gave a negative result. A positive reading in either single-residue test is therefore unnecessary for a positive Leu-Gly reading on this panel. The separate tests do not measure intermediates in the Leu-Gly reaction. A negative reading may also reflect the sensitivity of the assay. The results leave both intact dipeptide release and sequential cleavage open.",
   "num_experiments": 0,
-  "num_evidence": 4,
+  "num_evidence": 7,
   "evidence_refs": [
    "DOI:10.1248/cpb.38.246",
    "DOI:10.1177/00220345860650111101",
    "https://www.brenda-enzymes.org/enzyme.php?OrganismID=984&UniProtAcc=Q08225&ecno=3.4.14.4",
-   "DOI:10.5562/cca2107"
+   "DOI:10.5562/cca2107",
+   "DOI:10.1371/journal.pone.0251791",
+   "DOI:10.1371/journal.pone.0251791",
+   "DOI:10.1099/ijsem.0.006017"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/leucyl_glycine_arylamidase_activity.html#leucyl-glycine-arylamidase-activity-causal-graph-source-gap"
