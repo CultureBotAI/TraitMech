@@ -15388,12 +15388,16 @@ window.searchData = [
   "source_id": "traitmech:000638",
   "source_file": "autophagy.yaml",
   "attaches_to": [
-   "causal_graphs#autophagy_atg15_body_membrane_disassembly"
+   "causal_graphs#autophagy_atg15_body_membrane_disassembly",
+   "causal_graphs#autophagy_glycogen_associated_gsy2"
   ],
-  "rationale": "One representative Atg15-dependent late membrane-disassembly mechanism is supported by complete primary main-text reading, original figures, strain/plasmid tables and a current reference protein. A separate original 1992 whole-cell study supplies a qualified YPH499 laboratory phenotype example, based on washout/refeeding and tracer comparisons rather than enzyme eluates or inhibited accumulation alone. The example is not a natural-isolate claim and does not authenticate S288c reference identity. Other cargo-selection and initiation routes, microautophagy and amoeba host-defense mechanisms remain outside this branch. The first legacy evidence entry now has freshly checked original-source context; four other legacy evidence entries remain unchanged without source reacquisition.",
+  "rationale": "One representative Atg15-dependent late membrane-disassembly mechanism is supported by complete primary main-text reading, original figures, strain/plasmid tables and a current reference protein. A separate original 1992 whole-cell study supplies a qualified YPH499 laboratory phenotype example, based on washout/refeeding and tracer comparisons rather than enzyme eluates or inhibited accumulation alone. The example is not a natural-isolate claim and does not authenticate S288c reference identity. Other cargo-selection and initiation routes, microautophagy and amoeba host-defense mechanisms remain outside this branch. The first legacy evidence entry now has freshly checked original-source context; four other legacy evidence entries remain unchanged without source reacquisition. A second study follows turnover of Gsy2, a protein associated with glycogen. The receptor Atg45 promotes this route. The fraction of free Gsy2 and the fate of the carbohydrate after delivery remain unresolved. See traitmech:000647 for the separate question of polymer breakdown.",
   "num_experiments": 0,
-  "num_evidence": 0,
-  "evidence_refs": [],
+  "num_evidence": 2,
+  "evidence_refs": [
+   "DOI:10.1016/j.isci.2024.109810",
+   "DOI:10.1016/j.isci.2024.109810"
+  ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/autophagy.html#autophagy-exemplar-and-mechanism"
  },

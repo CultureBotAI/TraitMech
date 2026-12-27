@@ -248642,6 +248642,11 @@
         "reference": "DOI:10.1073/pnas.2601290123",
         "snippet": "Membrane binding induces a transition to an open state",
         "notes": "PMID:42490378, PMC13416927. Native 2026 PubMed scientific abstract only: simulations, mutational tests and preferential association with positively curved membranes extend the mechanistic context. Exact variants, assay conditions and original figures remain uninspected. This prevents presenting the 2023 structural uncertainty as exhaustive current knowledge; it does not itself establish an experimentally solved atomic structure. The exact current public-cloud prefix returned zero objects, which is not proof of an embargo or full-text absence elsewhere."
+      },
+      {
+        "reference": "DOI:10.1016/j.isci.2024.109810",
+        "snippet": "Gsy2 was gradually degraded after 8 h",
+        "notes": "Isoda et al., PMID:38832010, Figures 1A and 2A. Under nitrogen starvation in Saccharomyces cerevisiae, cleavage of the Gsy2 fusion lagged behind cleavage of the cytosolic Pgk1 control. The authors used release of free GFP to follow breakdown of the tagged protein in the vacuole. The assay leaves the fate of the associated glycogen unresolved."
       }
     ],
     "discussions": [
@@ -248659,11 +248664,24 @@
         "prompt": "Resolve strain provenance and cargo-specific mechanism evidence.",
         "kind": "KNOWLEDGE_GAP",
         "status": "OPEN",
-        "rationale": "One representative Atg15-dependent late membrane-disassembly mechanism is supported by complete primary main-text reading, original figures, strain/plasmid tables and a current reference protein. A separate original 1992 whole-cell study supplies a qualified YPH499 laboratory phenotype example, based on washout/refeeding and tracer comparisons rather than enzyme eluates or inhibited accumulation alone. The example is not a natural-isolate claim and does not authenticate S288c reference identity. Other cargo-selection and initiation routes, microautophagy and amoeba host-defense mechanisms remain outside this branch. The first legacy evidence entry now has freshly checked original-source context; four other legacy evidence entries remain unchanged without source reacquisition.",
+        "rationale": "One representative Atg15-dependent late membrane-disassembly mechanism is supported by complete primary main-text reading, original figures, strain/plasmid tables and a current reference protein. A separate original 1992 whole-cell study supplies a qualified YPH499 laboratory phenotype example, based on washout/refeeding and tracer comparisons rather than enzyme eluates or inhibited accumulation alone. The example is not a natural-isolate claim and does not authenticate S288c reference identity. Other cargo-selection and initiation routes, microautophagy and amoeba host-defense mechanisms remain outside this branch. The first legacy evidence entry now has freshly checked original-source context; four other legacy evidence entries remain unchanged without source reacquisition. A second study follows turnover of Gsy2, a protein associated with glycogen. The receptor Atg45 promotes this route. The fraction of free Gsy2 and the fate of the carbohydrate after delivery remain unresolved. See traitmech:000647 for the separate question of polymer breakdown.",
         "posed_by": "codex",
         "posed_date": "2026-10-06",
         "attaches_to": [
-          "causal_graphs#autophagy_atg15_body_membrane_disassembly"
+          "causal_graphs#autophagy_atg15_body_membrane_disassembly",
+          "causal_graphs#autophagy_glycogen_associated_gsy2"
+        ],
+        "evidence": [
+          {
+            "reference": "DOI:10.1016/j.isci.2024.109810",
+            "snippet": "the assay is potentially unreliable if a portion of Gsy2-GFP does not bind glycogen",
+            "notes": "Isoda et al., Limitations of the study. A free pool of Gsy2 can weaken the link between protein processing and the fate of glycogen."
+          },
+          {
+            "reference": "DOI:10.1016/j.isci.2024.109810",
+            "snippet": "glycogen was enriched on the inner membrane of autophagosomes",
+            "notes": "Figure 4D\u2013E compares glycogen staining in cells lacking Atg15 at different levels of Atg45. These images locate the carbohydrate during sequestration. They cannot establish its subsequent hydrolysis."
+          }
         ]
       },
       {
@@ -248726,6 +248744,13 @@
         "curator": "codex",
         "action": "LINK_VACUOLAR_PROTEASES_TO_ATG15_ACTIVITY",
         "changes": "Add two vacuolar proteases with reviewed yeast reference proteins and distinguish their effects on lipase activity from direct cleavage of Atg15. Connect Atg15 processing to its phospholipase activity. Record the strain labels and separate membrane localization from activation. Preserve the open questions about cleavage and cargo digestion.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-27T01:56:20Z",
+        "curator": "codex",
+        "action": "ADD_GLYCOGEN_ASSOCIATED_PROTEIN_TURNOVER",
+        "changes": "Add an Atg45-dependent cargo pathway alongside the Atg15 membrane pathway. Link the Atg8 interaction to the yeast reference protein and distinguish turnover of Gsy2 from hydrolysis of glycogen. Keep the existing autophagy example and the glycogen degradation question separate.",
         "llm_assisted": true
       }
     ],
@@ -248960,6 +248985,187 @@
                 "reference": "DOI:10.1083/jcb.202306120",
                 "snippet": "processing within the vacuolar luminal region is required",
                 "notes": "The authors infer activation from several comparisons. The targeted luminal region supported lipase activity with the vacuolar proteases present. Activity was undetectable in the double mutant (Figure 2G). A tagged version still surrounded autophagic bodies in that background (Figure 3). These observations distinguish access to the membrane from activation. They do not assign a direct cut to either protease."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "graph_id": "autophagy_glycogen_associated_gsy2",
+        "title": "How Atg45 promotes turnover of a glycogen-associated protein in yeast",
+        "description": "Glycogen associates with both the cargo protein Gsy2 and the receptor Atg45. Atg45 interacts with Atg8 and promotes vacuolar breakdown of Gsy2 during prolonged nitrogen starvation.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Isoda et al. followed tagged Gsy2 in Saccharomyces cerevisiae. The positive effect of Atg45 applies to cells that produce glycogen. Association in cell extracts does not establish direct contact between purified partners. The microscopy and protein assays use different preparations. The images show sequestration of glycogen, while cleavage of the fusion protein reports turnover of protein cargo. Whether the vacuole hydrolyzes the polysaccharide remains open in traitmech:000647.",
+        "nodes": [
+          {
+            "node_id": "autophagy_cargo_atg8",
+            "label": "Autophagy protein Atg8 ubiquitin-like",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR004241",
+            "gene_symbols": [
+              "ATG8"
+            ],
+            "description": "Atg8 is the autophagy protein that associates with Atg45 in the yeast experiments.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P38182",
+                "protein_label": "Autophagy-related protein 8",
+                "gene_symbol": "ATG8",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002311",
+                "retrieved_on": "2026-12-14",
+                "entry_version": 213,
+                "sequence_version": 1,
+                "role": "Atg8 associates with the cargo receptor Atg45 in yeast. P38182 identifies the reviewed S288c reference protein encoded by YBL078C. The study used tagged proteins. The sequence of the experimental stock and the lipidation state of the recovered Atg8 were not verified.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1016/j.isci.2024.109810",
+                    "snippet": "co-immunoprecipitation of GFP-Atg8 and Atg45-FLAG",
+                    "notes": "Isoda et al., Figure 5C. The authors detected tagged Atg45 in a GFP-Atg8 precipitate. Altering the Atg8-interacting motif of Atg45 reduced recovery. The archived Atg8 entry cites this study for the interaction."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "autophagy_cargo_atg45",
+            "label": "Autophagy receptor Atg45",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The putative carbohydrate-binding module shown in Figure 3A covers only part of Atg45 and occurs in several other proteins. The available sequence header lacks the full versioned reference entry.",
+            "gene_symbols": [
+              "ATG45",
+              "YIL024C"
+            ],
+            "description": "The yeast receptor associates with glycogen through its N-terminal region. Its C-terminal half contains a motif that supports association with Atg8."
+          },
+          {
+            "node_id": "autophagy_cargo_glycogen",
+            "label": "glycogen",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:28087",
+            "description": "This branched glucose polymer associates with Gsy2 and Atg45. The two associations were tested separately."
+          },
+          {
+            "node_id": "autophagy_cargo_gsy2",
+            "label": "Glycogen synthase Gsy2",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "Glycogen synthase activity is shared by distinct enzymes. The study tracks the particular yeast protein Gsy2 as cargo. A catalytic activity term would omit this distinction, and the local evidence does not verify a whole-protein identifier specific to Gsy2.",
+            "gene_symbols": [
+              "GSY2"
+            ],
+            "description": "The study follows Gsy2 as a protein associated with glycogen. The measured event is turnover of the tagged protein."
+          },
+          {
+            "node_id": "autophagy_vacuolar_gsy2_breakdown",
+            "label": "protein catabolic process in the vacuole",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0007039",
+            "description": "After delivery to the vacuole, proteolysis of the Gsy2 fusion releases relatively protease-resistant GFP. This measurement need not imply complete destruction of every Gsy2 molecule."
+          },
+          {
+            "node_id": "autophagy_cargo_trait",
+            "label": "autophagy",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000638",
+            "description": "The yeast cell degrades its own protein cargo through vacuolar delivery. Other cargos can use different routes."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "autophagy_cargo_atg8",
+            "predicate": "interacts with",
+            "predicate_id": "biolink:interacts_with",
+            "object": "autophagy_cargo_atg45",
+            "description": "Atg8 associates with Atg45. The interaction depends in part on the Atg8-interacting motif of Atg45.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "WT Atg45 exhibited binding to Atg8",
+                "notes": "Figure 5C compares co-immunoprecipitation in a background lacking Atg15 and endogenous Atg45. The motif variant retains a weak signal. Figure 5D examines Gsy2 processing separately and shows residual activity with the variant. The order of the nodes does not assign direction to binding."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_cargo_atg45",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "autophagy_cargo_glycogen",
+            "description": "Full-length Atg45 and its N-terminal region sediment with glycogen in yeast lysates.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "were recovered in the pellet when sedimented in the presence of glycogen",
+                "notes": "Figure 5A compares the pellet and supernatant with and without added glycogen. The C-terminal fragment lacks the enrichment seen for the N-terminal fragment. In Figure 5B neither isolated half reproduced the effect of full-length Atg45 on Gsy2 processing."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_cargo_gsy2",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "autophagy_cargo_glycogen",
+            "description": "Gsy2 partitions with glycogen in the tested lysates.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "the majority of Gsy2 was recovered in the pellet fraction",
+                "notes": "Figure 1C compares Gsy2 and the soluble control Pgk1 in wild-type and glycogen-deficient lysates. Figure 5A also examines added glycogen. Some reporter may remain free."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_cargo_atg45",
+            "predicate": "acts upstream of or within, positive effect",
+            "predicate_id": "RO:0004032",
+            "object": "autophagy_vacuolar_gsy2_breakdown",
+            "description": "Atg45 promotes autophagic breakdown of Gsy2 in glycogen-producing yeast during prolonged nitrogen starvation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "it was clearly lower in yil024c\u0394 cells as compared with WT cells",
+                "notes": "Figures 3A and 3C identify Yil024c as Atg45. Cells lacking Atg45 released less free GFP from Gsy2-GFP than wild type at 48 hours."
+              },
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "Gsy2 degradation was not affected by Yil024c deletion",
+                "notes": "Figure 3D reports P = 0.0250 in the glycogen-producing comparison and P = 0.2837 in the glycogen-deficient comparison. Each uses its own reference group. Failure to detect a difference in the latter comparison does not establish equivalence or a statistical interaction."
+              },
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "Gsy2 was more rapidly degraded than in WT cells",
+                "notes": "Figure 4B compares Gsy2 processing at the usual and increased abundance of Atg45. The effect on protein turnover does not identify Atg45 as a protease."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_vacuolar_gsy2_breakdown",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "autophagy_cargo_gsy2",
+            "description": "The tagged Gsy2 protein is the substrate followed in the vacuolar degradation assay.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "autophagic degradation of the GFP-tagged protein",
+                "notes": "Isoda et al., Results describing the GFP assay and Figures 1A and 2A. The immunoblots distinguish the full-length fusion from released GFP. They do not measure cleavage of glucose linkages."
+              }
+            ]
+          },
+          {
+            "subject": "autophagy_vacuolar_gsy2_breakdown",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "autophagy_cargo_trait",
+            "description": "Vacuolar turnover of this intracellular protein provides one example of degradative autophagy.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.isci.2024.109810",
+                "snippet": "the degradation of Gsy2 was significantly decreased",
+                "notes": "Figure 2D shows less Gsy2 processing in cells lacking Atg2 or Atg17. Panels D and E compare the effects on Gsy2 with those on Pgk1. Loss of Atg24 affected the Gsy2 reporter more strongly than the Pgk1 reporter."
               }
             ]
           }
