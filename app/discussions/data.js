@@ -1216,6 +1216,44 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/oxygen_preference.html#oxygen-formate-balance"
  },
  {
+  "discussion_id": "slight-halophily-optimum-and-zero",
+  "prompt": "How should a growth optimum that overlaps only part of the METPO interval be classified?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "slightly halophilic",
+  "source_id": "METPO:1000625",
+  "source_file": "slightly_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#slight_halophily_growth_interval_and_ions"
+  ],
+  "rationale": "GTA13 and JSM 070026 have reported optima within the interval. O15-7 has a wider optimum that extends below 0.3 M. The authors also report growth at zero added NaCl for both bacterial isolates. The parent class describes a salt requirement. These comparisons leave open how to apply that broader requirement when an organism grows at zero added NaCl.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/slightly_halophilic.html#slight-halophily-optimum-and-zero"
+ },
+ {
+  "discussion_id": "slight-halophily-electron-acceptor",
+  "prompt": "What links the shift in the NaCl optimum to the change in ectoine production?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "slightly halophilic",
+  "source_id": "METPO:1000625",
+  "source_file": "slightly_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#slight_halophile_low_salt_osmoadaptation"
+  ],
+  "rationale": "In Halomonas campisalis, the denitrifying condition had the higher salt optimum and the lower ectoine production. Solute concentrations also varied with growth rate and salinity. The comparison leaves the effect of ectoine on the position of the optimum unresolved. The three example strains lack that paired comparison in the checked abstracts.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/slightly_halophilic.html#slight-halophily-electron-acceptor"
+ },
+ {
   "discussion_id": "xerophily-growth-limits",
   "prompt": "How close is the observation at 0.66 to the growth limit of FRR 2347?",
   "kind": "KNOWLEDGE_GAP",
@@ -22384,9 +22422,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1102,
- "total_knowledge_gaps": 748,
- "total_source_entries": 722,
+ "total_discussions": 1104,
+ "total_knowledge_gaps": 750,
+ "total_source_entries": 723,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
