@@ -930,6 +930,44 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/desiccation_tolerant.html#desiccation-other-organisms"
  },
  {
+  "discussion_id": "facultative-growth-acceptors",
+  "prompt": "How does the availability of other electron acceptors affect the comparison of growth with and without oxygen?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultative oxygen preference",
+  "source_id": "METPO:1000612",
+  "source_file": "facultative_oxygen_preference.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_oxygen_preference_switching"
+  ],
+  "rationale": "The capacity to grow in both conditions leaves the preferred condition open. An organism can use fermentation in one comparison and anaerobic respiration in another. In the Pd1222 study the initial nitrate concentrations differed. The cultures document growth in each condition but cannot isolate the effect of oxygen on the growth rate.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultative_oxygen_preference.html#facultative-growth-acceptors"
+ },
+ {
+  "discussion_id": "facultative-growth-branches",
+  "prompt": "How much respiratory flux passes through the aa\u2083 oxidase during the transition to denitrification?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultative oxygen preference",
+  "source_id": "METPO:1000612",
+  "source_file": "facultative_oxygen_preference.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_oxygen_paracoccus_respiration"
+  ],
+  "rationale": "The oxygen reduction measurements cover several possible oxidases. The two forms of subunit I provide a further source of variation. At the other end of the transition, the gas used to estimate growth changes when nitrous oxide replaces dinitrogen as the final product. The wild type and the strains deficient in individual proteins also differ in genetic background.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultative_oxygen_preference.html#facultative-growth-branches"
+ },
+ {
   "discussion_id": "facultative-aerobic-carbon-flow",
   "prompt": "Which reactions carry carbon from propionate to acetate after lactate runs out?",
   "kind": "KNOWLEDGE_GAP",
@@ -22088,9 +22126,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1086,
- "total_knowledge_gaps": 734,
- "total_source_entries": 714,
+ "total_discussions": 1088,
+ "total_knowledge_gaps": 736,
+ "total_source_entries": 715,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
