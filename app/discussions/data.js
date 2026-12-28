@@ -968,6 +968,44 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/euryhaline.html#glycerol-and-colony-founders"
  },
  {
+  "discussion_id": "extreme-halophily-minimum",
+  "prompt": "Where is the lower NaCl limit for growth of each archaeal strain?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "extremely halophilic",
+  "source_id": "METPO:1000628",
+  "source_file": "extremely_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#extreme_halophily_growth_limits_and_survival"
+  ],
+  "rationale": "The reported interval for CBA1114 begins at 15% NaCl. The NRC-1 study compares two concentrations. The separate range for Halobacterium salinarum does not specify a strain in the abstract. To test the approximate 12% boundary in METPO, the relevant evidence would bracket growth and failure to grow for the same strain.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/extremely_halophilic.html#extreme-halophily-minimum"
+ },
+ {
+  "discussion_id": "extreme-halophily-solutes",
+  "prompt": "What controls the relative accumulation of potassium and glycine betaine at high external sodium?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "extremely halophilic",
+  "source_id": "METPO:1000628",
+  "source_file": "extremely_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#extreme_halophile_salt_in_acidic_proteome"
+  ],
+  "rationale": "In Natranaerobius thermophilus both concentrations increase, but the change in abundance of TrkH is greatest at 3.1 M sodium relative to 2.5 M. The three NhaC proteins also differ in their responses. Table 2 reports abundance ratios. A role in ion transport does not establish which protein controls the measured pools. Figure 8 describes 28 hours for the solute series. The growth section gives 36 hours as the optimal harvest time at 4.3 M. The relationship between these sampling times remains unclear.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/extremely_halophilic.html#extreme-halophily-solutes"
+ },
+ {
   "discussion_id": "facultative-growth-acceptors",
   "prompt": "How does the availability of other electron acceptors affect the comparison of growth with and without oxygen?",
   "kind": "KNOWLEDGE_GAP",
@@ -22422,9 +22460,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1104,
- "total_knowledge_gaps": 750,
- "total_source_entries": 723,
+ "total_discussions": 1106,
+ "total_knowledge_gaps": 752,
+ "total_source_entries": 724,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

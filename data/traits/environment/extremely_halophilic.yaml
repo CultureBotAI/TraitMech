@@ -1,192 +1,433 @@
 identifier: METPO:1000628
 label: extremely halophilic
-definition: A halophily preference in which an organism requires very high salt concentrations
+definition: A halophilic phenotype in which an organism requires very high salt concentrations
   (typically 15-30% NaCl or higher) for optimal growth and cannot grow at salt concentrations
   below approximately 12%.
-definition_source: PMID:11790755
+definition_source: DOI:10.1099/ijsem.0.001118
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
 parent_traits:
-- METPO:1000629
+- METPO:1000620
 synonyms:
 - synonym_text: extreme-halophilic
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 created_by: Jed Dongjin Kim-Ozaeta
 evidence:
-- reference: PMID:11790755
+- reference: DOI:10.1099/ijsem.0.001118
+  snippet: 15-30 % (w/v) NaCl (optimum, 20 %)
+  notes: Song et al. report the growth range and optimum of Halostella salina CBA1114.
+    The first positive concentration in this interval does not fix the exact boundary
+    for growth. The approximate 12% cutoff in the definition comes from METPO.
+- reference: DOI:10.3390/microorganisms10122442
+  snippet: Halobacterium salinarum NRC-1 is an extremophile that grows optimally at
+    4.3 M NaCl
+  notes: The reported optimum corresponds to about 25.13% NaCl by weight per volume
+    using 58.44 g per mole (PubChem CID 5234). The comparison with 2.6 M NaCl tests
+    the response to lower salinity. It leaves the growth minimum of NRC-1 open.
+- reference: PMID:10721487
+  snippet: H. salinarum multiplies over a salt range of 2.5-5.2 M
+  notes: Martin et al. describe a broad growth interval for this species. The abstract
+    leaves the strain unspecified. The endpoints cannot be assigned to NRC-1 or R1.
+- reference: DOI:10.1007/s00792-010-0347-y
+  snippet: the equivalent of 10% (w/v) NaCl
+  notes: This review uses an optimum of at least 1.7 M sodium for extremely halophilic
+    archaea. METPO uses a higher typical NaCl optimum and also specifies a lower growth
+    limit. A published label alone leaves the numerical criteria open.
+- reference: DOI:10.1128/jb.184.3.840-845.2002
   snippet: A cytochrome in an extremely halophilic archaeon, Haloferax volcanii
-  notes: 'Organism example: Haloferax volcanii is described as extremely halophilic.'
+  notes: The paper uses this designation when describing the source of a cytochrome.
+    Its abstract reports no growth limits. The enzyme measurements leave the basis
+    of the salt requirement unresolved.
+- reference: DOI:10.1099/ijs.0.65068-0
+  snippet: 3.3 and 3.9 M Na+ (1.7-2.3 M added NaCl)
+  notes: Mesbah et al. distinguish total sodium from added sodium chloride in Natranaerobius
+    thermophilus. The optimum for added NaCl is lower than the numerical interval
+    for total sodium. The comparison graph preserves the sodium scale used in the
+    subsequent study.
+- reference: DOI:10.1128/aem.00145-24
+  snippet: a hybrid strategy, combining the “compatible solute” and “salt-in” mechanisms
+  notes: Xing et al. classify Natranaerobius thermophilus as extremely halophilic.
+    They report increases in intracellular potassium and glycine betaine. The comparison
+    concerns a bacterium with two responses. The two archaeal examples have separate
+    growth measurements.
 canonical_examples:
+- taxon_id: NCBITaxon:1547897
+  taxon_label: Halostella salina
+  reference: DOI:10.1099/ijsem.0.001118
+  note: The type strain CBA1114 (JCM 30111, KCTC 4206) grew at 15–30% NaCl by weight
+    per volume and grew best at 20%. It also required magnesium. The authors describe
+    the isolate from solar salt as extremely halophilic.
 - taxon_id: NCBITaxon:2242
   taxon_label: Halobacterium salinarum
-  note: Classic extreme-halophile model requiring near-saturating NaCl; twin lab strains
-    NRC-1 (NCBITaxon:64091) and R1 (NCBITaxon:478009).
-  reference: https://pmc.ncbi.nlm.nih.gov/articles/PMC10264941/
+  reference: DOI:10.3390/microorganisms10122442
+  note: Halobacterium salinarum NRC-1 grows optimally at 4.3 M NaCl, about 25.13%
+    by weight per volume. The paper compares 2.6 and 4.3 M NaCl. The strain-specific
+    minimum remains unresolved.
 causal_graphs:
-- graph_id: extreme_halophile_salt_in_acidic_proteome
-  title: Extreme halophile salt-in and acidic-proteome mechanism
-  description: Evidence-backed causal sketch linking extreme halophily to saturated
-    salt environments, intracellular KCl, and salt-adapted acidic proteins.
+- graph_id: extreme_halophily_growth_limits_and_survival
+  title: Growth limits and survival after dilution
+  description: The growth range of Halostella salina and the optimum of Halobacterium
+    salinarum NRC-1 illustrate extreme halophily. A separate dilution experiment measured
+    viability in other haloarchaea.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: This classification compares growth measurements with the METPO definition.
+    Survival after dilution, differences in transcript abundance and the lowest tested
+    concentration with growth each answer a different question.
   nodes:
   - node_id: extremely_halophilic_trait
     label: extremely halophilic
     node_type: TRAIT
+    description: A halophilic phenotype in which an organism requires very high salt
+      concentrations (typically 15-30% NaCl or higher) for optimal growth and cannot
+      grow at salt concentrations below approximately 12%.
     grounding: METPO:1000628
-    description: Optimal growth requires very high salt concentrations.
-  - node_id: hypersaline_brine
-    label: hypersaline brine
-    node_type: ENVIRONMENTAL_FACTOR
-    description: High-salt or near-saturating brine environment.
-  - node_id: potassium_ion
-    label: potassium ion
+  - node_id: salinity_in_comparisons_with_extreme_halophiles
+    label: salinity
+    node_type: QUALITY
+    description: Salt concentration in the medium. Where a study reports mixed salts
+      the comparison retains that scale.
+    grounding: PATO:0085001
+  - node_id: growth_at_high_salt_concentrations
+    label: cell population proliferation
+    node_type: BIOLOGICAL_PROCESS
+    description: An increase in population size as cells multiply.
+    grounding: GO:0008283
+  - node_id: salt_optimum_of_a_solar_salt_archaeon
+    label: NaCl optimum
+    node_type: TRAIT
+    description: NaCl concentration at which growth is best. The measurements for
+      CBA1114 and NRC-1 use different units.
+    grounding: METPO:1000333
+  - node_id: salt_interval_of_a_solar_salt_archaeon
+    label: NaCl range
+    node_type: TRAIT
+    description: Interval of NaCl concentrations supporting growth of Halostella salina
+      CBA1114.
+    grounding: METPO:1000334
+  - node_id: magnesium_for_growth_of_halostella
+    label: magnesium(2+)
+    node_type: CHEMICAL
+    grounding: CHEBI:18420
+    description: Magnesium ions required by strain CBA1114.
+  - node_id: sodium_chloride_in_extreme_halophily
+    label: sodium chloride
+    node_type: CHEMICAL
+    grounding: CHEBI:26710
+    description: Sodium chloride in the growth medium.
+  - node_id: viability_in_diluted_seawater_salts
+    label: viability
+    node_type: QUALITY
+    grounding: PATO:0000169
+    description: Fraction of haloarchaeal cells remaining viable after dilution into
+      a mixture of salts.
+  - node_id: low_salt_response_of_nrc1
+    label: cellular response to salt stress
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0071472
+    description: Cellular changes in NRC-1 at the lower of two NaCl concentrations.
+  edges:
+  - subject: sodium_chloride_in_extreme_halophily
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: salinity_in_comparisons_with_extreme_halophiles
+    description: The CBA1114 study expresses NaCl as a percentage by weight per volume.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.001118
+      snippet: 15-30 % (w/v) NaCl
+      notes: The percentages give grams of NaCl per 100 mL.
+  - subject: viability_in_diluted_seawater_salts
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: salinity_in_comparisons_with_extreme_halophiles
+    description: After dilution, some haloarchaea remained viable at very low salt
+      concentrations.
+    evidence:
+    - reference: DOI:10.1186/1746-1448-3-2
+      snippet: 20 to 34% of the cells remained viable in 0.5% SW after 9 days
+      notes: SW contained salts in approximately the proportions present in seawater.
+        This measurement concerns survival. It cannot set the lower limit for growth.
+  - subject: salinity_in_comparisons_with_extreme_halophiles
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: salt_interval_of_a_solar_salt_archaeon
+    description: Song et al. report growth of CBA1114 over a 15 percentage point interval.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.001118
+      snippet: grew in the presence of 15-30 % (w/v) NaCl
+      notes: The reported endpoints are 15% and 30%. The spacing between tested concentrations
+        is unspecified in the abstract.
+  - subject: salt_interval_of_a_solar_salt_archaeon
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: growth_at_high_salt_concentrations
+    description: The reported interval describes multiplication of the isolate from
+      solar salt.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.001118
+      snippet: Strain CBA1114T, cells of which were coccoid and Gram-stain-negative,
+        grew
+      notes: The same strain is the type of Halostella salina.
+  - subject: magnesium_for_growth_of_halostella
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: growth_at_high_salt_concentrations
+    description: CBA1114 also required magnesium for growth.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.001118
+      snippet: Strain CBA1114T required Mg2+ for growth.
+      notes: The authors report the magnesium requirement separately from the NaCl
+        range.
+  - subject: growth_at_high_salt_concentrations
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: salt_optimum_of_a_solar_salt_archaeon
+    description: The best growth of CBA1114 occurred within the reported NaCl range.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.001118
+      snippet: NaCl (optimum, 20 %)
+      notes: The optimum exceeds the lower endpoint by five percentage points.
+  - subject: sodium_chloride_in_extreme_halophily
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: low_salt_response_of_nrc1
+    description: Onga et al. compared NRC-1 at 2.6 and 4.3 M NaCl.
+    evidence:
+    - reference: DOI:10.3390/microorganisms10122442
+      snippet: a low salt (2.6 M NaCl) stress condition with 4.3 M of NaCl
+      notes: Low salt is relative to the NRC-1 optimum in this comparison.
+  - subject: low_salt_response_of_nrc1
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: salt_optimum_of_a_solar_salt_archaeon
+    description: Transcript abundance differed between the lower concentration and
+      the reported optimum.
+    evidence:
+    - reference: DOI:10.3390/microorganisms10122442
+      snippet: 283 differentially expressed loci
+      notes: These changes indicate a response to the salinity difference. They leave
+        the cause of the optimum unresolved.
+  - subject: salt_optimum_of_a_solar_salt_archaeon
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: extremely_halophilic_trait
+    description: Both archaeal optima fall within the typical METPO interval for extreme
+      halophily.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.001118
+      snippet: 15-30 % (w/v) NaCl (optimum, 20 %)
+      notes: The authors place the optimum at 20% NaCl.
+    - reference: DOI:10.3390/microorganisms10122442
+      snippet: grows optimally at 4.3 M NaCl concentration
+      notes: The NRC-1 optimum is about 25.13% NaCl by weight per volume.
+  - subject: salt_interval_of_a_solar_salt_archaeon
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: extremely_halophilic_trait
+    description: The lower endpoint reported for Halostella salina is consistent with
+      a requirement for high salt.
+    evidence:
+    - reference: DOI:10.1099/ijsem.0.001118
+      snippet: grew in the presence of 15-30 % (w/v) NaCl (optimum, 20 %)
+      notes: The interval begins at 15%. The lower endpoint does not identify the
+        highest concentration at which growth failed.
+- graph_id: extreme_halophile_salt_in_acidic_proteome
+  title: Potassium and organic solutes at high salinity
+  description: Halobacterium salinarum accumulates KCl. In the bacterium Natranaerobius
+    thermophilus, both intracellular potassium and glycine betaine increased with
+    external sodium. The comparison distinguishes these observations from the proposed
+    role of acidic proteins.
+  scope_status: NONMECHANISTIC
+  scope_notes: The graph compares measured solutes across a salinity series with a
+    reviewed salt adaptation strategy. Protein abundance and predicted isoelectric
+    points cannot establish ion flux, the requirement for a particular transporter
+    or a common mechanism for the entire class.
+  nodes:
+  - node_id: extremely_halophilic_trait
+    label: extremely halophilic
+    node_type: TRAIT
+    description: A halophilic phenotype in which an organism requires very high salt
+      concentrations (typically 15-30% NaCl or higher) for optimal growth and cannot
+      grow at salt concentrations below approximately 12%.
+    grounding: METPO:1000628
+  - node_id: salinity_in_comparisons_with_extreme_halophiles
+    label: salinity
+    node_type: QUALITY
+    description: Salt concentration in the medium. Where a study reports mixed salts
+      the comparison retains that scale.
+    grounding: PATO:0085001
+  - node_id: sodium_in_natranaerobius_growth_medium
+    label: sodium(1+)
+    node_type: CHEMICAL
+    grounding: CHEBI:29101
+    description: Total sodium in the medium. The concentration includes sodium from
+      salts other than NaCl.
+  - node_id: potassium_in_natranaerobius_cells
+    label: potassium(1+)
     node_type: CHEMICAL
     grounding: CHEBI:29103
-    description: K+ accumulated intracellularly in salt-in osmoadaptation.
+    description: Intracellular potassium measured in Natranaerobius thermophilus.
+  - node_id: betaine_in_natranaerobius_cells
+    label: glycine betaine
+    node_type: CHEMICAL
+    grounding: CHEBI:17750
+    description: Intracellular organic solute measured in the same salinity series.
+  - node_id: osmotic_response_in_extreme_halophily
+    label: response to osmotic stress
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0006970
+    description: Adjustment of the intracellular solute content in response to external
+      salinity.
   - node_id: salt_in_strategy
     label: salt-in strategy
     node_type: BIOLOGICAL_PROCESS
-    description: Intracellular inorganic salt accumulation for osmotic balance.
     grounding: METPO:1007720
-  - node_id: acidic_halophilic_proteins
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: acidic halophilic proteins
-    node_type: GENE_OR_PROTEIN
-    description: Proteins enriched in acidic residues and adapted to high ionic strength.
-  - node_id: osmotic_stress
-    label: osmotic stress
-    node_type: BIOLOGICAL_PROCESS
-    description: Cellular response to high external solute/osmotic pressure.
-    grounding: GO:0006970
-  - node_id: na_h_antiporter
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: Na+/H+ antiporter
-    node_type: GENE_OR_PROTEIN
-    description: Membrane transporter mediating sodium exclusion in exchange for protons.
-  - node_id: sodium_efflux
-    label: sodium efflux
-    node_type: BIOLOGICAL_PROCESS
-    description: Active export of Na+ to maintain low cytoplasmic sodium.
-  - node_id: protein_solubility_high_salt
-    label: protein solubility and function in high salt
+    description: Accumulation of inorganic salts to balance external osmotic pressure.
+      Halobacterium salinarum illustrates the use of KCl.
+  - node_id: potassium_chloride_in_extreme_halophily
+    label: potassium chloride
+    node_type: CHEMICAL
+    grounding: CHEBI:32588
+    description: The principal intracellular salt in the archaeal example.
+  - node_id: solubility_of_proteins_at_high_salt
+    label: solubility
     node_type: QUALITY
-    description: Maintenance of protein solubility and activity in hypersaline cytoplasm.
-  - node_id: s_layer_n_glycosylation
-    label: S-layer glycoprotein N-glycosylation
+    grounding: PATO:0001536
+    description: The ability of proteins to remain dissolved in a concentrated salt
+      solution.
+  - node_id: maintaining_proteins_at_high_salt
+    label: protein stabilization
     node_type: BIOLOGICAL_PROCESS
-    description: N-linked glycosylation of the S-layer glycoprotein in haloarchaea.
-  - node_id: s_layer_stability
-    label: S-layer stability
-    node_type: QUALITY
-    description: Structural stability of the haloarchaeal S-layer cell envelope.
+    grounding: GO:0050821
+    description: Maintenance of protein structure in the presence of high intracellular
+      salt concentrations.
   edges:
-  - subject: hypersaline_brine
-    predicate: selects for
-    object: extremely_halophilic_trait
-    description: Extreme halophiles are adapted to growth in hypersaline brines.
+  - subject: sodium_in_natranaerobius_growth_medium
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: salinity_in_comparisons_with_extreme_halophiles
+    description: Xing et al. varied total sodium in a carbonate-buffered medium.
     evidence:
-    - reference: DOI:10.1093/femsre/fuy009
-      snippet: salt concentrations up to NaCl saturation
-      notes: Review supports saturated salt environments as extreme-halophile habitats.
-    predicate_id: METPO:2007401
-  - subject: salt_in_strategy
-    predicate: uses
-    object: potassium_ion
-    description: Extreme haloarchaea often balance osmotic pressure by accumulating
-      intracellular KCl.
+    - reference: DOI:10.1128/aem.00145-24
+      snippet: grown anaerobically in carbonate-buffered medium
+      notes: The organism was Natranaerobius thermophilus DSM 18059. The original
+        species description gives separate values for added NaCl.
+    - reference: DOI:10.1099/ijs.0.65068-0
+      snippet: 3.1-4.9 M (1.5-3.3 M added NaCl)
+      notes: The larger values describe total sodium.
+  - subject: salinity_in_comparisons_with_extreme_halophiles
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: potassium_in_natranaerobius_cells
+    description: Potassium inside the cells rose from 227.2 to 440.2 mM as external
+      sodium increased from 2.5 to 4.3 M.
+    evidence:
+    - reference: DOI:10.1128/aem.00145-24
+      snippet: 227.2, 240.2, 389.0, and 440.2 mM
+      notes: The four external sodium levels were 2.5, 3.1, 3.7 and 4.3 M. A concentration
+        measurement cannot identify the flux through an individual transporter.
+  - subject: salinity_in_comparisons_with_extreme_halophiles
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: betaine_in_natranaerobius_cells
+    description: The corresponding glycine betaine concentrations increased from 52.7
+      to 893.1 mM.
+    evidence:
+    - reference: DOI:10.1128/aem.00145-24
+      snippet: 52.7, 279.7, 448.0, and 893.1 mM
+      notes: The same four sodium concentrations apply in ascending order. Glycine
+        betaine exceeded potassium at the three higher sodium concentrations.
+  - subject: potassium_in_natranaerobius_cells
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: osmotic_response_in_extreme_halophily
+    description: Potassium accumulation accompanies the long-term response of Natranaerobius
+      thermophilus.
+    evidence:
+    - reference: DOI:10.1128/aem.00145-24
+      snippet: the intracellular K+ concentration was found to increase with increasing
+        salinity
+      notes: The study measures intracellular potassium. It does not establish that
+        an equivalent concentration of chloride accumulated.
+  - subject: betaine_in_natranaerobius_cells
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: osmotic_response_in_extreme_halophily
+    description: Glycine betaine accumulated alongside potassium in the bacterium.
+    evidence:
+    - reference: DOI:10.1128/aem.00145-24
+      snippet: increased the accumulation of glycine betaine in the cytoplasm of N.
+        thermophilus
+      notes: The measured pool supports the presence of an organic solute alongside
+        the inorganic ion.
+  - subject: potassium_chloride_in_extreme_halophily
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: salt_in_strategy
+    description: The archaeon Halobacterium salinarum accumulates potassium chloride.
     evidence:
     - reference: DOI:10.1093/femsre/fuy009
       snippet: KCl accumulating Halobacterium salinarum
-      notes: Supports KCl accumulation as a model salt-in strategy.
+      notes: This example concerns the archaeon. The bacterial study reports potassium
+        separately.
+  - subject: solubility_of_proteins_at_high_salt
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: maintaining_proteins_at_high_salt
+    description: The authors describe reduced aggregation and precipitation as possible
+      benefits of acidic proteins in salt-rich cells.
+    evidence:
+    - reference: DOI:10.1128/aem.00145-24
+      snippet: preventing protein aggregation, precipitation, and denaturation
+      notes: This is an interpretation of prior work. The isoelectric points calculated
+        for the bacterium do not measure solubility.
+  - subject: maintaining_proteins_at_high_salt
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: salt_in_strategy
+    description: Proteins in cells accumulating molar concentrations of KCl must retain
+      their structure and activity at high salt.
+    evidence:
+    - reference: DOI:10.1186/1746-1448-4-2
+      snippet: proteins should maintain their proper conformation and activity at
+        near-saturating salt concentrations
+      notes: The review describes a constraint on the intracellular machinery. It
+        does not identify a protein that sets the growth optimum.
   - subject: salt_in_strategy
-    predicate: confers
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: osmotic_response_in_extreme_halophily
+    description: Accumulating intracellular salt is one way to balance the osmotic
+      pressure of the surrounding medium.
+    evidence:
+    - reference: DOI:10.1093/femsre/fuy009
+      snippet: to accumulate salts, mainly KCl
+      notes: This strategy occurs in many halophilic archaea and some bacteria. Other
+        organisms accumulate organic solutes.
+  - subject: salinity_in_comparisons_with_extreme_halophiles
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: osmotic_response_in_extreme_halophily
+    description: The proteins more abundant at each higher salinity had progressively
+      lower median predicted isoelectric points.
+    evidence:
+    - reference: DOI:10.1128/aem.00145-24
+      snippet: 5.20, 4.98, and 4.95 in the 3.1, 3.7, and 4.3 M Na+ groups
+      notes: Each group is compared with 2.5 M sodium. The sets of proteins differ.
+        These medians do not describe a change in the sequence or isoelectric point
+        of a single protein.
+  - subject: osmotic_response_in_extreme_halophily
+    predicate: associated with
+    predicate_id: biolink:associated_with
     object: extremely_halophilic_trait
-    description: Maintaining high intracellular salt supports growth at extreme external
-      salinity.
+    description: The bacterium illustrates a combination of inorganic and organic
+      responses to high salinity.
     evidence:
-    - reference: DOI:10.1038/srep25642
-      snippet: Salt-in strategy
-      notes: Haloarchaeal salinity-stress study describes salt-in adaptation in extreme
-        halophiles.
-    predicate_id: METPO:2007700
-  - subject: acidic_halophilic_proteins
-    predicate: confers
-    object: extremely_halophilic_trait
-    description: Acidic proteins remain soluble and functional in high salt.
-    evidence:
-    - reference: DOI:10.1016/j.copbio.2015.05.004
-      snippet: negatively charged due to an excess of acidic over basic residues
-      notes: Review supports acidic proteomes as a molecular adaptation to hypersaline
-        cytoplasm.
-    predicate_id: METPO:2007700
-  - subject: salt_in_strategy
-    predicate: requires adaptation of
-    object: acidic_halophilic_proteins
-    description: Intracellular salt accumulation requires proteins adapted to high
-      ionic strength.
-    evidence:
-    - reference: DOI:10.1016/j.copbio.2015.05.004
-      snippet: promote function in low water activity conditions
-      notes: Supports functional coupling between high-salt cytoplasm and salt-adapted
-        proteins.
-  - subject: hypersaline_brine
-    predicate: causes
-    object: osmotic_stress
-    description: High external NaCl imposes osmotic stress on the cell.
-    evidence:
-    - reference: DOI:10.1186/s12934-024-02358-5
-      notes: NaCl shock induced osmotic stress; environmental-to-stress edge broadly
-        applicable.
-    predicate_id: biolink:causes
-  - subject: osmotic_stress
-    predicate: induces
-    object: potassium_ion
-    description: Osmotic stress triggers rapid intracellular K+ uptake/accumulation.
-    evidence:
-    - reference: DOI:10.1186/s12934-024-02358-5
-      notes: Many microbes rapidly uptake K+ as an emergency osmoadaptation response.
-  - subject: na_h_antiporter
-    predicate: mediates
-    object: sodium_efflux
-    description: Na+/H+ antiporters drive sodium exclusion from the cytoplasm.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: Sodium exclusion is mediated largely by Na+/H+ antiporters (general haloarchaeal
-        review).
-  - subject: acidic_halophilic_proteins
-    predicate: supports
-    object: protein_solubility_high_salt
-    description: Surface acidic residues maintain protein solubility and function
-      at high ionic strength.
-    evidence:
-    - reference: DOI:10.3390/microorganisms12081738
-      notes: Halophilic proteins have increased surface acidic residues maintaining
-        solubility and function in high salt.
-  - subject: s_layer_n_glycosylation
-    predicate: supports
-    object: s_layer_stability
-    description: N-glycosylation stabilizes the haloarchaeal S-layer.
-    evidence:
-    - reference: DOI:10.3390/v15071469
-      notes: N-glycosylation supports protein folding/stability and specifically stabilizes
-        the S-layer.
-  - subject: hypersaline_brine
-    predicate: changes
-    object: s_layer_n_glycosylation
-    description: External salinity alters S-layer glycoprotein N-glycosylation pathways.
-    evidence:
-    - reference: DOI:10.3390/v15071469
-      notes: Growth at different salt concentrations alters S-layer glycoprotein N-glycosylation;
-        two distinct pathways process it upon salinity changes.
+    - reference: DOI:10.1128/aem.00145-24
+      snippet: Natranaerobius thermophilus is an extremely halophilic alkalithermophile
+      notes: Xing et al. describe a combined strategy. Their salinity series measures
+        total sodium. It cannot establish the METPO threshold for NaCl in this bacterium.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.865176+00:00'
   curator: seed_from_metpo
@@ -283,3 +524,42 @@ curation_history:
     with scope_notes; marked 2 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes
     (acidic_halophilic_proteins, na_h_antiporter).'
   llm_assisted: true
+- timestamp: '2026-12-28T03:38:26Z'
+  curator: codex
+  action: DISTINGUISH_EXTREME_HALOPHILY_FROM_LOW_SALT_SURVIVAL
+  changes: Restore the direct METPO parent. Add Halostella salina CBA1114 and qualify
+    the optimum of Halobacterium salinarum NRC-1. Separate growth from survival after
+    dilution. Compare measured intracellular solutes, transporter abundance and predicted
+    isoelectric points in Natranaerobius thermophilus. Keep the precise growth thresholds
+    and causal contributions of individual proteins open.
+  llm_assisted: true
+discussions:
+- discussion_id: extreme-halophily-minimum
+  prompt: Where is the lower NaCl limit for growth of each archaeal strain?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The reported interval for CBA1114 begins at 15% NaCl. The NRC-1 study
+    compares two concentrations. The separate range for Halobacterium salinarum does
+    not specify a strain in the abstract. To test the approximate 12% boundary in
+    METPO, the relevant evidence would bracket growth and failure to grow for the
+    same strain.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#extreme_halophily_growth_limits_and_survival
+- discussion_id: extreme-halophily-solutes
+  prompt: What controls the relative accumulation of potassium and glycine betaine
+    at high external sodium?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: In Natranaerobius thermophilus both concentrations increase, but the
+    change in abundance of TrkH is greatest at 3.1 M sodium relative to 2.5 M. The
+    three NhaC proteins also differ in their responses. Table 2 reports abundance
+    ratios. A role in ion transport does not establish which protein controls the
+    measured pools. Figure 8 describes 28 hours for the solute series. The growth
+    section gives 36 hours as the optimal harvest time at 4.3 M. The relationship
+    between these sampling times remains unclear.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#extreme_halophile_salt_in_acidic_proteome
