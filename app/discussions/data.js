@@ -18556,7 +18556,7 @@ window.searchData = [
   "source_id": "traitmech:000170",
   "source_file": "glycine_arylamidase_activity.yaml",
   "attaches_to": [],
-  "rationale": "GO:0004177 covers broad aminopeptidase activity at molecular-function scope, and no live GO class provides an exact residue-specific glycine arylamidase production phenotype at organism-level scope.",
+  "rationale": "GO:0016285 includes the hydrolysis of arylamides by an aminopeptidase. It describes molecular activity. An exact organism-level term for the capacity to hydrolyse glycyl arylamides remains unresolved.",
   "num_experiments": 0,
   "num_evidence": 0,
   "evidence_refs": [],
