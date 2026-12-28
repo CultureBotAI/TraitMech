@@ -33724,7 +33724,7 @@
     "identifier": "METPO:1000601",
     "label": "oxygen preference",
     "definition": "A phenotype that is relating to an organism's oxygen requirements or tolerance for growth.",
-    "definition_source": "PMID:21413255",
+    "definition_source": "DOI:10.12688/f1000research.2-184.v1",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
@@ -33745,266 +33745,522 @@
     ],
     "evidence": [
       {
-        "reference": "PMID:21413255",
-        "snippet": "aerobes require molecular oxygen as a terminal electron acceptor",
-        "notes": "Medical Microbiology chapter supports molecular oxygen as the environmental axis defining oxygen-preference phenotypes."
+        "reference": "DOI:10.12688/f1000research.2-184.v1",
+        "snippet": "oxygen requirement classifications",
+        "notes": "The definitions distinguish use of oxygen in respiration, growth without it and tolerance of exposure. The prediction study grouped two kinds of anaerobe together."
       },
       {
-        "reference": "DOI:10.1016/j.bbabio.2011.06.016",
-        "snippet": "respiratory quinol:O2 oxidoreductase",
-        "notes": "Aerobic respiration review supports terminal oxidases as the enzymatic interface between cells and ambient O2."
+        "reference": "DOI:10.1111/mmi.70071",
+        "snippet": "Survival without growth",
+        "notes": "A population can persist without increasing in size. Survival after an oxygen change alone cannot establish a growth requirement."
+      },
+      {
+        "reference": "DOI:10.1016/j.resmic.2004.06.006",
+        "snippet": "O(2) was not significantly utilized and was not toxic to growth",
+        "notes": "This isolate tolerated oxygen. The authors inferred fermentation routes from the products. They did not measure a particular lyase in this strain."
+      },
+      {
+        "reference": "DOI:10.1016/j.ymben.2016.11.003",
+        "snippet": "aerobic and anaerobic growth with glucose and xylose",
+        "notes": "The reported rates were positive in both oxygen conditions on each sugar. Acetate appeared in all four cultures. The authors controlled pH during anaerobic growth."
+      },
+      {
+        "reference": "DOI:10.1099/mic.0.001167",
+        "snippet": "Initial net formate production",
+        "notes": "Formate first accumulated and then declined in a culture that consumed oxygen. An endpoint concentration can miss that early production."
       }
     ],
     "canonical_examples": [
       {
         "taxon_id": "NCBITaxon:562",
         "taxon_label": "Escherichia coli",
-        "reference": "DOI:10.1111/1751-7915.70051",
-        "note": "Escherichia coli grows by aerobic respiration when oxygen is present and switches to anaerobic respiration or fermentation without it, exemplifying a facultative branch of oxygen preference."
+        "reference": "DOI:10.1016/j.ymben.2016.11.003",
+        "note": "Gonzalez and colleagues report growth with and without oxygen on both glucose and xylose. The Methods give the strain name BW21135. The authors inferred the contributions of different pathways from isotope and exchange data."
+      },
+      {
+        "taxon_id": "NCBITaxon:83333",
+        "taxon_label": "Escherichia coli K-12",
+        "reference": "DOI:10.3389/fmicb.2020.00233",
+        "note": "Sch\u00fctze and colleagues measured growth of K-12 strain MG1655 in both conditions. The K-12 protein entry identifies a reference for this lineage. The two E. coli entries represent one species."
+      },
+      {
+        "taxon_id": "NCBITaxon:190387",
+        "taxon_label": "Lactovum miscens",
+        "reference": "DOI:10.1016/j.resmic.2004.06.006",
+        "note": "The forest soil isolate anNAG3 grew in the presence of oxygen with no significant oxygen use reported. This comparison concerns tolerance. The E. coli graph describes a separate example."
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "oxygen_preference_o2_availability_axis",
-        "title": "Oxygen-preference O2-availability axis",
+        "title": "Growth, respiration and tolerance across oxygen conditions",
+        "description": "Growth in air can reflect respiration or tolerance. Growth without oxygen may occur in the same organism. A requirement for oxygen needs evidence about growth in its absence.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is an upper preference, broad tolerance, or central-range classification spanning multiple unrelated adaptations; contextual protein nodes are retained without assigning a misleading token UniProt example.",
-        "description": "DOI-backed graph linking ambient molecular-oxygen availability to the four child oxygen-preference phenotypes (aerobic, anaerobic, microaerophilic, facultative) that classify how organisms use or tolerate O2.",
+        "scope_notes": "These categories describe a response to oxygen availability. They can overlap. A species that grows both ways illustrates more than one category. Neither survival nor detection of an antioxidant enzyme identifies a category.",
         "nodes": [
           {
             "node_id": "oxygen_preference_trait",
             "label": "oxygen preference",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000601",
-            "description": "Classification of an organism's oxygen requirements or tolerance for growth."
+            "description": "How the ability to grow depends on oxygen availability.",
+            "grounding": "METPO:1000601"
           },
           {
-            "node_id": "ambient_oxygen",
-            "label": "ambient molecular oxygen",
+            "node_id": "ambient_oxygen_availability",
+            "label": "ambient oxygen availability",
             "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Ambient O2 concentration imposed on the cell."
+            "description": "The amount of oxygen available to a population in its surroundings.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The molecular entity in ChEBI does not describe availability. ENVO:01001495 is specific to marine water, whereas this condition also applies in soils and freshwater."
           },
           {
             "node_id": "aerobic_phenotype",
             "label": "aerobic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000602",
-            "description": "Growth in the presence of molecular oxygen using O2 as terminal electron acceptor."
+            "description": "Growth in the presence of oxygen, usually with oxygen as the terminal electron acceptor.",
+            "grounding": "METPO:1000602"
           },
           {
             "node_id": "anaerobic_phenotype",
             "label": "anaerobic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000603",
-            "description": "Growth in the absence of molecular oxygen."
+            "description": "Growth in the absence of oxygen.",
+            "grounding": "METPO:1000603"
           },
           {
             "node_id": "microaerophilic_phenotype",
             "label": "microaerophilic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000604",
-            "description": "Growth at low molecular-oxygen concentrations."
+            "description": "Growth requires oxygen at a level below that in the atmosphere.",
+            "grounding": "METPO:1000604"
           },
           {
             "node_id": "facultative_phenotype",
             "label": "facultative oxygen preference",
             "node_type": "TRAIT",
             "grounding": "METPO:1000612",
-            "description": "Growth across a range of oxygen availabilities, switching between aerobic and anaerobic metabolism."
+            "description": "The same organism can grow with or without oxygen."
           },
           {
-            "node_id": "molecular_oxygen",
-            "label": "molecular oxygen",
-            "node_type": "CHEMICAL",
-            "description": "O2 used as a terminal electron acceptor in aerobic respiration.",
-            "grounding": "CHEBI:15379"
+            "node_id": "aerotolerant_phenotype",
+            "label": "aerotolerant",
+            "node_type": "TRAIT",
+            "description": "Oxygen is tolerated even though it is not used to support growth.",
+            "grounding": "METPO:1000609"
           },
           {
-            "node_id": "oxygen_terminal_electron_acceptor",
-            "label": "O2 as terminal electron acceptor",
-            "node_type": "MOLECULAR_FUNCTION",
-            "description": "Use of molecular oxygen as the terminal electron acceptor of the respiratory chain."
+            "node_id": "obligately_anaerobic_phenotype",
+            "label": "obligately anaerobic",
+            "node_type": "TRAIT",
+            "description": "Oxygen inhibits or prevents growth.",
+            "grounding": "METPO:1000607"
           },
           {
-            "node_id": "reactive_oxygen_species_stress",
-            "label": "oxygen / reactive oxygen species stress",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Exposure to O2 and reactive oxygen species such as hydrogen peroxide."
-          },
-          {
-            "node_id": "detoxifying_enzyme_expression",
-            "label": "detoxifying-enzyme gene expression",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Upregulation of genes encoding oxidative-stress detoxifying enzymes."
-          },
-          {
-            "node_id": "catalase",
-            "label": "catalase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme that degrades hydrogen peroxide to water and oxygen.",
-            "grounding": "GO:0004096"
-          },
-          {
-            "node_id": "hydrogen_peroxide",
-            "label": "hydrogen peroxide",
-            "node_type": "CHEMICAL",
-            "description": "Reactive oxygen species produced during aerobic metabolism.",
-            "grounding": "CHEBI:16240"
-          },
-          {
-            "node_id": "superoxide_dismutase",
-            "label": "superoxide dismutase",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Enzyme that dismutates superoxide; key oxidative-stress defense.",
-            "grounding": "GO:0004784"
+            "node_id": "obligately_aerobic_phenotype",
+            "label": "obligately aerobic",
+            "node_type": "TRAIT",
+            "description": "Growth requires oxygen.",
+            "grounding": "METPO:1000606"
           }
         ],
         "edges": [
           {
-            "subject": "ambient_oxygen",
+            "subject": "ambient_oxygen_availability",
             "predicate": "defines",
+            "predicate_id": "METPO:2007500",
             "object": "oxygen_preference_trait",
-            "description": "Ambient molecular-oxygen concentration is the quantitative axis defining oxygen-preference phenotypes.",
+            "description": "Oxygen availability is the environmental variable against which growth is compared.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2014.00674",
-                "snippet": "various capacities in their utilization of molecular oxygen",
-                "notes": "Supports molecular oxygen utilization as the classification axis for oxygen-preference phenotypes."
+                "reference": "DOI:10.12688/f1000research.2-184.v1",
+                "snippet": "bacterial oxygen requirements",
+                "notes": "The authors distinguish dependence on oxygen from the capacity to grow without it."
               }
-            ],
-            "predicate_id": "METPO:2007500"
+            ]
           },
           {
             "subject": "aerobic_phenotype",
             "predicate": "is a",
+            "predicate_id": "rdfs:subClassOf",
             "object": "oxygen_preference_trait",
-            "description": "Aerobic is a child oxygen-preference phenotype.",
+            "description": "Aerobic growth includes organisms that can also grow without oxygen.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2014.00674",
-                "snippet": "aerobic ... respiration capacities",
-                "notes": "Supports aerobic as an oxygen-use phenotype within oxygen-preference classification."
+                "reference": "DOI:10.1007/BF00871629",
+                "snippet": "grow aerobically by respiration",
+                "notes": "The review gives E. coli as an example and describes alternative anaerobic routes."
               }
-            ],
-            "predicate_id": "rdfs:subClassOf"
+            ]
           },
           {
             "subject": "anaerobic_phenotype",
             "predicate": "is a",
+            "predicate_id": "rdfs:subClassOf",
             "object": "oxygen_preference_trait",
-            "description": "Anaerobic is a child oxygen-preference phenotype.",
+            "description": "Anaerobic growth includes both facultative and obligate cases.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2014.00674",
-                "snippet": "aerobic, microaerobic, and anaerobic reductases",
-                "notes": "Supports anaerobic as a distinct oxygen-preference classification."
+                "reference": "DOI:10.1007/BF00871629",
+                "snippet": "in the absence of O2 by anaerobic respiration",
+                "notes": "The review lists several alternatives to oxygen for facultative bacteria."
+              },
+              {
+                "reference": "DOI:10.1016/j.syapm.2021.126225",
+                "snippet": "a strictly anaerobic rhamnose degrader",
+                "notes": "The species description provides a contrasting strict anaerobe."
               }
-            ],
-            "predicate_id": "rdfs:subClassOf"
+            ]
           },
           {
             "subject": "microaerophilic_phenotype",
             "predicate": "is a",
+            "predicate_id": "rdfs:subClassOf",
             "object": "oxygen_preference_trait",
-            "description": "Microaerophilic is a child oxygen-preference phenotype.",
+            "description": "Microaerophiles require oxygen at levels below that of air.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/fmicb.2014.00674",
-                "snippet": "aerophilic, microaerophilic, or anaerobic",
-                "notes": "Supports microaerophilic as a low-O2 setting on the oxygen-preference axis."
+                "reference": "DOI:10.1099/ijs.0.040808-0",
+                "snippet": "strictly microaerophilic",
+                "notes": "The authors classify this isolate explicitly and identify oxygen as its sole terminal acceptor. A single reported concentration cannot set the upper growth limit."
               }
-            ],
-            "predicate_id": "rdfs:subClassOf"
+            ]
           },
           {
             "subject": "facultative_phenotype",
             "predicate": "is a",
+            "predicate_id": "rdfs:subClassOf",
             "object": "oxygen_preference_trait",
-            "description": "Facultative oxygen preference is a child oxygen-preference phenotype.",
+            "description": "Facultative growth spans both oxygen conditions.",
             "evidence": [
               {
-                "reference": "DOI:10.1111/cmi.13338",
-                "snippet": "cope with changing oxygen levels",
-                "notes": "Supports facultative organisms as a mixed-O2 setting on the oxygen-preference axis, switching between aerobic and anaerobic metabolism."
+                "reference": "DOI:10.1016/j.ymben.2016.11.003",
+                "snippet": "The aerobic growth rates for both substrates",
+                "notes": "The corresponding rates without oxygen were lower and positive. Relative rates alone do not identify the pathways."
               }
-            ],
-            "predicate_id": "rdfs:subClassOf"
+            ]
           },
           {
-            "subject": "oxygen_terminal_electron_acceptor",
-            "predicate": "confers",
-            "object": "aerobic_phenotype",
-            "description": "Obligate aerobic growth depends on molecular oxygen as terminal electron acceptor.",
+            "subject": "aerotolerant_phenotype",
+            "predicate": "is a",
+            "predicate_id": "rdfs:subClassOf",
+            "object": "oxygen_preference_trait",
+            "description": "Aerotolerance allows growth in the presence of oxygen without requiring its respiratory use.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.ppat.1012084",
-                "notes": "Obligate aerobes use only oxygen as the terminal electron acceptor, defining aerobic oxygen-preference."
+                "reference": "DOI:10.12688/f1000research.2-184.v1",
+                "snippet": "unable to use it in respiration",
+                "notes": "The classification allows such organisms to grow in oxygen despite this limitation."
+              },
+              {
+                "reference": "DOI:10.1016/j.resmic.2004.06.006",
+                "snippet": "An aerotolerant, psychrotolerant anaerobe",
+                "notes": "The species description gives an example with no significant use of oxygen."
               }
+            ]
+          },
+          {
+            "subject": "obligately_anaerobic_phenotype",
+            "predicate": "is a",
+            "predicate_id": "rdfs:subClassOf",
+            "object": "oxygen_preference_trait",
+            "description": "Oxygen impairs the growth of obligate anaerobes.",
+            "evidence": [
+              {
+                "reference": "DOI:10.12688/f1000research.2-184.v1",
+                "snippet": "detrimental to the growth",
+                "notes": "This statement concerns a growth response. It gives no measure of survival."
+              }
+            ]
+          },
+          {
+            "subject": "obligately_aerobic_phenotype",
+            "predicate": "is a",
+            "predicate_id": "rdfs:subClassOf",
+            "object": "oxygen_preference_trait",
+            "description": "Obligate aerobes require oxygen for growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.12688/f1000research.2-184.v1",
+                "snippet": "require the presence of oxygen",
+                "notes": "The authors specify respiration. Evidence of persistence in anoxia would still leave growth in anoxia unproven."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "graph_id": "oxygen_preference_pyruvate_partition",
+        "title": "Oxygen availability and the fate of pyruvate in Escherichia coli",
+        "description": "E. coli can respire oxygen. During fermentation, pyruvate formate-lyase supplies acetyl-CoA for reactions that yield ATP. The balance between these routes changes with oxygen availability. Their products can occur together.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The graph explains one way to sustain growth across oxygen conditions. It combines K-12 enzyme evidence with separate observations of growth and products. The oxygen effect on the enzyme system comes from an extract. The allocation of carbon in growing cells comes from a flux model. Neither result makes the lyase essential for all growth without oxygen.",
+        "nodes": [
+          {
+            "node_id": "pyruvate_formate_lyase",
+            "label": "pyruvate formate-lyase 1 family",
+            "node_type": "GENE_OR_PROTEIN",
+            "grounding": "InterPro:IPR005949",
+            "description": "The active enzyme cleaves pyruvate in a reaction with coenzyme A.",
+            "gene_symbols": [
+              "pflB"
             ],
-            "predicate_id": "METPO:2007700"
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P09373",
+                "protein_label": "Formate acetyltransferase 1",
+                "gene_symbol": "pflB",
+                "taxon_id": "NCBITaxon:83333",
+                "taxon_label": "Escherichia coli (strain K12)",
+                "entry_status": "REVIEWED",
+                "retrieved_on": "2026-12-11",
+                "entry_version": 219,
+                "sequence_version": 2,
+                "role": "Reviewed K-12 reference for the family that cleaves pyruvate to formate and acetyl-CoA. The historical assay used partially purified fractions. The entry identifies the enzyme family without identifying the sequence of that preparation.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                    "snippet": "Escherichia coli K12",
+                    "notes": "The strain designation links the preparation to the K-12 lineage. The enzyme assignment comes from the fractionation and product assays in the same paper."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "formate_acetyltransferase_activity",
+            "label": "formate C-acetyltransferase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0008861",
+            "description": "The graph follows the reaction toward formate and acetyl-CoA. The reference equation lists these compounds first."
+          },
+          {
+            "node_id": "molecular_oxygen",
+            "label": "dioxygen",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15379",
+            "description": "A respiratory electron acceptor that also affects the lyase system in extracts."
+          },
+          {
+            "node_id": "pyruvate",
+            "label": "pyruvate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15361",
+            "description": "The carbon substrate for the cleavage reaction."
+          },
+          {
+            "node_id": "coa",
+            "label": "coenzyme A",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:57287",
+            "description": "The acceptor of the acetyl group."
+          },
+          {
+            "node_id": "formate",
+            "label": "formate",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:15740",
+            "description": "The one-carbon product. The amount in the medium also depends on uptake and subsequent metabolism."
+          },
+          {
+            "node_id": "acetyl_coa",
+            "label": "acetyl-CoA",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:57288",
+            "description": "The two-carbon acetyl group can enter either the acetate or the ethanol branch."
+          },
+          {
+            "node_id": "fermentation",
+            "label": "fermentation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0006113",
+            "description": "In mixed-acid fermentation the acetate branch couples acetate formation to ATP production."
+          },
+          {
+            "node_id": "respiration_with_oxygen",
+            "label": "aerobic respiration",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0009060",
+            "description": "Electron transfer to oxygen provides an alternative source of energy."
+          },
+          {
+            "node_id": "oxygen_response_population_growth",
+            "label": "cell population proliferation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0008283",
+            "description": "Growth of an E. coli population, assessed in the presence and absence of oxygen."
+          },
+          {
+            "node_id": "oxygen_preference_trait",
+            "label": "oxygen preference",
+            "node_type": "TRAIT",
+            "description": "How the ability to grow depends on oxygen availability.",
+            "grounding": "METPO:1000601"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "pyruvate_formate_lyase",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "formate_acetyltransferase_activity",
+            "description": "The active lyase fraction catalyzes pyruvate cleavage.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                "snippet": "catalysis of the pyruvate dissimilation reaction",
+                "notes": "The authors distinguish the active enzyme from the other fractions involved in activation."
+              }
+            ]
           },
           {
             "subject": "molecular_oxygen",
-            "predicate": "serves as",
-            "object": "oxygen_terminal_electron_acceptor",
-            "description": "Molecular oxygen functions as the terminal electron acceptor in aerobic respiration.",
+            "predicate": "limits",
+            "predicate_id": "RO:0002212",
+            "object": "formate_acetyltransferase_activity",
+            "description": "Exposure to air delayed the onset of activity in the isolated enzyme system.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.ppat.1012084",
-                "notes": "Oxygen is used as the terminal electron acceptor of the aerobic respiratory chain."
+                "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                "snippet": "lag periods considerably increased",
+                "notes": "The authors implicated residual oxygen. The observation concerns the combined system and cannot localize the delay to one component."
+              },
+              {
+                "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                "snippet": "extreme lability towards oxygen",
+                "notes": "The interpretation applies to the preparation. It sets no extracellular oxygen threshold for a growing cell."
               }
             ]
           },
           {
-            "subject": "reactive_oxygen_species_stress",
-            "predicate": "upregulates",
-            "object": "detoxifying_enzyme_expression",
-            "description": "O2 or H2O2 stress upregulates detoxifying-enzyme genes.",
+            "subject": "formate_acetyltransferase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "pyruvate",
+            "description": "The reaction consumes pyruvate.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/aem.00606-23",
-                "notes": "Expression of genes encoding detoxifying enzymes was upregulated in response to O2 or H2O2 stress."
+                "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                "snippet": "pyruvate disappearance and formate formation",
+                "notes": "The two measurements tracked each other in the biochemical comparison."
               }
             ]
           },
           {
-            "subject": "detoxifying_enzyme_expression",
-            "predicate": "increases",
-            "object": "oxygen_preference_trait",
-            "description": "A larger detoxifying-enzyme repertoire increases survival under oxygen exposure.",
+            "subject": "formate_acetyltransferase_activity",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "coa",
+            "description": "Coenzyme A accepts the acetyl group during cleavage.",
             "evidence": [
               {
-                "reference": "DOI:10.1128/aem.00606-23",
-                "notes": "Cells with more detoxifying genes survived longer than those with few scavenging enzymes."
+                "reference": "DOI:10.1111/j.1432-1033.1969.tb00775.x",
+                "snippet": "requirement for catalytical amounts of CoASH",
+                "notes": "The product assignment uses the CoA dependence and coupled assays in the paper. The acetyl assay also captured acetyl phosphate."
               }
-            ],
-            "predicate_id": "RO:0002213"
+            ]
           },
           {
-            "subject": "catalase",
-            "predicate": "degrades",
-            "object": "hydrogen_peroxide",
-            "description": "Catalase rapidly degrades hydrogen peroxide, a reactive oxygen species.",
+            "subject": "formate_acetyltransferase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "formate",
+            "description": "Cleavage yields formate.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s43705-023-00251-7",
-                "notes": "Catalase is the most prominent enzyme for H2O2 degradation at higher concentrations."
+                "reference": "DOI:10.3389/fmicb.2020.00233",
+                "snippet": "acetyl-CoA and formate are the products",
+                "notes": "The discussion identifies the reaction products. Subsequent reactions can change how much formate accumulates."
               }
-            ],
-            "predicate_id": "METPO:2007809"
+            ]
           },
           {
-            "subject": "superoxide_dismutase",
-            "predicate": "increases",
-            "object": "oxygen_preference_trait",
-            "description": "Higher superoxide dismutase activity is associated with higher oxygen tolerance.",
+            "subject": "formate_acetyltransferase_activity",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "acetyl_coa",
+            "description": "The lyase supplies acetyl-CoA during fermentation.",
             "evidence": [
               {
-                "reference": "DOI:10.1038/s43705-023-00251-7",
-                "notes": "Higher Sod activity corresponded to higher oxygen tolerance."
+                "reference": "DOI:10.1016/j.ymben.2016.11.003",
+                "snippet": "pyruvate formate lyase was mainly used",
+                "notes": "The authors infer the predominant route to acetyl-CoA without oxygen from their model. They assign the predominant aerobic flux to pyruvate dehydrogenase."
               }
-            ],
-            "predicate_id": "RO:0002213"
+            ]
+          },
+          {
+            "subject": "acetyl_coa",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "fermentation",
+            "description": "One branch of fermentation uses acetyl-CoA to generate acetate and ATP.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2020.00233",
+                "snippet": "produces acetate and ATP from acetyl-CoA",
+                "notes": "Phosphate acetyltransferase and acetate kinase couple this branch to ATP production. Acetate can also accumulate during aerobic growth."
+              }
+            ]
+          },
+          {
+            "subject": "fermentation",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "oxygen_response_population_growth",
+            "description": "The acetate branch contributes to growth during fermentation.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2020.00233",
+                "snippet": "severe reduction in growth rate",
+                "notes": "The acetate pathway mutants still grew without oxygen. Their lower rates support a contribution to growth, with effects beyond ATP supply possible."
+              }
+            ]
+          },
+          {
+            "subject": "respiration_with_oxygen",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "molecular_oxygen",
+            "description": "Aerobic respiration consumes oxygen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.001167",
+                "snippet": "8 mmol of O2 was consumed",
+                "notes": "The net gas measurement covers the experiment. It cannot establish the oxygen concentration at the enzyme."
+              }
+            ]
+          },
+          {
+            "subject": "respiration_with_oxygen",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "oxygen_response_population_growth",
+            "description": "Oxygen respiration provides energy for growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/mic.0.001167",
+                "snippet": "Aerobic respiration by E. coli MG1655 during growth",
+                "notes": "Gas measurements and optical density support respiration during growth. Fermentation products were present in this culture too."
+              }
+            ]
+          },
+          {
+            "subject": "oxygen_response_population_growth",
+            "predicate": "defines",
+            "predicate_id": "METPO:2007500",
+            "object": "oxygen_preference_trait",
+            "description": "Growth in both conditions places this example in the facultative class.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/BF00871629",
+                "snippet": "facultatively anaerobic bacteria such as Escherichia coli",
+                "notes": "The review also identifies fermentation as one route for growth without oxygen."
+              },
+              {
+                "reference": "DOI:10.1016/j.ymben.2016.11.003",
+                "snippet": "corresponding anaerobic growth rates",
+                "notes": "Table 1 records growth with and without oxygen. The comparison concerns the reported strain and substrates."
+              }
+            ]
           }
         ]
       }
@@ -34135,6 +34391,39 @@
         "action": "ADD_CANONICAL_EXAMPLES",
         "changes": "Resolved issue #444 after the #591 source/bin policy with 1 direct source-backed canonical example(s): Escherichia coli (NCBITaxon:562; DOI:10.1111/1751-7915.70051). The note retains the measured value or scopes broad-class examples to the cited branch; no paid research was used.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-28T01:24:36Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_OXYGEN_USE_AND_TOLERANCE",
+        "changes": "Compare oxygen requirements across microbial growth phenotypes. Link E. coli pyruvate formate-lyase to fermentation and distinguish net formate release from respiratory oxygen use. Correct the interpretation of survival and antioxidant activity.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "oxygen-growth-and-survival",
+        "prompt": "Which observations separate survival after oxygen exposure from growth in its presence?",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "Recovery after exposure can show that some cells survived. A change in population size during exposure answers a different question. The soil isolate illustrates a third distinction between tolerance and appreciable oxygen use.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-28",
+        "attaches_to": [
+          "causal_graphs#oxygen_preference_o2_availability_axis"
+        ]
+      },
+      {
+        "discussion_id": "oxygen-formate-balance",
+        "prompt": "How much of the observed change in formate reflects production and how much reflects subsequent consumption?",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The gas and medium measurements cover a changing environment. Formate rose and then declined in the same culture. The carbon flux estimates and the enzyme assays came from separate experiments. Neither gives a time course of intracellular lyase activity in that culture.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-28",
+        "attaches_to": [
+          "causal_graphs#oxygen_preference_pyruvate_partition"
+        ]
       }
     ]
   },

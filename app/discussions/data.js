@@ -1064,6 +1064,44 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/halotolerant.html#halotolerant-salt-requirement"
  },
  {
+  "discussion_id": "oxygen-growth-and-survival",
+  "prompt": "Which observations separate survival after oxygen exposure from growth in its presence?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "oxygen preference",
+  "source_id": "METPO:1000601",
+  "source_file": "oxygen_preference.yaml",
+  "attaches_to": [
+   "causal_graphs#oxygen_preference_o2_availability_axis"
+  ],
+  "rationale": "Recovery after exposure can show that some cells survived. A change in population size during exposure answers a different question. The soil isolate illustrates a third distinction between tolerance and appreciable oxygen use.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/oxygen_preference.html#oxygen-growth-and-survival"
+ },
+ {
+  "discussion_id": "oxygen-formate-balance",
+  "prompt": "How much of the observed change in formate reflects production and how much reflects subsequent consumption?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "oxygen preference",
+  "source_id": "METPO:1000601",
+  "source_file": "oxygen_preference.yaml",
+  "attaches_to": [
+   "causal_graphs#oxygen_preference_pyruvate_partition"
+  ],
+  "rationale": "The gas and medium measurements cover a changing environment. Formate rose and then declined in the same culture. The carbon flux estimates and the enzyme assays came from separate experiments. Neither gives a time course of intracellular lyase activity in that culture.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/oxygen_preference.html#oxygen-formate-balance"
+ },
+ {
   "discussion_id": "abi2-family-boundary-gap",
   "prompt": "Resolve the natural Abi2 locus breadth, phage trigger, and AbiD/F-group mapping before minting narrower Abi2 mechanism children.",
   "kind": "KNOWLEDGE_GAP",
@@ -22126,9 +22164,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1088,
- "total_knowledge_gaps": 736,
- "total_source_entries": 715,
+ "total_discussions": 1090,
+ "total_knowledge_gaps": 738,
+ "total_source_entries": 716,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
