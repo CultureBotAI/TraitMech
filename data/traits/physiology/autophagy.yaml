@@ -291,6 +291,14 @@ curation_history:
     48 hours. Compare the soluble reporters. Keep hydrolysis of the delivered carbohydrate
     unresolved.
   llm_assisted: true
+- timestamp: '2026-12-28T08:27:28Z'
+  curator: codex
+  action: DISTINGUISH_GPH1_TURNOVER_AND_GLYCOGEN_BREAKDOWN
+  changes: Add Gph1 as protein cargo and as a participant in glycogen catabolism.
+    Compare its reporter with Gsy2 in Figure 1 and distinguish these observations
+    from the stationary-phase evidence for loss of glycogen stores. Keep the compartment
+    of glycogen breakdown unresolved.
+  llm_assisted: true
 causal_graphs:
 - graph_id: autophagy_atg15_body_membrane_disassembly
   title: Atg15-driven autophagic-body membrane disassembly in yeast
@@ -542,19 +550,23 @@ causal_graphs:
         distinguish access to the membrane from activation. They do not assign a direct
         cut to either protease.
 - graph_id: autophagy_glycogen_associated_gsy2
-  title: How glycogen affects autophagic turnover of Gsy2 in yeast
-  description: Gsy2 helps make glycogen and associates with the polymer. Yeast cells
-    that make glycogen process less tagged Gsy2 during the first day of nitrogen starvation.
-    With prolonged starvation, Atg2, Atg17 and Atg24 support Gsy2 turnover. Atg45
-    promotes glycogen capture and helps deliver both glycogen and Gsy2 to the vacuole
-    during sporulation.
+  title: How glycogen affects turnover of Gsy2 and Gph1 in yeast
+  description: Gsy2 helps make glycogen. Gph1 helps break it down. Yeast cells that
+    make glycogen process less of both tagged proteins during the first day of nitrogen
+    starvation. With prolonged starvation, Atg2, Atg17 and Atg24 support Gsy2 turnover.
+    Atg45 promotes glycogen capture and helps deliver both glycogen and Gsy2 to the
+    vacuole during sporulation.
   scope_status: MECHANISTIC
   scope_notes: Isoda et al. studied Saccharomyces cerevisiae. Figure 1D compares wild
-    type with cells lacking both glycogenins. The negative effect refers to Gsy2 processing
-    during the first day of nitrogen starvation. The experiments leave the step affected
-    by glycogen open. Figures 2D and 2E show that Atg2 and Atg17 also affect a soluble
-    reporter at 48 hours. Figure 4D compares glycogen capture during nitrogen starvation
-    in two groups that both lack Atg15. Figure 7A instead compares wild type and cells
+    type with cells lacking both glycogenins. The negative effect refers to processing
+    of tagged Gsy2 and Gph1 during the first day of nitrogen starvation. The later
+    comparisons involving Atg proteins concern Gsy2. They leave the requirements for
+    Gph1 turnover open. Wang et al. measured glycogen stores as cells entered stationary
+    phase. Their evidence for a contribution of Gph1 to glycogen loss concerns the
+    enzyme acting on the polymer. The experiments leave the step affected by glycogen
+    open. Figures 2D and 2E show that Atg2 and Atg17 also affect a soluble reporter
+    at 48 hours. Figure 4D compares glycogen capture during nitrogen starvation in
+    two groups that both lack Atg15. Figure 7A instead compares wild type and cells
     lacking Atg45 during sporulation in the SEY6210/SEY6211 background. During starvation
     the authors detected an Atg45 effect on Gsy2 processing in cells that made glycogen.
     The comparison in glycogen-deficient cells was inconclusive. Recovery together
@@ -625,9 +637,9 @@ causal_graphs:
     label: protein catabolic process in the vacuole
     node_type: BIOLOGICAL_PROCESS
     grounding: GO:0007039
-    description: After delivery to the vacuole, proteolysis of the Gsy2 fusion releases
-      relatively protease-resistant GFP. This measurement need not imply complete
-      destruction of every Gsy2 molecule.
+    description: Vacuolar proteolysis of the tagged proteins releases relatively protease-resistant
+      GFP. The fraction of free GFP measures processing of each fusion. It leaves
+      open how much of the original enzyme remains active.
   - node_id: autophagy_cargo_atg24
     label: Sorting nexin Atg24
     node_type: GENE_OR_PROTEIN
@@ -694,6 +706,25 @@ causal_graphs:
     - ATG17
     description: Atg17 supports processing of both reporters after prolonged nitrogen
       starvation.
+  - node_id: autophagy_cargo_gph1
+    label: Glycogen phosphorylase Gph1
+    node_type: GENE_OR_PROTEIN
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The experiment tracks the Gph1 protein as cargo. Glycogen phosphorylase
+      activity (GO:0008184) describes its catalytic function. An activity cannot serve
+      as the protein substrate of proteolysis. The archived sources do not verify
+      an exact whole-protein family identifier.
+    gene_symbols:
+    - GPH1
+    description: Gph1 contributes to glycogen breakdown. The tagged protein also undergoes
+      autophagic processing. The two observations concern different substrates.
+  - node_id: autophagy_glycogen_catabolism
+    label: glycogen catabolic process
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0005980
+    description: Here the cell mobilizes glycogen through a pathway involving phosphorylase.
+      A change in total glycogen stores leaves the compartment of the affected pool
+      open.
   edges:
   - subject: autophagy_cargo_atg8
     predicate: interacts with
@@ -769,8 +800,9 @@ causal_graphs:
     predicate: confers
     predicate_id: METPO:2007700
     object: autophagy_cargo_trait
-    description: Vacuolar turnover of this intracellular protein provides one example
-      of degradative autophagy.
+    description: Vacuolar turnover of intracellular proteins exemplifies degradative
+      autophagy. The direct test of the requirement for Atg2 and Atg17 here concerns
+      Gsy2.
     evidence:
     - reference: DOI:10.1016/j.isci.2024.109810
       snippet: the degradation of Gsy2 was significantly decreased
@@ -957,8 +989,8 @@ causal_graphs:
     predicate_id: RO:0002305
     object: autophagy_vacuolar_gsy2_breakdown
     description: During the first day of nitrogen starvation, glycogen synthesis limits
-      processing of the Gsy2 reporter. The experiment does not identify the intervening
-      step.
+      processing of the Gsy2 and Gph1 reporters. The experiment does not identify
+      the intervening step.
     evidence:
     - reference: DOI:10.1016/j.isci.2024.109810
       snippet: autophagic degradation of Gsy2, Glc3, and Gph1 was largely enhanced
@@ -971,6 +1003,12 @@ causal_graphs:
       notes: The genetic comparison supports a negative effect on Gsy2 processing.
         Association with the polymer could alter capture. The experiment cannot isolate
         that step or rule out other effects of losing the glycogenins.
+    - reference: DOI:10.1016/j.isci.2024.109810
+      snippet: Gph1, and Trp4 in WT cells and glg1Δglg2Δ cells
+      notes: At 24 hours, the free GFP fraction for Gph1 is about 0.05 in wild type
+        and 0.24 in cells lacking both glycogenins. At the start both means are about
+        0.02. The authors report three observations per group. The bars measure protein
+        processing and give no rate of glycogen breakdown.
   - subject: autophagy_cargo_atg2
     predicate: acts upstream of or within, positive effect
     predicate_id: RO:0004032
@@ -1001,6 +1039,60 @@ causal_graphs:
       snippet: dependent on Atg2, Atg17, and Atg24, but only slightly reduced on Atg11
       notes: The authors report the same dependence on Atg17 when cells overexpress
         Atg45. This comparison leaves the order of action open.
+  - subject: autophagy_vacuolar_gsy2_breakdown
+    predicate: has input
+    predicate_id: RO:0002233
+    object: autophagy_cargo_gph1
+    description: Gph1 is a protein substrate in the cleavage assay. Free GFP reports
+      processing of the tagged enzyme.
+    evidence:
+    - reference: DOI:10.1016/j.isci.2024.109810
+      snippet: Gsy2, Glc3, and Gph1 were only marginally degraded up to 8 h
+      notes: The fourth group in Figure 1A follows Gph1. The free GFP fraction in
+        wild type is about 0.02 at eight hours and 0.05 at 24 hours. Both panels A
+        and D label this fusion Gph1-GFP. The discrepancy between Glc2 and Glc3 concerns
+        the adjacent group.
+    - reference: DOI:10.1016/j.isci.2024.109810
+      snippet: measuring the amounts of free GFP and intact GFP-tagged proteins
+      notes: The authors compare the free signal with the sum of free and intact signals
+        for each protein. The signal tracks cleavage of the fusion. It gives no measure
+        of phosphorylase activity.
+  - subject: autophagy_cargo_gph1
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: autophagy_glycogen_catabolism
+    description: Gph1 contributes to the loss of glycogen stores in yeast cells with
+      impaired autophagy during stationary phase.
+    evidence:
+    - reference: DOI:10.1128/MCB.21.17.5742-5752.2001
+      snippet: deletion of GPH1 partially reversed the loss of glycogen accumulation
+        in autophagy mutants
+      notes: The authors report that glycogen synthesis also declines. The partial
+        reversal supports a contribution of Gph1 to loss of stores. The abstract gives
+        no direct localization of the affected pool. The later effect of losing Sga1
+        is a separate observation.
+    - reference: DOI:10.1016/j.isci.2024.109810
+      snippet: glycogen phosphorylases (Gph1) and glycogen debranching enzyme (Gdb1)
+        in the cytosol
+      notes: The authors identify Gph1 as phosphorylase and Gdb1 as the debranching
+        enzyme. This passage supplies biochemical context. The reporter comparison
+        in Figure 1D tests protein turnover.
+  - subject: autophagy_glycogen_catabolism
+    predicate: has input
+    predicate_id: RO:0002233
+    object: autophagy_cargo_glycogen
+    description: Glycogen supplies the glucose residues removed by phosphorylase.
+      The graph leaves the origin of this pool open.
+    evidence:
+    - reference: DOI:10.1016/j.isci.2024.109810
+      snippet: Accumulated glycogen is subsequently broken down into glucose-1-phosphate
+      notes: Figure 1B depicts the role of Gph1 in mobilizing glycogen. The diagram
+        gives no evidence that the polymer reached a vacuole before cleavage.
+    - reference: DOI:10.1128/MCB.21.17.5742-5752.2001
+      snippet: degradation by phosphorylase, Gph1p, was enhanced
+      notes: Wang et al. distinguish loss of existing glycogen from impaired synthesis.
+        Separate pools for Gph1 and Sga1 are a proposed explanation. The measurement
+        combines cellular stores.
 canonical_examples:
 - taxon_id: NCBITaxon:4932
   taxon_label: Saccharomyces cerevisiae
