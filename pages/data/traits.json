@@ -317340,6 +317340,13 @@
         "action": "DISTINGUISH_TRICHOCYST_EXPANSION_FROM_MEMBRANE_FUSION",
         "changes": "Add the wild-type laboratory example and a physical mechanism for extrusion through an existing opening. Distinguish release in living cells from membrane continuity in tnd1 and expansion of isolated organelles. Preserve the separate calmodulin mechanism in Paramecium tetraurelia.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-28T07:17:25Z",
+        "curator": "codex",
+        "action": "TRACE_CALCIUM_ACCESS_TO_TRICHOCYST_MATRIX",
+        "changes": "Separate membrane fusion, exposure of the packed contents and calcium-dependent elongation. Distinguish the cortical signal in living cells from calcium access to isolated trichocysts. Preserve the separate calmodulin graph and both species examples.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
@@ -317469,16 +317476,40 @@
       {
         "graph_id": "trichocyst_matrix_expansion",
         "title": "How the trichocyst matrix expands during discharge",
-        "description": "In Paramecium caudatum, the contents of a trichocyst change shape as they leave the cell. The compact matrix stretches into a needle through an opening at the cell surface.",
+        "description": "In wild-type Paramecium caudatum, membrane fusion exposes the packed contents of a trichocyst to the medium. Contact with calcium helps the matrix expand into a needle that projects through the opening.",
         "scope_status": "PHYSICAL_MECHANISM",
-        "scope_notes": "This graph covers rapid extrusion in wild-type Paramecium caudatum after membrane fusion. Klauke et al. observed needles emerging from stimulated cells and compared expansion in isolated organelles. In the tnd1 mutant, openings can persist around condensed cargo. These observations support a physical contribution of matrix expansion to expulsion. They leave the force, the trigger for fusion and the molecular defect in tnd1 unresolved. Knoll et al. also reported slow extrusion under different calcium conditions. The rapid response need not account for every discharge. The calmodulin experiments in Paramecium tetraurelia address a separate step in another species.",
+        "scope_notes": "Klauke et al. distinguish a rise in calcium inside the cell from calcium reaching the trichocyst matrix. Wild-type and tnd1 cells both show a cortical signal and membrane fusion. Only the wild type expels needles. In isolated trichocysts, calcium access promotes elongation in the wild type. The authors infer that extracellular calcium reaches the matrix through the opening in a living cell. They did not measure calcium inside a single opening or establish the molecular defect in tnd1. Knoll et al. observed slower extrusion under different conditions. The calmodulin graph concerns secretion sites in Paramecium tetraurelia.",
         "physical_driver": "trichocyst_matrix_elongation",
         "nodes": [
+          {
+            "node_id": "trichocyst_membrane_fusion",
+            "label": "membrane fusion",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0061025",
+            "description": "The trichocyst membrane joins the plasma membrane. Condensed material can remain in the organelle after this step."
+          },
+          {
+            "node_id": "trichocyst_matrix_exposure",
+            "label": "Exposure of the trichocyst matrix to the medium",
+            "node_type": "STATE",
+            "description": "The open pore gives substances outside the cell access to the packed material inside the trichocyst.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0061025 describes the joining of membranes. GO:0099500 includes release of vesicle contents. This state describes access while the contents can still remain in place."
+          },
+          {
+            "node_id": "trichocyst_external_calcium",
+            "label": "calcium(2+)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:29108",
+            "description": "Calcium ions in contact with the trichocyst matrix. The proposed source in an intact cell is the surrounding medium."
+          },
           {
             "node_id": "trichocyst_matrix_elongation",
             "label": "Elongation of the condensed trichocyst matrix",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "The packed material inside an open trichocyst extends lengthwise to form a narrow needle. The matrix itself undergoes the shape change."
+            "description": "The packed material inside an open trichocyst extends lengthwise to form a narrow needle. The matrix itself undergoes the shape change.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "GO:0055039 denotes the organelle. GO:0099500 includes membrane fusion and cargo release. Neither identifies the shape change of the packed material, which also occurs in isolated trichocysts."
           },
           {
             "node_id": "trichocyst_matrix_release_trait",
@@ -317489,6 +317520,58 @@
           }
         ],
         "edges": [
+          {
+            "subject": "trichocyst_membrane_fusion",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "trichocyst_matrix_exposure",
+            "description": "Fusion opens a path from the medium to the matrix.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/s0143-4160(98)90030-6",
+                "snippet": "Binding occurs only once membrane fusion has occurred, thus allowing free access of the inert fluorochrome",
+                "notes": "Klauke et al., page 353 and Figure 6. An external marker reaches material retained in tnd1 cells. Marker binding serves as evidence for fusion here. It does not measure calcium."
+              },
+              {
+                "reference": "DOI:10.1016/s0143-4160(98)90030-6",
+                "snippet": "tips stuck in exocytotic openings",
+                "notes": "Figure 7c and d, page 354. The authors identify the bright points as retained tips at openings. Figure 9c and e shows membrane continuity in separate, unstimulated mutant cells."
+              }
+            ]
+          },
+          {
+            "subject": "trichocyst_matrix_exposure",
+            "predicate": "contributes to",
+            "predicate_id": "RO:0002326",
+            "object": "trichocyst_matrix_elongation",
+            "description": "In the rapid wild-type response, exposure gives external calcium a route to the matrix. Exposure alone can leave the contents compact.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/s0143-4160(98)90030-6",
+                "snippet": "would have to come from the outside medium",
+                "notes": "Page 358. The authors infer the source of calcium from the cell observations and earlier work in P. tetraurelia. Figures 6 and 7 establish access to the contents. Figure 10 tests the response of isolated organelles independently of cell surface fusion."
+              },
+              {
+                "reference": "DOI:10.1016/s0143-4160(98)90030-6",
+                "snippet": "Ca2+-induced decondensation of wt (b), but not of tnd1 trichocysts (d).",
+                "notes": "Figure 10, page 357. The authors made the isolated trichocyst membrane permeable to calcium with an ionophore. The wild-type matrix extended under these conditions. This comparison tests expansion without reproducing the route of entry in a living cell."
+              }
+            ]
+          },
+          {
+            "subject": "trichocyst_external_calcium",
+            "predicate": "participates in",
+            "predicate_id": "biolink:participates_in",
+            "object": "trichocyst_matrix_elongation",
+            "description": "Contact with calcium promotes lengthwise expansion of the responsive matrix.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/s0143-4160(98)90030-6",
+                "snippet": "normally causes rapid decondensation",
+                "notes": "Page 358 and Figure 10. Panels a and b show the difference between compact and extended wild-type contents. Panels c and d show compact tnd1 material under both conditions. Figure 11 and Table 4 show differences in calcium binding but leave the identity of the causal defect open."
+              }
+            ]
+          },
           {
             "subject": "trichocyst_matrix_elongation",
             "predicate": "causes",
