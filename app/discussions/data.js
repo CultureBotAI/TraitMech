@@ -20357,14 +20357,17 @@ window.searchData = [
   "source_id": "traitmech:000624",
   "source_file": "paedogamy.yaml",
   "attaches_to": [],
-  "rationale": "Bagmet and colleagues describe two gametes fusing in Nitzschia acidoclinata. The timing of nuclear fusion remains open in that species. In Neidium cf. ampliatum, the nuclei fused after the auxospore began to expand. The species identification remains tentative pending the full account of the material.\n\nAn auxospore in a culture of one clone leaves the number of parent cells open. In Plagiogramma tsawwassen the authors could distinguish clones that produced auxospores from those that produced only gametes. They could not establish the parentage of the auxospores. Their images of fusion show partners from separate gametangia.\n\nTo explain paedogamy, a study must connect the two gametes to a single gametangium and show what brings about their fusion. The proposed role of WDR55 in other diatoms rests on expression during several stages. The study leaves open which stage, if any, the protein affects. Chloroplast shape, photosynthetic and respiratory protein annotations, and observations of different partners in yeast cannot supply the missing link.",
+  "rationale": "Bagmet and colleagues describe two gametes fusing in Nitzschia acidoclinata. The timing of nuclear fusion remains open in that species. In Neidium cf. ampliatum, the nuclei fused after the auxospore began to expand. The species identification remains tentative pending the full account of the material.\n\nAn auxospore in a culture of one clone leaves the number of parent cells open. In Plagiogramma tsawwassen, even the mixed cultures resist a simple interpretation. Van4:1, Van4:7 and Van5:1 each failed to produce auxospores alone, yet every pair produced them. If each clone had one of two fixed mating roles, at least two of the three would share a role. The results alone cannot tell us which cells contributed to each auxospore.\n\nThe two views in Figure 3G and H show partners at different stages of development. The authors describe one nucleus in the male partner and two in the female. Under their definition, only the female cell had reached the gamete stage. The two cells came from separate gametangia.\n\nTo explain paedogamy, a study must connect the two gametes to a single gametangium and show what brings about their fusion. The proposed role of WDR55 in other diatoms rests on expression during several stages. The study leaves open which stage, if any, the protein affects. Chloroplast shape, photosynthetic and respiratory protein annotations, and observations of different partners in yeast cannot supply the missing link.",
   "num_experiments": 0,
-  "num_evidence": 4,
+  "num_evidence": 7,
   "evidence_refs": [
    "DOI:10.1371/journal.pone.0181413",
    "DOI:10.1371/journal.pone.0181413",
    "https://hal.science/hal-04526238",
-   "https://hal.science/hal-04526238"
+   "https://hal.science/hal-04526238",
+   "DOI:10.1371/journal.pone.0181413",
+   "DOI:10.1371/journal.pone.0181413",
+   "DOI:10.1371/journal.pone.0181413"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/paedogamy.html#paedogamy-mechanism-and-coverage"
