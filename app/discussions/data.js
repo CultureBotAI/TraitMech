@@ -16245,7 +16245,7 @@ window.searchData = [
  },
  {
   "discussion_id": "bacterial-flagellar-internalization-mechanism",
-  "prompt": "Resolve the causal steps for physical withdrawal while keeping later motor signaling and flagellin proteolysis distinct.",
+  "prompt": "What moves the assembled filament into the periplasm of Bdellovibrio bacteriovorus HD100?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -16253,11 +16253,15 @@ window.searchData = [
   "source_id": "traitmech:000735",
   "source_file": "bacterial_flagellar_filament_internalization.yaml",
   "attaches_to": [],
-  "rationale": "Motor displacement, P/L-ring separation and periplasmic filament configurations are structural observations across frozen cells. Sheath/outer-membrane zippering, lipid effects and the source of inward force remain hypotheses in the inspected 2023 material. The 2024 stator study measures motility, host-independent growth, biofilms and cyclic-di-GMP-related phenotypes; its conceptual motor-breakdown-to-growth-phase model does not demonstrate a reverse FliL/MotA-to-withdrawal dependency. The 2026 Bd0967 preprint provides biochemical flagellin-turnover evidence and developmental perturbations, but its Discussion places substrate access after filament disruption. A causal graph for extracellular-to-cell-body-periplasm withdrawal remains unresolved in this bounded review. This does not deny the measured downstream protease activity or establish absence of evidence elsewhere. Do not substitute static localization, decreased prey optical density, a proposed force, complete digestion, recycling or a sequence feature for the defining withdrawal endpoint.",
+  "rationale": "Kaplan et al. show the L-ring in the outer membrane and the displaced motor inside the cell envelope. They propose that the flagellar sheath joins the outer membrane like a closing zipper and pushes the filament inward. The images capture different cells. They leave the source of force and any contribution of sheath lipids open.\n\nTwo distances of about 20 nm refer to different structures. In Figure S15B the authors measure from the P-ring to the outer membrane. In Figure S19 they measure from the P-ring to the MS-ring in the inner membrane. Comparing those numbers cannot tell us how far the motor moved.\n\nLai et al. measured the abundance of two flagellins in whole samples. Moving an assembled filament across the outer membrane could leave the total amount of both proteins unchanged. A fall in abundance alone cannot locate the filament or establish that it was degraded.\n\nThe stator study addresses motility and signalling. The Bd0967 preprint reports cleavage of soluble flagellins. Its authors propose that disruption of the filament exposes those substrates. Neither establishes that the proteins drive withdrawal. A causal explanation needs evidence linking a force or a molecular activity to movement of the assembled filament into the cell body.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 5,
   "evidence_refs": [
-   "DOI:10.1128/mbio.00715-24"
+   "DOI:10.1128/mbio.00715-24",
+   "DOI:10.1038/s41564-023-01401-2",
+   "DOI:10.1038/s41564-023-01401-2",
+   "DOI:10.1038/s41564-023-01401-2",
+   "DOI:10.1038/s42003-025-09010-x"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/bacterial_flagellar_filament_internalization.html#bacterial-flagellar-internalization-mechanism"
