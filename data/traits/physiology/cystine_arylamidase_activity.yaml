@@ -39,10 +39,10 @@ evidence:
 - reference: DOI:10.1016/0014-5793(93)81566-i
   snippet: Aminopeptidase yscXVI was purified from the yeast Saccharomyces cerevisiae.
   notes: Tisljar and Wolf (1993) purified yscXVI from Saccharomyces cerevisiae FABYSD-17C
-    (page 191, section 2.1). They measured release of 4-nitroaniline (page 192, section
-    2.2). In Table IV on page 194, the rate for cystinyl-4-nitroanilide sets the reference
-    value of 100. The lysine and leucine reporters gave higher rates. The study leaves
-    the gene assignment open.
+    (section 2.1). They measured release of 4-nitroaniline (section 2.2). In Table
+    IV, cystinyl-4-nitroanilide sets the reference rate of 100. The lysine and leucine
+    reporters gave higher rates. Figure 3 shows the protein and activity peaks together.
+    The authors leave the gene assignment open.
 - reference: https://labware.saccosystem.com/download-pdf/10729/l020673.pdf
   snippet: Cystine arylamidase L-cystyl-2-naphthylamide
   notes: The bioMérieux API ZYM instructions, revision 07883E (June 2009), English
@@ -141,18 +141,17 @@ discussions:
     cuts on one molecule.
 
 
-    In yeast, the purified yscXVI preparation lost activity after metal chelation
-    and regained it when the investigators supplied metal ions. These observations
-    support a requirement for metal but leave the native ion and protein sequence
-    open. Activity persisted in YHH26, the strain lacking yscII. The authors therefore
-    excluded yscII.
+    Tisljar and Wolf found that metal chelation suppressed cystinyl reporter hydrolysis
+    by the purified yeast enzyme yscXVI. Activity returned with several different
+    metal ions. The native ion remains unknown. Activity persisted in YHH26, which
+    lacks yscII. The authors excluded yscII and did not test yscI in that comparison.
 
 
-    The similar names can hide a second distinction. Tisljar and Wolf tentatively
-    equated yscI with LAP IV and yscII with LAP I. The UniProtKB entry P14904 lists
-    APE1, LAP4 and YSC1 for strain S288C. Its cited gene paper names yscI. The YHH26
-    comparison did not test yscI. A direct link between the purified yscXVI and a
-    sequence is still missing.
+    Could yscXVI be Ape1? The yeast study reports a 45 kDa band under denaturing conditions
+    and estimates 52 kDa for the active preparation by gel filtration. UniProtKB P14904
+    identifies Ape1 as yscI in S288C and describes a mature complex of twelve subunits.
+    A size near that of one Ape1 subunit cannot identify the active preparation as
+    that complex. Assigning yscXVI to a sequence still requires direct evidence.
 
 
     Song and colleagues list Cys-pNA among the exceptions to hydrolysis by An-APa.
@@ -225,6 +224,18 @@ discussions:
     explanation: Escherichia coli produced the recombinant enzyme. The authors assayed
       the purified preparation. The measured activity does not establish an intact-cell
       test result for the expression host or TH-2.
+  - reference: DOI:10.1016/0014-5793(93)81566-i
+    supports: PARTIAL
+    snippet: By SDS-PAGE the enzyme has a molecular weight of 45,000 Da
+    explanation: The authors report one band in section 3.1. In Figure 3 the protein
+      peak coincides with the activity peak. The authors estimate 52 kDa by gel filtration.
+      Neither measurement supplies a sequence or an exact subunit count.
+  - reference: https://www.uniprot.org/uniprotkb/P14904/entry
+    supports: PARTIAL
+    snippet: mature aminopeptidase 1 (mApe1) retains its dodecameric form
+    explanation: The subunit and processing annotations in entry 219 describe an assembly
+      of twelve mature chains of about 50 kDa each. The cited gene study names yscI.
+      The substrate study used a different strain and called its enzyme yscXVI.
 curation_history:
 - timestamp: '2026-09-11T19:19:57Z'
   curator: codex
@@ -302,4 +313,12 @@ curation_history:
     at 405 nm. Balance one cleavage and distinguish the predicted monoamide from measured
     products. The proposed graph still fails protein coverage for Q75V72. Preserve
     all three examples and keep the graph open.
+  llm_assisted: true
+- timestamp: '2026-12-28T09:26:21Z'
+  curator: codex
+  action: CHECK_YSCXVI_ACTIVITY_AND_ASSEMBLY
+  changes: Compare the reported yeast protein band and the activity peak with the
+    assembly described for P14904. Retain the measured reporter activity and the open
+    sequence assignment. Keep the five proposed yeast edges in the source inventory
+    pending an identified enzyme.
   llm_assisted: true
