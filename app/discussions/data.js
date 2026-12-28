@@ -1082,6 +1082,44 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/facultatively_anaerobic.html#facultative-acetate-growth-rate"
  },
  {
+  "discussion_id": "halophilic-salt-and-survival",
+  "prompt": "How long must a population remain viable at low salinity to rule out a salt requirement for survival?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "halophilic",
+  "source_id": "METPO:1000620",
+  "source_file": "halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#halophilic_osmoadaptation"
+  ],
+  "rationale": "The growth comparison reports where the organisms multiplied. The dilution study follows different isolates over time. A strain may remain viable briefly in a medium that cannot support sustained growth. A paired growth and survival series would help interpret the definition.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/halophilic.html#halophilic-salt-and-survival"
+ },
+ {
+  "discussion_id": "halophilic-anion-uptake",
+  "prompt": "Which protein carries chloride across the membrane in Halobacillus halophilus?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "halophilic",
+  "source_id": "METPO:1000620",
+  "source_file": "halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#halobacillus_anion_dependence_and_growth"
+  ],
+  "rationale": "The authors proposed proteins with apparent masses of 31 and 16 kDa. They did not assign transport to either in the abstract. The bromide substitution result concerns growth. It leaves open whether the same protein transports both ions.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/halophilic.html#halophilic-anion-uptake"
+ },
+ {
   "discussion_id": "halotolerant-salt-requirement",
   "prompt": "Does the evidence for Halobacillus halophilus establish that it grows without a high salt requirement?",
   "kind": "KNOWLEDGE_GAP",
@@ -22308,9 +22346,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1098,
- "total_knowledge_gaps": 744,
- "total_source_entries": 720,
+ "total_discussions": 1100,
+ "total_knowledge_gaps": 746,
+ "total_source_entries": 721,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
