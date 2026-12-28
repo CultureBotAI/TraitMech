@@ -294459,6 +294459,16 @@
         "reference": "DOI:10.1099/ijsem.0.002140",
         "snippet": "Data for A. marinus 2-3T obtained from this study.",
         "notes": "Wang et al. (2017), Table 1, page 3463. The asterisk on the API ZYM section identifies the comparison data as measurements by the authors. The printed Naphthol AS-BI row has a minus in column 1 for H-12\u1d40 and a plus in column 2 for Amylibacter marinus 2-3\u1d40. Text extraction drops the minus. The species description on page 3465 also places the H-12\u1d40 result in the negative list within this same study."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2021.632361",
+        "snippet": "positive enzymatic activity on naphthol-AS-BI-phosphohydrolase and negative results for alkaline phosphatase",
+        "notes": "Zou et al. list one positive and 18 negative API ZYM reactions for AF73-05CM02\u1d40 in the species description. Acid phosphatase also appears in the negative list. The authors refer to supplementary Table S3. The comparison here uses the species description alone."
+      },
+      {
+        "reference": "DOI:10.1099/ijsem.0.005050",
+        "snippet": "acid phosphatase, naphthol-AS-BI-phosphohydrolase, \u03b2-galactosidase",
+        "notes": "Belkhou et al. report positive results for both acid phosphatase and Naphthol AS-BI phosphohydrolase in Treponema peruense RCC2812\u1d40 and Treponema succinifaciens DSM 2489\u1d40. Only RCC2812\u1d40 was positive for alkaline phosphatase. Table 1 numbers these three reactions 10, 11 and 1, respectively. The text identifies the AS-BI test. The authors tested these two strains themselves and drew other rows from the literature."
       }
     ],
     "canonical_examples": [
@@ -294485,6 +294495,12 @@
         "taxon_label": "Amylibacter marinus",
         "reference": "DOI:10.1099/ijsem.0.002140",
         "note": "Wang et al., Table 1, column 2. The type strain 2-3\u1d40 of Amylibacter marinus was the positive comparator for Naphthol AS-BI activity. H-12\u1d40, the subject of the species description, tested negative. The authors report a change to sample preparation for the API ZYM panel."
+      },
+      {
+        "taxon_id": "NCBITaxon:1851429",
+        "taxon_label": "Christensenella intestinihominis",
+        "reference": "DOI:10.3389/fmicb.2021.632361",
+        "note": "Zou et al. report that type strain AF73-05CM02\u1d40 (CGMCC 1.5207\u1d40, DSM 103477\u1d40) tested positive for Naphthol AS-BI phosphohydrolase. It tested negative for both acid and alkaline phosphatase on the same panel. The deposit numbers refer to one isolate."
       }
     ],
     "discussions": [
@@ -294493,7 +294509,7 @@
         "prompt": "Resolve an exact external ontology class for naphthol-AS-BI-phosphohydrolase activity before adding a TraitRecord xref.",
         "kind": "CURATION_TODO",
         "status": "OPEN",
-        "rationale": "MicrO groups several Naphthol AS-BI names under the phosphoamidase assay (MICRO:0000670). Its formal definition points to N-phosphocreatine and creatine. The linked activity (GO:0050187) hydrolyzes a phosphorus\u2013nitrogen bond. The Naphthol AS-BI phosphate test concerns a phosphate ester. An assay name cannot establish an exact match to this cellular phenotype or identify its enzyme.",
+        "rationale": "MicrO groups several Naphthol AS-BI names under the phosphoamidase assay (MICRO:0000670). Its formal definition points to N-phosphocreatine and creatine. The linked activity (GO:0050187) hydrolyzes a phosphorus\u2013nitrogen bond. The Naphthol AS-BI phosphate test concerns a phosphate ester. An assay name cannot establish an exact match to this cellular phenotype or identify its enzyme.\n\nThe expected product also matters. RHEA:15017 describes hydrolysis of a phosphate monoester and assigns the organic product to the alcohol class CHEBI:30879. Cleavage of the phosphate ester in the AS-BI reporter would expose a hydroxy group directly on an aromatic ring. That group is phenolic. The generic reaction does not identify the expected reporter product.",
         "posed_by": "codex",
         "posed_date": "2026-09-12",
         "evidence": [
@@ -294514,6 +294530,24 @@
             "snippet": "hydrolysis of a phosphoric monoester",
             "supports": "PARTIAL",
             "explanation": "This broader function describes the bond class for an O-linked phosphate monoester. It leaves the identity of the reporter and the protein open."
+          },
+          {
+            "reference": "https://www.rhea-db.org/rhea/15017",
+            "snippet": "a phosphate monoester + H2O = an alcohol + phosphate",
+            "supports": "PARTIAL",
+            "explanation": "Rhea release 142 links the product to CHEBI:30879. This equation captures the type of ester cleavage. Its generic product cannot identify the released naphthol derivative."
+          },
+          {
+            "reference": "https://www.ebi.ac.uk/chebi/CHEBI:30879",
+            "snippet": "attached to a saturated carbon atom",
+            "supports": "PARTIAL",
+            "explanation": "The ChEBI definition of alcohol limits the carbon bearing the hydroxy group. The carbon at the proposed cleavage site on the naphthalene ring is aromatic."
+          },
+          {
+            "reference": "https://www.ebi.ac.uk/chebi/CHEBI:33853",
+            "snippet": "hydroxy groups attached to a benzene or other arene ring",
+            "supports": "PARTIAL",
+            "explanation": "The phenols class describes the expected hydroxy group. Its position follows from the proposed structure. The color reaction does not identify the product."
           }
         ]
       },
@@ -294525,7 +294559,7 @@
         "attaches_to": [
           "causal_graphs"
         ],
-        "rationale": "Two links are missing. The substrate in a historical panel must be identifiable, and the reaction must be attributable to a particular microbial protein.\n\nThe 2009 API ZYM instructions specify Naphthol AS-BI phosphate for test 12. The 1986 tables use different names for the substrates. The test number alone cannot resolve whether the reagents were the same. Acid phosphatase also gives an unreliable proxy for this reaction. CPCC 101082\u1d40 and H-12\u1d40 show opposite combinations of the two results.\n\nThe bacterial panels measure activity in whole cells. In Aspergillus niger 1617, several gel bands stained with the reporter. The purification that Nagasaki cites concerns another species. In Asteromonas gracilis, the azo dye marked where the reaction product accumulated, and diffusion can affect that pattern. These observations leave the catalyst and the identities of both products unresolved. A graph of reporter hydrolysis would need direct evidence for those links. A native substrate, a cellular location and a physiological benefit each need separate evidence.\n\nWhich product would a single cut release? MicrO names a phosphate ester of an anisidide and proposes 7-bromo-2-naphthol as the product. Cleaving just the phosphate ester would leave the amide attached. The expected organic fragment would retain 18 carbons and one nitrogen. A bromonaphthol has ten carbons and no nitrogen. The color reading cannot resolve this discrepancy. The glucuronide in test 15 has a related reporter but a different bond to cleave.",
+        "rationale": "Two links are missing. The substrate in a historical panel must be identifiable, and the reaction must be attributable to a particular microbial protein.\n\nThe 2009 API ZYM instructions specify Naphthol AS-BI phosphate for test 12. The 1986 tables use different names for the substrates. The test number alone cannot resolve whether the reagents were the same. Acid phosphatase also gives an unreliable proxy for this reaction. CPCC 101082\u1d40 and H-12\u1d40 show opposite combinations of the two results.\n\nAmong strains positive for the AS-BI test, all four combinations occur for acid and alkaline phosphatase. AF73-05CM02\u1d40 was negative for both, CPCC 101082\u1d40 positive only for alkaline, DSM 2489\u1d40 positive only for acid and RCC2812\u1d40 positive for both. The 2009 reading table uses 2-naphthyl phosphate at two pH values for the first two tests. At the acidic pH the AS-BI test changes the substrate. Neither of the two simpler tests is a prerequisite for an AS-BI signal. These comparisons cannot determine how many enzymes contribute in any strain.\n\nThe bacterial panels measure activity in whole cells. In Aspergillus niger 1617, several gel bands stained with the reporter. The purification that Nagasaki cites concerns another species. In Asteromonas gracilis, the azo dye marked where the reaction product accumulated, and diffusion can affect that pattern. These observations leave the catalyst and the identities of both products unresolved. A graph of reporter hydrolysis would need direct evidence for those links. A native substrate, a cellular location and a physiological benefit each need separate evidence.\n\nWhich product would a single cut release? MicrO names a phosphate ester of an anisidide and proposes 7-bromo-2-naphthol as the product. Cleaving just the phosphate ester would leave the amide attached. The expected organic fragment would retain 18 carbons and one nitrogen. A bromonaphthol has ten carbons and no nitrogen. The color reading cannot resolve this discrepancy. The glucuronide in test 15 has a related reporter but a different bond to cleave.",
         "posed_by": "claude",
         "posed_date": "2026-10-23",
         "evidence": [
@@ -294606,6 +294640,24 @@
             "snippet": "6-bromo-3-[(2-methoxyphenyl)carbamoyl]naphthalen-2-yl",
             "supports": "PARTIAL",
             "explanation": "The definition of the AS-BI glucuronide retains a substituted carboxamide. Subtracting glucuronic acid after adding water gives C18H14BrNO3 for the neutral organic fragment. This is a structural comparison with test 15. It cannot establish which products formed in test 12."
+          },
+          {
+            "reference": "DOI:10.1155/2021/8888641",
+            "snippet": "alkaline phosphatase, acid phosphatase, and naphthol-AS-BI-phosphohydrolase",
+            "supports": "PARTIAL",
+            "explanation": "Mekonnen et al. describe the three activities together. Table 2 distinguishes positive acid and alkaline phosphatase results from weakly positive AS-BI results for isolates 3, 7 and 11. The legend defines W as weakly positive. The authors selected the isolates for urease activity."
+          },
+          {
+            "reference": "DOI:10.1371/journal.pone.0322500",
+            "snippet": "All strains, including strains MaLMAid0302T and SPO723T",
+            "supports": "PARTIAL",
+            "explanation": "Park et al. include SPO723\u1d40 in a statement that all strains tested positive for the AS-BI reaction. Their species description conflicts with this statement."
+          },
+          {
+            "reference": "DOI:10.1371/journal.pone.0322500",
+            "snippet": "cystine arylamidase, acid phosphatase, naphthol-AS-BI-phosphohydrolase",
+            "supports": "PARTIAL",
+            "explanation": "The description of Nesiotobacter zosterae places the AS-BI reaction in the list of absent activities. The next paragraph identifies the type strain as SPO723\u1d40. Keep its result unresolved pending inspection of Table S1C or the underlying scores."
           }
         ]
       }
@@ -294665,6 +294717,13 @@
         "curator": "codex",
         "action": "DISTINGUISH_NAPHTHOL_REPORTER_BONDS",
         "changes": "Trace the assay restrictions to the GO bond classes and ChEBI compounds. Check whether the proposed organic product retains the carboxamide after loss of phosphate. Separate the structural comparison with the glucuronide from measured products. Leave the exact mapping, catalyst and products open.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-28T05:32:46Z",
+        "curator": "codex",
+        "action": "CHECK_AS_BI_REPORTER_AND_PHOSPHATASE_PROFILES",
+        "changes": "Add the type strain of Christensenella intestinihominis as an example with a positive AS-BI result and negative acid and alkaline phosphatase results. Compare four strain profiles and keep weak results separate. Flag the conflicting reports for SPO723. Check the generic Rhea alcohol against the expected phenolic product. No study in this comparison links the specific reporter to an identified protein. The graph question stays open.",
         "llm_assisted": true
       }
     ]
