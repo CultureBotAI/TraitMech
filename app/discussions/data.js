@@ -892,6 +892,44 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/desiccation_tolerant.html#desiccation-other-organisms"
  },
  {
+  "discussion_id": "facultative-respiration-and-growth",
+  "prompt": "When does growth in air establish the use of oxygen for respiration?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultatively anaerobic",
+  "source_id": "METPO:1000605",
+  "source_file": "facultatively_anaerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_anaerobe_oxygen_switch"
+  ],
+  "rationale": "The growth criterion overlaps with facultatively aerobic and facultative oxygen preference. Some classifications require respiratory use of oxygen to distinguish this group from aerotolerant organisms. The two growth measurements alone leave that distinction open. FNR and ArcB\u2013ArcA regulation in E. coli could explain specific transitions, but the evidence here does not isolate each regulatory step.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultatively_anaerobic.html#facultative-respiration-and-growth"
+ },
+ {
+  "discussion_id": "facultative-acetate-growth-rate",
+  "prompt": "Why did the strain lacking AckA grow most slowly without oxygen despite its residual acetate production?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultatively anaerobic",
+  "source_id": "METPO:1000605",
+  "source_file": "facultatively_anaerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_mg1655_acetate"
+  ],
+  "rationale": "The strain lacking AckA produced more acetate than either strain lacking Pta. The authors report lower cellular ATP in the strain lacking AckA than in the parent or the double mutant. ATP concentration alone cannot resolve how energy production, acetyl phosphate accumulation and other changes in metabolism each affected growth.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultatively_anaerobic.html#facultative-acetate-growth-rate"
+ },
+ {
   "discussion_id": "halotolerant-salt-requirement",
   "prompt": "Does the evidence for Halobacillus halophilus establish that it grows without a high salt requirement?",
   "kind": "KNOWLEDGE_GAP",
@@ -21974,9 +22012,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1080,
- "total_knowledge_gaps": 728,
- "total_source_entries": 711,
+ "total_discussions": 1082,
+ "total_knowledge_gaps": 730,
+ "total_source_entries": 712,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
