@@ -313706,6 +313706,21 @@
       {
         "reference": "DOI:10.1038/nrmicro3032",
         "notes": "Imlay reviews molecular stress-defense mechanisms, exemplifying inducible protective responses; parent of the oxidative-stress-response sub-variant."
+      },
+      {
+        "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+        "snippet": "enhanced production and intracellular accumulation of glycerol as a compatible solute",
+        "notes": "Budding yeast responds to an increase in external osmolarity by producing and retaining glycerol. This is one example of an inducible protective response."
+      },
+      {
+        "reference": "DOI:10.1128/MCB.00897-12",
+        "snippet": "Gpd1 dephosphorylation acts synergistically with its transcriptional upregulation",
+        "notes": "Removing a phosphate from an enzyme and increasing expression of its gene are distinct responses. The abstract reports a joint effect on sustained growth without giving effect sizes."
+      },
+      {
+        "reference": "DOI:10.3389/fmicb.2018.03238",
+        "snippet": "neither GPD1 nor TPS1 were required for that response",
+        "notes": "Here the response is protection during a brief exposure. The authors distinguish it from colony formation while salt remains present. The key and caption invert the symbol assignments for prior exposure in panel C."
       }
     ],
     "canonical_examples": [
@@ -313726,6 +313741,12 @@
         "taxon_label": "Escherichia coli K-12",
         "note": "Strain-level general-stress model paired to the reviewed RpoS sigma factor.",
         "reference": "DOI:10.1073/pnas.90.8.3511"
+      },
+      {
+        "taxon_id": "NCBITaxon:4932",
+        "taxon_label": "Saccharomyces cerevisiae",
+        "reference": "DOI:10.3389/fmicb.2018.03238",
+        "note": "In BY4741, prior exposure to salt changed subsequent colony formation in the presence of salt. Figure 6B compares the parent with strains lacking Gpd1 or Tps1. Q00055 represents Gpd1 in the S288c reference proteome."
       }
     ],
     "causal_graphs": [
@@ -313958,6 +313979,221 @@
             "predicate_id": "METPO:2007700"
           }
         ]
+      },
+      {
+        "graph_id": "yeast_osmotic_control_of_gpd1",
+        "title": "How osmotic stress changes Gpd1 activity in budding yeast",
+        "description": "Budding yeast responds to an increase in external osmolarity by inducing GPD1 expression and activating the enzyme by dephosphorylation. These two responses support glycerol production and recovery of growth.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "Albertyn and colleagues report changes in RNA and enzyme activity. Lee and colleagues distinguish phosphorylation from expression. Both reports were available as abstracts. The BY4741 study tests the contribution of Gpd1 to colony formation and survival separately. The experiments do not establish a single sequence of molecular events in one strain.",
+        "nodes": [
+          {
+            "node_id": "gpd1_in_yeast_stress_response",
+            "label": "cytosolic NAD-dependent glycerol-3-phosphate dehydrogenase 1",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Gpd1 catalyzes a step in glycerol formation. Both its expression and the phosphorylation state of the enzyme affect its contribution.",
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "The activity term describes the reaction. A shared domain cannot distinguish the stress-responsive Gpd1 isoenzyme from Gpd2. The protein example identifies a reference sequence.",
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:Q00055",
+                "protein_label": "Glycerol-3-phosphate dehydrogenase [NAD(+)] 1",
+                "gene_symbol": "GPD1",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002311",
+                "retrieved_on": "2026-12-16",
+                "entry_version": 229,
+                "sequence_version": 4,
+                "role": "The S288c reference protein corresponds to the YDL022W locus in the BY4741 comparison. The reference sequence does not establish the allele in every strain studied.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.3389/fmicb.2018.03238",
+                    "snippet": "gpd1\u0394 (YDL022W) affecting glycerol synthesis",
+                    "notes": "Stratford and colleagues name the locus in BY4741. The reviewed S288c entry identifies the same locus and cites the biochemical work of Albertyn and colleagues."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "node_id": "increase_in_external_osmolarity",
+            "label": "increase in external osmolarity",
+            "node_type": "ENVIRONMENTAL_FACTOR",
+            "description": "An increase in the osmolarity of the medium surrounding the cell."
+          },
+          {
+            "node_id": "hog_dependent_gpd1_induction",
+            "label": "induction of GPD1 expression through the HOG pathway",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The increase in GPD1 transcript depends on high-osmolarity glycerol (HOG) signaling in the cells studied."
+          },
+          {
+            "node_id": "protein_dephosphorylation_in_osmotic_response",
+            "label": "protein dephosphorylation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Removal of phosphate from Gpd1 changes the activity of the enzyme.",
+            "grounding": "GO:0006470"
+          },
+          {
+            "node_id": "gpd_activity_in_yeast_stress_response",
+            "label": "glycerol-3-phosphate dehydrogenase (NAD+) activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "The activity of Gpd1 supplies a glycerol phosphate intermediate for glycerol synthesis.",
+            "grounding": "GO:0141152"
+          },
+          {
+            "node_id": "glycerol_synthesis_in_yeast_stress_response",
+            "label": "glycerol biosynthetic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Production of glycerol as a compatible solute in response to increased osmolarity.",
+            "grounding": "GO:0006114"
+          },
+          {
+            "node_id": "adaptive_response_to_increased_osmolarity",
+            "label": "cellular hyperosmotic response",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The yeast cell adjusts to increased external osmolarity. Recovery of growth is one measurable consequence.",
+            "grounding": "GO:0071474"
+          },
+          {
+            "node_id": "stress_response_trait",
+            "label": "stress response",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000078",
+            "description": "Capacity to mount a protective response to stress."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "increase_in_external_osmolarity",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "hog_dependent_gpd1_induction",
+            "description": "Increased osmolarity induces GPD1 expression through the HOG pathway.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                "snippet": "expression of GPD1 is regulated through the HOG pathway",
+                "notes": "Cells lacking Hog1 failed to show the usual increase in transcript on exposure to osmotic stress. The study does not identify direct binding at the promoter."
+              }
+            ]
+          },
+          {
+            "subject": "increase_in_external_osmolarity",
+            "predicate": "causes",
+            "predicate_id": "biolink:causes",
+            "object": "protein_dephosphorylation_in_osmotic_response",
+            "description": "Hyperosmotic shock leads to removal of phosphate from Gpd1.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/MCB.00897-12",
+                "snippet": "Inactivation of Ypk1 by hyperosmotic shock results in dephosphorylation",
+                "notes": "The authors attribute the change in phosphorylation to loss of kinase activity. The abstract does not identify the phosphatase."
+              }
+            ]
+          },
+          {
+            "subject": "hog_dependent_gpd1_induction",
+            "predicate": "positively regulates",
+            "predicate_id": "RO:0002213",
+            "object": "gpd_activity_in_yeast_stress_response",
+            "description": "Induction of GPD1 expression contributes to the increase in dehydrogenase activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                "snippet": "failed to increase glycerol-3-phosphate dehydrogenase activity and mRNA levels",
+                "notes": "Albertyn and colleagues measured both responses to osmotic stress. Their comparison alone cannot separate the contribution of gene expression from changes in enzyme activity per molecule."
+              },
+              {
+                "reference": "DOI:10.1128/MCB.00897-12",
+                "snippet": "acts synergistically with its transcriptional upregulation, enabling long-term growth",
+                "notes": "Lee and colleagues report contributions from both routes. The edge represents the contribution of expression to total activity, with no estimate of its share."
+              }
+            ]
+          },
+          {
+            "subject": "protein_dephosphorylation_in_osmotic_response",
+            "predicate": "positively regulates",
+            "predicate_id": "RO:0002213",
+            "object": "gpd_activity_in_yeast_stress_response",
+            "description": "Removal of phosphate activates Gpd1.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/MCB.00897-12",
+                "snippet": "dephosphorylation and activation of Gpd1",
+                "notes": "The authors distinguish activation of Gpd1 in osmotic stress from regulation of the related enzyme Gpd2 during nutrient limitation."
+              }
+            ]
+          },
+          {
+            "subject": "gpd1_in_yeast_stress_response",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "gpd_activity_in_yeast_stress_response",
+            "description": "Gpd1 has NAD-dependent glycerol-3-phosphate dehydrogenase activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                "snippet": "the NADH-dependent cytosolic glycerol-3-phosphate dehydrogenase, and we named it GPD1",
+                "notes": "The authors identify the cytosolic enzyme by gene and cofactor. The activity label names the redox pair by its oxidized cofactor."
+              }
+            ]
+          },
+          {
+            "subject": "gpd_activity_in_yeast_stress_response",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "glycerol_synthesis_in_yeast_stress_response",
+            "description": "Gpd1 catalyzes one step in the production of glycerol.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                "snippet": "gpd1 delta mutants produced very little glycerol",
+                "notes": "Loss of the enzyme lowered glycerol production. Its reaction supplies an intermediate. A separate reaction releases free glycerol."
+              }
+            ]
+          },
+          {
+            "subject": "glycerol_synthesis_in_yeast_stress_response",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "adaptive_response_to_increased_osmolarity",
+            "description": "Increased glycerol production contributes to the recovery of cells under osmotic stress.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1128/MCB.00897-12",
+                "snippet": "accelerating recovery through increased glycerol production",
+                "notes": "The authors link the increase in glycerol production to recovery. Residual accumulation in cells lacking Hog1 leaves room for other regulatory routes."
+              },
+              {
+                "reference": "DOI:10.1128/mcb.14.6.4135-4144.1994",
+                "snippet": "a hog1 delta strain could still enhance its glycerol content",
+                "notes": "Glycerol still increased in the absence of Hog1. The comparison places a limit on how much of the response can be attributed to a single signaling pathway."
+              }
+            ]
+          },
+          {
+            "subject": "adaptive_response_to_increased_osmolarity",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "stress_response_trait",
+            "description": "Adaptation to increased osmolarity exemplifies a protective stress response.",
+            "evidence": [
+              {
+                "reference": "DOI:10.3389/fmicb.2018.03238",
+                "snippet": "the response was abolished by deletion of GPD1",
+                "notes": "Prior exposure shifted the colony formation curve in the parent and in cells lacking Tps1. The authors found no comparable shift in cells lacking Gpd1. This comparison tests the benefit of prior exposure during continued stress."
+              },
+              {
+                "reference": "DOI:10.3389/fmicb.2018.03238",
+                "snippet": "Colonies were enumerated after incubation for 28 days",
+                "notes": "The readout integrates growth while salt remains present. The study also measured viability after a brief exposure in a separate assay."
+              }
+            ]
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -314044,6 +314280,33 @@
         "action": "ADD_RECORD_LEVEL_DEFINITION_SOURCE_EVIDENCE",
         "changes": "Added verified verbatim snippet from DOI:10.1146/annurev-micro-090110-102946 (Battesti, Majdalani & Gottesman 2011, PMID:21639793 / PMC7356644) to record-level evidence[0] to match definition_source (Cycle 9 Stage 5 remediation of F-C9S4-DEF-SRC-007 in group G-C9S4-RECORD-LEVEL-DEFINITION-SOURCE-SNIPPETS, issue #2002).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-28T02:09:21Z",
+        "curator": "codex",
+        "action": "TRACE_OSMOTIC_INDUCTION_OF_GPD1",
+        "changes": "Separate HOG-dependent induction of GPD1 from activation by dephosphorylation. Link glycerol production to recovery of growth. Distinguish the colony and viability assays and document the conflicting symbols in Figure 7C. Preserve the bacterial graph for source review.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "yeast-stress-response-readouts",
+        "prompt": "Does the same response explain colony formation in salt and survival after a short exposure?",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "Figure 6B of Stratford et al. compares colony formation in salt. Prior exposure shifted the curve for the parent. The authors report that this benefit required Gpd1. Figure 7C concerns viability after a short exposure. The authors report that prior exposure still helped cells lacking Gpd1. In panel C the key assigns open symbols to cells with prior exposure, while the caption assigns those symbols to cells without it. The plotted values cannot be assigned confidently to treatments. The two experiments also differ in the exposure medium. The available evidence does not isolate duration as the cause of the difference.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-28"
+      },
+      {
+        "discussion_id": "stress-response-bacterial-sources",
+        "prompt": "Which primary experiments support the individual steps of the bacterial stress response?",
+        "kind": "CURATION_TODO",
+        "status": "OPEN",
+        "rationale": "The earlier bacterial graph retains ten edges with reference notes. Their supporting passages still need verification. In particular, distinguish effects on RpoS production from the effects of RpoS on transcription. The yeast evidence concerns a separate mechanism and cannot supply these missing passages.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-28"
       }
     ]
   },

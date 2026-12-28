@@ -21686,6 +21686,40 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/stalk_contraction.html#stalk-contraction-provenance-and-mechanism"
  },
  {
+  "discussion_id": "yeast-stress-response-readouts",
+  "prompt": "Does the same response explain colony formation in salt and survival after a short exposure?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "stress response",
+  "source_id": "traitmech:000078",
+  "source_file": "stress_response.yaml",
+  "attaches_to": [],
+  "rationale": "Figure 6B of Stratford et al. compares colony formation in salt. Prior exposure shifted the curve for the parent. The authors report that this benefit required Gpd1. Figure 7C concerns viability after a short exposure. The authors report that prior exposure still helped cells lacking Gpd1. In panel C the key assigns open symbols to cells with prior exposure, while the caption assigns those symbols to cells without it. The plotted values cannot be assigned confidently to treatments. The two experiments also differ in the exposure medium. The available evidence does not isolate duration as the cause of the difference.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/stress_response.html#yeast-stress-response-readouts"
+ },
+ {
+  "discussion_id": "stress-response-bacterial-sources",
+  "prompt": "Which primary experiments support the individual steps of the bacterial stress response?",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "stress response",
+  "source_id": "traitmech:000078",
+  "source_file": "stress_response.yaml",
+  "attaches_to": [],
+  "rationale": "The earlier bacterial graph retains ten edges with reference notes. Their supporting passages still need verification. In particular, distinguish effects on RpoS production from the effects of RpoS on transcription. The yeast evidence concerns a separate mechanism and cannot supply these missing passages.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/stress_response.html#stress-response-bacterial-sources"
+ },
+ {
   "discussion_id": "tetrapolar-mating-scope-and-hierarchy",
   "prompt": "Keep mating compatibility separate from partner dependence and MAT inventory.",
   "kind": "CURATION_TODO",
@@ -22240,9 +22274,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1094,
- "total_knowledge_gaps": 742,
- "total_source_entries": 718,
+ "total_discussions": 1096,
+ "total_knowledge_gaps": 743,
+ "total_source_entries": 719,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
