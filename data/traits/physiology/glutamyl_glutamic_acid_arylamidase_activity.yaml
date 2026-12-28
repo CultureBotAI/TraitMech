@@ -139,12 +139,25 @@ discussions:
   status: OPEN
   attaches_to:
   - causal_graphs
-  rationale: 'For the alpha-linked reference (CHEBI:90727), cleavage next to the aromatic
-    group would release Glu-Glu (CHEBI:5390) and 2-naphthylamine (CHEBI:27878). Cleavage
-    between the residues would leave glutamate 2-naphthylamide. Either route can ultimately
-    give two glutamates and the same amine. The free alpha and gamma dipeptides (CHEBI:5390
-    and CHEBI:73705) both have formula C10H16N2O7. Even an accurate mass for a released
-    dipeptide cannot identify the linkage.
+  rationale: 'The reference substrate (CHEBI:90727) contains two glutamates and a
+    2-naphthylamine group. If the enzyme cuts next to the aromatic group first, it
+    releases Glu-Glu (CHEBI:5390) and 2-naphthylamine (CHEBI:27878). If it cuts between
+    the two residues first, it releases glutamic acid (CHEBI:16015) and leaves the
+    aromatic group on the alpha carboxyl of the second residue (CHEBI:90440).
+
+
+    The position of that bond matters. The gamma isomer (CHEBI:90444) carries the
+    aromatic group on the side chain. Both neutral compounds have formula C15H16N2O3.
+    Only the alpha isomer preserves the bond in the reference substrate. MicrO lists
+    the conjugate base of the alpha isomer (CHEBI:90439) and the gamma isomer as substrates
+    of separate assays. These entries identify possible comparison compounds. They
+    do not show which products appeared in the Glu-Glu assay.
+
+
+    After complete hydrolysis, either route can give two glutamates and the same amine.
+    The free alpha and gamma dipeptides (CHEBI:5390 and CHEBI:73705) both have formula
+    C10H16N2O7. Even an accurate mass for a released dipeptide cannot identify the
+    linkage.
 
 
     The historical panel does not identify the first products. Its glutamine substrate
@@ -223,6 +236,32 @@ discussions:
     supports: PARTIAL
     explanation: The dipeptide in this comparison accepts a glutamyl group. Its role
       as an acceptor does not show that Ggt cleaves a dipeptidyl arylamide as a donor.
+  - reference: https://www.ebi.ac.uk/chebi/CHEBI:90440
+    snippet: N-(alpha-L-glutamyl)-2-naphthylamine
+    supports: PARTIAL
+    explanation: The second glutamate in CHEBI:90727 carries the aromatic group on
+      its alpha carboxyl. Removing the first glutamyl residue would leave this compound.
+      The structure identifies a possible product. No measurement of its formation
+      follows from the entry.
+  - reference: https://www.ebi.ac.uk/chebi/CHEBI:90444
+    snippet: N-(gamma-L-glutamyl)-2-naphthylamine
+    supports: PARTIAL
+    explanation: The gamma isomer has the same neutral formula as the alpha isomer.
+      Its amide uses the side-chain carboxyl, so cutting only the peptide bond in
+      CHEBI:90727 cannot produce it.
+  - reference: https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl
+    snippet: Uses the substrate L-alpha-glutamate-2-naphthylamide
+    supports: PARTIAL
+    explanation: MICRO:0000856 specifies CHEBI:90439, the conjugate base of CHEBI:90440,
+      as its substrate. MICRO:0000939 uses that same anion. These assays start with
+      one glutamyl residue.
+  - reference: https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl
+    snippet: Uses the substrate gamma-glutamate-2-naphthylamide
+    supports: PARTIAL
+    explanation: MICRO:0000857 specifies CHEBI:90444. The gamma label refers to the
+      carboxyl group on glutamate. The beta in beta-naphthylamide refers to the position
+      on the aromatic ring. This assay does not establish the linkage in a historical
+      Glu-Glu reagent.
 curation_history:
 - timestamp: '2026-09-12T14:23:58Z'
   curator: codex
@@ -290,4 +329,11 @@ curation_history:
   changes: Check the two bonds in the MicrO reference, compare the first products
     and reconstruct columns 34 and 57. Separate donor and acceptor evidence for Ggt.
     Keep the enzyme and reaction order open.
+  llm_assisted: true
+- timestamp: '2026-12-28T14:23:32Z'
+  curator: codex
+  action: RESOLVE_GLUTAMYL_AMIDE_POSITION
+  changes: Match the retained alpha amide to CHEBI:90440 and distinguish its conjugate
+    base from the gamma isomer in MicrO. Check the isomers against Rhea. The first
+    products and protein in the microbial assay remain open.
   llm_assisted: true

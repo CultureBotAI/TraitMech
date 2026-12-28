@@ -18543,9 +18543,9 @@ window.searchData = [
   "attaches_to": [
    "causal_graphs"
   ],
-  "rationale": "For the alpha-linked reference (CHEBI:90727), cleavage next to the aromatic group would release Glu-Glu (CHEBI:5390) and 2-naphthylamine (CHEBI:27878). Cleavage between the residues would leave glutamate 2-naphthylamide. Either route can ultimately give two glutamates and the same amine. The free alpha and gamma dipeptides (CHEBI:5390 and CHEBI:73705) both have formula C10H16N2O7. Even an accurate mass for a released dipeptide cannot identify the linkage.\n\nThe historical panel does not identify the first products. Its glutamine substrate differs from the possible glutamate intermediate. The EcoCyc annotations in the E. coli K-12 Ggt entry (UniProtKB:P18956) cover gamma-linked cleavage and glutathione hydrolysis. The cited studies do not connect that protein or a glutamyl aminopeptidase to the two-residue reporter. An assignment requires direct evidence linking a microbial protein to that specific substrate and reaction.\n\nThe Glu-Glu and Leu-Gly results matched for all five strains in Na et al. They differed for Fastidiosipila sanguinis CCUG 47711 in Srinivasan et al. The pyroglutamic acid reaction was negative in every column of both tables, including strains with opposite Glu-Glu readings. Neither comparison identifies the protein that cleaved the Glu-Glu reporter or shows which bond it cleaved first.",
+  "rationale": "The reference substrate (CHEBI:90727) contains two glutamates and a 2-naphthylamine group. If the enzyme cuts next to the aromatic group first, it releases Glu-Glu (CHEBI:5390) and 2-naphthylamine (CHEBI:27878). If it cuts between the two residues first, it releases glutamic acid (CHEBI:16015) and leaves the aromatic group on the alpha carboxyl of the second residue (CHEBI:90440).\n\nThe position of that bond matters. The gamma isomer (CHEBI:90444) carries the aromatic group on the side chain. Both neutral compounds have formula C15H16N2O3. Only the alpha isomer preserves the bond in the reference substrate. MicrO lists the conjugate base of the alpha isomer (CHEBI:90439) and the gamma isomer as substrates of separate assays. These entries identify possible comparison compounds. They do not show which products appeared in the Glu-Glu assay.\n\nAfter complete hydrolysis, either route can give two glutamates and the same amine. The free alpha and gamma dipeptides (CHEBI:5390 and CHEBI:73705) both have formula C10H16N2O7. Even an accurate mass for a released dipeptide cannot identify the linkage.\n\nThe historical panel does not identify the first products. Its glutamine substrate differs from the possible glutamate intermediate. The EcoCyc annotations in the E. coli K-12 Ggt entry (UniProtKB:P18956) cover gamma-linked cleavage and glutathione hydrolysis. The cited studies do not connect that protein or a glutamyl aminopeptidase to the two-residue reporter. An assignment requires direct evidence linking a microbial protein to that specific substrate and reaction.\n\nThe Glu-Glu and Leu-Gly results matched for all five strains in Na et al. They differed for Fastidiosipila sanguinis CCUG 47711 in Srinivasan et al. The pyroglutamic acid reaction was negative in every column of both tables, including strains with opposite Glu-Glu readings. Neither comparison identifies the protein that cleaved the Glu-Glu reporter or shows which bond it cleaved first.",
   "num_experiments": 0,
-  "num_evidence": 9,
+  "num_evidence": 13,
   "evidence_refs": [
    "DOI:10.1007/BF00429320",
    "DOI:10.1099/ijs.0.63642-0",
@@ -18555,7 +18555,11 @@ window.searchData = [
    "DOI:10.1099/ijsem.0.006017",
    "DOI:10.1099/ijsem.0.006017",
    "https://iubmb.qmul.ac.uk/enzyme/EC2/3/2/2.html",
-   "DOI:10.1128/jb.168.3.1325-1331.1986"
+   "DOI:10.1128/jb.168.3.1325-1331.1986",
+   "https://www.ebi.ac.uk/chebi/CHEBI:90440",
+   "https://www.ebi.ac.uk/chebi/CHEBI:90444",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl",
+   "https://raw.githubusercontent.com/carrineblank/MicrO/73963269d9a681157d710f272f8e65e4f7e8897e/MicrOandImportModules/MicrO.owl"
   ],
   "posed_by": "claude",
   "page_url": "../../pages/traits/physiology/glutamyl_glutamic_acid_arylamidase_activity.html#glutamyl-glutamic-acid-arylamidase-activity-causal-graph-source-gap"
