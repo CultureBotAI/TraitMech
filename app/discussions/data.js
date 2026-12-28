@@ -20039,6 +20039,40 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/osmotaxis.html#osmotaxis-primary-assay-and-sensor-boundaries"
  },
  {
+  "discussion_id": "yeast-peroxide-response-readouts",
+  "prompt": "What accounts for the difference in catalase T activity between the two media?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "oxidative stress response",
+  "source_id": "traitmech:000079",
+  "source_file": "oxidative_stress_response.yaml",
+  "attaches_to": [],
+  "rationale": "Martins and English report similar peroxide sensitivity for all three strains in buffer. In nutrient-rich medium the cells lacking catalase T were more sensitive than the parent and the cells lacking catalase A. The comparison does not resolve how much of the activity difference reflects enzyme abundance, maturation or changes in catalytic activity per molecule. The protein abundance estimate in the opening sentence describes earlier work under different conditions. It cannot supply that comparison.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/oxidative_stress_response.html#yeast-peroxide-response-readouts"
+ },
+ {
+  "discussion_id": "catalase-t-gene-name-and-strain",
+  "prompt": "Which gene and strain does the yeast protein example identify?",
+  "kind": "CURATION_TODO",
+  "status": "OPEN",
+  "is_gap": "Other discussion",
+  "source_name": "oxidative stress response",
+  "source_id": "traitmech:000079",
+  "source_file": "oxidative_stress_response.yaml",
+  "attaches_to": [],
+  "rationale": "The opening comparison in the 2014 abstract spells the gene CCT1. The later comparisons use ctt1 for cells lacking catalase T. Hartig and Ruis identify the structural gene as CTT1. UniProtKB P06115 gives CTT1 and YGR088W for the S288c reference. The graph follows the sequence evidence for the name. The experimental strain and the spelling in the original full text still need checking.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/oxidative_stress_response.html#catalase-t-gene-name-and-strain"
+ },
+ {
   "discussion_id": "paedogamy-scope-and-hierarchy",
   "prompt": "Which cells fuse when a study reports pedogamy?",
   "kind": "CURATION_TODO",
@@ -22274,9 +22308,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1096,
- "total_knowledge_gaps": 743,
- "total_source_entries": 719,
+ "total_discussions": 1098,
+ "total_knowledge_gaps": 744,
+ "total_source_entries": 720,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

@@ -297894,9 +297894,24 @@
         "notes": "Verified against the Europe PMC Imlay abstract; the review summarizes oxidative damage from superoxide and hydrogen peroxide plus induced detoxification and repair defenses."
       },
       {
-        "reference": "DOI:10.1007/s00018-003-3206-5",
+        "reference": "https://www.ncbi.nlm.nih.gov/Structure/cdd/smart01060",
         "snippet": "hydrogen peroxide to water and molecular oxygen, serving to protect cells",
-        "notes": "Verified against the public Europe PMC abstract; Chelikani et al. review catalase enzymes that detoxify hydrogen peroxide."
+        "notes": "The NCBI catalase domain description contains this wording. It describes the general reaction. It does not establish the contribution of a particular enzyme in a living cell."
+      },
+      {
+        "reference": "DOI:10.1007/s00018-003-3206-5",
+        "snippet": "the detailed mechanisms vary considerably",
+        "notes": "Chelikani and colleagues discuss control of microbial catalase expression by oxidant sensors or growth phase regulators. The review gives no single regulatory mechanism for all organisms."
+      },
+      {
+        "reference": "DOI:10.1016/j.redox.2013.12.019",
+        "snippet": "systematic comparison of catalase activity and cell viability of wild-type yeast",
+        "notes": "Martins and English compared activity and viability separately in Saccharomyces cerevisiae. They found that the contribution of catalase T depended on the assay medium. The earlier abundance estimate in their introduction concerns a different comparison."
+      },
+      {
+        "reference": "DOI:10.1111/j.1432-1033.1976.tb11126.x",
+        "snippet": "no precursor-product relationship exists between the two proteins",
+        "notes": "Zimniak and colleagues distinguished catalase A from catalase T during adaptation to oxygen. The study establishes that they are separate proteins. It does not compare their effects on peroxide sensitivity."
       }
     ],
     "canonical_examples": [
@@ -297911,6 +297926,12 @@
         "taxon_label": "Escherichia coli K-12",
         "note": "Strain-level peroxide-response model paired to the reviewed OxyR regulator.",
         "reference": "DOI:10.1073/pnas.86.10.3484"
+      },
+      {
+        "taxon_id": "NCBITaxon:4932",
+        "taxon_label": "Saccharomyces cerevisiae",
+        "reference": "DOI:10.1016/j.redox.2013.12.019",
+        "note": "Martins and English report a peroxide response in growing yeast that depends on cytosolic catalase T in one of the two media compared. Their abstract identifies the species. The S288c protein entry supplies a reference sequence."
       }
     ],
     "causal_graphs": [
@@ -298057,6 +298078,160 @@
             "predicate_id": "RO:0002326"
           }
         ]
+      },
+      {
+        "graph_id": "yeast_catalase_t_peroxide_response",
+        "title": "How catalase T contributes to the yeast peroxide response",
+        "description": "Budding yeast can increase cytosolic catalase T activity in response to hydrogen peroxide. The enzyme breaks down peroxide. A comparison of two media shows that the contribution of catalase T to cell protection depends on the conditions.",
+        "scope_status": "MECHANISTIC",
+        "scope_notes": "The comparison in Saccharomyces cerevisiae distinguishes catalase T from catalase A. The study measured enzyme activity and viability. The chemical reaction explains how catalase can remove peroxide, but these comparisons do not measure the rate of peroxide removal inside individual cells or identify the signal that induces the response.",
+        "nodes": [
+          {
+            "node_id": "ctt1_in_yeast_peroxide_response",
+            "label": "cytosolic catalase Ctt1",
+            "node_type": "GENE_OR_PROTEIN",
+            "description": "Catalase T is the cytosolic enzyme examined in the peroxide response of budding yeast.",
+            "gene_symbols": [
+              "CTT1"
+            ],
+            "protein_examples": [
+              {
+                "uniprot_id": "UniProtKB:P06115",
+                "protein_label": "Catalase T",
+                "gene_symbol": "CTT1",
+                "taxon_id": "NCBITaxon:559292",
+                "taxon_label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)",
+                "entry_status": "REVIEWED",
+                "proteome_id": "UP000002311",
+                "retrieved_on": "2026-12-13",
+                "entry_version": 216,
+                "sequence_version": 3,
+                "role": "P06115 is the S288c reference for catalase T. It identifies the gene product and its annotated reaction. The strain in the peroxide comparison cannot be assigned from the abstract.",
+                "evidence": [
+                  {
+                    "reference": "DOI:10.1111/j.1432-1033.1986.tb10065.x",
+                    "snippet": "catalase T (CTT1) structural gene of the yeast Saccharomyces cerevisiae",
+                    "notes": "Hartig and Ruis report a 562-residue product. The reviewed S288c entry identifies CTT1 as YGR088W, gives the same length and cites the sequence paper."
+                  }
+                ]
+              }
+            ],
+            "grounding_status": "REVIEWED_LABEL_ONLY",
+            "grounding_notes": "InterPro IPR018028 includes multiple heme catalases. It cannot distinguish Ctt1 from the other yeast catalase. GO:0004096 names the activity. The protein example identifies the reference sequence."
+          },
+          {
+            "node_id": "hydrogen_peroxide",
+            "label": "hydrogen peroxide",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:16240",
+            "description": "Representative reactive oxygen species."
+          },
+          {
+            "node_id": "catalase_activity_in_yeast_peroxide_response",
+            "label": "catalase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "description": "Activity attributable to catalase T. An increase in activity measured in the cell population can reflect the amount of active enzyme.",
+            "grounding": "GO:0004096"
+          },
+          {
+            "node_id": "peroxide_breakdown_in_yeast_response",
+            "label": "hydrogen peroxide catabolic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Catalase converts hydrogen peroxide into water and molecular oxygen.",
+            "grounding": "GO:0042744"
+          },
+          {
+            "node_id": "yeast_response_to_hydrogen_peroxide",
+            "label": "response to hydrogen peroxide",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The protective response of budding yeast to peroxide. The contribution of catalase T depends on the medium.",
+            "grounding": "GO:0042542"
+          },
+          {
+            "node_id": "oxidative_stress_response_trait",
+            "label": "oxidative stress response",
+            "node_type": "TRAIT",
+            "grounding": "traitmech:000079",
+            "description": "Capacity to defend against reactive oxygen species."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "hydrogen_peroxide",
+            "predicate": "positively regulates",
+            "predicate_id": "RO:0002213",
+            "object": "catalase_activity_in_yeast_peroxide_response",
+            "description": "Peroxide exposure increased the activity attributable to catalase T in the nutrient-rich medium.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.redox.2013.12.019",
+                "snippet": "Ctt1 but not Cta1 activity is strongly induced by H2O2",
+                "notes": "The authors distinguish the response of catalase T from that of catalase A. They report suppression in buffer. An increase in cellular activity does not establish direct activation of individual enzyme molecules."
+              }
+            ]
+          },
+          {
+            "subject": "ctt1_in_yeast_peroxide_response",
+            "predicate": "enables",
+            "predicate_id": "RO:0002327",
+            "object": "catalase_activity_in_yeast_peroxide_response",
+            "description": "Ctt1 supplies cytosolic catalase activity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.redox.2013.12.019",
+                "snippet": "induction of cytosolic Ctt1 activity",
+                "notes": "The comparison of cells lacking each of the two catalases attributes the inducible activity to Ctt1. This is a functional assignment distinct from the sequence evidence."
+              }
+            ]
+          },
+          {
+            "subject": "catalase_activity_in_yeast_peroxide_response",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "peroxide_breakdown_in_yeast_response",
+            "description": "Catalase activity breaks down hydrogen peroxide to water and oxygen.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1021/ja9018572",
+                "snippet": "degrading hydrogen peroxide to water and oxygen",
+                "notes": "The reaction consumes two peroxide molecules for each molecule of oxygen released. The paper models other catalases. The P06115 entry independently specifies the same stoichiometry by a sequence rule. Neither source measures turnover in the yeast viability assay."
+              }
+            ]
+          },
+          {
+            "subject": "peroxide_breakdown_in_yeast_response",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "yeast_response_to_hydrogen_peroxide",
+            "description": "Removal of peroxide by catalase contributes to the protective response in growing yeast.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.redox.2013.12.019",
+                "snippet": "Catalases are efficient scavengers of H2O2 and protect cells against H2O2 stress",
+                "notes": "The authors attribute protection to catalase activity. The reaction and the condition-dependent activity comparison support this interpretation. Intracellular peroxide flux remains unmeasured in the abstract."
+              },
+              {
+                "reference": "DOI:10.1016/j.redox.2013.12.019",
+                "snippet": "ctt1\u2206 cells in YPD are more sensitive to H2O2 than wild-type or cta1\u2206 cells",
+                "notes": "The comparison distinguishes the contribution of catalase T from the contribution of catalase A. The difference was absent in the separate buffer comparison."
+              }
+            ]
+          },
+          {
+            "subject": "yeast_response_to_hydrogen_peroxide",
+            "predicate": "confers",
+            "predicate_id": "METPO:2007700",
+            "object": "oxidative_stress_response_trait",
+            "description": "The peroxide response illustrates an inducible defense against oxidative stress.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.redox.2013.12.019",
+                "snippet": "vital in protecting yeast against exogenous H2O2",
+                "notes": "The conclusion links the increase in catalase T activity to protection in the nutrient-rich medium. This example leaves other oxidative defenses and other conditions open."
+              }
+            ]
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -298129,6 +298304,33 @@
         "action": "REFRESH_UNIPROT_ENTRY_VERSION",
         "changes": "Refreshed UniProtKB entry_version against live UniProt REST on 2026-10-22: UniProtKB:P0ACQ4 (143 -> 144 on oxyr_regulator).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-28T02:22:04Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_CTT1_ACTIVITY_AND_PEROXIDE_RESPONSE",
+        "changes": "Correct the attribution of the catalase reaction excerpt. Add the yeast comparison of catalases T and A and distinguish activity, abundance and viability. Preserve the separate bacterial graph and document the gene spelling discrepancy.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "yeast-peroxide-response-readouts",
+        "prompt": "What accounts for the difference in catalase T activity between the two media?",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "Martins and English report similar peroxide sensitivity for all three strains in buffer. In nutrient-rich medium the cells lacking catalase T were more sensitive than the parent and the cells lacking catalase A. The comparison does not resolve how much of the activity difference reflects enzyme abundance, maturation or changes in catalytic activity per molecule. The protein abundance estimate in the opening sentence describes earlier work under different conditions. It cannot supply that comparison.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-28"
+      },
+      {
+        "discussion_id": "catalase-t-gene-name-and-strain",
+        "prompt": "Which gene and strain does the yeast protein example identify?",
+        "kind": "CURATION_TODO",
+        "status": "OPEN",
+        "rationale": "The opening comparison in the 2014 abstract spells the gene CCT1. The later comparisons use ctt1 for cells lacking catalase T. Hartig and Ruis identify the structural gene as CTT1. UniProtKB P06115 gives CTT1 and YGR088W for the S288c reference. The graph follows the sequence evidence for the name. The experimental strain and the spelling in the original full text still need checking.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-28"
       }
     ]
   },
