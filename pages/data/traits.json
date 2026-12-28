@@ -196662,6 +196662,12 @@
         "taxon_label": "Streptomyces coelicolor A3(2)",
         "reference": "DOI:10.1371/journal.pcbi.1002423",
         "note": "In the time series of Streptomyces coelicolor A3(2) hyphae, a new tip grows out from the side of an extending filament. The imaging strain K112 carries the DivIVA reporter."
+      },
+      {
+        "taxon_id": "NCBITaxon:588596",
+        "taxon_label": "Rhizophagus irregularis",
+        "reference": "DOI:10.1039/d3lc00859b",
+        "note": "Richter et al. describe a hypha of Rhizophagus irregularis MUCL 41833 in Figure 6. When the tip could go no farther into a corner, a branch grew from the side just behind it. The species identifier does not distinguish this isolate."
       }
     ],
     "causal_graphs": [
@@ -196872,6 +196878,82 @@
             "predicate_id": "METPO:2007700"
           }
         ]
+      },
+      {
+        "graph_id": "branched_shaped_fungal_dead_end",
+        "title": "How a hypha branches at a dead end",
+        "description": "A growing hypha of Rhizophagus irregularis meets the wall of a channel and stops advancing. A new tip emerges just behind the blocked tip and grows toward the opposite corner.",
+        "scope_status": "PHYSICAL_MECHANISM",
+        "scope_notes": "Richter et al. attribute the change in growth direction to an impassable obstacle. Figure 6 follows one hypha of MUCL 41833. The authors report that cytoplasm withdrew and returned before the branch appeared. They leave the signal for this movement open. The sequence does not establish that withdrawal is necessary for branching or that every collision produces a branch. A single lateral extension gives the hypha a branched outline. It cannot establish the repeated, progressively finer forks of a branched absorbing structure.",
+        "physical_driver": "branching_hypha_dead_end_contact",
+        "nodes": [
+          {
+            "node_id": "branching_hypha_forward_growth",
+            "label": "hyphal growth",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "The tip of a fungal hypha advances into the corner of a channel.",
+            "grounding": "GO:0030448"
+          },
+          {
+            "node_id": "branching_hypha_dead_end_contact",
+            "label": "in contact with",
+            "node_type": "QUALITY",
+            "description": "The growing tip meets the wall of a dead-end corner. The wall blocks further growth along the original path.",
+            "grounding": "PATO:0001961"
+          },
+          {
+            "node_id": "branched_shaped_trait",
+            "label": "branched shaped",
+            "node_type": "TRAIT",
+            "description": "A cell shape in which one or more lateral extensions grow from the side of a filament or hypha.",
+            "grounding": "METPO:1000687"
+          }
+        ],
+        "edges": [
+          {
+            "subject": "branching_hypha_forward_growth",
+            "predicate": "contributes to",
+            "object": "branching_hypha_dead_end_contact",
+            "description": "Growth into the corner brings the tip against a barrier that it cannot pass.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1039/d3lc00859b",
+                "snippet": "A hypha grew into the corner of the obstacle",
+                "notes": "The authors report that the tip bent slightly and stopped advancing at the dead end."
+              },
+              {
+                "reference": "DOI:10.1039/d3lc00859b",
+                "snippet": "The hypha grows into the obstacle and becomes trapped",
+                "notes": "The caption identifies MUCL 41833 and describes a series of observations on one hypha. The clock starts at germination."
+              }
+            ],
+            "predicate_id": "RO:0002326"
+          },
+          {
+            "subject": "branching_hypha_dead_end_contact",
+            "predicate": "causes",
+            "object": "branched_shaped_trait",
+            "description": "In this encounter, blockage of the tip prompts a side branch that grows toward the opposite corner.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1039/d3lc00859b",
+                "snippet": "If the obstacle proves to be impassable, such as in dead-end corners, the fungus responds by branching off into another direction",
+                "notes": "Richter et al. distinguish branching at a dead end from growth along the edge of an obstacle that a hypha can pass."
+              },
+              {
+                "reference": "DOI:10.1039/d3lc00859b",
+                "snippet": "a new branch emerging shortly behind the tip",
+                "notes": "The branch appeared behind the trapped tip after cytoplasm returned. Its position distinguishes lateral outgrowth from division of the original tip."
+              },
+              {
+                "reference": "DOI:10.1039/d3lc00859b",
+                "snippet": "This new branch then grew towards the opposite corner of the obstacle",
+                "notes": "The new tip extended along another axis. Two later branches outside the obstacle arose hours apart."
+              }
+            ],
+            "predicate_id": "biolink:causes"
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -196943,6 +197025,13 @@
         "curator": "codex",
         "action": "TRACE_THE_ORIGIN_OF_A_LATERAL_BRANCH",
         "changes": "Correct the PLOS journal identifier. Distinguish a protein cluster at a prospective site from a new growth axis. Keep the denominator of the published count explicit. Check the DivIVA family, reference locus and strain background.",
+        "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-28T09:07:19Z",
+        "curator": "codex",
+        "action": "DOCUMENT_FUNGAL_BRANCHING_AT_A_DEAD_END",
+        "changes": "Add the Rhizophagus irregularis example and the physical obstacle observed by Richter et al. Locate the new branch behind the trapped tip. Keep the signal for cytoplasmic withdrawal open and distinguish a side branch from a repeatedly forked absorbing structure. Preserve the Streptomyces graph and example.",
         "llm_assisted": true
       }
     ]
