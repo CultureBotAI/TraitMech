@@ -19957,7 +19957,7 @@ window.searchData = [
  },
  {
   "discussion_id": "nematode-attraction-source-and-mechanism-limits",
-  "prompt": "Resolve source discrepancies and strain provenance before adding canonical taxa or microbial mechanisms.",
+  "prompt": "What evidence links a process in the producing microbe to directed nematode movement?",
   "kind": "KNOWLEDGE_GAP",
   "status": "OPEN",
   "is_gap": "Knowledge gap",
@@ -19965,11 +19965,12 @@ window.searchData = [
   "source_id": "traitmech:000721",
   "source_file": "nematode_attracting_activity.yaml",
   "attaches_to": [],
-  "rationale": "Hsueh's five-compound exclusivity caption conflicts with a 2-methyl-1-butanol medium-control signal in its source workbook; no exclusive chemical signature is adopted. The published review exchange questions sex-pheromone mimicry and adaptation; host neuronal genetics do not establish fungal genes. Choi's host odr-10 allele is ky32 in Methods/captions but ky10 in Results; no correction is inferred. Its shared supplement link yields a colony-count image, not a separately verified S2 diacetyl calibration. Choi's typeset PDF and complete raw statistics were not audited. Strain provenance and authority taxonomy remain unchecked for canonical-example purposes. No shared microbial mechanism, proteins or causal graph is asserted. Source hashes, native outcomes, bounded notice checks and inspection limits are retained in the source verification sidecar.",
+  "rationale": "UniProt lists CBS 115.81 and ATCC 24927 together in proteome UP000008784. NCBI places that strain under Orbilia oligospora. The shared culture designation helps identify the producer. Studies of trap formation and feeding address different outcomes. Their protein evidence cannot explain why a nematode approaches the fungus.\n\nNCBI lists Lactobacillus paracasei as a related synonym of Lacticaseibacillus paracasei. Choi and colleagues identified YSM0385 to species and Y091 only to genus. The species examples make no claim about the provenance of individual cultures.\n\nHsueh's five-compound exclusivity caption conflicts with a 2-methyl-1-butanol medium-control signal in its source workbook; no exclusive chemical signature is adopted. The published review exchange questions sex-pheromone mimicry and adaptation; host neuronal genetics do not establish fungal genes. Choi's host odr-10 allele is ky32 in Methods/captions but ky10 in Results; no correction is inferred. Its shared supplement link yields a colony-count image, not a separately verified S2 diacetyl calibration. Choi's typeset PDF and complete raw statistics were not audited.\n\nSource hashes, native outcomes, bounded notice checks and inspection limits are retained in the source verification sidecar.",
   "num_experiments": 0,
-  "num_evidence": 1,
+  "num_evidence": 2,
   "evidence_refs": [
-   "DOI:10.1371/journal.pbio.3002400"
+   "DOI:10.1371/journal.pbio.3002400",
+   "DOI:10.1038/s41598-019-40493-x"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/nematode_attracting_activity.html#nematode-attraction-source-and-mechanism-limits"
