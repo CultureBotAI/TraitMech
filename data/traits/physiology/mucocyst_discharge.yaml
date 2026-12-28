@@ -108,22 +108,34 @@ curation_history:
     Record the discrepancy between Figure 3G and the accompanying workbook and preserve
     the open questions about fusion and cargo processing.
   llm_assisted: true
+- timestamp: '2026-12-28T12:08:19Z'
+  curator: codex
+  action: DISTINGUISH_MUCOCYST_DOCKING_AND_MEMBRANE_FUSION
+  changes: Add the mucocyst and membrane fusion to the Mdl1p graph. Distinguish the
+    localization images from Figure S3B, where the strain label differs between the
+    caption and the workbook. Keep the direct role of Mdl1p in fusion open and preserve
+    the separate core expansion graph.
+  llm_assisted: true
 causal_graphs:
 - graph_id: mdl1_docking_and_release
   title: Mdl1p participates in mucocyst docking and stimulated discharge
-  description: Genetic and imaging evidence in a ciliate connects a mucocyst protein
-    to cortical docking and evoked release of stored cargo.
+  description: Mdl1p concentrates at one tip of the mucocyst. The organelle docks
+    at the cell surface. During discharge its membrane fuses with the plasma membrane
+    and the cell releases stored material.
   scope_status: MECHANISTIC
-  scope_notes: This Tetrahymena thermophila route separates cortical docking from
-    stimulated cargo release. One locus affects both readouts. The two participation
-    edges do not assert independent direct effects. The ordering edge is inferred,
-    and neither a direct membrane-fusion activity nor a sufficient protein complex
-    is established. Flocculent volume reflects bulk discharge and can include trapped
-    cells. The marker overlap measured in Figure 4D concerns cargo organization. It
-    is distinct from the peripheral fraction in Figure 1 and from the release assay.
-    A smaller cargo pool in the deletion complicates causal attribution. Crystalline
-    cores can also form despite inefficient extrusion in a separate CTH4 mutant. The
-    trigger, genotype, synchrony and extent of discharge are study-specific.
+  scope_notes: 'In Tetrahymena thermophila, genetic evidence links Mdl1p to docking
+    and to efficient secretion. These effects could share a cause. The ordering of
+    docking and release is inferred. The images show where the protein accumulates.
+    They leave open whether it directly joins the membranes. A separate study in cells
+    described as Tetrahymena pyriformis provides structural evidence for fusion during
+    release. The graph assigns no Mdl1p function to those cells.
+
+
+    The volume of the secreted layer reflects bulk release and can include trapped
+    cells. Loss of MDL1 also reduces the pool of mature cargo. Peripheral signal in
+    Figure 1 estimates docking. Marker overlap in Figure 4D concerns cargo organization.
+    Neither measures membrane fusion. The Cth4p comparison in the second graph concerns
+    core expansion and extrusion.'
   nodes:
   - node_id: mdl1_protein
     label: Mdl1 mucocyst protein
@@ -182,6 +194,19 @@ causal_graphs:
     grounding: traitmech:000684
     description: Release of mucocyst cargo outside the cell by exocytosis. The example
       covers one induced route.
+  - node_id: mdl1_mucocyst
+    label: mucocyst
+    node_type: ORGANELLE
+    grounding: GO:0036000
+    description: A secretory organelle in Tetrahymena. A membrane surrounds its crystalline
+      cargo. One tip faces the plasma membrane when the organelle docks.
+  - node_id: mucocyst_membrane_fusion
+    label: membrane fusion
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0061025
+    description: The mucocyst membrane joins the plasma membrane at the docking site.
+      This opens a path for cargo to leave the cell. How much cargo passes through
+      depends in part on expansion of the core.
   edges:
   - subject: mdl1_protein
     predicate: involved in
@@ -244,6 +269,79 @@ causal_graphs:
         cultures. This supports the release endpoint independently of the MDL1 study.
         It does not map the historical stock to a modern genotype. The 2022 wild-type
         comparison supplies the same endpoint in the genetic study.
+  - subject: mdl1_protein
+    predicate: located in
+    predicate_id: biolink:located_in
+    object: mdl1_mucocyst
+    description: Mdl1p concentrates at the tip of a mucocyst. A mucocyst can have
+      this polarity before it docks.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: we detected GFP-Mdl1p localized to their tips
+      notes: Kuppannan et al., Figure 3D and H. The authors saw the tagged protein
+        at one end of undocked mucocysts in MN173. They selected favorable orientations.
+        Figure 3B shows that the tagged cells still secrete cargo. The images establish
+        position without identifying the activity of the protein at that site.
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: a tip domain that contacts the plasma membrane when the mucocyst is
+        docked
+      notes: The abstract identifies the end that faces the cell surface. The quantitative
+        comparison in Figure S3B has a strain conflict. The caption names MN173, but
+        the second block on sheet S3 of S1 Dataset says MN175. The seven rows reproduce
+        the plotted means. They cannot establish which strain supplied those values.
+        The localization claim rests on Figure 3 and the accompanying text.
+  - subject: mdl1_mucocyst
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: mucocyst_docking
+    description: A mature mucocyst docks at the plasma membrane with one end facing
+      the surface.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: The large majority of mucocysts (marked with *) are docked at the plasma
+        membrane
+      notes: Figure 1A shows wild-type cells in thin section. Figure 1B illustrates
+        the arrangement of the sites. In Figure 4E most organelles in cells lacking
+        Mdl1p remain away from the membrane even though crystals are visible inside.
+  - subject: mdl1_mucocyst
+    predicate: participates in
+    predicate_id: biolink:participates_in
+    object: mucocyst_membrane_fusion
+    description: The membrane of a docked mucocyst fuses with the plasma membrane
+      during secretion.
+    evidence:
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: virtually all mucocysts undergo exocytic fusion and release their luminal
+        contents
+      notes: The authors describe the wild-type response in Tetrahymena thermophila.
+        Figure 1D measures the layer of released material. Its volume cannot count
+        fusion events or resolve a fusion defect in a mutant.
+    - reference: DOI:10.1083/jcb.56.1.153
+      snippet: indicating completed fusion of the A fracture faces of mucocyst and
+        plasma membranes
+      notes: Satir et al. reconstructed the membrane changes in Tetrahymena pyriformis
+        from fracture faces. Fixation triggered some events. This independent structural
+        observation cannot identify the protein responsible in Tetrahymena thermophila.
+        Only the abstract was available here.
+  - subject: mucocyst_membrane_fusion
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: regulated_exocytosis
+    description: Fusion opens a passage to the exterior during regulated exocytosis.
+      Cargo must still exit through that passage.
+    evidence:
+    - reference: DOI:10.1083/jcb.56.1.153
+      snippet: the unit membrane runs uninterruptedly around the lip and into the
+        pocket
+      notes: The abstract describes membrane continuity at the opening as mucocyst
+        contents leave the cell. The stages were inferred from different fracture
+        faces. This observation leaves the timing and extent of emptying open.
+    - reference: DOI:10.1371/journal.pgen.1010194
+      snippet: secrete their contents in response to extracellular events, a phenomenon
+        called regulated exocytosis
+      notes: Kuppannan et al. describe the regulated response of Tetrahymena thermophila.
+        Their account of wild-type secretion in the Results places fusion within that
+        response. The bulk assay does not resolve the moment of membrane merger.
 - graph_id: mucocyst_core_expansion
   title: How a mucocyst expels its contents
   description: In Tetrahymena thermophila, the crystalline core expands in a preferred
