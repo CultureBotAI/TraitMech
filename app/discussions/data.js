@@ -1326,6 +1326,40 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/slightly_halophilic.html#slight-halophily-electron-acceptor"
  },
  {
+  "discussion_id": "stenohaline-growth-and-recovery",
+  "prompt": "How wide is the range in which YX04-3 grows, and which cells recover after a change in salinity?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "stenohaline",
+  "source_id": "METPO:1000626",
+  "source_file": "stenohaline.yaml",
+  "attaches_to": [],
+  "rationale": "Growth at 32 ppt and a nearly flat optical density curve at 13 ppt leave both endpoints unresolved. The authors attribute the contrast with HK05 in part to differences in mechanosensitive channels. They compare genomes from two clades and follow changes in gene expression in HK05. Those observations do not isolate a channel effect in YX04-3. Direct evidence connecting a particular channel to recovery in that strain would be needed for a causal edge.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/stenohaline.html#stenohaline-growth-and-recovery"
+ },
+ {
+  "discussion_id": "stenohaline-abundance-and-tolerance",
+  "prompt": "Which observations would connect a genome concentrated in one salinity class to the growth range of an isolate?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "stenohaline",
+  "source_id": "METPO:1000626",
+  "source_file": "stenohaline.yaml",
+  "attaches_to": [],
+  "rationale": "The estuary study classifies metagenome-assembled genomes by their mean relative abundance. The observed distribution can also reflect transport and the composition of the community. A comparison with a matched isolate would require an identity link and independent measurements of growth and survival across salinities. The named cultures here come from separate studies.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/stenohaline.html#stenohaline-abundance-and-tolerance"
+ },
+ {
   "discussion_id": "xerophily-growth-limits",
   "prompt": "How close is the observation at 0.66 to the growth limit of FRR 2347?",
   "kind": "KNOWLEDGE_GAP",
@@ -22494,9 +22528,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1108,
- "total_knowledge_gaps": 754,
- "total_source_entries": 725,
+ "total_discussions": 1110,
+ "total_knowledge_gaps": 756,
+ "total_source_entries": 726,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
