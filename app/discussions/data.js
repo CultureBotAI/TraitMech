@@ -22512,12 +22512,15 @@ window.searchData = [
   "source_id": "traitmech:000613",
   "source_file": "unisexual_reproduction.yaml",
   "attaches_to": [],
-  "rationale": "Complete unread primary experiments and supplements before expanding mechanistic claims. Keep solo meiosis, non-isogenic same-type fusion and parasexual chromosome loss separate. Hyphal growth, cell fusion, ploidy change and viable progeny are different readouts, not interchangeable proof of a completed cycle. XL280 is a laboratory-cross derivative; Candida deletion and marked strains also do not establish natural canonical provenance. Verify natural strains and current taxonomic authority before adding examples, and native protein accessions before causal edges. No graph or unverified taxon/protein CURIE is asserted. Manual full-text matching is not an abstract-resolver VERIFIED verdict. In Huntiella moniliformis, the authors favor sexual reproduction. They also consider haploid fruiting as an explanation for spores in a culture of one mating type. The two interpretations differ in whether the spores arose through a sexual cycle.",
+  "rationale": "Complete unread primary experiments and supplements before expanding mechanistic claims. Keep solo meiosis, non-isogenic same-type fusion and parasexual chromosome loss separate. Hyphal growth, cell fusion, ploidy change and viable progeny are different readouts, not interchangeable proof of a completed cycle. XL280 is a laboratory-cross derivative; Candida deletion and marked strains also do not establish natural canonical provenance. Verify natural strains and current taxonomic authority before adding examples, and native protein accessions before causal edges. No graph or unverified taxon/protein CURIE is asserted. Manual full-text matching is not an abstract-resolver VERIFIED verdict. In Huntiella moniliformis, the authors favor sexual reproduction. They also consider haploid fruiting as an explanation for spores in a culture of one mating type. The two interpretations differ in whether the spores arose through a sexual cycle.\n\nDoes mating type protein A-1 explain self-fertility in Neurospora africana? The Swiss-Prot releases 2026_03 and 2026_04 list the same entry for this species (Q02292, gene MTA-1). The entry names a candidate. A review reports that the mat A region from N. africana did not confer self-fertility on a related fungus. That comparison leaves open whether N. africana needs A-1 for reproduction and which mating type contributed to its offspring.",
   "num_experiments": 0,
-  "num_evidence": 2,
+  "num_evidence": 5,
   "evidence_refs": [
    "DOI:10.1016/j.fgb.2015.04.008",
-   "DOI:10.1371/journal.pone.0192517"
+   "DOI:10.1371/journal.pone.0192517",
+   "DOI:10.1128/EC.00019-10",
+   "DOI:10.1534/genetics.111.131458",
+   "DOI:10.5598/imafungus.2015.06.01.13"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/unisexual_reproduction.html#unisexual-reproduction-mechanism-and-examples"
