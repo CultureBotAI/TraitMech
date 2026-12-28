@@ -816,6 +816,44 @@ window.searchData = [
   "page_url": "../../pages/traits/ecology/periplasmic_bacterial_predation.html#periplasmic-predation-stage-evidence-limits"
  },
  {
+  "discussion_id": "anaerobic-growth-and-oxygen-sensitivity",
+  "prompt": "What additional observations establish sensitivity to oxygen?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "anaerobic",
+  "source_id": "METPO:1000603",
+  "source_file": "anaerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#anaerobic_growth_across_oxygen_preferences"
+  ],
+  "rationale": "Growth without oxygen is compatible with growth in air. Oxygen exposure can affect enzyme activity, growth and survival differently. The roles of reactive oxygen species, sensitive catalytic sites and antioxidant enzymes require separate comparisons within the organism being described.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/anaerobic.html#anaerobic-growth-and-oxygen-sensitivity"
+ },
+ {
+  "discussion_id": "anaerobic-growth-and-reductase-activity",
+  "prompt": "Why does higher reductase activity coexist with slower growth in the DmsE comparison?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "anaerobic",
+  "source_id": "METPO:1000603",
+  "source_file": "anaerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#anaerobic_growth_mr1_dmso"
+  ],
+  "rationale": "The artificial donor assay and the growth comparison give different rankings. The authors propose a change in physiological electron transfer. The available comparisons do not resolve which transfers limit growth or establish their contribution to energy conservation.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/anaerobic.html#anaerobic-growth-and-reductase-activity"
+ },
+ {
   "discussion_id": "desiccation-envelope-and-recovery",
   "prompt": "How do the laminated layers protect a drying akinete?",
   "kind": "KNOWLEDGE_GAP",
@@ -21936,9 +21974,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1078,
- "total_knowledge_gaps": 726,
- "total_source_entries": 710,
+ "total_discussions": 1080,
+ "total_knowledge_gaps": 728,
+ "total_source_entries": 711,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

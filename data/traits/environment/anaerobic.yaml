@@ -2,7 +2,7 @@ identifier: METPO:1000603
 label: anaerobic
 definition: An oxygen preference in which growth occurs in the absence of molecular
   oxygen (O₂).
-definition_source: PMID:21413255
+definition_source: DOI:10.1007/s00792-005-0479-7
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -18,179 +18,333 @@ synonyms:
 xrefs:
 - PATO:0001456
 evidence:
+- reference: DOI:10.1007/s00792-005-0479-7
+  snippet: 34 min (aerobically) and 40 min (anaerobically)
+  notes: JW/VK-KG4 grew on glucose both with and without oxygen. These doubling times
+    establish growth in both settings. They do not test whether oxygen is necessary
+    for other substrates.
+- reference: DOI:10.1007/s00203-022-03201-4
+  snippet: A. kamchatkensis DSM 14988T is a later heterotypic synonym of A. ayderensis
+  notes: The original description identifies JW/VK-KG4 as DSM 14988. The name change
+    explains the species label used here. The comparison strain AB04 is a different
+    isolate.
+- reference: DOI:10.1016/j.syapm.2021.126225
+  snippet: a strictly anaerobic rhamnose degrader
+  notes: The title describes the Lake Constance bacterium Pelorhabdus rhamnosifermentans.
+    Its oxygen restriction is an additional property of that example.
 - reference: PMID:21413255
   snippet: Anaerobes, on the other hand, cannot grow in the presence of oxygen
-  notes: Supports anaerobic growth as growth without molecular oxygen.
-- reference: PMID:22778399
-  snippet: obligate anaerobe Bacteroides fragilis
-  notes: 'Organism example: Bacteroides fragilis is described as an anaerobic organism.'
+  notes: The chapter reserves the word anaerobes for organisms that cannot grow in
+    oxygen. This record asks whether an organism grows without oxygen. The stricter
+    criterion belongs to strictly anaerobic (METPO:1000611).
+- reference: DOI:10.1073/pnas.0505959103
+  snippet: using DMSO as the sole anaerobic electron acceptor
+  notes: The authors followed growth of Shewanella oneidensis MR-1 and three derivatives.
+    Dimethyl sulfoxide (DMSO) served as the terminal electron acceptor in this comparison.
 canonical_examples:
-- taxon_id: NCBITaxon:1488
-  taxon_label: Clostridium acetobutylicum
-  note: obligate anaerobe
-  reference: PMID:18430081
-- taxon_id: NCBITaxon:817
-  taxon_label: Bacteroides fragilis
-  note: aerotolerant gut anaerobe
-  reference: PMID:22778399
+- taxon_id: NCBITaxon:2772457
+  taxon_label: Pelorhabdus rhamnosifermentans
+  reference: DOI:10.1016/j.syapm.2021.126225
+  note: The authors describe the Lake Constance sediment isolate BoRhaA as strictly
+    anaerobic in the title of the species account. The abstract identifies it as the
+    type strain and reports fermentation products.
+- taxon_id: NCBITaxon:265546
+  taxon_label: Anoxybacillus ayderensis
+  reference: DOI:10.1007/s00792-005-0479-7
+  note: Strain JW/VK-KG4 (DSM 14988) grew with and without oxygen. The original authors
+    called it Anoxybacillus kamchatkensis. A later species comparison places that
+    name under Anoxybacillus ayderensis.
+- taxon_id: NCBITaxon:211586
+  taxon_label: Shewanella oneidensis MR-1
+  reference: DOI:10.1073/pnas.0505959103
+  note: MR-1 grew without oxygen with dimethyl sulfoxide as the electron acceptor.
+    The comparison with fumarate shows that the requirement for the Dms system depends
+    on the acceptor.
 causal_graphs:
-- graph_id: anaerobic_trait_oxygen_exclusion
-  title: Anaerobic growth oxygen-exclusion mechanism
-  description: Evidence-backed causal sketch linking anaerobic growth to absence of
-    molecular oxygen and oxygen-derived stress.
+- graph_id: anaerobic_growth_across_oxygen_preferences
+  title: Which organisms grow without oxygen?
+  description: Both strict and facultative anaerobes grow without oxygen. The facultative
+    example also grows in its presence. Fermentation and anaerobic respiration are
+    two ways to sustain growth in the absence of oxygen.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: The examples illustrate the range of this phenotype across bacteria.
+    Neither a low oxygen concentration nor survival without growth establishes the
+    phenotype. The two metabolic processes can occur in different organisms.
   nodes:
   - node_id: anaerobic_trait
     label: anaerobic
     node_type: TRAIT
+    description: An oxygen preference in which growth occurs in the absence of molecular
+      oxygen (O₂).
     grounding: METPO:1000603
-    description: Growth occurs without molecular oxygen.
-  - node_id: anoxic_condition
-    label: anoxic or hypoxic condition
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Low-oxygen environment that permits anaerobic growth.
-  - node_id: molecular_oxygen
-    label: molecular oxygen
-    node_type: CHEMICAL
-    grounding: CHEBI:15379
-    description: Dioxygen whose presence can block anaerobic growth.
-  - node_id: reactive_oxygen_species
-    label: reactive oxygen species
-    node_type: CHEMICAL
-    grounding: CHEBI:26523
-    description: Oxygen-derived oxidants such as superoxide and hydrogen peroxide.
-  - node_id: oxygen_sensitive_catalytic_sites
-    label: oxygen-sensitive catalytic sites
-    node_type: MOLECULAR_FUNCTION
-    description: Radical chemistry and low-potential metal centers vulnerable to oxygen
-      or ROS.
-  - node_id: antioxidant_enzymes
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: antioxidant enzymes (Sod/Cat/peroxidases)
-    node_type: GENE_OR_PROTEIN
-    description: Superoxide dismutase, catalase, and peroxidases that detoxify reactive
-      oxygen species.
-  - node_id: ros_detoxification
-    label: ROS detoxification
-    node_type: BIOLOGICAL_PROCESS
-    description: Enzymatic removal of reactive oxygen species to limit oxidative damage.
-  - node_id: respiratory_reductases
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: respiratory reductases
-    node_type: GENE_OR_PROTEIN
-    description: Terminal reductases that allow use of non-oxygen molecules as respiratory
-      electron acceptors.
-  - node_id: alternative_electron_acceptors
-    label: alternative anaerobic electron acceptors
-    node_type: CHEMICAL
-    description: Non-O2 molecules present in anaerobic ecosystems used as terminal
-      electron acceptors.
+  - node_id: strictly_anaerobic_phenotype
+    label: strictly anaerobic
+    node_type: TRAIT
+    description: The organism grows only in the absence of oxygen.
+    grounding: METPO:1000611
+  - node_id: facultatively_anaerobic_phenotype
+    label: facultatively anaerobic
+    node_type: TRAIT
+    description: The organism can grow with oxygen and also without it.
+    grounding: METPO:1000605
   - node_id: anaerobic_respiration
     label: anaerobic respiration
     node_type: BIOLOGICAL_PROCESS
-    description: Energy generation using terminal electron acceptors other than molecular
-      oxygen.
+    description: Respiration using a terminal electron acceptor other than oxygen.
     grounding: GO:0009061
+  - node_id: fermentation
+    label: fermentation
+    node_type: BIOLOGICAL_PROCESS
+    description: An alternative to respiration that can supply energy in the absence
+      of oxygen.
+    grounding: GO:0006113
+  - node_id: anaerobic_population_growth
+    label: cell population proliferation
+    node_type: BIOLOGICAL_PROCESS
+    description: An increase in population size as cells multiply.
+    grounding: GO:0008283
   edges:
-  - subject: anoxic_condition
-    predicate: confers
-    object: anaerobic_trait
-    description: Anaerobic growth is favored in low-oxygen environments.
+  - subject: strictly_anaerobic_phenotype
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: anaerobic_population_growth
+    description: Strict anaerobes grow without oxygen and fail to grow in its presence.
     evidence:
-    - reference: DOI:10.1038/s41579-021-00583-y
-      snippet: hypoxic environments in which these organisms dwell
-      notes: Review links anaerobe ecology to hypoxic environments.
-    predicate_id: METPO:2007700
-  - subject: molecular_oxygen
-    predicate: inhibits
-    object: anaerobic_trait
-    description: Oxygen exposure can block growth of anaerobic organisms.
+    - reference: DOI:10.1128/jb.87.3.562-565.1964
+      snippet: grow only in the complete absence of oxygen
+      notes: The authors report growth under anoxia and an additional restriction
+        on growth in oxygen.
+    - reference: DOI:10.1016/j.syapm.2021.126225
+      snippet: Pelorhabdus rhamnosifermentans gen. nov., sp. nov., a strictly anaerobic
+      notes: The title classifies the freshwater isolate. The abstract identifies
+        the isolate as BoRhaA.
+  - subject: facultatively_anaerobic_phenotype
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: anaerobic_population_growth
+    description: Facultative anaerobes also grow in the absence of oxygen.
     evidence:
-    - reference: DOI:10.1038/s41579-021-00583-y
-      snippet: oxygen blocks their growth
-      notes: Supports oxygen as an inhibitory factor for anaerobic growth.
-    predicate_id: RO:0002212
-  - subject: molecular_oxygen
-    predicate: generates stress via
-    object: reactive_oxygen_species
-    description: Oxygen exposure can lead to ROS-mediated stress in anaerobes.
+    - reference: DOI:10.1007/BF00871629
+      snippet: grow aerobically by respiration and in the absence of O2
+      notes: This example describes two possible oxygen regimes for one organism.
+        A positive anaerobic observation alone does not establish both.
+  - subject: fermentation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anaerobic_population_growth
+    description: Fermentation can supply energy for growth without oxygen.
     evidence:
-    - reference: DOI:10.1038/s41579-021-00583-y
-      snippet: molecular oxygen and ROS
-      notes: Review describes oxygen and ROS as linked stressors for anaerobes.
-  - subject: reactive_oxygen_species
-    predicate: damages
-    object: oxygen_sensitive_catalytic_sites
-    description: ROS can disrupt oxygen-sensitive radical or metal-center catalysis
-      used in anaerobic metabolism.
-    evidence:
-    - reference: DOI:10.1038/s41579-021-00583-y
-      snippet: vulnerable to direct poisoning by molecular oxygen and ROS
-      notes: Supports ROS-sensitive catalytic sites as mechanistic vulnerability.
-  - subject: antioxidant_enzymes
-    predicate: detoxifies
-    object: reactive_oxygen_species
-    description: Superoxide dismutase, catalase, and peroxidases remove ROS in anaerobes
-      exposed to oxygen.
-    evidence:
-    - reference: DOI:10.1038/s43705-023-00251-7
-      notes: organisms use anti-oxidative enzymes - superoxide dismutase (Sod), catalase
-        (Cat), and peroxidases - to detoxify ROS.
-  - subject: antioxidant_enzymes
-    predicate: enables
-    object: ros_detoxification
-    description: Antioxidant enzyme activity carries out the detoxification of reactive
-      oxygen species.
-    evidence:
-    - reference: DOI:10.1038/s43705-023-00251-7
-      notes: Anti-oxidative enzymes (Sod/Cat/peroxidases) detoxify ROS, mediating
-        ROS detoxification.
-    predicate_id: RO:0002327
-  - subject: ros_detoxification
-    predicate: protects against
-    object: reactive_oxygen_species
-    description: ROS detoxification limits oxidative damage from oxygen-derived oxidants
-      in anaerobes.
-    evidence:
-    - reference: DOI:10.1038/s43705-023-00251-7
-      notes: Detoxification system removes ROS produced when O2 is reduced, a broad
-        protective mechanism.
-  - subject: respiratory_reductases
-    predicate: enables utilization of
-    object: alternative_electron_acceptors
-    description: Respiratory reductases let microbes use non-O2 molecules as energy-generating
-      electron acceptors.
-    evidence:
-    - reference: DOI:10.1038/s41564-023-01560-2
-      notes: Respiratory reductases enable microbes to utilize molecules present in
-        anaerobic ecosystems as energy-generating respiratory electron acceptors.
-  - subject: alternative_electron_acceptors
-    predicate: enables
-    object: anaerobic_respiration
-    description: Availability of non-O2 electron acceptors supports anaerobic respiration
-      in low-oxygen niches.
-    evidence:
-    - reference: DOI:10.1038/s41564-023-01560-2
-      notes: Molecules in anaerobic ecosystems serve as respiratory electron acceptors
-        for anaerobic respiration.
-    predicate_id: RO:0002327
+    - reference: DOI:10.1007/s00792-005-0479-7
+      snippet: Anaerobically, glucose was fermented
+      notes: The same study reports anaerobic doubling on glucose. It identifies lactate
+        as the main fermentation product.
+    - reference: DOI:10.1016/j.syapm.2021.126225
+      snippet: Fermentation products of rhamnose or glucose
+      notes: This is a separate fermenting isolate. Product detection alone does not
+        measure its rate of growth.
   - subject: anaerobic_respiration
-    predicate: confers
-    object: anaerobic_trait
-    description: Use of alternative terminal electron acceptors supports growth without
-      molecular oxygen.
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anaerobic_population_growth
+    description: Some bacteria grow by respiration with a terminal electron acceptor
+      other than oxygen.
     evidence:
-    - reference: DOI:10.1038/s41564-023-01560-2
-      notes: Diverse gut bacteria use dietary- and host-derived metabolites for anaerobic
-        respiration, enabling growth without O2.
-    predicate_id: METPO:2007700
+    - reference: DOI:10.1007/BF00871629
+      snippet: absence of O2 by anaerobic respiration
+      notes: The review distinguishes respiratory electron acceptors from fermentation.
+        The separate MR-1 graph gives a direct growth comparison.
+  - subject: anaerobic_population_growth
+    predicate: defines
+    predicate_id: METPO:2007500
+    object: anaerobic_trait
+    description: Population growth in the absence of molecular oxygen establishes
+      this phenotype.
+    evidence:
+    - reference: DOI:10.1007/s00792-005-0479-7
+      snippet: 40 min (anaerobically)
+      notes: The doubling time is evidence for multiplication. The same strain also
+        grew aerobically.
+- graph_id: anaerobic_growth_mr1_dmso
+  title: Growth by respiration of dimethyl sulfoxide in Shewanella
+  description: Shewanella oneidensis MR-1 can respire dimethyl sulfoxide (DMSO) in
+    the absence of oxygen. The reductase subunits DmsA and DmsB participate in this
+    route. The cytochrome DmsE contributes to the extent of growth.
+  scope_status: MECHANISTIC
+  scope_notes: The study compared growth by optical density. The strong defect associated
+    with loss of DmsB and the smaller defect associated with loss of DmsE depend on
+    the electron acceptor. The authors report that the same strains grew normally
+    with fumarate. Figure 5 proposes a path for electrons. The experiment did not
+    measure electron flow between specific proteins or the ATP yield.
+  nodes:
+  - node_id: anaerobic_dmsab
+    label: DMSO reductase DmsAB module
+    node_type: GENE_OR_PROTEIN
+    description: The DMSO reductase includes a molybdopterin-binding subunit, DmsA,
+      and an iron-sulfur subunit, DmsB. The MR-1 growth comparison directly tests
+      the contribution of DmsB.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: IPR011888 covers a family containing DmsA. It does not identify
+      the two-subunit module. The examples identify the individual proteins in MR-1.
+    gene_symbols:
+    - dmsA
+    - dmsB
+    operon: dmsEFABGH
+    protein_examples:
+    - uniprot_id: UniProtKB:Q8EH03
+      protein_label: Extracellular dimethyl sulfoxide/manganese oxide reductase molybdopterin-binding
+        subunit DmsA
+      gene_symbol: dmsA
+      taxon_id: NCBITaxon:211586
+      taxon_label: Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686
+        / LMG 19005 / NCIMB 14063 / MR-1)
+      entry_status: UNREVIEWED
+      proteome_id: UP000008186
+      retrieved_on: '2026-12-11'
+      entry_version: 149
+      sequence_version: 1
+      role: DmsA is the large subunit in the proposed reductase. Its contribution
+        is inferred from the complex and locus. The study did not test an isolated
+        loss of DmsA.
+      evidence:
+      - reference: DOI:10.1073/pnas.0505959103
+        snippet: DMSO reductase (DmsA and DmsB)
+        notes: The locus SO_1429 encodes the 836-residue reference. The sequence matches
+          the translation of AAN54494.1.
+    - uniprot_id: UniProtKB:Q8EH02
+      protein_label: Extracellular dimethyl sulfoxide/manganese oxide reductase ferredoxin
+        subunit DmsB
+      gene_symbol: dmsB
+      taxon_id: NCBITaxon:211586
+      taxon_label: Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686
+        / LMG 19005 / NCIMB 14063 / MR-1)
+      entry_status: UNREVIEWED
+      proteome_id: UP000008186
+      retrieved_on: '2026-12-11'
+      entry_version: 137
+      sequence_version: 1
+      role: Loss of the iron-sulfur subunit DmsB strongly reduced growth on DMSO.
+        The effect did not extend to the reported fumarate comparison.
+      evidence:
+      - reference: DOI:10.1073/pnas.0505959103
+        snippet: dmsB (SO1430) deletion
+        notes: The locus SO_1430 encodes the 224-residue reference. The sequence matches
+          the translation of AAN54495.1.
+  - node_id: anaerobic_dmse
+    label: DmsE decaheme cytochrome family
+    node_type: GENE_OR_PROTEIN
+    description: A cytochrome that contributes to maximal DMSO-supported growth in
+      MR-1. The proposed route through DmsE remains a model.
+    grounding: InterPro:IPR020015
+    gene_symbols:
+    - dmsE
+    protein_examples:
+    - uniprot_id: UniProtKB:Q8EH05
+      protein_label: Periplasmic decaheme cytochrome c DmsE
+      gene_symbol: dmsE
+      taxon_id: NCBITaxon:211586
+      taxon_label: Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686
+        / LMG 19005 / NCIMB 14063 / MR-1)
+      entry_status: UNREVIEWED
+      proteome_id: UP000008186
+      retrieved_on: '2026-12-11'
+      entry_version: 118
+      sequence_version: 1
+      role: Loss of DmsE reduced growth on DMSO. Growth was greater than in the strain
+        with a polar disruption at the same locus.
+      evidence:
+      - reference: DOI:10.1073/pnas.0505959103
+        snippet: partial defect observed in the dmsE (SO1427) deletion strain
+        notes: The locus SO_1427 encodes the 318-residue reference. The sequence matches
+          the translation of AAN54492.1. The neighboring genes complicate the polar
+          comparison.
+  - node_id: anaerobic_dmso
+    label: dimethyl sulfoxide
+    node_type: CHEMICAL
+    description: Dimethyl sulfoxide serves as the terminal electron acceptor in this
+      comparison.
+    grounding: CHEBI:28262
+  - node_id: anaerobic_respiration
+    label: anaerobic respiration
+    node_type: BIOLOGICAL_PROCESS
+    description: Respiration with a terminal electron acceptor other than oxygen.
+      The route illustrated here uses dimethyl sulfoxide.
+    grounding: GO:0009061
+  - node_id: anaerobic_population_growth
+    label: cell population proliferation
+    node_type: BIOLOGICAL_PROCESS
+    description: Growth of the culture in the absence of oxygen, followed here as
+      an increase in optical density over time.
+    grounding: GO:0008283
+  - node_id: anaerobic_trait
+    label: anaerobic
+    node_type: TRAIT
+    description: An oxygen preference in which growth occurs in the absence of molecular
+      oxygen (O₂).
+    grounding: METPO:1000603
+  edges:
+  - subject: anaerobic_dmsab
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anaerobic_respiration
+    description: The DmsAB reductase contributes to anaerobic respiration with DMSO.
+    evidence:
+    - reference: DOI:10.1073/pnas.0505959103
+      snippet: The severe defects of the dmsB
+      notes: The nonpolar loss of DmsB strongly affected growth with DMSO. The paper
+        assigns DmsA and DmsB to the terminal reductase.
+    - reference: DOI:10.1073/pnas.0505959103
+      snippet: complements the defect in DMSO respiration
+      notes: The tagged protein gave only partial recovery. The authors report comparable
+        growth with an untagged copy without showing those data.
+  - subject: anaerobic_dmse
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anaerobic_respiration
+    description: DmsE contributes to maximal use of DMSO in this respiratory pathway.
+    evidence:
+    - reference: DOI:10.1073/pnas.0505959103
+      snippet: required for maximal utilization of DMSO
+      notes: The upward triangles show continued growth below that of MR-1. The polar
+        replacement affects expression of the gene cluster and cannot isolate the
+        role of DmsE.
+    - reference: DOI:10.1073/pnas.0505959103
+      snippet: ≈3.5-fold increase in DMSO reductase activity
+      notes: The artificial donor assay gave a higher value in the strain lacking
+        DmsE despite its growth defect. The activity measurement alone cannot predict
+        growth.
+  - subject: anaerobic_respiration
+    predicate: has input
+    predicate_id: RO:0002233
+    object: anaerobic_dmso
+    description: Dimethyl sulfoxide accepts electrons in this example of anaerobic
+      respiration.
+    evidence:
+    - reference: DOI:10.1073/pnas.0505959103
+      snippet: DMSO as the sole anaerobic electron acceptor
+      notes: This describes the comparison in the figure. Other respiratory acceptors
+        can support growth of MR-1.
+  - subject: anaerobic_respiration
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anaerobic_population_growth
+    description: DMSO respiration supports population growth without oxygen in MR-1.
+    evidence:
+    - reference: DOI:10.1073/pnas.0505959103
+      snippet: defect using DMSO anaerobically
+      notes: The three strains showed different degrees of impairment relative to
+        MR-1. The authors report no corresponding defect with fumarate. The supplementary
+        control plot was unavailable for this review.
+  - subject: anaerobic_population_growth
+    predicate: defines
+    predicate_id: METPO:2007500
+    object: anaerobic_trait
+    description: Growth of the MR-1 population without oxygen demonstrates the phenotype.
+    evidence:
+    - reference: DOI:10.1073/pnas.0505959103
+      snippet: anaerobic growth by using DMSO
+      notes: The square symbols show rising optical density for MR-1. The error bars
+        give the range of duplicate cultures. The comparison does not determine oxygen
+        sensitivity.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.849856+00:00'
   curator: seed_from_metpo
@@ -274,3 +428,37 @@ curation_history:
     Evidence is predicate-scoped in the versioned ontology snapshots; OAK cross-checked
     direct data, and OLS4 spot-checked release deltas and disputed hits.'
   llm_assisted: true
+- timestamp: '2026-12-28T00:07:09Z'
+  curator: codex
+  action: DISTINGUISH_ANAEROBIC_GROWTH_AND_DMSO_RESPIRATION
+  changes: Retain the broad growth definition and document its source. Compare strict
+    and facultative examples with a respiratory case. Connect the DmsAB and DmsE contributions
+    to the observed growth phenotype, distinguish the artificial donor assay, and
+    retain the limitations of the earlier graph.
+  llm_assisted: true
+discussions:
+- discussion_id: anaerobic-growth-and-oxygen-sensitivity
+  prompt: What additional observations establish sensitivity to oxygen?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: Growth without oxygen is compatible with growth in air. Oxygen exposure
+    can affect enzyme activity, growth and survival differently. The roles of reactive
+    oxygen species, sensitive catalytic sites and antioxidant enzymes require separate
+    comparisons within the organism being described.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#anaerobic_growth_across_oxygen_preferences
+- discussion_id: anaerobic-growth-and-reductase-activity
+  prompt: Why does higher reductase activity coexist with slower growth in the DmsE
+    comparison?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The artificial donor assay and the growth comparison give different rankings.
+    The authors propose a change in physiological electron transfer. The available
+    comparisons do not resolve which transfers limit growth or establish their contribution
+    to energy conservation.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#anaerobic_growth_mr1_dmso
