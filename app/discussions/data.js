@@ -19001,7 +19001,7 @@ window.searchData = [
   "attaches_to": [],
   "rationale": "How does Mesodinium keep a prey nucleus and use its products? In M. rubrum, stored peripheral nuclei could replace a central nucleus after host division. The central nucleus could also divide. The 2017 study used fixed cells, so it could not track a nucleus into either daughter. A nucleus classified as newly centered had an estimated volume about twice that of a peripheral nucleus, assuming similar shapes. Fusion and growth could each explain that difference. In the Danish isolate, the authors favor movement and enlargement of one nucleus. Their Figure 9 starts with three prey nuclei. After three rounds of division, three of eight descendants have a central nucleus in the model. The photographs show different days and do not follow those eight descendants.\n\nIn the group with the most prey, more than 80% of cells had a central prey nucleus through five reported divisions. Prey remained available during that interval. From day 10 to day 16 the total number of retained nuclei per milliliter stayed roughly steady while the peripheral share fell from about half to undetectable. Fusion alone would lower the total. These counts allow the number of central nuclei per milliliter to rise even as the fraction of hosts carrying one falls, if host numbers rise faster. They cannot identify the fate of an individual nucleus.\n\nPrey RNA supports nuclear activity in the population. Neither the number of expressed genes nor their share of total RNA measures how many cells retained a nucleus. Two M. rubrum studies report different patterns of prey RNA for protein processing. Their RNA measurements leave open which cell supplies the proteins and how they reach their destinations.\n\nIn M. rubrum, the fraction of cells with a central prey nucleus fell before mean carbon uptake declined. In M. chamaeleon, microscopy and RNA measurements came from separate experiments. The share of prey RNA assigned to lipid metabolism rose with estimated electron transport per cell. That estimate depends on how much chlorophyll a cell contains. A cell with more pigment can have a higher rate even if the rate per unit of chlorophyll stays the same. Neither study isolates the contribution of a retained nucleus to photosynthesis in the same cell or explains how the ciliate spares nuclei during digestion.",
   "num_experiments": 0,
-  "num_evidence": 21,
+  "num_evidence": 22,
   "evidence_refs": [
    "DOI:10.1186/s12864-015-2052-9",
    "DOI:10.1093/ismejo/wrag204",
@@ -19023,7 +19023,8 @@ window.searchData = [
    "DOI:10.1093/ismejo/wrag204",
    "DOI:10.3389/fmicb.2017.00423",
    "DOI:10.3389/fmicb.2017.00423",
-   "DOI:10.3389/fmicb.2017.00423"
+   "DOI:10.3389/fmicb.2017.00423",
+   "DOI:10.1093/ismejo/wrag204"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/karyoklepty.html#karyoklepty-control-and-inheritance-mechanism"
