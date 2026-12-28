@@ -930,6 +930,44 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/desiccation_tolerant.html#desiccation-other-organisms"
  },
  {
+  "discussion_id": "salinity-series-temperature",
+  "prompt": "Which temperatures belong to the two WH5701 growth curves in Figure 1b?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "euryhaline",
+  "source_id": "METPO:1000627",
+  "source_file": "euryhaline.yaml",
+  "attaches_to": [
+   "causal_graphs#euryhaline_wide_salinity_tolerance"
+  ],
+  "rationale": "The caption agrees with the strain-specific Results, but the key beside panel b gives the temperatures used for RS9907. Both WH5701 series show positive growth at the seven salinities. A correction or the underlying data could resolve the labels.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/euryhaline.html#salinity-series-temperature"
+ },
+ {
+  "discussion_id": "glycerol-and-colony-founders",
+  "prompt": "How well does the glycerol content of an individual cell predict whether it will form a colony at high salinity?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "euryhaline",
+  "source_id": "METPO:1000627",
+  "source_file": "euryhaline.yaml",
+  "attaches_to": [
+   "causal_graphs#glycerol_and_breadth_of_colony_formation"
+  ],
+  "rationale": "Table S2 gives averages from separate cultures. The colony counts in Figure 6A cannot connect those averages to a particular founding cell. Figure 7 measures recovery after brief exposure, which differs from growth in salt.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/euryhaline.html#glycerol-and-colony-founders"
+ },
+ {
   "discussion_id": "facultative-growth-acceptors",
   "prompt": "How does the availability of other electron acceptors affect the comparison of growth with and without oxygen?",
   "kind": "KNOWLEDGE_GAP",
@@ -22164,9 +22202,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1090,
- "total_knowledge_gaps": 738,
- "total_source_entries": 716,
+ "total_discussions": 1092,
+ "total_knowledge_gaps": 740,
+ "total_source_entries": 717,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
