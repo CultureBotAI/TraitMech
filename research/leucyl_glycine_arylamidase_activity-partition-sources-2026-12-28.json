@@ -1,0 +1,261 @@
+{
+  "target": "data/traits/physiology/leucyl_glycine_arylamidase_activity.yaml",
+  "target_identifier": "traitmech:000178",
+  "targets": [
+    {
+      "path": "data/traits/physiology/leucyl_glycine_arylamidase_activity.yaml",
+      "identifier": "traitmech:000178",
+      "sha256": "8e34852ceb8dc3ffff0b965aec19b5e4e2ab3c1acf31fb335320ff4772941548"
+    }
+  ],
+  "base_commit": "ea13637a4ba3e2a2639ec0fc0076fc801e8f7527",
+  "prior_sha256": "8e34852ceb8dc3ffff0b965aec19b5e4e2ab3c1acf31fb335320ff4772941548",
+  "prior_sources": [
+    "research/leucyl_glycine_arylamidase_activity-routes-sources-2026-12-27.json",
+    "research/leucyl_glycine_arylamidase_activity-yeast-sources-2026-12-27.json",
+    "research/naphthol_as_bi_phosphohydrolase_activity-panel-sources-2026-12-28.json"
+  ],
+  "prior_review": "reviews/structured/20261228T100916Z-yeast-peptidase-iaa-comparison/review.yaml",
+  "history_records": [],
+  "sources": [
+    {
+      "key": "q",
+      "identifier": "source:uniprot:Q08225-json",
+      "source_url": "https://rest.uniprot.org/uniprotkb/Q08225.json",
+      "sha256": "ec4fa096a8d38b37d45a64f3184ad32ae015b13fb31218b56333067cf397b3f9",
+      "provider_retrieved_at": "2026-12-13T13:26:11.450450Z",
+      "reused": true,
+      "locator": "S288c, taxon 559292. Catalytic activity comment for EC 3.4.14.4 and its substrate class."
+    },
+    {
+      "key": "original",
+      "identifier": "doi:10.1248/cpb.38.246",
+      "source_url": "https://www.jstage.jst.go.jp/article/cpb1958/38/1/38_1_246/_pdf",
+      "sha256": "209d38957276cfabef614a881efc2fe738a870ccb3924efe4ec115c63f1e71cb",
+      "provider_retrieved_at": "2026-12-13T13:03:18.648573Z",
+      "reused": true,
+      "locator": "Page 247, Table III and product analysis in the left column. Rendered page checked against the archived PDF."
+    },
+    {
+      "key": "chebi",
+      "identifier": "source:obo:chebi-254-obo",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/chebi/archive/rel254/ontology/chebi.obo",
+      "sha256": "dabc949efd44a9778307ff76cefa227cf0c8ec4e0dcb83c15dc9fb2bbac6703f",
+      "retrieved_at": "2026-12-12T17:31:42.823653Z",
+      "reused": true,
+      "locator": "Release 254. Neutral structures, formulas, connectivity groups, alternative identifiers, zwitterions and reactive parts."
+    },
+    {
+      "key": "rhea",
+      "identifier": "source:rhea:rhea142-rdf-gz",
+      "source_url": "https://ftp.expasy.org/databases/rhea/rdf/rhea.rdf.gz",
+      "sha256": "8ee48d7044cf3eef1001fa730dae2a491902ab25b259b519d6826796bb8acedf",
+      "release": "2026-09-02",
+      "reused": true,
+      "locator": "Rhea 142 RDF. Equations, compound names and accessions, ChEBI links including reactive parts, EC links and the participants of 84791 and 48940.",
+      "reference": "https://www.rhea-db.org/rhea/84791"
+    }
+  ],
+  "distinct_publications": 1,
+  "retrieved_for_this_review": 0,
+  "measurement": {
+    "source": "original",
+    "strain": "Saccharomyces cerevisiae IFO 1466",
+    "relative_activity": {
+      "Leu-Gly": 30.8,
+      "Arg-Arg": 100
+    }
+  },
+  "conditional_model": {
+    "assumption": "Illustrative closed system. Initially only the intact substrate and sufficient water. Only the four irreversible hydrolyses are allowed. All products remain in the system.",
+    "steps": {
+      "D1": {
+        "substrate": "CHEBI:90741",
+        "products": [
+          "CHEBI:74534",
+          "CHEBI:27878"
+        ],
+        "water_consumed": 1
+      },
+      "D2": {
+        "substrate": "CHEBI:74534",
+        "products": [
+          "CHEBI:15603",
+          "CHEBI:15428"
+        ],
+        "water_consumed": 1
+      },
+      "S1": {
+        "substrate": "CHEBI:90741",
+        "products": [
+          "CHEBI:15603",
+          "CHEBI:90347"
+        ],
+        "water_consumed": 1
+      },
+      "S2": {
+        "substrate": "CHEBI:90347",
+        "products": [
+          "CHEBI:15428",
+          "CHEBI:27878"
+        ],
+        "water_consumed": 1
+      }
+    },
+    "integer_check": {
+      "initial_substrate": 20,
+      "histories": 10626,
+      "distinct_snapshots": 1771,
+      "ambiguous_snapshots": 1540,
+      "method": "Enumerate nonnegative integer D1, S1 with sum at most 20, D2 at most D1 and S2 at most S1. Group by all remaining compounds and water consumed. Each group contains exactly the predicted step counts for integer k from 0 to z. Counts describe combinations of extents, without event order or probabilities."
+    },
+    "compounds": {
+      "CHEBI:90741": {
+        "name": "L-leucylglycine 2-naphthylamide",
+        "formula": "C18H23N3O2",
+        "smiles": "CC(C)C[C@H](N)C(=O)NCC(=O)Nc1ccc2ccccc2c1"
+      },
+      "CHEBI:74534": {
+        "name": "Leu-Gly",
+        "formula": "C8H16N2O3",
+        "smiles": "CC(C)C[C@H](N)C(=O)NCC(=O)O"
+      },
+      "CHEBI:27878": {
+        "name": "2-naphthylamine",
+        "formula": "C10H9N",
+        "smiles": "Nc1ccc2ccccc2c1"
+      },
+      "CHEBI:90347": {
+        "name": "glycine 2-naphthylamide",
+        "formula": "C12H12N2O",
+        "smiles": "NCC(=O)Nc1ccc2ccccc2c1"
+      },
+      "CHEBI:15428": {
+        "name": "glycine",
+        "formula": "C2H5NO2",
+        "smiles": "NCC(=O)O"
+      },
+      "CHEBI:15603": {
+        "name": "L-leucine",
+        "formula": "C6H13NO2",
+        "smiles": "CC(C)C[C@H](N)C(=O)O"
+      },
+      "CHEBI:15377": {
+        "name": "water",
+        "formula": "H2O",
+        "smiles": "[H]O[H]"
+      }
+    },
+    "structure_check": "For these displayed neutral SMILES strings, replace the selected C(=O)N linkage by C(=O)O on the left fragment and N at the start of the right fragment. Require exact matches to the two listed product strings and check the elemental balance with one water.",
+    "snapshot": {
+      "x": "free Leu-Gly",
+      "y": "glycine 2-naphthylamide",
+      "z": "free glycine",
+      "k": "D2 extent, from 0 through z",
+      "D1": "x + k",
+      "D2": "k",
+      "S1": "y + z - k",
+      "S2": "z - k",
+      "leucine": "y + z",
+      "amine": "x + z",
+      "substrate_consumed": "x + y + z",
+      "water_consumed": "x + y + 2z"
+    },
+    "illustrative_example": {
+      "initial_substrate": 4,
+      "intact": 1,
+      "x": 1,
+      "y": 1,
+      "z": 1,
+      "step_order": [
+        "D1",
+        "D2",
+        "S1",
+        "S2"
+      ],
+      "alternatives": [
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          1
+        ]
+      ]
+    }
+  },
+  "rhea_screen": {
+    "equations_with_equals": 18611,
+    "equation_pattern_ignore_case": "\\bleu[- ]?(?:l-)?gly\\b|leucyl[- ]?glyc|(?:naphthyl|naphthalen-.{0,4}yl)[- ]?(?:amide|amine)|amino[- ]?naphthal|naphthylamido",
+    "equation_matches": [],
+    "names": {
+      "pattern": "(?i)(?:2-|beta-)?naphthylamid|naphthylamine|amino[- ]?naphthal|\\bleu[- ]?(?:l-)?gly\\b|leucyl[- ]?glyc",
+      "fields": 17276,
+      "hits": []
+    },
+    "compound_accessions": 12959,
+    "all_chebi_links_distinct": 14261,
+    "comparison": "Collect ChEBI entries with the same first InChIKey block as each query and include their alternative IDs. This broad screen can include different stereoisomers. Check all corresponding identifiers in the Rhea RDF links, including the reactive parts of generic compounds.",
+    "candidate_chebi_ids": {
+      "90741": [
+        90741
+      ],
+      "27878": [
+        1223,
+        19723,
+        27878
+      ],
+      "90347": [
+        90347
+      ],
+      "74534": [
+        73840,
+        74534,
+        133658,
+        182915
+      ]
+    },
+    "matches": [],
+    "positive_controls": [
+      "CHEBI:15377",
+      "CHEBI:57305",
+      "CHEBI:57427"
+    ],
+    "ec_3_4_14_4_links": 0,
+    "comparison_reactions": {
+      "RHEA:84791": {
+        "participants": [
+          "CHEBI:15377",
+          "GENERIC:20437",
+          "CHEBI:57427",
+          "GENERIC:9780"
+        ],
+        "reactive_parts": [
+          "CHEBI:83556",
+          "CHEBI:78597"
+        ]
+      },
+      "RHEA:48940": {
+        "substrate": "CHEBI:77460",
+        "terminal_group": "C(=O)[O-]",
+        "ec": "3.4.13.19"
+      }
+    }
+  },
+  "graphs": [],
+  "graph_ids": [],
+  "graphs_added": 0,
+  "canonical_examples_added": 0,
+  "protein_examples_added": 0,
+  "mechanism_gap_open": true,
+  "limitations": [
+    "The four reactions and their extents are hypotheses. The measured relative activity gives no route fractions.",
+    "The screen covers the cited releases, identifiers and patterns. The two generic Rhea reactions do not specify the arylamide. No primary paper linked only by Rhea was used as assay evidence.",
+    "The S288c entry cannot identify a protein in the IFO 1466 preparation."
+  ]
+}
