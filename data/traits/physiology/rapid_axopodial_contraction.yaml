@@ -228,6 +228,14 @@ curation_history:
     it with gentle flow. Keep the original pond isolate distinct from the later culture.
     Leave the source of the inward force open.
   llm_assisted: true
+- timestamp: '2026-12-28T07:36:28Z'
+  curator: codex
+  action: DISTINGUISH_AXOPODIAL_STIMULI_AND_CALCIUM_REQUIREMENT
+  changes: Add electrical stimulation and the limit imposed by low extracellular calcium
+    in Raphidocystis contractilis. Keep the threshold specific to the stimulation
+    study. Separate the live response from preservation of axopodia and ejection of
+    kinetocyst contents.
+  llm_assisted: true
 canonical_examples:
 - taxon_id: NCBITaxon:2792838
   taxon_label: Raphidocystis contractilis
@@ -246,18 +254,19 @@ canonical_examples:
     gives neither a strain designation nor a speed for that response.
 causal_graphs:
 - graph_id: rapid_axopodial_contraction_fluid_stimulus
-  title: How moving liquid triggers withdrawal of the axopodia
-  description: A disturbance of the liquid around Raphidocystis contractilis can make
-    the cell draw in its radiating projections together. The authors saw no rapid
-    contraction during gentle flow.
+  title: What triggers rapid withdrawal of axopodia?
+  description: Raphidocystis contractilis can withdraw its projections in response
+    to moving liquid or an electrical stimulus. In the study that tested both mechanical
+    and electrical stimulation, the response required calcium outside the cell.
   scope_status: PHYSICAL_MECHANISM
-  scope_notes: The graph explains the physical trigger in the living cells studied
-    by Ikeda and colleagues. They disturbed the surrounding medium and recorded a
-    coordinated withdrawal. They also found a range of gentle flow that did not elicit
-    the response. They attribute the stimulus to fluid shear. They did not measure
-    stress at an individual projection. The graph leaves the sensor, the source of
-    inward force and the sequence of changes in the microtubules open. The response
-    during feeding may have a different trigger.
+  scope_notes: Ikeda et al. recorded coordinated withdrawal after a drop disturbed
+    the liquid. Gentle flow in their chamber failed to trigger it. They attribute
+    the stimulus to shear but give no stress measurement at an individual projection.
+    Khan et al. report a calcium requirement for induced contraction. Their abstract
+    leaves open whether the two stimuli share a threshold or a sensor. The studies
+    name the same species under different names and give no evidence of a common stock.
+    Neither study establishes that calcium alone initiates contraction, how the cell
+    generates force or what triggers release from kinetocysts.
   physical_driver: fluid_motion_against_raphidocystis
   nodes:
   - node_id: fluid_motion_against_raphidocystis
@@ -266,6 +275,26 @@ causal_graphs:
     description: Liquid moving past the cell exerts a mechanical load on its exposed
       surface. The authors identify fluid shear as a stimulus that can elicit the
       response.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0009612 describes a biological response. This node represents
+      the external disturbance that elicits it.
+  - node_id: axopodial_electrical_stimulus
+    label: External electrical stimulus
+    node_type: ENVIRONMENTAL_FACTOR
+    description: An electrical disturbance applied to the cell. The abstract gives
+      no waveform or field strength.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: GO:0051602 describes the response to a stimulus. The node describes
+      the stimulus itself.
+  - node_id: axopodial_subthreshold_external_calcium
+    label: Extracellular calcium below the response threshold
+    node_type: STATE
+    description: The concentration of calcium ions outside the cell falls below the
+      level needed for a stimulated response in the study by Khan et al.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: CHEBI:29108 identifies the ion. This state concerns its concentration
+      relative to the response threshold. Entry across a membrane (GO:0070588) remains
+      an open question.
   - node_id: rapid_axopodial_contraction_trait
     label: rapid axopodial contraction
     grounding: traitmech:000682
@@ -300,3 +329,36 @@ causal_graphs:
         the authors varied flow. Gentle flow of culture medium did not trigger contraction.
         The volumetric flow in that device cannot specify the local shear stress at
         the cell.
+  - subject: axopodial_electrical_stimulus
+    predicate: causes
+    predicate_id: biolink:causes
+    object: rapid_axopodial_contraction_trait
+    description: Electrical stimulation elicited rapid axopodial contraction in the
+      cells studied by Khan and colleagues.
+    evidence:
+    - reference: DOI:10.2108/zsj.20.1367
+      snippet: Axopodial contraction of the centrohelid heliozoon Raphidiophrys contractilis
+        was induced by mechanical or electrical stimulation.
+      notes: Khan et al. (2003), PMID 14624035, abstract, opening sentence. The authors
+        use the earlier name Raphidiophrys contractilis. They report two ways to evoke
+        contraction. The abstract gives no evidence that the electrical stimulus acts
+        through the same sensor as moving liquid.
+  - subject: axopodial_subthreshold_external_calcium
+    predicate: limits
+    predicate_id: RO:0002212
+    object: rapid_axopodial_contraction_trait
+    description: Too little calcium outside the cell prevents the stimulated response
+      under the conditions examined by Khan and colleagues.
+    evidence:
+    - reference: DOI:10.2108/zsj.20.1367
+      snippet: For inducing contraction, extracellular Ca(2+) was required.
+      notes: Khan et al. (2003), PMID 14624035, abstract, second sentence. This requirement
+        applies to the induced response. It leaves open whether calcium enters the
+        cell or acts at the surface.
+    - reference: DOI:10.2108/zsj.20.1367
+      snippet: The threshold level of extracellular Ca(2+) was between 10(-6)-10(-7)
+        M.
+      notes: Khan et al., abstract, third sentence. The authors place the threshold
+        between 0.1 and 1 micromolar. They give no separate estimates for mechanical
+        and electrical stimulation in the abstract. The interval does not specify
+        a threshold for withdrawal during feeding.
