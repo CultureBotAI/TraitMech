@@ -153,7 +153,17 @@ discussions:
     observation separate from claims of equal final length. The Methods also cite
     Video S1 for the full response, while the supplementary list describes S1 as a
     localization series and S2 as a full mechanical response. The original images,
-    movies and analysis units still need checking.'
+    movies and analysis units still need checking.
+
+
+    How many trials contributed to Figure 6B? Exactly 50 cells per trial would give
+    a change of two percentage points per cell in one trial. With three or four equally
+    weighted trials of that size, the means cannot round to 24.3% for Sfi1-1 or 46.3%
+    for Sfi1-2. If each trial could include 49 to 51 cells, both trial counts admit
+    the reported percentages and standard errors for each group. This arithmetic leaves
+    the actual counts and the unit used for testing open. The frequency comparison
+    concerns pipetting. The durations in panel C describe a different response after
+    a tap.'
   posed_by: codex
   posed_date: '2026-10-14'
   attaches_to:
@@ -173,6 +183,13 @@ discussions:
       final length divided by initial length. A nonsignificant test cannot establish
       equivalence. The spread convention and the observations used for each test remain
       unresolved.
+  - reference: DOI:10.1016/j.cub.2026.06.062
+    snippet: Data was collected over 3 independent trials
+    supports: PARTIAL
+    explanation: Yan et al. give three trials in the Figure 6B caption and four in
+      the Results. The latter also describes the cell count as approximate. Neither
+      the rounded summaries nor an assumption of equal sample sizes resolves this
+      discrepancy.
 curation_history:
 - timestamp: '2026-10-14T17:32:15Z'
   curator: codex
@@ -252,32 +269,44 @@ curation_history:
     frequency and the length of responders. Document the uncertainty in Figure 6C
     and the conflicting video reference.
   llm_assisted: true
+- timestamp: '2026-12-28T12:25:02Z'
+  curator: codex
+  action: DISTINGUISH_MECHANICAL_CONTRACTION_RESPONSES
+  changes: Separate the two mechanical branches and connect Sfi1-1 to the fraction
+    of cells responding to pipetting. Check the trial counts against the reported
+    percentages and standard errors. Preserve the electrical results and leave the
+    trial discrepancy open.
+  llm_assisted: true
 causal_graphs:
 - graph_id: bodycon_stentor_protein_contributions
   title: Mechanical and electrical responses of the Stentor cell body
-  description: Mechanical stimulation or an electrical pulse can elicit shortening
-    in Stentor coeruleus. Sfi1 and centrin3 contribute to the response.
+  description: Stentor coeruleus shortens its body after mechanical or electrical
+    stimulation. Sfi1 contributes both to how often cells respond to pipetting and
+    to how quickly they finish shortening after a tap. The electrical comparison also
+    implicates centrin3.
   scope_status: MECHANISTIC
-  scope_notes: A bounded Stentor coeruleus mechanism records RNAi-supported contributions
-    of Sfi1 scaffolding proteins and centrin3 to stimulus-evoked body shortening.
-    These are gene-product dependencies at the resolution of the reported experiments,
-    not a complete molecular force-generation pathway. The final-paper author manuscript
-    was read, but the original figure pixels and supplementary controls were inaccessible
-    through the checked routes; reported antibody and cross-RNAi controls are not
-    relabeled as independently viewed data. Sfi1-1 is kept distinct from the cross-depleting
-    Sfi1-2/Sfi1-3 conditions. Cortical centrin redistribution and contraction impairment
-    are parallel outcomes; no untested mediation edge connects them. Native calcium
-    binding, Sfi1–centrin force chemistry, protein sufficiency and recovery mechanics
-    remain unresolved here. Mechanical and electrical assays have different sampling
-    and response definitions. The unreviewed WM001 reference sequences are not authenticated
-    Carolina experimental-stock proteins. Separate Spirostomum structural/reconstitution
-    studies inform the research context without supplying Stentor-specific force or
-    universal microbial edges. The two paths distinguish experiments on the same phenotype.
-    Each stimulus can evoke shortening. The mechanical observations include a duration
-    measured from first movement to completion. Electrical recordings establish response
-    frequency and extent among responders. They do not resolve that duration. The
-    two paths could use shared machinery. A contribution shown for one path makes
-    no prediction about the other.
+  scope_notes: 'The three branches describe separate experiments. Each cell in the
+    pipetting assay was scored once. The authors report fewer responses after depletion
+    of Sfi1-1. The Results describe four trials with about 50 cells and the Figure
+    6B caption describes three trials. The group summaries leave the number of trials
+    unresolved. In the tap assay the authors timed movement from onset to completion.
+    Electrical recordings distinguish the fraction that shortened fully from the extent
+    of shortening among responders. These measurements cannot show whether the same
+    individual cell would respond to all three stimuli.
+
+
+    The Sfi1 example represents Sfi1-1. Depleting Sfi1-2 also affected Sfi1-3 and
+    vice versa, so those comparisons cannot establish separate roles for the two proteins.
+    The antibody and cross-depletion controls are described in the manuscript. The
+    Figure 6 images and supplemental controls were unavailable for this review. WM001
+    provides reference sequences for the species. The sequences in the experimental
+    stock remain unverified.
+
+
+    The paper reports changes in the distribution of cortical centrin and in contraction.
+    It leaves open whether the first change causes the second. The source of force,
+    the role of calcium binding and the recovery mechanism remain unresolved. Observations
+    in Spirostomum cannot establish those steps in Stentor.'
   nodes:
   - node_id: bodycon_sfi1
     label: Sfi1-family scaffolding proteins
@@ -362,28 +391,40 @@ causal_graphs:
       and the broader CALM/Myosin/TropC-like group do not provide an exact identity
       for this whole centrin3 protein role. Keep a reviewed specific label rather
       than an unrelated family or domain grounding.
-  - node_id: bodycon_mechanical_shortening
-    label: Mechanically evoked body shortening in Stentor
-    node_type: BIOLOGICAL_PROCESS
-    description: The extended cell shortens after a mechanical disturbance. The count
-      of cells responding to pipetting and the time taken to finish shortening after
-      a tap come from separate observations.
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: This event specifies a mechanical trigger and movement of the
-      whole cell body. A generic term for contraction would lose the distinction between
-      the two stimuli.
   - node_id: bodycon_trait
     label: cell-body contraction
     node_type: TRAIT
     grounding: traitmech:000728
     description: The broader microbial body-contraction phenotype realized by the
       represented Stentor response.
-  - node_id: bodycon_mechanical_input
-    label: Mechanical stimulation of an extended cell
+  - node_id: bodycon_pipetting
+    label: Mechanical disturbance during pipetting
     node_type: STATE
-    description: An extended Stentor cell experiences a mechanical disturbance during
-      pipetting or when the slide is tapped. These assays measured different aspects
-      of the response.
+    description: An extended Stentor cell, either free or attached, experiences a
+      disturbance during pipetting. Each cell contributes one observation.
+  - node_id: bodycon_pipetting_response
+    label: Body shortening in response to pipetting
+    node_type: BIOLOGICAL_PROCESS
+    description: The cell shortens in response to pipetting. Observers counted how
+      many cells responded among all the cells they tested.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The whole-cell response to this particular disturbance is more
+      specific than a general term for contraction. The experiment scored the occurrence
+      of shortening.
+  - node_id: bodycon_slide_tap
+    label: Mechanical disturbance from a tap on the slide
+    node_type: STATE
+    description: A tap on the slide disturbs an extended Stentor cell in the imaging
+      chamber.
+  - node_id: bodycon_tap_response
+    label: Body shortening after a tap
+    node_type: BIOLOGICAL_PROCESS
+    description: An extended cell draws its body in after a tap. The timed interval
+      begins with the first visible shortening and ends when shortening stops.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The event is shortening of the cell body after a mechanical tap.
+      Neither locomotion nor a general response to a mechanical stimulus specifies
+      that change in shape.
   - node_id: bodycon_electrical_input
     label: Exposure to an electrical pulse
     node_type: STATE
@@ -401,43 +442,74 @@ causal_graphs:
       an electrical stimulus. It establishes neither a particular membrane current
       nor the molecular source of force.
   edges:
-  - subject: bodycon_mechanical_input
+  - subject: bodycon_pipetting
     predicate: causes
     predicate_id: biolink:causes
-    object: bodycon_mechanical_shortening
-    description: A mechanical disturbance can elicit shortening of the extended body.
+    object: bodycon_pipetting_response
+    description: Pipetting can elicit shortening of an extended cell.
     evidence:
     - reference: DOI:10.1016/j.cub.2026.06.062
       snippet: which induced contraction in control cells
-      notes: Yan et al. report contraction in about 87% of controls. The Results give
-        four trials and the caption gives three. A separate experiment timed shortening
-        after a tap.
+      notes: Yan et al. observed both free and attached cells. About 87% of controls
+        contracted. The study gives no separate fraction for each attachment state.
   - subject: bodycon_sfi1
     predicate: contributes to
     predicate_id: RO:0002326
-    object: bodycon_mechanical_shortening
-    description: Sfi1 proteins contribute to the timely completion of mechanically
-      evoked shortening.
+    object: bodycon_pipetting_response
+    description: Sfi1-1 contributes to the likelihood that a cell will shorten in
+      response to pipetting.
     evidence:
     - reference: DOI:10.1016/j.cub.2026.06.062
-      snippet: time between contraction initiation and termination
-      notes: Yan et al. report a longer interval in both Sfi1-1 and Sfi1-2 comparisons.
-        Timing started at the first movement, so the observation does not establish
-        a longer wait for onset. The caption leaves the meaning of its spread values
-        unclear. The Sfi1-1 example avoids attributing the other result to a single
-        paralog.
-  - subject: bodycon_mechanical_shortening
+      snippet: responded to the stimulus significantly less often than the controls
+      notes: The authors report 24.3% responding in the Sfi1-1 comparison and 86.7%
+        in controls. This supports the direction of the effect. The trial count differs
+        between the text and caption. The graph does not assign the Sfi1-2 result
+        to one paralog.
+  - subject: bodycon_pipetting_response
     predicate: confers
     predicate_id: METPO:2007700
     object: bodycon_trait
-    description: Shortening after a mechanical stimulus is one observed form of cell-body
-      contraction.
+    description: A cell that shortens during pipetting exhibits cell-body contraction.
     evidence:
     - reference: DOI:10.1016/j.cub.2026.06.062
-      snippet: from an extended trumpet shape to a compact sphere
-      notes: Yan et al. describe the change in whole-cell shape. Some responses stopped
-        partway or paused before completion. The posterior region belongs to the cell
-        body. A separate contractile stalk falls outside this example.
+      snippet: proportion of cells that contract in response to the mechanical stimulus
+      notes: The outcome was contraction of the extended cell. The paper reports the
+        proportion responding. It does not give a duration or require the full-response
+        criterion used for the electrical comparison.
+  - subject: bodycon_slide_tap
+    predicate: causes
+    predicate_id: biolink:causes
+    object: bodycon_tap_response
+    description: A tap on the slide can trigger shortening of the cell.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2026.06.062
+      snippet: A mechanical force onto the side of the slide
+      notes: The authors applied a disturbance to the slide and recorded shortening
+        in individual cells. They describe the cells as mechanically tapped in the
+        Results.
+  - subject: bodycon_sfi1
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: bodycon_tap_response
+    description: Sfi1-1 contributes to timely completion of shortening after a tap.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2026.06.062
+      snippet: time between contraction initiation and termination
+      notes: The reported times were 55.5 ms in controls and 152.44 ms after depletion
+        of Sfi1-1. The interval excludes the wait for onset. The caption leaves the
+        convention for the spread values open.
+  - subject: bodycon_tap_response
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: bodycon_trait
+    description: Drawing the extended body into a compact shape after a tap exhibits
+      cell-body contraction.
+    evidence:
+    - reference: DOI:10.1016/j.cub.2026.06.062
+      snippet: some finish contracting into a sphere after a delay
+      notes: Some cells in the Sfi1-2 comparison paused in a teardrop shape. The observation
+        illustrates body shortening. It cannot identify the protein responsible for
+        the pause or establish a delay in Sfi1-1 cells before the first movement.
   - subject: bodycon_electrical_input
     predicate: causes
     predicate_id: biolink:causes
