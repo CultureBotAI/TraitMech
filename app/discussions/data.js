@@ -19764,9 +19764,9 @@ window.searchData = [
   "source_id": "traitmech:000631",
   "source_file": "myzocytosis.yaml",
   "attaches_to": [],
-  "rationale": "In Acineta tuberosa, haptocysts attach the tip of a tentacle to prey. Bardele and Grell describe prey cytoplasm flowing in and propose that a membrane lines the tube during feeding. A lining could separate the incoming material from the ciliate\u2019s own cytoplasm. The account leaves open what moves the material and whether a continuous lining exists before inflow begins.\n\nIn Oxytoxum lohmannii, the feeding tube itself emerges through a canal. The prey contents then pass through the tube. A current brings prey to the feeding site, but some prey escape after contact. The same site can also serve whole-cell uptake. The route is clearest when prey organelles can be seen changing shape as they pass through the tube. Neither the current outside the cell nor the shape of the opening establishes the force inside the tube.\n\nThe time over which a prey cell shrinks and the duration of an entire feeding event measure different things. A plastid inside a grazer can also remain after the grazer has engulfed a whole cell and discarded other material. To distinguish the routes, the observation must establish what crosses the feeding connection. The driver needs evidence in that same feeding event or a directly comparable one. In Cooney et al., the isolate used for molecular data differs from the one imaged. The role of trichocysts in capture remains uncertain. The earlier Colpodella review found that fixed sections and membrane staining could not establish a specific role for actin. The earlier experiments it cited were outside that review. The Karlodinium study did not measure the proposed toxin. Similarity to other forms of feeding or invasion alone cannot establish a shared apparatus. A diatom\u2019s contents can contract during pallium feeding, when the grazer wraps its prey in a veil. Contraction alone therefore cannot identify tube feeding. The two feeding structures also share similar arrangements of microtubules. In some tube feeders a plate may have to move aside to admit a large food vacuole. That proposal concerns the width of the opening. It leaves the force moving material through the tube unexplained.",
+  "rationale": "In Oxytoxum lohmannii, a current carries prey to the feeding site. Some prey escape after contact. In other encounters, plastids change shape as they pass through the feeding tube. The surrounding canal accommodates the tube itself. What drives the plastids through it remains open.\n\nCooney et al. describe conventional phagocytosis of Rhodomonas salina when citing Gottschling et al. The cited study describes the alga passing through the tube and reports no visible remains outside. That account leaves open whether the cell crossed intact. The nearly intact cells that Cooney et al. saw inside food vacuoles belonged to other algae. The prey name and the point of contact alone cannot settle the feeding mode.\n\nA feeding tube can be visible even when the grazer has gone without food. Cooney et al. propose that the apparatus may need activation. The delay before feeding resumes, the time over which a prey cell shrinks and the duration of an entire encounter measure different events. The authors used different isolates for imaging and molecular data. The role of trichocysts in capture remains uncertain.\n\nIn Acineta tuberosa, haptocysts attach the tentacle to prey. Bardele and Grell propose that a membrane lines the tube during inflow. They leave open whether that lining is complete before the first material enters and what moves it inward.\n\nA grazer can keep plastids after whole-cell uptake. A diatom\u2019s contents can contract inside a feeding veil. Neither observation identifies the route of entry. Microtubules also occur in both veils and tubes. A plate that shifts to admit a food vacuole could make room for it without driving it inward.\n\nThe earlier Colpodella review found that fixed sections and membrane staining could not establish a specific role for actin. It did not cover the earlier experiments cited in that paper. The Karlodinium study did not measure the proposed toxin. Similarities to other forms of feeding or invasion leave the machinery unresolved.",
   "num_experiments": 0,
-  "num_evidence": 14,
+  "num_evidence": 18,
   "evidence_refs": [
    "DOI:10.1111/jeu.13050",
    "DOI:10.1111/jeu.13050",
@@ -19781,7 +19781,11 @@ window.searchData = [
    "DOI:10.1007/BF00331480",
    "DOI:10.1111/jeu.13050",
    "DOI:10.1111/jeu.13050",
-   "DOI:10.1038/s41598-024-56848-y"
+   "DOI:10.1038/s41598-024-56848-y",
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1038/s41598-024-56848-y",
+   "DOI:10.1111/jeu.13050",
+   "DOI:10.1111/jeu.13050"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/physiology/myzocytosis.html#myzocytosis-native-feeding-mechanism"
