@@ -1140,6 +1140,44 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/halotolerant.html#halotolerant-salt-requirement"
  },
  {
+  "discussion_id": "moderately-halophilic-lower-bound",
+  "prompt": "How close is the lowest reported positive concentration to the true minimum for A10?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "moderately halophilic",
+  "source_id": "METPO:1000623",
+  "source_file": "moderately_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#moderate_halophily_and_the_lower_salt_limit"
+  ],
+  "rationale": "The authors report growth from 5 to 17.5% NaCl by weight per volume. The abstract leaves the concentrations tested below 5% unspecified. The change in the minimum for K-15 illustrates why the temperature matters. The older strain names also need confirmation before assigning current species identifiers.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/moderately_halophilic.html#moderately-halophilic-lower-bound"
+ },
+ {
+  "discussion_id": "moderately-halophilic-ectoine-and-growth",
+  "prompt": "What lower salt limit applies to Halomonas elongata DSM 2581 in the studies of ectoine metabolism?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "moderately halophilic",
+  "source_id": "METPO:1000623",
+  "source_file": "moderately_halophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#moderate_halophile_compatible_solutes"
+  ],
+  "rationale": "The species comparison gives a lower bound of 0.05 M on complex media without identifying the strain. Evidence for ectoine accumulation in DSM 2581 explains how it copes with high salt. It leaves the cause and value of any minimum in that strain unresolved.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/moderately_halophilic.html#moderately-halophilic-ectoine-and-growth"
+ },
+ {
   "discussion_id": "oxygen-growth-and-survival",
   "prompt": "Which observations separate survival after oxygen exposure from growth in its presence?",
   "kind": "KNOWLEDGE_GAP",
@@ -22346,9 +22384,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1100,
- "total_knowledge_gaps": 746,
- "total_source_entries": 721,
+ "total_discussions": 1102,
+ "total_knowledge_gaps": 748,
+ "total_source_entries": 722,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

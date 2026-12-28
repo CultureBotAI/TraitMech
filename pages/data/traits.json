@@ -27130,13 +27130,13 @@
   {
     "identifier": "METPO:1000623",
     "label": "moderately halophilic",
-    "definition": "A halophily preference where growth and proliferation requires high levels of sodium chloride, usually above or about 0.2 M.",
-    "definition_source": "PMID:9758852",
+    "definition": "A halophilic phenotype in which an organism requires high levels of sodium chloride, usually above or about 0.2 M.",
+    "definition_source": "PMID:542132",
     "trait_category": "ENVIRONMENT",
     "term_kind": "CLASS",
     "mapping_status": "REVIEWED",
     "parent_traits": [
-      "METPO:1000629"
+      "METPO:1000620"
     ],
     "synonyms": [
       {
@@ -27148,248 +27148,417 @@
     "created_by": "Anthea Guo",
     "evidence": [
       {
-        "reference": "PMID:9758852",
-        "snippet": "moderately halophilic bacterium Halomonas elongata",
-        "notes": "Organism example: Halomonas elongata is described as moderately halophilic."
+        "reference": "PMID:542132",
+        "snippet": "The minimum salt requirement is 0.5 M NaCl for both strains",
+        "notes": "Chan and Leung report this minimum at 30 \u00b0C for strains K-15 and K-17. The reported minimum for K-15 fell to 0.2 M at 25 \u00b0C. The approximate 0.2 M value in the definition follows METPO:1000623. The study illustrates that value in one strain."
+      },
+      {
+        "reference": "DOI:10.1099/ijs.0.001461-0",
+        "snippet": "An aerobic, moderately halophilic, Gram-negative, motile, non-sporulating rod-shaped bacterium, designated strain A10(T)",
+        "notes": "S\u00e1nchez-Porro et al. identify A10 as the type strain of Kushneria aurantia. They report a growth interval and an optimum for NaCl. The abstract leaves the spacing of the tested concentrations open."
+      },
+      {
+        "reference": "DOI:10.1007/s00203-021-02317-3",
+        "snippet": "it did not grow without NaCl",
+        "notes": "Qiu et al. give a negative result at zero as well as a range of positive observations. The species name Halomonas maris in the paper appears under Vreelandella maris in the archived taxonomy. The related halophilic record carries the example."
+      },
+      {
+        "reference": "DOI:10.3390/bioengineering10060643",
+        "snippet": "Halomonas elongata 1H9T (DSM 2581)",
+        "notes": "Leandro et al. identify one culture by both designations. The abstract calls the strain moderately halophilic and the introduction calls it halotolerant. Neither label specifies its minimum salt requirement."
+      },
+      {
+        "reference": "PMID:10721487",
+        "snippet": "H. elongata grows over a salt range of 0.05-5.2 M",
+        "notes": "This species comparison does not identify the strain as DSM 2581. The lower endpoint illustrates the risk of using a species label to infer a minimum for a particular strain."
+      },
+      {
+        "reference": "DOI:10.1111/j.1462-2920.2010.02336.x",
+        "snippet": "Halomonas elongata DSM 2581(T) thrives at high salinity",
+        "notes": "Schwibbert et al. link growth at high salt to synthesis and accumulation of ectoine. The abstract also describes its degradation. Neither observation determines how much NaCl the strain needs to grow."
       }
     ],
     "canonical_examples": [
       {
-        "taxon_id": "NCBITaxon:2746",
-        "taxon_label": "Halomonas elongata",
-        "note": "Well-established moderately halophilic gammaproteobacterium (ectoine model; type strain DSM 2581).",
-        "reference": "PMID:20849449"
+        "taxon_id": "NCBITaxon:504092",
+        "taxon_label": "Kushneria aurantia",
+        "reference": "DOI:10.1099/ijs.0.001461-0",
+        "note": "S\u00e1nchez-Porro et al. describe Kushneria aurantia A10 (CCM 7415, CECT 7220) as moderately halophilic. The type strain grew at 5\u201317.5% NaCl by weight per volume with an optimum of 10%. The lower bound is the lowest reported growth concentration. The abstract does not establish the precise threshold below it."
       }
     ],
     "causal_graphs": [
       {
-        "graph_id": "moderate_halophile_compatible_solutes",
-        "title": "Moderate halophile compatible-solute mechanism",
-        "description": "Evidence-backed causal sketch linking moderate halophily to NaCl stress and compatible-solute osmoadaptation.",
+        "graph_id": "moderate_halophily_and_the_lower_salt_limit",
+        "title": "Salt requirements at different temperatures",
+        "description": "Two bacterial strains had the same minimum at 30 \u00b0C. One had a lower minimum at 25 \u00b0C. The isolates A10 and QX-1 illustrate the distinction between a growth interval and its optimum.",
         "scope_status": "NONMECHANISTIC",
-        "scope_notes": "This record is a broad environmental or morphological classification spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement descriptor; contextual protein nodes do not receive token UniProt examples.",
+        "scope_notes": "The classification concerns the amount of salt needed for growth. The evidence includes a measured change in the minimum, a growth interval and an observation at zero NaCl. The studies do not establish why temperature changes the minimum.",
         "nodes": [
           {
             "node_id": "moderately_halophilic_trait",
             "label": "moderately halophilic",
             "node_type": "TRAIT",
-            "grounding": "METPO:1000623",
-            "description": "Growth requires elevated but not saturated salt concentrations."
+            "description": "A halophilic phenotype in which an organism requires high levels of sodium chloride, usually above or about 0.2 M.",
+            "grounding": "METPO:1000623"
           },
           {
-            "node_id": "elevated_nacl",
-            "label": "elevated NaCl",
-            "node_type": "ENVIRONMENTAL_FACTOR",
-            "description": "Moderate saline growth condition."
+            "node_id": "salinity_for_moderate_halophiles",
+            "label": "salinity",
+            "node_type": "QUALITY",
+            "description": "Salinity as reported in comparisons of bacterial growth.",
+            "grounding": "PATO:0085001"
           },
           {
-            "node_id": "osmotic_stress",
-            "label": "osmotic stress",
+            "node_id": "proliferation_of_moderate_halophiles",
+            "label": "cell population proliferation",
             "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Water activity and turgor challenge under saline conditions.",
-            "grounding": "GO:0006970"
+            "description": "Multiplication of cells in a medium with a stated salinity.",
+            "grounding": "GO:0008283"
+          },
+          {
+            "node_id": "optimum_of_a_moderately_halophilic_marine_isolate",
+            "label": "NaCl optimum",
+            "node_type": "TRAIT",
+            "description": "The concentration of sodium chloride at which a population grows best under the reported conditions.",
+            "grounding": "METPO:1000333"
+          },
+          {
+            "node_id": "salt_interval_of_moderate_halophiles",
+            "label": "NaCl range",
+            "node_type": "TRAIT",
+            "description": "The interval of NaCl concentrations that supported growth in the reported comparison.",
+            "grounding": "METPO:1000334"
+          },
+          {
+            "node_id": "temperature_in_minimum_salt_comparison",
+            "label": "temperature",
+            "node_type": "QUALITY",
+            "grounding": "PATO:0000146",
+            "description": "Temperature at which the investigators determined the minimum NaCl concentration for growth."
+          },
+          {
+            "node_id": "sodium_chloride_for_moderate_halophiles",
+            "label": "sodium chloride",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:26710",
+            "description": "Sodium chloride in the growth medium. Other salts can also contribute to salinity."
+          }
+        ],
+        "edges": [
+          {
+            "subject": "sodium_chloride_for_moderate_halophiles",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "salinity_for_moderate_halophiles",
+            "description": "The reported minimum refers to sodium chloride even where the medium also contained potassium chloride.",
+            "evidence": [
+              {
+                "reference": "PMID:542132",
+                "snippet": "0.21 M KCl, 1 M NaCl",
+                "notes": "This describes the medium for K-15. The NaCl concentration in its formulation differs from the measured minimum."
+              }
+            ]
+          },
+          {
+            "subject": "temperature_in_minimum_salt_comparison",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "salt_interval_of_moderate_halophiles",
+            "description": "The minimum for K-15 fell from 0.5 M at 30 \u00b0C to 0.2 M at 25 \u00b0C.",
+            "evidence": [
+              {
+                "reference": "PMID:542132",
+                "snippet": "this requirement can be lowered to 0.2 M in M. luteus K-15",
+                "notes": "The authors report the lower value for K-15 alone. They do not assign the same change to K-17."
+              }
+            ]
+          },
+          {
+            "subject": "salinity_for_moderate_halophiles",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "salt_interval_of_moderate_halophiles",
+            "description": "Strain A10 grew over a range of salt concentrations.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijs.0.001461-0",
+                "snippet": "Strain A10(T) was able to grow at NaCl concentrations in the range 5-17.5 % (w/v)",
+                "notes": "The units denote mass per volume. The statement describes a growth interval."
+              }
+            ]
+          },
+          {
+            "subject": "salt_interval_of_moderate_halophiles",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "optimum_of_a_moderately_halophilic_marine_isolate",
+            "description": "The optimum for A10 lay within its reported NaCl range.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijs.0.001461-0",
+                "snippet": "with optimum growth at 10 % (w/v) NaCl",
+                "notes": "The lowest reported concentration was half the optimum. Both values describe the same strain."
+              }
+            ]
+          },
+          {
+            "subject": "optimum_of_a_moderately_halophilic_marine_isolate",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "proliferation_of_moderate_halophiles",
+            "description": "A value for optimal growth need not specify how little salt still permits growth.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1099/ijs.0.63633-0",
+                "snippet": "The organism grows optimally at 30-37 degrees C, pH 9 and 3 % (w/v) NaCl.",
+                "notes": "This finding for Nesterenkonia aethiopica supplies an optimum. The abstract gives no lower bound for NaCl."
+              }
+            ]
+          },
+          {
+            "subject": "salt_interval_of_moderate_halophiles",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "proliferation_of_moderate_halophiles",
+            "description": "QX-1 grew across a range of NaCl concentrations and failed to grow in the absence of NaCl.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s00203-021-02317-3",
+                "snippet": "3-25% NaCl (w/v; optimum 7%), and it did not grow without NaCl",
+                "notes": "The result at zero adds information beyond the reported positive interval."
+              }
+            ]
+          },
+          {
+            "subject": "proliferation_of_moderate_halophiles",
+            "predicate": "defines",
+            "predicate_id": "METPO:2007500",
+            "object": "moderately_halophilic_trait",
+            "description": "The classification describes a population that needs appreciable NaCl to grow under the conditions of observation.",
+            "evidence": [
+              {
+                "reference": "PMID:542132",
+                "snippet": "two moderately halophilic bacteria",
+                "notes": "The authors report minima in molar units. The definition gives an approximate value for this category."
+              }
+            ]
+          },
+          {
+            "subject": "salt_interval_of_moderate_halophiles",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "moderately_halophilic_trait",
+            "description": "The published designation of QX-1 as a moderate halophile accompanies a measurement of its growth range.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1007/s00203-021-02317-3",
+                "snippet": "Halomonas maris sp. nov., a moderately halophilic bacterium",
+                "notes": "The title supplies the designation. The reported growth measurements appear in the abstract."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "graph_id": "moderate_halophile_compatible_solutes",
+        "title": "What ectoine accumulation tells us about salt dependence",
+        "description": "Halomonas elongata DSM 2581 accumulates ectoine at high salinity. The amount of ectoine in another species, Halomonas campisalis, varies with several factors. A solute measurement alone cannot establish a salt requirement.",
+        "scope_status": "NONMECHANISTIC",
+        "scope_notes": "This comparison tests the use of an osmotic response as an indicator of a growth preference. It separates the two species and leaves the molecular basis of a lower salt limit open. It makes no assignment of transport activity to a protein.",
+        "nodes": [
+          {
+            "node_id": "moderately_halophilic_trait",
+            "label": "moderately halophilic",
+            "node_type": "TRAIT",
+            "description": "A halophilic phenotype in which an organism requires high levels of sodium chloride, usually above or about 0.2 M.",
+            "grounding": "METPO:1000623"
+          },
+          {
+            "node_id": "salinity_for_moderate_halophiles",
+            "label": "salinity",
+            "node_type": "QUALITY",
+            "description": "Salinity as reported in comparisons of bacterial growth.",
+            "grounding": "PATO:0085001"
+          },
+          {
+            "node_id": "proliferation_of_moderate_halophiles",
+            "label": "cell population proliferation",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "description": "Multiplication of cells in a medium with a stated salinity.",
+            "grounding": "GO:0008283"
+          },
+          {
+            "node_id": "osmotic_response_of_moderate_halophiles",
+            "label": "response to osmotic stress",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0006970",
+            "description": "Cellular adjustment to external osmotic conditions."
+          },
+          {
+            "node_id": "ectoine_synthesis_in_moderate_halophiles",
+            "label": "ectoine biosynthetic process",
+            "node_type": "BIOLOGICAL_PROCESS",
+            "grounding": "GO:0019491",
+            "description": "The formation of ectoine by Halomonas elongata."
           },
           {
             "node_id": "ectoine",
             "label": "ectoine",
             "node_type": "CHEMICAL",
-            "grounding": "CHEBI:27500",
-            "description": "Compatible solute used by many halophilic bacteria."
+            "grounding": "CHEBI:27592",
+            "description": "A compatible solute accumulated by Halomonas elongata and Halomonas campisalis."
+          },
+          {
+            "node_id": "hydroxyectoine",
+            "label": "5-hydroxyectoine",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:49432",
+            "description": "Hydroxyectoine detected alongside ectoine in Halomonas campisalis."
           },
           {
             "node_id": "glycine_betaine",
             "label": "glycine betaine",
             "node_type": "CHEMICAL",
             "grounding": "CHEBI:17750",
-            "description": "Compatible solute transported or accumulated for osmoprotection."
+            "description": "Glycine betaine detected in Halomonas campisalis."
           },
           {
-            "node_id": "compatible_solute_accumulation",
-            "label": "compatible solute accumulation",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Intracellular buildup of organic osmolytes for osmoadaptation."
-          },
-          {
-            "node_id": "hydroxyectoine",
-            "label": "hydroxyectoine",
-            "node_type": "CHEMICAL",
-            "description": "Hydroxylated derivative of ectoine acting as a compatible solute.",
-            "grounding": "CHEBI:49432"
-          },
-          {
-            "node_id": "ectd",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "EctD (ectoine hydroxylase)",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Ectoine hydroxylase converting ectoine to hydroxyectoine."
-          },
-          {
-            "node_id": "bcct_transporters",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "BCCT transporters",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "Betaine/carnitine/choline transporter family importing compatible solutes."
-          },
-          {
-            "node_id": "teaabc_transporter",
-            "grounding_status": "REVIEWED_LABEL_ONLY",
-            "grounding_notes": "Reviewed protein family, complex, or aggregate; no single semantic family identifier exactly captures this node's represented scope.",
-            "label": "TeaABC TRAP transporter",
-            "node_type": "GENE_OR_PROTEIN",
-            "description": "TRAP transporter importing ectoine and hydroxyectoine."
-          },
-          {
-            "node_id": "salt_out_strategy",
-            "label": "salt-out (compatible-solute) strategy",
-            "node_type": "BIOLOGICAL_PROCESS",
-            "description": "Osmoadaptation strategy relying on accumulation of small organic solutes."
+            "node_id": "growth_rate_and_solutes_in_halomonas",
+            "label": "growth rate",
+            "node_type": "QUALITY",
+            "grounding": "PATO:0001492",
+            "description": "The specific growth rate in the comparison of solutes in Halomonas campisalis."
           }
         ],
         "edges": [
           {
-            "subject": "elevated_nacl",
-            "predicate": "causes",
-            "object": "osmotic_stress",
-            "description": "Moderate NaCl elevation imposes osmotic stress that must be balanced for growth.",
+            "subject": "ectoine_synthesis_in_moderate_halophiles",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "ectoine",
+            "description": "Halomonas elongata DSM 2581 synthesizes ectoine.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.pone.0168818",
-                "snippet": "cope with high salinities",
-                "notes": "Halomonas elongata osmoregulation study supports high salinity as the stressor."
+                "reference": "DOI:10.1111/j.1462-2920.2010.02336.x",
+                "snippet": "synthesizing and accumulating the compatible solute ectoine",
+                "notes": "The reaction product is ectoine. Hydroxyectoine is a separate compound."
               }
-            ],
-            "predicate_id": "biolink:causes"
+            ]
+          },
+          {
+            "subject": "salinity_for_moderate_halophiles",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "ectoine",
+            "description": "Ectoine levels in Halomonas elongata vary with the concentration of salt outside the cells.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1462-2920.2010.02336.x",
+                "snippet": "Ectoine levels are highly regulated according to external salt levels",
+                "notes": "The statement does not specify the shape of the response or a threshold."
+              }
+            ]
+          },
+          {
+            "subject": "growth_rate_and_solutes_in_halomonas",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "ectoine",
+            "description": "In Halomonas campisalis the solute profile varied with specific growth rate as well as salinity.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1574-6968.2007.00851.x",
+                "snippet": "depended on salinity and specific growth rate",
+                "notes": "The authors also report less ectoine with nitrate than with oxygen as terminal electron acceptor."
+              }
+            ]
           },
           {
             "subject": "ectoine",
-            "predicate": "mitigates",
-            "object": "osmotic_stress",
-            "description": "Ectoine accumulation helps cells maintain osmotic balance at moderate salinity.",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "osmotic_response_of_moderate_halophiles",
+            "description": "Halomonas campisalis accumulated ectoine in the cytoplasm.",
             "evidence": [
               {
-                "reference": "DOI:10.1371/journal.pone.0168818",
-                "snippet": "synthesizes ectoine as its major compatible solute",
-                "notes": "Supports ectoine as a compatible-solute mechanism in halophilic bacteria."
+                "reference": "DOI:10.1111/j.1574-6968.2007.00851.x",
+                "snippet": "ectoine (up to 500 mM within the cytoplasm)",
+                "notes": "This value describes the intracellular solute. It gives no external NaCl requirement."
               }
-            ],
-            "predicate_id": "METPO:2007407"
+            ]
+          },
+          {
+            "subject": "hydroxyectoine",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "osmotic_response_of_moderate_halophiles",
+            "description": "The authors also detected hydroxyectoine in Halomonas campisalis.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1111/j.1574-6968.2007.00851.x",
+                "snippet": "hydroxyectoine and glycine betaine were also detected",
+                "notes": "Detection alone does not identify the route of synthesis or uptake."
+              }
+            ]
           },
           {
             "subject": "glycine_betaine",
-            "predicate": "mitigates",
-            "object": "osmotic_stress",
-            "description": "Glycine betaine uptake can contribute to bacterial osmoprotection.",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "osmotic_response_of_moderate_halophiles",
+            "description": "Glycine betaine was another solute in the same species.",
             "evidence": [
               {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "glycine betaine uptake",
-                "notes": "Review supports glycine betaine transport as an osmoadaptation route."
-              }
-            ],
-            "predicate_id": "METPO:2007407"
-          },
-          {
-            "subject": "ectoine",
-            "predicate": "confers",
-            "object": "moderately_halophilic_trait",
-            "description": "Compatible-solute accumulation supports growth at elevated NaCl.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1371/journal.pone.0168818",
-                "snippet": "allows microorganisms to cope with high salinities",
-                "notes": "Supports compatible solutes as contributors to moderate halophily."
-              }
-            ],
-            "predicate_id": "METPO:2007700"
-          },
-          {
-            "subject": "elevated_nacl",
-            "predicate": "selects for",
-            "object": "moderately_halophilic_trait",
-            "description": "Moderate halophiles grow best under elevated salinity.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1093/femsre/fuy009",
-                "snippet": "Moderately halophilic bacteria",
-                "notes": "Review identifies moderate halophiles as models for bacterial osmotic adaptation."
-              }
-            ],
-            "predicate_id": "METPO:2007401"
-          },
-          {
-            "subject": "osmotic_stress",
-            "predicate": "induces",
-            "object": "compatible_solute_accumulation",
-            "description": "Osmotic stress under elevated NaCl induces accumulation of organic compatible solutes.",
-            "evidence": [
-              {
-                "reference": "DOI:10.1128/mmbr.62.2.504-544.1998",
-                "notes": "Ventosa et al. 1998: organic compatible solutes (glycine betaine, ectoine, hydroxyectoine, amino acids) predominate in moderate halophiles."
+                "reference": "DOI:10.1111/j.1574-6968.2007.00851.x",
+                "snippet": "but hydroxyectoine and glycine betaine were also detected",
+                "notes": "The concentration given for ectoine cannot be assigned to glycine betaine."
               }
             ]
           },
           {
-            "subject": "ectd",
-            "predicate": "converts",
-            "object": "hydroxyectoine",
-            "description": "Ectoine hydroxylase EctD converts ectoine to hydroxyectoine, a generic ectoine-pathway step across halophiles.",
+            "subject": "ectoine_synthesis_in_moderate_halophiles",
+            "predicate": "part of",
+            "predicate_id": "biolink:part_of",
+            "object": "osmotic_response_of_moderate_halophiles",
+            "description": "Synthesis of organic solutes is one response to osmotic stress in Halomonas elongata.",
             "evidence": [
               {
-                "reference": "DOI:10.1186/s12934-021-01567-6",
-                "notes": "Liu et al. 2021: EctD is the ectoine hydroxylase converting ectoine to hydroxyectoine."
+                "reference": "DOI:10.1093/femsre/fuy009",
+                "snippet": "Halomonas elongata as a representative of the Bacteria that synthesize organic osmotic solutes",
+                "notes": "The review compares different strategies across microorganisms."
               }
             ]
           },
           {
-            "subject": "bcct_transporters",
-            "predicate": "imports",
-            "object": "glycine_betaine",
-            "description": "BCCT-family carriers (BetT, BetP, OpuD) import compatible solutes such as glycine betaine.",
+            "subject": "osmotic_response_of_moderate_halophiles",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
+            "object": "proliferation_of_moderate_halophiles",
+            "description": "Accumulation of ectoine accompanies growth of DSM 2581 at high salinity.",
             "evidence": [
               {
-                "reference": "DOI:10.58088/07hg-r941",
-                "notes": "Lichty 2024: BCCT carriers (e.g., BetT, BetP, OpuD) import osmoprotectants."
+                "reference": "DOI:10.1111/j.1462-2920.2010.02336.x",
+                "snippet": "thrives at high salinity by synthesizing and accumulating the compatible solute ectoine",
+                "notes": "This supports growth at high salt. It leaves the lower bound open."
               }
-            ],
-            "predicate_id": "METPO:2007805"
+            ]
           },
           {
-            "subject": "teaabc_transporter",
-            "predicate": "imports",
-            "object": "hydroxyectoine",
-            "description": "TeaABC TRAP transporter imports ectoine and hydroxyectoine for osmoadaptation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.58088/07hg-r941",
-                "notes": "Lichty 2024: TRAP systems (e.g., TeaABC) import ectoine and 5-hydroxyectoine."
-              }
-            ],
-            "predicate_id": "METPO:2007805"
-          },
-          {
-            "subject": "teaabc_transporter",
-            "predicate": "imports",
-            "object": "ectoine",
-            "description": "TeaABC TRAP transporter imports ectoine for osmoadaptation.",
-            "evidence": [
-              {
-                "reference": "DOI:10.58088/07hg-r941",
-                "notes": "Lichty 2024: TRAP systems (e.g., TeaABC) import ectoine and 5-hydroxyectoine."
-              }
-            ],
-            "predicate_id": "METPO:2007805"
-          },
-          {
-            "subject": "salt_out_strategy",
-            "predicate": "predominates in",
+            "subject": "proliferation_of_moderate_halophiles",
+            "predicate": "associated with",
+            "predicate_id": "biolink:associated_with",
             "object": "moderately_halophilic_trait",
-            "description": "The salt-out / compatible-solute strategy predominates among moderate halophiles.",
+            "description": "Leandro et al. call DSM 2581 moderately halophilic without reporting its minimum NaCl requirement.",
             "evidence": [
               {
-                "reference": "DOI:10.3389/frmbi.2023.1329925",
-                "notes": "Ionescu et al. 2024: 'salt-out' is more common among moderate halophiles and relies on accumulation of small organic compounds."
+                "reference": "DOI:10.3390/bioengineering10060643",
+                "snippet": "Halomonas elongata 1H9T, a moderate halophilic strain",
+                "notes": "The methods identify 1H9T as DSM 2581. The authors studied carbon products under nutrient limitation."
+              },
+              {
+                "reference": "DOI:10.3390/bioengineering10060643",
+                "snippet": "Halomonas elongata 1H9T, a halotolerant bacterium",
+                "notes": "The authors also describe the same strain as halotolerant. The two descriptions alone cannot establish a growth minimum."
               }
             ]
           }
@@ -27494,6 +27663,39 @@
         "action": "REVIEW_GRAPH_PROTEIN_TAXON",
         "changes": "Backfilled provenance (review issue 517) for the codex protein-taxon review tranche of 2026-08-24/25, which shipped without a per-record event. In this record the tranche: set graph scope moderate_halophile_compatible_solutes=NONMECHANISTIC with scope_notes; marked 3 GENE_OR_PROTEIN node(s) REVIEWED_LABEL_ONLY with grounding_notes (ectd, bcct_transporters, teaabc_transporter).",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-28T02:51:33Z",
+        "curator": "codex",
+        "action": "CORRECT_ECTOINE_AND_COMPARE_SALT_MINIMA",
+        "changes": "Use the definition and direct parent in the pinned METPO release. Replace the unqualified species example with the measured range for Kushneria aurantia A10. Compare minima at two temperatures. Correct ectoine from CHEBI:27500 to CHEBI:27592 and keep solute measurements separate from the minimum NaCl required for growth.",
+        "llm_assisted": true
+      }
+    ],
+    "discussions": [
+      {
+        "discussion_id": "moderately-halophilic-lower-bound",
+        "prompt": "How close is the lowest reported positive concentration to the true minimum for A10?",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The authors report growth from 5 to 17.5% NaCl by weight per volume. The abstract leaves the concentrations tested below 5% unspecified. The change in the minimum for K-15 illustrates why the temperature matters. The older strain names also need confirmation before assigning current species identifiers.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-28",
+        "attaches_to": [
+          "causal_graphs#moderate_halophily_and_the_lower_salt_limit"
+        ]
+      },
+      {
+        "discussion_id": "moderately-halophilic-ectoine-and-growth",
+        "prompt": "What lower salt limit applies to Halomonas elongata DSM 2581 in the studies of ectoine metabolism?",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "rationale": "The species comparison gives a lower bound of 0.05 M on complex media without identifying the strain. Evidence for ectoine accumulation in DSM 2581 explains how it copes with high salt. It leaves the cause and value of any minimum in that strain unresolved.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-28",
+        "attaches_to": [
+          "causal_graphs#moderate_halophile_compatible_solutes"
+        ]
       }
     ]
   },
