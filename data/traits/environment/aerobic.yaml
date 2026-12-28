@@ -2,7 +2,7 @@ identifier: METPO:1000602
 label: aerobic
 definition: An oxygen preference in which growth occurs in the presence of molecular
   oxygen (O₂), typically using O₂ as the terminal electron acceptor.
-definition_source: PMID:21413255
+definition_source: DOI:10.1007/BF00871629
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -18,201 +18,297 @@ synonyms:
 xrefs:
 - PATO:0001455
 evidence:
+- reference: DOI:10.1007/BF00871629
+  snippet: grow aerobically by respiration
+  notes: The review describes growth by respiration in oxygen and alternative routes
+    in its absence. The record includes facultative organisms that can grow aerobically.
 - reference: PMID:21413255
   snippet: aerobes require molecular oxygen as a terminal electron acceptor
-  notes: Supports aerobic growth as oxygen-dependent respiration.
-- reference: PMID:21183663
-  snippet: Bacillus subtilis is an aerobic spore-forming Gram-positive bacterium
-  notes: 'Organism example: Bacillus subtilis is described as aerobic.'
+  notes: The chapter reserves the term aerobes for organisms that cannot grow without
+    oxygen. Its respiratory description also applies to the aerobic phase of growth
+    in facultative organisms.
+- reference: DOI:10.1128/JB.01254-09
+  snippet: Micrococcus luteus, the type species of the genus Micrococcus (family Micrococcaceae,
+    order Actinomycetales) (117), is an obligate aerobe.
+  notes: This species illustrates the narrower case in which oxygen is required. The
+    genome study describes that phenotype in its introduction.
+- reference: DOI:10.1016/j.ymben.2016.11.003
+  snippet: 0.70 ± 0.01 and 0.50 ± 0.02 h−1
+  notes: The rates refer to E. coli growing with oxygen on glucose and xylose, respectively.
+    The rates without oxygen were 0.33 and 0.13 per hour. The difference in rates
+    depends on the substrate.
+- reference: DOI:10.1111/j.1365-2958.2006.05411.x
+  snippet: different step increases in PMF in response to air
+  notes: The authors measured oxygen consumption and changes in membrane potential
+    separately. Similar respiration rates accompanied different electrical responses
+    in strains with different respiratory components.
 canonical_examples:
-- taxon_id: NCBITaxon:287
-  taxon_label: Pseudomonas aeruginosa
-  note: obligate aerobe (respiratory metabolism)
-  reference: PMID:31597590
 - taxon_id: NCBITaxon:1270
   taxon_label: Micrococcus luteus
-  note: strict aerobe
-  reference: PMID:19948807
+  reference: DOI:10.1128/JB.01254-09
+  note: The introduction to the genome study describes the species as an obligate
+    aerobe. Its species-level statement supports aerobic growth independently of any
+    inferred roles for individual genes.
+- taxon_id: NCBITaxon:562
+  taxon_label: Escherichia coli
+  reference: DOI:10.1016/j.ymben.2016.11.003
+  note: Table 1 reports growth with oxygen on glucose and xylose. The same study also
+    documents growth without oxygen. The Methods give the strain name BW21135. The
+    ATP synthase example comes from a separate K-12 reference.
 causal_graphs:
 - graph_id: aerobic_trait_mechanism
-  title: Aerobic growth oxygen-use mechanism
-  description: Evidence-backed causal sketch linking the aerobic trait to oxygen-dependent
-    respiration.
+  title: Growth in oxygen and dependence on oxygen
+  description: Micrococcus luteus requires oxygen. Escherichia coli can grow with
+    oxygen and also without it. The aerobic phenotype covers the growth both organisms
+    achieve in the presence of oxygen.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: This graph compares growth patterns. Determining whether an organism
+    uses oxygen as its terminal electron acceptor requires evidence about respiration
+    in addition to observations of growth.
   nodes:
   - node_id: aerobic_trait
     label: aerobic
     node_type: TRAIT
+    description: An oxygen preference in which growth occurs in the presence of molecular
+      oxygen (O₂), typically using O₂ as the terminal electron acceptor.
     grounding: METPO:1000602
-    description: Growth occurs in the presence of molecular oxygen.
-  - node_id: aerobic_respiration
+  - node_id: obligately_aerobic_phenotype
+    label: obligately aerobic
+    node_type: TRAIT
+    description: Growth requires oxygen.
+    grounding: METPO:1000606
+  - node_id: facultatively_aerobic_phenotype
+    label: facultatively aerobic
+    node_type: TRAIT
+    description: The organism can grow aerobically as well as without oxygen.
+    grounding: METPO:1000608
+  - node_id: respiration_with_oxygen
     label: aerobic respiration
     node_type: BIOLOGICAL_PROCESS
+    description: Respiration in which molecular oxygen serves as the terminal electron
+      acceptor.
     grounding: GO:0009060
-    description: Energy release process requiring oxygen as terminal electron acceptor.
+  - node_id: aerobic_population_growth
+    label: cell population proliferation
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0008283
+    description: Increase in the population in the presence of molecular oxygen. Survival
+      during oxygen exposure alone is insufficient.
+  edges:
+  - subject: obligately_aerobic_phenotype
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: aerobic_population_growth
+    description: An obligate aerobe grows in oxygen and requires it.
+    evidence:
+    - reference: DOI:10.1128/JB.01254-09
+      snippet: is an obligate aerobe
+      notes: The statement describes Micrococcus luteus at species level.
+  - subject: facultatively_aerobic_phenotype
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: aerobic_population_growth
+    description: An organism capable of facultative aerobic growth can grow both with
+      and without oxygen.
+    evidence:
+    - reference: DOI:10.1007/BF00871629
+      snippet: in the absence of O2 by anaerobic respiration
+      notes: The review also describes fermentation as an alternative route in E.
+        coli.
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: 0.33 ± 0.02 and 0.13 ± 0.02 h−1
+      notes: Positive growth rates without oxygen on glucose and xylose establish
+        that this example can grow in either condition.
+  - subject: respiration_with_oxygen
+    predicate: associated with
+    predicate_id: biolink:associated_with
+    object: aerobic_population_growth
+    description: Respiration with oxygen can support aerobic growth.
+    evidence:
+    - reference: DOI:10.1007/BF00871629
+      snippet: E. coli is able to grow aerobically by respiration
+      notes: Use of oxygen in respiration is distinct from tolerance of its presence.
+  - subject: aerobic_population_growth
+    predicate: defines
+    predicate_id: METPO:2007500
+    object: aerobic_trait
+    description: Growth in the presence of oxygen establishes the growth pattern described
+      here.
+    evidence:
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: The aerobic growth rates for both substrates
+      notes: The study reports growth on each sugar. The phenotype does not require
+        a particular rate.
+- graph_id: aerobic_ecoli_respiratory_coupling
+  title: How oxygen respiration supplies energy for growth in Escherichia coli
+  description: Cytochrome bo₃ transfers electrons from ubiquinol to oxygen. Proton
+    movement creates an electrochemical gradient that powers ATP synthase. This route
+    can supply ATP for growth, as illustrated by aerobic growth on succinate.
+  scope_status: MECHANISTIC
+  scope_notes: Separate experiments measured oxygen consumption in cells, ATP production
+    in membranes and growth on different substrates. The sugar study estimated how
+    much ATP came from respiration. It did not identify the oxidase responsible for
+    each growth rate. Other terminal oxidases and other sources of ATP can contribute.
+  nodes:
   - node_id: molecular_oxygen
-    label: molecular oxygen
+    label: dioxygen
     node_type: CHEMICAL
     grounding: CHEBI:15379
-    description: Dioxygen used by aerobes as terminal electron acceptor.
-  - node_id: terminal_electron_acceptor
-    label: terminal electron acceptor
+    description: Molecular oxygen accepts electrons at the end of the respiratory
+      chain.
+  - node_id: bo3_ubiquinol_oxidase_activity
+    label: cytochrome bo3 ubiquinol oxidase activity
     node_type: MOLECULAR_FUNCTION
-    description: Functional role played by oxygen in aerobic respiration.
-    grounding: METPO:1007504
-  - node_id: substrate_dehydrogenases
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: substrate dehydrogenases
-    node_type: GENE_OR_PROTEIN
-    description: Dehydrogenases (e.g. NADH dehydrogenases) that feed electrons into
-      the respiratory chain.
-  - node_id: quinone_pool
-    label: quinone pool
-    node_type: CHEMICAL
-    description: Membrane quinone pool (ubiquinone/menaquinone) carrying electrons
-      in the respiratory chain.
-  - node_id: terminal_oxidases
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: terminal oxidases
-    node_type: GENE_OR_PROTEIN
-    description: Respiratory quinol/cytochrome oxidases that reduce O2 to water as
-      the final ETC step.
+    grounding: GO:0009486
+    description: Cytochrome bo₃ oxidizes ubiquinol and reduces molecular oxygen to
+      water. This is one terminal oxidase activity in E. coli.
   - node_id: proton_motive_force
     label: proton motive force
     node_type: STATE
-    description: Transmembrane electrochemical gradient generated by respiration that
-      drives ATP synthesis.
     grounding: METPO:1007500
-  - node_id: atp_synthesis
-    label: ATP synthesis
-    node_type: BIOLOGICAL_PROCESS
-    description: Energy conservation by ATP synthase powered by the proton motive
-      force.
-    grounding: GO:0006754
-  - node_id: reactive_oxygen_species
-    label: reactive oxygen species
-    node_type: CHEMICAL
-    description: Superoxide, hydrogen peroxide and related species formed endogenously
-      during aerobic respiration.
-    grounding: CHEBI:26523
-  - node_id: ros_scavenging_enzymes
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: ROS-scavenging enzymes
+    description: A difference in electrical potential and proton concentration across
+      the membrane can drive proton flow. The electrical response to air measures
+      one component of this force.
+  - node_id: atp_synthase
+    label: proton-transporting ATP synthase complex
     node_type: GENE_OR_PROTEIN
-    description: Superoxide dismutases, catalases and peroxidases that detoxify reactive
-      oxygen species.
+    grounding: GO:0045259
+    description: The membrane sector conducts protons. The catalytic sector contains
+      three alpha–beta pairs. The beta subunit is one component of the complex.
+    protein_examples:
+    - uniprot_id: UniProtKB:P0ABB4
+      protein_label: ATP synthase subunit beta
+      gene_symbol: atpD
+      taxon_id: NCBITaxon:83333
+      taxon_label: Escherichia coli (strain K12)
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-12'
+      entry_version: 157
+      sequence_version: 2
+      proteome_id: UP000000625
+      role: AtpD represents the beta subunit of the E. coli K-12 ATP synthase. The
+        active site lies at an interface between alpha and beta subunits.
+      evidence:
+      - reference: DOI:10.7554/eLife.21598
+        snippet: an active site at the interface of subunits α and β
+        notes: The reviewed entry identifies the K-12 beta chain at b3732 (JW3710).
+          The structural study used a modified enzyme with a tagged beta subunit.
+          The reference does not identify the experimental construct.
+  - node_id: proton_motive_force_driven_atp_synthesis
+    label: proton motive force-driven ATP synthesis
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0015986
+    description: Proton flow through ATP synthase drives the phosphorylation of ADP.
+  - node_id: atp
+    label: ATP(4-)
+    node_type: CHEMICAL
+    grounding: CHEBI:30616
+    description: ATP can supply energy for cellular work, including growth. The identifier
+      specifies a reference ionic form.
+  - node_id: aerobic_population_growth
+    label: cell population proliferation
+    node_type: BIOLOGICAL_PROCESS
+    grounding: GO:0008283
+    description: Increase in the population in the presence of molecular oxygen. Survival
+      during oxygen exposure alone is insufficient.
+  - node_id: aerobic_trait
+    label: aerobic
+    node_type: TRAIT
+    description: An oxygen preference in which growth occurs in the presence of molecular
+      oxygen (O₂), typically using O₂ as the terminal electron acceptor.
+    grounding: METPO:1000602
   edges:
-  - subject: aerobic_trait
-    predicate: depends on
+  - subject: bo3_ubiquinol_oxidase_activity
+    predicate: has input
+    predicate_id: RO:0002233
     object: molecular_oxygen
-    description: Aerobic growth depends on molecular oxygen availability.
+    description: The oxidase takes electrons from ubiquinol and transfers them to
+      oxygen, forming water.
     evidence:
-    - reference: DOI:10.1016/j.celrep.2023.112444
-      snippet: obligate aerobe ... exposed to hypoxia, stops growing
-      notes: Mycobacterium tuberculosis example supports oxygen dependence for aerobic
-        growth.
-    predicate_id: RO:0002502
-  - subject: aerobic_trait
-    predicate: has mechanistic process
-    object: aerobic_respiration
-    description: The aerobic trait is mechanistically tied to oxygen-dependent respiration.
-    evidence:
-    - reference: DOI:10.1016/j.bbabio.2011.06.016
-      snippet: respiratory quinol:O2 oxidoreductase
-      notes: Review supports oxygen-reducing terminal oxidases as core aerobic respiratory
-        enzymes.
-  - subject: aerobic_respiration
-    predicate: depends on
-    object: molecular_oxygen
-    description: Aerobic respiration requires oxygen.
-    evidence:
-    - reference: DOI:10.1016/j.celrep.2023.112444
-      snippet: transfer electrons from the ETC to O2
-      notes: Supports molecular oxygen as the terminal acceptor for bacterial respiratory
-        electron transport.
-    predicate_id: RO:0002502
-  - subject: molecular_oxygen
-    predicate: acts as
-    object: terminal_electron_acceptor
-    description: In aerobic energy metabolism, molecular oxygen acts as the terminal
-      electron acceptor.
-    evidence:
-    - reference: DOI:10.1016/j.celrep.2023.112444
-      snippet: terminal oxidases transfer electrons from the ETC to O2
-      notes: Supports oxygen's electron-acceptor role in terminal oxidase activity.
-  - subject: substrate_dehydrogenases
-    predicate: transfers electrons to
-    object: quinone_pool
-    description: Substrate dehydrogenases pass electrons to the membrane quinone pool
-      in the respiratory chain.
-    evidence:
-    - reference: DOI:10.1128/ecosalplus.esp-0012-2015
-      notes: Electrons are transferred from substrate-specific dehydrogenases to a
-        quinone pool (menaquinone, ubiquinone, dimethylmenaquinone).
-    predicate_id: METPO:2007403
-  - subject: quinone_pool
-    predicate: transfers electrons to
-    object: terminal_oxidases
-    description: Reduced quinol is oxidized by terminal oxidases that reduce O2 to
-      water.
-    evidence:
-    - reference: DOI:10.1128/ecosalplus.esp-0012-2015
-      notes: Quinol-to-O2 oxidation is catalyzed by quinol oxidases (cytochrome bo3,
-        cytochrome bd) reducing O2 to H2O.
-    predicate_id: METPO:2007403
-  - subject: terminal_oxidases
-    predicate: reduces
-    object: molecular_oxygen
-    description: Terminal oxidases catalyze the four-electron reduction of O2 to water.
-    evidence:
-    - reference: DOI:10.3390/antiox13030383
-      notes: Terminal oxidases catalyze the four-electron reduction of O2 to water
-        and generate the proton motive force for ATP.
-    predicate_id: METPO:2007802
-  - subject: terminal_oxidases
-    predicate: generates
+    - reference: DOI:10.3390/ijms25021277
+      snippet: four-electron reduction of O2 to 2H2O
+      notes: The abstract describes oxygen consumption by E. coli with different terminal
+        oxidases. GO:0009486 identifies the reaction of bo₃. The ATP assay alone does
+        not measure oxygen reduction.
+  - subject: bo3_ubiquinol_oxidase_activity
+    predicate: has output
+    predicate_id: RO:0002234
     object: proton_motive_force
-    description: Respiratory terminal oxidases generate the proton motive force.
+    description: Oxidation of ubiquinol by bo₃ accompanies proton translocation across
+      the membrane.
     evidence:
-    - reference: DOI:10.3390/antiox13030383
-      notes: Terminal oxidases catalyze reduction of O2 to water and generate the
-        proton motive force for ATP.
-    predicate_id: biolink:produces
+    - reference: DOI:10.1021/acssynbio.4c00487
+      snippet: reoxidation of Q8H2 and simultaneous proton translocation through bo3
+        oxidase
+      notes: This reconstitution used a membrane quinone pool. The study linked oxidation
+        to ATP production in liposomes.
+    - reference: DOI:10.1038/s41598-019-38564-0
+      snippet: inward proton pumping of the quinol bo3 oxidase, generating a pmf
+      notes: Inward describes the orientation of the inverted membrane preparation.
+        A different quinone supplied electrons in this experiment.
   - subject: proton_motive_force
     predicate: powers
-    object: atp_synthesis
-    description: The transmembrane electrochemical gradient powers ATP synthesis.
+    predicate_id: METPO:2007900
+    object: atp_synthase
+    description: The electrochemical gradient drives the ATP synthase complex in the
+      ATP-forming direction.
     evidence:
-    - reference: DOI:10.1038/s41579-021-00583-y
-      notes: The transmembrane electrochemical gradient powers the membrane proteins
-        that synthesize ATP.
-  - subject: aerobic_respiration
-    predicate: generates
-    object: reactive_oxygen_species
-    description: Aerobic respiration produces ROS endogenously via respiratory flavoproteins.
+    - reference: DOI:10.1021/acssynbio.4c00487
+      snippet: pmf is used by F1FO-ATP synthase to produce ATP
+      notes: The two enzymes share a membrane in this preparation.
+    - reference: DOI:10.1038/s41598-019-38564-0
+      snippet: <10% ATP synthesis was observed
+      notes: Disrupting proton coupling sharply reduced the signal in inverted membranes.
+        This is a comparison of synthesis rates in the assay.
+  - subject: atp_synthase
+    predicate: enables
+    predicate_id: RO:0002327
+    object: proton_motive_force_driven_atp_synthesis
+    description: The ATP synthase complex uses proton flow to phosphorylate ADP.
     evidence:
-    - reference: DOI:10.30970/sbi.1702.716
-      notes: ROS are formed endogenously during aerobic respiration due to activity
-        of respiratory flavoproteins.
-    predicate_id: biolink:produces
-  - subject: ros_scavenging_enzymes
-    predicate: detoxifies
-    object: reactive_oxygen_species
-    description: SODs, catalases and peroxidases eliminate reactive oxygen species,
-      enabling aerobic growth.
+    - reference: DOI:10.1038/s41598-019-38564-0
+      snippet: ATP synthesis was catalyzed by the F1F0 ATP synthase
+      notes: The authors followed ATP with a calibrated luminescence assay.
+    - reference: DOI:10.7554/eLife.21598
+      snippet: The F1 motor is the chemical generator in which ATP is synthesized
+      notes: The catalytic sites belong to the assembled enzyme. The beta subunit
+        alone cannot account for membrane coupling.
+  - subject: proton_motive_force_driven_atp_synthesis
+    predicate: has output
+    predicate_id: RO:0002234
+    object: atp
+    description: The reconstructed respiratory system produces ATP.
     evidence:
-    - reference: DOI:10.30970/sbi.1702.716
-      notes: 'Elimination of radicals via ROS-scavenging enzymes: superoxide dismutases
-        (SODs), catalases and peroxidases.'
+    - reference: DOI:10.1021/acssynbio.4c00487
+      snippet: ATP synthesis was detected immediately after succinate addition
+      notes: The authors followed ATP production in liposomes containing respiratory
+        enzymes and ATP synthase.
+  - subject: proton_motive_force_driven_atp_synthesis
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: aerobic_population_growth
+    description: Respiratory ATP synthesis contributes to aerobic growth on succinate
+      and can supply part of the ATP used during growth on sugars.
+    evidence:
+    - reference: DOI:10.1073/pnas.0611470104
+      snippet: inhibited aerobic growth of E. coli on succinate
+      notes: The authors report growth inhibition when they disrupted the gradient
+        or inhibited ATP synthase. Figure 3 concerns light-driven ATP synthesis. It
+        does not plot succinate growth.
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: 68% for glucose and 70% for xylose
+      notes: The flux analysis assumed a P/O ratio of 2.0. With a ratio of 1.5 the
+        corresponding estimates were 61% and 63%. These shares depend on the model.
+  - subject: aerobic_population_growth
+    predicate: defines
+    predicate_id: METPO:2007500
+    object: aerobic_trait
+    description: The observed aerobic growth of E. coli illustrates the phenotype.
+    evidence:
+    - reference: DOI:10.1016/j.ymben.2016.11.003
+      snippet: aerobic and anaerobic growth with glucose and xylose
+      notes: The growth comparison establishes the phenotype. It cannot establish
+        the identity of the oxidase used in each culture.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.849227+00:00'
   curator: seed_from_metpo
@@ -338,3 +434,36 @@ curation_history:
     Evidence is predicate-scoped in the versioned ontology snapshots; OAK cross-checked
     direct data, and OLS4 spot-checked release deltas and disputed hits.'
   llm_assisted: true
+- timestamp: '2026-12-28T00:38:05Z'
+  curator: codex
+  action: LINK_RESPIRATORY_COUPLING_TO_AEROBIC_GROWTH
+  changes: Compare an obligate aerobe with an organism that grows in both oxygen conditions.
+    Connect oxygen reduction, proton movement and ATP synthesis to aerobic growth.
+    Separate the measured rates from model estimates and open questions about respiratory
+    branches.
+  llm_assisted: true
+discussions:
+- discussion_id: aerobic-growth-and-oxygen-requirement
+  prompt: Which observations distinguish aerobic growth from an absolute oxygen requirement?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The chapter uses a narrower definition of aerobe than this record. Growth
+    under both oxygen conditions shows why absence of growth without oxygen needs
+    a separate test. Measurements of reactive oxygen species or their removal address
+    oxygen stress and cannot settle this classification on their own.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#aerobic_trait_mechanism
+- discussion_id: aerobic-growth-and-coupling
+  prompt: How much ATP does each respiratory branch supply during aerobic growth?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The fraction attributed to respiration depends on the assumed yield of
+    ATP per oxygen reduced. Strains with similar oxygen consumption can show different
+    changes in membrane potential. The sugar growth measurements do not resolve the
+    contribution of each oxidase or the ATP used for maintenance.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#aerobic_ecoli_respiratory_coupling

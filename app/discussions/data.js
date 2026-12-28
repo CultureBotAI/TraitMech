@@ -816,6 +816,44 @@ window.searchData = [
   "page_url": "../../pages/traits/ecology/periplasmic_bacterial_predation.html#periplasmic-predation-stage-evidence-limits"
  },
  {
+  "discussion_id": "aerobic-growth-and-oxygen-requirement",
+  "prompt": "Which observations distinguish aerobic growth from an absolute oxygen requirement?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "aerobic",
+  "source_id": "METPO:1000602",
+  "source_file": "aerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#aerobic_trait_mechanism"
+  ],
+  "rationale": "The chapter uses a narrower definition of aerobe than this record. Growth under both oxygen conditions shows why absence of growth without oxygen needs a separate test. Measurements of reactive oxygen species or their removal address oxygen stress and cannot settle this classification on their own.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/aerobic.html#aerobic-growth-and-oxygen-requirement"
+ },
+ {
+  "discussion_id": "aerobic-growth-and-coupling",
+  "prompt": "How much ATP does each respiratory branch supply during aerobic growth?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "aerobic",
+  "source_id": "METPO:1000602",
+  "source_file": "aerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#aerobic_ecoli_respiratory_coupling"
+  ],
+  "rationale": "The fraction attributed to respiration depends on the assumed yield of ATP per oxygen reduced. Strains with similar oxygen consumption can show different changes in membrane potential. The sugar growth measurements do not resolve the contribution of each oxidase or the ATP used for maintenance.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/aerobic.html#aerobic-growth-and-coupling"
+ },
+ {
   "discussion_id": "anaerobic-growth-and-oxygen-sensitivity",
   "prompt": "What additional observations establish sensitivity to oxygen?",
   "kind": "KNOWLEDGE_GAP",
@@ -22012,9 +22050,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1082,
- "total_knowledge_gaps": 730,
- "total_source_entries": 712,
+ "total_discussions": 1084,
+ "total_knowledge_gaps": 732,
+ "total_source_entries": 713,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
