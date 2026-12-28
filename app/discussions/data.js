@@ -12862,15 +12862,17 @@ window.searchData = [
   "source_id": "traitmech:000671",
   "source_file": "fungal_auxiliary_cell_formation.yaml",
   "attaches_to": [],
-  "rationale": "Kuga and colleagues examined auxiliary cells of Gigaspora margarita MAFF520054 after the swellings had formed. Their electron microscopy account describes few vacuoles compared with germ tubes. Their fluorescence account describes many stained vacuoles in a field with several auxiliary cells. The two descriptions give no common count per cell. Even a count per cell would leave the volume of each vacuole unknown. The sections cannot show whether vacuoles enlarge as a swelling begins or whether they change size at all.\n\nIn a different isolate, K-1 (MAFF520052), Sugiura and colleagues observed auxiliary cells both with and without added myristate. They reported longer runner hyphae with myristate. Hyphal length cannot tell us how often or where a swelling begins. Counts of cells, clusters, spores and measurements of hyphal biomass describe different features. In Scutellospora reticulata, isolated cells supported hyphal regrowth without root colonization in the assays reported. Those observations do not trace nutrient transfer or establish a universal propagule function, lifespan, wall structure or dependence on a host. A physical explanation needs a direct link between a local change and formation of the swelling. A molecular explanation needs causal evidence for an identified fungal protein. Host transformation and sequence profiles alone leave that link unresolved.",
+  "rationale": "Kuga and colleagues examined auxiliary cells of Gigaspora margarita MAFF520054 after the swellings had formed. Their electron microscopy account describes few vacuoles compared with germ tubes. Their fluorescence account describes many stained vacuoles in a field with several auxiliary cells. The two descriptions give no common count per cell. Even a count per cell would leave the volume of each vacuole unknown. The sections cannot show whether vacuoles enlarge as a swelling begins or whether they change size at all.\n\nIn a different isolate, K-1 (MAFF520052), Sugiura and colleagues observed auxiliary cells both with and without added myristate. They reported longer runner hyphae with myristate. Hyphal length cannot tell us how often or where a swelling begins. Counts of cells, clusters, spores and measurements of hyphal biomass describe different features.\n\nDeclerck and colleagues followed Dentiscutata reticulata under the name Scutellospora reticulata. Late in the study, the number of auxiliary cells fell while the fungus continued to produce spores. Did new cells stop forming? The count could also fall if existing cells disappeared faster than new ones formed. The abstract gives no histories of individual cells. The authors propose that the fungus reallocates resources during spore production. They did not report a direct measurement of transfer from an auxiliary cell to a spore in the abstract.\n\nIsolated auxiliary cells supported hyphal regrowth without root colonization in the reported assays. Their lifespan, wall structure and dependence on the host remain open. A physical explanation needs a direct link between a local change and formation of the swelling. A molecular explanation needs causal evidence for an identified fungal protein. Host transformation and sequence profiles alone leave that link unresolved.",
   "num_experiments": 0,
-  "num_evidence": 5,
+  "num_evidence": 7,
   "evidence_refs": [
    "DOI:10.1073/pnas.2006948117",
    "DOI:10.1111/j.1469-8137.2007.02345.x",
    "DOI:10.1111/j.1469-8137.2007.02345.x",
    "DOI:10.1111/j.1469-8137.2007.02345.x",
-   "DOI:10.1111/j.1469-8137.2007.02345.x"
+   "DOI:10.1111/j.1469-8137.2007.02345.x",
+   "DOI:10.1017/S0953756203008761",
+   "DOI:10.1017/S0953756203008761"
   ],
   "posed_by": "codex",
   "page_url": "../../pages/traits/morphology/fungal_auxiliary_cell_formation.html#fungal-auxiliary-cell-function"
