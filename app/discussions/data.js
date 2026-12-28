@@ -15059,6 +15059,27 @@ window.searchData = [
   "page_url": "../../pages/traits/physiology/acid_phosphatase_activity.html#acid-phosphatase-apha-glucose6p-conflict"
  },
  {
+  "discussion_id": "apha-amp-hydrolysis-rate-comparison",
+  "prompt": "How do the reported rates of AMP hydrolysis relate to the kinetic estimates?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "acid phosphatase activity",
+  "source_id": "traitmech:000142",
+  "source_file": "acid_phosphatase_activity.yaml",
+  "attaches_to": [
+   "causal_graphs#apha_acid_phosphatase_mechanism"
+  ],
+  "rationale": "Table 2 identifies the same products for 3\u2032-AMP and 5\u2032-AMP. It gives activities of 23.4 and 3.9 \u00b5mol per minute per nmol of enzyme at 5 mM substrate. The table does not specify the enzyme counting unit as clearly as the kinetic methods do. The values cannot be substituted for the turnover numbers in Table 1.\n\nFor 3\u2032-AMP, Table 1 gives 33 per second and 0.9 \u00b5M. Their quotient is about 3.7 \u00d7 10\u2077 M\u207b\u00b9 s\u207b\u00b9. The extracted table gives 4.1 \u00d7 10\u2077. The original page and underlying estimates are needed to reconcile the numbers. The graph records the two reactions without assigning a fold difference in efficiency.",
+  "num_experiments": 0,
+  "num_evidence": 1,
+  "evidence_refs": [
+   "DOI:10.1016/j.bbapap.2005.08.028"
+  ],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/physiology/acid_phosphatase_activity.html#apha-amp-hydrolysis-rate-comparison"
+ },
+ {
   "discussion_id": "stress-resistance-memory-scope-and-hierarchy",
   "prompt": "Preserve persistence after stress removal and the resistance endpoint.",
   "kind": "CURATION_TODO",
@@ -22530,8 +22551,8 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1110,
- "total_knowledge_gaps": 756,
+ "total_discussions": 1111,
+ "total_knowledge_gaps": 757,
  "total_source_entries": 726,
  "kinds": [
   "CONTROVERSY",

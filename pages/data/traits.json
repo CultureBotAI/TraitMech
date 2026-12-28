@@ -246857,6 +246857,12 @@
         "taxon_label": "Mycobacterium tuberculosis",
         "note": "Mycobacterium tuberculosis secretes SapM, a culture-filtrate enzyme purified through its acid phosphatase activity.",
         "reference": "DOI:10.1128/JB.182.23.6850-6853.2000"
+      },
+      {
+        "taxon_id": "NCBITaxon:83333",
+        "taxon_label": "Escherichia coli K-12",
+        "reference": "DOI:10.1111/j.1574-6968.1997.tb10192.x",
+        "note": "Thaller et al. identified the chromosomal aphA gene in K-12 substrain MG1655 and characterized the class B acid phosphatase it encodes. Passariello et al. (2006) measured hydrolysis of both AMP isomers by the purified enzyme produced in E. coli DH5\u03b1. The measurements describe the enzyme from MG1655. They leave its contribution to growth of intact cells open."
       }
     ],
     "discussions": [
@@ -246935,6 +246941,26 @@
             "explanation": "Reviewed entry 148 function summary conflicts with the primary assay on this substrate; retained as a database assertion, not decisive experimental evidence."
           }
         ]
+      },
+      {
+        "discussion_id": "apha-amp-hydrolysis-rate-comparison",
+        "prompt": "How do the reported rates of AMP hydrolysis relate to the kinetic estimates?",
+        "kind": "KNOWLEDGE_GAP",
+        "status": "OPEN",
+        "attaches_to": [
+          "causal_graphs#apha_acid_phosphatase_mechanism"
+        ],
+        "rationale": "Table 2 identifies the same products for 3\u2032-AMP and 5\u2032-AMP. It gives activities of 23.4 and 3.9 \u00b5mol per minute per nmol of enzyme at 5 mM substrate. The table does not specify the enzyme counting unit as clearly as the kinetic methods do. The values cannot be substituted for the turnover numbers in Table 1.\n\nFor 3\u2032-AMP, Table 1 gives 33 per second and 0.9 \u00b5M. Their quotient is about 3.7 \u00d7 10\u2077 M\u207b\u00b9 s\u207b\u00b9. The extracted table gives 4.1 \u00d7 10\u2077. The original page and underlying estimates are needed to reconcile the numbers. The graph records the two reactions without assigning a fold difference in efficiency.",
+        "posed_by": "codex",
+        "posed_date": "2026-12-28",
+        "evidence": [
+          {
+            "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+            "snippet": "using pNPP as the reporter substrate",
+            "supports": "PARTIAL",
+            "explanation": "Section 2.3 and the Table 1 footnote describe the low values in the Michaelis constant column as estimates from competition with pNPP. Both AMP isomers fall below the 80 \u00b5M threshold. This experiment used a different reporter from the Naphthol AS-BI test."
+          }
+        ]
       }
     ],
     "curation_history": [
@@ -246958,15 +246984,22 @@
         "action": "CURATE_APHA_ACID_PHOSPHATASE_MECHANISM",
         "changes": "Add one representative bacterial AphA acid-phosphatase mechanism with 7 nodes and 6 evidence-backed relationships: protein family, molecular function, AMP and water inputs, adenosine and inorganic-phosphate outputs, and the enzyme-activity phenotype. Ground the family to InterPro IPR010025 and function to GO0003993; use reviewed P0AE22 entry148/sequence1 as the current E. coli K12 reference after checking the P32697 demerge and excluding its Shigella successor. Keep MG1655 gene source, DH5alpha recombinant host, precursor reference and experimental enzyme distinct. Represent balanced chemical reference forms without claiming measured solution speciation or an independent water-consumption assay. Preserve definition, identifier, hierarchy, canonical M. tuberculosis example and PROPOSED status. Replace the SapM quotation with an inspected abstract excerpt and scope the soil-isolate API ZYM evidence. Resolve the representative graph gap while retaining unresolved native physiological role and the UniProt versus primary glucose-6-phosphate conflict. Fourteen selected source objects and immutable library records verified with publication pending; thirteen exact evidence occurrences checked. No paid research, delegation, human sign-off or status promotion.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-28T05:13:37Z",
+        "curator": "codex",
+        "action": "DISTINGUISH_APHA_AMP_ISOMERS",
+        "changes": "Separate the 3\u2032- and 5\u2032-nucleotidase activities of AphA in the acid phosphatase graph. Each reaction consumes one AMP isomer and water and yields adenosine and inorganic phosphate. Keep the common acid phosphatase function and pair the existing protein example with its K-12 source, MG1655. Distinguish that source from the expression host. Separate the chromatography results from kinetic estimates and phosphate transfer. Record the unresolved numerical differences in the extracted tables. Neither assay establishes activity on Naphthol AS-BI phosphate.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "apha_acid_phosphatase_mechanism",
-        "title": "Representative AphA phosphomonoester hydrolysis",
-        "description": "E. coli AphA provides a representative bacterial mechanism; SapM and the soil-isolate assays remain separate phenotype evidence.",
+        "title": "Hydrolysis of 3\u2032-AMP and 5\u2032-AMP by AphA",
+        "description": "E. coli AphA removes the phosphate from either of two positions on the ribose of AMP. Each reaction yields adenosine and inorganic phosphate. The phosphate position distinguishes the inputs even though their formulas and products match.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "Biochemical hydrolysis at pH 6 and 37 \u00b0C with purified recombinant AphA; three independent measurements are not three independent cultures. AMP(2-)+H2O -> adenosine+HPO4(2-) balances reference atoms and charge. No universal metal identity, residue mechanism, native growth benefit or phosphorylation-transfer branch is asserted.",
+        "scope_notes": "Passariello et al. studied purified recombinant AphA at pH 6 and 37 \u00b0C. Each branch represents a separate hydrolysis reaction with water and one AMP isomer. The two activities belong to the same enzyme. The charged forms balance the reactions without specifying the distribution of ions in the assay. The experiment leaves open the contribution to growth and the identity of the enzymes in the soil isolates. The study did not test Naphthol AS-BI phosphate.",
         "nodes": [
           {
             "node_id": "apha_phosphatase_family",
@@ -247010,14 +247043,35 @@
             "label": "acid phosphatase activity",
             "node_type": "MOLECULAR_FUNCTION",
             "grounding": "GO:0003993",
-            "description": "Phosphomonoester hydrolysis with an acidic pH optimum. Input/output edges illustrate the assayed AphA/AMP reaction; substrate specificity differs among enzymes."
+            "description": "Hydrolysis of a phosphate monoester with an acidic pH optimum. The two nucleotidase activities specify which ester bond AphA cleaves in each AMP isomer."
+          },
+          {
+            "node_id": "apha_five_prime_nucleotidase",
+            "label": "5'-nucleotidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0008253",
+            "description": "AphA hydrolyzes the 5\u2032 phosphate ester of adenosine in the activity represented here."
+          },
+          {
+            "node_id": "apha_three_prime_nucleotidase",
+            "label": "3'-nucleotidase activity",
+            "node_type": "MOLECULAR_FUNCTION",
+            "grounding": "GO:0008254",
+            "description": "AphA hydrolyzes the 3\u2032 phosphate ester of adenosine in the activity represented here."
           },
           {
             "node_id": "apha_amp_dianion",
             "label": "adenosine 5'-monophosphate(2\u2212)",
             "node_type": "CHEMICAL",
             "grounding": "CHEBI:456215",
-            "description": "AMP dianion reference form; actual protonation distribution at assay pH 6 was not measured."
+            "description": "The phosphate group is attached to the 5\u2032 oxygen of ribose. The dianion is the reference form used for balancing."
+          },
+          {
+            "node_id": "apha_three_prime_amp_dianion",
+            "label": "3'-AMP(2-)",
+            "node_type": "CHEMICAL",
+            "grounding": "CHEBI:60880",
+            "description": "The phosphate group is attached to the 3\u2032 oxygen of ribose. This is the linear monophosphate. The authors tested cyclic AMP separately."
           },
           {
             "node_id": "apha_hydrolytic_water",
@@ -247056,26 +247110,39 @@
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.bbapap.2005.08.028",
-                "snippet": "phosphatase activity",
-                "notes": "Methods 2.1\u20132.3 and Results 3.1\u20133.2: the purified recombinant enzyme catalyzes phosphomonoester hydrolysis."
+                "snippet": "optimal activity at acidic pH values",
+                "notes": "Passariello et al. describe the acidic optimum in the Introduction and measure hydrolysis by the purified enzyme at pH 6 in sections 2.2 and 2.3."
               }
             ]
           },
           {
-            "subject": "acid_phosphatase_function",
+            "subject": "apha_phosphatase_family",
+            "predicate": "has function",
+            "predicate_id": "RO:0000085",
+            "object": "apha_five_prime_nucleotidase",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "broad-spectrum nucleotidase highly active on 3\u2032- and 5\u2032-mononucleotides",
+                "notes": "Section 3.2 and Table 2 show that purified AphA removes phosphate from 5\u2032-AMP. The authors detected adenosine and found no evidence that the phosphate moved to a different position in this assay."
+              }
+            ]
+          },
+          {
+            "subject": "apha_five_prime_nucleotidase",
             "predicate": "has input",
             "predicate_id": "RO:0002233",
             "object": "apha_amp_dianion",
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.bbapap.2005.08.028",
-                "snippet": "nucleotide substrates",
-                "notes": "Table 2: 5-prime AMP is a tested substrate at pH 6. The dianion is a curated reference form, not measured speciation."
+                "snippet": "With 3\u2032- and 5\u2032-mononucleotides",
+                "notes": "Table 2 lists 5\u2032-AMP at 0.5 and 5 mM. This row identifies the position of the phosphate. The choice of the dianion for balancing is an interpretation."
               }
             ]
           },
           {
-            "subject": "acid_phosphatase_function",
+            "subject": "apha_five_prime_nucleotidase",
             "predicate": "has input",
             "predicate_id": "RO:0002233",
             "object": "apha_hydrolytic_water",
@@ -247083,12 +247150,12 @@
               {
                 "reference": "DOI:10.1016/j.bbapap.2005.08.028",
                 "snippet": "following hydrolysis",
-                "notes": "Table 2 identifies hydrolytic products. Water participation is the chemical interpretation of hydrolysis, not a separate water assay."
+                "notes": "Hydrolysis of the 5\u2032 phosphate ester requires one water molecule in the balanced reaction. The authors measured products without separately tracking water consumption."
               }
             ]
           },
           {
-            "subject": "acid_phosphatase_function",
+            "subject": "apha_five_prime_nucleotidase",
             "predicate": "has output",
             "predicate_id": "RO:0002234",
             "object": "apha_adenosine",
@@ -247096,20 +247163,85 @@
               {
                 "reference": "DOI:10.1016/j.bbapap.2005.08.028",
                 "snippet": "Adenosine, Pi",
-                "notes": "Methods 2.2.2 and Table 2: adenosine identified by HPLC with standards and zero-time blanks."
+                "notes": "Table 2 identifies adenosine after hydrolysis of 5\u2032-AMP. Section 2.2.2 describes chromatography with added standards and zero-time blanks."
               }
             ]
           },
           {
-            "subject": "acid_phosphatase_function",
+            "subject": "apha_five_prime_nucleotidase",
             "predicate": "has output",
             "predicate_id": "RO:0002234",
             "object": "apha_hydrogenphosphate",
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "measuring the released inorganic phosphate (Pi)",
+                "notes": "Table 2 lists inorganic phosphate for 5\u2032-AMP. Section 2.3 describes the separate phosphate assay used for kinetics. The authors did not measure the distribution of ionic forms."
+              }
+            ]
+          },
+          {
+            "subject": "apha_phosphatase_family",
+            "predicate": "has function",
+            "predicate_id": "RO:0000085",
+            "object": "apha_three_prime_nucleotidase",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "broad-spectrum nucleotidase highly active on 3\u2032- and 5\u2032-mononucleotides",
+                "notes": "Section 3.2 and Table 2 show that purified AphA removes phosphate from 3\u2032-AMP. The authors detected adenosine and found no evidence that the phosphate moved to a different position in this assay."
+              }
+            ]
+          },
+          {
+            "subject": "apha_three_prime_nucleotidase",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "apha_three_prime_amp_dianion",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "With 3\u2032- and 5\u2032-mononucleotides",
+                "notes": "Table 2 lists 3\u2032-AMP at 5 mM. This row identifies the position of the phosphate. The choice of the dianion for balancing is an interpretation."
+              }
+            ]
+          },
+          {
+            "subject": "apha_three_prime_nucleotidase",
+            "predicate": "has input",
+            "predicate_id": "RO:0002233",
+            "object": "apha_hydrolytic_water",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "following hydrolysis",
+                "notes": "Hydrolysis of the 3\u2032 phosphate ester requires one water molecule in the balanced reaction. The authors measured products without separately tracking water consumption."
+              }
+            ]
+          },
+          {
+            "subject": "apha_three_prime_nucleotidase",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "apha_adenosine",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
                 "snippet": "Adenosine, Pi",
-                "notes": "Methods 2.3 and Table 2: phosphate release accompanies AMP dephosphorylation; HPO4(2-) is the chosen reference form."
+                "notes": "Table 2 identifies adenosine after hydrolysis of 3\u2032-AMP. Section 2.2.2 describes chromatography with added standards and zero-time blanks."
+              }
+            ]
+          },
+          {
+            "subject": "apha_three_prime_nucleotidase",
+            "predicate": "has output",
+            "predicate_id": "RO:0002234",
+            "object": "apha_hydrogenphosphate",
+            "evidence": [
+              {
+                "reference": "DOI:10.1016/j.bbapap.2005.08.028",
+                "snippet": "measuring the released inorganic phosphate (Pi)",
+                "notes": "Table 2 lists inorganic phosphate for 3\u2032-AMP. Section 2.3 describes the separate phosphate assay used for kinetics. The authors did not measure the distribution of ionic forms."
               }
             ]
           },
@@ -247121,8 +247253,8 @@
             "evidence": [
               {
                 "reference": "DOI:10.1016/j.bbapap.2005.08.028",
-                "snippet": "acidic pH values",
-                "notes": "Acidic assay activity exemplifies the phenotype. This is a representative enzyme mechanism, not a claim of universal AphA dependence."
+                "snippet": "class B acid phosphatase",
+                "notes": "The assay at pH 6 shows how production of AphA can give an organism acid phosphatase activity. Other enzymes can also confer this phenotype."
               }
             ]
           }
