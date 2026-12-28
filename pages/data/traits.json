@@ -302472,15 +302472,22 @@
         "action": "DOCUMENT_FORB_CONTRIBUTION_TO_PARTICLE_UPTAKE",
         "changes": "Link ForB to actin polymerization and to particle engulfment in cells lacking ForG. Check Q54SP2 against the published locus and length. Separate uptake recovery from growth, selected cup profiles and movement after closure. Keep the role of actin assembly in uptake open.",
         "llm_assisted": true
+      },
+      {
+        "timestamp": "2026-12-28T11:35:37Z",
+        "curator": "codex",
+        "action": "LINK_FORMINS_TO_CUP_BASE_ACTIN",
+        "changes": "Add one quality and two edges from the existing formins. Compare the loss and recovery observations with the uptake measurements. Keep the amount of actin in a cup separate from filament assembly in vitro and leave the role of that local amount in cup closure open.",
+        "llm_assisted": true
       }
     ],
     "causal_graphs": [
       {
         "graph_id": "phagocytosis_forg_contribution",
         "title": "How ForB and ForG contribute to yeast particle uptake in an amoeba",
-        "description": "Dictyostelium discoideum cells take up fewer yeast particles when they lack ForG. In that background, restoring ForB to cells missing both formins recovers part of the uptake. Purified fragments of both proteins promote actin assembly.",
+        "description": "In Dictyostelium discoideum, ForB and ForG both increase the amount of filamentous actin at the base of a phagocytic cup. Cells lacking ForB alone show less actin there but take up yeast particles at close to the control rate. The effect of ForB on uptake becomes apparent when ForG is absent.",
         "scope_status": "MECHANISTIC",
-        "scope_notes": "The cellular evidence concerns Ax2 laboratory amoebae. Loss of ForB alone gave a particle uptake rate close to the control mean. The positive effect of ForB on uptake applies to cells lacking ForG. The fragment assays test actin assembly outside cells. Fluorescence at the base of a cup measures local filament content. Neither assay isolates the step that limits particle uptake. The graph leaves open how actin assembly affects closure. Fluid uptake, growth and movement of already internalized phagosomes are separate outcomes. The protein entries are locus references. Exact sequences in the assay stocks remain unverified. The graph makes no claim about other phagocytes.",
+        "scope_notes": "The cellular evidence comes from Ax2 laboratory amoebae. The studies measured actin in cups that had formed around yeast particles. These observations cannot distinguish faster assembly from slower loss or redistribution of filaments. Purified fragments promote actin assembly in separate biochemical assays. The graph leaves open how much of the effect on particle uptake depends on actin at the cup base. Fluid uptake, growth and movement of closed phagosomes are separate outcomes. The protein entries identify the loci. Exact sequences in the assay stocks remain unverified.",
         "nodes": [
           {
             "node_id": "phago_forg",
@@ -302568,6 +302575,12 @@
                 ]
               }
             ]
+          },
+          {
+            "node_id": "phago_cup_base_actin",
+            "label": "F-actin content at the base of a phagocytic cup",
+            "node_type": "QUALITY",
+            "description": "The relative amount of filamentous actin at the base of a cup around a partly engulfed yeast particle. The studies used phalloidin fluorescence along the cup contour. Zero on the position axis marks the base."
           }
         ],
         "edges": [
@@ -302643,6 +302656,49 @@
                 "reference": "DOI:10.1073/pnas.2220825120",
                 "snippet": "the phagocytic defect was reverted to that of the forG\u2212 cells",
                 "notes": "Figures 2H and S4D. With the control mean set to 100%, uptake averaged 100.3% without ForB, 62.9% without ForG and 26.5% without either. Restoring tagged full-length ForB to cells lacking both brought uptake toward the level in cells lacking ForG. This comparison concerns particle uptake. Plaque area in S4C measures growth. The authors report recovery without testing equivalence. The graph does not claim a required role for ForB in every cell."
+              }
+            ]
+          },
+          {
+            "subject": "phago_forg",
+            "predicate": "increases",
+            "predicate_id": "RO:0002213",
+            "object": "phago_cup_base_actin",
+            "description": "ForG increases the amount of F-actin at the cup base in amoebae engulfing yeast particles.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.1611024113",
+                "snippet": "a 47% reduction of F-actin in the base of the phagosomes",
+                "notes": "Figure 7A\u2013B, left comparison. The authors compared cells lacking ForG with their control and measured 25 cup contours per cell line. The caption and methods name different fluorescent labels for phalloidin. Both describe the same endpoint."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.2220825120",
+                "snippet": "forG\u2212 cells exhibited a strong reduction in F-actin contents at the base",
+                "notes": "Figure 4B, middle. The authors report a reduction of about 54% in the cells lacking ForG. The comparison used 49 mutant cups and 78 control cups. Each study used its own control."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.2220825120",
+                "snippet": "largely restored the F-actin content at the base",
+                "notes": "Figure S7B\u2013C. Restoring tagged full-length ForG in cells lacking both formins raised the signal at the base toward the control. Panel C shows profiles of the cups pictured in B. It gives no population estimate of recovery."
+              }
+            ]
+          },
+          {
+            "subject": "phago_forb",
+            "predicate": "increases",
+            "predicate_id": "RO:0002213",
+            "object": "phago_cup_base_actin",
+            "description": "ForB increases F-actin at the cup base even when ForG is present. In that background, losing ForB had little effect on mean particle uptake.",
+            "evidence": [
+              {
+                "reference": "DOI:10.1073/pnas.2220825120",
+                "snippet": "a moderately reduced F-actin content in the cup base upon its loss",
+                "notes": "The Discussion identifies ForB. Figure 4B compares 46 cups from cells lacking ForB with 59 control cups. The authors report about 18% less signal at the base. In the separate uptake assay in Figure 2H, the mean was 100.3% of control."
+              },
+              {
+                "reference": "DOI:10.1073/pnas.2220825120",
+                "snippet": "restored the F-actin content at the base only to the level of forG- cells",
+                "notes": "Figure S7B\u2013C. The right plot shows the result for tagged full-length ForB in cells lacking both proteins. Its trace at the base lies above the double mutant and below the control. The authors compare the recovery with cells lacking ForG alone. The same plot also shows a separate activated variant."
               }
             ]
           }
