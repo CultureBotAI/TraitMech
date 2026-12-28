@@ -1140,6 +1140,44 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/oxygen_preference.html#oxygen-formate-balance"
  },
  {
+  "discussion_id": "xerophily-growth-limits",
+  "prompt": "How close is the observation at 0.66 to the growth limit of FRR 2347?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "xerophilic",
+  "source_id": "traitmech:000011",
+  "source_file": "xerophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#xerophilic_low_water_activity_growth"
+  ],
+  "rationale": "The indexed abstract gives a rate at 0.66 and cites 0.62 as a species observation. It does not attribute that lower value to FRR 2347 or report a lower point at which this strain stopped growing.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/xerophilic.html#xerophily-growth-limits"
+ },
+ {
+  "discussion_id": "xerophily-salt-and-water",
+  "prompt": "Which changes in the growing hyphae reflect water availability, and which reflect the specific effects of salt?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "xerophilic",
+  "source_id": "traitmech:000011",
+  "source_file": "xerophilic.yaml",
+  "attaches_to": [
+   "causal_graphs#fungal_growth_and_solute_responses_at_low_water_activity"
+  ],
+  "rationale": "The two media differ in salt concentration as well as water activity. The observed changes in cell shape and glycerol content do not identify the process that sustains growth.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/xerophilic.html#xerophily-salt-and-water"
+ },
+ {
   "discussion_id": "abi2-family-boundary-gap",
   "prompt": "Resolve the natural Abi2 locus breadth, phage trigger, and AbiD/F-group mapping before minting narrower Abi2 mechanism children.",
   "kind": "KNOWLEDGE_GAP",
@@ -22202,9 +22240,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1092,
- "total_knowledge_gaps": 740,
- "total_source_entries": 717,
+ "total_discussions": 1094,
+ "total_knowledge_gaps": 742,
+ "total_source_entries": 718,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
