@@ -1216,6 +1216,40 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/moderately_halophilic.html#moderately-halophilic-ectoine-and-growth"
  },
  {
+  "discussion_id": "non-halophilic-measurement-scope",
+  "prompt": "Which salt measurements can distinguish preference from tolerance?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "non halophilic",
+  "source_id": "METPO:1000624",
+  "source_file": "non_halophilic.yaml",
+  "attaches_to": [],
+  "rationale": "A concentration that permits growth can differ from the concentration at which growth peaks. The SY-6 description supplies both measurements. The E. coli comparison gives viable counts at four supplementation levels. A time course with measured total salinity would help separate the maximum rate of growth from the final number of viable cells. The two numerical conventions cited in the evidence differ for optima above 1% and below 2%. The Methods and Results for the soil isolates need reconciliation before their reported maxima can be used.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/non_halophilic.html#non-halophilic-measurement-scope"
+ },
+ {
+  "discussion_id": "non-halophilic-protection-and-preference",
+  "prompt": "What sets the low salt optima of TAPY6 and SY-6?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "non halophilic",
+  "source_id": "METPO:1000624",
+  "source_file": "non_halophilic.yaml",
+  "attaches_to": [],
+  "rationale": "The species descriptions report where growth peaks. Neither identifies the cause of the peak. Proline release in Bacillus subtilis explains one route to osmotic protection. The use of ectoine by a halophile shows that a protective response can also occur in an organism adapted to high salt. Evidence for the responses in these particular isolates and their relation to growth at low salinity is still needed.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/non_halophilic.html#non-halophilic-protection-and-preference"
+ },
+ {
   "discussion_id": "oxygen-growth-and-survival",
   "prompt": "Which observations separate survival after oxygen exposure from growth in its presence?",
   "kind": "KNOWLEDGE_GAP",
@@ -22460,9 +22494,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1106,
- "total_knowledge_gaps": 752,
- "total_source_entries": 724,
+ "total_discussions": 1108,
+ "total_knowledge_gaps": 754,
+ "total_source_entries": 725,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",
