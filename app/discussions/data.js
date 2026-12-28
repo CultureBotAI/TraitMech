@@ -930,6 +930,44 @@ window.searchData = [
   "page_url": "../../pages/traits/environment/desiccation_tolerant.html#desiccation-other-organisms"
  },
  {
+  "discussion_id": "facultative-aerobic-carbon-flow",
+  "prompt": "Which reactions carry carbon from propionate to acetate after lactate runs out?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultatively aerobic",
+  "source_id": "METPO:1000608",
+  "source_file": "facultatively_aerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_aerobe_propionate_use"
+  ],
+  "rationale": "When oxygen was limited, cells consumed propionate after releasing it. The authors proposed that the Wood\u2013Werkman cycle runs in reverse. Similar protein abundance in the two phases cannot establish reaction direction. In a separate aerobic comparison, cells accumulated little propionate and depleted lactate more slowly than the anaerobic cultures. The timing of acid consumption therefore matters when comparing yields.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultatively_aerobic.html#facultative-aerobic-carbon-flow"
+ },
+ {
+  "discussion_id": "facultative-aerobic-respiration",
+  "prompt": "How much of the oxygen uptake during propionate consumption passes through cytochrome bd?",
+  "kind": "KNOWLEDGE_GAP",
+  "status": "OPEN",
+  "is_gap": "Knowledge gap",
+  "source_name": "facultatively aerobic",
+  "source_id": "METPO:1000608",
+  "source_file": "facultatively_aerobic.yaml",
+  "attaches_to": [
+   "causal_graphs#facultative_aerobe_propionate_use"
+  ],
+  "rationale": "The proteome included CydA under both oxygen conditions. The independent transcript study also found expression of the respiratory genes. Neither measurement assigns oxygen flux to a single oxidase. The growth data for Anoxybacillus establish the same phenotype without identifying its respiratory chain.",
+  "num_experiments": 0,
+  "num_evidence": 0,
+  "evidence_refs": [],
+  "posed_by": "codex",
+  "page_url": "../../pages/traits/environment/facultatively_aerobic.html#facultative-aerobic-respiration"
+ },
+ {
   "discussion_id": "facultative-respiration-and-growth",
   "prompt": "When does growth in air establish the use of oxygen for respiration?",
   "kind": "KNOWLEDGE_GAP",
@@ -22050,9 +22088,9 @@ window.searchData = [
  }
 ];
 window.searchMetrics = {
- "total_discussions": 1084,
- "total_knowledge_gaps": 732,
- "total_source_entries": 713,
+ "total_discussions": 1086,
+ "total_knowledge_gaps": 734,
+ "total_source_entries": 714,
  "kinds": [
   "CONTROVERSY",
   "CURATION_TODO",

@@ -2,7 +2,7 @@ identifier: METPO:1000608
 label: facultatively aerobic
 definition: An oxygen preference in which growth can occur without oxygen but is capable
   of aerobic growth.
-definition_source: PMID:21413255
+definition_source: DOI:10.1007/s00792-005-0479-7
 trait_category: ENVIRONMENT
 term_kind: CLASS
 mapping_status: REVIEWED
@@ -16,188 +16,362 @@ synonyms:
   synonym_type: RELATED_SYNONYM
   source: metpo.owl
 evidence:
-- reference: PMID:21413255
-  snippet: preferentially utilize oxygen as a terminal electron acceptor
-  notes: Supports facultative aerobic growth when oxygen is available.
-- reference: PMID:16142505
-  snippet: A facultative aerobic, moderately thermophilic, spore forming bacterium
-  notes: 'Organism example: Anoxybacillus kamchatkensis strain JW/VK-KG4 is described
-    as facultatively aerobic.'
+- reference: DOI:10.1007/s00792-005-0479-7
+  snippet: 34 min (aerobically) and 40 min (anaerobically)
+  notes: The same isolate grew on glucose in both conditions. Its reported doubling
+    times establish growth independently of which respiratory enzymes were present.
+- reference: DOI:10.1007/s00203-022-03201-4
+  snippet: A. kamchatkensis DSM 14988T is a later heterotypic synonym of A. ayderensis
+  notes: The organism described under the earlier name appears here under the accepted
+    species name.
+- reference: DOI:10.1128/msystems.00615-24
+  snippet: 3.2 and 1.4 times higher
+  notes: In Propionibacterium freudenreichii DSM 20271 the aerobic to anaerobic ratios
+    were 3.2 for optical density and 1.4 for viable counts. The two measurements capture
+    different properties of the population.
+- reference: DOI:10.1111/1462-2920.15532
+  snippet: 0.100 ± 0.002 h−1 versus 0.078 ± 0.004 h−1
+  notes: The first growth rate is microaerobic, the second anaerobic. Table 1 gives
+    the same means but reports ±0.001 for the first rate. The study measured further
+    growth during subsequent propionate consumption.
 canonical_examples:
 - taxon_id: NCBITaxon:265546
   taxon_label: Anoxybacillus ayderensis
   reference: DOI:10.1007/s00792-005-0479-7
-  note: Type strain JW/VK-KG4 (DSM 14988; ATCC BAA-549) was grown both aerobically
-    and anaerobically, with measured doubling times of 34 and 40 minutes, respectively.
-    The source published it as Anoxybacillus kamchatkensis; NCBI now treats that name
-    as a synonym of Anoxybacillus ayderensis at this taxon id.
+  note: Strain JW/VK-KG4 (DSM 14988, ATCC BAA-549) doubled in 34 minutes with oxygen
+    and 40 minutes without it on glucose. The original description used Anoxybacillus
+    kamchatkensis. The later taxonomic study places the isolate in Anoxybacillus ayderensis.
+- taxon_id: NCBITaxon:1744
+  taxon_label: Propionibacterium freudenreichii
+  reference: DOI:10.1128/msystems.00615-24
+  note: DSM 20271 grew with and without oxygen. The aerobic cultures reached higher
+    final cell densities even though the anaerobic cultures depleted lactate sooner.
+    A separate study followed the transition from propionate production to consumption
+    under limited oxygen.
 causal_graphs:
 - graph_id: facultative_aerobe_oxygen_flexible_growth
-  title: Facultative aerobe oxygen-flexible growth mechanism
-  description: Evidence-backed causal sketch linking facultative aerobic growth to
-    oxygen-responsive respiratory switching.
+  title: Growth on glucose with and without oxygen in Anoxybacillus ayderensis
+  description: Strain JW/VK-KG4 fermented glucose without oxygen. With oxygen it grew
+    faster and still released lactate and acetate.
   scope_status: NONMECHANISTIC
-  scope_notes: This record is a broad environmental or morphological classification
-    spanning multiple mechanisms, a measurement-like bin, or an absence/arrangement
-    descriptor; contextual protein nodes do not receive token UniProt examples.
+  scope_notes: The study measured growth and fermentation products in the same strain.
+    It did not resolve the respiratory enzymes responsible for its aerobic growth.
   nodes:
   - node_id: facultative_aerobic_trait
     label: facultatively aerobic
     node_type: TRAIT
+    description: The same organism can grow with and without oxygen.
     grounding: METPO:1000608
-    description: Growth can occur without oxygen but is capable of aerobic growth.
+  - node_id: aerobic_phenotype
+    label: aerobic
+    node_type: TRAIT
+    description: The capability to grow in the presence of oxygen.
+    grounding: METPO:1000602
+  - node_id: anaerobic_phenotype
+    label: anaerobic
+    node_type: TRAIT
+    description: The capability to grow without oxygen.
+    grounding: METPO:1000603
+  - node_id: fermentation
+    label: fermentation
+    node_type: BIOLOGICAL_PROCESS
+    description: This isolate produced mainly lactate when it fermented glucose without
+      oxygen.
+    grounding: GO:0006113
+  edges:
+  - subject: fermentation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anaerobic_phenotype
+    description: Fermentation supported growth on glucose without oxygen.
+    evidence:
+    - reference: DOI:10.1007/s00792-005-0479-7
+      snippet: glucose was fermented to lactate as main product
+      notes: The anaerobic cultures also produced smaller amounts of acetate, formate
+        and ethanol.
+  - subject: aerobic_phenotype
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: facultative_aerobic_trait
+    description: The ability to grow with oxygen establishes the aerobic part of the
+      phenotype.
+    evidence:
+    - reference: DOI:10.1007/s00792-005-0479-7
+      snippet: 34 min (aerobically)
+      notes: The isolate grew on glucose and released lactate and acetate even with
+        oxygen.
+  - subject: anaerobic_phenotype
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: facultative_aerobic_trait
+    description: Growth of the same strain without oxygen establishes that oxygen
+      is optional.
+    evidence:
+    - reference: DOI:10.1007/s00792-005-0479-7
+      snippet: 40 min (anaerobically)
+      notes: The doubling time on glucose establishes growth during the anaerobic
+        comparison.
+- graph_id: facultative_aerobe_propionate_use
+  title: Fermentation and oxygen-supported growth in Propionibacterium freudenreichii
+  description: DSM 20271 forms propionate from lactate without oxygen and also when
+    oxygen is scarce. With a limited oxygen supply, cells then consume the propionate
+    and continue growing. They consume acetate later with little change in optical
+    density.
+  scope_status: MECHANISTIC
+  scope_notes: The Wood–Werkman cycle explains propionate formation. A structure from
+    the shermanii subspecies illustrates one component of the enzyme complex. Studies
+    in DSM 20271 measure growth, metabolites and expression. They leave the route
+    of propionate oxidation and the contribution of individual oxidases unresolved.
+  nodes:
+  - node_id: mmc_carboxytransferase
+    label: methylmalonyl-oxaloacetate transcarboxylase 12S subunit
+    node_type: GENE_OR_PROTEIN
+    description: The 12S core transfers a carboxyl group from methylmalonyl-CoA to
+      biotin on the carrier subunit.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The component has a distinct role within transcarboxylase. The
+      molecular function describes the whole reaction. The protein example identifies
+      one sequence of the 12S component.
+    protein_examples:
+    - uniprot_id: UniProtKB:Q8GBW6
+      protein_label: Methylmalonyl-CoA carboxyltransferase 12S subunit
+      taxon_id: NCBITaxon:1752
+      taxon_label: Propionibacterium freudenreichii subsp. shermanii
+      entry_status: REVIEWED
+      retrieved_on: '2026-12-12'
+      entry_version: 99
+      sequence_version: 4
+      role: Q8GBW6 represents the 12S subunit of transcarboxylase in P. freudenreichii
+        subsp. shermanii. The entry links to the substrate-bound structure. It does
+        not identify the protein sequence in the DSM 20271 growth experiments.
+      evidence:
+      - reference: DOI:10.1093/emboj/cdg244
+        snippet: TC 12S bound to its MMCoA substrate
+        notes: The reviewed sequence links to structures 1ON3 and 1ON9. The 12S core
+          catalyzes the first half reaction. Pyruvate carboxylation requires other
+          components.
+  - node_id: methylmalonyl_oxaloacetate_transcarboxylase_complex
+    label: methylmalonyl-oxaloacetate transcarboxylase complex
+    node_type: GENE_OR_PROTEIN
+    description: The complex contains the 12S core, 1.3S biotin carrier and 5S subunits.
+      The 5S component transfers the carboxyl group from the carrier to pyruvate.
+    grounding_status: REVIEWED_LABEL_ONLY
+    grounding_notes: The 12S structure and the description of both half reactions
+      support this complex. The activity term alone does not identify the assembly.
+  - node_id: methylmalonyl_coa_carboxytransferase_activity
+    label: methylmalonyl-CoA carboxytransferase activity
+    node_type: MOLECULAR_FUNCTION
+    grounding: GO:0047154
+    description: The complete complex converts methylmalonyl-CoA and pyruvate to propionyl-CoA
+      and oxaloacetate.
+  - node_id: fermentation
+    label: fermentation
+    node_type: BIOLOGICAL_PROCESS
+    description: During lactate fermentation, the Wood–Werkman cycle supplies the
+      branch that forms propionate.
+    grounding: GO:0006113
+  - node_id: propionate
+    label: propionate
+    node_type: CHEMICAL
+    grounding: CHEBI:17272
+    description: Cells release propionate while consuming lactate. Under limited oxygen,
+      they later consume that propionate.
+  - node_id: acetate
+    label: acetate
+    node_type: CHEMICAL
+    grounding: CHEBI:30089
+    description: Acetate accumulates during fermentation and during propionate oxidation.
+      Its subsequent disappearance does not coincide with a further rise in optical
+      density.
   - node_id: molecular_oxygen
     label: molecular oxygen
     node_type: CHEMICAL
     grounding: CHEBI:15379
-    description: Dioxygen used when aerobic growth is possible.
+    description: Terminal electron acceptor during aerobic respiration.
   - node_id: aerobic_respiration
     label: aerobic respiration
     node_type: BIOLOGICAL_PROCESS
     grounding: GO:0009060
-    description: Oxygen-dependent respiratory energy metabolism.
-  - node_id: anaerobic_metabolism
-    label: anaerobic metabolism
+    description: Cells consume oxygen as they oxidize carbon substrates. This respiratory
+      activity can coexist with propionate production.
+  - node_id: propionate_oxidation_phase
+    label: propionate oxidation to acetate after lactate depletion
     node_type: BIOLOGICAL_PROCESS
-    description: Growth-supporting metabolism when oxygen is unavailable.
-  - node_id: fnr_type_regulation
     grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: FNR-type oxygen-responsive regulation
-    node_type: GENE_OR_PROTEIN
-    description: Oxygen-sensing regulatory systems that tune respiratory metabolism.
-  - node_id: terminal_acceptor_availability
-    label: terminal electron acceptor availability
-    node_type: ENVIRONMENTAL_FACTOR
-    description: Availability of a final electron acceptor (e.g. oxygen vs fumarate)
-      in the environment.
-  - node_id: terminal_branch_choice
-    label: terminal respiratory branch choice
-    node_type: BIOLOGICAL_PROCESS
-    description: Selection of which terminal respiratory enzyme/branch is active.
-  - node_id: arcab_system
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: ArcAB two-component system
-    node_type: GENE_OR_PROTEIN
-    description: Redox-responsive two-component regulatory system controlling aerobic
-      respiration.
-  - node_id: anaerobic_metabolism_genes
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: anaerobic metabolism protein systems
-    node_type: GENE_OR_PROTEIN
-    description: Protein systems for anaerobic metabolic functions activated under
-      anoxia.
-  - node_id: aerobic_metabolism_genes
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: aerobic metabolism protein systems
-    node_type: GENE_OR_PROTEIN
-    description: Protein systems for aerobic respiratory functions repressed under
-      anoxia.
-  - node_id: cytochrome_bd_oxidase
-    grounding_status: REVIEWED_LABEL_ONLY
-    grounding_notes: Reviewed protein family, complex, or aggregate; no single semantic
-      family identifier exactly captures this node's represented scope.
-    label: cytochrome bd oxidase
-    node_type: GENE_OR_PROTEIN
-    description: High-affinity terminal oxidase that reduces oxygen at low O2 concentrations.
+    grounding_notes: The temporal sequence and net product distinguish this phase
+      from general propionate catabolism. The measurements do not resolve the individual
+      reactions.
+    description: In the microaerobic comparison, consumption of previously secreted
+      propionate coincides with acetate production and further growth.
+  - node_id: aerobic_phenotype
+    label: aerobic
+    node_type: TRAIT
+    description: The capability to grow in the presence of oxygen.
+    grounding: METPO:1000602
+  - node_id: anaerobic_phenotype
+    label: anaerobic
+    node_type: TRAIT
+    description: The capability to grow without oxygen.
+    grounding: METPO:1000603
+  - node_id: facultative_aerobic_trait
+    label: facultatively aerobic
+    node_type: TRAIT
+    description: The same organism can grow with and without oxygen.
+    grounding: METPO:1000608
   edges:
-  - subject: molecular_oxygen
+  - subject: mmc_carboxytransferase
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: methylmalonyl_oxaloacetate_transcarboxylase_complex
+    description: The 12S core forms the central part of the multienzyme complex.
+    evidence:
+    - reference: DOI:10.1093/emboj/cdg244
+      snippet: a catalytic 336 kDa 12S hexameric core
+      notes: The complex also contains 5S dimers and biotinylated 1.3S linkers.
+  - subject: methylmalonyl_oxaloacetate_transcarboxylase_complex
     predicate: enables
-    object: aerobic_respiration
-    description: Facultatively aerobic organisms can use oxygen-dependent respiration
-      when oxygen is available.
-    evidence:
-    - reference: DOI:10.1016/j.celrep.2023.112444
-      snippet: terminal oxidases transfer electrons from the ETC to O2
-      notes: Supports aerobic respiration through oxygen-reducing terminal oxidases.
     predicate_id: RO:0002327
-  - subject: facultative_aerobic_trait
-    predicate: has alternative process
-    object: anaerobic_metabolism
-    description: Facultative aerobic growth retains a growth mode when oxygen is absent.
+    object: methylmalonyl_coa_carboxytransferase_activity
+    description: Two coordinated carboxyl transfers convert methylmalonyl-CoA and
+      pyruvate into propionyl-CoA and oxaloacetate.
     evidence:
-    - reference: DOI:10.1089/ars.2011.4051
-      snippet: utilizing other substrates as final electron acceptors
-      notes: Review describes respiratory adaptation to oxygen shortage using alternative
-        electron acceptors.
-  - subject: molecular_oxygen
-    predicate: regulates
-    object: fnr_type_regulation
-    description: Oxygen-responsive regulators tune metabolism across oxic and anoxic
-      conditions.
+    - reference: DOI:10.1093/emboj/cdg244
+      snippet: yielding propionyl-CoA and oxaloacetate
+      notes: Biotin carries the carboxyl group between the 12S and 5S active sites.
+    - reference: DOI:10.1093/emboj/cdg244
+      snippet: 12S catalyzes COO– transfer from MMCoA to biotin on 1.3S
+      notes: The subsequent transfer to pyruvate requires the 5S component.
+  - subject: methylmalonyl_coa_carboxytransferase_activity
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: fermentation
+    description: Transcarboxylase helps channel carbon through the propionate-forming
+      branch of lactate fermentation.
     evidence:
-    - reference: DOI:10.1089/ars.2011.4051
-      snippet: Fnr-type transcriptional regulators that directly sense O2
-      notes: Supports oxygen sensing by FNR-type regulators.
-    predicate_id: RO:0002211
-  - subject: fnr_type_regulation
-    predicate: regulates switch between
-    object: aerobic_respiration
-    description: Oxygen-sensing regulation helps switch respiratory metabolism as
-      oxygen availability changes.
+    - reference: DOI:10.1128/msystems.00615-24
+      snippet: methylmalonyl-CoA carboxytransferase (MMC), of the propionate-forming
+        Wood–Werkman cycle
+      notes: The authors assign this activity to the RM25_RS08835 to RM25_RS08850
+        cluster. They report expression under both conditions.
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: All proteins in the Wood–Werkman cycle were detected
+      notes: Proteomics supports the presence of the machinery. It does not measure
+        the direction of flux.
+  - subject: fermentation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: propionate
+    description: Cells produce propionate from lactate both anaerobically and under
+      limited oxygen.
     evidence:
-    - reference: DOI:10.1089/ars.2011.4051
-      snippet: adaptation of respiratory metabolism to changing environments
-      notes: Supports regulatory switching between oxygen regimes.
-  - subject: terminal_acceptor_availability
-    predicate: determines
-    object: terminal_branch_choice
-    description: Which terminal respiratory enzyme is active depends on the available
-      final electron acceptor.
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: Lactate was consumed and propionate and acetate were produced
+      notes: Propionate accumulated before the transition to its consumption.
+    - reference: DOI:10.1128/msystems.00615-24
+      snippet: the levels of propionate and acetate in the growth medium increased
+        over time
+      notes: The independent anaerobic comparison also shows accumulation of both
+        acids.
+  - subject: fermentation
+    predicate: has output
+    predicate_id: RO:0002234
+    object: acetate
+    description: Acetate accompanies propionate during the lactate phase.
     evidence:
-    - reference: DOI:10.1128/jb.00389-22
-      notes: 'which terminal enzyme is active depends on the availability of the final
-        electron acceptor: fumarate or oxygen.'
-  - subject: arcab_system
-    predicate: represses
-    object: aerobic_respiration
-    description: ArcAB two-component regulatory system represses aerobic respiration
-      under reducing conditions.
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: a stable propionate:acetate ratio of 2.1:1
+      notes: The anaerobic ratio remained stable after lactate depletion.
+  - subject: fermentation
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: anaerobic_phenotype
+    description: The organism can grow by fermenting lactate without oxygen.
     evidence:
-    - reference: DOI:10.1128/mbio.01448-23
-      notes: ArcAB, a two-component regulatory system that represses aerobic respiration;
-        conserved switch in Enterobacterales.
-  - subject: molecular_oxygen
-    predicate: inactivates
-    object: fnr_type_regulation
-    description: Oxygen directly inactivates FNR by oxidizing its iron-sulfur cluster,
-      a core oxygen-sensing mechanism.
-    evidence:
-    - reference: DOI:10.1093/nar/gkad750
-      notes: oxygen directly inactivates Fnr by oxidizing that iron-sulfur cluster;
-        widely generalizable oxygen-sensing edge.
-  - subject: fnr_type_regulation
-    predicate: activates
-    object: anaerobic_metabolism_genes
-    description: When active under anoxia, FNR activates anaerobic metabolism genes.
-    evidence:
-    - reference: DOI:10.1093/nar/gkad750
-      notes: when active, Fnr activates anaerobic metabolism genes and represses aerobic
-        genes.
-    predicate_id: RO:0002213
-  - subject: fnr_type_regulation
-    predicate: represses
-    object: aerobic_metabolism_genes
-    description: Active FNR represses aerobic metabolism genes under anoxic conditions.
-    evidence:
-    - reference: DOI:10.1093/nar/gkad750
-      notes: Fnr activates anaerobic metabolism genes and represses aerobic genes.
-  - subject: cytochrome_bd_oxidase
-    predicate: has high affinity for
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: Anaerobic growth on lactate using the Wood–Werkman cycle
+      notes: The energetic calculation in this paragraph is a model. Table 1 reports
+        the measured growth.
+  - subject: aerobic_respiration
+    predicate: has input
+    predicate_id: RO:0002233
     object: molecular_oxygen
-    description: Cytochrome bd is a high-affinity terminal oxidase enabling oxygen
-      respiration at low O2.
+    description: The respiratory chain uses oxygen as its terminal electron acceptor.
     evidence:
-    - reference: DOI:10.1128/aem.00378-23
-      notes: cytochrome bd supports high O2 consumption and high-affinity oxygen reduction
-        at the cell surface.
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: electron transport chains with oxygen as terminal acceptor
+      notes: The authors interpret the oxygen and metabolite time courses as evidence
+        of respiration.
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: Oxygen was actively consumed throughout the cultivation
+      notes: Low dissolved oxygen during the propionate phase coincided with active
+        oxygen consumption.
+  - subject: aerobic_respiration
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: propionate_oxidation_phase
+    description: Respiration supports the later use of secreted propionate in the
+      microaerobic cultures.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: a switch from production to consumption of propionate was observed
+        in microaerobic conditions
+      notes: Propionate remained in the anaerobic comparison. The study did not isolate
+        the contribution of each oxidase.
+  - subject: propionate_oxidation_phase
+    predicate: has input
+    predicate_id: RO:0002233
+    object: propionate
+    description: Cells consume the propionate they produced earlier.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: Propionate was depleted after 143 h
+      notes: This phase followed lactate depletion. The elapsed time refers to the
+        reported culture.
+  - subject: propionate_oxidation_phase
+    predicate: has output
+    predicate_id: RO:0002234
+    object: acetate
+    description: Oxidation of propionate yields acetate before cells begin consuming
+      acetate.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: propionate was oxidized to acetate
+      notes: This describes the net conversion. The proposed reversal of the Wood–Werkman
+        cycle remains a hypothesis.
+  - subject: propionate_oxidation_phase
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: aerobic_phenotype
+    description: Biomass continued to increase as cells used propionate in the presence
+      of oxygen.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: an increase of biomass from OD600nm 3.7 ± 0.5 to 9.2 ± 1.1
+      notes: Optical density rose during propionate consumption. Subsequent consumption
+        of acetate produced no further increase.
+  - subject: aerobic_phenotype
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: facultative_aerobic_trait
+    description: The aerobic growth comparison independently confirms growth in oxygen.
+    evidence:
+    - reference: DOI:10.1128/msystems.00615-24
+      snippet: A significant increase in biomass formation was observed under aerobic
+        conditions
+      notes: The comparison reports both optical density and viable counts for DSM
+        20271. The time course differs from the limited-oxygen study.
+  - subject: anaerobic_phenotype
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: facultative_aerobic_trait
+    description: Growth of DSM 20271 without oxygen completes the paired observation.
+    evidence:
+    - reference: DOI:10.1111/1462-2920.15532
+      snippet: Anaerobic fermentation of lactate resulted in an average yield of 8.6
+        ± 1.2
+      notes: Yield is expressed in grams of cell dry weight per mole of lactate. The
+        microaerobic yield at the end of the lactate phase was 11.6 ± 0.7 in the same
+        units.
 curation_history:
 - timestamp: '2026-05-05T01:35:46.853277+00:00'
   curator: seed_from_metpo
@@ -269,3 +443,40 @@ curation_history:
     historical Anoxybacillus kamchatkensis name in the note and verified NCBITaxon:265546
     and its current label against NCBI.
   llm_assisted: true
+- timestamp: '2026-12-28T00:53:09Z'
+  curator: codex
+  action: LINK_FACULTATIVE_AEROBIC_GROWTH_TO_PROPIONATE_METABOLISM
+  changes: Document paired growth observations for two species. Link transcarboxylase
+    to the fermentation branch and trace oxygen-supported consumption of propionate.
+    Keep protein identity, growth phases and unresolved directions of carbon flow
+    distinct.
+  llm_assisted: true
+discussions:
+- discussion_id: facultative-aerobic-carbon-flow
+  prompt: Which reactions carry carbon from propionate to acetate after lactate runs
+    out?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: When oxygen was limited, cells consumed propionate after releasing it.
+    The authors proposed that the Wood–Werkman cycle runs in reverse. Similar protein
+    abundance in the two phases cannot establish reaction direction. In a separate
+    aerobic comparison, cells accumulated little propionate and depleted lactate more
+    slowly than the anaerobic cultures. The timing of acid consumption therefore matters
+    when comparing yields.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#facultative_aerobe_propionate_use
+- discussion_id: facultative-aerobic-respiration
+  prompt: How much of the oxygen uptake during propionate consumption passes through
+    cytochrome bd?
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: The proteome included CydA under both oxygen conditions. The independent
+    transcript study also found expression of the respiratory genes. Neither measurement
+    assigns oxygen flux to a single oxidase. The growth data for Anoxybacillus establish
+    the same phenotype without identifying its respiratory chain.
+  posed_by: codex
+  posed_date: '2026-12-28'
+  attaches_to:
+  - causal_graphs#facultative_aerobe_propionate_use
