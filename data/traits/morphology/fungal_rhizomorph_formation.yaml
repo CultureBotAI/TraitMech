@@ -145,7 +145,14 @@ discussions:
   prompt: What brings separate hyphae together at the growing tip of a rhizomorph?
   kind: KNOWLEDGE_GAP
   status: OPEN
-  rationale: In Armillaria luteobubalina, rhizomorphs arise from air pores. The extracellular
+  rationale: 'How does a strand grow once the hyphae share a tip? In Armillaria gallica
+    the hyphae at the apex extend together. The strand advanced faster than individual
+    hyphae, even though the two exerted comparable pressures. Faster advance therefore
+    need not mean higher pressure. The graph covers this phase of growth. The earlier
+    step of assembling the tip is a separate question.
+
+
+    In Armillaria luteobubalina, rhizomorphs arise from air pores. The extracellular
     patches joining parallel hyphae belong to the pore. In A. gallica, the tip bears
     a cup of mucilage. A sheath extends along the strand. The images leave open whether
     either structure holds neighboring hyphae together. The force measurements describe
@@ -157,7 +164,7 @@ discussions:
     The reported onset dates for A. luteobubalina still disagree. Oxygen transport
     through cut structures leaves the permeability of the intact rind unresolved.
     Formation alone establishes neither an ability to cause disease nor an adaptation
-    to low oxygen.
+    to low oxygen.'
   posed_by: codex
   posed_date: '2026-10-07'
   evidence:
@@ -218,6 +225,19 @@ discussions:
       comparison. The similar pressures refer to the push against the surroundings.
       Faster extension alone cannot establish a pressure advantage from bundling or
       explain why the hyphae stay together.
+  - reference: DOI:10.5943/mycosphere/9/5/3
+    snippet: extension of the organized apical hyphae
+    supports: PARTIAL
+    explanation: Yafetto (2018), p. 986, attributes extension to the hyphae at a common
+      growing point. In the preceding paragraph, young branches assemble a mycelial
+      cord behind a growing front. The two accounts place the addition of material
+      at different sites. Figures 1B and 3 show an existing Armillaria gallica tip.
+  - reference: DOI:10.1016/j.fgb.2009.04.005
+    snippet: Measurements of rhizomorph osmolality provided a turgor pressure estimate
+    supports: PARTIAL
+    explanation: The authors estimated internal turgor from sap osmolality. The transducer
+      measured the outward push of the growing tip. Neither measurement shows how
+      the strand converts internal pressure into movement.
 - discussion_id: fungal-rhizomorph-central-cavity
   prompt: How does the central cavity of a rhizomorph form?
   kind: KNOWLEDGE_GAP
@@ -291,3 +311,92 @@ curation_history:
     from the sheath along the strand and the air pore of another species. Separate
     the measured force of tip extension from adhesion between hyphae.
   llm_assisted: true
+- timestamp: '2026-12-28T05:53:55Z'
+  curator: codex
+  action: ADD_RHIZOMORPH_APICAL_EXTENSION_GRAPH
+  changes: Separate extension at a common apex from the first assembly of hyphae.
+    Link hyphal growth to joint advance at the tip and record the effect of the surrounding
+    gel on extension. Distinguish the measured push from estimated internal pressure.
+    Leave the origin of the tip, interhyphal adhesion and the source of thrust open.
+  llm_assisted: true
+causal_graphs:
+- graph_id: fungal_rhizomorph_formation_apical_extension
+  title: How a rhizomorph gains length
+  description: In Armillaria gallica, hyphae growing together at one apex extend a
+    root-like strand. The strength of the surrounding gel affects how quickly the
+    tip advances.
+  scope_status: PHYSICAL_MECHANISM
+  scope_notes: This graph covers the production of additional strand length after
+    a common tip has formed. Yafetto, Davis and Money (2009) measured strand extension
+    and the push of growing tips. Yafetto (2018, p. 986) identifies the extending
+    units as the organized apical hyphae. The 2009 evidence here comes from the indexed
+    abstract. The reproduced images show the tip and the structure of the strand at
+    fixed times. They cannot resolve growth of each filament. Initial aggregation,
+    adhesion and the conversion of internal pressure into thrust remain open.
+  physical_driver: rhizomorph_joint_apical_extension
+  nodes:
+  - node_id: rhizomorph_constituent_hyphal_growth
+    node_type: BIOLOGICAL_PROCESS
+    label: hyphal growth
+    grounding: GO:0030448
+    description: An individual fungal filament elongates. In this graph the filament
+      belongs to the growing end of a rhizomorph.
+  - node_id: rhizomorph_medium_gel_strength
+    node_type: ENVIRONMENTAL_FACTOR
+    label: Gel strength of the surrounding medium
+    description: A mechanical property of the material in contact with the tip. The
+      experiment varied this property while measuring strand extension.
+  - node_id: rhizomorph_joint_apical_extension
+    node_type: BIOLOGICAL_PROCESS
+    label: Joint extension of hyphae at a shared apex
+    description: A compact group of hyphae elongates together at the front of the
+      strand. The common tip pushes against the surrounding material as it advances.
+  - node_id: fungal_rhizomorph_formation_trait
+    node_type: TRAIT
+    label: fungal rhizomorph formation
+    grounding: traitmech:000662
+    description: Here the fungus adds length to a root-like strand that already has
+      an organized tip.
+  edges:
+  - subject: rhizomorph_constituent_hyphal_growth
+    predicate: part of
+    predicate_id: biolink:part_of
+    object: rhizomorph_joint_apical_extension
+    description: The filaments at the front grow as a group.
+    evidence:
+    - reference: DOI:10.1016/j.fgb.2009.04.005
+      snippet: root-like structures produced by the coordinated growth of thousands
+        of hyphae
+      notes: Yafetto, Davis and Money describe the individual hyphae as the growing
+        units of the strand. Their count conveys scale. It supplies no minimum number
+        of filaments.
+  - subject: rhizomorph_medium_gel_strength
+    predicate: modulates
+    predicate_id: RO:0002211
+    object: rhizomorph_joint_apical_extension
+    description: The rate at which a rhizomorph extended varied with the strength
+      of the gel.
+    evidence:
+    - reference: DOI:10.1016/j.fgb.2009.04.005
+      snippet: their growth accelerated in response to increased medium gel strength
+      notes: The authors compared the advance of cultured rhizomorphs in different
+        gels. This comparison concerns the speed of a growing strand. It supplies
+        no count of new tips or evidence about how the hyphae sense the medium.
+  - subject: rhizomorph_joint_apical_extension
+    predicate: causes
+    predicate_id: biolink:causes
+    object: fungal_rhizomorph_formation_trait
+    description: As the hyphae at the common tip elongate together, they extend the
+      multihyphal strand at its leading end.
+    evidence:
+    - reference: DOI:10.1016/j.fgb.2009.04.005
+      snippet: Cultured rhizomorphs extended at much faster rates than unbundled hyphae
+      notes: Yafetto and colleagues measured extension of the whole strand separately
+        from growth of single filaments. Their account of coordinated hyphal growth
+        places the length gain at the scale of the bundle. The comparison does not
+        show that adhesion caused the rate difference.
+    - reference: DOI:10.1016/j.fgb.2009.04.005
+      snippet: the forces exerted by growing tips were measured using a force transducer
+      notes: The transducer records the outward push at the advancing end. Together
+        with the extension measurements this identifies an active, load-bearing tip.
+        The force reading cannot establish what initially joined its hyphae.
