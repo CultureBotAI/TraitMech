@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests.graph_migration_snapshot import check_successor
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -33,17 +35,13 @@ def _current() -> dict:
 
 
 def _before() -> dict:
-    doc = _current()
+    # The evidence review and connector migration landed in the same squash.
+    path = ROOT / "tests/fixtures/nacl_optimum_before_connect_183.yaml"
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
     graph = doc["causal_graphs"][0]
-
-    addition_keys = {_edge_key(edge) for edge in ADDED_EDGES}
-
-    graph.update(GRAPH_METADATA_BEFORE)
-    graph["edges"] = [
-        copy.deepcopy(edge)
-        for edge in graph["edges"]
-        if _edge_key(edge) not in addition_keys
-    ]
+    assert {key: graph[key] for key in GRAPH_METADATA_BEFORE} == GRAPH_METADATA_BEFORE
+    assert not {_edge_key(e) for e in graph["edges"]} & {_edge_key(e) for e in ADDED_EDGES}
+    assert not _has_curation_event(doc, ACTION, TIMESTAMP)
     return doc
 
 
@@ -129,3 +127,20 @@ def test_refuses_partial_replay():
 
     with pytest.raises(ValueError, match="partial connector replay"):
         transform(SLUG, doc)
+
+
+def test_current_optimum_is_defined_by_growth_rate_and_distinct_from_range():
+    doc = _current()
+    check_successor(SLUG, _before(), doc)
+    assert _has_curation_event(doc, ACTION, TIMESTAMP)
+    graph, = (g for g in doc["causal_graphs"] if g["graph_id"] == "nacl_concentration_of_best_growth")
+    assert graph["scope_status"] == "NONMECHANISTIC"
+    nodes = {node["node_id"]: node for node in graph["nodes"]}
+    assert nodes["nacl_optimum"]["grounding"] == doc["identifier"] == "METPO:1000333"
+    assert nodes["nacl_range"]["grounding"] == "METPO:1000334"
+    edges = {_edge_key(edge): edge for edge in graph["edges"]}
+    assert ("measured_growth_rate", "defines", "nacl_optimum") in edges
+    assert ("nacl_optimum", "associated with", "nacl_range") in edges
+    assert ("respiratory_conditions", "associated with", "nacl_optimum") in edges
+    for edge in graph["edges"]:
+        assert all(item.get("reference") and item.get("snippet") for item in edge["evidence"])
