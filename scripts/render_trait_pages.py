@@ -24,10 +24,12 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
 import re
 import shutil
 import sys
 from collections import defaultdict
+from collections.abc import Collection
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urlsplit
@@ -37,12 +39,15 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from research_trait import is_pipeline_report
 from trait_causal_graph import causal_graphs_for_template
+from traitmech.claw_facets.facets import verify
+from traitmech.content_facets import record_vector, template_context
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TRAITS_DIR = REPO_ROOT / "data" / "traits"
 RESEARCH_DIR = REPO_ROOT / "research" / "traits"
 EMBED_DIR = REPO_ROOT / "data" / "embeddings"
 TEMPLATES_DIR = REPO_ROOT / "src" / "traitmech" / "templates"
+FACET_ASSETS = TEMPLATES_DIR.parent / "claw_facets"
 PAGES_DIR = REPO_ROOT / "pages"
 RAW_OWL = REPO_ROOT / "data" / "raw" / "metpo.owl"
 UMAP_JSON = EMBED_DIR / "trait_umap.json"
@@ -52,7 +57,8 @@ SEQUENCE_MAP_JSON = EMBED_DIR / "sequence_map.json"
 NN_JSON = EMBED_DIR / "trait_nearest_neighbors.json"
 
 DIM_PREVIEW = 4  # number of dims to show inline next to each kg-microbe node
-EMBEDDING_RELEASE = "2026-04-25"
+# The vendored subset in the v3 regeneration, commit 8cd7a58046 (PR #134).
+DEEPWALK_V3_SHA256 = "27d0e7927d3ede186ba9d1d4055eac12705a73d152d5e95d0e0b0af7e771b6b7"
 
 # Provider precedence for the deep-research lookup.
 #
@@ -168,12 +174,27 @@ def curie_url(curie: object) -> str | None:
     return tmpl.format(curie=curie.strip(), local=local.strip())
 
 
+def matched_vector_source(path: Path) -> str:
+    """Identify only the checked-in vector bytes, independently of the layout date."""
+    if not path.is_file():
+        return "The saved file deepwalk_traits.tsv.gz is unavailable."
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() == DEEPWALK_V3_SHA256:
+        return "The file deepwalk_traits.tsv.gz contains kg-microbe DeepWalk v3 vectors (512-D, 2026-06-26)."
+    return "The source release of deepwalk_traits.tsv.gz is unverified."
+
+
 def template_environment() -> Environment:
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=select_autoescape(["html"]),
     )
     env.filters["reference_url"] = reference_url
+    env.globals.update(template_context())
+    env.globals["matched_vector_source"] = matched_vector_source(EMBED_DIR / "deepwalk_traits.tsv.gz")
     env.filters["curie_url"] = curie_url
     return env
 
@@ -202,6 +223,8 @@ def load_traits() -> list[tuple[Path, dict]]:
         except Exception:
             continue
         if isinstance(doc, dict):
+            if not doc.get("trait_category"):
+                doc["trait_category"] = "OTHER"
             out.append((path, doc))
     return out
 
@@ -448,6 +471,13 @@ def research_answer(text: str) -> list[str]:
     return lines
 
 
+def text_map_coverage(points: list[dict], current_ids: Collection[str]) -> str:
+    """Report distinct current trait identifiers represented in a saved projection."""
+    catalogue = set(current_ids)
+    covered = catalogue.intersection(point.get("id") for point in points)
+    return f"{len(covered):,} of {len(catalogue):,}"
+
+
 def render_pages(args: argparse.Namespace) -> int:
     # Output root is a parameter, not the module constant, so the staleness gate
     # can render into a temp dir and diff (#230). Checking must never dirty the
@@ -479,6 +509,9 @@ def render_pages(args: argparse.Namespace) -> int:
     (pages_dir / "assets").mkdir(exist_ok=True)
     shutil.copyfile(TEMPLATES_DIR / "style.css", pages_dir / "assets" / "style.css")
     shutil.copyfile(TEMPLATES_DIR / "record-browser.js", pages_dir / "assets" / "record-browser.js")
+    verify(FACET_ASSETS)
+    for asset in ("record-facets.css", "record-facets.js"):
+        shutil.copyfile(FACET_ASSETS / asset, pages_dir / "assets" / asset)
 
     # Build category, slug, parent indexes.
     by_curie: dict[str, dict] = {curie: doc for path, doc in traits if (curie := doc.get("identifier"))}
@@ -578,7 +611,6 @@ def render_pages(args: argparse.Namespace) -> int:
             research_blob_url=(
                 f"{GH_BLOB_BASE}/{research_rel}" if research_rel else ""
             ),
-            embedding_release=EMBEDDING_RELEASE,
             metpo_version=metpo_version,
             yaml_path=yaml_rel,
             yaml_blob_url=f"{GH_BLOB_BASE}/{yaml_rel}",
@@ -594,6 +626,7 @@ def render_pages(args: argparse.Namespace) -> int:
         written += 1
 
         category_lists[doc.get("trait_category", "OTHER")].append({
+            "content_vector": record_vector(doc),
             "curie": curie,
             "label": doc.get("label", ""),
             "page": page,
@@ -668,7 +701,7 @@ def render_pages(args: argparse.Namespace) -> int:
         )
         write_html(pages_dir / "graph.html", graph_html)
 
-    # Render full-corpus text embedding map (BGE-large + PaCMAP) if data exists.
+    # Render the retained text projection against the current catalogue.
     if CORPUS_MAP_JSON.exists():
         corpus_map_dst = pages_dir / "data" / "corpus_map.json"
         corpus_map_dst.parent.mkdir(parents=True, exist_ok=True)
@@ -677,10 +710,10 @@ def render_pages(args: argparse.Namespace) -> int:
         corpus_raw = _json.loads(CORPUS_MAP_JSON.read_text())
         corpus_pts = corpus_raw if isinstance(corpus_raw, list) else corpus_raw.get("points", [])
         map_html = env.get_template("map.html").render(
-            title="Full-corpus text embedding map",
+            title="Text embedding map",
             root="",
             data_url="data/corpus_map.json",
-            n_points=len(corpus_pts),
+            text_coverage=text_map_coverage(corpus_pts, by_curie.keys()),
             metpo_version=metpo_version,
             generated_at=corpus_stamp,
             total_traits=len(traits),
@@ -730,6 +763,21 @@ def render_pages(args: argparse.Namespace) -> int:
     write_html(pages_dir / "index.html", landing)
 
     # Render the searchable catalogue and retain category navigation.
+    tree_rows = [
+        {"id": curie, "label": doc["label"],
+         "group": doc.get("term_kind") or "Unassigned term kind",
+         "categories": [doc["trait_category"]],
+         "url": page_path[curie],
+         "relations": [
+             {"predicate": "parent_traits", "target": parent,
+              "label": parent_labels.get(parent, parent),
+              "url": None if parent in page_path else curie_url(parent)}
+             for parent in doc.get("parent_traits") or []
+         ]}
+        for curie, doc in by_curie.items()
+    ]
+    write_html(pages_dir / "tree.html", env.get_template("tree.html").render(tree_rows=tree_rows))
+
     browse = env.get_template("browse.html").render(
         title="Record browser",
         root="",

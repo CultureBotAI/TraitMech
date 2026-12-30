@@ -1,0 +1,155 @@
+identifier: traitmech:000747
+label: anti-PrrC tRNA repair system
+definition: An anti-defense system in which a bacteriophage encodes a two-enzyme RNA
+  repair pathway comprising a polynucleotide kinase (Pnk) and an RNA ligase (Rnl1)
+  that heals and rejoins host lysine tRNA cleaved in the anticodon loop by the bacterial
+  PrrC anticodon nuclease defense system.
+definition_source: DOI:10.1002/j.1460-2075.1987.tb02532.x
+trait_category: GENOMICS
+term_kind: CLASS
+mapping_status: PROPOSED
+parent_traits:
+- traitmech:000742
+synonyms:
+- synonym_text: Pnk-Rnl1 tRNA repair anti-defense
+  synonym_type: RELATED_SYNONYM
+  source: DOI:10.1016/j.virol.2011.03.022
+evidence:
+- reference: DOI:10.1002/j.1460-2075.1987.tb02532.x
+  snippet: Thus, the T4-induced anticodon nuclease cleaves lysine tRNA 5' to the wobble
+    position, yielding 2':3'-P greater than and 5'-OH termini. Polynucleotide kinase
+    converts them into a 3'-OH and 5' P pair joined in turn by RNA ligase. Presumably,
+    lysine tRNA depletion, in the absence of polynucleotide kinase and RNA ligase
+    mediated repair, underlies prr restriction.
+  notes: Amitsur et al. discovered the two-enzyme T4 Pnk + RNA ligase pathway repairing
+    PrrC-cleaved host tRNA(Lys).
+- reference: DOI:10.1016/j.virol.2011.03.022
+  snippet: The anticodon nuclease (ACNase) PrrC is silenced in Escherichia coli by
+    an associated DNA restriction-modification protein, activated by the phage T4-encoded
+    anti-DNA restriction factor Stp and counteracted by T4's tRNA repair enzymes polynucleotide
+    kinase and RNA ligase 1.
+  notes: Klaiman et al. summarize PrrC activation by T4 Stp and counteraction by T4
+    Pnk and Rnl1.
+canonical_examples:
+- taxon_id: NCBITaxon:2681598
+  taxon_label: Escherichia phage T4
+  reference: DOI:10.1002/j.1460-2075.1987.tb02532.x
+  note: Escherichia phage T4 encodes polynucleotide kinase (Pnk) and RNA ligase 1
+    (Rnl1) to repair host lysine tRNA cleaved by E. coli PrrC.
+causal_graphs:
+- graph_id: anti_prrc_trna_repair_system_activity
+  title: Phage Pnk and RNA ligase repair PrrC-cleaved host lysine tRNA
+  description: System-level sketch linking the two-component Pnk/Rnl1 tRNA-repair
+    module to reprocessing of PrrC-cleaved host lysine tRNA and counteraction of PrrC
+    defense.
+  scope_status: NONMECHANISTIC
+  scope_notes: Models the classic multicomponent Pnk + RNA ligase 1 anti-PrrC tRNA-repair
+    system documented in EVADES (pnk + rna_ligase).
+  nodes:
+  - node_id: anti_prrc_trna_repair_system_locus
+    label: phage pnk-rnl1 tRNA-repair locus
+    node_type: GENETIC_ELEMENT
+    description: Phage genes encoding 5'-polynucleotide kinase/3'-phosphatase (Pnk)
+      and RNA ligase 1 (Rnl1).
+  - node_id: phage_cleaved_trna_end_healing_and_ligation
+    label: healing and ligation of PrrC-cleaved host lysine tRNA
+    node_type: BIOLOGICAL_PROCESS
+    description: Sequential end-remodeling by polynucleotide kinase and ligation by
+      RNA ligase to restore cleaved host tRNA(Lys).
+  - node_id: anti_prrc_trna_repair_system_trait
+    label: anti-PrrC tRNA repair system
+    node_type: TRAIT
+    description: Possession of a genome-encoded anti-PrrC tRNA repair system.
+    grounding: traitmech:000747
+  - node_id: anti_defense_system_trait
+    label: anti-defense system
+    node_type: TRAIT
+    description: Possession by a phage, archaeal virus, or mobile genetic element
+      of one or more systems that inhibit, evade, or bypass prokaryotic antiviral
+      defenses.
+    grounding: traitmech:000742
+  - node_id: prrc_system_trait
+    label: PrrC system
+    node_type: TRAIT
+    description: Possession of a genome-encoded PrrC phage-defense system.
+    grounding: traitmech:000364
+  edges:
+  - subject: anti_prrc_trna_repair_system_locus
+    predicate: contributes to
+    predicate_id: RO:0002326
+    object: phage_cleaved_trna_end_healing_and_ligation
+    description: A phage pnk-rnl1 tRNA-repair locus encodes components executing healing
+      and ligation of PrrC-cleaved host lysine tRNA.
+    evidence:
+    - reference: DOI:10.1002/j.1460-2075.1987.tb02532.x
+      snippet: Thus, the T4-induced anticodon nuclease cleaves lysine tRNA 5' to the
+        wobble position, yielding 2':3'-P greater than and 5'-OH termini. Polynucleotide
+        kinase converts them into a 3'-OH and 5' P pair joined in turn by RNA ligase.
+      notes: Amitsur et al. define the sequential two-enzyme tRNA repair reaction.
+  - subject: phage_cleaved_trna_end_healing_and_ligation
+    predicate: prevents
+    predicate_id: RO:0002212
+    object: prrc_system_trait
+    description: Healing and ligation of PrrC-cleaved host lysine tRNA counteracts
+      PrrC system.
+    evidence:
+    - reference: DOI:10.1016/j.virol.2011.03.022
+      snippet: The anticodon nuclease (ACNase) PrrC is silenced in Escherichia coli
+        by an associated DNA restriction-modification protein, activated by the phage
+        T4-encoded anti-DNA restriction factor Stp and counteracted by T4's tRNA repair
+        enzymes polynucleotide kinase and RNA ligase 1. Hence, only tRNA repair-deficient
+        phages succumb to PrrC's restriction.
+      notes: Klaiman et al. confirm that Pnk/Rnl1 tRNA repair neutralizes PrrC restriction.
+  - subject: phage_cleaved_trna_end_healing_and_ligation
+    predicate: confers
+    predicate_id: METPO:2007700
+    object: anti_prrc_trna_repair_system_trait
+    description: Healing and ligation of PrrC-cleaved host lysine tRNA realizes the
+      anti-PrrC tRNA repair system trait.
+    evidence:
+    - reference: DOI:10.1016/j.virol.2011.03.022
+      snippet: The anticodon nuclease (ACNase) PrrC is silenced in Escherichia coli
+        by an associated DNA restriction-modification protein, activated by the phage
+        T4-encoded anti-DNA restriction factor Stp and counteracted by T4's tRNA repair
+        enzymes polynucleotide kinase and RNA ligase 1.
+      notes: Klaiman et al. establish Pnk and Rnl1 as T4's anti-PrrC tRNA repair system.
+  - subject: anti_prrc_trna_repair_system_trait
+    predicate: is a
+    predicate_id: rdfs:subClassOf
+    object: anti_defense_system_trait
+    description: Anti-PrrC tRNA repair system is a subclass of anti-defense system.
+    evidence:
+    - reference: DOI:10.1002/j.1460-2075.1987.tb02532.x
+      snippet: Host tRNAs cleaved near the anticodon occur specifically in T4-infected
+        Escherichia coli prr strains which restrict polynucleotide kinase (pnk) or
+        RNA ligase (rli) phage mutants.
+      notes: Amitsur et al. classify phage Pnk/Rnl1 tRNA repair as a counter-defense
+        mechanism against host prr restriction.
+discussions:
+- discussion_id: anti-prrc-repair-vs-replenishment
+  prompt: Keep enzymatic tRNA repair distinct from phage-encoded tRNA gene replenishment.
+  kind: KNOWLEDGE_GAP
+  status: OPEN
+  rationale: PrrC-family anticodon nucleases can be countered either by enzymatic
+    repair of cleaved host tRNA (Pnk + Rnl1, captured here) or by phage-encoded tRNA
+    gene replenishment (traitmech:000749, e.g., T1/T7 tRNA(Lys) against PrrC170).
+  posed_by: antigravity
+  posed_date: '2026-12-10'
+curation_history:
+- timestamp: '2026-12-10T08:16:52Z'
+  curator: antigravity
+  action: MINTED_TRAITMECH_ID
+  changes: Minted anti-PrrC tRNA repair system (traitmech:000747) from EVADES (#2109,
+    DOI:10.1002/pro.70888) microbiology reconciliation with >=2 independent peer-reviewed
+    literature sources, verbatim abstract snippets, and a NONMECHANISTIC system-level
+    causal graph; reserved METPO:1068911 in proposals/metpo_traitmech_v612.
+  llm_assisted: true
+- timestamp: '2026-12-11T01:46:37Z'
+  curator: antigravity
+  action: REVIEW_REMEDIATION
+  changes: 'Applied PR #2110 adversarial review remediations (#2114-#2121): verified
+    canonical taxa and native examples, corrected author attributions, restricted
+    EXACT_SYNONYM and IAO:0000119 definition sources to source-attested items, replaced
+    generic is_a quotes/fragments/anaphora with self-contained verbatim source sentences,
+    documented published erratum checks, and fixed edge grammar.'
+  llm_assisted: true

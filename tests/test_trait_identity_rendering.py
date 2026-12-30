@@ -53,7 +53,7 @@ def render(identifier, status="PROPOSED"):
         trait={"identifier": identifier, "label": "Test", "trait_category": "PHYSIOLOGY",
                "mapping_status": status, "term_kind": "CLASS"},
         causal_graphs=[], kgm_match={"n_kgm_nodes": 0}, parent_pages={}, parent_labels={},
-        yaml_blob_url=YAML_URL, metpo_version="2026-06-12", embedding_release="2026-04-25",
+        yaml_blob_url=YAML_URL, metpo_version="2026-06-12",
         generated_at="2026-10-04 00:17 UTC", stamp_scope="Record",
     ))
 

@@ -6,6 +6,8 @@ from pathlib import Path
 import pytest
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from traitmech.content_facets import template_context
+
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "src/traitmech/templates"
 
@@ -23,8 +25,10 @@ class Page(HTMLParser):
 @pytest.mark.parametrize("template", ["browse.html", "category.html"])
 def test_catalogue_has_escaped_definitions_and_progressive_controls(template):
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]))
+    env.globals.update(template_context())
     record = {
         "label": "Needle <script>",
+        "content_vector": "+--",
         "definition": "Specific <biology> & detail",
         "identifier": "GO:123",
         "curie": "METPO:123",
@@ -62,6 +66,9 @@ def test_catalogue_has_escaped_definitions_and_progressive_controls(template):
     assert not any(t == "tr" and "hidden" in a for t, a in parsed.tags)
     assert '<th scope="col">Synonyms</th>' in html
     assert "record-browser.js" in html
+    assert [a["data-state"] for _, a in parsed.tags if "data-feature" in a] == [
+        "present", "missing", "missing",
+    ] * 2
 
 
 def test_filter_behavior_and_reset():
