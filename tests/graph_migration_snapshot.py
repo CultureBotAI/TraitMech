@@ -49,12 +49,12 @@ def before_connector(slug: str) -> dict:
 
 
 @cache
-def _snapshot() -> dict[str, bytes]:
+def trait_snapshot(revision: str = REVISION) -> dict[str, bytes]:
     repo = subprocess.check_output(
         ["git", "rev-parse", "--show-toplevel"], cwd=ROOT, text=True
     ).strip()
     archive = subprocess.check_output(
-        ["git", "archive", "--format=zip", REVISION, "data/traits"],
+        ["git", "archive", "--format=zip", revision, "data/traits"],
         cwd=repo,
     )
     with zipfile.ZipFile(io.BytesIO(archive)) as records:
@@ -80,7 +80,7 @@ def check_successor(path: str, before: dict, current: dict) -> None:
 
 def migration_record(path: str) -> dict:
     """Return an independent document for tests that mutate their input."""
-    original = _snapshot()[path]
+    original = trait_snapshot()[path]
     record = yaml.safe_load(original)
     live = (ROOT / path).read_bytes()
     if original != live:
@@ -94,4 +94,4 @@ def stage_inputs(directory: Path, paths: Iterable[str]) -> None:
     for path in paths:
         dest = directory / path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(_snapshot()[path])
+        dest.write_bytes(trait_snapshot()[path])
