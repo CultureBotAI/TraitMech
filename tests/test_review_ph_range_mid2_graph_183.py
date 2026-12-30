@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
+
+from tests.graph_migration_snapshot import BEFORE_REVIEW, historical_trait
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -15,7 +16,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from review_ph_range_mid2_graph_183 import (  # noqa: E402
     ACTION,
     EDGE_REPLACEMENTS,
-    NODE_REMOVALS,
     NODE_REPLACEMENTS,
     SLUG,
     _edge_key,
@@ -24,30 +24,8 @@ from review_ph_range_mid2_graph_183 import (  # noqa: E402
 )
 
 
-def _current() -> dict:
-    path = ROOT / "data" / "traits" / f"{SLUG}.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
-
-
 def _before() -> dict:
-    doc = _current()
-    graph = doc["causal_graphs"][0]
-    after_edge_by_key = {
-        _edge_key(replacement["after"]): replacement["before"] for replacement in EDGE_REPLACEMENTS
-    }
-    after_node_by_key = {
-        _node_key(replacement["after"]): replacement["before"] for replacement in NODE_REPLACEMENTS
-    }
-    removed_by_key = {_node_key(node): node for node in NODE_REMOVALS}
-
-    graph["nodes"] = [
-        copy.deepcopy(after_node_by_key.get(_node_key(node), node)) for node in graph["nodes"]
-    ]
-    graph["nodes"].extend(copy.deepcopy(node) for node in removed_by_key.values())
-    graph["edges"] = [
-        copy.deepcopy(after_edge_by_key.get(_edge_key(edge), edge)) for edge in graph["edges"]
-    ]
-    return doc
+    return historical_trait(SLUG, BEFORE_REVIEW)
 
 
 def _transform_from_before() -> dict:

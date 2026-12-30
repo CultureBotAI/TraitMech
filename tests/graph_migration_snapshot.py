@@ -25,6 +25,29 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = "664f5de69dcfc2125e84653a9ca1ebd835436b36"
 
 
+# The September evidence reviews and connectors landed together in #664.
+BEFORE_REVIEW = "e3ba85acc72b840cc0d990ba54271ffce7f6e7fb"
+BEFORE_PHYSIOLOGY = "f7060de1226f1e95aed4ad454b31a0e0dadc838f"
+AFTER_PHYSIOLOGY = "134967a364f7a38693a6f9407db6863975a9861a"
+
+
+@cache
+def historical_bytes(revision: str, path: str) -> bytes:
+    """Pin inputs by full commit ID. Cache bytes, never mutable documents."""
+    return subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT)
+
+
+def historical_trait(slug: str, revision: str) -> dict:
+    return yaml.safe_load(historical_bytes(revision, f"data/traits/{slug}.yaml"))
+
+
+def before_connector(slug: str) -> dict:
+    """A frozen intermediate between the two steps squashed into #664."""
+    name = slug.split("/")[-1]
+    path = ROOT / "tests" / "fixtures" / f"{name}_before_connect_183.yaml"
+    return yaml.safe_load(path.read_bytes())
+
+
 @cache
 def _snapshot() -> dict[str, bytes]:
     repo = subprocess.check_output(

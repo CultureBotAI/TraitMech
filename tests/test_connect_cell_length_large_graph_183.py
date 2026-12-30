@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
+
+from tests.graph_migration_snapshot import BEFORE_REVIEW, historical_trait
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -18,7 +19,6 @@ from connect_cell_length_large_graph_183 import (  # noqa: E402
     EDGE_REPLACEMENTS,
     EXPECTED_COMPONENTS,
     GRAPH_METADATA_AFTER,
-    GRAPH_METADATA_BEFORE,
     SLUG,
     TIMESTAMP,
     _components,
@@ -27,27 +27,8 @@ from connect_cell_length_large_graph_183 import (  # noqa: E402
 )
 
 
-def _current() -> dict:
-    path = ROOT / "data" / "traits" / f"{SLUG}.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
-
-
 def _before() -> dict:
-    doc = _current()
-    graph = doc["causal_graphs"][0]
-    graph.update(GRAPH_METADATA_BEFORE)
-
-    before_by_after_key = {
-        _edge_key(replacement["after"]): replacement["before"] for replacement in EDGE_REPLACEMENTS
-    }
-    addition_keys = {_edge_key(edge) for edge in ADDITIONS}
-
-    graph["edges"] = [
-        copy.deepcopy(before_by_after_key.get(_edge_key(edge), edge))
-        for edge in graph["edges"]
-        if _edge_key(edge) not in addition_keys
-    ]
-    return doc
+    return historical_trait(SLUG, BEFORE_REVIEW)
 
 
 def _transform_from_before() -> dict:
