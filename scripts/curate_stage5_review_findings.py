@@ -59,7 +59,9 @@ from __future__ import annotations
 import argparse
 import copy
 import csv
+import re
 import sys
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -3434,7 +3436,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-001",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrg2899",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3469,7 +3470,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-002",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1038/s41579-019-0299-x",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3509,7 +3509,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-003",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1093/oxfordjournals.molbev.a025626",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3551,7 +3550,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-004",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro3331",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3590,7 +3588,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-005",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1038/nrmicro1235",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3629,7 +3626,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-006",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1073/pnas.0506758102",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3673,7 +3669,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-007",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1128/MMBR.00020-10",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3709,7 +3704,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-008",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1159/000368855",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3743,7 +3737,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-009",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1128/MMBR.67.2.238-276.2003",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3782,7 +3775,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-010",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1128/MMBR.00044-12",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3818,7 +3810,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-011",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1128/AEM.66.4.1328-1333.2000",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3858,7 +3849,6 @@ REMEDIATION_SPECS: dict[str, dict[str, Any]] = {
         "finding_id": "F-C11S4-DEF-SRC-012",
         "timestamp": CYCLE11_TIMESTAMP,
         "definition_source": "DOI:10.1111/1574-6976.12067",
-        "baseline_locator": "evidence[0]",
         "baseline_defect": "MISSING_SNIPPET",
         "predecessor": {
             "snippet": None,
@@ -3980,12 +3970,12 @@ def prune_evidence_snippet_baseline(
     apply: bool = False,
 ) -> int:
     """Remove Cycle 11 resolved record-level rows from the evidence snippet baseline."""
-    target_keys = {
-        (rel_path, str(spec["baseline_locator"]), str(spec["baseline_defect"]))
-        for rel_path, spec in REMEDIATION_SPECS.items()
-        if "baseline_locator" in spec
+    targets = {
+        (path, spec["baseline_defect"]): spec["evidence_entry"]["reference"]
+        for path, spec in REMEDIATION_SPECS.items()
+        if "baseline_defect" in spec
     }
-    if not target_keys:
+    if not targets:
         return 0
 
     baseline_path = repo_root / EVIDENCE_SNIPPET_BASELINE_REL
@@ -3994,7 +3984,7 @@ def prune_evidence_snippet_baseline(
         fieldnames = reader.fieldnames
         if fieldnames is None:
             raise ValueError(f"Missing TSV header in {baseline_path}")
-        required_fields = {"file", "locator", "defect"}
+        required_fields = {"file", "locator", "defect", "detail"}
         missing_fields = required_fields.difference(fieldnames)
         if missing_fields:
             raise ValueError(
@@ -4003,22 +3993,40 @@ def prune_evidence_snippet_baseline(
             )
         rows = list(reader)
 
-    kept_rows: list[dict[str, str]] = []
-    removed_keys: list[tuple[str, str, str]] = []
+    # Audit indices describe the order when the baseline was frozen. Only
+    # record-level MISSING_SNIPPET details identify the citation to retire.
+    kept_rows = []
+    removed = set()
+    retained = Counter()
     for row in rows:
-        key = (row["file"], row["locator"], row["defect"])
-        if key in target_keys:
-            removed_keys.append(key)
-        else:
-            kept_rows.append(row)
+        key = (row["file"], row["defect"])
+        if key in targets and re.fullmatch(r"evidence\[\d+\]", row["locator"]):
+            match = re.fullmatch(r"reference=(\S+) has no snippet", row["detail"] or "")
+            if not match:
+                raise ValueError(f"Ambiguous baseline citation for {key[0]}")
+            reference = match[1].casefold()
+            if reference == targets[key].casefold():
+                if key in removed:
+                    raise ValueError(f"Duplicate baseline citation for {key[0]}: {targets[key]}")
+                removed.add(key)
+                continue
+            retained[key, reference] += 1
+        kept_rows.append(row)
 
-    if len(removed_keys) != len(set(removed_keys)):
-        duplicates = sorted(
-            key for key in set(removed_keys) if removed_keys.count(key) > 1
-        )
-        raise ValueError(f"Duplicate baseline rows for Cycle 11 targets: {duplicates}")
+    # Never consume the budget for another, still-unquoted occurrence. The
+    # target may already be resolved or about to receive its verified quote.
+    for key in sorted(removed):
+        doc = yaml.safe_load((repo_root / key[0]).read_text(encoding="utf-8"))
+        unresolved = Counter()
+        for item in doc.get("evidence") or []:
+            ref = (item.get("reference") or "").strip().casefold()
+            if ref and ref != targets[key].casefold() and not (item.get("snippet") or "").strip():
+                unresolved[ref] += 1
+        for ref, count in unresolved.items():
+            if retained[key, ref] < count:
+                raise ValueError(f"Insufficient baseline rows for {key[0]}: {ref} needs {count}")
 
-    if apply and removed_keys:
+    if apply and removed:
         with baseline_path.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(
                 stream,
@@ -4029,7 +4037,7 @@ def prune_evidence_snippet_baseline(
             writer.writeheader()
             writer.writerows(kept_rows)
 
-    return len(removed_keys)
+    return len(removed)
 
 
 def process_all(
@@ -4055,8 +4063,10 @@ def process_all(
                 raise ValidationFailedError(path, errors)
             pending.append((path, doc))
 
-    # Check the entire batch before writing its first file. The CLI prunes
-    # the baseline only after this function succeeds.
+    # Check both the records and the proposed pruning before the first write.
+    # The CLI removes resolved rows only after all record writes succeed.
+    if (repo_root / EVIDENCE_SNIPPET_BASELINE_REL).is_file() or (apply and pending):
+        prune_evidence_snippet_baseline(repo_root=repo_root, apply=False)
     if apply:
         for path, doc in pending:
             write_validated_trait(doc, path)

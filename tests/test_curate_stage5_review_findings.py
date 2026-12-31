@@ -334,6 +334,9 @@ def test_reference_change_only_replaces_the_reviewed_entry() -> None:
 
 
 def test_cycle11_baseline_prune_is_narrow_and_idempotent(tmp_path: Path) -> None:
+    path = tmp_path / CODON
+    path.parent.mkdir(parents=True)
+    path.write_text(yaml.safe_dump({"evidence": [REMEDIATION_SPECS[CODON]["evidence_entry"]]}))
     conf = tmp_path / "conf"
     conf.mkdir()
     baseline = conf / "evidence_snippet_baseline.tsv"
@@ -385,3 +388,98 @@ def test_protected_record_guard_raises(tmp_path: Path) -> None:
     (tmp_path / "DO_NOT_WORK.md").write_text(f"- `{first_rel}`\n", encoding="utf-8")
     with pytest.raises(ValueError, match="Refusing to touch DO_NOT_WORK.md excluded file"):
         process_all(apply=False, repo_root=tmp_path)
+
+
+@pytest.fixture
+def codon_replay(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Freeze actual audit rows with the two missing citations in reverse order."""
+    monkeypatch.setattr(stage5, "REMEDIATION_SPECS", {CODON: REMEDIATION_SPECS[CODON]})
+    monkeypatch.setattr(stage5, "process_all", partial(process_all, repo_root=tmp_path))
+    monkeypatch.setattr(
+        stage5,
+        "prune_evidence_snippet_baseline",
+        partial(prune_evidence_snippet_baseline, repo_root=tmp_path),
+    )
+    monkeypatch.setattr(aes, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(aes, "TRAITS_DIR", tmp_path / "data/traits")
+    path = tmp_path / CODON
+    path.parent.mkdir(parents=True)
+    doc = yaml.safe_load((REPO_ROOT / CODON).read_text(encoding="utf-8"))
+    doc["curation_history"].pop()
+    first, second = doc["evidence"]
+    first.pop("snippet")
+    first["notes"] = ORIGINAL_CODON_NOTES
+    doc["evidence"] = [second, first]
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+    baseline = tmp_path / stage5.EVIDENCE_SNIPPET_BASELINE_REL
+    aes.write_tsv(baseline, aes.audit(check_reports=False))
+    doc["evidence"].reverse()
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+    assert not aes.compare(aes.audit(check_reports=False), aes.load_baseline(baseline))
+    return path, baseline
+
+
+@pytest.mark.parametrize("already_applied", [True, False])
+def test_reordered_baseline_preserves_unresolved_citation(codon_replay, already_applied):
+    path, baseline = codon_replay
+    if already_applied:
+        shutil.copyfile(REPO_ROOT / CODON, path)
+    assert stage5.main(["--apply"]) == 0
+    audit = aes.audit(check_reports=False)
+    assert not aes.compare(audit, aes.load_baseline(baseline))
+    rows = [line for line in baseline.read_text().splitlines() if "\tevidence[" in line]
+    assert len(rows) == 1
+    assert "reference=DOI:10.1146/annurev.genet.42.110807.091442 has no snippet" in rows[0]
+    before = path.read_bytes(), baseline.read_bytes()
+    assert stage5.main(["--apply"]) == 0
+    assert before == (path.read_bytes(), baseline.read_bytes())
+
+
+@pytest.mark.parametrize("apply", [False, True])
+@pytest.mark.parametrize("problem", ["duplicate", "unclear", "undercount"])
+def test_ambiguous_baseline_prevents_all_writes(codon_replay, apply, problem):
+    path, baseline = codon_replay
+    lines = baseline.read_text().splitlines(keepends=True)
+    target = next(line for line in lines if "\tevidence[1]\t" in line)
+    if problem == "duplicate":
+        lines.append(target.replace("evidence[1]", "evidence[4]"))
+    elif problem == "unclear":
+        lines[lines.index(target)] = target.split("reference=")[0] + "unknown citation\n"
+    else:
+        lines = [line for line in lines if "\tevidence[0]\t" not in line]
+    baseline.write_text("".join(lines))
+    before = path.read_bytes(), baseline.read_bytes()
+    with pytest.raises(ValueError, match="(?i)baseline"):
+        stage5.main(["--apply"] if apply else [])
+    assert before == (path.read_bytes(), baseline.read_bytes())
+
+
+def test_only_unresolved_row_in_reordered_audit_stays_baselined(codon_replay):
+    path, baseline = codon_replay
+    submitted = (REPO_ROOT / CODON).read_bytes()
+    doc = yaml.safe_load(submitted)
+    doc["evidence"].reverse()
+    path.write_text(yaml.safe_dump(doc, sort_keys=False))
+    aes.write_tsv(baseline, aes.audit(check_reports=False))
+    before = baseline.read_bytes()
+    path.write_bytes(submitted)
+    assert stage5.main(["--apply"]) == 0
+    assert not aes.compare(aes.audit(check_reports=False), aes.load_baseline(baseline))
+    assert baseline.read_bytes() == before
+    assert path.read_bytes() == submitted
+
+
+def test_repeated_unresolved_citations_keep_their_full_count(codon_replay):
+    path, baseline = codon_replay
+    doc = yaml.safe_load(path.read_bytes())
+    first, second = doc["evidence"]
+    doc["evidence"] = [second, dict(second), first]
+    path.write_text(yaml.safe_dump(doc, sort_keys=False))
+    aes.write_tsv(baseline, aes.audit(check_reports=False))
+    doc["evidence"].reverse()
+    path.write_text(yaml.safe_dump(doc, sort_keys=False))
+    assert stage5.main(["--apply"]) == 0
+    assert not aes.compare(aes.audit(check_reports=False), aes.load_baseline(baseline))
+    rows = [line for line in baseline.read_text().splitlines() if "\tevidence[" in line]
+    assert len(rows) == 2
+    assert all("reference=DOI:10.1146/annurev.genet.42.110807.091442 has no snippet" in r for r in rows)
