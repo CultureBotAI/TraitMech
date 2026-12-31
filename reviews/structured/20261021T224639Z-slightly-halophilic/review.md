@@ -258,7 +258,7 @@ Link attributable acceptance if available or clarify status while preserving pro
 | retained-osmoadaptation-metadata | /private/tmp/traitmech-record-sweep-012.j4n7q2vc/slightly-halophilic-source-agent/osmoadaptation-metadata.json; Original acquisition time; current copying and selected reading separately receipted | supports | Actual review identity/abstract contains organic osmotic solutes. |
 | retained-ectoine-metadata | /private/tmp/traitmech-record-sweep-012.j4n7q2vc/slightly-halophilic-source-agent/ectoine-metadata.json; Original acquisition time; current copying and selected reading separately receipted | supports | Actual engineered H. elongata study identity and generic ectoine context; detailed efficacy unassessed. |
 | retained-strategy-metadata | /private/tmp/traitmech-record-sweep-012.j4n7q2vc/slightly-halophilic-source-agent/strategy-metadata.json; Original acquisition time; current copying and selected reading separately receipted | supports | Actual NaCl-saturated-brine review identity/abstract; exact nearest salt-out clause unresolved. |
-| retained-canonical | /private/tmp/traitmech-record-sweep-012.j4n7q2vc/slightly-halophilic-source-agent/canonical.pdf; Original acquisition time; current copying and selected reading separately receipted | supports | Actual publisher PDF selected p272 classification and reported optimum; no methods or optimization adopted. |
+| retained-canonical | /private/tmp/traitmech-record-sweep-012.j4n7q2vc/slightly-halophilic-source-agent/canonical.pdf; Original acquisition time; current copying and selected reading separately receipted | supports | Actual publisher PDF selected p273 classification and reported optimum; no methods or optimization adopted. |
 | retained-oren | /private/tmp/traitmech-record-sweep-012.j4n7q2vc/slightly-halophilic-source-agent/oren.xml; Original acquisition time; current copying and selected reading separately receipted | supports | Actual body paragraph8 minimum/optimum/upper distinctions and generic category continuum. |
 | retained-plos | /private/tmp/traitmech-record-sweep-012.j4n7q2vc/slightly-halophilic-source-agent/plos.xml; Original acquisition time; current copying and selected reading separately receipted | supports | Actual body paragraph0 first two sentences define generic compatible solutes; detailed engineering not assessed. |
 | meta-transcription | /private/tmp/traitmech-record-sweep-012.j4n7q2vc/slightly-halophilic-source-agent/transcription-metadata-network-retry.json; Actual successful public request and explicitly selected scope | supports | Actual V. natriegens study title/identity/abstract; no detailed engineering efficacy assessment. |
@@ -1218,7 +1218,7 @@ evidence:
     receipted
   accessed_at: '2026-10-21T13:11:15.028900Z'
   support: supports
-  summary: Actual publisher PDF selected p272 classification and reported optimum;
+  summary: Actual publisher PDF selected p273 classification and reported optimum;
     no methods or optimization adopted.
   snapshot_sha256: e6a3e63acd5ee33858bb6ed6cfeca8c43871a2c6e31a946fd8544e84ff454ff3
 - evidence_id: retained-oren
