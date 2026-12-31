@@ -1,9 +1,11 @@
-"""Tests for Stage 5 grouped review remediation (Cycle 1 #1981, Cycle 2 #1995, Cycle 3–10 #2002)."""
+"""Tests for Stage 5 grouped review remediation (Cycles 1–11, #1981, #1995, #2002)."""
 
 from __future__ import annotations
 
+import copy
 import shutil
 import sys
+from functools import partial
 from pathlib import Path
 
 import pytest
@@ -14,6 +16,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 import audit_evidence_snippets as aes  # noqa: E402
+import curate_stage5_review_findings as stage5  # noqa: E402
 from curate_stage5_review_findings import (  # noqa: E402
     ACTION,
     CURATOR,
@@ -32,6 +35,7 @@ from curate_stage5_review_findings import (  # noqa: E402
     process_all,
     prune_evidence_snippet_baseline,
 )
+from traitmech.curate.curation_event import record_curation_event  # noqa: E402
 from traitmech.validation.write_validated import validate_trait  # noqa: E402
 
 
@@ -202,6 +206,131 @@ def test_stage5_remediations_committed_and_schema_valid() -> None:
 
 def test_process_all_is_idempotent_on_committed_corpus() -> None:
     assert process_all(apply=False) == (127, 0)
+
+
+CODON = "data/traits/genomics/codon_usage_bias.yaml"
+ORIGINAL_CODON_NOTES = "Plotkin & Kudla review the causes and consequences of synonymous codon bias."
+
+
+@pytest.mark.parametrize("apply", [False, True])
+def test_replay_refuses_later_valid_evidence_before_any_write(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, apply: bool
+) -> None:
+    # A legitimate pending insertion sorts before the later, conflicting edit.
+    earlier = "data/traits/environment/cadmium_tolerant.yaml"
+    specs = {key: REMEDIATION_SPECS[key] for key in (earlier, CODON)}
+    monkeypatch.setattr(stage5, "REMEDIATION_SPECS", specs)
+    for rel_path, spec in specs.items():
+        doc = yaml.safe_load((REPO_ROOT / rel_path).read_text(encoding="utf-8"))
+        if rel_path == earlier:
+            assert doc["evidence"].pop() == spec["evidence_entry"]
+            assert doc["curation_history"].pop()["changes"] == spec["changes"]
+        else:
+            entry = doc["evidence"][0]
+            entry["snippet"] = entry["snippet"].split(". ", 1)[0] + "."
+            entry["notes"] += " Only the opening sentence is quoted here."
+            record_curation_event(
+                doc,
+                curator="reviewer",
+                action="QUALIFY_EVIDENCE",
+                changes="Shortened the excerpt and qualified its scope.",
+                timestamp="2026-12-01T00:00:00Z",
+            )
+        assert validate_trait(doc) == []
+        path = tmp_path / rel_path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+
+    baseline = tmp_path / stage5.EVIDENCE_SNIPPET_BASELINE_REL
+    baseline.parent.mkdir()
+    baseline.write_text(
+        "file\tlocator\tdefect\tseverity\tdetail\n"
+        f"{CODON}\tevidence[0]\tMISSING_SNIPPET\tWARN\t"
+        "reference=DOI:10.1038/nrg2899 has no snippet\n",
+        encoding="utf-8",
+    )
+    # Exercise the CLI's write and prune ordering against disposable copies only.
+    monkeypatch.setattr(stage5, "process_all", partial(process_all, repo_root=tmp_path))
+    monkeypatch.setattr(
+        stage5,
+        "prune_evidence_snippet_baseline",
+        partial(prune_evidence_snippet_baseline, repo_root=tmp_path),
+    )
+    before = {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
+    with pytest.raises(ValueError, match="drift.*traitmech:000096"):
+        stage5.main(["--apply"] if apply else [])
+    assert {path: path.read_bytes() for path in before} == before
+
+
+def test_exact_predecessor_applies_once_and_preserves_later_history() -> None:
+    spec = REMEDIATION_SPECS[CODON]
+    submitted = yaml.safe_load((REPO_ROOT / CODON).read_text(encoding="utf-8"))
+    doc = copy.deepcopy(submitted)
+    doc["curation_history"].pop()
+    doc["evidence"][0] = {
+        "reference": "DOI:10.1038/nrg2899",
+        "notes": ORIGINAL_CODON_NOTES,
+    }
+    assert stage5.apply_remediation_to_doc(doc, spec)
+    assert doc == submitted
+    record_curation_event(
+        doc, curator="reviewer", action="REVIEW", timestamp="2026-12-01T00:00:00Z"
+    )
+    before = copy.deepcopy(doc)
+    assert not stage5.apply_remediation_to_doc(doc, spec)
+    assert doc == before
+
+
+def test_notes_only_drift_is_refused_for_every_remediation() -> None:
+    for rel_path, spec in REMEDIATION_SPECS.items():
+        doc = yaml.safe_load((REPO_ROOT / rel_path).read_text(encoding="utf-8"))
+        # Removing the event makes this test rely on the evidence guard alone.
+        doc["curation_history"].pop()
+        entry = next(e for e in doc["evidence"] if e == spec["evidence_entry"])
+        entry["notes"] += " Subsequent qualification."
+        before = copy.deepcopy(doc)
+        with pytest.raises(ValueError, match="Evidence drift"):
+            stage5.apply_remediation_to_doc(doc, spec)
+        assert doc == before, rel_path
+
+
+@pytest.mark.parametrize("case", ["missing", "duplicate", "moved", "different_notes", "reverted"])
+def test_replacement_requires_the_exact_unapplied_predecessor(case: str) -> None:
+    doc = yaml.safe_load((REPO_ROOT / CODON).read_text(encoding="utf-8"))
+    if case != "reverted":
+        doc["curation_history"].pop()
+    evidence = doc["evidence"]
+    if case == "missing":
+        evidence.pop(0)
+    elif case == "duplicate":
+        evidence.append({**evidence[0], "notes": "A separate qualification."})
+    elif case == "moved":
+        evidence.insert(0, {"reference": "DOI:10.1038/nrmicro3331"})
+    else:
+        evidence[0].pop("snippet")
+        evidence[0]["notes"] = ORIGINAL_CODON_NOTES
+        if case == "different_notes":
+            evidence[0]["notes"] += " A later qualification."
+    before = copy.deepcopy(doc)
+    with pytest.raises(ValueError, match="drift"):
+        stage5.apply_remediation_to_doc(doc, REMEDIATION_SPECS[CODON])
+    assert doc == before
+
+
+def test_reference_change_only_replaces_the_reviewed_entry() -> None:
+    rel_path = "data/traits/genomics/fs_giy_yig_system.yaml"
+    submitted = yaml.safe_load((REPO_ROOT / rel_path).read_text(encoding="utf-8"))
+    doc = copy.deepcopy(submitted)
+    doc["curation_history"].pop()
+    first, second = doc["evidence"][:2]
+    first["reference"] = "PMID:35985290"
+    first["notes"] = (
+        "Fillol-Salom et al. support phage-inducible chromosomal islands as carriers of "
+        "mobile-element defense mechanisms."
+    )
+    assert first["reference"] == second["reference"]
+    assert stage5.apply_remediation_to_doc(doc, REMEDIATION_SPECS[rel_path])
+    assert doc == submitted
 
 
 def test_cycle11_baseline_prune_is_narrow_and_idempotent(tmp_path: Path) -> None:
